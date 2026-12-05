@@ -9,7 +9,7 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
 const norm = s => (s || '').toLowerCase().replace(/\bbaj\b/g, 'bach').replace(/[¡!¿?.,:;…«»"“”()]/g, ' ').replace(/\s+/g, ' ').trim();
 (async () => {
   // 1) el guion: lo que se oye y lo que se escribe
-  const gs = ['guion-belen.json', 'guion-belen-2.json', 'guion-belen-3.json', 'guion-belen-4.json', 'guion-belen-5.json'].map(f => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'voz', f), 'utf8')));
+  const gs = ['guion-belen.json', 'guion-belen-2.json', 'guion-belen-3.json', 'guion-belen-4.json', 'guion-belen-5.json', 'guion-belen-8.json'].map(f => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'voz', f), 'utf8')));
   const guion = [].concat(...gs.map(g => g.frases)), difGuion = guion.filter(f => f.texto_pantalla && norm(f.texto_pantalla) !== norm(f.texto)).map(f => ({ id: f.id, voz: f.texto, pantalla: f.texto_pantalla }));
   // 2) el juego: escenas con voz
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });

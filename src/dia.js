@@ -15,9 +15,12 @@ const conoce5 = n => conocidas5().includes(((n % 12) + 12) % 12);
 function tempoDia5() { return plan5().bpm; }
 const tempo5 = bpm => Math.min(bpm || 80, tempoDia5());
 const PARADAS5 = ['patio', 'coro', 'salon', 'teatro', 'taller'];
-const NOMBRE_PARADA5 = { patio: 'El Patio', coro: 'El Coro', salon: 'Salón de Bach', teatro: 'El Teatro', taller: 'El Taller', conservatorio: 'El duelo', batalla: 'Batalla', partituras: 'Partituras al azar', concierto: 'Concierto', kiosco: 'El kiosco' };
+const NOMBRE_PARADA5 = { patio: 'El Patio', coro: 'El Coro', salon: 'Salón de Bach', teatro: 'El Teatro', taller: 'El Taller', conservatorio: 'Conservatorio', batalla: 'Batalla', partituras: 'Partituras al azar', concierto: 'Concierto', kiosco: 'Kiosco de la banda' };
 const COLOR_PARADA5 = { patio: NC.FA, coro: NC.SOL, salon: NC.SI, teatro: NC.DO, taller: NC.RE, conservatorio: NC.LA, batalla: NC.LA, partituras: NC.SI, concierto: NC.DO, kiosco: NC.MI };
-const SILABA5 = { .5: 'ta', 1: 'tan', 1.5: 'taan', 2: 'taaan', 3: 'taaaan', 4: 'taaaaan' }, FIGURA5 = { .5: 'corchea', 1: 'negra', 1.5: 'negra', 2: 'blanca', 3: 'blanca', 4: 'redonda' };
+// A-02: la frase del reintento ROTA entre frases que ya tienen audio (nunca la misma dos veces seguidas, ni entre pasos)
+const REINTENTOS5 = [['ay-otra', 'Otra vez, despacito.'], ['ay-calma', 'Una nota a la vez.']];   // («ay-demuestra» no: solo cuando Tic de verdad lo muestra) let REINTENTO_K5 = -1;
+function reintento5() { REINTENTO_K5 = (REINTENTO_K5 + 1) % REINTENTOS5.length; return REINTENTOS5[REINTENTO_K5]; }
+const SILABA5 = { .5: 'ta', 1: 'tan', 1.5: 'taaan', 2: 'taaan', 3: 'taaaaan', 4: 'taaaaan' }, FIGURA5 = { .5: 'corchea', 1: 'negra', 1.5: 'negra', 2: 'blanca', 3: 'blanca', 4: 'redonda' };
 const figura5 = d => FIGURA5[d] || (d < 1 ? 'corchea' : d < 2 ? 'negra' : d < 4 ? 'blanca' : 'redonda');
 function silaba5(S, k) { const d = S.notas[k].d; if (S.notas[k].n === 0) return 'sh'; if (d === .5) return (S.ini[k] + (S.o.anac ? (S.o.compas || 4) - S.o.anac : 0)) % 1 ? 'ca' : 'ta'; return SILABA5[d] || 'tan'; }
 const LETRA_EN5 = n => ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'][((n % 12) + 12) % 12] + (Math.floor(n / 12) - 1);
@@ -239,7 +242,7 @@ function crearParada5(id, construir) {
         const lim = P.fin ? 20 : P.paso && P.paso.eval ? 240 : 150, quieto = performance.now() - ULTIMA_ENTRADA5 > 8000;
         if (P.t - P.avance > lim && quieto) P.atasco = true; else if (!quieto) P.atasco = false;
         if (P.atasco && P.t - P.avance > lim + 30) P.saltarPaso(); }
-      if (P.tarjeta && P.t - P.tarjeta.t > P.tarjeta.dur) { const tj = P.tarjeta; P.tarjeta = null; if (tj.pasa) siguiente(); else P.paso.iniciar(P); }
+      if (P.tarjeta && P.t - P.tarjeta.t > P.tarjeta.dur) { const tj = P.tarjeta; P.tarjeta = null; if (tj.pasa) siguiente(); else if (P.paso.rendido && P.paso.rendido() && !P.cfg.duelo && !P.cfg.vidas) { marca5(id + ' paso ' + P.k + ' no logrado: sigue'); siguiente(); } else P.paso.iniciar(P); }
       if (P.fin && P.t - P.fin.t > 3.4 && !P.fin.ido) { P.fin.ido = true; if (P.cfg.libre) volverDeModo5(P); else if (P.cfg.duelo) { const B = LUGARES5.belen; if (P.fin.gano) irA(ESCENA_PREMIO5, { tipo: 'fundido' }); else if (siguienteParada5() === null && paradasMision5().includes('conservatorio') && !diaHoy5().completo) irA(ESCENA_ORGANO, { tipo: 'fundido', dur: .9 }); else { B.auto = false; B.extraHud = null; irA(B, { tipo: 'iris', desde: puertaDe5('conservatorio').puerta.slice() }); } } else seguirSesion5(id); }
     }
     ctx.drawImage(P.fondo, 0, 0);
@@ -319,7 +322,7 @@ function puertaDe5(id) { const B = LUGARES5.belen; return B && B.objetos.find(o 
 function paseo5(desde, hacia, op = {}) {
   const B = LUGARES5.belen, o1 = desde && puertaDe5(desde), o2 = puertaDe5(hacia);
   B.auto = true; B.velAuto = 7; B.extraHud = () => hudOrgano5(cx5, hacia); B.panel = null;
-  const caminar = () => { B.ir(o2.puerta, () => { B.jugador.dir = 'arriba'; setTimeout(() => { B.auto = false; B.velAuto = 0; B.extraHud = null; irA(PARADA5[hacia], B.irisEn(o2)); }, 250 / VEL5); }); };
+  const caminar = () => { B.ir(o2.puerta, () => { B.jugador.dir = 'arriba'; setTimeout(() => { if (ESC !== B) return; B.auto = false; B.velAuto = 0; B.extraHud = null; irA(PARADA5[hacia], B.irisEn(o2)); }, 250 / VEL5); }); };
   const m = m2_(), primera = !m.recorridoVisto;
   B.alEntrar = desde || op.sinRecorrido ? caminar : () => {
     if (primera) { m.recorridoVisto = true; GUARDA.guardar(); voz5('bach-recorrido', { hito: true }); B.alTurno = o => voz5('lugar-' + (o.lugar || ''), { hito: true, prioridad: 6 }); B.recorrido(['establo', 'patio', 'coro', 'salon', 'teatro', 'taller']   /* M8: el primer día solo los lugares del día; los demás se presentan cuando se abren */.map(id => B.objetos.find(o => o.lugar === id)).filter(Boolean), caminar, 1.7); }
@@ -334,7 +337,7 @@ function empezarDia5(x, y) {
   const m = m2_(); SESION5.t0 = null; SESION5.tFin = null; SESION5.log = [];
   if (!m.primerDia) return irA(ESCENA_CARTA, { tipo: 'iris', x, y });
   const sig = siguienteParada5(), hoyHecha = diaLog5().completo, enCurso = sig && Object.keys(diaHoy5().paradas).length > 0;
-  if (sig && (!hoyHecha || enCurso)) return irA(PARADA5[sig], { tipo: 'iris', x, y });
+  if (sig && (!hoyHecha || enCurso)) return enCurso ? irA(PARADA5[sig], { tipo: 'iris', x, y }) : paseo5(null, sig);   // recorrido corto (5 s, saltable) antes de la primera parada; si ya hay sesión a medias, directo
   const B = LUGARES5.belen; B.auto = false; B.extraHud = null; B.alEntrar = null; irA(B, { tipo: 'iris', x, y, desde: puertaDe5('salon').puerta.slice() });
 }
 // =====================================================================
@@ -352,12 +355,12 @@ function pasoLectura5(notasIn, modo, o = {}) {
   S.iniciar = P => {
     S.intento++; S.listo = false; S.prec = null; S.rep = null; S.demoHecho = false; S.estado = 'nada'; reiniciar(P);
     // M6: repetir NUNCA igual: si no salió, Tic lo muestra otra vez más despacito (y se anuncia); la primera vez, la variación de este paso
-    if (S.intento > 1 && modo !== 'escucha') { bpm = Math.max(40, bpm0 - 6 * (1 + (S.intento - 2) % 3)); /* cada intento cambia: nunca dos iguales seguidos */ avisoOtraVez5(P, 'Mira, más despacito', 'ay-lento'); }
+    if (S.intento > 1 && modo !== 'escucha') { bpm = Math.max(40, bpm0 - 6 * (1 + (S.intento - 2) % 3)); /* cada intento cambia: nunca dos iguales seguidos */ const rv = reintento5(); avisoOtraVez5(P, rv[1], rv[0]); }
     else if (S.intento === 1 && o.var && typeof avisoOtraVez5 === 'function') avisoOtraVez5(P, o.var.txt, 'otra-vez-' + o.var.id);
     if (S.eval && typeof contarRepeticion5 === 'function') contarRepeticion5(notas.map(x => x.n + ':' + x.d).join(' ') + '|' + bpm + '|' + (o.var ? o.var.id : '') + (S.pads ? '|p' : ''));
     if (S.intento > 1 && modo !== 'escucha') { S.visto = notas.map(() => true); reproducir(P, 1, false, () => arrancar(P)); return; }
     S.visto = notas.map(() => modo !== 'escucha' && !(o.introCanto && S.intento === 1));
-    if (S.intento === 1 && modo !== 'escucha') { const k = S.pads ? 'pads' : o.cancion || (o.base && o.acordes && notas.length > 12) ? 'banda' : modo; const g = { espera: 'bach-espera', ritmo: 'bach-ritmo', tempo: 'bach-tempo', pads: 'bach-pads', banda: 'bach-banda' }[k]; if (g && !o.corto) vozPrimeras5('esc-' + k + '-' + hoy5(), 1, g, { forzar: true }); }
+    if (S.intento === 1 && modo !== 'escucha') { const k = S.pads ? 'pads' : o.cancion || (o.base && o.acordes && notas.length > 12) ? 'banda' : modo; const g = { espera: 'bach-espera', ritmo: 'bach-ritmo', tempo: 'bach-tempo', pads: 'bach-pads', banda: 'bach-banda' }[k]; if (g && !o.corto) { const vi = vozPrimeras5('esc-' + k + '-' + hoy5(), 1, g, { forzar: true }); if (vi) S.dicho = { t: P.t, txt: textoDeVoz5(vi, '') }; } }   // el texto en pantalla = el de la voz que suena
     if (modo === 'escucha') reproducir(P, o.veces || 2, false, () => { S.listo = true; });
     else if (o.introCanto && S.intento === 1) reproducir(P, o.introCanto, true, () => arrancar(P));
     else arrancar(P);
@@ -384,16 +387,16 @@ function pasoLectura5(notasIn, modo, o = {}) {
     S.estado = 'toca'; S.desdeCur = P.t;
     if (modo === 'tempo') { const seguida = P.finTempo != null && P.t - P.finTempo < 6 && Math.abs(P.pulso.bpm - bpm) < 1; const nb = Math.ceil(P.pulso.beat(P.t) + .25); P.pulso.anclar(P.pulso.tDe(nb), bpm, CP); S.tInicio = P.pulso.t0 + (CP - AN) * B(); P.pulso.contar(0, CP - AN, CP, seguida); }   // M8: si la ronda anterior acaba de terminar al mismo tempo, la cuenta no se vuelve a decir (el clic sigue)   // cuenta de un compás; la anacrusa entra en su tiempo
   }
-  function terminar(P) { if (S.estado === 'fin') return; S.estado = 'fin'; if (modo === 'tempo') P.finTempo = P.t; S.prec = S.ok / Math.max(1, S.ok + S.mal); S.listo = true;
+  function terminar(P) { if (S.estado === 'fin') return; S.estado = 'fin'; if (modo === 'tempo') P.finTempo = P.t; S.prec = S.ok / Math.max(1, S.ok + S.mal); S.listo = true; (S.hist = S.hist || []).push(S.prec);
     // el informe guarda cómo tocó la canción (o el pedazo): el mejor intento del día
     if (o.clave && S.grab && S.grab.length && S.prec >= .8) { const m = m2_(); m.grab = m.grab || {}; const g = m.grab[o.clave]; if (!g || g.fecha !== hoy5() || g.prec <= S.prec) m.grab[o.clave] = { fecha: hoy5(), prec: +S.prec.toFixed(2), bpm, titulo: o.titulo || '', notas: S.grab.slice() }; } }
-  function demostrar(P) { ticPita5('ayuda'); voz5('ay-demuestra'); S.demoHecho = true; S.apoyo = Math.max(S.apoyo, 1); reproducir(P, 1, false, () => { reiniciar(P); arrancar(P); }); }
+  function demostrar(P) { ticPita5('ayuda'); voz5('ay-demuestra', { forzar: true, prioridad: 3 }); S.demoHecho = true; S.apoyo = Math.max(S.apoyo, 1); reproducir(P, 1, false, () => { reiniciar(P); arrancar(P); }); }
   function fallo(P, k, extra) {
     S.mal++; S.fallos++; S.fallosTot++; S.ultErr = P.t;
     const kk = Math.max(0, Math.min(notas.length - 1, k));
     if (!S.pads && notas[kk].n) pista5(notas[kk].n, 1.3);
     S.sacude = { k: kk, t: P.t }; P.tropiezo = P.t; const [x, y] = pie5(P, S); P.fx.polvo(x, y);
-    if (S.fallosTot >= 5) { if (S.apoyo < 2) voz5('ay-juntos'); S.apoyo = 2; }   // a los 5: Tic toca con él
+    if (S.fallosTot >= 5) { if (!S.juntosDicho && voz5('ay-juntos', { forzar: true, prioridad: 3 })) S.juntosDicho = true; S.apoyo = 2; }   // a los 5: Tic toca con él
     if (S.fallos >= 3 && !S.demoHecho) demostrar(P);          // a los 3: la tablet demuestra
   }
   function acierto(P, k, t) {
@@ -444,6 +447,8 @@ function pasoLectura5(notasIn, modo, o = {}) {
     if (S.cur >= notas.length || t < S.hold || notas[S.cur].n === 0 || junto || t - S.ultErr < .25 || !vale(S.cur)) { fallo(P, Math.min(S.cur, notas.length - 1)); return res('error'); }
     acierto(P, S.cur, t); return res('ok');
   };
+  // A-01: aporrear no avanza (nota de más = error), pero tampoco es un bucle sin fin: tras la ayuda (demuestra a los 3 fallos, toca con él a los 5) y 2 intentos casi sin aciertos, el paso se da por NO logrado y sigue
+  S.rendido = () => { const h = S.hist || [], u = h.slice(-2); return S.eval && ((h.length >= 3 && u.length === 2 && u.every(x => x < .3)) || h.length >= 6); };
   S.objetivo = P => {
     if (S.estado !== 'toca' || S.listo) return null;
     const b = B(), id = S.intento + ':' + S.reinicios + ':' + S.mal + ':';
@@ -462,6 +467,7 @@ function bloque5(S, k) { const { x0, pxb } = escalaLectura5(S); return [x0 + S.i
 function pieX5(S, k) { const { x0, pxb } = escalaLectura5(S); if (k >= S.notas.length) return x0 + S.total * pxb + 22; return x0 + S.ini[k] * pxb + Math.min(30, S.notas[k].d * pxb / 2); }
 function pie5(P, S) { let x = pieX5(S, Math.min(S.cur || 0, S.notas.length)); if (P.salto) { const q = Math.min(1, (P.t - P.salto.t) / .24); x = P.salto.de + (P.salto.a - P.salto.de) * q; } return [x, 300]; }
 function dibujarLectura5(P, S, ctx) {
+  if (S.dicho && S.dicho.txt && P.t - S.dicho.t < 3.6 && !S.rep) { habla5(S.dicho.txt); texto(ctx, S.dicho.txt, LW5 / 2, 112, { tam: 30, c: '#fffaf4', borde: 6, bordeC: INK, peso: 700 }); }
   const nivel = S.o.lectura != null ? S.o.lectura : nivelLectura5();
   { const bq = 60 / (S.o.bpm || BPM5), obj = S.modo === 'tempo' && S.tInicio != null ? Math.max(0, (P.t - S.tInicio) / bq) : (S.ini[Math.min(S.cur || 0, S.notas.length - 1)] || 0); S.scrollBeat = S.scrollBeat == null ? obj : S.scrollBeat + (obj - S.scrollBeat) * .15; }
   const { x: X, y: Y, w: Wd, h: Hd } = PANEL5, { x0, pxb } = escalaLectura5(S), b = 60 / (S.o.bpm || BPM5), modo = S.modo;
@@ -681,7 +687,8 @@ function teatroDelDia5(P) {
   const todo = () => pasoLectura5(notas, 'tempo', Object.assign({ base: true, acordes: ac, unaTecla: melo ? 0 : MI, cancion: completa && melo, clave: completa && melo ? id : null, titulo: V.titulo, anac: an }, base));
   if (sabe.length > 1 && sabeRitmo(notas)) pasos.push(todo());
   P.cancion = id;
-  if (!jug.length) { const VV = patronesDia5(diaPlan5(), 10, 9); return { pasos, repaso: i => pasoLectura5(VV[i % VV.length], 'tempo', { base: true, titulo: V.titulo + ' · su ritmo' }), minimo: 245 }; }
+  if (!jug.length) { const VV = patronesDia5(diaPlan5(), 10, 9); [0, 1].forEach(i => pasos.push(pasoLectura5(VV[i % VV.length], 'tempo', { base: true, titulo: V.titulo + ' · su ritmo' })));   // A-03: la canción aún trae ritmos nuevos: el niño toca sus patrones del día (con estrellas)
+    return { pasos, repaso: i => pasoLectura5(VV[i % VV.length], 'tempo', { base: true, titulo: V.titulo + ' · su ritmo' }), minimo: 100 }; }
   return { pasos, repaso: i => i % 3 === 2 ? pasoLectura5(notas, 'tempo', Object.assign({ pads: true, titulo: V.titulo, anac: an }, base)) : (sabe.length > 1 ? todo() : pasoLectura5(V.pedazos[hoy[0]].notas, 'tempo', Object.assign({ base: true, acordes: V.pedazos[hoy[0]].ac, unaTecla: sabeNotas(V.pedazos[hoy[0]].notas) ? 0 : MI, titulo: V.titulo, anac: V.pedazos[hoy[0]].anac || 0 }, base))), minimo: 245 };
 }
 // =====================================================================
@@ -699,8 +706,8 @@ function crearCarta5() {
   const fase = () => FASES[C.f][0];
   function siguienteFase() { C.f = Math.min(FASES.length - 1, C.f + 1); C.tf = C.t; const f = fase();
     if (f === 'lee') voz5('bach-carta', { hito: true });
-    if (f === 'tic') { let bd = BPM5; try { if (GUARDA.perfil()) bd = tempoDia5(); } catch (e) { } C.pulso.anclar(C.t + .9, bd); C.pulso.sonar = true; ticPita5('hola'); setTimeout(() => voz5('bach-carta-tic', { hito: true }), 600 / VEL5); C.fx.estallar(LW5 / 2, 470, '#ffd046', 24); }
-    if (f === 'traje') { try { Snd.desbloqueo(); } catch (e) { } setTimeout(() => voz5('bach-traje', { hito: true }), 1500 / VEL5); }
+    if (f === 'tic') { let bd = BPM5; try { if (GUARDA.perfil()) bd = tempoDia5(); } catch (e) { } C.pulso.anclar(C.t + .9, bd); C.pulso.sonar = true; ticPita5('hola'); setTimeout(() => ESC === C && voz5('bach-carta-tic', { hito: true }), 600 / VEL5); C.fx.estallar(LW5 / 2, 470, '#ffd046', 24); }
+    if (f === 'traje') { try { Snd.desbloqueo(); } catch (e) { } setTimeout(() => ESC === C && voz5('bach-traje', { hito: true }), 1500 / VEL5); }
     if (f === 'puerta') { marca5('puerta'); voz5('bach-puerta', { hito: true }); } }
   C.dibujar = (ctx, dtR) => {
     const dt = pausado5() ? 0 : dtR; C.t += dt; C.pulso.paso(C.t); const tf = C.t - C.tf, f = fase();
@@ -746,7 +753,7 @@ function crearCarta5() {
     ctx.save(); ctx.beginPath(); ctx.arc(x + 110, y + h - 80, 42, 0, 7); ctx.fillStyle = '#b5243a'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#7a1424'; ctx.stroke(); ctx.restore(); clave(ctx, 'sol', x + 96, y + h - 104, 7, '#fbd0c0');
   }
   C.tocar = (x, y) => { if (Math.hypot(x - (LW5 - 50), y - 48) < 34) { MENU5.abrir('pausa'); return; } const f = fase(); if (f === 'puerta') { const n = teclaEn(x, y); if (n != null) notaEntrante(n, 90, 'pantalla'); return; } if (C.t - C.tf > .5 && f !== 'llega') siguienteFase(); };
-  C.nota = (n, t) => { if (fase() !== 'puerta' || C.abierta) return null; C.abierta = C.t; SON5.acorde(n); try { Snd.desbloqueo(); } catch (e) { } C.fx.estallar(LW5 / 2, 380, '#ffd046', 40, 1.4); marca5('primera nota'); setTimeout(() => voz5('bach-bienvenida', { hito: true, forzar: true }), 400 / VEL5); return 'ok'; };
+  C.nota = (n, t) => { if (fase() !== 'puerta' || C.abierta) return null; C.abierta = C.t; SON5.acorde(n); try { Snd.desbloqueo(); } catch (e) { } C.fx.estallar(LW5 / 2, 380, '#ffd046', 40, 1.4); marca5('primera nota'); setTimeout(() => ESC === C && voz5('bach-bienvenida', { hito: true, forzar: true }), 400 / VEL5); return 'ok'; };
   C.objetivo = () => fase() === 'puerta' && !C.abierta ? { id: 'puerta', n: 60, t: C.tf + .8, reaccion: true } : null;
   return C;
 }
@@ -813,7 +820,7 @@ function crearOrgano5() {
     ctx.drawImage(O.fondo, 0, 0); ctx.fillStyle = 'rgba(28,16,48,.35)'; ctx.fillRect(0, 0, LW5, LH5);
     // los tubos se encienden uno por uno; al final, el acorde de todo el órgano
     const k = Math.floor((O.t - .6) / .7);
-    while (O.sono < Math.min(4, k)) { O.sono++; const id = PARADAS5[O.sono]; if (d.paradas[id]) { SON5.nota([60, 64, 67, 72, 76][O.sono], 70); SON5.ticCanta([72, 76, 79, 84, 88][O.sono], .5); } if (O.sono === 4) setTimeout(() => { SON5.organo(); voz5('bach-organo', { hito: true }); }, 500 / VEL5); }
+    while (O.sono < Math.min(4, k)) { O.sono++; const id = PARADAS5[O.sono]; if (d.paradas[id]) { SON5.nota([60, 64, 67, 72, 76][O.sono], 70); SON5.ticCanta([72, 76, 79, 84, 88][O.sono], .5); } if (O.sono === 4) setTimeout(() => { if (ESC !== O) return; SON5.organo(); voz5('bach-organo', { hito: true }); }, 500 / VEL5); }
     const cx = LW5 / 2, base = 520;
     ctx.save(); rr(ctx, cx - 330, 150, 660, 400, 26); ctx.fillStyle = lg(ctx, 0, 150, 0, 550, [[0, '#7a4a2a'], [1, '#4a2a16']]); ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke(); ctx.restore();
     ctx.save(); rr(ctx, cx - 312, 168, 624, 364, 18); ctx.lineWidth = 3; ctx.strokeStyle = '#d9a930'; ctx.stroke(); ctx.restore();
@@ -833,10 +840,11 @@ function crearOrgano5() {
     texto(ctx, m.corcheas + ' / ' + meta, 170, 186, { tam: 18, c: INK, peso: 700 }); texto(ctx, meta === 20 ? 'traje nuevo' : meta === 40 ? 'instrumento' : 'tienda del luthier', 170, 150, { tam: 20, c: '#fffaf4', borde: 4, bordeC: INK });
     // el pentagrama de la semana: una nota por cada día de práctica (lunes a domingo, subiendo la escala)
     if (O.t > 3.2) dibujarSemana5(ctx, O);
+    botonRedondo5(ctx, LW5 - 50, 48, 'pausa');
     if (O.t > 5) { const [bx, by] = BOTON, s = 1 + .05 * Math.sin(RELOJ * 4); ctx.save(); ctx.translate(bx, by); ctx.scale(s, s); ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 5; ctx.beginPath(); ctx.arc(0, 0, 50, 0, 7); ctx.fillStyle = '#c23345'; ctx.fill(); ctx.shadowColor = 'transparent'; ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke(); ctx.beginPath(); ctx.moveTo(-14, -22); ctx.lineTo(24, 0); ctx.lineTo(-14, 22); ctx.closePath(); ctx.fillStyle = '#fffaf4'; ctx.fill(); ctx.restore(); }
     O.fx.dibujar(ctx, dt);
   };
-  O.tocar = (x, y) => { if (O.t > 5 && Math.hypot(x - BOTON[0], y - BOTON[1]) < 60) { const B = LUGARES5.belen; B.auto = false; B.extraHud = null; B.alEntrar = null; marca5('explorar'); irA(B, { tipo: 'iris', x, y, desde: puertaDe5('salon').puerta.slice() }); } };
+  O.tocar = (x, y) => { if (Math.hypot(x - (LW5 - 50), y - 48) < 34) { MENU5.abrir('pausa'); return; } if (O.t > 5 && Math.hypot(x - BOTON[0], y - BOTON[1]) < 60) { const B = LUGARES5.belen; B.auto = false; B.extraHud = null; B.alEntrar = null; marca5('explorar'); irA(B, { tipo: 'iris', x, y, desde: puertaDe5('salon').puerta.slice() }); } };
   O.nota = () => null;
   O.objetivo = () => O.t > 5.6 ? { id: 'explorar', toque: BOTON, t: O.t + .4, reaccion: true } : null;
   return O;
@@ -1027,14 +1035,14 @@ function estadistica5(S) {
 }
 // en Belén: qué instrumentos ya despertaron en la música de la ciudad (uno por pedazo dominado)
 function hudMusica5(ctx) {
-  const nv = MUSICA5.nivel, V = VILLANCICOS5[MUSICA5.id], x0 = LW5 / 2 - 190, y = 24, IN = [['flauta', NC.SOL], ['cuerdas', NC.DO], ['campanas', NC.MI], ['bajo', NC.SI], ['arpa', NC.FA]];
-  ctx.save(); rr(ctx, x0, y, 380, 70, 16); ctx.fillStyle = 'rgba(251,241,216,.92)'; ctx.fill(); ctx.lineWidth = 3.5; ctx.strokeStyle = '#2a1a3a'; ctx.stroke(); ctx.restore();
+  const nv = MUSICA5.nivel, V = VILLANCICOS5[MUSICA5.id], x0 = LW5 / 2 - 235, y = 24, IN = [['flauta', NC.SOL], ['cuerdas', NC.DO], ['campanas', NC.MI], ['bajo', NC.SI], ['arpa', NC.FA]];
+  ctx.save(); rr(ctx, x0, y, 470, 70, 16); ctx.fillStyle = 'rgba(251,241,216,.92)'; ctx.fill(); ctx.lineWidth = 3.5; ctx.strokeStyle = '#2a1a3a'; ctx.stroke(); ctx.restore();
   texto(ctx, V ? V.titulo : '', LW5 / 2, y + 18, { tam: 17, c: '#7f3fc8', peso: 700 });
-  IN.forEach(([n, c], i) => { const on = i < nv, x = x0 + 46 + i * 72, yy = y + 46;
+  IN.forEach(([n, c], i) => { const on = i < nv, x = x0 + 46 + i * 92, yy = y + 46;
     if (on) { ctx.save(); ctx.globalAlpha = .5 + .3 * Math.sin(RELOJ * 4 + i); brillo(ctx, x, yy - 2, 26, '255,224,130'); ctx.restore(); }
     ctx.beginPath(); ctx.arc(x - 18, yy - 2, 7, 0, 7); ctx.fillStyle = on ? c : 'rgba(58,36,20,.15)'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.stroke();
     texto(ctx, n, x - 8, yy - 1, { tam: 15, c: on ? '#2a1a3a' : 'rgba(58,36,20,.35)', peso: on ? 700 : 500, al: 'left' }); });
-  if (!nv) texto(ctx, 'dormida', x0 + 380 - 4, y + 18, { tam: 14, c: 'rgba(58,36,20,.5)', al: 'right', peso: 500 });
+  if (!nv) texto(ctx, 'dormida', x0 + 470 - 4, y + 18, { tam: 14, c: 'rgba(58,36,20,.5)', al: 'right', peso: 500 });
 }
 // motivos del coro (y del duelo): primero con una sola nota, luego dos, luego tres… solo las notas que ya conoce
 function motivos5(largo) {
@@ -1077,19 +1085,6 @@ function dibujarNotaNueva5(ctx, P) {
 }
 // ---------- mini-anuncio al entrar a cada parada (≈5 s; se salta tocando) ----------
 const QUE_HACEMOS5 = { patio: 'Respiramos con Tic y tocamos libre.', coro: 'Tic canta y tú le respondes.', salon: 'Algo nuevo con Bach.', taller: 'Inventas tu música con la banda.', conservatorio: 'Duelo de eco con el pastorcito.', batalla: 'Eco con el pastorcito: tres corazones.', partituras: 'Lee y toca a primera vista: tres corazones.', concierto: 'Tu concierto para la familia.', kiosco: 'La banda toca; tú llevas el pulso.', patioL: 'Respiramos con Tic y tocamos libre.', coroL: 'Tic canta y tú le respondes.', teatroL: 'La canción de la semana.', tallerL: 'Inventa: todo suena bonito.', ritmo: 'Ritmos en los tambores: tres corazones.', gimnasio: 'Dedos rápidos: el tempo sube.' };
-function dibujarAnuncio5(ctx, P) {
-  const t = P.t - P.anuncio.t0, dur = P.anuncio.dur || .01, q = Math.min(1, t * 3, Math.max(0, (dur - t) * 3)), e = 1 - Math.pow(1 - Math.min(1, t * 2.5), 3);
-  ctx.save(); ctx.globalAlpha = q; ctx.fillStyle = 'rgba(28,16,48,.5)'; ctx.fillRect(0, 0, LW5, LH5);
-  const col = COLOR_PARADA5[P.id], w = 760, x = LW5 / 2 - w / 2, y = 190 + (1 - e) * 60;
-  pergamino5(ctx, x, y, w, 250);
-  ctx.save(); rr(ctx, x, y, w, 250, 20); ctx.clip(); ctx.fillStyle = col; ctx.globalAlpha = .9 * q; ctx.fillRect(x, y, w, 18); ctx.restore();
-  titulo5(ctx, NOMBRE_PARADA5[P.id], LW5 / 2, y + 86, 64, '#2a1a3a');
-  const linea = P.id === 'teatro' ? 'Hoy: ' + (VILLANCICOS5[P.cancion] || {}).titulo + ', pedazo por pedazo.' : QUE_HACEMOS5[P.id];
-  texto(ctx, linea || '', LW5 / 2, y + 160, { tam: 32, c: '#2a1a3a', peso: 600 });
-  // el camino del día: cinco tubos, el de hoy brillando
-  if (PARADAS5.includes(P.id)) PARADAS5.forEach((id, k) => { const on = id === P.id, xx = LW5 / 2 - 100 + k * 50; ctx.beginPath(); ctx.arc(xx, y + 214, on ? 11 : 7, 0, 7); ctx.fillStyle = diaHoy5().paradas[id] ? COLOR_PARADA5[id] : on ? COLOR_PARADA5[id] : 'rgba(58,36,20,.18)'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = INK; ctx.stroke(); });
-  ctx.restore();
-}
 // ---------- mini repaso de un concepto (10–20 s), en medio de la sesión ----------
 function pasoRepaso5() {
   const C = ['negra', 'blanca', 'pulso'][diasHechos5() % 3], S = { tipo: 'repaso', eval: false, concepto: C };

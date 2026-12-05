@@ -151,7 +151,7 @@ function crearSelector() {
       ctx.save(); ctx.fillStyle = 'rgba(42,26,58,.18)'; ctx.beginPath(); ctx.ellipse(x + w / 2, y + h - 94 + dy, 52, 12, 0, 0, 7); ctx.fill(); ctx.restore();
       const a7 = escalado7('sel-' + id, id === 'david' ? 226 : 244), sy = y + h - 92 + dy + (ele ? -Math.abs(Math.sin((RELOJ - S.elegido.t) * 7)) * 14 : Math.round(Math.sin(RELOJ * 3 + k) * 2));
       if (a7) ctx.drawImage(a7, Math.round(x + w / 2 - a7.width / 2), Math.round(sy - a7.height + 8)); else sprK(ctx, s, x + w / 2, sy, id === 'sarah' || id === 'david' ? 6 : 5.4);   /* M7: los retratos ilustrados */
-      if (ele) { const q = Math.min(1, (RELOJ - S.elegido.t) * 4); ctx.save(); ctx.globalAlpha = q; ctx.translate(x + w / 2, y - 46); ctx.rotate(-.06); habla5(textoDeVoz5('hola-' + id, '¡Hola, ' + nombre + '!')); pildora5(ctx, -115, -28, textoDeVoz5('hola-' + id, '¡Hola, ' + nombre + '!'), { w: 230, h: 56, tam: 30, al: 'center', fondo: NC.MI, c: MK5, sombra: 5 }); ctx.restore(); }
+      if (ele) { const q = Math.min(1, (RELOJ - S.elegido.t) * 4); ctx.save(); ctx.globalAlpha = q; ctx.translate(x + w / 2 + (k === 0 ? 110 : 0), y - 46); ctx.rotate(-.06); habla5(textoDeVoz5('hola-' + id, '¡Hola, ' + nombre + '!')); pildora5(ctx, -115, -28, textoDeVoz5('hola-' + id, '¡Hola, ' + nombre + '!'), { w: 230, h: 56, tam: 30, al: 'center', fondo: NC.MI, c: MK5, sombra: 5 }); ctx.restore(); }
       caja5(ctx, x + 22, y + h - 72 + dy, w - 44, 52, { r: 14, borde: 4, sombra: 0, fondo: MK5 }); titulo5(ctx, nombre, x + w / 2, y + h - 45 + dy, 34, MARCA5.papel); });
     caja5(ctx, 470, 626, 340, 70, { r: 35, borde: 4, sombra: 5, fondo: MARCA5.gris, alpha: .8 });
     ['Nina', 'Josué', 'Noah', 'Samuel', 'Isaac'].forEach((n, k) => { ctx.save(); ctx.globalAlpha = .7; sprK(ctx, PRIMOS[n](), 520 + k * 60, 690, 1.6); ctx.restore(); });
@@ -168,6 +168,7 @@ function crearSelector() {
 const MENU5 = {
   abrir(tipo) {
     const m = document.getElementById('menu'); m.innerHTML = ''; m.className = 'abierto ' + tipo;
+    m.onclick = ev => { if (ev.target === m) MENU5.cerrar(); };   // tocar el fondo cierra
     const caja = document.createElement('div'); caja.className = 'caja'; m.appendChild(caja);
     const boton = (t, fn, cls) => { const b = document.createElement('button'); b.textContent = t; if (cls) b.className = cls; b.onclick = () => { fn(); }; caja.appendChild(b); return b; };
     const h = (t) => { const e = document.createElement('h2'); e.textContent = t; caja.appendChild(e); };
@@ -175,19 +176,21 @@ const MENU5 = {
       h('Pausa');
       boton('Seguir', () => MENU5.cerrar(), 'grande');
       if (!(ESC && ESC.dia)) boton('El mapa del mundo', () => { MENU5.cerrar(); irA(ESCENA_MAPA, { tipo: 'fundido' }); });
-      else boton('Ir a explorar Belén', () => { MENU5.cerrar(); const B = LUGARES5.belen; B.auto = false; B.extraHud = null; B.alEntrar = null; irA(B, { tipo: 'fundido' }); });
+      else boton('Ir a explorar Belén', () => { MENU5.cerrar(); const B = LUGARES5.belen; B.auto = false; B.extraHud = null; B.alEntrar = null; const v = ESC && ESC.volver; irA(B, { tipo: 'fundido', desde: v && v.lugar === B && v.desde || undefined }); });
       if (!(ESC && ESC.dia)) { const d = GUARDA.perfil() && diaHoy5(); if (d && !d.completo) boton('La sesión de hoy', () => { MENU5.cerrar(); empezarDia5(LW5 / 2, LH5 / 2); }); }
       boton('¿Quién toca hoy?', () => { MENU5.cerrar(); irA(ESCENA_SELECTOR, { tipo: 'fundido' }); });
-    } else if (tipo === 'tienda') menuTienda5(caja, boton, h);
-    else if (tipo === 'vestidor') menuVestidor5(caja, boton, h);
-    else if (tipo === 'concierto') menuConcierto5(caja, boton, h);
-    else {
+    } else if (tipo === 'tienda' || tipo === 'vestidor' || tipo === 'concierto') {
+      ({ tienda: menuTienda5, vestidor: menuVestidor5, concierto: menuConcierto5 })[tipo](caja, boton, h);
+      boton('Cerrar', () => MENU5.cerrar(), 'grande');
+    } else {
       panelPapas5(caja, boton, h);
       boton('Cerrar', () => MENU5.cerrar(), 'grande');
     }
   },
+  abierto() { return document.getElementById('menu').classList.contains('abierto'); },
   cerrar() { const m = document.getElementById('menu'); m.className = ''; m.innerHTML = ''; },
 };
+addEventListener('keydown', ev => { if (ev.key === 'Escape' && MENU5.abierto()) { ev.preventDefault(); MENU5.cerrar(); } });
 // ---------- arranque ----------
 let ESCENA_MAPA = null, ESCENA_SELECTOR = null;
 async function arrancar5() {
@@ -210,7 +213,7 @@ async function arrancar5() {
     perfil: id => { GUARDA.d.perfil = id; GUARDA.perfil(); }, ir: (id, o) => irA(id === 'mapa' ? ESCENA_MAPA : id === 'selector' ? ESCENA_SELECTOR : LUGARES5[id], Object.assign({ sinTransicion: true }, o || {})),
     fps: () => FPS5.valor, cuadros: () => FPS5.cuadros.slice(), carga: () => window.__carga,
     jugador: () => ESC && ESC.jugador ? { i: ESC.jugador.fi, j: ESC.jugador.fj, camino: ESC.jugador.camino.length } : null,
-    caminar: (i, j) => ESC && ESC.ir ? ESC.ir([i, j]) : false, revelarTodo: () => ESC && ESC.revelarTodo && ESC.revelarTodo(),
+    caminar: (i, j) => ESC && ESC.ir ? ESC.ir([i, j]) : false, revelarTodo: () => { GUARDA.d.verMundos = true; return ESC && ESC.revelarTodo && ESC.revelarTodo(); },
     dialogo: () => DIALOGO5.abierto,
     // M2: el día y el niño simulado
     nino: (tipo, fuente, o) => SIM5.iniciar(tipo, fuente, o), pararNino: () => { SIM5.activo = false; }, vel: v => { VEL5 = v; }, fecha: f => { FECHA5 = f; },

@@ -472,6 +472,7 @@
       "voz": "dani-maestro",
       "emocion": "calmado",
       "texto": "Esta es SOL sostenido: la negra de al lado.",
+      "texto_pantalla": "Esta es SOL sostenido: la tecla negra de al lado.",
       "cuando": "Tarjeta de nota nueva: SOL sostenido (Los peces en el río).",
       "acompana": "La tecla negra brilla.",
       "dur_obj": 3.5,

@@ -36,7 +36,7 @@ const LUGARES_BELEN5 = [
   ['sala', 'Sala de conciertos', 42, 30, 6, 7, { techo: 'plano', col: 2, columnas: 5, ventanas: 0, puerta: 'doble', fh: 4, letrero: { c: '#ff5a5a', icono: 'notas' } }],
   ['arena', 'Arena del eco', 52, 30, 8, 7, null],
 ];
-const CASAS_BELEN5 = [[10, 17, 4, 5], [3, 41, 5, 5], [9, 41, 4, 5], [18, 41, 5, 5], [24, 41, 5, 5], [35, 41, 5, 5], [41, 41, 6, 5], [3, 26, 5, 4], [9, 26, 4, 4], [52, 26, 4, 4], [57, 26, 4, 4], [56, 4, 0, 0]].filter(c => c[2]);
+const CASAS_BELEN5 = [[10, 17, 4, 5], [3, 41, 5, 5], [9, 41, 4, 5], [18, 41, 5, 5], [24, 41, 5, 5], [35, 41, 5, 5], [41, 41, 6, 5], [3, 26, 5, 4], [9, 26, 4, 4], [48, 5, 4, 4], [31, 5, 4, 4], [56, 4, 0, 0]].filter(c => c[2]);
 function patioSpr5() { return sprEdificio5({ w: 8, h: 6, fh: 2, techo: 'abierto', col: 0, ventanas: 0, puerta: 'reja', extra: (g, W, Hs, Y0, yF) => {   // muro bajo y jardín adentro con un limonero
   g.R(0, Y0, W, yF - Y0, '#c9b48e'); g.R(4, Y0 + 4, W - 8, yF - Y0 - 4, '#7a9a5a'); for (let k = 0; k < 60; k++) g.px(6 + (k * 37) % (W - 12), Y0 + 6 + (k * 13) % (yF - Y0 - 8), k % 3 ? '#8fb06a' : '#5f7f4a');
   g.R(W / 2 - 12, Y0 + 14, 24, 20, '#d8c49a'); g.ellE(W / 2 - 9, Y0 + 2, 18, 16, '#4a8a4a'); g.ellE(W / 2 - 7, Y0 + 3, 14, 12, '#6aa85a'); [[-4, 6], [3, 9], [0, 4]].forEach(([dx, dy]) => g.px(W / 2 + dx, Y0 + dy, '#ffd046'));
@@ -105,7 +105,7 @@ function defBelenArriba5() {
   ['nina1', 'nino1', 'nina2', 'nino2'].forEach((p, k) => npcs.push({ id: 'ronda' + k, nombre: 'Niños en ronda', persona: V[p], i: ronda[k][0], j: ronda[k][1], ruta: ronda.slice(k).concat(ronda.slice(0, k)), vel: 1.6, descanso: .05, pausa: 0, rincon: 'ronda' }));
   props.push({ i: 25, j: 29, spr: sprOlivo5(1), bloquea: true, ocupa: [[26, 29]] });
   // María y José en el pesebre; las ovejas del corral
-  npcs.push({ id: 'maria', nombre: 'María', persona: V.maria, i: 31, j: 31, dir: 'abajo', quieto: true, dialogo: { sarah: ['Y María guardaba todas estas cosas,', 'meditándolas en su corazón.', 'Lucas 2:19'], david: ['¡Shhh!', 'El bebé duerme.'] } });
+  npcs.push({ id: 'maria', nombre: 'María', persona: V.maria, i: 31, j: 31, dir: 'abajo', quieto: true, dialogo: { sarah: ['Pero María guardaba todas estas cosas,', 'meditándolas en su corazón.', 'Lucas 2:19'], david: ['¡Shhh!', 'El bebé duerme.'] } });
   npcs.push({ id: 'jose', nombre: 'José', persona: V.jose, i: 33, j: 31, dir: 'abajo', quieto: true, dialogo: { sarah: ['Esta noche vamos a cantar aquí,', 'todos juntos, en el pesebre.'], david: ['¡A cantar!'] } });
   props.push({ i: 32, j: 30, spr: () => NAC.pesebre(), bloquea: false, dx: -8, orden: 20 });
   props.push({ i: 34, j: 30, spr: sprBurroA5(), bloquea: false, flip: true, orden: 20, dx: -4 });

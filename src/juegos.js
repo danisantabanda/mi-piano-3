@@ -20,11 +20,13 @@ function retoGen5(tipo, nivel = 0, semilla) {
   return { notas, bpm: Math.min(P.bpm + Math.min(12, nivel * 2), 96) };
 }
 // ---------- las paradas libres de los edificios-juego ----------
+// en las paradas libres las notas ya conocidas no estrenan tarjeta «Nota nueva»
+function pasoLibre5(notas, ...a) { try { vistas5(notas.filter(x => x.n && conoce5(x.n))); } catch (e) { } return pasoLectura5(notas, ...a); }
 function definirJuegos5() {
   Object.assign(NOMBRE_PARADA5, { patioL: 'El Patio', coroL: 'El Coro', teatroL: 'El Teatro', tallerL: 'El Taller', ritmo: 'Casa del ritmo', gimnasio: 'Gimnasio de dedos', batalla: 'Arena del eco' });
   Object.assign(COLOR_PARADA5, { patioL: NC.FA, coroL: NC.SOL, teatroL: NC.DO, tallerL: NC.RE, ritmo: NC.DO, gimnasio: NC.RE });
   crearParada5('patioL', () => ({ libre: true, premio: 1, fondo: 'b-patio', pasos: [pasoPatio5(45)] }));
-  crearParada5('coroL', () => { const M = motivos5(); return { libre: true, premio: 2, fondo: 'b-coro', pasos: M.slice(0, 5).map(m => pasoLectura5(m, 'ritmo', { introCanto: 2, corto: true })) }; });
+  crearParada5('coroL', () => { const M = motivos5(); return { libre: true, premio: 2, fondo: 'b-coro', pasos: M.slice(0, 5).map(m => pasoLibre5(m, 'ritmo', { introCanto: 2, corto: true })) }; });
   crearParada5('teatroL', P => Object.assign(teatroDelDia5(P), { libre: true, premio: 2, fondo: 'b-teatro', minimo: 0 }));
   crearParada5('tallerL', () => ({ libre: true, premio: 1, fondo: 'b-taller', pasos: [pasoTaller5(12)] }));
   // Casa del ritmo: pads, compases y figuras; cada nivel un compás más o un poco más de tempo
@@ -32,10 +34,10 @@ function definirJuegos5() {
     return { libre: true, vidas: 3, premio: 2, fondo: 'b-teatro', pasos, alGanar: () => subirNivel5('ritmo', true) }; });
   // Gimnasio de dedos: velocidad sobre lo ya aprendido; el tempo sube cada vuelta (aquí sí puede pasar el de la canción)
   crearParada5('gimnasio', P => { const nv = nivelJuego5('gimnasio'), r = retoGen5('dedos', nv), b0 = Math.min(110, plan5().bpm + nv * 4);
-    return { libre: true, vidas: 3, premio: 2, fondo: 'b-salon', pasos: [0, 1, 2, 3].map(i => pasoLectura5(r.notas, i ? 'tempo' : 'ritmo', { bpm: b0 + i * 6, sinTope: true, titulo: 'Gimnasio · ' + (b0 + i * 6) + ' por minuto' })), alGanar: () => subirNivel5('gimnasio', true) }; });
+    return { libre: true, vidas: 3, premio: 2, fondo: 'b-salon', pasos: [0, 1, 2, 3].map(i => pasoLibre5(r.notas, i ? 'tempo' : 'ritmo', { bpm: b0 + i * 6, sinTope: true, titulo: 'Gimnasio · ' + (b0 + i * 6) + ' por minuto' })), alGanar: () => subirNivel5('gimnasio', true) }; });
   // Arena del eco (antes «batalla con el rival»): motivos que crecen con el nivel; 3 corazones
   crearParada5('batalla', P => { P.ticPos = [100, 300, 4]; const nv = nivelJuego5('arena'), M = [0, 1, 2, 3].map(i => retoGen5('melodia', Math.max(0, nv - 2) + i, (Math.random() * 1e6) | 0).notas.slice(0, 3 + Math.min(5, nv + i)));
-    return { libre: true, vidas: 3, premio: 3, fondo: 'b-conservatorio', pasos: M.map(m => pasoLectura5(m, 'ritmo', { introCanto: 1, voz: 'flauta', corto: true })), alGanar: () => subirNivel5('arena', true),
+    return { libre: true, vidas: 3, premio: 3, fondo: 'b-conservatorio', pasos: M.map(m => pasoLibre5(m, 'ritmo', { introCanto: 1, voz: 'flauta', corto: true })), alGanar: () => subirNivel5('arena', true),
       decor: (P, ctx) => { const x = 1222, y = 596, toca = P.ticCanta > P.t; sombra(ctx, x, y, 30, .3); sprK(ctx, destacado5(sprPastorcito({ toca })), x, y, 4, { flip: true }); } }; });
 }
 // =====================================================================

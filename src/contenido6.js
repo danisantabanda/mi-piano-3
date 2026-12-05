@@ -41,7 +41,7 @@ function secuencia5(d, cuantos = 8, semilla = 1) {
 function invitada5(d) { const K0 = planDia5(d).notas; for (let k = d + 1; k < 20; k++) { const n = planDia5(k).notas.find(pc => !K0.includes(pc)); if (n != null) return NOTA_PC5[n]; } return null; }
 function pasoVisita5(item, modo) { const s = pasoLectura5(item.notas, modo, { compas: item.compas, titulo: modo === 'espera' ? 'Nota de visita: ' + NOMBRE_NOTA5(item.invitada) : '…y ahora con el pulso' }), ini = s.iniciar;
   s.iniciar = P => { if (s.intento === 0) { vistas5(item.notas); TECLADO5.dedos = Object.assign({}, TECLADO5.dedos || {}, DEDO5[item.invitada] ? { [item.invitada]: DEDO5[item.invitada] } : {}); pista5(item.invitada, 3); if (modo === 'espera') avisoOtraVez5(P, '¡Llegó de visita ' + NOMBRE_NOTA5(item.invitada) + '!', 'visita-' + NOMBRE_NOTA5(item.invitada).toLowerCase()); } ini(P); }; return s; }
-const VARIAS5 = [{ id: 'rapido', txt: '¡Otra vez! Un poquito más rápido' }, { id: 'banda', txt: '¡Otra vez! Ahora te acompaña la banda' }, { id: 'octava', txt: '¡Otra vez! Ahora arriba' }, { id: 'suave', txt: '¡Otra vez! Suavecito' }, { id: 'fuerte', txt: '¡Otra vez! Fuerte' }, { id: 'tuEmpiezas', txt: '¡Ahora tú empiezas y Tic responde!' }];
+const VARIAS5 = [{ id: 'rapido', txt: '¡Otra vez! Un poquito más rápido' }, { id: 'banda', txt: '¡Otra vez! Ahora te acompaña la banda' }, { id: 'octava', txt: '¡Otra vez! Ahora arriba' }, { id: 'suave', txt: '¡Otra vez! Suavecito' }, { id: 'fuerte', txt: '¡Otra vez! Fuerte' }];   // (C-02: «tuEmpiezas» quitada: no tenía rama propia);
 // el mismo ítem, cambiando UNA cosa (y anunciándolo)
 function pasoVariado5(item, vi, extra = {}) {
   const V = VARIAS5[vi % VARIAS5.length], o = Object.assign({ compas: item.compas, titulo: extra.titulo }, extra, { var: V }); let notas = item.notas;
@@ -141,7 +141,7 @@ function definirParadas5() {
     if (K.length === 1) { const E = secuencia5(d, 8, 11).filter(q => !q.pregunta && !q.invitada);   // M8: con una nota, cantar MI y eco de ritmos; «¿sube o baja?» llega con la segunda nota
       const eco = i => pasoLectura5((E[i % E.length] || Q[1]).notas, 'ritmo', { introCanto: 2, corto: true, compas: 4 });
       return { pasos: [eco(0), pasoEncontrar5(), pasoOido5('igual'), eco(1), pasoVariado5(Q[1], 2, { corto: true }), eco(2)], repaso: i => [pasoOido5('igual'), eco(3 + i)][i % 2], minimo: 100, decor: (P, ctx) => coroDecor5(P, ctx) }; }
-    return { pasos: [pasoLectura5(Q[1].notas, 'ritmo', { introCanto: 2, corto: true, compas: Q[1].compas }), pasoOido5('sube'), pasoEncontrar5(), pasoOido5('igual'), pasoVariado5(Q[1], 2, { corto: true }), pasoOido5('sube')],
+    return { pasos: [pasoLectura5(Q[0].notas, 'ritmo', { introCanto: 2, corto: true, compas: Q[0].compas }), pasoOido5('sube'), pasoEncontrar5(), pasoOido5('igual'), pasoVariado5(Q[1], 2, { corto: true }), pasoOido5('sube')],
       repaso: i => [pasoOido5('igual'), pasoEncontrar5(), pasoOido5('sube')][i % 3], minimo: 100, decor: (P, ctx) => coroDecor5(P, ctx) }; });
   // SALÓN DE BACH = lo nuevo: Bach presenta, tú lo pruebas (escalera corta), Bach pregunta y tú respondes, variaciones, lectura
   crearParada5('salon', P => { P.ticPos = [100, 300, 4];
@@ -153,7 +153,7 @@ function definirParadas5() {
       pasos.push(pasoLectura5(base.notas, 'escucha', { veces: 1, compas: base.compas }), pasoLectura5(base.notas, 'espera', { compas: base.compas }), pasoLectura5(base.notas, 'tempo', { clave: 'ritmo-dia-' + pl.dia, compas: base.compas }), pasoVariado5(base, 1));
       if (vis) pasos.push(pasoVisita5(vis, 'espera'), pasoVisita5(vis, 'tempo'));
       if (pr) pasos.push(pregunta(pr), pasoLectura5(pr.notas, 'tempo', { compas: pr.compas, titulo: '…y tú respondes' }));
-      pasos.push(pasoVariado5(otra, 5));
+      pasos.push(pasoVariado5(otra, 4));
       return { decor: (P, ctx) => { const x = 1218, y = 592 + Math.sin(RELOJ * 2) * 1.5; sombra(ctx, x, y, 34, .3); dibujarBachParada7(ctx, x, y, 3); }, pasos, minimo: 0 }; }
     pasos.push(pasoLectura5(base.notas, 'escucha', { veces: 1, compas: base.compas }), pasoLectura5(base.notas, 'espera', { compas: base.compas }), pasoLectura5(base.notas, 'tempo', { clave: 'ritmo-dia-' + pl.dia, compas: base.compas }), pasoVariado5(base, 0));
     let vi = 1; Q.slice(1, 6).forEach(q => { if (q.pregunta) { pasos.push(pregunta(q), pasoLectura5(q.notas, 'tempo', { compas: q.compas, titulo: '…y tú respondes' })); }
@@ -167,9 +167,9 @@ function definirParadas5() {
     if (conocidas5().length === 1) {   // M8: días de una sola nota: escuchar toda, el ritmo del primer pedazo en los tambores y tocarlo en MI con la banda
       const k0 = ver[0], pz = V.pedazos[k0], o = { compas: V.compas, bpm: V.bpm, anac: pz.anac || 0, titulo: V.titulo + ' · 1' }, MI = NOTA_PC5[conocidas5()[0]];
       pasos = [todo0, pasoLectura5(pz.notas, 'tempo', Object.assign({ pads: true }, o)), pasoLectura5(pz.notas, 'tempo', Object.assign({ unaTecla: MI, base: true, acordes: pz.ac }, o))];
-      cfg.repaso = null; }
+      cfg.repaso = null; cfg.minimo = 0; }
     const ult = pasos[pasos.length - 1]; if (ult && ult.o && ult.o.base && ult.modo === 'tempo') { const o2 = Object.assign({}, ult.o, { bpm: Math.min(V.bpm + 6, tempoDia5() + 6), sinTope: true, var: VARIAS5[0], titulo: V.titulo + ' · ¡otra vez, más rápido!' }); delete o2.clave; pasos.push(pasoLectura5(ult.notas, 'tempo', o2)); }
-    return Object.assign(cfg, { pasos, minimo: 0, decor: (P, ctx) => teatroDecor5(P, ctx) }); });
+    return Object.assign(cfg, { pasos, minimo: cfg.minimo || 0, decor: (P, ctx) => teatroDecor5(P, ctx) }); });
   // TALLER = inventar
   crearParada5('taller', () => ({ pasos: [pasoTaller5(16)], estrellas: P => P.ganadasTaller || 0, corcheas: P => P.ganadasTaller || 0 }));
 }
