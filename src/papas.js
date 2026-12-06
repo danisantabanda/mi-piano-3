@@ -1,7 +1,7 @@
 // =====================================================================
 //  PANEL DE PAPÁS (el ícono de ajustes): informe semanal, modo Papá, clase del viernes, guías, perfiles, piano y voces, créditos.
 //  El informe: minutos por día, lo dominado, lo que le cuesta y «cómo lo tocó» (se oye otra vez con el piano).
-//  Estilo (M5): marfil, tinta y terracota (como la app devocional: Source Serif 4 + DM Sans, con Crimson y Outfit de respaldo)
+//  Estilo (M5): marfil, tinta y terracota (la marca de la pausa: crema, tinta #2a1a3a, Outfit y Crimson Pro)
 //  con toques neobrutalistas del manual de marca (bordes de tinta y sombras duras). Pantalla completa, cosas grandes.
 //  API que usa el resto del código: PESTANA5, NOMBRE_PERFIL5, semana5, nombreClave5, oirGrab5, panelPapas5,
 //  MEDIR5, medirLatencia5, tapMedir5, terminarMedir5.
@@ -12,17 +12,17 @@ function semana5() { const f = hoy5().split('-').map(Number), h = new Date(f[0],
 function nombreClave5(k) { if (k.includes(' · ')) return k; const [id, pz] = k.split('-'); const V = VILLANCICOS5[id]; if (V) return V.titulo + (pz != null && pz !== '' && !isNaN(+pz) ? ' · pedazo ' + (versionDe5(id).indexOf(+pz) + 1 || (+pz + 1)) : ' (entera)'); return { 'negra-blanca': 'Negra y blanca', 'blanca-negra': 'Blanca y negra' }[k] || k; }
 function oirGrab5(g) { SON5.iniciar(); if (!SON5.listo) return; const K = KitSonido, t0 = K.ahora() + .2; g.notas.forEach(([n, t]) => Snd.piano(n, 80, t0 + Math.max(0, t))); }
 // ---------- estilo del panel (se inyecta una vez; todo queda dentro de #menu.papas) ----------
-const COLORES_NOTA_PAPAS5 = ['#ff5a5a', '#ff9a3c', '#ffd046', '#5fd36a', '#3fc7f0', '#5a7dff', '#b86bff'];
+const COLORES_NOTA_PAPAS5 = Object.values(NC);
 function estiloPapas5() {
   if (document.getElementById('papas5-estilo')) return;
   const s = document.createElement('style'); s.id = 'papas5-estilo';
   s.textContent = `
 #menu.papas{background:rgba(31,30,29,.5)}
-#menu.papas .caja{--bg:#FAF9F5;--sup:#FFFFFF;--ink:#1F1E1D;--mut:#6f6b63;--lin:#E6E3DA;--acc:#C96442;--acc2:#F3D2C1;--ok:#3d7a4f;--okl:#dcefe0;
-  --serif:"Source Serif 4",Crimson,Georgia,serif;--sans:"DM Sans",Outfit,system-ui,sans-serif;
+#menu.papas .caja{--bg:#fffaf4;--sup:#FFFFFF;--ink:#2a1a3a;--mut:#6b5a7d;--lin:#e9e4ee;--acc:#ff5a5a;--acc2:#ffd9d9;--ok:#3d7a4f;--okl:#dcefe0;
+  --serif:"Crimson Pro",Crimson,Georgia,serif;--sans:Outfit,system-ui,sans-serif;
   position:absolute;inset:22px 26px;width:auto;max-width:none;min-width:0;max-height:none;padding:0;gap:0;display:grid;grid-template-columns:262px 1fr;grid-template-rows:96px 1fr;
-  background:var(--bg);border:3px solid var(--ink);outline:none;border-radius:24px;box-shadow:9px 9px 0 var(--ink);color:var(--ink);font-family:var(--sans);overflow:hidden}
-#menu.papas .p5-cab{grid-column:1/-1;display:flex;align-items:center;gap:18px;padding:0 200px 0 28px;border-bottom:3px solid var(--ink);background:var(--sup)}
+  background:var(--bg);border:5px solid var(--ink);outline:none;border-radius:24px;box-shadow:12px 12px 0 var(--ink);color:var(--ink);font-family:var(--sans);overflow:hidden}
+#menu.papas .p5-cab{grid-column:1/-1;display:flex;align-items:center;gap:18px;padding:0 200px 0 28px;border-bottom:5px solid var(--ink);background:var(--sup)}
 #menu.papas .p5-marca{display:grid;grid-template-columns:repeat(4,13px);gap:3px}#menu.papas .p5-marca i{width:13px;height:13px;border-radius:3px;border:2px solid var(--ink);display:block}
 #menu.papas .p5-cab h2{font:600 34px/1 var(--serif);letter-spacing:-.4px;margin:0;text-align:left}
 #menu.papas .p5-quien{margin-left:auto;display:flex;align-items:center;gap:10px;font:600 19px var(--sans);border:2.5px solid var(--ink);border-radius:999px;padding:4px 18px 4px 6px;background:var(--bg);box-shadow:3px 3px 0 var(--ink)}
@@ -30,7 +30,7 @@ function estiloPapas5() {
 #menu.papas .p5-quien .p5-av{width:42px;height:42px;border-radius:50%;background:var(--acc2);border:2px solid var(--ink);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
 #menu.papas .caja>button.grande{position:absolute;top:22px;right:26px;font:700 20px var(--sans);background:var(--acc);color:#fff;border:3px solid var(--ink);border-radius:14px;padding:11px 26px;box-shadow:4px 4px 0 var(--ink)}
 #menu.papas .caja>button.grande:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
-#menu.papas .pest{grid-row:2;flex-direction:column;flex-wrap:nowrap;gap:9px;padding:22px 18px;border-right:3px solid var(--ink);background:var(--bg);overflow:auto}
+#menu.papas .pest{grid-row:2;flex-direction:column;flex-wrap:nowrap;gap:9px;padding:22px 18px;border-right:5px solid var(--ink);background:var(--bg);overflow:auto}
 #menu.papas .pest button{display:flex;align-items:center;gap:14px;text-align:left;font:600 20px var(--sans);color:var(--ink);background:transparent;border:2.5px solid transparent;border-radius:14px;padding:12px 14px;min-height:58px;box-shadow:none}
 #menu.papas .pest button svg{flex:none;width:26px;height:26px}
 #menu.papas .pest button.on{background:var(--acc);color:#fff;border-color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
@@ -74,6 +74,19 @@ function estiloPapas5() {
 #menu.papas .tarj table{border-collapse:collapse;width:100%;font-size:16px}#menu.papas .tarj td{border:0;border-top:2px solid var(--lin);padding:8px 10px;vertical-align:top}
 #menu.papas .tarj h1{font:600 26px var(--serif);margin:0 0 8px}#menu.papas .tarj h2{font:600 21px var(--serif);text-align:left;margin:16px 0 6px}#menu.papas .tarj p{font-size:17px}
 #menu.papas .p5-acciones{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 22px}
+/* pantallas bajas (≤520 px de alto): el panel vive en un lienzo 1280×800 muy reducido; se agranda lo de dentro (--z lo calcula motor.js) para ~13 px y botones ≥40 px efectivos */
+@media (max-height:520px){
+#menu.papas .caja{grid-template-columns:96px 1fr;grid-template-rows:calc(60px*var(--z,1)) 1fr}
+#menu.papas .p5-cab{padding:0 calc(190px*var(--z,1)) 0 20px;zoom:var(--z,1)}#menu.papas .p5-cab{height:60px}#menu.papas .p5-cab h2{font-size:26px;white-space:nowrap}#menu.papas .p5-marca{display:none}#menu.papas .p5-quien{font-size:16px;padding:2px 14px 2px 4px}
+#menu.papas .caja>button.grande{zoom:var(--z,1);top:8px;right:14px;padding:6px 16px;min-height:46px}
+#menu.papas .pest{padding:6px 8px;gap:3px}
+#menu.papas .pest button{justify-content:center;padding:0;min-height:calc(40px / var(--k,.5));gap:0}
+#menu.papas .pest button span{display:none}
+#menu.papas .pest button svg{width:calc(24px*var(--z,1));height:calc(24px*var(--z,1))}
+#menu.papas .info{zoom:var(--z,1);padding:16px 18px 30px}
+#menu.papas .info button,#menu.papas .tarj button{min-height:46px}
+#menu.papas .p5-cifras{grid-template-columns:1fr 1fr}#menu.papas .p5-dos,#menu.papas .p5-perfiles{grid-template-columns:1fr}
+}
 `;
   document.head.appendChild(s);
 }

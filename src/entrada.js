@@ -45,14 +45,3 @@ const Entrada = (function () {
   addEventListener('keyup', e => { const n = MAPA[e.code]; if (n == null) return; E._nota(n, 0, false, e.timeStamp || performance.now(), 'teclado'); });
   return E;
 })();
-
-// =====================================================================
-//  almacén: localStorage envuelto (en una ventana privada, o si falla, queda en memoria)
-// =====================================================================
-const Almacen = (function () {
-  const CLAVE = 'mipiano2.f2', mem = {};
-  function leer() { try { const v = localStorage.getItem(CLAVE); if (v) return JSON.parse(v); } catch (e) { } return mem[CLAVE] ? JSON.parse(mem[CLAVE]) : null; }
-  function escribir(d) { const s = JSON.stringify(d); mem[CLAVE] = s; try { localStorage.setItem(CLAVE, s); } catch (e) { } }
-  function borrar() { delete mem[CLAVE]; try { localStorage.removeItem(CLAVE); } catch (e) { } }
-  return { leer, escribir, borrar };
-})();

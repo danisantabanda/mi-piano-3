@@ -859,7 +859,7 @@
       "rehecha": "M5: pronunciación (Baj / cuá)"
     },
     {
-      "id": "bach-tempo-02",
+      "id": "bach-tempo-02b",
       "grupo": "bach-tempo",
       "cat": "ensena",
       "personaje": "bach",
@@ -872,7 +872,7 @@
       "dur_max": 4,
       "interrumpible": true,
       "bloquea": false,
-      "archivo": "voces/bach-tempo-02.ogg",
+      "archivo": "voces/bach-tempo-02b.ogg",
       "reemplaza": "bach-tempo-01",
       "texto_pantalla": "Ahora con el pulso de Tic: un, dos, tres, cuá.",
       "rehecha": "M5: pronunciación (Baj / cuá)"

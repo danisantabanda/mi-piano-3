@@ -24,21 +24,21 @@ let CONCIERTO5 = { cancion: 'jingle' };
 function definirModos5() {
   // batalla con el rival: eco con la flauta, motivos al azar de lo que ya sabe; 3 corazones
   crearParada5('batalla', P => { P.ticPos = [100, 300, 4]; const M = motivos5(true).sort(() => Math.random() - .5).slice(0, 4);
-    return { libre: true, vidas: 3, premio: 3, fondo: 'b-conservatorio', pasos: M.map(m => pasoLectura5(m, 'ritmo', { introCanto: 1, voz: 'flauta', corto: true })),
+    return { libre: true, vidas: 3, premio: 3, fondo: 'b-conservatorio', pasos: M.map(m => pasoLibre5(m, 'ritmo', { introCanto: 1, voz: 'flauta', corto: true })),
       decor: (P, ctx) => { const x = 1222, y = 596, toca = P.ticCanta > P.t; sombra(ctx, x, y, 30, .3); sprK(ctx, destacado5(sprPastorcito({ toca })), x, y, 4, { flip: true }); } }; });
   // partituras al azar: leer y tocar a primera vista (pentagrama siempre visible); 3 corazones
   crearParada5('partituras', P => { const V = patronesDia5(diaPlan5(), 6, Math.floor(Math.random() * 999)).slice(2, 6);
-    return { libre: true, vidas: 3, premio: 3, fondo: 'b-salon', pasos: V.map((v, i) => pasoLectura5(v, i < 2 ? 'ritmo' : 'tempo', { lectura: 2, titulo: 'Partitura al azar · ' + (i + 1) })) }; });
+    return { libre: true, vidas: 3, premio: 3, fondo: 'b-salon', pasos: V.map((v, i) => pasoLibre5(v, i < 2 ? 'ritmo' : 'tempo', { lectura: 2, titulo: 'Partitura al azar · ' + (i + 1) })) }; });
   // sala de conciertos: la canción que escojas, entera, con la banda y el público
   crearParada5('concierto', P => { const V = VILLANCICOS5[CONCIERTO5.cancion], ver = versionDe5(CONCIERTO5.cancion), notas = [], ac = []; ver.forEach(k => { notas.push(...V.pedazos[k].notas); ac.push(...V.pedazos[k].ac); });
     const MI = NOTA_PC5[conocidas5()[0]], melo = notas.every(x => conoce5(x.n));
-    return { libre: true, premio: 3, fondo: 'n-sala', pasos: [pasoLectura5(notas, 'tempo', { base: true, acordes: ac, compas: V.compas, bpm: V.bpm, anac: V.pedazos[ver[0]].anac || 0, unaTecla: melo ? 0 : MI, titulo: V.titulo + ' · concierto', lectura: 2 })],
+    return { libre: true, premio: 3, fondo: 'n-sala', pasos: [pasoLibre5(notas, 'tempo', { base: true, acordes: ac, compas: V.compas, bpm: V.bpm, anac: V.pedazos[ver[0]].anac || 0, unaTecla: melo ? 0 : MI, titulo: V.titulo + ' · concierto', lectura: 2 })],
       alGanar: () => { aplauso5(); voz5(CONCIERTO5.pesebre ? 'pesebre-bravo' : 'concierto-bravo', { hito: true }); if (CONCIERTO5.pesebre) { const m = m2_(); m.insignias = m.insignias || {}; m.insignias.nochebuena = m.insignias.nochebuena || hoy5(); GUARDA.guardar(); } }, decor: (P, ctx) => CONCIERTO5.pesebre ? publicoPesebre5(ctx, P) : publico5(ctx, P) }; });
   // kiosco: la banda toca el villancico y tú la acompañas con el pulso en la nota del acorde
   crearParada5('kiosco', P => { const id = cancionDelDia5(), V = VILLANCICOS5[id], ver = versionDe5(id).slice(0, 2), mel = [], ac = []; ver.forEach(k => { mel.push(...V.pedazos[k].notas); ac.push(...V.pedazos[k].ac); });
     const RAIZ = { C: 60, F: 65, G: 67, G7: 67, D: 62, Am: 69, Dm: 62, Em: 64, E: 64 }, acomp = [];
     ac.forEach(a => { let n = RAIZ[a] || 60; if (!conoce5(n)) n = NOTA_PC5[conocidas5()[0]]; for (let i = 0; i < V.compas; i++) acomp.push({ n, d: 1 }); });
-    return { libre: true, premio: 2, fondo: 'natal', pasos: [pasoLectura5(acomp, 'tempo', { base: true, acordes: ac, compas: V.compas, bpm: V.bpm, banda: mel, anacBanda: V.pedazos[ver[0]].anac || 0, titulo: 'La banda toca ' + V.titulo + ': tú llevas el pulso' })],
+    return { libre: true, premio: 2, fondo: 'natal', pasos: [pasoLibre5(acomp, 'tempo', { base: true, acordes: ac, compas: V.compas, bpm: V.bpm, banda: mel, anacBanda: V.pedazos[ver[0]].anac || 0, titulo: 'La banda toca ' + V.titulo + ': tú llevas el pulso' })],
       decor: (P, ctx) => { [[1120, 600, () => adulto({ id: 'director', barba: true, ropa: '#fff6e6', saco: '#2a4b9b', pantalon: '#3a3a52' })], [1210, 590, NPC5.musico]].forEach(([x, y, f]) => { sombra(ctx, x, y, 26, .3); sprK(ctx, apagado5(f()), x, y - Math.abs(Math.sin(RELOJ * 4)) * 3, 2.6); }); } }; });
 }
 // el concierto en el pesebre (final de Belén): María, José, el niño, los pastores, la estrella y los vecinos escuchan
@@ -117,7 +117,7 @@ function crearMuseo5() {
   const pos = k => [190 + (k % 3) * 340, 150 + Math.floor(k / 3) * 250];
   S.dibujar = (ctx, dtR) => { const dt = pausado5() ? 0 : dtR; S.t += dt;
     ctx.drawImage(S.fondo, 0, 0); ctx.fillStyle = 'rgba(28,16,48,.35)'; ctx.fillRect(0, 0, LW5, LH5);
-    cinta5(ctx, 'Museo de Belén', 44, 50, 280); botonRedondo5(ctx, LW5 - 50, 48, 'salir');
+    cinta5(ctx, 'Museo', 44, 50, 280); botonRedondo5(ctx, LW5 - 50, 48, 'salir');
     MUSEO5.forEach(([nom, spr], k) => { const [x, y] = pos(k), on = S.sel === k;
       ctx.save(); ctx.shadowColor = on ? 'rgba(255,208,70,.9)' : 'rgba(0,0,0,.4)'; ctx.shadowBlur = on ? 26 : 14; rr(ctx, x, y, 240, 200, 10); ctx.fillStyle = '#d9a930'; ctx.fill(); ctx.restore();
       ctx.save(); rr(ctx, x + 12, y + 12, 216, 176, 6); ctx.fillStyle = lg(ctx, 0, y, 0, y + 200, [[0, '#3a5bb0'], [1, '#1d3672']]); ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#7a4a10'; ctx.stroke(); ctx.restore();
@@ -149,7 +149,7 @@ function menuVestidor5(caja, boton, h) {
 }
 function menuConcierto5(caja, boton, h) {
   h('Sala de conciertos'); const info = document.createElement('div'); info.className = 'info desliza'; caja.appendChild(info);
-  info.innerHTML = '<p>Escoge la canción del concierto (la familia escucha):</p>' + ROTACION5.map(id => '<div class="fila"><button data-s="' + id + '">▶ Tocar</button> ' + VILLANCICOS5[id].titulo + (VILLANCICOS5[id].verificar ? ' <span class="nota">(melodía por confirmar)</span>' : '') + '</div>').join('');
+  info.innerHTML = '<p>Escoge la canción del concierto (la familia escucha):</p>' + ROTACION5.map(id => '<div class="fila"><button data-s="' + id + '">▶ Tocar</button> ' + VILLANCICOS5[id].titulo + (VILLANCICOS5[id].verificar ? '' : '') + '</div>').join('');
   info.querySelectorAll('button[data-s]').forEach(b => b.onclick = () => { CONCIERTO5.cancion = b.dataset.s; CONCIERTO5.pesebre = false; MENU5.cerrar(); abrirModo5('concierto'); });
 }
 // atajos de papá: saltar a cualquier modo; simular el día de la progresión; ver todos los mundos; dueto

@@ -74,16 +74,16 @@ function abrirLugar5(L, o) {
   if (id === 'establo') { if (misionesHechas5() >= 14) return panelLugar5(L, { nombre: 'Concierto en el pesebre', color: '#ffd046', retrato: () => NAC.maria(), lineas: ['¡Nochebuena!', 'Todo Belén vino a escucharte.'], boton: '¡Tocar!', jugar: () => conciertoPesebre5() }); abrirRincon5(L, 'estrella'); return; }
   const ab = abiertoLugar5(id), I = INFO_LUGAR5[id] ? INFO_LUGAR5[id]() : { lineas: [''], jugar: () => { } };
   voz5('lugar-' + id, { forzar: true });
-  panelLugar5(L, Object.assign({ nombre: textoDeVoz5('lugar-' + id, o.nombre).replace(/\.$/, ''), color: COLOR_LUGAR5[id] || '#ffd046' }, I, ab === true ? {} : { bloqueado: true, lineas: [ab], retrato: I.retrato }, I.juego ? { nivel: nivelJuego5(I.juego) } : {}));
+  panelLugar5(L, Object.assign({ nombre: textoDeVoz5('lugar-' + id, o.nombre).replace(/\.$/, '').replace(/^(?:El|La) (?=Salón de Bach|Conservatorio|Kiosco de la banda|Museo|Casa del ritmo)/, ''), color: COLOR_LUGAR5[id] || '#ffd046' }, I, ab === true ? {} : { bloqueado: true, lineas: [ab], retrato: I.retrato }, I.juego ? { nivel: nivelJuego5(I.juego) } : {}));
 }
-function empezarMision5() { const m = m2_(); SESION5.t0 = null; SESION5.tFin = null; SESION5.log = []; const d = diaHoy5(); const sig = siguienteParada5(); if (!sig) { d.paradas = {}; d.completo = false; } SON5.iniciar(); paseo5(null, siguienteParada5() || 'patio', { sinRecorrido: true }); }
+function empezarMision5() { const m = m2_(); SESION5.t0 = null; SESION5.tFin = null; SESION5.log = []; const d = diaHoy5(); const sig = siguienteParada5(); if (!sig) { d.paradas = {}; d.completo = false; } SON5.iniciar(); paseo5(null, siguienteParada5() || 'patio'); }
 function conciertoPesebre5() { CONCIERTO5.cancion = 'noche'; CONCIERTO5.pesebre = true; abrirModo5('concierto'); }
 // la canción de la semana (Teatro): una por bloque de misiones
 function cancionSemana5() { return planDia5(diaPlan5()).cancion; }
 // =====================================================================
 //  Belén: burbujas, lugares, rincones, despertares, notas doradas escondidas
 // =====================================================================
-const NOTAS_DORADAS5 = [[2, 13, 'bel-d1'], [61, 13, 'bel-d2'], [8, 29, 'bel-d3'], [60, 28, 'bel-d4'], [28, 45, 'bel-d5'], [45, 2, 'bel-d6']];
+const NOTAS_DORADAS5 = [[2, 13, 'bel-d1'], [61, 13, 'bel-d2'], [8, 29, 'bel-d3'], [60, 28, 'bel-d4'], [31, 44, 'bel-d5'], [45, 2, 'bel-d6']];
 function iniciarBelenArriba5() {
   const B = LUGARES5.belen; if (!B || !B.arriba) return;
   B.objetos.forEach(o => { if (o.lugar) o.accion = (L, ob) => abrirLugar5(L, ob); });
@@ -119,7 +119,7 @@ function iniciarBelenArriba5() {
 function visitasPesebre5(L) {
   const n = misionesHechas5(); const quiere = []; DESPIERTA5.slice(0, n + 1).forEach(d => { if (d.visita) quiere.push(d.visita); });
   const ya = id => L.npcs.some(x => x.id === id);
-  if (quiere.includes('pastores') && !ya('pastorV1')) { L.npcs.push({ id: 'pastorV1', nombre: 'Pastor', persona: Object.assign({}, VECINOS5.pastor, { id: 'vPastorB', velo: '#c8b680', ropa: '#6a5a3a' }), i: 28, j: 32, dir: 'der', x: 28 * TA + 8, y: 33 * TA, espera: 3, k: 0, f: 0, mira: ['der', 'abajo'], dialogo: { sarah: ['¡Vamos a Belén!', 'Veamos esto que ha sucedido.', 'Lucas 2:15'], david: ['¡Vamos a Belén!'] } }); }
+  if (quiere.includes('pastores') && !ya('pastorV1')) { L.npcs.push({ id: 'pastorV1', nombre: 'Pastor', persona: Object.assign({}, VECINOS5.pastor, { id: 'vPastorB', velo: '#c8b680', ropa: '#6a5a3a' }), i: 28, j: 32, dir: 'der', x: 28 * TA + 8, y: 33 * TA, espera: 3, k: 0, f: 0, mira: ['der', 'abajo'], dialogo: { sarah: ['Pasemos, pues, hasta Belén,', 'y veamos esto que ha sucedido.', 'Lucas 2:15'], david: ['¡Vamos a Belén!'] } }); }
   if (quiere.includes('angel') && !ya('angel')) { L.npcs.push({ id: 'angel', nombre: 'Ángel', persona: { id: 'vAngel', adulto: true, pelo: '#ffe9a8', peinado: 'largo', ropa: '#fffaf0', ropa2: '#e2d8f0', ropa3: '#ffffff', larga: true, falda: true, piel: '#f2c4a0', capa: '#ffe08a', capa2: '#e6c060' }, i: 36, j: 28, dir: 'abajo', x: 36 * TA + 8, y: 29 * TA, espera: 3, k: 0, f: 0, dialogo: { sarah: ['¡Gloria a Dios en las alturas,', 'y en la tierra paz,', 'buena voluntad para con los hombres!', 'Lucas 2:14'], david: ['¡Gloria a Dios!'] } }); }
-  if (quiere.includes('reyes') && !ya('sabio')) { L.npcs.push({ id: 'sabio', nombre: 'Un sabio', persona: { id: 'vSabio', adulto: true, barba: '#e2d8ca', sombrero: '#d9a930', ropa: '#7a3fc8', ropa2: '#55288f', larga: true, piel: '#a8704a', zapato: '#3a2418', capa: '#c23345', capa2: '#9a2a1a' }, i: 38, j: 31, dir: 'izq', x: 38 * TA + 8, y: 32 * TA, espera: 3, k: 0, f: 0, dialogo: { sarah: ['Hemos visto su estrella en el oriente,', 'y venimos a adorarle.', 'Mateo 2:2'], david: ['¡La estrella!'] } }); }
+  if (quiere.includes('reyes') && !ya('sabio')) { L.npcs.push({ id: 'sabio', nombre: 'Un sabio', persona: { id: 'vSabio', adulto: true, barba: '#e2d8ca', sombrero: '#d9a930', ropa: '#7a3fc8', ropa2: '#55288f', larga: true, piel: '#a8704a', zapato: '#3a2418', capa: '#c23345', capa2: '#9a2a1a' }, i: 38, j: 31, dir: 'izq', x: 38 * TA + 8, y: 32 * TA, espera: 3, k: 0, f: 0, dialogo: { sarah: ['Porque su estrella hemos visto en el oriente,', 'y venimos a adorarle.', 'Mateo 2:2'], david: ['¡La estrella!'] } }); }
 }

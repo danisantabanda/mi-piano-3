@@ -12,6 +12,7 @@ function ajustar5() {
   lienzo5.style.width = innerWidth + 'px'; lienzo5.style.height = innerHeight + 'px';
   ESCALA5 = Math.min(lienzo5.width / LW5, lienzo5.height / LH5); OFX5 = (lienzo5.width - LW5 * ESCALA5) / 2; OFY5 = (lienzo5.height - LH5 * ESCALA5) / 2;
   const ui = document.getElementById('ui'); const k = ESCALA5 / DPR5; ui.style.transform = 'translate(' + (OFX5 / DPR5) + 'px,' + (OFY5 / DPR5) + 'px) scale(' + k + ')';
+  ui.style.setProperty('--k', k.toFixed(3)); ui.style.setProperty('--z', Math.min(1.9, Math.max(1, .85 / k)).toFixed(3));   // los paneles de DOM se agrandan en pantallas chicas (papas.js)
 }
 addEventListener('resize', ajustar5);
 // ---------- guardado (por perfil) ----------

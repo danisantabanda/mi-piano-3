@@ -2,6 +2,7 @@
 (function () {
   var DEF = null;
   var css = '#mp-inst{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:50;font:700 18px Outfit,system-ui,sans-serif;color:#2a1a3a;background:#ffd046;border:3px solid #2a1a3a;border-radius:14px;box-shadow:4px 4px 0 #2a1a3a;padding:10px 16px;cursor:pointer}'
+    + '@media (max-height:500px){#mp-inst{font-size:13px;padding:5px 10px;border-width:2px;border-radius:10px;box-shadow:3px 3px 0 #2a1a3a;left:max(8px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom))}}'
     + '#mp-inst:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #2a1a3a}'
     + '#mp-inst-m{position:fixed;inset:0;z-index:60;background:rgba(28,16,48,.6);display:flex;align-items:center;justify-content:center;padding:16px}'
     + '#mp-inst-m div{max-width:460px;background:#fffaf0;color:#2a1a3a;border:3px solid #2a1a3a;border-radius:18px;box-shadow:6px 6px 0 #2a1a3a;padding:22px;font:500 17px/1.5 Outfit,system-ui,sans-serif}'
@@ -16,7 +17,7 @@
     if (/Android/i.test(navigator.userAgent)) return 'Toca el menú <b>⋮</b> de Chrome (arriba a la derecha) y luego <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.';
     return 'En Chrome o Edge, toca el ícono de instalar en la barra de dirección, o el menú <b>⋮</b> → <b>Instalar Mi Piano</b>.';
   }
-  function pintar() { var sel = !!(window.__mp3 && window.__mp3.escena && window.__mp3.escena() === 'selector'); b.hidden = esStandalone() || !sel; }
+  function pintar() { var sel = !!(window.__mp3 && window.__mp3.escena && window.__mp3.escena() === 'selector'); var menu = document.getElementById('menu'); b.hidden = esStandalone() || !sel || !!(menu && menu.classList.contains('abierto')); }
   b.addEventListener('click', function (e) {
     e.stopPropagation();
     if (DEF) { DEF.prompt(); DEF.userChoice.finally(function () { DEF = null; pintar(); }); return; }
@@ -26,5 +27,5 @@
   });
   addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); DEF = e; pintar(); });
   addEventListener('appinstalled', function () { DEF = null; pintar(); });
-  setInterval(pintar, 700);
+  setInterval(pintar, 250);
 })();
