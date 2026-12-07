@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi Piano · Lo hermoso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Alegreya+SC:wght@700;800&family=Andika:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Music&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --perg:#f6ecd6; --papel:#fffdf7; --tinta:#1b1626; --ultra:#2741a8; --berm:#e0472b;
+  --oro:#e8b33c; --oro2:#f6d77a; --noche:#17153a; --noche2:#211e4f; --musgo:#3f8f5a;
+  --laton:#c9963a; --tierra:#9a6236; --sepia:#7a4d22;
+  --do:#ff5a5a; --re:#ff9a3c; --mi:#ffd046; --fa:#5fd36a; --sol:#3fc7f0; --la:#5a7dff; --si:#b86bff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#efe7d6;color:var(--tinta);font:400 17px/1.55 Andika, system-ui, sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+.envoltura{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:Alegreya, Georgia, serif;margin:0}
+
+/* ---------- portada ---------- */
+.portada{background:radial-gradient(120% 90% at 50% 0%, #fbf4e2 0%, #f3e4c3 60%, #e9d4a8 100%);border-bottom:3px solid var(--tinta);padding:56px 0 44px;position:relative;overflow:hidden}
+.portada::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .25 0 0 0 .35 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
+.portada .envoltura{position:relative;z-index:1;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.cap-portada{width:132px;height:132px;display:grid;place-items:center;background:var(--ultra);border:3px solid var(--tinta);box-shadow:inset 0 0 0 6px var(--ultra), inset 0 0 0 9px var(--oro), 5px 5px 0 var(--tinta);border-radius:12px;font:800 98px/1 "Alegreya SC", serif;color:var(--oro2);text-shadow:0 2px 0 #8a5a12;background-image:radial-gradient(circle at 20% 20%, rgba(246,215,122,.35) 0 2px, transparent 3px),radial-gradient(circle at 70% 75%, rgba(246,215,122,.35) 0 2px, transparent 3px);background-size:22px 22px}
+.kicker{font:700 15px/1.2 "Alegreya SC", serif;letter-spacing:.12em;color:var(--sepia);text-transform:uppercase}
+.portada h1{font-size:clamp(38px,6vw,64px);line-height:1;font-weight:800;margin:6px 0 14px}
+.portada h1 em{font-style:italic;font-weight:700;color:var(--ultra)}
+.cuatro{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.cuatro li{font-size:clamp(17px,1.9vw,20px);line-height:1.4}
+.cuatro b{font-family:Alegreya, serif;font-weight:800}
+.cuatro .idea{font-family:Alegreya, serif;font-style:italic;font-size:clamp(21px,2.4vw,26px);color:var(--tinta)}
+.cuatro .ley::before{content:"";display:inline-block;width:.55em;height:.55em;margin-right:.5em;border-radius:50%;background:var(--berm);box-shadow:0 0 0 2px var(--tinta);vertical-align:.05em}
+.cuatro .ley.dos::before{background:var(--oro)}
+
+.indice{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}
+.indice a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tinta);background:var(--papel);border:3px solid var(--tinta);border-radius:12px;box-shadow:4px 4px 0 var(--tinta);padding:8px 14px 8px 8px;font:700 17px/1.1 Alegreya, serif;transition:transform .15s}
+.indice a:hover{transform:translate(-1px,-1px)}
+.indice a .l{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;border:2px solid var(--tinta);font:800 20px/1 "Alegreya SC", serif}
+.indice a.rec{background:linear-gradient(#fff6d6,#f6d77a);}
+.indice a .estrella{font-size:14px;color:#8a5a12;font-family:Andika}
+
+/* ---------- secciones de dirección ---------- */
+.dir{padding:56px 0 64px;border-bottom:3px solid var(--tinta);position:relative}
+.dir.a{background:#f6ecd6}
+.dir.b{background:linear-gradient(180deg,#1a1840,#17153a);color:#f6ecd6}
+.dir.c{background:#fffdf7}
+.dir-cab{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 22px;margin-bottom:26px}
+.letra{width:64px;height:64px;display:grid;place-items:center;border:3px solid currentColor;border-radius:14px;font:800 38px/1 "Alegreya SC", serif}
+.dir.a .letra{background:var(--ultra);color:var(--oro2);border-color:var(--tinta);box-shadow:4px 4px 0 var(--tinta)}
+.dir.b .letra{font-family:"Pixelify Sans", monospace;background:var(--noche2);color:var(--oro);border-radius:0;box-shadow:0 0 0 3px #0b0a1f, 4px 4px 0 3px #0b0a1f}
+.dir.c .letra{font-family:"Cormorant Garamond", serif;font-style:italic;font-weight:600;border-width:1px;border-radius:50%;color:var(--ultra);box-shadow:0 0 0 4px #fffdf7, 0 0 0 5px #2b2a33}
+.dir-cab h2{font-size:clamp(30px,4.2vw,46px);line-height:1.02;font-weight:800}
+.dir.b .dir-cab h2{font-family:"Pixelify Sans", monospace;font-weight:700;letter-spacing:.01em}
+.dir.c .dir-cab h2{font-family:"Cormorant Garamond", serif;font-weight:600;font-style:italic;font-size:clamp(34px,4.8vw,54px)}
+.dir-cab .lema{font-size:18px;opacity:.85;flex-basis:100%;margin-top:-6px}
+.sello-rec{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(#fff3c4,#e8b33c);color:var(--tinta);border:3px solid var(--tinta);border-radius:999px;padding:5px 14px 5px 8px;font:800 16px/1 Alegreya, serif;box-shadow:3px 3px 0 var(--tinta);align-self:center}
+.sello-rec i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%, #fff6cf, #e8b33c 55%, #a8741a);border:2px solid var(--tinta)}
+.dir.a.recomendada{box-shadow:inset 0 0 0 10px #e8b33c, inset 0 0 0 13px var(--tinta)}
+
+.dir-cuerpo{display:grid;grid-template-columns:290px 1fr;gap:34px;align-items:start}
+.ficha{position:sticky;top:18px;display:grid;gap:22px}
+.ficha h4{margin:0 0 8px;font:700 14px/1.2 "Alegreya SC", serif;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.dir.b .ficha h4{font-family:"Pixelify Sans", monospace;letter-spacing:.06em}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chip{border-radius:10px;overflow:hidden;border:2px solid var(--tinta);background:#fff;color:var(--tinta)}
+.chip span{display:block;height:44px}
+.chip small{display:block;font-size:13px;line-height:1.2;padding:5px 6px 6px;font-family:Andika}
+.chip small b{display:block;font-weight:700}
+.dir.b .chip{border-radius:0;border-color:#0b0a1f;box-shadow:3px 3px 0 #0b0a1f}
+.dir.c .chip{border-width:1px;border-color:#c9c3b5;border-radius:4px}
+.tipos{display:grid;gap:8px}
+.tipo{background:rgba(255,255,255,.55);border:2px solid var(--tinta);border-radius:10px;padding:8px 12px}
+.dir.b .tipo{background:rgba(11,10,31,.45);border-color:#3a3670;border-radius:0}
+.dir.c .tipo{border-width:1px;border-color:#d9d3c4;border-radius:4px;background:#fff}
+.tipo .m{font-size:26px;line-height:1.15}
+.tipo small{display:block;font-size:13px;opacity:.75}
+.porque{font-size:17px;line-height:1.5;margin:0}
+.porque b{font-family:Alegreya, serif}
+.dir.b .porque b{font-family:"Pixelify Sans", monospace;font-weight:500}
+
+.pantallas{display:grid;gap:30px}
+.pant figcaption{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;font:700 19px/1.2 Alegreya, serif}
+.pant figcaption .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid currentColor;font-size:15px}
+.pant figcaption small{font:400 15px/1.3 Andika, sans-serif;opacity:.75}
+.dir.b .pant figcaption{font-family:"Pixelify Sans", monospace;font-weight:500}
+.dir.c .pant figcaption{font-family:"Cormorant Garamond", serif;font-weight:600;font-size:22px}
+figure{margin:0}
+/* el marco de la tablet */
+.tablet{background:#0f0e14;border-radius:22px;padding:12px;box-shadow:0 18px 40px -18px rgba(20,14,6,.55), 0 0 0 1px rgba(0,0,0,.4)}
+.dir.b .tablet{box-shadow:0 18px 50px -14px rgba(0,0,0,.8), 0 0 0 1px #2f2b5e}
+
+/* =====================================================
+   LA PANTALLA (16:10, todo en cqw)
+   ===================================================== */
+.scr{position:relative;aspect-ratio:16/10;container-type:inline-size;overflow:hidden;border-radius:10px;isolation:isolate}
+.scr *{box-sizing:border-box}
+.scr .fondo{position:absolute;inset:0;z-index:-1}
+.scr img{position:absolute;max-width:none}
+.t13{font-size:max(13px,1.8cqw)}
+/* tira de 7 puntos */
+.tira{position:absolute;top:2.6cqw;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:1.1cqw;z-index:5;white-space:nowrap}
+.tira i{display:block;width:1.35cqw;height:1.35cqw;border-radius:50%}
+.tira .tl{margin-left:.8cqw;font-size:max(13px,1.75cqw);line-height:1}
+
+/* ---------- pantalla 1 ---------- */
+.s1 .izq{position:absolute;left:7cqw;top:11cqw;width:44cqw}
+.capfila{display:flex;align-items:flex-end;gap:.6cqw}
+.capital{display:inline-grid;place-items:center;flex:none}
+.s1 .capital{width:14cqw;height:14cqw;font-size:11cqw;line-height:1}
+.s1 .nom{font-size:9.5cqw;line-height:.82;font-weight:800}
+.s1 .sub{margin-top:1.6cqw;font-size:max(13px,2.3cqw)}
+.s1 .dice{margin:3.2cqw 0 0;font-size:max(14px,4.1cqw);line-height:1.2}
+.s1 .pista{position:absolute;left:7cqw;bottom:4.2cqw;display:flex;align-items:center;gap:1cqw;font-size:max(13px,1.8cqw)}
+.tk{display:inline-block;width:2.2cqw;height:3.2cqw;border-radius:0 0 .4cqw .4cqw;flex:none}
+.s1 .der{position:absolute;right:5cqw;top:7cqw;bottom:3.6cqw;width:36cqw}
+.s1 .marco{position:absolute;left:3cqw;right:5cqw;top:0;bottom:6cqw}
+.s1 .bach{height:44cqw;left:50%;bottom:0;transform:translateX(-50%)}
+.s1 .tic{height:12.5cqw;right:-3cqw;bottom:0}
+
+/* ---------- pantalla 2 ---------- */
+.s2 .frase{position:absolute;left:7cqw;top:9.5cqw;font-size:6.6cqw;line-height:1;font-weight:800;display:flex;align-items:flex-end;gap:.3cqw}
+.s2 .frase .capital{width:8cqw;height:8cqw;font-size:6.4cqw}
+.s2 .sub{position:absolute;left:7cqw;top:19.6cqw;font-size:max(13px,2.7cqw)}
+.s2 .pulso{position:absolute;right:6cqw;top:6.5cqw;display:flex;align-items:flex-end;gap:2cqw}
+.s2 .pulso .tic{position:relative;height:15cqw;transform-origin:50% 100%;animation:tictac 1s ease-in-out infinite alternate}
+.s2 .beats{display:flex;gap:1.3cqw;padding-bottom:.6cqw}
+.s2 .beats span{display:grid;justify-items:center;gap:.6cqw;font-size:max(13px,2cqw);line-height:1}
+.s2 .beats em{font-style:inherit}
+.s2 .beats span::before{content:"";display:block;width:3.4cqw;height:3.4cqw;border-radius:50%;animation:golpe 4s steps(1) infinite}
+.s2 .beats span:nth-child(2)::before{animation-delay:1s}
+.s2 .beats span:nth-child(3)::before{animation-delay:2s}
+.s2 .beats span:nth-child(4)::before{animation-delay:3s}
+.s2 .teclado{position:absolute;left:8cqw;right:8cqw;bottom:3.4cqw}
+.s2 .teclado svg{display:block;width:100%;height:auto;overflow:visible}
+@keyframes tictac{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+
+/* ---------- pantalla 3 ---------- */
+.s3 .cab{position:absolute;left:6cqw;top:8.4cqw}
+.s3 .obra{font-size:max(13px,2cqw);letter-spacing:.04em}
+.s3 .frase{margin-top:.8cqw;font-size:5.6cqw;line-height:1;font-weight:800}
+.s3 .frase b{display:inline-grid;place-items:center;min-width:8.6cqw;padding:.5cqw 1.2cqw;margin-left:.6cqw;border-radius:2cqw;background:var(--do);color:#fff;font-family:Andika, sans-serif;font-weight:700;font-size:4.2cqw;vertical-align:.3cqw}
+.s3 .pauta{position:absolute;left:3cqw;top:22.5cqw;width:67cqw}
+.s3 .pauta svg{display:block;width:100%;height:auto;overflow:visible}
+.s3 .duo{position:absolute;left:6cqw;bottom:4cqw;display:flex;gap:2.6cqw;align-items:center;font-size:max(13px,1.9cqw)}
+.s3 .duo i{display:inline-block;width:2cqw;height:2cqw;border-radius:.4cqw;margin-right:.7cqw;vertical-align:-.25cqw}
+.s3 .bach{height:46cqw;right:1cqw;bottom:-1cqw}
+.s3 .tic{height:8.6cqw;right:24cqw;bottom:2cqw}
+.cabezal{animation:cabezal 9.6s linear infinite}
+@keyframes cabezal{from{transform:translateX(0)}to{transform:translateX(624px)}}
+@keyframes golpe{0%{opacity:1}25%{opacity:.22}100%{opacity:.22}}
+
+/* ================= A · MANUSCRITO ILUMINADO ================= */
+.a .scr{color:var(--tinta);font-family:Andika, sans-serif}
+.a .scr .fondo{background:radial-gradient(120% 100% at 50% 45%, #fbf3df 0%, #f4e6c6 55%, #e4cc9b 100%)}
+.a .scr .fondo::after{content:"";position:absolute;inset:0;opacity:.45;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .25 0 0 0 .32 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>")}
+.a .scr::before{content:"";position:absolute;inset:1.3cqw;border:.32cqw solid #b8862b;outline:.12cqw solid #b8862b;outline-offset:.45cqw;border-radius:.6cqw;pointer-events:none;z-index:4}
+.a .s1 .fondo::before{content:"";position:absolute;top:0;bottom:0;left:56%;width:6cqw;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(122,77,34,.18) 45%,rgba(60,35,10,.32) 50%,rgba(122,77,34,.12) 56%,transparent)}
+.a .tira i{border:.22cqw solid var(--tinta);background:transparent}
+.a .tira i.hecho{background:var(--tinta)}
+.a .tira i.ahora{background:var(--berm);box-shadow:0 0 0 .3cqw var(--oro2), 0 0 0 .5cqw var(--tinta);width:1.7cqw;height:1.7cqw}
+.a .tira .tl{font-family:"Alegreya SC", serif;font-weight:700;color:var(--sepia)}
+.a .capital{font-family:"Alegreya SC", serif;font-weight:800;color:#f6d77a;background:var(--ultra);border:.3cqw solid var(--tinta);border-radius:.8cqw;box-shadow:inset 0 0 0 .5cqw var(--ultra), inset 0 0 0 .8cqw var(--oro), .5cqw .5cqw 0 rgba(27,22,38,.85);background-image:radial-gradient(circle at 50% 50%, rgba(246,215,122,.42) 0 .25cqw, transparent .32cqw),linear-gradient(135deg,#2d4ac0,#1e3290);background-size:2.2cqw 2.2cqw,100% 100%;text-shadow:0 .25cqw 0 #8a5a12, 0 0 1.4cqw rgba(246,215,122,.5)}
+.a .s1 .nom,.a .s2 .frase,.a .s3 .frase{font-family:Alegreya, serif}
+.a .s1 .sub{font-family:Alegreya, serif;font-style:italic;color:var(--sepia)}
+.a .s1 .dice::first-letter{color:var(--berm)}
+.a .marco{border-radius:16cqw 16cqw .8cqw .8cqw;background:radial-gradient(circle, rgba(246,215,122,.55) 0 .22cqw, transparent .3cqw) 0 0/2.6cqw 2.6cqw, radial-gradient(120% 80% at 50% 100%, #3d5ad0, #22398f 70%, #182a6e);box-shadow:0 0 0 .55cqw var(--oro), 0 0 0 .8cqw #8a5a12, .6cqw .6cqw 0 .8cqw rgba(27,22,38,.18)}
+.a .marco::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(transparent,#5a7a3a 70%);border-radius:0 0 .8cqw .8cqw;opacity:.55}
+.a .s1 .bach{z-index:2;bottom:6.6cqw;height:40cqw;filter:drop-shadow(0 .5cqw .6cqw rgba(27,22,38,.35))}
+.a .s1 .tic{z-index:3;filter:drop-shadow(0 .4cqw .4cqw rgba(27,22,38,.3))}
+.a .s1 .pista{color:var(--sepia)}
+.a .tk{background:#fffdf7;border:.22cqw solid var(--tinta);box-shadow:inset 0 -.6cqw 0 var(--oro2)}
+.a .s2 .sub{font-family:Alegreya, serif;font-style:italic;color:var(--sepia)}
+.a .s2 .beats span{font-family:Alegreya, serif;font-style:italic;color:var(--sepia)}
+.a .s2 .beats span::before{background:radial-gradient(circle at 35% 30%, #fff6cf, #e8b33c 55%, #9a6a16);border:.22cqw solid var(--tinta)}
+.a .s2 .pulso .tic{filter:drop-shadow(0 .4cqw .4cqw rgba(27,22,38,.3))}
+.a .s3 .obra{font-family:"Alegreya SC", serif;font-weight:700;color:var(--sepia)}
+.a .s3 .duo{color:var(--sepia)}
+.a .s3 .bach{filter:drop-shadow(0 .5cqw .6cqw rgba(27,22,38,.35))}
+.a .s3 .fondo::before{content:"";position:absolute;right:-6cqw;bottom:-10cqw;width:44cqw;height:44cqw;border-radius:50%;background:radial-gradient(circle, rgba(246,215,122,.7), rgba(246,215,122,0) 68%)}
+
+/* ================= B · PIXEL HD-2D ================= */
+.b .scr{color:#f6ecd6;font-family:Andika, sans-serif;border-radius:6px}
+.b .scr .fondo{background:#120f26 url(img/b-sala.jpg) center 60%/cover no-repeat}
+.b .scr .fondo::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 75% at 72% 62%, rgba(255,190,100,.32), rgba(255,170,80,0) 60%),linear-gradient(180deg, rgba(18,15,40,.72) 0%, rgba(18,15,40,.35) 45%, rgba(10,8,22,.75) 100%),radial-gradient(130% 100% at 50% 50%, transparent 55%, rgba(5,4,14,.7))}
+.b .tira{gap:1.2cqw}
+.b .tira i{border-radius:0;width:1.4cqw;height:1.4cqw;background:#3a3670;box-shadow:0 0 0 .25cqw #0b0a1f}
+.b .tira i.hecho{background:#f6ecd6}
+.b .tira i.ahora{background:var(--oro);box-shadow:0 0 0 .25cqw #0b0a1f, 0 0 1.6cqw .3cqw rgba(232,179,60,.75);width:1.8cqw;height:1.8cqw}
+.b .tira .tl{font-family:"Pixelify Sans", monospace;font-weight:500;color:var(--oro2)}
+.b .panel{background:rgba(23,21,58,.86);box-shadow:0 0 0 .35cqw #0b0a1f, inset 0 0 0 .35cqw #c9963a, inset 0 0 0 .6cqw #0b0a1f, .7cqw .7cqw 0 .35cqw rgba(5,4,14,.6);backdrop-filter:blur(2px)}
+.b .s1 .izq{left:5.5cqw;top:10cqw;width:47cqw;padding:3cqw 3.2cqw 3.4cqw}
+.b .capital{font-family:"Pixelify Sans", monospace;font-weight:700;color:var(--oro);background:#0b0a1f;box-shadow:0 0 0 .35cqw var(--laton), inset 0 -.8cqw 0 #211e4f;text-shadow:.35cqw .35cqw 0 #7a4d22, 0 0 1.6cqw rgba(246,215,122,.55)}
+.b .s1 .capital{font-size:10cqw;width:12.5cqw;height:12.5cqw}
+.b .s1 .nom{font-family:"Pixelify Sans", monospace;font-weight:700;font-size:8.6cqw;line-height:.85;color:#fff5dc;text-shadow:.35cqw .35cqw 0 #0b0a1f}
+.b .s1 .sub{font-family:"Pixelify Sans", monospace;font-weight:500;color:var(--oro2)}
+.b .s1 .dice{font-size:max(14px,3.7cqw);color:#fff5dc}
+.b .s1 .pista{left:6cqw;color:#f6ecd6;text-shadow:0 .2cqw 0 #000}
+.b .tk{background:#f6ecd6;box-shadow:0 0 0 .25cqw #0b0a1f, inset 0 -.6cqw 0 var(--oro);border-radius:0}
+.b .s1 .der{right:4cqw}
+.b .s1 .marco::before{content:"";position:absolute;left:12%;right:6%;bottom:-.8cqw;height:3.4cqw;border-radius:50%;background:radial-gradient(closest-side, rgba(0,0,0,.6), transparent)}
+.b .s1 .marco::after{content:"";position:absolute;left:-10%;right:-20%;top:-10%;bottom:-6%;background:radial-gradient(closest-side, rgba(255,200,110,.38), transparent);z-index:-1}
+.b .s1 .bach{height:42cqw;filter:drop-shadow(0 0 .8cqw rgba(255,190,90,.45)) drop-shadow(.4cqw .4cqw 0 rgba(5,4,14,.4))}
+.b .s1 .tic{height:9.5cqw;right:-3cqw;bottom:25cqw;filter:drop-shadow(0 0 1cqw rgba(255,190,90,.5))}
+.b .s2 .fondo::after{background:linear-gradient(180deg, rgba(18,15,40,.82), rgba(18,15,40,.7) 45%, rgba(10,8,22,.9)),radial-gradient(70% 55% at 50% 82%, rgba(255,90,90,.28), transparent 70%)}
+.b .s2 .frase{font-size:5.4cqw;font-family:"Pixelify Sans", monospace;font-weight:700;color:#fff5dc;text-shadow:.4cqw .4cqw 0 #0b0a1f}
+.b .s2 .frase .capital{font-size:6.6cqw}
+.b .s2 .sub{color:var(--oro2);font-family:"Pixelify Sans", monospace;font-weight:500}
+.b .s2 .beats span{font-family:"Pixelify Sans", monospace;color:var(--oro2)}
+.b .s2 .beats span::before{border-radius:0;background:var(--oro);box-shadow:0 0 0 .3cqw #0b0a1f, 0 0 1.4cqw rgba(232,179,60,.8)}
+.b .s2 .pulso .tic{filter:drop-shadow(0 0 1.2cqw rgba(255,190,90,.55))}
+.b .s3 .fondo::before{content:"";position:absolute;left:0;right:0;top:0;height:46%;background:linear-gradient(#f8efd8,#efe0bd);box-shadow:0 .5cqw 0 #0b0a1f, 0 1.2cqw 2cqw rgba(0,0,0,.5);z-index:1}
+.b .s3 .tira .tl{color:var(--sepia)}
+.b .s3 .tira i{background:#d9c79c;box-shadow:0 0 0 .25cqw #3a2a14}
+.b .s3 .tira i.hecho{background:#3a2a14}
+.b .s3 .tira i.ahora{background:var(--oro);box-shadow:0 0 0 .25cqw #3a2a14, 0 0 1.4cqw .2cqw rgba(232,179,60,.9)}
+.b .s3 .cab{top:29.5cqw;left:5cqw;z-index:2}
+.b .s3 .obra{font-family:"Pixelify Sans", monospace;color:var(--oro2)}
+.b .s3 .frase{font-family:"Pixelify Sans", monospace;font-weight:700;color:#fff5dc;text-shadow:.35cqw .35cqw 0 #0b0a1f}
+.b .s3 .frase b{border-radius:0;box-shadow:0 0 0 .3cqw #0b0a1f, 0 0 1.4cqw rgba(255,90,90,.6)}
+.b .s3 .pauta{top:7.4cqw;left:5cqw;width:72cqw;z-index:2}
+.b .s3 .duo{z-index:2;color:#f6ecd6}
+.b .s3 .duo i{border-radius:0}
+.b .s3 .bach{height:34cqw;right:5cqw;bottom:1cqw;z-index:2;filter:drop-shadow(0 0 1cqw rgba(255,190,90,.45))}
+.b .s3 .tic{height:8cqw;right:31cqw;bottom:3cqw;z-index:2;filter:drop-shadow(0 0 1cqw rgba(255,190,90,.5))}
+
+/* ================= C · GRABADO Y ACUARELA ================= */
+.c .scr{color:#2b2a33;font-family:Andika, sans-serif;background:#fffdf7}
+.c .scr .fondo{background:#fffdf7}
+.c .scr .fondo::after{content:"";position:absolute;inset:0;opacity:.25;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .6 0 0 0 0 .58 0 0 0 0 .52 0 0 0 .25 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>")}
+.c .scr::before{content:"";position:absolute;inset:1.8cqw;border:.12cqw solid #2b2a33;outline:.06cqw solid #2b2a33;outline-offset:.4cqw;pointer-events:none;z-index:4}
+.lav{position:absolute;border-radius:50%;filter:blur(1.4cqw);z-index:-1;opacity:.85}
+.c .tira i{border:.14cqw solid #2b2a33;background:transparent;width:1.2cqw;height:1.2cqw}
+.c .tira i.hecho{background:#2b2a33}
+.c .tira i.ahora{background:radial-gradient(circle at 40% 35%, #8ea0e6, #2741a8);border-color:#2741a8;width:1.6cqw;height:1.6cqw;box-shadow:0 0 0 .4cqw rgba(125,143,214,.25)}
+.c .tira .tl{font-family:"Cormorant Garamond", serif;font-style:italic;font-weight:600;font-size:max(13px,2cqw);color:#5a5866}
+.c .capital{font-family:"Cormorant Garamond", serif;font-weight:600;font-style:italic;color:var(--ultra);position:relative}
+.c .capital::before{content:"";position:absolute;inset:8% 4% 2% 10%;border-radius:46% 54% 50% 50%;background:radial-gradient(circle at 40% 40%, rgba(233,207,138,.75), rgba(233,207,138,0) 70%);z-index:-1;filter:blur(.4cqw)}
+.c .s1 .capital{font-size:17cqw;width:12cqw;height:14cqw;line-height:.8}
+.c .s1 .nom{font-family:"Cormorant Garamond", serif;font-weight:600;font-size:10.5cqw;line-height:.78}
+.c .s1 .sub{font-family:"Cormorant Garamond", serif;font-style:italic;font-weight:500;font-size:max(13px,2.7cqw);color:#6b6875}
+.c .s1 .sub::before{content:"";display:block;width:16cqw;height:.12cqw;background:#2b2a33;margin:0 0 1.4cqw;box-shadow:0 .45cqw 0 #2b2a33;transform:scaleY(.8)}
+.c .s1 .dice{font-size:max(14px,3.9cqw)}
+.c .s1 .pista{color:#6b6875}
+.c .tk{background:#fff;border:.14cqw solid #2b2a33;box-shadow:inset 0 -.6cqw 0 rgba(233,207,138,.9)}
+.c .s1 .bach{height:44cqw;bottom:-1cqw}
+.c .s1 .tic{height:12cqw;right:-2cqw;bottom:-.4cqw}
+.c .s2 .frase{font-family:"Cormorant Garamond", serif;font-weight:600;font-size:7.6cqw;top:8.6cqw}
+.c .s2 .frase .capital{width:auto;height:auto;font-size:9.4cqw;line-height:.8;margin-right:.4cqw}
+.c .s2 .sub{font-family:"Cormorant Garamond", serif;font-style:italic;font-weight:500;font-size:max(13px,3cqw);color:#6b6875}
+.c .s2 .beats span{font-family:"Cormorant Garamond", serif;font-style:italic;font-weight:600;font-size:max(13px,2.4cqw);color:#5a5866}
+.c .s2 .beats span::before{border:.14cqw solid #2b2a33;background:radial-gradient(circle at 40% 35%, rgba(233,207,138,1), rgba(201,150,58,.9));}
+.c .s3 .pauta{top:25cqw}
+.c .s3 .obra{font-family:"Cormorant Garamond", serif;font-style:italic;font-weight:600;font-size:max(13px,2.5cqw);color:#5a5866;letter-spacing:0}
+.c .s3 .frase{font-family:"Cormorant Garamond", serif;font-weight:600;font-size:6.4cqw}
+.c .s3 .frase b{border-radius:50% 46% 52% 48%/60% 55% 45% 40%;background:radial-gradient(circle at 45% 40%, #ff7a7a, #e8474f 70%, rgba(232,71,79,.85));font-size:3.8cqw}
+.c .s3 .duo{color:#5a5866}
+.c .s3 .bach{height:45cqw;right:-1cqw;bottom:-1.4cqw}
+.c .s3 .tic{height:9cqw;right:25cqw;bottom:2.4cqw}
+
+/* entrada única del cuaderno (se abre una vez) */
+.vista .s1 .der,.vista .s1 .izq{animation:abre 1.3s cubic-bezier(.2,.7,.2,1) both}
+.vista .s1 .izq{animation-delay:.25s}
+@keyframes abre{from{opacity:0;transform:translateY(1.2cqw)}to{opacity:1;transform:none}}
+
+/* ---------- hojas impresas ---------- */
+.hojas{padding:60px 0 64px;background:#e9e3d6;border-bottom:3px solid var(--tinta)}
+.hojas h2,.preg h2{font-size:clamp(30px,4vw,44px);font-weight:800;line-height:1.05}
+.intro{font-size:18px;max-width:760px;margin:10px 0 28px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.trio figcaption{margin-top:12px;font:700 18px/1.25 Alegreya, serif;display:flex;gap:8px;align-items:center}
+.trio figcaption small{font:400 15px Andika, sans-serif;opacity:.75}
+.hoja{aspect-ratio:8.5/11;container-type:inline-size;background:#fff;position:relative;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.08), 0 14px 30px -16px rgba(40,30,10,.5);color:var(--tinta);font-family:Andika, sans-serif}
+.hoja > *{position:absolute}
+.hoja .h-cab{left:7cqw;right:7cqw;top:6.5cqw;display:flex;gap:3cqw;align-items:center}
+.hoja .h-cap{flex:none;width:17cqw;height:17cqw;display:grid;place-items:center;font-size:13cqw;line-height:1}
+.hoja .h-tit{font-size:max(13px,5.4cqw);line-height:1.05;font-weight:800}
+.hoja .h-fecha{font-size:max(13px,3.6cqw);margin-top:1.4cqw;opacity:.8}
+.hoja .h-pers{right:3cqw;top:3cqw;height:25cqw}
+.hoja .h-consigna{left:7cqw;right:7cqw;top:28cqw;font-size:max(13px,6cqw);line-height:1.08;font-weight:800}
+.hoja .h-caja{left:7cqw;right:7cqw;top:43cqw;height:52cqw;display:grid;place-items:end start;padding:3cqw}
+.hoja .h-caja small{font-size:max(13px,3.4cqw);opacity:.55}
+.hoja .h-dedos{left:7cqw;right:7cqw;top:98cqw;display:flex;justify-content:space-between;align-items:center}
+.hoja .h-dedos span{width:9.5cqw;height:9.5cqw;display:grid;place-items:center;font-size:max(13px,5cqw);font-weight:700;border-radius:50%}
+.hoja .h-dedos em{font-style:normal;font-size:max(13px,3.4cqw);opacity:.7;width:22cqw;line-height:1.1}
+.hoja .h-pie{left:7cqw;right:7cqw;bottom:3.5cqw;display:grid;grid-template-columns:auto auto 1fr;gap:4cqw;align-items:end}
+.hoja .h-pie > div{display:grid;justify-items:center;gap:1cqw;font-size:max(13px,3cqw)}
+.hoja .h-pie .firma{justify-items:stretch;text-align:center}
+.hoja .h-pie .firma i{display:block;border-bottom:.35cqw solid var(--tinta);height:7cqw}
+.hoja .estrella{width:11cqw;height:11cqw}
+.hoja .sello{width:11cqw;height:11cqw;border-radius:50%;display:grid;place-items:center}
+/* A */
+.hoja.a .h-cap{font-family:"Alegreya SC", serif;font-weight:800;color:#f6d77a;background:var(--ultra);border:.6cqw solid var(--tinta);border-radius:2cqw;box-shadow:inset 0 0 0 1cqw var(--ultra), inset 0 0 0 1.6cqw var(--oro), 1cqw 1cqw 0 var(--tinta);text-shadow:0 .5cqw 0 #8a5a12}
+.hoja.a .h-tit,.hoja.a .h-consigna{font-family:Alegreya, serif}
+.hoja.a .h-fecha{font-family:Alegreya, serif;font-style:italic}
+.hoja.a .h-caja{border:.75cqw solid var(--tinta);border-radius:3cqw;box-shadow:1.2cqw 1.2cqw 0 var(--tinta)}
+.hoja.a .h-dedos span{border:.6cqw solid var(--tinta)}
+.hoja.a .h-dedos span:first-child{background:var(--oro2)}
+.hoja.a .sello{border:.6cqw dashed var(--berm);color:var(--berm);font:800 4.4cqw/1 "Alegreya SC", serif}
+/* B */
+.hoja.b .h-cap{font-family:"Pixelify Sans", monospace;font-weight:700;color:var(--oro);background:var(--noche);box-shadow:0 0 0 .9cqw var(--tinta), inset 0 -2cqw 0 var(--noche2);text-shadow:.8cqw .8cqw 0 #7a4d22}
+.hoja.b .h-tit,.hoja.b .h-consigna{font-family:"Pixelify Sans", monospace;font-weight:700}
+.hoja.b .h-fecha{font-family:"Pixelify Sans", monospace;font-weight:500}
+.hoja.b .h-caja{border:.9cqw solid var(--tinta);box-shadow:1.4cqw 1.4cqw 0 #3a3670}
+.hoja.b .h-dedos span{border-radius:0;border:.8cqw solid var(--tinta);font-family:"Pixelify Sans", monospace}
+.hoja.b .h-dedos span:first-child{background:var(--oro2)}
+.hoja.b .sello{border-radius:0;border:.8cqw dashed var(--berm);color:var(--berm);font:700 4.4cqw/1 "Pixelify Sans", monospace}
+.hoja.b .h-pers{height:22cqw;top:4cqw}
+/* C */
+.hoja.c .h-cap{font-family:"Cormorant Garamond", serif;font-style:italic;font-weight:600;color:var(--ultra);font-size:21cqw;position:relative}
+.hoja.c .h-cap::before{content:"";position:absolute;inset:10%;border-radius:50%;background:radial-gradient(circle, rgba(233,207,138,.8), transparent 70%);z-index:-1;filter:blur(.6cqw)}
+.hoja.c .h-cab{isolation:isolate}
+.hoja.c .h-tit,.hoja.c .h-consigna{font-family:"Cormorant Garamond", serif;font-weight:600}
+.hoja.c .h-consigna{top:26.5cqw;font-size:max(13px,6.3cqw);font-style:italic}
+.hoja.c .h-fecha{font-family:"Cormorant Garamond", serif;font-style:italic;font-size:max(13px,4.2cqw)}
+.hoja.c .h-caja{border:.25cqw solid #2b2a33;outline:.12cqw solid #2b2a33;outline-offset:1cqw}
+.hoja.c .h-dedos span{border:.25cqw solid #2b2a33;font-family:"Cormorant Garamond", serif;font-size:max(13px,6cqw)}
+.hoja.c .h-dedos span:first-child{background:radial-gradient(circle, rgba(233,207,138,.85), rgba(233,207,138,.2))}
+.hoja.c .sello{border:.3cqw solid var(--berm);color:var(--berm);font:600 5cqw/1 "Cormorant Garamond", serif;font-style:italic;box-shadow:0 0 0 1cqw #fff, 0 0 0 1.25cqw var(--berm)}
+.hoja.c .h-pie .firma i{border-bottom-width:.2cqw}
+
+/* ---------- recomendada y preguntas ---------- */
+.rec-caja{margin:0 0 40px;background:linear-gradient(135deg,#fff7d9,#f6d77a 70%,#e8b33c);border:3px solid var(--tinta);border-radius:16px;box-shadow:6px 6px 0 var(--tinta);padding:26px 30px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.rec-caja .medalla{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--ultra);color:var(--oro2);font:800 52px/1 "Alegreya SC", serif;border:3px solid var(--tinta);box-shadow:inset 0 0 0 5px var(--ultra), inset 0 0 0 8px var(--oro)}
+.rec-caja h3{font-size:clamp(24px,3vw,32px);font-weight:800;line-height:1.1}
+.rec-caja p{margin:8px 0 0;font-size:18px}
+.preg{padding:60px 0 70px;background:#f6ecd6}
+.lista{counter-reset:p;display:grid;gap:18px;margin-top:22px}
+.p{background:var(--papel);border:3px solid var(--tinta);border-radius:14px;box-shadow:4px 4px 0 var(--tinta);padding:18px 20px}
+.p h3{font-size:22px;font-weight:800;line-height:1.2;display:flex;gap:10px;align-items:baseline}
+.p h3::before{counter-increment:p;content:counter(p);flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ultra);color:#fff;font:700 17px/1 Andika, sans-serif}
+.p .op{display:grid;gap:8px;margin-top:12px}
+.p label{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:2px solid #d9cdb0;border-radius:10px;cursor:pointer;font-size:17px;line-height:1.35;background:#fff}
+.p label:has(input:checked){border-color:var(--tinta);background:#fdf3d4}
+.p label.r{border-color:var(--oro);background:linear-gradient(90deg,#fff6d6,#fff)}
+.p label.r:has(input:checked){background:#fbe7a6}
+.p input{accent-color:var(--berm);margin-top:4px;width:18px;height:18px;flex:none}
+.p .rk{font:800 14px/1 Alegreya, serif;color:#8a5a12;background:var(--oro2);border:2px solid var(--tinta);border-radius:999px;padding:3px 8px;margin-left:6px;white-space:nowrap}
+.pie{padding:26px 0 40px;font-size:15px;opacity:.75;background:#f6ecd6}
+
+/* ---------- celular ---------- */
+@media (max-width: 900px){
+  .dir-cuerpo{grid-template-columns:1fr;gap:26px}
+  .ficha{position:static;grid-template-columns:1fr 1fr;gap:18px}
+  .ficha .porque-box{grid-column:1/-1}
+  .trio{grid-template-columns:1fr;max-width:440px;margin:0 auto}
+}
+@media (max-width: 600px){
+  .envoltura{padding:0 16px}
+  body{font-size:16px}
+  .portada{padding:34px 0 30px}
+  .portada .envoltura{grid-template-columns:1fr;gap:16px}
+  .cap-portada{width:84px;height:84px;font-size:62px}
+  .ficha{grid-template-columns:1fr}
+  .chip span{height:34px}
+  .p label{display:block;position:relative;padding-left:40px}
+  .p input{position:absolute;left:12px;top:10px;margin:0}
+  .p .rk{display:inline-block;margin:4px 0 0 0}
+  .tablet{padding:6px;border-radius:14px}
+  .scr{border-radius:8px}
+  .dir{padding:40px 0 46px}
+  .dir.a.recomendada{box-shadow:inset 0 0 0 6px #e8b33c, inset 0 0 0 8px var(--tinta)}
+  .rec-caja{grid-template-columns:1fr;padding:20px}
+  .rec-caja .medalla{width:64px;height:64px;font-size:40px}
+  .p{padding:14px}
+  .p h3{font-size:19px}
+  .p label{font-size:16px}
+  .indice a{font-size:16px}
+  .pant figcaption small{display:block}
+  .pant figcaption{flex-wrap:wrap}
+}
+@container (max-width: 520px){
+  .b .s1 .izq{top:7.5cqw;padding:2.2cqw 2.6cqw}
+  .b .s1 .pista{bottom:2.6cqw}
+  .s2 .beats em{display:none}
+  .s2 .beats{gap:1cqw}
+  .s2 .pulso{right:5cqw;top:8cqw}
+  .s2 .pulso .tic{height:12cqw}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important}
+}
+</style>
+</head>
+<body>
+
+<header class="portada">
+  <div class="envoltura">
+    <div class="cap-portada" aria-hidden="true">M</div>
+    <div>
+      <div class="kicker">Mi Piano 3 · Guardián del diseño · 7 de diciembre</div>
+      <h1>Mi Piano · <em>Lo hermoso</em></h1>
+      <ul class="cuatro">
+        <li class="idea">La idea: <b>el cuaderno iluminado que Bach escribe para ti</b>.</li>
+        <li>Cada clase es una página; la tablet, en el atril a 70 cm, es esa página abierta.</li>
+        <li class="ley"><b>Ley 1.</b> Calma donde se aprende, espectáculo donde se celebra.</li>
+        <li class="ley dos"><b>Ley 2.</b> Lo musical (pentagrama, notas, teclado) lo dibuja el código, nunca la IA.</li>
+      </ul>
+      <nav class="indice" aria-label="Direcciones">
+        <a href="#dir-a" class="rec"><span class="l" style="background:var(--ultra);color:var(--oro2)">A</span>Manuscrito iluminado <span class="estrella">★ recomendada</span></a>
+        <a href="#dir-b"><span class="l" style="background:var(--noche);color:var(--oro)">B</span>Pixel HD-2D</a>
+        <a href="#dir-c"><span class="l" style="background:#fff;color:var(--ultra)">C</span>Grabado y acuarela</a>
+        <a href="#hojas"><span class="l" style="background:#fff">✎</span>La hoja impresa</a>
+        <a href="#preguntas"><span class="l" style="background:var(--berm);color:#fff">?</span>5 preguntas</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- ======================= A ======================= -->
+<section class="dir a recomendada" id="dir-a">
+  <div class="envoltura">
+    <div class="dir-cab">
+      <div class="letra">A</div>
+      <h2>Manuscrito iluminado</h2>
+      <span class="sello-rec"><i></i>Recomendada</span>
+      <div class="lema">Pergamino, letra capital, oro y tinta. Bach y Tic pintados como una miniatura de libro de horas.</div>
+    </div>
+    <div class="dir-cuerpo">
+      <aside class="ficha">
+        <div>
+          <h4>Paleta</h4>
+          <div class="chips">
+            <div class="chip"><span style="background:#f6ecd6"></span><small><b>Pergamino</b>#f6ecd6</small></div>
+            <div class="chip"><span style="background:#1b1626"></span><small><b>Tinta</b>#1b1626</small></div>
+            <div class="chip"><span style="background:#2741a8"></span><small><b>Ultramar</b>#2741a8</small></div>
+            <div class="chip"><span style="background:linear-gradient(135deg,#f6d77a,#e8b33c 60%,#a8741a)"></span><small><b>Oro</b>#e8b33c</small></div>
+            <div class="chip"><span style="background:#e0472b"></span><small><b>Bermellón</b>#e0472b</small></div>
+            <div class="chip"><span style="background:#7a4d22"></span><small><b>Sepia</b>#7a4d22</small></div>
+          </div>
+        </div>
+        <div>
+          <h4>Letras</h4>
+          <div class="tipos">
+            <div class="tipo"><div class="m" style="font-family:'Alegreya SC';font-weight:800;color:var(--ultra)">Capitales</div><small>Alegreya SC 800 · letra capital y momentos</small></div>
+            <div class="tipo"><div class="m" style="font-family:Alegreya;font-weight:800">Toca DO con Tic</div><small>Alegreya 800 · frase grande</small></div>
+            <div class="tipo"><div class="m" style="font-family:Andika">Hoy empiezo tu cuaderno.</div><small>Andika · lo que lee el niño</small></div>
+          </div>
+        </div>
+        <div class="porque-box">
+          <h4>Por qué</h4>
+          <p class="porque">La pantalla <b>es</b> la página del cuaderno: la historia y la forma son lo mismo, y tinta sobre pergamino se lee de lejos. El oro queda guardado para celebrar, así la calma es la regla y el brillo, el premio.</p>
+        </div>
+      </aside>
+      <div class="pantallas">
+        <figure class="pant"><figcaption><span class="n">1</span>Bienvenida <small>El cuaderno se abre y Bach saluda.</small></figcaption><div class="tablet"><div data-scr="1" data-d="a"></div></div></figure>
+        <figure class="pant"><figcaption><span class="n">2</span>Lo nuevo <small>Un solo DO; Tic lleva el pulso.</small></figcaption><div class="tablet"><div data-scr="2" data-d="a"></div></div></figure>
+        <figure class="pant"><figcaption><span class="n">3</span>Música de verdad <small>Mozart, K. 265: el trozo de Sarah en oro.</small></figcaption><div class="tablet"><div data-scr="3" data-d="a"></div></div></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= B ======================= -->
+<section class="dir b" id="dir-b">
+  <div class="envoltura">
+    <div class="dir-cab">
+      <div class="letra">B</div>
+      <h2>Pixel HD-2D</h2>
+      <div class="lema">Personajes pixel nítidos con luz cálida de cine sobre un fondo pintado y desenfocado, como un juego de Switch.</div>
+    </div>
+    <div class="dir-cuerpo">
+      <aside class="ficha">
+        <div>
+          <h4>Paleta</h4>
+          <div class="chips">
+            <div class="chip"><span style="background:#17153a"></span><small><b>Noche</b>#17153a</small></div>
+            <div class="chip"><span style="background:#211e4f"></span><small><b>Noche 2</b>#211e4f</small></div>
+            <div class="chip"><span style="background:#ffcf7a"></span><small><b>Vela</b>#ffcf7a</small></div>
+            <div class="chip"><span style="background:#e8b33c"></span><small><b>Oro</b>#e8b33c</small></div>
+            <div class="chip"><span style="background:#c9963a"></span><small><b>Latón</b>#c9963a</small></div>
+            <div class="chip"><span style="background:#f6ecd6"></span><small><b>Pergamino</b>#f6ecd6</small></div>
+          </div>
+        </div>
+        <div>
+          <h4>Letras</h4>
+          <div class="tipos">
+            <div class="tipo"><div class="m" style="font-family:'Pixelify Sans';font-weight:700;color:var(--oro)">Toca DO con Tic</div><small>Pixelify Sans 700 · títulos y marcadores</small></div>
+            <div class="tipo"><div class="m" style="font-family:Andika">Hoy empiezo tu cuaderno.</div><small>Andika · lo que lee el niño</small></div>
+          </div>
+        </div>
+        <div class="porque-box">
+          <h4>Por qué</h4>
+          <p class="porque">Es el canon de personajes que ya existe (la hoja de Bach, Tic y Sansón) y tiene la magia de un juego. Pero el fondo oscuro y los muñecos pequeños compiten con la música: pide más cuidado para que la clase siga siendo calma.</p>
+        </div>
+      </aside>
+      <div class="pantallas">
+        <figure class="pant"><figcaption><span class="n">1</span>Bienvenida <small>El cuaderno se abre y Bach saluda.</small></figcaption><div class="tablet"><div data-scr="1" data-d="b"></div></div></figure>
+        <figure class="pant"><figcaption><span class="n">2</span>Lo nuevo <small>Un solo DO; Tic lleva el pulso.</small></figcaption><div class="tablet"><div data-scr="2" data-d="b"></div></div></figure>
+        <figure class="pant"><figcaption><span class="n">3</span>Música de verdad <small>Mozart, K. 265: el trozo de Sarah en oro.</small></figcaption><div class="tablet"><div data-scr="3" data-d="b"></div></div></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= C ======================= -->
+<section class="dir c" id="dir-c">
+  <div class="envoltura">
+    <div class="dir-cab">
+      <div class="letra">C</div>
+      <h2>Grabado y acuarela</h2>
+      <div class="lema">Línea fina de grabado del siglo XVIII, acuarelas transparentes y mucho blanco. Elegante y sobrio.</div>
+    </div>
+    <div class="dir-cuerpo">
+      <aside class="ficha">
+        <div>
+          <h4>Paleta</h4>
+          <div class="chips">
+            <div class="chip"><span style="background:#fffdf7"></span><small><b>Papel</b>#fffdf7</small></div>
+            <div class="chip"><span style="background:#2b2a33"></span><small><b>Grafito</b>#2b2a33</small></div>
+            <div class="chip"><span style="background:#2741a8"></span><small><b>Ultramar</b>#2741a8</small></div>
+            <div class="chip"><span style="background:#8ea0e6"></span><small><b>Aguada</b>#8ea0e6</small></div>
+            <div class="chip"><span style="background:#e9cf8a"></span><small><b>Oro pálido</b>#e9cf8a</small></div>
+            <div class="chip"><span style="background:#c9c3b5"></span><small><b>Línea</b>#c9c3b5</small></div>
+          </div>
+        </div>
+        <div>
+          <h4>Letras</h4>
+          <div class="tipos">
+            <div class="tipo"><div class="m" style="font-family:'Cormorant Garamond';font-style:italic;font-weight:600;color:var(--ultra);font-size:30px">Toca DO con Tic</div><small>Cormorant Garamond 600 · títulos</small></div>
+            <div class="tipo"><div class="m" style="font-family:Andika">Hoy empiezo tu cuaderno.</div><small>Andika · lo que lee el niño</small></div>
+          </div>
+        </div>
+        <div class="porque-box">
+          <h4>Por qué</h4>
+          <p class="porque">Es la más tranquila y la que más parece un libro de verdad; la hoja impresa sale casi idéntica. Pero la línea fina y las aguadas pálidas se pierden a 70 cm y a un niño de 4 años le puede parecer fría.</p>
+        </div>
+      </aside>
+      <div class="pantallas">
+        <figure class="pant"><figcaption><span class="n">1</span>Bienvenida <small>El cuaderno se abre y Bach saluda.</small></figcaption><div class="tablet"><div data-scr="1" data-d="c"></div></div></figure>
+        <figure class="pant"><figcaption><span class="n">2</span>Lo nuevo <small>Un solo DO; Tic lleva el pulso.</small></figcaption><div class="tablet"><div data-scr="2" data-d="c"></div></div></figure>
+        <figure class="pant"><figcaption><span class="n">3</span>Música de verdad <small>Mozart, K. 265: el trozo de Sarah en oro.</small></figcaption><div class="tablet"><div data-scr="3" data-d="c"></div></div></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= HOJAS ======================= -->
+<section class="hojas" id="hojas">
+  <div class="envoltura">
+    <h2>La hoja impresa del cuaderno</h2>
+    <p class="intro">Clase 1 de Sarah, minuto 7: «Toma tu lápiz». Hoja carta, fondo blanco y poca tinta; el color va solo en la capital, el personaje y el sello. Papá la sella el viernes.</p>
+    <div class="trio">
+      <figure><div class="hoja a" data-hoja="a"></div><figcaption>A · Manuscrito <small>borde de tinta grueso</small></figcaption></figure>
+      <figure><div class="hoja b" data-hoja="b"></div><figcaption>B · Pixel <small>esquinas en escalera</small></figcaption></figure>
+      <figure><div class="hoja c" data-hoja="c"></div><figcaption>C · Grabado <small>doble filete fino</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= RECOMENDADA + PREGUNTAS ======================= -->
+<section class="preg" id="preguntas">
+  <div class="envoltura">
+    <div class="rec-caja">
+      <div class="medalla">A</div>
+      <div>
+        <h3>Mi recomendada: A · Manuscrito iluminado</h3>
+        <p>Es la única en la que la historia y la pantalla son la misma cosa: cada clase es literalmente una página iluminada del cuaderno que Bach escribe, y la hoja impresa es su gemela. Tinta oscura sobre pergamino se lee de lejos, la calma sale sola y el oro queda guardado para el cierre y los conciertos, donde sí toca el espectáculo.</p>
+      </div>
+    </div>
+    <h2>5 preguntas para Daniel</h2>
+    <div class="lista">
+      <div class="p"><h3>¿Qué dirección de arte?</h3><div class="op">
+        <label class="r"><input type="radio" name="p1" checked>A · Manuscrito iluminado <span class="rk">★ recomendada</span></label>
+        <label><input type="radio" name="p1">C · Grabado y acuarela</label>
+        <label><input type="radio" name="p1">B · Pixel HD-2D</label>
+        <label><input type="radio" name="p1">A en la clase y B solo en el cierre y los conciertos</label>
+      </div></div>
+      <div class="p"><h3>¿Cuánta animación?</h3><div class="op">
+        <label class="r"><input type="radio" name="p2" checked>Solo lo que es música: Tic al pulso, la tecla que suena, el cabezal de la partitura y la página que se abre <span class="rk">★ recomendada</span></label>
+        <label><input type="radio" name="p2">Además, Bach respira y parpadea siempre</label>
+        <label><input type="radio" name="p2">Además, polvo de oro y luz en «lo nuevo»</label>
+      </div></div>
+      <div class="p"><h3>¿Día o noche?</h3><div class="op">
+        <label class="r"><input type="radio" name="p3" checked>Día (pergamino claro) para aprender; noche con velas solo en el cierre y el concierto del viernes <span class="rk">★ recomendada</span></label>
+        <label><input type="radio" name="p3">Siempre de día</label>
+        <label><input type="radio" name="p3">Siempre de noche, con velas</label>
+      </div></div>
+      <div class="p"><h3>¿Cómo se ve Tic?</h3><div class="op">
+        <label class="r"><input type="radio" name="p4" checked>Pirámide de latón con péndulo de verdad y cara de pantalla turquesa, de pie (como en A y C) <span class="rk">★ recomendada</span></label>
+        <label><input type="radio" name="p4">Como en la hoja pixel: con propulsores y flotando</label>
+        <label><input type="radio" name="p4">Sin cara: solo un metrónomo que se balancea</label>
+      </div></div>
+      <div class="p"><h3>¿El sello de Bach en la hoja?</h3><div class="op">
+        <label class="r"><input type="radio" name="p5" checked>Sello de goma real con «JSB» en tinta roja que papá estampa el viernes <span class="rk">★ recomendada</span></label>
+        <label><input type="radio" name="p5">Pegatina dorada de lacre que pega el niño</label>
+        <label><input type="radio" name="p5">Sin sello: solo la firma de papá</label>
+      </div></div>
+    </div>
+  </div>
+</section>
+<footer class="pie"><div class="envoltura">Bach y Tic de A y C: generados con Gemini (pro) desde la hoja de poses de Bach, Tic y Sansón. B: recortes de esa hoja y fondo de la muestra c8-b. Teclado, pentagrama, notas, puntos y sellos: dibujados por código.</div></footer>
+
+<script>
+(function(){
+  var IMG = {
+    a:{saluda:'img/a-bach-saluda.webp', dirige:'img/a-bach-dirige.webp', tic:'img/a-tic.webp'},
+    b:{saluda:'img/b-bach-saluda.webp', dirige:'img/b-bach-dirige.webp', tic:'img/b-tic.webp'},
+    c:{saluda:'img/c-bach-saluda.webp', dirige:'img/c-bach-dirige.webp', tic:'img/c-tic.webp'}
+  };
+  var MOM = ['Bienvenida','Repaso','Lo nuevo','La guía','Práctica','Música de verdad','Cierre'];
+  function tira(n){
+    var s='<div class="tira" aria-label="Momento '+(n+1)+' de 7">';
+    for(var i=0;i<7;i++) s+='<i class="'+(i<n?'hecho':(i===n?'ahora':''))+'"></i>';
+    return s+'<span class="tl">'+MOM[n]+'</span></div>';
+  }
+  function lavados(d, which){
+    if(d!=='c') return '';
+    var L={
+      1:['left:56%;top:12%;width:36%;height:70%;background:radial-gradient(circle at 50% 45%, rgba(142,160,230,.55), rgba(142,160,230,0) 68%)',
+         'left:64%;top:46%;width:30%;height:44%;background:radial-gradient(circle, rgba(233,207,138,.55), rgba(233,207,138,0) 70%)'],
+      2:['left:24%;top:52%;width:30%;height:52%;background:radial-gradient(circle, rgba(255,120,120,.28), rgba(255,120,120,0) 70%)',
+         'left:70%;top:2%;width:28%;height:42%;background:radial-gradient(circle, rgba(233,207,138,.6), rgba(233,207,138,0) 70%)'],
+      3:['left:66%;top:18%;width:36%;height:80%;background:radial-gradient(circle, rgba(142,160,230,.5), rgba(142,160,230,0) 68%)',
+         'left:2%;top:30%;width:22%;height:44%;background:radial-gradient(circle, rgba(233,207,138,.7), rgba(233,207,138,0) 70%)']
+    }[which];
+    return L.map(function(st){return '<i class="lav" style="'+st+'"></i>';}).join('');
+  }
+
+  /* ---------- teclado por código ---------- */
+  function teclado(d){
+    var W=60,H=300,BW=36,BH=188,N=15,DO=7;
+    var st={
+      a:{w:'#fdf7e8',ws:'#1b1626',sw:3,b:'#1b1626',bh:'#3b3346',rx:6,crisp:false},
+      b:{w:'#f6ecd6',ws:'#0b0a1f',sw:5,b:'#211e4f',bh:'#3a3670',rx:0,crisp:true},
+      c:{w:'#fffdf7',ws:'#2b2a33',sw:1.6,b:'#2b2a33',bh:'#55535e',rx:3,crisp:false}
+    }[d];
+    var id='k'+d, s='<svg viewBox="-8 -40 '+(W*N+16)+' '+(H+56)+'" role="img" aria-label="Teclado: brilla el DO del medio"'+(st.crisp?' shape-rendering="crispEdges"':'')+'><defs>'+
+      '<radialGradient id="'+id+'g" cx="50%" cy="70%" r="75%"><stop offset="0" stop-color="#ffd2c8"/><stop offset=".45" stop-color="#ff5a5a"/><stop offset="1" stop-color="#e0383a"/></radialGradient>'+
+      '<filter id="'+id+'f" x="-80%" y="-40%" width="260%" height="180%"><feGaussianBlur stdDeviation="16"/></filter>'+
+      (d==='c'?'<pattern id="'+id+'h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#2b2a33"/><line x1="0" y1="0" x2="0" y2="6" stroke="#6e6b78" stroke-width="1.2"/></pattern>'+
+        '<filter id="'+id+'w"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="14"/><feGaussianBlur stdDeviation="1.2"/></filter>':'')+
+      '</defs>';
+    // halo del DO
+    var dx=DO*W;
+    s+='<rect x="'+(dx-14)+'" y="-12" width="'+(W+28)+'" height="'+(H+24)+'" rx="18" fill="#ff5a5a" opacity="'+(d==='c'?.25:.55)+'" filter="url(#'+id+'f)"/>';
+    for(var i=0;i<N;i++){
+      var x=i*W, isDo=(i===DO);
+      var fill=isDo?(d==='c'?'#fffdf7':'url(#'+id+'g)'):st.w;
+      s+='<rect x="'+(x+st.sw/2)+'" y="0" width="'+(W-st.sw)+'" height="'+H+'" rx="'+st.rx+'" fill="'+fill+'" stroke="'+st.ws+'" stroke-width="'+st.sw+'"/>';
+      if(d==='b' && !isDo) s+='<rect x="'+(x+st.sw)+'" y="'+(H-18)+'" width="'+(W-2*st.sw)+'" height="14" fill="#d9c79c"/>';
+      if(d==='b' && isDo) s+='<rect x="'+(x+st.sw)+'" y="'+(H-18)+'" width="'+(W-2*st.sw)+'" height="14" fill="#c8323a"/><rect x="'+(x+st.sw+4)+'" y="8" width="8" height="'+(H-40)+'" fill="#ffd2c8" opacity=".8"/>';
+      if(d==='a' && !isDo) s+='<rect x="'+(x+6)+'" y="'+(H-16)+'" width="'+(W-12)+'" height="8" rx="4" fill="#efe2bf"/>';
+      if(isDo && d==='c') s+='<rect x="'+(x+7)+'" y="40" width="'+(W-14)+'" height="'+(H-52)+'" rx="10" fill="url(#'+id+'g)" opacity=".9" filter="url(#'+id+'w)"/>';
+      if(isDo){
+        var lbl = d==='b'?"font-family:'Pixelify Sans',monospace;font-weight:700":(d==='c'?"font-family:'Cormorant Garamond',serif;font-weight:700;font-style:italic":"font-family:Andika,sans-serif;font-weight:700");
+        s+='<text x="'+(x+W/2)+'" y="'+(H-30)+'" text-anchor="middle" style="'+lbl+';font-size:30px" fill="'+(d==='c'?'#7a1d22':'#fff')+'">DO</text>';
+      }
+    }
+    for(var j=0;j<N-1;j++){
+      var m=j%7; if(m===2||m===6) continue;
+      var bx=(j+1)*W-BW/2;
+      var fillB = d==='c'?'url(#'+id+'h)':st.b;
+      s+='<rect x="'+bx+'" y="0" width="'+BW+'" height="'+BH+'" rx="'+(st.rx/2)+'" fill="'+fillB+'" stroke="'+st.ws+'" stroke-width="'+(st.sw*0.8)+'"/>';
+      if(d!=='c') s+='<rect x="'+(bx+6)+'" y="6" width="'+(d==='b'?6:5)+'" height="'+(BH-30)+'" rx="'+(d==='b'?0:2.5)+'" fill="'+st.bh+'"/>';
+    }
+    // las dos negras vecinas de DO
+    var mark = d==='b'?'#e8b33c':(d==='c'?'#c9963a':'#e8b33c');
+    [DO, DO+1].forEach(function(k){
+      var cx=(k+1)*W;
+      if(d==='b') s+='<rect x="'+(cx-7)+'" y="'+(BH-30)+'" width="14" height="14" fill="'+mark+'" stroke="#0b0a1f" stroke-width="3"/>';
+      else s+='<circle cx="'+cx+'" cy="'+(BH-24)+'" r="'+(d==='c'?6:8)+'" fill="'+mark+'" stroke="'+st.ws+'" stroke-width="'+(d==='c'?1:2.5)+'"/>';
+    });
+    // brillo encima: la tecla que suena
+    if(d!=='c') s+='<rect x="'+(dx+W*0.2)+'" y="-30" width="'+(W*0.6)+'" height="22" rx="'+(d==='b'?0:11)+'" fill="#ff5a5a" opacity=".9"/>';
+    else s+='<path d="M'+(dx+W/2)+' -34 l0 22 M'+(dx+W/2-18)+' -26 l8 12 M'+(dx+W/2+18)+' -26 l-8 12" stroke="#e0472b" stroke-width="2" stroke-linecap="round" fill="none"/>';
+    return s+'</svg>';
+  }
+
+  /* ---------- pentagrama por código: K. 265, tema, cc. 1–8 (2/4) ---------- */
+  function pauta(d){
+    var st={
+      a:{ln:'#1b1626',lw:2.2,nf:'#1b1626',hl:'#f6d77a',hs:'#b8862b',clef:'#1b1626',ph:'#e0472b'},
+      b:{ln:'#3a2a14',lw:3,nf:'#2a1f12',hl:'#ffe08a',hs:'#0b0a1f',clef:'#3a2a14',ph:'#e8b33c'},
+      c:{ln:'#2b2a33',lw:1.3,nf:'#2b2a33',hl:'rgba(233,207,138,.75)',hs:'none',clef:'#2741a8',ph:'#2741a8'}
+    }[d];
+    var id='p'+d;
+    var L=[40,60,80,100,120];
+    function y(step){return 120-10*step;}
+    var E={C:-2,D:-1,E:0,F:1,G:2,A:3};
+    var bars=[[['C',1],['C',1]],[['G',1],['G',1]],[['A',1],['A',1]],[['G',2]],[['F',1],['F',1]],[['E',1],['E',1]],[['D',1],['D',1]],[['C',2]]];
+    var x0=176, bw=78;
+    var s='<svg viewBox="0 -26 '+(x0+8*bw+10)+' 220" role="img" aria-label="Pentagrama: Mozart K. 265, tema, compases 1 a 8. Sarah toca DO DO del compás 1"'+(d==='b'?' shape-rendering="geometricPrecision"':'')+'><defs>'+
+      (d==='c'?'<filter id="'+id+'w"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="12"/><feGaussianBlur stdDeviation="2"/></filter>':'')+
+      '</defs>';
+    // trozo de Sarah (compás 1)
+    if(d==='c') s+='<rect x="'+(x0+2)+'" y="6" width="'+(bw-4)+'" height="176" rx="20" fill="'+st.hl+'" filter="url(#'+id+'w)"/>';
+    else if(d==='b') s+='<rect x="'+(x0+2)+'" y="8" width="'+(bw-4)+'" height="172" fill="'+st.hl+'" stroke="'+st.hs+'" stroke-width="4"/>';
+    else s+='<rect x="'+(x0+3)+'" y="8" width="'+(bw-6)+'" height="172" rx="10" fill="'+st.hl+'" stroke="'+st.hs+'" stroke-width="3"/><rect x="'+(x0+9)+'" y="14" width="'+(bw-18)+'" height="160" rx="6" fill="none" stroke="#b8862b" stroke-width="1" opacity=".7"/>';
+    var lblF = d==='b'?"'Pixelify Sans',monospace":(d==='c'?"'Cormorant Garamond',serif":"'Alegreya SC',serif");
+    s+='<text x="'+(x0+bw/2)+'" y="2" text-anchor="middle" style="font-family:'+lblF+';font-weight:700;font-size:20px'+(d==='c'?';font-style:italic':'')+'" fill="'+(d==='b'?'#7a4d22':(d==='c'?'#7a4d22':'#7a4d22'))+'">Sarah</text>';
+    // líneas
+    L.forEach(function(ly){ s+='<line x1="8" x2="'+(x0+8*bw)+'" y1="'+ly+'" y2="'+ly+'" stroke="'+st.ln+'" stroke-width="'+st.lw+'"/>'; });
+    // clave de sol (fuente Noto Music) y compás 2/4
+    s+='<text x="4" y="131" style="font-family:\'Noto Music\';font-size:150px" fill="'+st.clef+'">𝄞</text>';
+    var tsF = d==='c'?"'Cormorant Garamond',serif":"Alegreya,serif";
+    s+='<text x="144" y="78" text-anchor="middle" style="font-family:'+tsF+';font-weight:800;font-size:46px" fill="'+st.ln+'">2</text><text x="144" y="118" text-anchor="middle" style="font-family:'+tsF+';font-weight:800;font-size:46px" fill="'+st.ln+'">4</text>';
+    // notas
+    var nombres={C:'DO',D:'RE',E:'MI',F:'FA',G:'SOL',A:'LA'};
+    bars.forEach(function(bar,bi){
+      var bx=x0+bi*bw;
+      bar.forEach(function(n,ni){
+        var nx = bar.length===1 ? bx+32 : bx+22+ni*34;
+        var ny = y(E[n[0]]);
+        var mine = (bi===0);
+        var col = mine ? '#ff5a5a' : st.nf;
+        if(n[0]==='C') s+='<line x1="'+(nx-19)+'" x2="'+(nx+19)+'" y1="140" y2="140" stroke="'+st.ln+'" stroke-width="'+st.lw+'"/>';
+        var half = n[1]===2;
+        var sw = d==='c'?2:3;
+        if(d==='b'){
+          s+= half ? '<rect x="'+(nx-11)+'" y="'+(ny-8)+'" width="22" height="16" fill="#f8efd8" stroke="'+col+'" stroke-width="5"/>'
+                   : '<rect x="'+(nx-11)+'" y="'+(ny-8)+'" width="22" height="16" fill="'+col+'" stroke="'+(mine?'#0b0a1f':col)+'" stroke-width="'+(mine?3:0)+'"/>';
+          s+='<rect x="'+(nx+8)+'" y="'+(ny-64)+'" width="4" height="62" fill="'+(mine?'#0b0a1f':col)+'"/>';
+        } else {
+          s+= half ? '<ellipse cx="'+nx+'" cy="'+ny+'" rx="11.5" ry="8" transform="rotate(-22 '+nx+' '+ny+')" fill="none" stroke="'+col+'" stroke-width="'+(d==='c'?3:4)+'"/>'
+                   : '<ellipse cx="'+nx+'" cy="'+ny+'" rx="11.5" ry="8.2" transform="rotate(-22 '+nx+' '+ny+')" fill="'+col+'"'+(mine?' stroke="'+st.nf+'" stroke-width="1.5"':'')+'/>';
+          s+='<line x1="'+(nx+10.6)+'" x2="'+(nx+10.6)+'" y1="'+(ny-3)+'" y2="'+(ny-64)+'" stroke="'+(mine?st.nf:col)+'" stroke-width="'+sw+'"/>';
+        }
+        if(mine){
+          var nf = d==='b'?"'Pixelify Sans',monospace":"Andika,sans-serif";
+          s+='<text x="'+nx+'" y="172" text-anchor="middle" style="font-family:'+nf+';font-weight:700;font-size:20px" fill="#d13a3a">'+nombres[n[0]]+'</text>';
+        }
+      });
+      s+='<line x1="'+(bx+bw)+'" x2="'+(bx+bw)+'" y1="40" y2="120" stroke="'+st.ln+'" stroke-width="'+st.lw+'"/>';
+    });
+    // cabezal de lectura (se mueve con la música)
+    s+='<g class="cabezal"><rect x="'+(x0-6)+'" y="30" width="12" height="100" rx="6" fill="'+st.ph+'" opacity=".22"/></g>';
+    return s+'</svg>';
+  }
+
+  function s1(d){
+    var i=IMG[d];
+    return '<div class="scr s1"><div class="fondo"></div>'+lavados(d,1)+tira(0)+
+      '<div class="izq'+(d==='b'?' panel':'')+'">'+
+        '<div class="capfila"><span class="capital">S</span><span class="nom">arah</span></div>'+
+        '<div class="sub">El cuaderno de Sarah · página 1</div>'+
+        '<p class="dice">«Hoy empiezo tu cuaderno.»</p>'+
+      '</div>'+
+      '<div class="pista"><span class="tk"></span>La tecla más aguda: «¡lista!»</div>'+
+      '<div class="der"><div class="marco"></div><img class="bach" src="'+i.saluda+'" alt="Bach saluda"><img class="tic" src="'+i.tic+'" alt="Tic"></div>'+
+    '</div>';
+  }
+  function s2(d){
+    var i=IMG[d];
+    return '<div class="scr s2"><div class="fondo"></div>'+lavados(d,2)+tira(2)+
+      '<h3 class="frase"><span class="capital">T</span>oca DO con Tic</h3>'+
+      '<div class="sub">Bach lo canta. Tú lo tocas.</div>'+
+      '<div class="pulso"><img class="tic" src="'+i.tic+'" alt="Tic marca el pulso"><div class="beats"><span><em>tan</em></span><span><em>tan</em></span><span><em>tan</em></span><span><em>tan</em></span></div></div>'+
+      '<div class="teclado">'+teclado(d)+'</div>'+
+    '</div>';
+  }
+  function s3(d){
+    var i=IMG[d];
+    return '<div class="scr s3"><div class="fondo"></div>'+lavados(d,3)+tira(5)+
+      '<div class="cab"><div class="obra">Mozart · Tema de las Variaciones K. 265</div><div class="frase">Tu parte:<b>DO</b><b>DO</b></div></div>'+
+      '<div class="pauta">'+pauta(d)+'</div>'+
+      '<div class="duo"><span><i style="background:'+(d==='c'?'rgba(233,207,138,.9)':'#f6d77a')+';border:2px solid '+(d==='b'?'#0b0a1f':'#b8862b')+'"></i>Tú</span><span><i style="background:'+(d==='b'?'#f6ecd6':'#1b1626')+'"></i>Mozart (la app)</span></div>'+
+      '<img class="bach" src="'+i.dirige+'" alt="Bach dirige"><img class="tic" src="'+i.tic+'" alt="Tic lleva el pulso">'+
+    '</div>';
+  }
+  var estrella='<svg class="estrella" viewBox="0 0 100 100"><path d="M50 6 L62 38 L96 38 L68 59 L79 93 L50 72 L21 93 L32 59 L4 38 L38 38 Z" fill="none" stroke="#1b1626" stroke-width="4" stroke-linejoin="round"/></svg>';
+  var estrellaPix='<svg class="estrella" viewBox="0 0 100 100" shape-rendering="crispEdges"><path d="M50 6 L62 38 L96 38 L68 59 L79 93 L50 72 L21 93 L32 59 L4 38 L38 38 Z" fill="none" stroke="#1b1626" stroke-width="7" stroke-linejoin="miter"/></svg>';
+  function hoja(d){
+    var i=IMG[d];
+    return '<div class="h-cab"><div class="h-cap">S</div><div><div class="h-tit">El cuaderno<br>de Sarah · Clase 1</div><div class="h-fecha">martes 26 de enero</div></div></div>'+
+      '<img class="h-pers" src="'+i.saluda+'" alt="">'+
+      '<div class="h-consigna">Dibuja tu mano y numera los dedos</div>'+
+      '<div class="h-caja"><small>Pon la mano aquí y traza con el lápiz.</small></div>'+
+      '<div class="h-dedos"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><em>1 es el pulgar</em></div>'+
+      '<div class="h-pie"><div>'+(d==='b'?estrellaPix:estrella)+'La estrella</div><div><div class="sello">JSB</div>Sello de Bach</div><div class="firma"><i></i>Firma de papá</div></div>';
+  }
+  document.querySelectorAll('[data-scr]').forEach(function(el){
+    var d=el.getAttribute('data-d'), n=el.getAttribute('data-scr');
+    el.outerHTML = '<div class="'+d+'">'+({1:s1,2:s2,3:s3})[n](d)+'</div>';
+  });
+  document.querySelectorAll('[data-hoja]').forEach(function(el){ el.innerHTML=hoja(el.getAttribute('data-hoja')); });
+  // el cuaderno se abre una vez, al aparecer
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ e.target.parentNode.classList.add('vista'); io.unobserve(e.target);} });},{threshold:.35});
+    document.querySelectorAll('.s1').forEach(function(x){io.observe(x);});
+  } else document.querySelectorAll('.s1').forEach(function(x){x.parentNode.classList.add('vista');});
+})();
+</script>
+</body>
+</html>
