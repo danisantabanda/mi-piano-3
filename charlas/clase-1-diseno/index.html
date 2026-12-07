@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 1 · Diseño · 1. La apertura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Alegreya+SC:wght@700;800&family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --perg:#f6ecd6; --papel:#fffdf7; --tinta:#1b1626; --ultra:#2741a8; --berm:#e0472b;
+  --oro:#e8b33c; --oro2:#f6d77a; --oro3:#b8862b; --sepia:#7a4d22;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#efe7d6;color:var(--tinta);font:400 17px/1.55 Andika, system-ui, sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+.envoltura{max-width:1240px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:Alegreya, Georgia, serif;margin:0}
+section{border-bottom:3px solid var(--tinta)}
+.intro{font-size:18px;max-width:62ch;margin:10px 0 0}
+
+/* ---------- portada ---------- */
+.portada{position:relative;overflow:hidden;color:#fff8e6;padding:64px 0 52px;background:#2a1d10}
+.portada .bgp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
+.portada::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,18,8,.92) 0%,rgba(28,18,8,.72) 55%,rgba(28,18,8,.25) 100%)}
+.portada .envoltura{position:relative;z-index:1;display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:start}
+.cap-portada{width:128px;height:128px;display:grid;place-items:center;border-radius:12px;font:800 96px/1 "Alegreya SC", serif;color:var(--oro2);background:radial-gradient(circle at 50% 50%, rgba(246,215,122,.42) 0 3px, transparent 4px) 0 0/22px 22px,linear-gradient(135deg,#2d4ac0,#1e3290);border:3px solid #0d0a06;box-shadow:inset 0 0 0 6px #2741a8, inset 0 0 0 9px var(--oro), 5px 5px 0 #0d0a06;text-shadow:0 3px 0 #8a5a12}
+.kicker{font:700 15px/1.2 "Alegreya SC", serif;letter-spacing:.12em;color:var(--oro2);text-transform:uppercase}
+.portada h1{font-size:clamp(36px,5.6vw,62px);line-height:1;font-weight:800;margin:6px 0 16px}
+.portada h1 em{color:var(--oro2)}
+.mezcla{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:68ch}
+.mezcla li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;font-size:clamp(17px,1.8vw,20px);line-height:1.4}
+.mezcla li b{font-family:Alegreya, serif;font-weight:800;color:var(--oro2)}
+.mezcla li span.n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--oro2);color:var(--tinta);font:800 18px/1 Alegreya, serif}
+.indice{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
+.indice a{text-decoration:none;color:var(--tinta);background:var(--papel);border:3px solid #0d0a06;border-radius:12px;box-shadow:4px 4px 0 #0d0a06;padding:8px 14px;font:700 17px/1.1 Alegreya, serif}
+.indice a:hover{transform:translate(-1px,-1px)}
+
+/* ---------- comparaciones ---------- */
+.comp{padding:56px 0 60px;background:var(--perg)}
+.comp:nth-of-type(odd){background:#e8dfcc}
+.comp h2,.preg h2{font-size:clamp(30px,4vw,44px);font-weight:800;line-height:1.05}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:26px}
+.lado{background:var(--papel);border:3px solid var(--tinta);border-radius:14px;box-shadow:5px 5px 0 var(--tinta);overflow:hidden}
+.lado img{width:100%;aspect-ratio:1376/768;object-fit:cover;border-bottom:3px solid var(--tinta)}
+.lado .dos{display:grid;grid-template-columns:1fr 1fr;border-bottom:3px solid var(--tinta)}
+.lado .dos img{border-bottom:0}
+.lado .dos img + img{border-left:3px solid var(--tinta)}
+.lado .txt{padding:14px 18px 18px}
+.etq{display:inline-block;font:800 15px/1 "Alegreya SC", serif;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:2px solid var(--tinta)}
+.antes .etq{background:#e9e1cf;color:var(--sepia)}
+.despues .etq{background:var(--oro2)}
+.lado p{margin:8px 0 0;font-size:16px}
+.ojo-critico{margin-top:8px;font-size:15px;color:#6b3a14;border-left:4px solid var(--oro);padding-left:10px}
+
+/* ---------- preguntas ---------- */
+.preg{padding:56px 0 70px;background:var(--perg)}
+.lista{counter-reset:p;display:grid;gap:18px;margin-top:22px}
+.p{background:var(--papel);border:3px solid var(--tinta);border-radius:14px;box-shadow:4px 4px 0 var(--tinta);padding:18px 20px}
+.p h3{font-size:22px;font-weight:800;line-height:1.2;display:flex;gap:10px;align-items:baseline}
+.p.num h3::before{counter-increment:p;content:counter(p);flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ultra);color:#fff;font:700 17px/1 Andika, sans-serif}
+.p .op{display:grid;gap:8px;margin-top:12px}
+.p label{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:2px solid #d9cdb0;border-radius:10px;cursor:pointer;font-size:17px;line-height:1.35;background:#fff}
+.p label:has(input:checked){border-color:var(--tinta);background:#fdf3d4}
+.p label.r{border-color:var(--oro);background:linear-gradient(90deg,#fff6d6,#fff)}
+.p label.r:has(input:checked){background:#fbe7a6}
+.p input{accent-color:var(--berm);margin-top:4px;width:18px;height:18px;flex:none}
+.p .rk{font:800 14px/1 Alegreya, serif;color:#8a5a12;background:var(--oro2);border:2px solid var(--tinta);border-radius:999px;padding:3px 8px;margin-left:6px;white-space:nowrap}
+.p .com{display:block;width:100%;margin-top:12px;font:17px/1.45 Andika,sans-serif;padding:10px 12px;border:2px solid var(--tinta);border-radius:10px;background:#fff;resize:vertical}
+.p .com:focus{outline:3px solid var(--oro);outline-offset:1px}
+.st{font-size:14px;margin-top:6px;opacity:.75;min-height:1em}
+#estado{font-size:16px;font-weight:700;opacity:.85;margin-top:14px}
+.pie{padding:26px 0 40px;font-size:15px;opacity:.8;background:var(--perg)}
+
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+@media (max-width: 900px){
+  .portada .envoltura{grid-template-columns:1fr}
+  .cap-portada{width:84px;height:84px;font-size:62px}
+  .par{grid-template-columns:1fr}
+}
+
+/* ---------- maquetas de apertura ---------- */
+.ops{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+.op3{background:var(--papel);border:3px solid var(--tinta);border-radius:14px;box-shadow:5px 5px 0 var(--tinta);overflow:hidden;display:flex;flex-direction:column}
+.op3 .txt{padding:14px 18px 18px}
+.op3 h3{font-size:22px;font-weight:800}
+.op3 p{margin:8px 0 0;font-size:16px}
+.pant{position:relative;aspect-ratio:16/10;overflow:hidden;background:#1b120a;border-bottom:3px solid var(--tinta)}
+.pant img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pant .marco{position:absolute;inset:4%;border:2px solid rgba(232,179,60,.9);box-shadow:inset 0 0 0 4px rgba(255,248,230,.25);border-radius:4px;pointer-events:none}
+.pant .titulo{position:absolute;left:0;right:0;top:9%;text-align:center;color:#2a1a0c;text-shadow:0 1px 0 #fff6dc}
+.pant .titulo b{display:block;font:800 clamp(22px,3.2vw,40px)/1 Alegreya,serif}
+.pant .titulo i{display:block;font:500 italic clamp(14px,1.6vw,20px)/1.2 Alegreya,serif;color:#6b3a14;margin-top:4px}
+.pant.oscuro .titulo{color:#fff6dc;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.pant.oscuro .titulo i{color:var(--oro2)}
+.sello{position:absolute;width:15%;aspect-ratio:1}
+.pista{position:absolute;left:0;right:0;bottom:7%;text-align:center;font:700 clamp(13px,1.3vw,16px)/1 Andika,sans-serif;color:#2a1a0c;display:flex;gap:8px;justify-content:center;align-items:center}
+.pista span{background:rgba(255,253,247,.88);padding:6px 12px;border-radius:999px;border:2px solid #2a1a0c;display:flex;gap:8px;align-items:center}
+.ver{margin:10px 18px 0;align-self:flex-start;font:700 15px/1 Andika,sans-serif;background:var(--oro2);border:2px solid var(--tinta);border-radius:999px;padding:7px 14px;cursor:pointer}
+/* animaciones (se reinician con «Ver de nuevo») */
+.anim .titulo{animation:sube 1.2s ease-out both;animation-delay:var(--dt,1.6s)}
+.anim .pista{animation:aparece .8s ease-out both;animation-delay:var(--dp,3s)}
+.anim .pista span{animation:late 1.6s ease-in-out infinite;animation-delay:var(--dp,3s)}
+.anim .sello{animation:estampa .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--ds,1s)}
+.anim .ticvuela{animation:vuela 1.6s ease-out both}
+.anim .fundido{animation:aparece 1.4s ease-out both}
+@keyframes sube{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes aparece{from{opacity:0}to{opacity:1}}
+@keyframes estampa{0%{opacity:0;transform:scale(2.2) rotate(-14deg)}100%{opacity:.95;transform:scale(1) rotate(-8deg)}}
+@keyframes late{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes vuela{from{opacity:0;transform:scale(.6) translate(30%,-10%)}to{opacity:1;transform:none}}
+.recom{display:inline-block;font:800 13px/1 Alegreya,serif;color:#8a5a12;background:var(--oro2);border:2px solid var(--tinta);border-radius:999px;padding:3px 8px;margin-left:6px;vertical-align:middle}
+.arco{margin:22px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.arco li{background:var(--papel);border:2px solid var(--tinta);border-radius:12px;padding:10px 12px;font-size:16px}
+.arco b{display:block;font:800 18px/1.1 Alegreya,serif;margin-bottom:4px}
+@media (max-width:900px){.ops{grid-template-columns:1fr}.arco{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion: reduce){.anim *{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="portada">
+  <img class="bgp" src="img/apertura-cuaderno.webp" alt="">
+  <div class="envoltura">
+    <div class="cap-portada">A</div>
+    <div>
+      <div class="kicker">Mi Piano 3 · Guardián del diseño · Clase 1 · tanda 1</div>
+      <h1>Desde que se abre <em>la app</em></h1>
+      <ul class="mezcla">
+        <li><span class="n">1</span><span><b>Tres aperturas vivas</b> para el primer segundo de la app, con el título y el sello JSB dibujados por código, no por Gemini.</span></li>
+        <li><span class="n">2</span><span><b>Los dos arreglos que pediste:</b> la sala sin el teclado extra del fondo y los niños en un solo banco.</span></li>
+        <li><span class="n">3</span><span><b>3 preguntas cortas</b> con caja de comentario. Nada está marcado.</span></li>
+      </ul>
+      <nav class="indice"><a href="#apertura">La apertura</a><a href="#arreglos">Arreglos</a><a href="#preguntas">3 preguntas</a></nav>
+    </div>
+  </div>
+</header>
+
+<section class="comp" id="apertura">
+  <div class="envoltura">
+    <h2>El primer segundo</h2>
+    <p class="intro">Así empieza todo, sentado al piano y sin tocar la tablet: aparece la escena, se estampa el sello, sale el título y la app espera a que el niño toque una tecla. Pulsa «Ver de nuevo» para repetir cada una.</p>
+    <ol class="arco">
+      <li><b>1 · Logo</b>2 a 3 segundos, sin voz. Solo el sonido elegido en la pregunta 3.</li>
+      <li><b>2 · Toca una tecla</b>Cualquier tecla del piano despierta la app. Nada que tocar en la pantalla.</li>
+      <li><b>3 · ¿Quién toca hoy?</b>Sarah o David. Lo decide el Guardián del juego; yo le pongo la cara.</li>
+      <li><b>4 · El estudio de Bach</b>Bach abre el cuaderno del niño y empieza la clase.</li>
+    </ol>
+    <div class="ops">
+      <article class="op3">
+        <div class="pant anim" style="--ds:.9s;--dt:1.5s;--dp:2.8s">
+          <img class="fundido" src="img/apertura-cuaderno.webp" alt="El cuaderno cerrado de Bach sobre su escritorio, con pluma y vela, luz de mañana">
+          <div class="marco"></div>
+          <svg class="sello" viewBox="0 0 100 100" aria-hidden="true" style="left:47%;top:58%;"><circle cx="50" cy="50" r="44" fill="#b8261b"/><circle cx="50" cy="50" r="37" fill="none" stroke="#f3c9a8" stroke-width="2.5" stroke-dasharray="3 3"/><text x="50" y="61" text-anchor="middle" font-family="Alegreya SC, serif" font-weight="800" font-size="30" fill="#fff1e0">JSB</text></svg>
+          <div class="titulo"><b>Mi Piano</b><i>El cuaderno de Bach</i></div>
+          <div class="pista"><span><svg width="34" height="16" viewBox="0 0 34 16" aria-hidden="true"><rect x="1" y="1" width="32" height="14" rx="2" fill="#fff" stroke="#2a1a0c" stroke-width="1.5"/><g stroke="#2a1a0c" stroke-width="1"><line x1="7.4" y1="1" x2="7.4" y2="15"/><line x1="13.8" y1="1" x2="13.8" y2="15"/><line x1="20.2" y1="1" x2="20.2" y2="15"/><line x1="26.6" y1="1" x2="26.6" y2="15"/></g><g fill="#2a1a0c"><rect x="5.6" y="1" width="3.6" height="8"/><rect x="12" y="1" width="3.6" height="8"/><rect x="24.8" y="1" width="3.6" height="8"/></g></svg> Toca cualquier tecla del piano</span></div>
+        </div>
+        <button class="ver" type="button">Ver de nuevo</button>
+        <div class="txt"><h3>A · El cuaderno <span class="recom">Recomendada</span></h3>
+          <p>El cuaderno cerrado de Bach sobre su escritorio. El sello rojo JSB cae sobre la tapa y aparece el título. Al tocar la tecla, el cuaderno se abre y ya estamos en la clase.</p>
+          <p class="ojo-critico">La recomiendo porque es la historia de la app en una imagen: Bach escribe un cuaderno para cada niño. Y el sello es el mismo que papá estampa el viernes.</p></div>
+      </article>
+      <article class="op3">
+        <div class="pant anim" style="--ds:1.3s;--dt:1.6s;--dp:2.8s">
+          <img class="ticvuela" src="img/apertura-tic.webp" alt="Tic, el metrónomo con alas, vuela en la sala de música hacia quien mira">
+          <div class="marco"></div>
+          <svg class="sello" viewBox="0 0 100 100" aria-hidden="true" style="right:7%;top:9%;width:11%;"><circle cx="50" cy="50" r="44" fill="#b8261b"/><circle cx="50" cy="50" r="37" fill="none" stroke="#f3c9a8" stroke-width="2.5" stroke-dasharray="3 3"/><text x="50" y="61" text-anchor="middle" font-family="Alegreya SC, serif" font-weight="800" font-size="30" fill="#fff1e0">JSB</text></svg>
+          <div class="titulo"><b>Mi Piano</b><i>El cuaderno de Bach</i></div>
+          <div class="pista"><span><svg width="34" height="16" viewBox="0 0 34 16" aria-hidden="true"><rect x="1" y="1" width="32" height="14" rx="2" fill="#fff" stroke="#2a1a0c" stroke-width="1.5"/><g stroke="#2a1a0c" stroke-width="1"><line x1="7.4" y1="1" x2="7.4" y2="15"/><line x1="13.8" y1="1" x2="13.8" y2="15"/><line x1="20.2" y1="1" x2="20.2" y2="15"/><line x1="26.6" y1="1" x2="26.6" y2="15"/></g><g fill="#2a1a0c"><rect x="5.6" y="1" width="3.6" height="8"/><rect x="12" y="1" width="3.6" height="8"/><rect x="24.8" y="1" width="3.6" height="8"/></g></svg> Toca cualquier tecla del piano</span></div>
+        </div>
+        <button class="ver" type="button">Ver de nuevo</button>
+        <div class="txt"><h3>B · Tic llega volando</h3>
+          <p>Tic entra a la sala volando y su péndulo marca cuatro pulsos antes de que salga el título. Es la más alegre y ya enseña el pulso desde el primer segundo.</p>
+          <p class="ojo-critico">Ojo: Tic ocupa el centro y le roba un poco el lugar a Bach, que es el maestro.</p></div>
+      </article>
+      <article class="op3">
+        <div class="pant oscuro anim" style="--ds:1s;--dt:1.4s;--dp:2.6s">
+          <img class="fundido" src="img/ninos-banco.webp" alt="Sarah y David sentados juntos en un solo banco frente al clave, con Tic volando">
+          <div class="marco"></div>
+          <svg class="sello" viewBox="0 0 100 100" aria-hidden="true" style="left:7%;top:8%;width:11%;"><circle cx="50" cy="50" r="44" fill="#b8261b"/><circle cx="50" cy="50" r="37" fill="none" stroke="#f3c9a8" stroke-width="2.5" stroke-dasharray="3 3"/><text x="50" y="61" text-anchor="middle" font-family="Alegreya SC, serif" font-weight="800" font-size="30" fill="#fff1e0">JSB</text></svg>
+          <div class="titulo" style="top:auto;bottom:22%"><b>Mi Piano</b><i>El cuaderno de Bach</i></div>
+          <div class="pista"><span><svg width="34" height="16" viewBox="0 0 34 16" aria-hidden="true"><rect x="1" y="1" width="32" height="14" rx="2" fill="#fff" stroke="#2a1a0c" stroke-width="1.5"/><g stroke="#2a1a0c" stroke-width="1"><line x1="7.4" y1="1" x2="7.4" y2="15"/><line x1="13.8" y1="1" x2="13.8" y2="15"/><line x1="20.2" y1="1" x2="20.2" y2="15"/><line x1="26.6" y1="1" x2="26.6" y2="15"/></g><g fill="#2a1a0c"><rect x="5.6" y="1" width="3.6" height="8"/><rect x="12" y="1" width="3.6" height="8"/><rect x="24.8" y="1" width="3.6" height="8"/></g></svg> Toca cualquier tecla del piano</span></div>
+        </div>
+        <button class="ver" type="button">Ver de nuevo</button>
+        <div class="txt"><h3>C · Sarah y David al clave</h3>
+          <p>Los dos hermanos juntos al clave, con Tic encima. Se reconocen al instante y se sienten dueños de la app.</p>
+          <p class="ojo-critico">Ojo: la imagen ya está muy llena, así que el título queda encima de los niños; además, como cada uno tiene su clase por separado, empezar con los dos juntos promete algo que no pasa.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="comp" id="arreglos">
+  <div class="envoltura">
+    <h2>Los arreglos de la prueba 3</h2>
+    <p class="intro">Lo que viste mal en la prueba 3, ya corregido con Gemini sin cambiar el estilo.</p>
+    <div class="par">
+      <article class="lado antes"><img src="img/sala-dia-antes.webp" alt="Antes: la sala con un segundo teclado pequeño al fondo, junto al violín">
+        <div class="txt"><span class="etq">Antes</span><p>Un segundo teclado pequeño al fondo, junto al violín.</p></div></article>
+      <article class="lado despues"><img src="img/sala-dia.webp" alt="Ahora: la misma sala con un solo clave; al fondo, una mesita con libros y una vela">
+        <div class="txt"><span class="etq">Ahora</span><p>Un solo clave. En su lugar quedó una mesita con dos libros y una vela. Todo lo demás está igual.</p></div></article>
+    </div>
+    <div class="par">
+      <article class="lado antes"><img src="img/ninos-dos-bancos.webp" alt="Antes: Sarah y David, cada uno en su banquito">
+        <div class="txt"><span class="etq">Antes</span><p>Cada niño en su propio banquito.</p></div></article>
+      <article class="lado despues"><img src="img/ninos-banco.webp" alt="Ahora: Sarah y David juntos en un solo banco largo frente al clave">
+        <div class="txt"><span class="etq">Ahora</span><p>Los dos en un solo banco largo, mirándose felices. La linterna quedó en el piso.</p>
+          <p class="ojo-critico">Salió al segundo intento. Ojo: en este, David ya no muestra la honda y el clave se oscureció. Si eliges la apertura C, lo repinto con la honda y el clave crema.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="preg" id="preguntas">
+  <div class="envoltura">
+    <h2>3 preguntas para Daniel</h2>
+    <p class="intro">La recomendada va primero, en dorado. Nada está marcado: elige tú. Los comentarios se guardan solos.</p>
+    <div class="lista">
+      <div class="p num"><h3>¿Con qué abre la app?</h3><div class="op">
+        <label class="r"><input type="radio" name="c1d-01" value="0">A · El cuaderno de Bach con el sello JSB <span class="rk">Recomendada</span></label>
+        <label><input type="radio" name="c1d-01" value="1">B · Tic llega volando</label>
+        <label><input type="radio" name="c1d-01" value="2">C · Sarah y David al clave</label>
+        <label><input type="radio" name="c1d-01" value="9">Otra: la escribo abajo</label>
+      </div><textarea class="com" id="c1d-01-c" rows="3" placeholder="Tus comentarios (se guardan solos)"></textarea><div class="st" id="c1d-01-s"></div></div>
+
+      <div class="p num"><h3>¿Qué dice el logo?</h3><div class="op">
+        <label class="r"><input type="radio" name="c1d-02" value="0">«Mi Piano», y debajo «El cuaderno de Bach» <span class="rk">Recomendada</span></label>
+        <label><input type="radio" name="c1d-02" value="1">Solo «Mi Piano»</label>
+        <label><input type="radio" name="c1d-02" value="2">Solo «El cuaderno de Bach»</label>
+        <label><input type="radio" name="c1d-02" value="9">Otro nombre: lo escribo abajo</label>
+      </div><textarea class="com" id="c1d-02-c" rows="3" placeholder="Tus comentarios (se guardan solos)"></textarea><div class="st" id="c1d-02-s"></div></div>
+
+      <div class="p num"><h3>¿Qué suena al abrir?</h3><div class="op">
+        <label class="r"><input type="radio" name="c1d-03" value="0">El clave toca el comienzo del Preludio en DO de Bach (música real, y DO es la nota de la clase 1) <span class="rk">Recomendada</span></label>
+        <label><input type="radio" name="c1d-03" value="1">Solo el tic-tac de Tic, cuatro pulsos</label>
+        <label><input type="radio" name="c1d-03" value="2">Silencio, y que la primera música la toque el niño</label>
+        <label><input type="radio" name="c1d-03" value="9">Otra: la escribo abajo</label>
+      </div><textarea class="com" id="c1d-03-c" rows="3" placeholder="Tus comentarios (se guardan solos)"></textarea><div class="st" id="c1d-03-s"></div></div>
+
+      <div class="p"><h3>¿Algo más que quieras decir?</h3><textarea class="com" id="c1d-00-c" rows="4" placeholder="Lo que quieras decirle al equipo (se guarda solo)"></textarea><div class="st" id="c1d-00-s"></div></div>
+    </div>
+    <p class="st" id="estado"></p>
+  </div>
+</section>
+<footer class="pie"><div class="envoltura">Cinco imágenes nuevas de Gemini (pro), sin texto ni música dentro. El título, el sello JSB, el marco y la tecla los dibuja el código. Ids y prompts en IMAGENES.md.</div></footer>
+
+<script>
+{
+let db=null;const R={},T={};
+const est=document.getElementById("estado");
+function pinta(){for(const id in R){const r=R[id];if(r.opcion!=null){const x=document.querySelector('input[name="'+id+'"][value="'+r.opcion+'"]');if(x)x.checked=true}const c=document.getElementById(id+"-c");if(c&&r.comentario&&document.activeElement!==c)c.value=r.comentario}}
+async function guarda(id){const s=document.getElementById(id+"-s");if(!db){if(s)s.textContent="Solo lectura: no se pudo guardar";return}
+ try{const r=R[id]||{};await db.doc("respuestas/"+id).set({opcion:r.opcion??null,comentario:r.comentario||"",cuando:new Date().toISOString()});if(s)s.textContent="Guardado"}
+ catch(e){if(s)s.textContent="No se pudo guardar. Vuelve a intentarlo en un momento."}}
+document.addEventListener("change",e=>{const t=e.target;if(t.type!=="radio"||!t.name.startsWith("c1d-"))return;R[t.name]=Object.assign({},R[t.name],{opcion:+t.value});guarda(t.name)});
+document.addEventListener("input",e=>{const t=e.target;if(!t.classList||!t.classList.contains("com"))return;const id=t.id.slice(0,-2);R[id]=Object.assign({},R[id],{comentario:t.value});const s=document.getElementById(id+"-s");if(s)s.textContent="…";clearTimeout(T[id]);T[id]=setTimeout(()=>guarda(id),800)});
+(async()=>{try{db=window.claude&&await window.claude.use("db")}catch(e){db=null}
+ if(!db){est.textContent="Solo lectura: abre la página con tu cuenta para guardar";return}
+ try{const snap=await db.collection("respuestas").get();snap.docs.forEach(d=>{const v=d.data();if(v)R[d.id]={opcion:v.opcion,comentario:v.comentario}});pinta();est.textContent="Tus respuestas y comentarios se guardan solos."}
+ catch(e){est.textContent="No pude cargar tus respuestas guardadas"}})();
+}
+</script>
+<script>
+document.querySelectorAll(".ver").forEach(b=>b.addEventListener("click",()=>{const p=b.previousElementSibling;p.classList.remove("anim");void p.offsetWidth;p.classList.add("anim")}));
+</script>
+</body>
+</html>
