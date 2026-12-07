@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:mp="http://www.mutopiaproject.org/piece-data/0.1/">
+
+<rdf:Description rdf:about=".">
+    <mp:title>28 melodische Übungsstücke (No. 21)</mp:title>
+    <mp:composer>DiabelliA</mp:composer>
+    <mp:opus>Op. 149</mp:opus>
+    <mp:lyricist/>
+    <mp:for>Piano Duet</mp:for>
+    <mp:date/>
+    <mp:style>Classical</mp:style>
+    <mp:metre/>
+    <mp:arranger/>
+    <mp:source>Unknown</mp:source>
+    <mp:licence>Creative Commons Attribution-ShareAlike 3.0</mp:licence>
+
+    <mp:lyFile>op149-21.ly</mp:lyFile>
+    <mp:midFile>op149-21.mid</mp:midFile>
+    <mp:psFileA4>op149-21-a4.ps.gz</mp:psFileA4>
+    <mp:pdfFileA4>op149-21-a4.pdf</mp:pdfFileA4>
+    <mp:psFileLet>op149-21-let.ps.gz</mp:psFileLet>
+    <mp:pdfFileLet>op149-21-let.pdf</mp:pdfFileLet>
+    <mp:pngFile>op149-21-preview.png</mp:pngFile>
+    <mp:pngHeight>239</mp:pngHeight>
+    <mp:pngWidth>549</mp:pngWidth>
+
+    <mp:id>Mutopia-2013/01/06-554</mp:id>
+    <mp:maintainer>Alberto Simões</mp:maintainer>
+    <mp:maintainerEmail>ambs@cpan.org</mp:maintainerEmail>
+    <mp:maintainerWeb>http://alfarrabio.di.uminho.pt/~albie</mp:maintainerWeb>
+    <mp:moreInfo/>
+    <mp:lilypondVersion>2.16.1</mp:lilypondVersion>
+</rdf:Description>
+
+</rdf:RDF>
