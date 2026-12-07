@@ -10,3 +10,15 @@
 
 Lección: para un solo banco, describir «ONE long rectangular upholstered bench… NO other stool» y decir dónde va lo que estaba encima (la linterna al piso).
 Título, sello JSB, marco y tecla: código (ver index.html).
+
+## Tanda 2 (escenarios y poses)
+| Qué | id | Archivo | Estado |
+|---|---|---|---|
+| Estudio de día repintado | 2026-12-07-c1-estudio-dia-cc28b245 | img/estudio-dia | Bien |
+| Rincón de la guía repintado | 2026-12-07-c1-rincon-dia-32a70656 | img/rincon-dia | Bien (romero de más) |
+| Sala con Mozart y Bach | 2026-12-07-c1-sala-mozart-a77f21ed | img/sala-mozart | Bien; Bach algo pequeño |
+| Bach 4 poses (abre, escribe, canta, rodillas) | 2026-12-07-c1-bach-poses-4-910a2f5b | img/bach-poses | Bien; una pose repetida |
+| Retratos Sarah y David | 2026-12-07-c1-retratos-ninos-4dfb5d68 | img/retratos-ninos | Bien |
+| Tic 4 poses | 2026-12-07-c1-tic-poses-4-bc3acce7 | — | Mal: números escritos y sin péndulo en 2 poses. Repetir pidiendo «no numbers or labels» y péndulo en cada pose |
+
+Voz: muestra de Bach (Ivan – Wise, eleven_v4) generada por el coordinador en el flow https://elevenlabs.io/app/flows/FXACMaK8lfd57ovPv8OV ; el proxy de la nube no deja bajar el MP3 (403).

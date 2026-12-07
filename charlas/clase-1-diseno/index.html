@@ -130,9 +130,9 @@ section{border-bottom:3px solid var(--tinta)}
       <ul class="mezcla">
         <li><span class="n">1</span><span><b>Tres aperturas vivas</b> para el primer segundo de la app, con el título y el sello JSB dibujados por código, no por Gemini.</span></li>
         <li><span class="n">2</span><span><b>Los dos arreglos que pediste:</b> la sala sin el teclado extra del fondo y los niños en un solo banco.</span></li>
-        <li><span class="n">3</span><span><b>3 preguntas cortas</b> con caja de comentario. Nada está marcado.</span></li>
+        <li><span class="n">3</span><span><b>4 preguntas cortas</b> con caja de comentario. Nada está marcado.</span></li>
       </ul>
-      <nav class="indice"><a href="#apertura">La apertura</a><a href="#arreglos">Arreglos</a><a href="#preguntas">3 preguntas</a></nav>
+      <nav class="indice"><a href="#apertura">La apertura</a><a href="#arreglos">Arreglos</a><a href="#escenarios">Escenarios</a><a href="#poses">Poses</a><a href="#voz">Voz de Bach</a><a href="#preguntas">4 preguntas</a></nav>
     </div>
   </div>
 </header>
@@ -211,9 +211,46 @@ section{border-bottom:3px solid var(--tinta)}
   </div>
 </section>
 
+<section class="comp" id="escenarios">
+  <div class="envoltura">
+    <h2>Los escenarios de la clase, repintados</h2>
+    <p class="intro">Los mismos lugares de la prueba 2, ahora pintados como la sala, para que todo sea un solo libro. Lo musical (teclado, notas) lo pone el código encima.</p>
+    <div class="ops">
+      <article class="op3"><div class="pant"><img src="img/estudio-dia.webp" alt="El estudio de Bach de mañana, con el cuaderno abierto en el escritorio, un globo y un violonchelo"></div>
+        <div class="txt"><h3>Bienvenida · el estudio</h3><p>El cuaderno abierto y mucha pared libre a la derecha para Bach grande cuando habla.</p></div></article>
+      <article class="op3"><div class="pant"><img src="img/rincon-dia.webp" alt="El rincón del escritorio con papel en blanco, lápices y una lata de estrellas doradas"></div>
+        <div class="txt"><h3>La guía · el rincón</h3><p>Papel, lápiz y la lata de estrellas doradas para pegar en cada DO.</p><p class="ojo-critico">Salió una matica de romero que no pedí. Me gusta, pero se puede quitar.</p></div></article>
+      <article class="op3"><div class="pant"><img src="img/sala-mozart.webp" alt="Mozart niño toca el clave en la sala y Bach lo escucha de pie con la mano en la oreja"></div>
+        <div class="txt"><h3>Música de verdad · Mozart de visita</h3><p>Mozart niño al clave y Bach escuchando a un lado, como pediste.</p><p class="ojo-critico">Ojo: Bach salió un poco más pequeño y redondo que en su hoja; para el juego se usan recortes, así que esto es la escena de referencia.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="comp" id="poses">
+  <div class="envoltura">
+    <h2>Poses nuevas</h2>
+    <p class="intro">Las que pide el guion de la clase 1 y todavía no existían.</p>
+    <div class="par">
+      <article class="lado despues"><img src="img/bach-poses.webp" alt="Bach abre el cuaderno, escribe con la pluma, canta y espera con las manos en las rodillas">
+        <div class="txt"><span class="etq">Bach</span><p>Abre el cuaderno, escribe con la pluma, canta suave y espera con las manos en las rodillas (el gesto del silencio).</p><p class="ojo-critico">Salió una pose repetida (escribe dos veces). La misma cara en todas.</p></div></article>
+      <article class="lado despues"><img src="img/retratos-ninos.webp" alt="Retratos redondos de Sarah y de David sonriendo">
+        <div class="txt"><span class="etq">Sarah y David</span><p>Los retratos para «¿Quién toca hoy?». El niño toca una tecla y se ilumina su cara.</p></div></article>
+    </div>
+    <p class="intro" style="margin-top:18px">Tic posado y esperando salió con números escritos en la imagen y sin péndulo en dos poses, así que lo repito antes de mostrártelo.</p>
+  </div>
+</section>
+
+<section class="comp" id="voz">
+  <div class="envoltura">
+    <h2>La voz de Bach: primera muestra</h2>
+    <p class="intro">Tres frases del guion con la voz «Ivan – Wise» de tu cuenta de ElevenLabs: «Hola, Sarah. Soy Juan Sebastián Baj, y hoy empiezo tu cuaderno.» · «Siéntate en la orilla del banco, con la espalda derecha.» · «Ese DO sonó redondo. Escucha otra vez.» Hay dos tomas.</p>
+    <p class="intro"><a href="https://elevenlabs.io/app/flows/FXACMaK8lfd57ovPv8OV" target="_blank" rel="noopener" style="font-weight:700;color:var(--ultra)">Escúchalas en tu ElevenLabs</a> (desde aquí no puedo bajar el audio para ponerlo en esta página).</p>
+  </div>
+</section>
+
 <section class="preg" id="preguntas">
   <div class="envoltura">
-    <h2>3 preguntas para Daniel</h2>
+    <h2>4 preguntas para Daniel</h2>
     <p class="intro">La recomendada va primero, en dorado. Nada está marcado: elige tú. Los comentarios se guardan solos.</p>
     <div class="lista">
       <div class="p num"><h3>¿Con qué abre la app?</h3><div class="op">
@@ -237,12 +274,19 @@ section{border-bottom:3px solid var(--tinta)}
         <label><input type="radio" name="c1d-03" value="9">Otra: la escribo abajo</label>
       </div><textarea class="com" id="c1d-03-c" rows="3" placeholder="Tus comentarios (se guardan solos)"></textarea><div class="st" id="c1d-03-s"></div></div>
 
+      <div class="p num"><h3>¿La voz de Bach?</h3><div class="op">
+        <label class="r"><input type="radio" name="c1d-04" value="0">«Ivan – Wise» tal como suena en la muestra <span class="rk">Recomendada</span></label>
+        <label><input type="radio" name="c1d-04" value="1">Ivan, pero más lento y más suave</label>
+        <label><input type="radio" name="c1d-04" value="2">Otra voz: muéstrame 2 o 3 más</label>
+        <label><input type="radio" name="c1d-04" value="9">Otra: la escribo abajo</label>
+      </div><textarea class="com" id="c1d-04-c" rows="3" placeholder="Tus comentarios (se guardan solos)"></textarea><div class="st" id="c1d-04-s"></div></div>
+
       <div class="p"><h3>¿Algo más que quieras decir?</h3><textarea class="com" id="c1d-00-c" rows="4" placeholder="Lo que quieras decirle al equipo (se guarda solo)"></textarea><div class="st" id="c1d-00-s"></div></div>
     </div>
     <p class="st" id="estado"></p>
   </div>
 </section>
-<footer class="pie"><div class="envoltura">Cinco imágenes nuevas de Gemini (pro), sin texto ni música dentro. El título, el sello JSB, el marco y la tecla los dibuja el código. Ids y prompts en IMAGENES.md.</div></footer>
+<footer class="pie"><div class="envoltura">Diez imágenes nuevas de Gemini (pro), sin texto ni música dentro. El título, el sello JSB, el marco y la tecla los dibuja el código. Ids y prompts en IMAGENES.md.</div></footer>
 
 <script>
 {
