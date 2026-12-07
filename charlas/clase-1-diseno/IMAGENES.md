@@ -45,3 +45,8 @@ Ronda 2 (Daniel): c1d-05 «quedó mal, los niños no están en el piano; título
 | Emblema Tic en medallón | 2026-12-07-c1-logo-tic-2749d891 | img/logo-tic (recorte) | Bien |
 Logos C (capital iluminada) y D (caligrafía Pinyon Script + sello JSB) son puro código.
 Ronda 3 (Daniel, c1d-07): composición y look bien; faltaba que ambos estén sentados; «No me convence el logo».
+
+## Ronda 5 · inspirada en la portada de Letras 2 (pedido de Daniel)
+| M capital iluminada azul y oro con lira | 2026-12-07-c1-logo-capital-m-24004a9a | img/logo-m (recorte con halo) | Muy bien; «i Piano» por código (Fraunces 900, azul, borde oro, halo crema) |
+| Portada gran salón con cúpula de angelitos músicos | 2026-12-07-c1-portada-salon-eb13c7ac | img/portada-salon | Muy bien; niños sentados, Bach a la derecha |
+Ronda 4 (Daniel): «No me convence el logo» → pidió algo tan bonito como Letras. Página reorganizada en pestañas.
