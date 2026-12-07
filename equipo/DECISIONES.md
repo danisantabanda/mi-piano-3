@@ -31,3 +31,4 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - Máximo UNA lección nueva por día; después se puede oír su página, tocar con Mozart o repasar. La siguiente abre al otro día (el sueño consolida lo motor, Walker et al. 2002). No cambia lo aprobado.
 - Portada: los DO brillan suave; tecla equivocada → brilla el DO cercano y Bach: «Ese no. DO vive junto a las dos teclas negras.» A la segunda, cualquier tecla abre.
 - Guion: 139 audios y 3 cantos (equipo/guion/clase-1.md, PR #4).
+- Daniel pidió que la lección 1 tenga más que DO. Sarah: DO, RE, MI con dedos 1-2-3; dúo «MI MI RE RE DO» (final de la frase A). David: DO y RE (RE entre las dos negras); dúo «RE RE DO» con respaldo a solo el último DO. La idea de la clase sigue siendo el pulso. La unidad 1 se corre (Sarah lección 2 = la blanca; David lección 2 = MI). PR #4, commit 047d4ca.
