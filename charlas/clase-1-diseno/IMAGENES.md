@@ -29,3 +29,4 @@ Voz: muestra de Bach (Ivan – Wise, eleven_v4) generada por el coordinador en e
 | Pausa · cuaderno entreabierto | 2026-12-07-c1-pausa-cuaderno-03dcedfb | img/pausa-cuaderno | Bien, mismo escritorio que la apertura |
 | Sarah y David de pie y en venia con guiño | 2026-12-07-c1-ninos-venia-18db9c87 | img/ninos-venia | Bien |
 | Aplauso de Bach, Tic y Mozart | 2026-12-07-c1-aplauso-dee1ff94 | img/aplauso | Bien |
+| Portada con los niños de pie (prueba) | 2026-12-07-c1-portada-ninos-10bb5bd2 | — | Mal: dejó una franja vacía arriba y Tic con doble péndulo. Mejor plan: portada = sala-dia + recortes de ninos-venia animados por código (respirar, venia, guiño) |
