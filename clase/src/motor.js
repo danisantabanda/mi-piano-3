@@ -64,7 +64,7 @@ async function aporreo() {
   C.cnt.aporreos = (C.cnt.aporreos || 0) + 1; const k = C.cnt.aporreos; lg('aporreo', { n: k }); (reg().aporreos = reg().aporreos || []).push({ k, momento: C.clase && C.clase.idx, paso: C.arr.paso });
   Voz.parar(); V.pulso.act = false; A.silencio(); Esc.limpiar(); V.kb.pista([]); const guard = V.est.bach; V.bach('rodillas', 'm', guard ? guard.lado : 'der');
   await bach('b-gen-016'); await dormir(2); await bach('b-gen-017');
-  if (k >= 2 && !C.clase.cuerpoHecho) { C.clase.cuerpoHecho = true; await bach('b-gen-018'); V.tic('posado', 560, 250, .7); await pulso(60, 30); }
+  if (k >= 2 && !C.clase.cuerpoHecho) { C.clase.cuerpoHecho = true; await bach('b-gen-018'); V.tic('posado', POS_TIC[0], POS_TIC[1], POS_TIC[2]); await pulso(60, 30); }
   if (guard) V.bach(guard.pose, guard.tam, guard.lado); Esc.limpiar();
 }
 async function otraCosa() {
@@ -186,7 +186,7 @@ const Duo = {
       Part.dor = new Set(dorados.map(d => d.c + ':' + d.i)); Part.set({ desde: base, comp: -1 });
       const t = Duo.trecho(base, c0, T.vt + .3, null, c => Part.set({ comp: c, desde: base })); await dormir(t - T.vt + .1);
       // calderón: espera
-      Part.set({ comp: c0 }); let i = 0, ult = null, antes = null; V.tic('posado', 440, 332, .62);
+      Part.set({ comp: c0 }); let i = 0, ult = null, antes = null; V.tic('posado', 806, 380, .5);
       const esp = dorados.map(d => d.n - 12); C.arr.esperando = esp; C.arr.paso = 'duo'; C.arr.serial = (C.arr.serial || 0) + 1; C.arr.modo = 'duo'; C.arr.diag = false;
       const marcar = () => { C.arr.idx = i; V.kb.pista(i < dorados.length ? [dorados[i].n - 12] : [], true); Part.dor = new Set(dorados.slice(0, 0).map(d => d.c + ':' + d.i)); dorados.forEach(d => Part.dor.add(d.c + ':' + d.i)); Part.dibujar(); };
       marcar(); let falla = 0, aporr = false, espT = 0, error1 = new Array(dorados.length).fill(false);

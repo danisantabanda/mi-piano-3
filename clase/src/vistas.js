@@ -6,32 +6,39 @@ const ARTE = (/*@arte*/'portada-salon-hd estudio-dia sala-dia sala-tarde sala-mo
 const IMG = {};
 // rectángulos medidos sobre las láminas de 1376×768
 const REC = {
-  bach: { libro: [128, 50, 446, 372], escribe: [553, 55, 860, 366], escribe2: [138, 395, 446, 712], canta: [560, 395, 866, 706], rodillas: [965, 235, 1272, 692] },
-  sarah: { pie: [58, 96, 348, 684], venia: [366, 166, 702, 680] },
-  david: { pie: [770, 148, 980, 684], venia: [1056, 170, 1318, 684] },
-  tic: { cuerpo: [112, 150, 442, 512], vuela: [530, 232, 918, 574], duerme: [968, 150, 1296, 512] },
-  ap: { bach: [100, 112, 510, 676], tic: [568, 158, 922, 614], mozart: [952, 142, 1284, 676] },
+  bach: { libro: [112, 36, 472, 388], escribe: [538, 40, 884, 388], escribe2: [122, 392, 472, 732], canta: [544, 392, 888, 732], rodillas: [948, 222, 1296, 724] },
+  sarah: { pie: [44, 88, 356, 702], venia: [358, 158, 714, 702] },
+  david: { pie: [758, 140, 994, 702], venia: [1044, 162, 1334, 702] },
+  tic: { cuerpo: [100, 140, 456, 532], vuela: [514, 224, 936, 670], duerme: [956, 140, 1312, 532] },
+  // varilla del péndulo pintada en la lámina (el péndulo se dibuja por código): se borra de las poses con cuerpo
+  ticBorra: { cuerpo: [244, 506, 270, 540], duerme: [1100, 506, 1126, 540] },
+  ap: { bach: [88, 100, 526, 700], tic: [554, 148, 938, 634], mozart: [938, 130, 1304, 700] },
 };
 const RET = { sarah: [126, 126, 640, 640], david: [750, 132, 1246, 630], bach: [150, 56, 342, 232], mozart: [1030, 150, 1262, 400] };
 const SP = { bach: {}, sarah: {}, david: {}, tic: {}, ap: {}, ret: {} };
 function cargarImg(nombre) { return new Promise(res => { const i = new Image(); i.onload = () => { IMG[nombre] = i; res(i); }; i.onerror = () => res(null); i.src = 'arte/' + nombre + '.webp'; }); }
 // recorte con el papel quitado: se inunda desde el borde lo que se parece al color del papel
-function recorte(img, r, sinFondo) {
+function recorte(img, r, sinFondo, borra) {
   const w = r[2] - r[0], h = r[3] - r[1], cv = document.createElement('canvas'); cv.width = w; cv.height = h;
   const cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(img, r[0], r[1], w, h, 0, 0, w, h);
   if (sinFondo) {
     const id = cx.getImageData(0, 0, w, h), d = id.data, N = w * h;
     // color del papel: promedio de las esquinas
     let br = 0, bg = 0, bb = 0, k = 0; [[2, 2], [w - 8, 2], [2, h - 8], [w - 8, h - 8]].forEach(([x, y]) => { for (let j = 0; j < 6; j++) for (let i = 0; i < 6; i++) { const o = ((y + j) * w + x + i) * 4; br += d[o]; bg += d[o + 1]; bb += d[o + 2]; k++; } }); br /= k; bg /= k; bb /= k;
-    const dist = o => Math.hypot(d[o] - br, d[o + 1] - bg, d[o + 2] - bb);
+    // el papel es amarillento (R−B grande); la peluca blanca y las alas son grises/blancas (R−B pequeño): se exige las dos cosas
+    const dist = o => Math.hypot(d[o] - br, d[o + 1] - bg, d[o + 2] - bb), cro0 = br - bb, croma = o => Math.abs((d[o] - d[o + 2]) - cro0);
     const fondo = new Uint8Array(N), pila = []; const TH = 40;
-    const intenta = (x, y) => { if (x < 0 || y < 0 || x >= w || y >= h) return; const i = y * w + x; if (fondo[i]) return; if (dist(i * 4) < TH) { fondo[i] = 1; pila.push(i); } };
+    const intenta = (x, y) => { if (x < 0 || y < 0 || x >= w || y >= h) return; const i = y * w + x; if (fondo[i]) return; if (dist(i * 4) < TH && croma(i * 4) < cro0 * .42) { fondo[i] = 1; pila.push(i); } };
     for (let x = 0; x < w; x++) { intenta(x, 0); intenta(x, h - 1); } for (let y = 0; y < h; y++) { intenta(0, y); intenta(w - 1, y); }
     while (pila.length) { const i = pila.pop(), x = i % w, y = (i / w) | 0; intenta(x + 1, y); intenta(x - 1, y); intenta(x, y + 1); intenta(x, y - 1); }
+    // halo: dos pasadas quitan el borde amarillento que queda entre el papel y el dibujo (solo lo muy parecido al papel, para no morder la peluca)
+    for (let pasada = 0; pasada < 2; pasada++) { const nuevos = []; for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x; if (fondo[i]) continue; if (fondo[i - 1] || fondo[i + 1] || fondo[i - w] || fondo[i + w]) { const o = i * 4; if (dist(o) < TH * 1.7 && croma(o) < cro0 * .6) nuevos.push(i); } } nuevos.forEach(i => { fondo[i] = 1; }); }
     // borde suave: un píxel de transición alrededor
     const a = new Uint8Array(N); for (let i = 0; i < N; i++) a[i] = fondo[i] ? 0 : 255;
     for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x; if (!fondo[i]) { let n = 0; for (let j = -1; j <= 1; j++) for (let l = -1; l <= 1; l++) if (fondo[i + j * w + l]) n++; if (n) a[i] = 255 - n * 22; } }
-    for (let i = 0; i < N; i++) d[i * 4 + 3] = a[i]; cx.putImageData(id, 0, 0);
+    for (let i = 0; i < N; i++) d[i * 4 + 3] = a[i];
+    if (borra) { const bx0 = Math.max(0, borra[0] - r[0]), by0 = Math.max(0, borra[1] - r[1]), bx1 = Math.min(w, borra[2] - r[0]), by1 = Math.min(h, borra[3] - r[1]); for (let y = by0; y < by1; y++) for (let x = bx0; x < bx1; x++) d[(y * w + x) * 4 + 3] = 0; }
+    cx.putImageData(id, 0, 0);
   }
   return { url: cv.toDataURL('image/png'), w, h };
 }
@@ -40,7 +47,7 @@ function prepararSprites() {
   Object.keys(REC.bach).forEach(k => SP.bach[k] = recorte(L, REC.bach[k], true));
   Object.keys(REC.sarah).forEach(k => SP.sarah[k] = recorte(N, REC.sarah[k], true));
   Object.keys(REC.david).forEach(k => SP.david[k] = recorte(N, REC.david[k], true));
-  Object.keys(REC.tic).forEach(k => SP.tic[k] = recorte(T_, REC.tic[k], true));
+  Object.keys(REC.tic).forEach(k => SP.tic[k] = recorte(T_, REC.tic[k], true, REC.ticBorra[k]));
   Object.keys(REC.ap).forEach(k => SP.ap[k] = recorte(P, REC.ap[k], true));
   SP.ret.sarah = recorte(R, RET.sarah, false); SP.ret.david = recorte(R, RET.david, false);
   SP.ret.bach = recorte(L, RET.bach, false); SP.ret.mozart = recorte(P, RET.mozart, false); SP.ret.tic = recorte(T_, [160, 195, 400, 380], true);
@@ -108,7 +115,8 @@ V.sp = function (id, sp, x, y, w, op) {
   op = op || {}; let d = V.pj[id];
   if (!d) { d = V.pj[id] = el('div', 'sp', V.capaPj); d.style.opacity = 0; }
   if (sp) { d.style.backgroundImage = 'url(' + sp.url + ')'; const h = w * sp.h / sp.w; d.style.width = w + 'px'; d.style.height = h + 'px'; d.style.left = x + 'px'; d.style.top = (op.bottom != null ? V.H - op.bottom - h : y) + 'px'; }
-  d.style.opacity = op.op == null ? 1 : op.op; d.style.zIndex = op.z || 5; d.style.transform = op.tf || ''; d.classList.toggle('resp', op.resp !== false);
+  d.style.opacity = op.op == null ? 1 : op.op; const mk = op.fade ? 'linear-gradient(#000 ' + Math.round(100 - op.fade) + '%,transparent)' : ''; d.style.webkitMaskImage = d.style.maskImage = mk;
+  d.style.zIndex = op.z || 5; d.style.transform = op.tf || ''; d.classList.toggle('resp', op.resp !== false);
   return d;
 };
 V.ocultar = id => { const d = V.pj[id]; if (d) d.style.opacity = 0; };
@@ -118,7 +126,7 @@ V.bach = function (pose, tam, lado, op) {
   op = op || {}; if (!pose) { V.ocultar('bach'); V.est.bach = null; return; }
   const sp = SP.bach[pose], h = TAM[tam || 'm'], w = h * sp.w / sp.h, kb = V.kbVisible ? 150 : 8;
   const x = lado === 'izq' ? 40 : lado === 'centro' ? (1280 - w) / 2 : 1280 - w - 36;
-  V.est.bach = { pose, tam, lado }; const d = V.sp('bach', sp, x, 0, w, { bottom: op.bottom != null ? op.bottom : kb, resp: true, z: 6 });
+  V.est.bach = { pose, tam, lado, kbAntes: V.kbVisible }; const d = V.sp('bach', sp, x, 0, w, { bottom: op.bottom != null ? op.bottom : kb, resp: true, z: 6, fade: pose === 'rodillas' ? 0 : 15 });
   V.bachE = d; d.classList.toggle('habla', !!V.hablaOn); return d;
 };
 V.habla = function (si) { V.hablaOn = si; const d = V.pj.bach; if (d) d.classList.toggle('habla', !!si && d.style.opacity != 0); };
@@ -148,7 +156,7 @@ V.oscuro = si => V.osc.classList.toggle('on', !!si);
 // cartela de pergamino con borde dorado (Mozart, Tic y los cantos de Bach)
 V.cartela = function (quien, texto, op) {
   op = op || {}; let c = V.cartelaE; if (!c) { c = V.cartelaE = el('div', 'cartela', V.E); c.style.zIndex = 26; c.innerHTML = '<div class="retrato"></div><div class="quien"></div><div class="tx"></div>'; }
-  c.className = 'cartela' + (op.canto ? ' canto' : '') + (V.est.cartelaArriba ? ' arriba' : ''); c.style.opacity = 1;
+  c.className = 'cartela' + (op.canto ? ' canto' : '') + (V.est.cartelaArriba ? ' arriba' : V.est.fondo === 'sala-mozart' ? ' mz' : ''); c.style.opacity = 1;
   c.querySelector('.tx').textContent = (op.canto ? '♪ ' : '') + texto; c.querySelector('.quien').textContent = { mozart: 'Mozart', tic: 'Tic', bach: 'Bach' }[quien] || '';
   const r = c.querySelector('.retrato'); const sp = SP.ret[quien]; if (sp) { r.style.backgroundImage = 'url(' + sp.url + ')'; r.style.display = ''; } else r.style.display = 'none';
 };
@@ -169,6 +177,7 @@ V.kb.construir = function (lo, hi) {
 V.kb.plegar = function (n) { const K = V.kb; while (n < K.lo) n += 12; while (n > K.hi) n -= 12; return n; };
 V.kb.mostrar = function (si, op) {
   op = op || {}; V.kbVisible = !!si; if (si) V.kb.construir(op.lo != null ? op.lo : 48, op.hi != null ? op.hi : 84);
+  if (V.est.bach && V.est.bach.kbAntes !== V.kbVisible) { const b = V.est.bach; V.bach(b.pose, b.tam, b.lado); } // Bach se reacomoda sobre el teclado (o baja si se va)
   V.tecl.style.opacity = si ? 1 : 0; V.tecl.style.transform = si ? 'none' : 'translateY(40px)'; V.tecl.classList.toggle('grande', !!op.grande);
   V.tecl.style.pointerEvents = si && (G.d.ajustes.teclado || Q.get('pantalla') === '1') ? 'auto' : 'none';
 };

@@ -26,6 +26,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1a1008;font-family:
 #btn-pausa svg{width:52px;height:44px}
 .cartela{position:absolute;left:64px;bottom:162px;width:max-content;min-width:300px;max-width:520px;padding:12px 26px 14px 104px;background:linear-gradient(#faf0d0,#ecdcac);border:4px solid var(--oro);border-radius:20px;box-shadow:0 8px 18px rgba(40,20,0,.45),inset 0 0 16px rgba(150,100,30,.25);transition:opacity .6s;pointer-events:none}
 .cartela.arriba{left:auto;right:30px;bottom:auto;top:150px;max-width:330px;z-index:40!important}
+.cartela.mz{left:auto;right:30px;bottom:auto;top:296px;min-width:260px;max-width:290px;padding-left:92px}
 .cartela .tx{font:600 23px/1.2 Alegreya,serif;color:var(--tinta)}
 .cartela .quien{font:700 italic 21px/1 "Cormorant Garamond",serif;color:#8a2a1a;letter-spacing:.05em;margin-bottom:3px}
 .cartela.canto .tx{font-style:italic;color:var(--azul)}

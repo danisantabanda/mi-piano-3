@@ -46,6 +46,31 @@ window.__clase = {
   vel(x) { T.vel = Math.max(1, +x || 1); },
   reset() { try { localStorage.removeItem(G.k); sessionStorage.clear(); } catch (e) { } location.reload(); },
   nino(tipo, quien) { Sim.tipo = tipo || 'bueno'; Sim.quien = quien || 'sarah'; Sim.activo = Sim.tipo !== 'nada' || true; Sim.sig = ''; Sim.qn = 0; Sim.pn = 0; Sim.serieR = Sim.serieT = -1; lg('nino', { tipo: Sim.tipo, quien: Sim.quien }); },
+  // choques(): para Bach y Tic visibles (cajas reales), ¿se salen de la pantalla o los tapa (>8 % de su área) algo con z mayor?
+  choques() {
+    const E = V.E, er = E.getBoundingClientRect(), k = er.width / 1280, out = [];
+    const caja = e => { const r = e.getBoundingClientRect(); return { x0: (r.left - er.left) / k, y0: (r.top - er.top) / k, x1: (r.right - er.left) / k, y1: (r.bottom - er.top) / k }; };
+    const vis = e => { if (!e) return false; for (let n = e; n && n !== E; n = n.parentElement) { const cs = getComputedStyle(n); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < .3) return false; } const r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4; };
+    const zde = e => { let n = e; while (n && n !== E) { const z = getComputedStyle(n).zIndex; if (z !== 'auto') return +z; n = n.parentElement; } return 0; };
+    const nombre = e => e.id ? '#' + e.id : (e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\s+/)[0] : e.tagName);
+    const sujetos = [['bach', V.pj.bach], ['tic', V.pj.tic]].filter(([, e]) => vis(e));
+    // candidatos: todo lo que cuelga de #esc y no es fondo ni capa; los sprites de la capa de personajes cuentan por separado
+    const cand = []; [...E.children].forEach(e => { if (e === V.capaPj || e.classList.contains('bg') || e.id === 'oscuro') return; if (vis(e)) cand.push(e); });
+    [...V.capaPj.children].forEach(e => { if (vis(e)) cand.push(e); });
+    // y las pantallas internas (cartela de ya-hizo, etc.) no tapan a nadie: solo se miran los elementos directos y los sprites
+    sujetos.forEach(([q, e]) => {
+      if (e.getAnimations().some(an => ['left', 'top', 'opacity'].includes(an.transitionProperty))) return; // en pleno desplazamiento: se mide cuando se asienta
+      const b = caja(e), a = (b.x1 - b.x0) * (b.y1 - b.y0), zs = zde(e), mot = [];
+      if (b.x0 < -2 || b.y0 < -2 || b.x1 > 1282 || b.y1 > V.H + 2) out.push({ quien: q, tipo: 'fuera', caja: [b.x0, b.y0, b.x1, b.y1].map(Math.round) });
+      const rs = [];
+      cand.forEach(c => { if (c === e || c === V.pj[q === 'tic' ? 'ticp' : '__']) return; if (c.classList.contains('pant') && !c.classList.contains('on')) return; if (zde(c) <= zs) return; if (c.getAnimations().some(an => an.transitionProperty === 'opacity' && an.playState === 'running')) return; if (c.classList.contains('pant')) return; if (['sello', 'btn-pausa', 'tira'].includes(c.id)) return; const r = caja(c); rs.push({ c, r }); });
+      let tapados = 0, N = 30, por = {};
+      for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const px = b.x0 + (i + .5) / N * (b.x1 - b.x0), py = b.y0 + (j + .5) / N * (b.y1 - b.y0); const hit = rs.find(({ r }) => px >= r.x0 && px <= r.x1 && py >= r.y0 && py <= r.y1); if (hit) { tapados++; const nm = nombre(hit.c); por[nm] = (por[nm] || 0) + 1; } }
+      const pc = tapados / (N * N);
+      if (pc > .08) out.push({ quien: q, tipo: 'tapado', pct: Math.round(pc * 100), por: Object.keys(por).map(n => n + ' ' + Math.round(por[n] / (N * N) * 100) + '%').join(', ') });
+    });
+    return out;
+  },
   frases() { return (C.frases || []).slice(); },
   guardado() { return JSON.parse(JSON.stringify(G.d)); },
   pausar() { Pausa.abrir('boton', { tecla: false }); }, panel() { Panel.abrir(); },

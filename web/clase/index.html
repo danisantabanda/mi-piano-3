@@ -34,6 +34,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1a1008;font-family:
 #btn-pausa svg{width:52px;height:44px}
 .cartela{position:absolute;left:64px;bottom:162px;width:max-content;min-width:300px;max-width:520px;padding:12px 26px 14px 104px;background:linear-gradient(#faf0d0,#ecdcac);border:4px solid var(--oro);border-radius:20px;box-shadow:0 8px 18px rgba(40,20,0,.45),inset 0 0 16px rgba(150,100,30,.25);transition:opacity .6s;pointer-events:none}
 .cartela.arriba{left:auto;right:30px;bottom:auto;top:150px;max-width:330px;z-index:40!important}
+.cartela.mz{left:auto;right:30px;bottom:auto;top:296px;min-width:260px;max-width:290px;padding-left:92px}
 .cartela .tx{font:600 23px/1.2 Alegreya,serif;color:var(--tinta)}
 .cartela .quien{font:700 italic 21px/1 "Cormorant Garamond",serif;color:#8a2a1a;letter-spacing:.05em;margin-bottom:3px}
 .cartela.canto .tx{font-style:italic;color:var(--azul)}
@@ -1704,32 +1705,39 @@ const ARTE = (/*@arte*/'portada-salon-hd estudio-dia sala-dia sala-tarde sala-mo
 const IMG = {};
 // rectángulos medidos sobre las láminas de 1376×768
 const REC = {
-  bach: { libro: [128, 50, 446, 372], escribe: [553, 55, 860, 366], escribe2: [138, 395, 446, 712], canta: [560, 395, 866, 706], rodillas: [965, 235, 1272, 692] },
-  sarah: { pie: [58, 96, 348, 684], venia: [366, 166, 702, 680] },
-  david: { pie: [770, 148, 980, 684], venia: [1056, 170, 1318, 684] },
-  tic: { cuerpo: [112, 150, 442, 512], vuela: [530, 232, 918, 574], duerme: [968, 150, 1296, 512] },
-  ap: { bach: [100, 112, 510, 676], tic: [568, 158, 922, 614], mozart: [952, 142, 1284, 676] },
+  bach: { libro: [112, 36, 472, 388], escribe: [538, 40, 884, 388], escribe2: [122, 392, 472, 732], canta: [544, 392, 888, 732], rodillas: [948, 222, 1296, 724] },
+  sarah: { pie: [44, 88, 356, 702], venia: [358, 158, 714, 702] },
+  david: { pie: [758, 140, 994, 702], venia: [1044, 162, 1334, 702] },
+  tic: { cuerpo: [100, 140, 456, 532], vuela: [514, 224, 936, 670], duerme: [956, 140, 1312, 532] },
+  // varilla del péndulo pintada en la lámina (el péndulo se dibuja por código): se borra de las poses con cuerpo
+  ticBorra: { cuerpo: [244, 506, 270, 540], duerme: [1100, 506, 1126, 540] },
+  ap: { bach: [88, 100, 526, 700], tic: [554, 148, 938, 634], mozart: [938, 130, 1304, 700] },
 };
 const RET = { sarah: [126, 126, 640, 640], david: [750, 132, 1246, 630], bach: [150, 56, 342, 232], mozart: [1030, 150, 1262, 400] };
 const SP = { bach: {}, sarah: {}, david: {}, tic: {}, ap: {}, ret: {} };
 function cargarImg(nombre) { return new Promise(res => { const i = new Image(); i.onload = () => { IMG[nombre] = i; res(i); }; i.onerror = () => res(null); i.src = 'arte/' + nombre + '.webp'; }); }
 // recorte con el papel quitado: se inunda desde el borde lo que se parece al color del papel
-function recorte(img, r, sinFondo) {
+function recorte(img, r, sinFondo, borra) {
   const w = r[2] - r[0], h = r[3] - r[1], cv = document.createElement('canvas'); cv.width = w; cv.height = h;
   const cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(img, r[0], r[1], w, h, 0, 0, w, h);
   if (sinFondo) {
     const id = cx.getImageData(0, 0, w, h), d = id.data, N = w * h;
     // color del papel: promedio de las esquinas
     let br = 0, bg = 0, bb = 0, k = 0; [[2, 2], [w - 8, 2], [2, h - 8], [w - 8, h - 8]].forEach(([x, y]) => { for (let j = 0; j < 6; j++) for (let i = 0; i < 6; i++) { const o = ((y + j) * w + x + i) * 4; br += d[o]; bg += d[o + 1]; bb += d[o + 2]; k++; } }); br /= k; bg /= k; bb /= k;
-    const dist = o => Math.hypot(d[o] - br, d[o + 1] - bg, d[o + 2] - bb);
+    // el papel es amarillento (R−B grande); la peluca blanca y las alas son grises/blancas (R−B pequeño): se exige las dos cosas
+    const dist = o => Math.hypot(d[o] - br, d[o + 1] - bg, d[o + 2] - bb), cro0 = br - bb, croma = o => Math.abs((d[o] - d[o + 2]) - cro0);
     const fondo = new Uint8Array(N), pila = []; const TH = 40;
-    const intenta = (x, y) => { if (x < 0 || y < 0 || x >= w || y >= h) return; const i = y * w + x; if (fondo[i]) return; if (dist(i * 4) < TH) { fondo[i] = 1; pila.push(i); } };
+    const intenta = (x, y) => { if (x < 0 || y < 0 || x >= w || y >= h) return; const i = y * w + x; if (fondo[i]) return; if (dist(i * 4) < TH && croma(i * 4) < cro0 * .42) { fondo[i] = 1; pila.push(i); } };
     for (let x = 0; x < w; x++) { intenta(x, 0); intenta(x, h - 1); } for (let y = 0; y < h; y++) { intenta(0, y); intenta(w - 1, y); }
     while (pila.length) { const i = pila.pop(), x = i % w, y = (i / w) | 0; intenta(x + 1, y); intenta(x - 1, y); intenta(x, y + 1); intenta(x, y - 1); }
+    // halo: dos pasadas quitan el borde amarillento que queda entre el papel y el dibujo (solo lo muy parecido al papel, para no morder la peluca)
+    for (let pasada = 0; pasada < 2; pasada++) { const nuevos = []; for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x; if (fondo[i]) continue; if (fondo[i - 1] || fondo[i + 1] || fondo[i - w] || fondo[i + w]) { const o = i * 4; if (dist(o) < TH * 1.7 && croma(o) < cro0 * .6) nuevos.push(i); } } nuevos.forEach(i => { fondo[i] = 1; }); }
     // borde suave: un píxel de transición alrededor
     const a = new Uint8Array(N); for (let i = 0; i < N; i++) a[i] = fondo[i] ? 0 : 255;
     for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x; if (!fondo[i]) { let n = 0; for (let j = -1; j <= 1; j++) for (let l = -1; l <= 1; l++) if (fondo[i + j * w + l]) n++; if (n) a[i] = 255 - n * 22; } }
-    for (let i = 0; i < N; i++) d[i * 4 + 3] = a[i]; cx.putImageData(id, 0, 0);
+    for (let i = 0; i < N; i++) d[i * 4 + 3] = a[i];
+    if (borra) { const bx0 = Math.max(0, borra[0] - r[0]), by0 = Math.max(0, borra[1] - r[1]), bx1 = Math.min(w, borra[2] - r[0]), by1 = Math.min(h, borra[3] - r[1]); for (let y = by0; y < by1; y++) for (let x = bx0; x < bx1; x++) d[(y * w + x) * 4 + 3] = 0; }
+    cx.putImageData(id, 0, 0);
   }
   return { url: cv.toDataURL('image/png'), w, h };
 }
@@ -1738,7 +1746,7 @@ function prepararSprites() {
   Object.keys(REC.bach).forEach(k => SP.bach[k] = recorte(L, REC.bach[k], true));
   Object.keys(REC.sarah).forEach(k => SP.sarah[k] = recorte(N, REC.sarah[k], true));
   Object.keys(REC.david).forEach(k => SP.david[k] = recorte(N, REC.david[k], true));
-  Object.keys(REC.tic).forEach(k => SP.tic[k] = recorte(T_, REC.tic[k], true));
+  Object.keys(REC.tic).forEach(k => SP.tic[k] = recorte(T_, REC.tic[k], true, REC.ticBorra[k]));
   Object.keys(REC.ap).forEach(k => SP.ap[k] = recorte(P, REC.ap[k], true));
   SP.ret.sarah = recorte(R, RET.sarah, false); SP.ret.david = recorte(R, RET.david, false);
   SP.ret.bach = recorte(L, RET.bach, false); SP.ret.mozart = recorte(P, RET.mozart, false); SP.ret.tic = recorte(T_, [160, 195, 400, 380], true);
@@ -1806,7 +1814,8 @@ V.sp = function (id, sp, x, y, w, op) {
   op = op || {}; let d = V.pj[id];
   if (!d) { d = V.pj[id] = el('div', 'sp', V.capaPj); d.style.opacity = 0; }
   if (sp) { d.style.backgroundImage = 'url(' + sp.url + ')'; const h = w * sp.h / sp.w; d.style.width = w + 'px'; d.style.height = h + 'px'; d.style.left = x + 'px'; d.style.top = (op.bottom != null ? V.H - op.bottom - h : y) + 'px'; }
-  d.style.opacity = op.op == null ? 1 : op.op; d.style.zIndex = op.z || 5; d.style.transform = op.tf || ''; d.classList.toggle('resp', op.resp !== false);
+  d.style.opacity = op.op == null ? 1 : op.op; const mk = op.fade ? 'linear-gradient(#000 ' + Math.round(100 - op.fade) + '%,transparent)' : ''; d.style.webkitMaskImage = d.style.maskImage = mk;
+  d.style.zIndex = op.z || 5; d.style.transform = op.tf || ''; d.classList.toggle('resp', op.resp !== false);
   return d;
 };
 V.ocultar = id => { const d = V.pj[id]; if (d) d.style.opacity = 0; };
@@ -1816,7 +1825,7 @@ V.bach = function (pose, tam, lado, op) {
   op = op || {}; if (!pose) { V.ocultar('bach'); V.est.bach = null; return; }
   const sp = SP.bach[pose], h = TAM[tam || 'm'], w = h * sp.w / sp.h, kb = V.kbVisible ? 150 : 8;
   const x = lado === 'izq' ? 40 : lado === 'centro' ? (1280 - w) / 2 : 1280 - w - 36;
-  V.est.bach = { pose, tam, lado }; const d = V.sp('bach', sp, x, 0, w, { bottom: op.bottom != null ? op.bottom : kb, resp: true, z: 6 });
+  V.est.bach = { pose, tam, lado, kbAntes: V.kbVisible }; const d = V.sp('bach', sp, x, 0, w, { bottom: op.bottom != null ? op.bottom : kb, resp: true, z: 6, fade: pose === 'rodillas' ? 0 : 15 });
   V.bachE = d; d.classList.toggle('habla', !!V.hablaOn); return d;
 };
 V.habla = function (si) { V.hablaOn = si; const d = V.pj.bach; if (d) d.classList.toggle('habla', !!si && d.style.opacity != 0); };
@@ -1846,7 +1855,7 @@ V.oscuro = si => V.osc.classList.toggle('on', !!si);
 // cartela de pergamino con borde dorado (Mozart, Tic y los cantos de Bach)
 V.cartela = function (quien, texto, op) {
   op = op || {}; let c = V.cartelaE; if (!c) { c = V.cartelaE = el('div', 'cartela', V.E); c.style.zIndex = 26; c.innerHTML = '<div class="retrato"></div><div class="quien"></div><div class="tx"></div>'; }
-  c.className = 'cartela' + (op.canto ? ' canto' : '') + (V.est.cartelaArriba ? ' arriba' : ''); c.style.opacity = 1;
+  c.className = 'cartela' + (op.canto ? ' canto' : '') + (V.est.cartelaArriba ? ' arriba' : V.est.fondo === 'sala-mozart' ? ' mz' : ''); c.style.opacity = 1;
   c.querySelector('.tx').textContent = (op.canto ? '♪ ' : '') + texto; c.querySelector('.quien').textContent = { mozart: 'Mozart', tic: 'Tic', bach: 'Bach' }[quien] || '';
   const r = c.querySelector('.retrato'); const sp = SP.ret[quien]; if (sp) { r.style.backgroundImage = 'url(' + sp.url + ')'; r.style.display = ''; } else r.style.display = 'none';
 };
@@ -1867,6 +1876,7 @@ V.kb.construir = function (lo, hi) {
 V.kb.plegar = function (n) { const K = V.kb; while (n < K.lo) n += 12; while (n > K.hi) n -= 12; return n; };
 V.kb.mostrar = function (si, op) {
   op = op || {}; V.kbVisible = !!si; if (si) V.kb.construir(op.lo != null ? op.lo : 48, op.hi != null ? op.hi : 84);
+  if (V.est.bach && V.est.bach.kbAntes !== V.kbVisible) { const b = V.est.bach; V.bach(b.pose, b.tam, b.lado); } // Bach se reacomoda sobre el teclado (o baja si se va)
   V.tecl.style.opacity = si ? 1 : 0; V.tecl.style.transform = si ? 'none' : 'translateY(40px)'; V.tecl.classList.toggle('grande', !!op.grande);
   V.tecl.style.pointerEvents = si && (G.d.ajustes.teclado || Q.get('pantalla') === '1') ? 'auto' : 'none';
 };
@@ -2031,7 +2041,7 @@ async function aporreo() {
   C.cnt.aporreos = (C.cnt.aporreos || 0) + 1; const k = C.cnt.aporreos; lg('aporreo', { n: k }); (reg().aporreos = reg().aporreos || []).push({ k, momento: C.clase && C.clase.idx, paso: C.arr.paso });
   Voz.parar(); V.pulso.act = false; A.silencio(); Esc.limpiar(); V.kb.pista([]); const guard = V.est.bach; V.bach('rodillas', 'm', guard ? guard.lado : 'der');
   await bach('b-gen-016'); await dormir(2); await bach('b-gen-017');
-  if (k >= 2 && !C.clase.cuerpoHecho) { C.clase.cuerpoHecho = true; await bach('b-gen-018'); V.tic('posado', 560, 250, .7); await pulso(60, 30); }
+  if (k >= 2 && !C.clase.cuerpoHecho) { C.clase.cuerpoHecho = true; await bach('b-gen-018'); V.tic('posado', POS_TIC[0], POS_TIC[1], POS_TIC[2]); await pulso(60, 30); }
   if (guard) V.bach(guard.pose, guard.tam, guard.lado); Esc.limpiar();
 }
 async function otraCosa() {
@@ -2153,7 +2163,7 @@ const Duo = {
       Part.dor = new Set(dorados.map(d => d.c + ':' + d.i)); Part.set({ desde: base, comp: -1 });
       const t = Duo.trecho(base, c0, T.vt + .3, null, c => Part.set({ comp: c, desde: base })); await dormir(t - T.vt + .1);
       // calderón: espera
-      Part.set({ comp: c0 }); let i = 0, ult = null, antes = null; V.tic('posado', 440, 332, .62);
+      Part.set({ comp: c0 }); let i = 0, ult = null, antes = null; V.tic('posado', 806, 380, .5);
       const esp = dorados.map(d => d.n - 12); C.arr.esperando = esp; C.arr.paso = 'duo'; C.arr.serial = (C.arr.serial || 0) + 1; C.arr.modo = 'duo'; C.arr.diag = false;
       const marcar = () => { C.arr.idx = i; V.kb.pista(i < dorados.length ? [dorados[i].n - 12] : [], true); Part.dor = new Set(dorados.slice(0, 0).map(d => d.c + ':' + d.i)); dorados.forEach(d => Part.dor.add(d.c + ':' + d.i)); Part.dibujar(); };
       marcar(); let falla = 0, aporr = false, espT = 0, error1 = new Array(dorados.length).fill(false);
@@ -2191,8 +2201,8 @@ const durVoz = id => Voz.dur[id] || 3;
 const ninoPie = (w) => { const n = S_(); V.sp('nino', SP[n].pie, 90, 0, w || 230, { bottom: V.kbVisible ? 150 : 30, z: 7 }); };
 // la lista de DO del piano que cuentan (sin las teclas de control)
 const DOs = () => { const r = []; for (let n = G.d.calib.lo; n <= G.d.calib.hi; n++) if (n % 12 === 0 && !Ctl.esControl(n)) r.push(n); return r; };
-const PART_POS = { top: 62, h: 272 };
-const POS_TIC = [540, 262, .66];
+const PART_POS = { top: 62, h: 296, w: 620 }; // estrecha: deja libre la derecha (Bach pintado del fondo, Bach recortado y Tic)
+const POS_TIC = [690, 270, .6]; // a la derecha de las hojas y la partitura (≤ x 700) y a la izquierda de Bach (≥ x 870)
 
 // ---------- 1 · Bienvenida y postura (los dos) ----------
 async function mBienvenida() {
@@ -2203,7 +2213,7 @@ async function mBienvenida() {
   await control({ pre: 'b-gen-021', aviso: '¿Se oye a Bach? Sube el volumen de la tablet.' }); await bach('b-gen-022');
   // el cuaderno con su nombre a pluma
   if (!rep && ((tipo === 'preludio') || (n === 'sarah' && nuevo))) {
-    V.hoja('<div style="text-align:center;padding-top:70px"><div style="font:italic 700 34px \'Cormorant Garamond\',serif;color:#7a4a0e">Cuaderno de</div><div class="lin" id="nomEsc" style="font:700 italic 110px \'Cormorant Garamond\',serif;color:#2c1a0c;min-height:130px"></div></div>', { w: 620, h: 360, top: 120 });
+    V.hoja('<div style="text-align:center;padding-top:70px"><div style="font:italic 700 34px \'Cormorant Garamond\',serif;color:#7a4a0e">Cuaderno de</div><div class="lin" id="nomEsc" style="font:700 italic 110px \'Cormorant Garamond\',serif;color:#2c1a0c;min-height:130px"></div></div>', { w: 560, h: 340, top: 120, left: '35%' });
     const idn = tipo === 'preludio' ? 'b-c1-051' : 'b-c1-002'; plumaEn($('#nomEsc'), NOMBRES[n], durVoz(idn)); await bach(idn); await dormir(1.2); V.hoja(null); k.conoce.cuaderno = true; G.guardar();
   } else if (tipo === 'l1' && n === 'david') await dormir(.5);
   // postura: cuatro gestos que Bach hace él mismo; se marca cada parte mientras la dice
@@ -2261,8 +2271,8 @@ async function mLoNuevo() {
     await bach('b-c1-017'); r = await ej({ tag: 'DO×4 a tu ritmo', notas: [60, 60, 60, 60], modo: 'ritmo', pista: 'tenue', pal: 'DO', parejo: .2 });
     await bach('b-c1-018'); r = await ej({ tag: 'DO×4 a tempo', notas: [60, 60, 60, 60], modo: 'tempo', bpm: 60, pal: 'DO' });
     // sobre cada DO que tocó aparece una negra, en el ritmo en que la tocó
-    V.bach('libro', 'm', 'der'); const ts = (r.tiempos && r.tiempos.length ? r.tiempos : [0, 1, 2, 3]); const t0 = ts[0], esc = ts.length > 1 ? 560 / Math.max(.5, ts[ts.length - 1] - t0) : 140;
-    V.hoja('<div id="negras" style="position:relative;height:100%"></div>', { w: 700, h: 220, top: 150, left: '38%' }); V.palabras('tan', null);
+    V.bach('libro', 'm', 'der'); const ts = (r.tiempos && r.tiempos.length ? r.tiempos : [0, 1, 2, 3]); const t0 = ts[0], esc = ts.length > 1 ? 440 / Math.max(.5, ts[ts.length - 1] - t0) : 140;
+    V.hoja('<div id="negras" style="position:relative;height:100%"></div>', { w: 560, h: 220, top: 150, left: '32%' }); V.palabras('tan', null);
     const bachP = bach('b-c1-019'); for (let i = 0; i < ts.length; i++) { const e = el('div', '', $('#negras'), SVG.negra); e.style.cssText = 'position:absolute;width:44px;height:110px;left:' + (60 + (ts[i] - t0) * esc) + 'px;top:50px;opacity:0;transition:opacity .6s'; setTimeout(() => e.style.opacity = 1, 30 * i); await dormir(.5); }
     await bachP; await dormir(.8); V.hoja(null); V.palabras(null);
   } else { // Preludio: cuerpo (§3.2)
@@ -2289,12 +2299,12 @@ async function mGuia() {
   const n = S_(), tipo = C.clase.tipo;
   ES({ fondo: 'rincon-dia', tira: 4, kb: false, bach: ['escribe', 'm', 'der'] });
   if (tipo === 'l1') {
-    V.hoja('<div style="padding:10px 30px;text-align:center"><div style="font:italic 700 30px \'Cormorant Garamond\',serif;color:#7a4a0e">Hoja 1 · la mano</div><div style="width:300px;height:290px;margin:4px auto">' + SVG.manoHoja() + '</div></div>', { w: 560, h: 380, top: 110, left: '34%' });
-    await bach('b-c1-020'); V.hoja('<div style="padding:8px 26px;text-align:center"><div style="font:italic 700 26px \'Cormorant Garamond\',serif;color:#7a4a0e">«Applicatio», cuaderno de Friedemann</div><div style="width:240px;height:230px;margin:2px auto">' + SVG.manoHoja([1, 5]) + '</div><div style="font:600 22px Alegreya,serif">el pulgar es el uno · el meñique, el cinco</div></div>', { w: 560, h: 380, top: 110, left: '34%' });
-    await bach('b-c1-021'); V.hoja('<div style="width:300px;height:290px;margin:40px auto">' + SVG.manoHoja() + '</div>', { w: 560, h: 380, top: 110, left: '34%' }); await bach('b-c1-045');
+    V.hoja('<div style="padding:10px 30px;text-align:center"><div style="font:italic 700 30px \'Cormorant Garamond\',serif;color:#7a4a0e">Hoja 1 · la mano</div><div style="width:300px;height:290px;margin:4px auto">' + SVG.manoHoja() + '</div></div>', { w: 560, h: 380, top: 110, left: '32%' });
+    await bach('b-c1-020'); V.hoja('<div style="padding:8px 26px;text-align:center"><div style="font:italic 700 26px \'Cormorant Garamond\',serif;color:#7a4a0e">«Applicatio», cuaderno de Friedemann</div><div style="width:240px;height:230px;margin:2px auto">' + SVG.manoHoja([1, 5]) + '</div><div style="font:600 22px Alegreya,serif">el pulgar es el uno · el meñique, el cinco</div></div>', { w: 560, h: 380, top: 110, left: '32%' });
+    await bach('b-c1-021'); V.hoja('<div style="width:300px;height:290px;margin:40px auto">' + SVG.manoHoja() + '</div>', { w: 560, h: 380, top: 110, left: '32%' }); await bach('b-c1-045');
   } else {
     const hojaK = '<div style="padding:12px 24px;text-align:center"><div style="font:italic 700 30px \'Cormorant Garamond\',serif;color:#7a4a0e">La hoja de David · una estrella en cada DO</div><svg viewBox="0 0 420 150" style="width:480px;margin:10px auto">' + [...Array(8).keys()].map(i => '<rect x="' + (10 + i * 50) + '" y="10" width="48" height="130" fill="#fffdf3" stroke="#3b2412" stroke-width="3"/>').join('') + [0, 1, 3, 4, 5].map(i => '<rect x="' + (10 + (i + 1) * 50 - 14) + '" y="10" width="28" height="80" fill="#2a1a0a"/>').join('') + '<path d="M35 112l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#e8b93c" stroke="#9a6e10" stroke-width="2"/></svg></div>';
-    await bach('b-c1-067'); V.hoja(hojaK, { w: 560, h: 330, top: 110, left: '34%' }); await bach('b-c1-068');
+    await bach('b-c1-067'); V.hoja(hojaK, { w: 560, h: 330, top: 110, left: '32%' }); await bach('b-c1-068');
   }
   // espera: cualquier tecla = «terminé». Antes de 20 s: b-c1-024. Sin tecla: 3 min b-gen-029; 4 min «quieto».
   C.arr.idx = 0; C.arr.esperando = [60]; C.arr.modo = 'guia'; C.arr.paso = 'guia'; C.arr.guiaMin = 22; C.arr.diag = false; C.arr.serial = (C.arr.serial || 0) + 1; const t0 = T.vt; Quieto.poner([[240, 3]]);
@@ -2302,12 +2312,12 @@ async function mGuia() {
   Esc.armado = true; await bach('b-c1-022');
   for (;;) { const ev = await Esc.sig(); if (!ev) continue; if (T.vt - t0 < 20 && !antes.length) { antes.push(1); await bach('b-c1-024'); continue; } break; }
   T.cancelar(dicho29); Quieto.parar(); C.arr.guiaMin = 0; C.arr.modo = null; V.hoja(null);
-  if (tipo === 'l1') { V.bach('libro', 'm', 'der'); await bach('b-c1-081'); V.hoja('<div style="width:240px;height:230px;margin:10px auto">' + SVG.manoHoja([1, 2, 3]) + '</div>', { w: 300, h: 270, top: 110, left: '34%' }); V.kb.mostrar(true, { lo: 48, hi: 84 }); V.kb.dedos({ 60: 1, 62: 2, 64: 3 }); await ej({ tag: 'DO RE MI con los dedos 1-2-3', notas: [60, 62, 64], pal: ['DO', 'RE', 'MI'], pista: 'sigue', quieto: [[20, 1], [60, 2], [180, 3]] }); V.hoja(null); }
+  if (tipo === 'l1') { V.bach('libro', 'm', 'der'); await bach('b-c1-081'); V.hoja('<div style="width:240px;height:230px;margin:10px auto">' + SVG.manoHoja([1, 2, 3]) + '</div>', { w: 300, h: 270, top: 110, left: '32%' }); V.kb.mostrar(true, { lo: 48, hi: 84 }); V.kb.dedos({ 60: 1, 62: 2, 64: 3 }); await ej({ tag: 'DO RE MI con los dedos 1-2-3', notas: [60, 62, 64], pal: ['DO', 'RE', 'MI'], pista: 'sigue', quieto: [[20, 1], [60, 2], [180, 3]] }); V.hoja(null); }
 }
 
 // ---------- 5 · Práctica dirigida (L1) ----------
 async function mPractica() {
-  ES({ fondo: 'sala-tarde', tira: 5, kb: { lo: 48, hi: 84 }, bach: null, tic: ['posado', 540, 262, .66] });
+  ES({ fondo: 'sala-tarde', tira: 5, kb: { lo: 48, hi: 84 }, bach: null, tic: ['posado', POS_TIC[0], POS_TIC[1], POS_TIC[2]] });
   const ini = T.vt, bachDijo = { v: false }; const r = [];
   const MI_MI_RE_RE = [[76, 1], [76, 1], [74, 1], [74, 1]];
   const rondas = [
@@ -2323,7 +2333,7 @@ async function mPractica() {
   for (let i = 0; i < rondas.length; i++) {
     const c = rondas[i]; if (i > 0 && T.vt - ini >= 180 && i < 6) { lg('practica-corta', { ronda: i + 1 }); continue; } if (i === 6 && T.vt - ini >= 180) break;
     V.kb.dedos(c.dedos || null); V.kb.limpiar(['piz', 'ten']);
-    if (c.part) V.partitura({ medidas: [[[76, 1], [76, 1]], [[74, 1], [74, 1]]], sinCompas: false, cuantos: 2, yIni: 70, titulo: 'Mozart, K. 265 (ejercicio)', desde: 0 }, { top: 150, h: 190, w: 640 }); else V.partitura(null);
+    if (c.part) V.partitura({ medidas: [[[76, 1], [76, 1]], [[74, 1], [74, 1]]], sinCompas: false, cuantos: 2, yIni: 70, titulo: 'Mozart, K. 265 (ejercicio)', desde: 0 }, { top: 150, h: 190, w: 620 }); else V.partitura(null);
     if (c.part) { Part.dor = new Set(['0:0', '0:1', '1:0', '1:1']); Part.dibujar(); }
     if (c.alto) V.kb.mostrar(true, { lo: 60, hi: 84 }); else V.kb.mostrar(true, { lo: 48, hi: 84 });
     await bach(c.id, { quedar: false });
@@ -2396,7 +2406,7 @@ async function mCierre() {
   C.arr.idx = 0; C.arr.esperando = [60]; C.arr.modo = 'casilla'; C.arr.paso = 'casilla'; C.arr.diag = false; C.arr.serial = (C.arr.serial || 0) + 1; Quieto.parar();
   const ev = await Esc.sig(l1 ? 30 : 60); C.arr.modo = null; if (ev) { $('#cas').classList.add('ok'); A.sello(); } await dormir(.8);
   // el aplauso: Bach, Tic y Mozart
-  V.pj.bach.style.opacity = 0; V.sp('apB', SP.ap.bach, 6, 0, 300, { bottom: 10, z: 30, resp: false }); V.sp('apT', SP.ap.tic, 560, 0, 150, { bottom: 24, z: 30, resp: false }); V.sp('apM', SP.ap.mozart, 970, 0, 300, { bottom: 10, z: 30, resp: false });
+  V.pj.bach.style.opacity = 0; V.sp('apB', SP.ap.bach, 6, 0, 300, { bottom: 10, z: 30, resp: false, fade: 12 }); V.sp('apT', SP.ap.tic, 560, 0, 150, { bottom: 24, z: 30, resp: false }); V.sp('apM', SP.ap.mozart, 970, 0, 300, { bottom: 10, z: 30, resp: false, fade: 12 });
   ['apB', 'apT', 'apM'].forEach(k => V.pj[k].classList.add('habla')); A.aplauso(); A.feliz();
   V.est.cartelaArriba = true; const pm = moz('m-gen-001', { quedar: false }); await bach('b-gen-037'); await pm; await dormir(1.4);
   ['apB', 'apT', 'apM'].forEach(k => { V.pj[k].classList.remove('habla'); V.pj[k].style.opacity = 0; });
@@ -2437,7 +2447,7 @@ async function mP_Practica() { // 3.6 + 3.5 cuerpo y canto
   ES({ fondo: 'sala-dia', tira: 5, kb: { lo: 36, hi: 84 }, bach: ['rodillas', 'm', 'der'], tic: ['posado', POS_TIC[0], POS_TIC[1], POS_TIC[2]] });
   await bach('b-c1-064'); await pulso(60, 16);
   V.bach('canta', 'm', 'der'); await bach('b-c1-069'); await cantoFraseA(.8); await cantoFraseA(.45);
-  ES({ fondo: 'sala-tarde', tira: 5, kb: { lo: 36, hi: 84 }, bach: null, tic: ['posado', 540, 262, .66] });
+  ES({ fondo: 'sala-tarde', tira: 5, kb: { lo: 36, hi: 84 }, bach: null, tic: ['posado', POS_TIC[0], POS_TIC[1], POS_TIC[2]] });
   const rondas = [['b-c1-070', 'r1 DO ×4', [60, 60, 60, 60], 'DO'], ['b-c1-071', 'r2 DO grave', [0, 1, 2, 3].map(() => ({ pc: 0, lo: 24, hi: 59, hint: 48 })), 'DO grave'], ['b-c1-089', 'r3 RE', [62, 62, 62, 62], 'RE'], ['b-c1-091', 'r4 DO RE DO RE suave', [60, 62, 60, 62], ['DO', 'RE', 'DO', 'RE']]];
   let dijo = false;
   for (let i = 0; i < rondas.length; i++) {
@@ -2704,6 +2714,31 @@ window.__clase = {
   vel(x) { T.vel = Math.max(1, +x || 1); },
   reset() { try { localStorage.removeItem(G.k); sessionStorage.clear(); } catch (e) { } location.reload(); },
   nino(tipo, quien) { Sim.tipo = tipo || 'bueno'; Sim.quien = quien || 'sarah'; Sim.activo = Sim.tipo !== 'nada' || true; Sim.sig = ''; Sim.qn = 0; Sim.pn = 0; Sim.serieR = Sim.serieT = -1; lg('nino', { tipo: Sim.tipo, quien: Sim.quien }); },
+  // choques(): para Bach y Tic visibles (cajas reales), ¿se salen de la pantalla o los tapa (>8 % de su área) algo con z mayor?
+  choques() {
+    const E = V.E, er = E.getBoundingClientRect(), k = er.width / 1280, out = [];
+    const caja = e => { const r = e.getBoundingClientRect(); return { x0: (r.left - er.left) / k, y0: (r.top - er.top) / k, x1: (r.right - er.left) / k, y1: (r.bottom - er.top) / k }; };
+    const vis = e => { if (!e) return false; for (let n = e; n && n !== E; n = n.parentElement) { const cs = getComputedStyle(n); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < .3) return false; } const r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4; };
+    const zde = e => { let n = e; while (n && n !== E) { const z = getComputedStyle(n).zIndex; if (z !== 'auto') return +z; n = n.parentElement; } return 0; };
+    const nombre = e => e.id ? '#' + e.id : (e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\s+/)[0] : e.tagName);
+    const sujetos = [['bach', V.pj.bach], ['tic', V.pj.tic]].filter(([, e]) => vis(e));
+    // candidatos: todo lo que cuelga de #esc y no es fondo ni capa; los sprites de la capa de personajes cuentan por separado
+    const cand = []; [...E.children].forEach(e => { if (e === V.capaPj || e.classList.contains('bg') || e.id === 'oscuro') return; if (vis(e)) cand.push(e); });
+    [...V.capaPj.children].forEach(e => { if (vis(e)) cand.push(e); });
+    // y las pantallas internas (cartela de ya-hizo, etc.) no tapan a nadie: solo se miran los elementos directos y los sprites
+    sujetos.forEach(([q, e]) => {
+      if (e.getAnimations().some(an => ['left', 'top', 'opacity'].includes(an.transitionProperty))) return; // en pleno desplazamiento: se mide cuando se asienta
+      const b = caja(e), a = (b.x1 - b.x0) * (b.y1 - b.y0), zs = zde(e), mot = [];
+      if (b.x0 < -2 || b.y0 < -2 || b.x1 > 1282 || b.y1 > V.H + 2) out.push({ quien: q, tipo: 'fuera', caja: [b.x0, b.y0, b.x1, b.y1].map(Math.round) });
+      const rs = [];
+      cand.forEach(c => { if (c === e || c === V.pj[q === 'tic' ? 'ticp' : '__']) return; if (c.classList.contains('pant') && !c.classList.contains('on')) return; if (zde(c) <= zs) return; if (c.getAnimations().some(an => an.transitionProperty === 'opacity' && an.playState === 'running')) return; if (c.classList.contains('pant')) return; if (['sello', 'btn-pausa', 'tira'].includes(c.id)) return; const r = caja(c); rs.push({ c, r }); });
+      let tapados = 0, N = 30, por = {};
+      for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const px = b.x0 + (i + .5) / N * (b.x1 - b.x0), py = b.y0 + (j + .5) / N * (b.y1 - b.y0); const hit = rs.find(({ r }) => px >= r.x0 && px <= r.x1 && py >= r.y0 && py <= r.y1); if (hit) { tapados++; const nm = nombre(hit.c); por[nm] = (por[nm] || 0) + 1; } }
+      const pc = tapados / (N * N);
+      if (pc > .08) out.push({ quien: q, tipo: 'tapado', pct: Math.round(pc * 100), por: Object.keys(por).map(n => n + ' ' + Math.round(por[n] / (N * N) * 100) + '%').join(', ') });
+    });
+    return out;
+  },
   frases() { return (C.frases || []).slice(); },
   guardado() { return JSON.parse(JSON.stringify(G.d)); },
   pausar() { Pausa.abrir('boton', { tecla: false }); }, panel() { Panel.abrir(); },
