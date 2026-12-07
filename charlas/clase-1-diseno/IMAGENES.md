@@ -34,3 +34,7 @@ Voz: muestra de Bach (Ivan – Wise, eleven_v4) generada por el coordinador en e
 | Cartela dorada del logo (vacía) | 2026-12-07-c1-logo-cartela-d1dd8117 | img/cartela (recortada, fondo transparente) | Muy bien; letras por código |
 
 Respuestas de Daniel (ronda 1): c1d-01 = C (Sarah y David); c1d-02 = «Mi Piano / El cuaderno de Bach», «hermoso, barroco, buena composición»; c1d-04 = le encanta Ivan pero ya es la voz de Letras → 3 candidatas nuevas (Oslo 2lj4aExF052KSi14NJCI, Alejandro BsKnJiNFINLoFHTDzR0f, El Abuelo Charlie Yb8JGzcZyW5YYzenhRCm).
+| Portada C3 (niños izq., Bach der., centro libre) | 2026-12-07-c1-portada-c3-a49562ca | — | Composición bien; niños pequeños |
+| Portada C4 (acercar niños) | 2026-12-07-c1-portada-c4-241d444b | img/portada-c4 | Casi igual a C3; David más visible. Final: recortes más grandes |
+
+Ronda 2 (Daniel): c1d-05 «quedó mal, los niños no están en el piano; título grande al centro “Mi Piano”, niños en el clave a la izquierda, Bach a la derecha, debajo del título lo de presionar la tecla». c1d-06 = Oslo (2lj4aExF052KSi14NJCI) es la voz de Bach.
