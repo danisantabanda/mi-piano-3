@@ -2,8 +2,21 @@
 Guardián del juego y la experiencia, 7-dic-2026. Pedido de Daniel: «el guion y todo lo que hagamos, pensado desde el instante en que se abre la app (incluso desde el logo). Que no se nos quede nada por fuera.»
 Sale de `el-como.md` (los momentos de la clase) y del inventario «Lo que necesita la clase 1» (https://claude.ai/artifact/1xFAdJn21CPeXoxDhBTU4Y). **J** = juicio mío; lo demás sale de decisiones de Daniel.
 
+## Respuestas de Daniel (7-dic, 12:52 Bogotá) · mandan sobre lo de abajo
+- **fl-01 → b, con su visión:** la portada debe ser **mágica**: título, arte precioso y música «bieeeen bonita», suave (una Invención de Bach). Un letrero pequeño titila suave: «Toca la nota DO». Al tocar DO, un sonido de piano o arpa emocionante. Luego se elige quién toca **desde el teclado**; los personajes ya respiran y, al elegirlos, hacen una **venia humilde con sonrisa y guiño**.
+- **fl-02 → b, por lecciones y no por días:** se puede tocar cualquier día; lo que se cuenta es la lección («van en la 14»).
+- **fl-03 → a:** tras la clase, cuaderno cerrado y solo oír su página y a Mozart; pasa el turno al hermano.
+- **fl-00:** al inicio, emoción y expectativa de algo nuevo; al final, **el aplauso**, la delicia de haberlo logrado y **el gancho** para volver.
+
+### Cómo queda (Guardián del juego)
+1. **Portada:** pergamino, título «Mi Piano» que se escribe con pluma, sello JSB, Sarah y David respirando a los lados, Tic flotando. Suena la Invención n.º 1 en Do mayor, BWV 772 (J: abre en DO, va con «Toca la nota DO»), tocada desde una transcripción real y firmada por Daniel, a volumen bajo. Letrero pequeño y titilante «Toca la nota DO» (Bach lo dice en voz para quien no lee). *Técnico:* en la app instalada en Android el sonido puede empezar solo; si el aparato lo bloquea, la música arranca con la primera tecla o toque. **Ese toque de DO es la primera nota del día.**
+2. **DO tocado:** glissando de arpa y piano que se abre; la portada se ilumina y los personajes se vuelven hacia el niño.
+3. **¿Quién toca?:** Sarah y David respiran; «David, toca abajo; Sarah, toca arriba» (mitad grave = David, mitad aguda = Sarah). El elegido hace la venia con sonrisa y guiño; el otro aplaude bajito. Sello JSB en quien ya tuvo lección hoy.
+4. **Lecciones, no días:** la portada del cuaderno dice «Lección 14». Cualquier día se puede tomar la siguiente lección; propuesta (J, para Pedagogía): **una lección nueva por día**; con la de hoy hecha, solo oír su página y a Mozart.
+5. **Final con aplauso y gancho:** al terminar el dúo, aplauso cálido (Bach, Mozart y Tic aplauden; sonido de un salón pequeño). Bach escribe la página con velas, la sella, y **asoma la próxima página**, cerrada con cinta, con una silueta de lo que viene («mañana conocerás a la vecina de DO…») y un par de notas de eso. Luego sopla la vela.
+
 ## Reglas que cruzan todo
-- **1 toque en la pantalla y 1 tecla hasta la primera nota.** El único toque en la pantalla es elegir el retrato (el navegador exige un toque para dejar sonar; lo volvemos ritual).
+- **La primera nota es la de la portada (DO).** Ningún toque de pantalla obligatorio en la app instalada.
 - Después, **todo se maneja desde el piano**: tecla más aguda = sigamos, más grave = otra vez, cualquier otra = seguir. La pantalla solo se toca para la pausa (arriba a la derecha) y la puerta de papá.
 - Nada se lee: cada pantalla se entiende con Bach, su voz y un gesto.
 - **La luz cuenta la clase (J):** mañana en la bienvenida, tarde en la práctica, velas en el cierre, sin importar la hora real. Así cada clase es un día en la casa de Bach y el niño «ve» cuánto falta.
