@@ -45,3 +45,5 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - Nombres con pronunciación original (Johann Sebastian Bach, Wolfgang Amadeus Mozart) con diccionario de alias en ElevenLabs.
 - Total: 144 audios de voz y 4 cantos.
 - Voz de Bach: «Oslo – Grandpa Storyteller» (voice_id 2lj4aExF052KSi14NJCI). Portada: título «Mi Piano» grande al centro, niños en el clave a la izquierda, Bach a la derecha, la frase de tocar la tecla debajo del título (el teatrito no: «los niños no están en el piano»).
+- Logo (Daniel, 7-dic 13:54 Bogotá): M capital iluminada en cuadro carmesí con vides; debajo «i Piano» y «El cuaderno de Bach», texto por código en Cormorant Garamond (charlas/clase-1-diseno/img/logo-m-capital.webp, rama sjn5gw, commit 806ca1a). Portada = el gran salón HD. Falta visto bueno final (c1d-15).
+- Partituras: IMSLP pide verificación humana a los programas; Daniel hace clic y Chrome las guarda, o se usa Claude in Chrome (su navegador ya verificado). Las 10 de la clase quedaron en partituras/originales/ (commit 422e8ea); Mutopia da LilyPond+MIDI libres de Bach, Petzold y Diabelli.
