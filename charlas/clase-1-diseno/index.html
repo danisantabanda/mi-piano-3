@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clase 1 · Diseño · 1. La apertura</title>
+<title>Mi Piano · Galería de arte y manual de marca</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;0,900;1,500;1,700&family=Alegreya+SC:wght@700;800&family=Andika:wght@400;700&family=Fraunces:opsz,wght@144,800;144,900&family=Cormorant+Garamond:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
 <style>
@@ -65,13 +65,20 @@ h2.sec{font-size:28px;font-weight:800;margin:30px 0 12px}
 .st{font-size:14px;margin-top:6px;opacity:.75;min-height:1em} #estado{font-weight:700}
 .hecho{background:#eaf3e2;border:2px solid #4a7a3a;border-radius:12px;padding:12px 16px;margin:0 0 18px}
 .voces{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:8px}.voces li{display:grid;grid-template-columns:5.5em 1fr 300px;gap:12px;align-items:center;background:#fffaf0;border:2px solid var(--tinta);border-radius:10px;padding:8px 12px}.vid{font:700 14px/1 Andika,sans-serif;color:#8a5a12}.vt{font:500 18px/1.35 Alegreya,serif}.voces audio{width:100%;height:36px}.voces li a.esc{display:inline-block;font:700 16px/1 Andika,sans-serif;color:#2a1a0c;background:var(--oro2);border:2px solid var(--tinta);border-radius:999px;padding:9px 16px;text-decoration:none}@media (max-width:900px){.voces li{grid-template-columns:1fr}}
+.leyes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.leyes>div,.regla{background:var(--papel);border:3px solid var(--tinta);border-radius:14px;padding:14px 18px}.leyes b,.regla b{font:800 20px/1.2 Alegreya,serif}.leyes p,.regla p{margin:6px 0 0;font-size:16px}
+.sws{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.sw{background:var(--papel);border:2px solid var(--tinta);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}.sw i{display:block;height:70px;border-bottom:2px solid var(--tinta)}.sw b{padding:8px 12px 0;font:800 17px Alegreya,serif}.sw code{padding:0 12px;font-size:14px}.sw span{padding:2px 12px 10px;font-size:14px;opacity:.8}
+.notas{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.nota{border:2px solid var(--tinta);border-radius:10px;padding:14px 6px;text-align:center;color:#1b1626}.nota b{display:block;font:700 22px Andika,sans-serif}.nota span{font-size:13px}
+.tipos{display:grid;gap:14px}.tipos>div{background:var(--papel);border:3px solid var(--tinta);border-radius:14px;padding:14px 18px}.tipos p{margin:6px 0 0}
+.lista{font-size:17px;line-height:1.6}
+@media (max-width:900px){.leyes,.sws{grid-template-columns:1fr 1fr}.notas{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:900px){.dos,.grid{grid-template-columns:1fr}}
 </style></head><body>
 <header class="top"><div class="env">
-<div class="kicker">Mi Piano · Guardián del diseño · Clase 1</div>
-<h1>Desde que se abre la app</h1>
+<div class="kicker">Mi Piano · El cuaderno de Bach · Guardián del diseño</div>
+<h1>Galería de arte y manual de marca</h1>
 <nav class="tabs" role="tablist">
 <button role="tab" data-t="portada">Portada y logo</button>
+<button role="tab" data-t="manual">Manual de marca</button>
 <button role="tab" data-t="capital">Capital iluminada</button>
 <button role="tab" data-t="logos">10 logos</button>
 <button role="tab" data-t="preguntas">Preguntas <span class="pt">4</span></button>
@@ -81,6 +88,48 @@ h2.sec{font-size:28px;font-weight:800;margin:30px 0 12px}
 <button role="tab" data-t="historial">Rondas anteriores</button>
 </nav></div></header>
 <main><div class="env">
+
+<section class="tab" id="manual">
+<p class="intro"><b>Mi Piano · El cuaderno de Bach.</b> Cada clase es una página del cuaderno que Bach escribe para cada niño. Todo se ve como un manuscrito iluminado del siglo XVIII, con salas pintadas como de cine. Este manual reúne lo que ya elegiste; cuando decidas algo nuevo, lo anoto aquí.</p>
+
+<h2 class="sec">1 · Tres leyes</h2>
+<div class="leyes"><div><b>Calma donde se aprende, espectáculo donde se celebra.</b><p>En la práctica solo se mueve lo musical. Las luces, la noche con velas y el aplauso quedan para los cierres y los conciertos.</p></div><div><b>Lo musical lo dibuja el código.</b><p>Pentagramas, notas, teclados y partituras nunca salen de Gemini; se dibujan exactos.</p></div><div><b>La música es sagrada.</b><p>Nada de lo que tocan lo compone la IA: son obras reales de Bach, Mozart, Beethoven y de nuestra tierra, de ediciones antiguas.</p></div></div>
+
+<h2 class="sec">2 · El logo</h2>
+<div class="solo"><div class="logo"><img class="m" src="img/logo-m-capital-1k.webp" alt="M capital iluminada"><div class="tx"><span class="ip">i&nbsp;Piano</span><span class="sub">El cuaderno de Bach</span></div></div></div>
+<div class="dos"><div class="regla"><b>Cómo se arma</b><p>La M capital iluminada (carmesí, azul y oro, con vides) es una imagen pintada y recortada limpia. «i Piano» y «El cuaderno de Bach» son texto por código: Cormorant Garamond 700, azul ultramar con trazo oro viejo y halo crema; el subtítulo en cursiva sepia.</p></div><div class="regla"><b>Cómo se usa</b><p>En la portada, arriba al centro. En guías y diploma, sobre pergamino. Para el ícono de la app, solo la M. Siempre con aire alrededor (al menos media M), nunca estirado, girado ni con otras letras. Nunca con letras pintadas por Gemini.</p></div></div>
+
+<h2 class="sec">3 · Colores</h2>
+<div class="sws"><div class="sw"><i style="background:#f6ecd6"></i><b>Pergamino</b><code>#f6ecd6</code><span>Fondo de páginas y guías</span></div><div class="sw"><i style="background:#fffdf7"></i><b>Papel</b><code>#fffdf7</code><span>Tarjetas y hojas</span></div><div class="sw"><i style="background:#1b1626"></i><b>Tinta</b><code>#1b1626</code><span>Texto y contornos</span></div><div class="sw"><i style="background:#1d3a8a"></i><b>Azul ultramar</b><code>#1d3a8a</code><span>«i Piano», títulos</span></div><div class="sw"><i style="background:#8e2230"></i><b>Carmesí</b><code>#8e2230</code><span>Cuadro de la M, cintas, sello JSB</span></div><div class="sw"><i style="background:#c9971a"></i><b>Oro viejo</b><code>#c9971a</code><span>Filetes, trazo del logo</span></div><div class="sw"><i style="background:#e8b33c"></i><b>Oro claro</b><code>#e8b33c</code><span>Brillos, lo recomendado</span></div><div class="sw"><i style="background:#7a4a0e"></i><b>Sepia</b><code>#7a4a0e</code><span>Subtítulos, notas al margen</span></div></div>
+<h3 style="margin-top:22px">Las notas · solo para la música</h3>
+<div class="notas"><div class="nota" style="background:#ff5a5a"><b>DO</b><span>rojo</span></div><div class="nota" style="background:#ff9a3c"><b>RE</b><span>naranja</span></div><div class="nota" style="background:#ffd046"><b>MI</b><span>amarillo</span></div><div class="nota" style="background:#5fd36a"><b>FA</b><span>verde</span></div><div class="nota" style="background:#3fc7f0"><b>SOL</b><span>azul cielo</span></div><div class="nota" style="background:#5a7dff"><b>LA</b><span>azul</span></div><div class="nota" style="background:#b86bff"><b>SI</b><span>morado</span></div></div>
+<p class="ojo">El arcoíris DO–SI es de las notas y no se usa para nada más. Bien, casi y mal son verde, amarillo y rojo, siempre con un gesto o un sonido además del color.</p>
+
+<h2 class="sec">4 · Letras</h2>
+<div class="tipos">
+<div><span style="font:700 46px/1.1 'Cormorant Garamond',serif;color:#1d3a8a">Cormorant Garamond</span><p>El logo, los títulos de página del cuaderno y el diploma. Ceremonial: poco texto y grande.</p></div>
+<div><span style="font:800 40px/1.1 Alegreya,serif">Alegreya</span><p>Títulos de pantalla, nombres de las obras y textos para papá. Libro antiguo, pero se lee fácil.</p></div>
+<div><span style="font:700 38px/1.1 Andika,sans-serif">Andika · Toca la nota DO</span><p>Todo lo que lee el niño: indicaciones, nombres de notas y botones. Letra escolar, hecha para quien aprende a leer.</p></div>
+</div>
+<p class="ojo">Nada por debajo de 13 px. Lo que lee el niño se tiene que poder leer a 1 m de la tablet puesta en el atril.</p>
+
+<h2 class="sec">5 · El estilo del arte</h2>
+<div class="grid"><figure class="card"><img src="img/sala-dia.webp" alt="Sala con el clave, de día"><figcaption><b>De día se aprende</b><p>Sala con el clave, luz de ventana. Es la escena de la práctica.</p></figcaption></figure><figure class="card"><img src="img/sala-velas.webp" alt="Sala con velas, de noche"><figcaption><b>De noche se celebra</b><p>Velas para el cierre y los conciertos.</p></figcaption></figure><figure class="card"><img src="img/sala-mozart.webp" alt="La sala de Mozart"><figcaption><b>Cada momento, su escenario</b><p>Estudio de Bach, sala del clave, rincón del escritorio y sala de Mozart.</p></figcaption></figure></div>
+<div class="dos"><div class="regla"><b>Así se pinta</b><p>Manuscrito iluminado con fondos pintados de cine, luz dorada y cálida. Personajes una pizca caricatura (Bach, muy poquito). Instrumentos de época: el clave, nunca un piano moderno.</p></div><div class="regla"><b>Así se hace con Gemini</b><p>Modelo pro, con imágenes de referencia para que los personajes no cambien, y sin texto dentro. Las piezas sueltas se pintan sobre verde puro para recortarlas limpias. Lo vemos y lo revisamos antes de mostrarlo.</p></div></div>
+
+<h2 class="sec">6 · Los personajes</h2>
+<div class="grid"><figure class="card"><img src="img/bach-poses.webp" alt="Bach"><figcaption><b>Johann Sebastian Bach</b><p>El maestro. Cálido y expresivo: respira, parpadea, escribe en el cuaderno y canta.</p></figcaption></figure><figure class="card"><img src="img/retratos-ninos.webp" alt="Sarah y David"><figcaption><b>Sarah (6) y David (4)</b><p>Se ven en la portada, en la venia al elegir quién toca y en el clave, juntos en un solo banco.</p></figcaption></figure><figure class="card"><img src="img/tic-posado.webp" alt="Tic"><figcaption><b>Tic</b><p>El pajarito metrónomo. Vuela y marca el pulso con su péndulo: es lo único que se mueve mientras se toca.</p></figcaption></figure></div>
+<p class="ojo">Mozart niño aparece en la sala de música. Todavía falta su pose de saludo.</p>
+
+<h2 class="sec">7 · Cómo suena</h2>
+<div class="dos"><div class="regla"><b>Voces</b><p>Bach: «Oslo – Grandpa Storyteller». Los nombres se dicen en alemán: Yójan Sebástian Baj, Vólfgang Amadéus Mótsart. Mozart y Tic: por elegir (pestaña «Voces»). Ivan es de Letras. Nunca se clona ni se imita la voz de papá.</p></div><div class="regla"><b>Poca voz, mucha música</b><p>Frases cortas, nunca encima de la música. El clave suena de verdad. Tic hace la madera y la campanita en el uno. El glissando al tocar DO abre la clase.</p></div></div>
+
+<h2 class="sec">8 · El papel</h2>
+<div class="dos"><div class="regla"><b>Guías impresas</b><p>Nunca en blanco: traen las manos y el teclado dibujados, y el niño completa. Pergamino, tinta y la M pequeña arriba.</p></div><div class="regla"><b>El sello JSB</b><p>Un sello de goma «JSB» en tinta carmesí, que papá estampa el viernes en la página terminada.</p></div></div>
+
+<h2 class="sec">9 · Antes de entregar</h2>
+<ul class="lista"><li>Se lee a 1 m en la tablet y nada está por debajo de 13 px.</li><li>El contraste es AA.</li><li>Los colores de nota no se usan para nada más.</li><li>Cada personaje se reconoce en 1 segundo.</li><li>Funciona a 1280×800 y a 1024×600, a 60 fps (30 en una tablet modesta).</li><li>No hay texto horneado en las imágenes ni música dibujada por Gemini.</li><li>Es lindo. Si no lo es, no sale.</li></ul>
+</section>
 
 <section class="tab" id="capital">
 <p class="intro">Tenías razón: lo que fallaba era la tipografía y la composición. La M en su cuadro, seguida de letras sueltas, se lee «M… i Piano», con un hueco en medio. Aquí van 6 maneras de arreglarlo. Las revisé una por una y descarté una que salió igual a la de antes. Pulsa «Ver en la portada» para verla sobre el gran salón.</p>
