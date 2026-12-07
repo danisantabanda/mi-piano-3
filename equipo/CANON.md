@@ -48,4 +48,5 @@ La app enseña y hace practicar de martes a jueves (≈15 min de currículo Sara
 - Toda propuesta trae 3–5 opciones, una recomendada y por qué en una frase. Lo que es juicio y no evidencia, se dice.
 - Decisiones grandes → charla con Daniel. Decisiones chicas dentro de un área → el guardián decide, lo anota y avisa.
 - Ayudantes con el modelo justo (regla de Daniel, 7-dic): ver `MODELOS.md`.
+- **Regla de Daniel (7-dic):** toda página con preguntas para él lleva, bajo cada pregunta, una caja de comentario que se guarda sola (db, colección «respuestas»), la opción «Otra: la escribo abajo» y una caja final de comentario libre. Ninguna opción viene marcada de antemano.
 - Reportes cortos. Una hoja de contacto por momento. No releer charlas enteras: leer sus respuestas.

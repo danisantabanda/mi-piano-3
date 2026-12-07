@@ -339,6 +339,9 @@ figure{margin:0}
 .p label.r:has(input:checked){background:#fbe7a6}
 .p input{accent-color:var(--berm);margin-top:4px;width:18px;height:18px;flex:none}
 .p .rk{font:800 14px/1 Alegreya, serif;color:#8a5a12;background:var(--oro2);border:2px solid var(--tinta);border-radius:999px;padding:3px 8px;margin-left:6px;white-space:nowrap}
+.p .com{display:block;width:100%;margin-top:12px;font:17px/1.45 Andika,sans-serif;padding:10px 12px;border:2px solid var(--tinta);border-radius:10px;background:#fff;resize:vertical}
+.p .com:focus{outline:3px solid var(--oro);outline-offset:1px}
+.st{font-size:14px;margin-top:6px;opacity:.75;min-height:1em}
 .pie{padding:26px 0 40px;font-size:15px;opacity:.75;background:#f6ecd6}
 
 /* ---------- celular ---------- */
@@ -564,32 +567,44 @@ figure{margin:0}
     <h2>5 preguntas para Daniel</h2>
     <div class="lista">
       <div class="p"><h3>¿Qué dirección de arte?</h3><div class="op">
-        <label class="r"><input type="radio" name="p1" checked>A · Manuscrito iluminado <span class="rk">★ recomendada</span></label>
-        <label><input type="radio" name="p1">C · Grabado y acuarela</label>
-        <label><input type="radio" name="p1">B · Pixel HD-2D</label>
-        <label><input type="radio" name="p1">A en la clase y B solo en el cierre y los conciertos</label>
-      </div></div>
+        <label class="r"><input type="radio" name="lh-01" value="0">A · Manuscrito iluminado <span class="rk">★ recomendada</span></label>
+        <label><input type="radio" name="lh-01" value="1">C · Grabado y acuarela</label>
+        <label><input type="radio" name="lh-01" value="2">B · Pixel HD-2D</label>
+        <label><input type="radio" name="lh-01" value="3">A en la clase y B solo en el cierre y los conciertos</label>
+      
+        <label><input type="radio" name="lh-01" value="9">Otra: la escribo abajo</label>
+      </div><textarea class="com" id="lh-01-c" rows="3" placeholder="Tus comentarios (se guardan solos)"></textarea><div class="st" id="lh-01-s"></div></div>
       <div class="p"><h3>¿Cuánta animación?</h3><div class="op">
-        <label class="r"><input type="radio" name="p2" checked>Solo lo que es música: Tic al pulso, la tecla que suena, el cabezal de la partitura y la página que se abre <span class="rk">★ recomendada</span></label>
-        <label><input type="radio" name="p2">Además, Bach respira y parpadea siempre</label>
-        <label><input type="radio" name="p2">Además, polvo de oro y luz en «lo nuevo»</label>
-      </div></div>
+        <label class="r"><input type="radio" name="lh-02" value="0">Solo lo que es música: Tic al pulso, la tecla que suena, el cabezal de la partitura y la página que se abre <span class="rk">★ recomendada</span></label>
+        <label><input type="radio" name="lh-02" value="1">Además, Bach respira y parpadea siempre</label>
+        <label><input type="radio" name="lh-02" value="2">Además, polvo de oro y luz en «lo nuevo»</label>
+      
+        <label><input type="radio" name="lh-02" value="9">Otra: la escribo abajo</label>
+      </div><textarea class="com" id="lh-02-c" rows="3" placeholder="Tus comentarios (se guardan solos)"></textarea><div class="st" id="lh-02-s"></div></div>
       <div class="p"><h3>¿Día o noche?</h3><div class="op">
-        <label class="r"><input type="radio" name="p3" checked>Día (pergamino claro) para aprender; noche con velas solo en el cierre y el concierto del viernes <span class="rk">★ recomendada</span></label>
-        <label><input type="radio" name="p3">Siempre de día</label>
-        <label><input type="radio" name="p3">Siempre de noche, con velas</label>
-      </div></div>
+        <label class="r"><input type="radio" name="lh-03" value="0">Día (pergamino claro) para aprender; noche con velas solo en el cierre y el concierto del viernes <span class="rk">★ recomendada</span></label>
+        <label><input type="radio" name="lh-03" value="1">Siempre de día</label>
+        <label><input type="radio" name="lh-03" value="2">Siempre de noche, con velas</label>
+      
+        <label><input type="radio" name="lh-03" value="9">Otra: la escribo abajo</label>
+      </div><textarea class="com" id="lh-03-c" rows="3" placeholder="Tus comentarios (se guardan solos)"></textarea><div class="st" id="lh-03-s"></div></div>
       <div class="p"><h3>¿Cómo se ve Tic?</h3><div class="op">
-        <label class="r"><input type="radio" name="p4" checked>Pirámide de latón con péndulo de verdad y cara de pantalla turquesa, de pie (como en A y C) <span class="rk">★ recomendada</span></label>
-        <label><input type="radio" name="p4">Como en la hoja pixel: con propulsores y flotando</label>
-        <label><input type="radio" name="p4">Sin cara: solo un metrónomo que se balancea</label>
-      </div></div>
+        <label class="r"><input type="radio" name="lh-04" value="0">Pirámide de latón con péndulo de verdad y cara de pantalla turquesa, de pie (como en A y C) <span class="rk">★ recomendada</span></label>
+        <label><input type="radio" name="lh-04" value="1">Como en la hoja pixel: con propulsores y flotando</label>
+        <label><input type="radio" name="lh-04" value="2">Sin cara: solo un metrónomo que se balancea</label>
+      
+        <label><input type="radio" name="lh-04" value="9">Otra: la escribo abajo</label>
+      </div><textarea class="com" id="lh-04-c" rows="3" placeholder="Tus comentarios (se guardan solos)"></textarea><div class="st" id="lh-04-s"></div></div>
       <div class="p"><h3>¿El sello de Bach en la hoja?</h3><div class="op">
-        <label class="r"><input type="radio" name="p5" checked>Sello de goma real con «JSB» en tinta roja que papá estampa el viernes <span class="rk">★ recomendada</span></label>
-        <label><input type="radio" name="p5">Pegatina dorada de lacre que pega el niño</label>
-        <label><input type="radio" name="p5">Sin sello: solo la firma de papá</label>
-      </div></div>
+        <label class="r"><input type="radio" name="lh-05" value="0">Sello de goma real con «JSB» en tinta roja que papá estampa el viernes <span class="rk">★ recomendada</span></label>
+        <label><input type="radio" name="lh-05" value="1">Pegatina dorada de lacre que pega el niño</label>
+        <label><input type="radio" name="lh-05" value="2">Sin sello: solo la firma de papá</label>
+      
+        <label><input type="radio" name="lh-05" value="9">Otra: la escribo abajo</label>
+      </div><textarea class="com" id="lh-05-c" rows="3" placeholder="Tus comentarios (se guardan solos)"></textarea><div class="st" id="lh-05-s"></div></div>
+      <div class="p"><h3>¿Algo más sobre lo hermoso?</h3><textarea class="com" id="lh-00-c" rows="4" placeholder="Lo que quieras decirle al equipo (se guarda solo)"></textarea><div class="st" id="lh-00-s"></div></div>
     </div>
+    <p class="st" id="estado"></p>
   </div>
 </section>
 <footer class="pie"><div class="envoltura">Bach y Tic de A y C: generados con Gemini (pro) desde la hoja de poses de Bach, Tic y Sansón. B: recortes de esa hoja y fondo de la muestra c8-b. Teclado, pentagrama, notas, puntos y sellos: dibujados por código.</div></footer>
@@ -783,6 +798,22 @@ figure{margin:0}
     document.querySelectorAll('.s1').forEach(function(x){io.observe(x);});
   } else document.querySelectorAll('.s1').forEach(function(x){x.parentNode.classList.add('vista');});
 })();
+</script>
+<script>
+{
+let db=null;const R={},T={};
+const est=document.getElementById("estado");
+function pinta(){for(const id in R){const r=R[id];if(r.opcion!=null){const x=document.querySelector('input[name="'+id+'"][value="'+r.opcion+'"]');if(x)x.checked=true}const c=document.getElementById(id+"-c");if(c&&r.comentario&&document.activeElement!==c)c.value=r.comentario}}
+async function guarda(id){const s=document.getElementById(id+"-s");if(!db){if(s)s.textContent="Sin conexión: no se pudo guardar";return}
+ try{const r=R[id]||{};await db.doc("respuestas/"+id).set({opcion:r.opcion??null,comentario:r.comentario||"",cuando:new Date().toISOString()});if(s)s.textContent="Guardado"}
+ catch(e){if(s)s.textContent="No se pudo guardar. Vuelve a intentarlo en un momento."}}
+document.addEventListener("change",e=>{const t=e.target;if(t.type!=="radio"||!t.name.startsWith("lh-"))return;R[t.name]=Object.assign({},R[t.name],{opcion:+t.value});guarda(t.name)});
+document.addEventListener("input",e=>{const t=e.target;if(!t.classList||!t.classList.contains("com"))return;const id=t.id.slice(0,-2);R[id]=Object.assign({},R[id],{comentario:t.value});const s=document.getElementById(id+"-s");if(s)s.textContent="…";clearTimeout(T[id]);T[id]=setTimeout(()=>guarda(id),800)});
+(async()=>{try{db=window.claude&&await window.claude.use("db")}catch(e){db=null}
+ if(!db){est.textContent="Solo lectura: abre la página con tu cuenta para guardar";return}
+ try{const snap=await db.collection("respuestas").get();snap.docs.forEach(d=>{const v=d.data();if(v)R[d.id]={opcion:v.opcion,comentario:v.comentario}});pinta();est.textContent="Tus respuestas y comentarios se guardan solos."}
+ catch(e){est.textContent="No pude cargar tus respuestas guardadas"}})();
+}
 </script>
 </body>
 </html>
