@@ -36,3 +36,11 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 ## 7-dic-2026 · Diseño: portada y voz
 - Portada = C: Sarah y David al clave, «hermosa, barroca, con buena composición»; teatrito barroco con cortinas y cartela dorada; las letras las pone el código. Logo: «Mi Piano» y debajo «El cuaderno de Bach».
 - La voz de Bach NO es «Ivan – Wise» (ya la usa Letras). Candidatas: Oslo, Alejandro, El Abuelo Charlie (pregunta c1d-06, pendiente). No generar voces de Bach hasta que elija.
+
+## 7-dic-2026 · Pedagogía (PR #4, commit 55fd023)
+- Una sola secuencia de lecciones. David empieza con un «Preludio» sin número (cuerpo y pulso, DO y RE, dúo «RE RE DO») para que los hermanos no se comparen; después ambos hacen las mismas lecciones, cada uno a su paso, por dominio. El Preludio cuenta como la lección nueva del día.
+- c1g-01/02/03 recomendadas: Bach se presenta dentro de la bienvenida; el nombre del niño solo en saludo, cierre y adiós; Tic cuenta «un, dos · un, dos» antes del dúo.
+- Regla de Daniel: «cada día algo nuevo». Lección repetida = trae un descubrimiento pequeño (variación, dato o frase nueva para escuchar).
+- Tic y Mozart se presentan solo la primera vez; luego Mozart: «¡Hola otra vez!».
+- Nombres con pronunciación original (Johann Sebastian Bach, Wolfgang Amadeus Mozart) con diccionario de alias en ElevenLabs.
+- Total: 144 audios de voz y 4 cantos.
