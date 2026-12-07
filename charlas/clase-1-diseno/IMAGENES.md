@@ -54,3 +54,6 @@ Ronda 4 (Daniel): «No me convence el logo» → pidió algo tan bonito como Let
 ## Ronda 6 · 10 logos (pedido de Daniel: «unas 10 propuestas, solo de logo») y portada HD
 ids 2026-12-07-logo-01-iluminado-648b7fcc, -02-teclado-241163f0, -03-lira-cinta-4529c020, -04-querubines-b580087c, -05-caligrafia-38c0d839, -06-tic-punto-33e4cb37, -07-madera-160b9142, -08-cielo-789a1b6a, -09-monograma-05e78151, -10-teclas-78abdd2b → img/logo-l01…l10. Traen el texto «Mi Piano» de Gemini solo como propuesta; el elegido se redibuja con letras por código.
 Portada HD (2K, 2752×1536): 2026-12-07-c1-portada-salon-hd-f482197e → img/portada-salon-hd. Daniel eligió el gran salón (c1d-10 = 0) y pidió «un poco más HD».
+
+## Ronda 7 · capital iluminada (Daniel eligió la 1 y pidió más versiones: «el problema es la tipografía y la composición»)
+m1 Bodoni 2026-12-07-logo-m1-bodoni-b68db153 · m2 Garamond sepia -m2-garamond-70110abb · m3 medallón Trajan -m3-trajan-545f06c0 · m4 arco -m4-arco-f833f0f3 (DESCARTADA: igual a la 1) · m5 dos capitales -m5-dos-capitales-64ac1985 · m6 columnas -m6-columnas-51d87b7b · m7 dos líneas (recomendada) -m7-dos-lineas-3328d9a7. Recortes *-cut.webp (fondo quitado contra fondo local + halo crema) para verlas sobre la portada HD.
