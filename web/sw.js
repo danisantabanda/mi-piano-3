@@ -60,6 +60,8 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
   const r = rel(req.url); if (r == null) return;
+  // la clase nueva (clase/) tiene su propia app y su propio service worker: este no la toca
+  if (r === 'clase' || r.startsWith('clase/')) return;
   // navegación: la app guardada (cualquier ?query o #fecha va a la misma página)
   if (req.mode === 'navigate') {
     e.respondWith((async () => { const hit = await caches.match(BASE, { ignoreSearch: true }); if (hit) return limpia(hit); try { return await fetch(req); } catch (err) { return new Response('Sin red', { status: 503 }); } })());

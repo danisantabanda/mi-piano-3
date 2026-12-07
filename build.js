@@ -34,3 +34,4 @@ if (PIANO) ['', 'web'].forEach(d => { const dst = path.join(__dirname, d, 'piano
 // (solo al lado del HTML autónomo: en web/ NO, para no pisar el manifiesto de verdad publicado en /pruebas/mi-piano-3/voces)
 [''].forEach(d => { const v = path.join(__dirname, d, 'voces'); fs.mkdirSync(v, { recursive: true }); const f = path.join(v, 'manifiesto.js'); if (!fs.existsSync(f)) fs.writeFileSync(f, 'window.VOCES = null;   /* sin voces todavía: GENERAR-VOCES-BELEN.bat escribe aquí el manifiesto de verdad */\n'); });
 console.log('MI-PIANO-3-M3.html', (solo.length / 1024).toFixed(0) + ' KB (arte ' + (pesoArte / 1024).toFixed(0) + ' KB en disco) · web/index.html ' + (web.length / 1024).toFixed(0) + ' KB · sw ' + version);
+require('./clase/build-clase.js');

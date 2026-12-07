@@ -1,0 +1,69 @@
+'use strict';
+// =====================================================================
+//  PARTITURA dibujada por código (nunca una imagen): pentagrama de clave de sol, 2/4, duraciones reales del JSON
+// =====================================================================
+const Part = {
+  cv: null, op: null, dor: new Set(), comp: -1, pag: 0, visible: false,
+  S: 14, // espacio entre líneas
+  diat(n) { const pc = ((n % 12) + 12) % 12, oct = Math.floor(n / 12) - 1, L = { 0: 0, 2: 1, 4: 2, 5: 3, 7: 4, 9: 5, 11: 6, 1: 0, 3: 1, 6: 3, 8: 4, 10: 5 }[pc]; return L + 7 * oct; },
+  clave(c, x, yG) { const s = Part.S; c.save(); c.translate(x, yG); c.strokeStyle = '#2c1a0c'; c.lineWidth = 3.4; c.lineCap = 'round'; c.lineJoin = 'round';
+    c.beginPath(); c.moveTo(.1 * s, 3.2 * s); c.lineTo(.1 * s, -3.4 * s);
+    c.bezierCurveTo(.1 * s, -5.6 * s, 1.9 * s, -5.6 * s, 1.7 * s, -3.6 * s);
+    c.bezierCurveTo(1.5 * s, -1.9 * s, -1.9 * s, -1.4 * s, -1.7 * s, .8 * s);
+    c.bezierCurveTo(-1.5 * s, 2.3 * s, .9 * s, 2.4 * s, 1.2 * s, .6 * s);
+    c.bezierCurveTo(1.5 * s, -1.2 * s, -.6 * s, -1.6 * s, -.7 * s, .2 * s);
+    c.stroke();
+    c.beginPath(); c.moveTo(.1 * s, 3.2 * s); c.bezierCurveTo(.1 * s, 4.4 * s, -1.2 * s, 4.6 * s, -1.2 * s, 3.5 * s); c.stroke();
+    c.beginPath(); c.arc(-1.2 * s, 3.5 * s, .35 * s, 0, 7); c.fillStyle = '#2c1a0c'; c.fill(); c.restore(); },
+  // medidas = [[ [midi,dur], … ], …] ; dibuja filas de 4
+  dibujar() {
+    const op = Part.op; if (!op || !Part.cv) return; const cv = Part.cv, c = cv.getContext('2d'), W = cv.width / 2, H = cv.height / 2, s = Part.S;
+    c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, W, H);
+    const ms = op.medidas, desde = op.desde || 0, hasta = Math.min(ms.length, desde + (op.cuantos || 8)), filas = Math.ceil((hasta - desde) / 4);
+    const yIni = op.yIni != null ? op.yIni : (filas === 1 ? H / 2 - 20 : 74), sep = op.sep || 128;
+    for (let f = 0; f < filas; f++) {
+      const yb = yIni + f * sep + 4 * s /* línea inferior */, yG = yb - s, x0 = 34, xCl = x0 + 26, xIni = f === 0 && !op.sinCompas ? 150 : 112, xFin = W - 30;
+      c.strokeStyle = '#4a3220'; c.lineWidth = 1.4; for (let l = 0; l < 5; l++) { c.beginPath(); c.moveTo(x0, yb - l * s); c.lineTo(xFin, yb - l * s); c.stroke(); }
+      c.beginPath(); c.moveTo(x0, yb); c.lineTo(x0, yb - 4 * s); c.lineWidth = 2.4; c.stroke();
+      Part.clave(c, xCl, yG);
+      if (f === 0 && !op.sinCompas) { c.fillStyle = '#2c1a0c'; c.font = '700 ' + (2 * s + 4) + 'px "Cormorant Garamond",serif'; c.textAlign = 'center'; c.fillText('2', 118, yb - 2 * s - 4); c.fillText('4', 118, yb - 4); }
+      const mw = (xFin - xIni) / 4;
+      for (let k = 0; k < 4; k++) {
+        const mi = desde + f * 4 + k; if (mi >= hasta) break; const mx = xIni + k * mw, notas = ms[mi];
+        if (Part.comp === mi) { c.fillStyle = 'rgba(232,185,60,.28)'; c.fillRect(mx, yb - 4 * s - 34, mw, 4 * s + 80); }
+        c.strokeStyle = '#4a3220'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(mx + mw, yb); c.lineTo(mx + mw, yb - 4 * s); c.stroke();
+        if (mi === ms.length - 1) { c.lineWidth = 4; c.beginPath(); c.moveTo(mx + mw + 5, yb); c.lineTo(mx + mw + 5, yb - 4 * s); c.stroke(); }
+        c.fillStyle = 'rgba(60,40,20,.5)'; c.font = '600 14px Alegreya,serif'; c.textAlign = 'left'; c.fillText(String((op.numero0 || 1) + mi), mx + 5, yb - 4 * s - 38);
+        let on = 0; const xs = [];
+        notas.forEach(([n, d], i) => { const x = mx + 28 + (on / 2) * (mw - 56), dia = Part.diat(n), y = yb - (dia - 30) * s / 2, dor = Part.dor.has(mi + ':' + i) || (op.todoDorado && op.todoDorado.has(mi + ':' + i)); xs.push({ x, y, d, n, dor, dia }); on += d; });
+        xs.forEach((p, i) => { // adornos: rayitas adicionales
+          c.strokeStyle = '#2c1a0c'; c.lineWidth = 1.5; for (let l = 40; l >= 40 && p.dia >= 40; l -= 2) { if (p.dia >= l) { const yy = yb - (l - 30) * s / 2; c.beginPath(); c.moveTo(p.x - 13, yy); c.lineTo(p.x + 13, yy); c.stroke(); } }
+          if (p.dia <= 28) for (let l = 28; l >= p.dia; l -= 2) { const yy = yb - (l - 30) * s / 2; c.beginPath(); c.moveTo(p.x - 13, yy); c.lineTo(p.x + 13, yy); c.stroke(); }
+          const tinta = p.dor ? '#b87d0c' : '#2c1a0c';
+          if (p.dor) { c.save(); c.fillStyle = 'rgba(255,208,70,.55)'; c.shadowColor = '#ffcf3a'; c.shadowBlur = 18; c.beginPath(); c.arc(p.x, p.y, 17, 0, 7); c.fill(); c.restore(); }
+          c.save(); c.translate(p.x, p.y); c.rotate(-.35); c.beginPath(); c.ellipse(0, 0, 8.6, 6, 0, 0, 7); const hueco = p.d >= 2;
+          if (hueco) { c.lineWidth = p.dor ? 3.2 : 2.4; c.strokeStyle = tinta; if (p.dor) { c.fillStyle = '#ffe28a'; c.fill(); } c.stroke(); }
+          else { c.fillStyle = p.dor ? '#f0b21c' : '#2c1a0c'; c.fill(); if (p.dor) { c.lineWidth = 1.6; c.strokeStyle = '#8a5a08'; c.stroke(); } } c.restore();
+          if (p.d >= 4) return; c.strokeStyle = tinta; c.fillStyle = tinta; c.lineWidth = p.dor ? 2.6 : 2;
+          const abajo = p.dia >= 34, sx = abajo ? p.x - 8 : p.x + 8, ey = abajo ? p.y + 40 : p.y - 40;
+          if (p.d >= 2 || true) { c.beginPath(); c.moveTo(sx, p.y); c.lineTo(sx, ey); c.stroke(); }
+          if (p.d === .75) { c.beginPath(); c.arc(p.x + 14, p.y - 4, 2.4, 0, 7); c.fill(); }
+          p.sx = sx; p.ey = ey;
+        });
+        // ligaduras de corchea/semicorchea: la corchea con puntillo + semicorchea van unidas con doble barra
+        for (let i = 0; i < xs.length - 1; i++) { const a = xs[i], b = xs[i + 1]; if (a.d === .75 && b.d === .25) { c.strokeStyle = '#2c1a0c'; c.lineWidth = 5; c.beginPath(); c.moveTo(a.sx, a.ey); c.lineTo(b.sx, b.ey); c.stroke(); c.beginPath(); c.moveTo(a.sx + (b.sx - a.sx) * .6, a.ey - 8 + (b.ey - a.ey) * .6 + 8); c.moveTo(b.sx - 14, b.ey - 7); c.lineTo(b.sx, b.ey - 7); c.stroke(); } }
+        // nombre de la nota dorada
+        xs.forEach(p => { if (p.dor) { c.fillStyle = '#7a4a0e'; c.font = '700 17px Andika,sans-serif'; c.textAlign = 'center'; c.fillText(nom(p.n), p.x, yb + 40); } });
+      }
+    }
+    if (op.titulo) { c.fillStyle = '#7a4a0e'; c.font = 'italic 700 22px "Cormorant Garamond",serif'; c.textAlign = 'right'; c.fillText(op.titulo, W - 24, H - 10); }
+  },
+  set(o) { if (!Part.op) return; Object.assign(Part.op, o); Part.dibujar(); },
+};
+// V.partitura(null) la oculta; V.partitura({medidas, desde, cuantos, titulo}) la muestra
+V.partitura = function (op, pos) {
+  if (!Part.cv) { Part.cv = el('canvas', 'musica-cv', V.E); Part.cv.width = 2400; Part.cv.height = 680; Part.cv.style.opacity = 0; Part.cv.style.zIndex = 10; }
+  if (!op) { Part.cv.style.opacity = 0; Part.visible = false; return; }
+  Part.op = op; Part.dor = new Set(); Part.comp = -1; const sty = Part.cv.style; sty.left = '40px'; sty.right = 'auto'; sty.width = (pos && pos.w ? pos.w : 1200) + 'px'; sty.top = ((pos && pos.top) || 100) + 'px'; sty.height = ((pos && pos.h) || 340) + 'px';
+  Part.cv.width = 2 * parseInt(sty.width); Part.cv.height = 2 * parseInt(sty.height); Part.visible = true; Part.cv.style.opacity = 1; Part.dibujar();
+};

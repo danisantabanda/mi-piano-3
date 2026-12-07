@@ -2,7 +2,7 @@ name: Subir a pruebas
 on:
   push:
     branches: [main]
-    paths: ['src/**', 'marca/**', 'build.js', 'web/**', 'voces-publicadas/**', 'herramientas/subir-a-pruebas.js']
+    paths: ['src/**', 'marca/**', 'build.js', 'web/**', 'voces-publicadas/**', 'herramientas/subir-a-pruebas.js', 'clase/**']
   workflow_dispatch:
 concurrency: { group: pruebas, cancel-in-progress: false }
 jobs:
