@@ -50,3 +50,7 @@ Ronda 3 (Daniel, c1d-07): composición y look bien; faltaba que ambos estén sen
 | M capital iluminada azul y oro con lira | 2026-12-07-c1-logo-capital-m-24004a9a | img/logo-m (recorte con halo) | Muy bien; «i Piano» por código (Fraunces 900, azul, borde oro, halo crema) |
 | Portada gran salón con cúpula de angelitos músicos | 2026-12-07-c1-portada-salon-eb13c7ac | img/portada-salon | Muy bien; niños sentados, Bach a la derecha |
 Ronda 4 (Daniel): «No me convence el logo» → pidió algo tan bonito como Letras. Página reorganizada en pestañas.
+
+## Ronda 6 · 10 logos (pedido de Daniel: «unas 10 propuestas, solo de logo») y portada HD
+ids 2026-12-07-logo-01-iluminado-648b7fcc, -02-teclado-241163f0, -03-lira-cinta-4529c020, -04-querubines-b580087c, -05-caligrafia-38c0d839, -06-tic-punto-33e4cb37, -07-madera-160b9142, -08-cielo-789a1b6a, -09-monograma-05e78151, -10-teclas-78abdd2b → img/logo-l01…l10. Traen el texto «Mi Piano» de Gemini solo como propuesta; el elegido se redibuja con letras por código.
+Portada HD (2K, 2752×1536): 2026-12-07-c1-portada-salon-hd-f482197e → img/portada-salon-hd. Daniel eligió el gran salón (c1d-10 = 0) y pidió «un poco más HD».
