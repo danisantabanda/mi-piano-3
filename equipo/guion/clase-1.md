@@ -678,7 +678,7 @@ Ya está en el inventario: estudio de Bach, sala con el clave, rincón del escri
 37. Grabar el canto con el micrófono y guardarlo para el panel.
 
 **Para confirmar y para el plan**
-38. **Verificado en la transcripción (7-dic):** compases 5–8 = FA FA | MI MI | RE negra, RE corchea con puntillo + MI semicorchea | DO blanca. La semicorchea la toca la app; el niño toca MI MI RE RE DO (Sarah) o RE RE DO (David). Falta la firma de Daniel a oído. Duda abierta del transcriptor, no del niño: compases 4, 12 y 20 (¿blanca o dos negras?).
+38. **Verificado en la transcripción (7-dic):** compases 5–8 = FA FA | MI MI | RE negra, RE corchea con puntillo + MI semicorchea | DO blanca. La semicorchea la toca la app; el niño toca MI MI RE RE DO (Sarah) o RE RE DO (David). Falta la firma de Daniel a oído. Compases 4, 12 y 20: dos negras en la Breitkopf de 1878 (la blanca es de la canción infantil); se queda literal.
 39. La unidad 1 se corre: RE y MI ya entran en la lección 1 (David ve RE antes, en el Preludio); la lección 2 es la misma para los dos (la blanca). Actualizar `plan-de-estudios.md`.
 
 ---
