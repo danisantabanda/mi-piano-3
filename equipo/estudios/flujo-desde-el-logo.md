@@ -13,7 +13,8 @@ Sale de `el-como.md` (los momentos de la clase) y del inventario «Lo que necesi
 2. **DO tocado:** glissando de arpa y piano que se abre; la portada se ilumina y los personajes se vuelven hacia el niño.
 3. **¿Quién toca?:** Sarah y David respiran; «David, toca abajo; Sarah, toca arriba» (mitad grave = David, mitad aguda = Sarah). El elegido hace la venia con sonrisa y guiño; el otro aplaude bajito. Sello JSB en quien ya tuvo lección hoy.
 4. **Lecciones, no días:** la portada del cuaderno dice «Lección 14». Cualquier día se puede tomar la siguiente lección; propuesta (J, para Pedagogía): **una lección nueva por día**; con la de hoy hecha, solo oír su página y a Mozart.
-5. **Final con aplauso y gancho:** al terminar el dúo, aplauso cálido (Bach, Mozart y Tic aplauden; sonido de un salón pequeño). Bach escribe la página con velas, la sella, y **asoma la próxima página**, cerrada con cinta, con una silueta de lo que viene («mañana conocerás a la vecina de DO…») y un par de notas de eso. Luego sopla la vela.
+5. **Una sola secuencia (Cerebro, 7-dic):** David empieza con un **Preludio** sin número antes de la lección 1; luego los dos van por las mismas lecciones a su paso. El cuaderno, el contador y el panel de papá muestran «Preludio» sin número. Una lección repetida trae un descubrimiento pequeño («cada día algo nuevo»). Tic y Mozart se presentan solo la primera vez.
+6. **Final con aplauso y gancho:** al terminar el dúo, aplauso cálido (Bach, Mozart y Tic aplauden; sonido de un salón pequeño). Bach escribe la página con velas, la sella, y **asoma la próxima página**, cerrada con cinta, con una silueta de lo que viene («mañana conocerás a la vecina de DO…») y un par de notas de eso. Luego sopla la vela.
 
 ## Reglas que cruzan todo
 - **La primera nota es la de la portada (DO).** Ningún toque de pantalla obligatorio en la app instalada.
