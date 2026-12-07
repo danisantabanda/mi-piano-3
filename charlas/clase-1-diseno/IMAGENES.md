@@ -27,3 +27,5 @@ Voz: muestra de Bach (Ivan – Wise, eleven_v4) generada por el coordinador en e
 | Sala tarde | 2026-12-07-c1-sala-tarde-8ba38d81 | img/sala-tarde | Bien, mismo encuadre |
 | Sala noche con velas | 2026-12-07-c1-sala-velas-bac7833a | img/sala-velas | Bien; vela de más sobre el clave |
 | Pausa · cuaderno entreabierto | 2026-12-07-c1-pausa-cuaderno-03dcedfb | img/pausa-cuaderno | Bien, mismo escritorio que la apertura |
+| Sarah y David de pie y en venia con guiño | 2026-12-07-c1-ninos-venia-18db9c87 | img/ninos-venia | Bien |
+| Aplauso de Bach, Tic y Mozart | 2026-12-07-c1-aplauso-dee1ff94 | img/aplauso | Bien |
