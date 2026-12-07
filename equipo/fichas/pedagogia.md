@@ -14,8 +14,9 @@ Currículo del año, progresión de cada unidad (`../../src/progresion.js`, `PRO
 - Usar el niño simulado para medir (repeticiones seguidas, minutos, aporreo).
 
 ## Estado
-- Cambio de rumbo (7-dic): sin ciudad ni premios; cada día es una clase. Plan de estudios del año 1 escrito: `../estudios/plan-de-estudios.md`.
+- Cambio de rumbo (7-dic): sin ciudad ni premios; cada día es una clase. Plan de estudios del año 1 escrito: `../estudios/plan-de-estudios.md`. Repertorio de los maestros propuesto (escuchar · cantar · tocar por unidad, dúo con la partitura original, línea de fidelidad): `../estudios/repertorio-maestros.md`.
 
 ## Abierto
 - Daniel: metas por rama (piso seguro vs. su mapa), viernes que afianza en vez de presentar, sílaba del silencio, digitación de Estrellita.
+- Daniel: 6 preguntas de `repertorio-maestros.md` §6 (línea de fidelidad, banda original vs. cifrado, maestros menores, Estrellita = tema de Mozart, himnos, quién firma).
 - Verificar: letras DP de Cristo me ama y Sublime gracia; Los pollitos (Parraguez); fuente de Mikrokosmos; permiso de En tu mano.

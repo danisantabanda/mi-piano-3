@@ -1,3 +1,5 @@
+> **7-dic, decisiones de Daniel:** la clase dura 15 min para Sarah y para David (no 10). El silencio se hace solo con el gesto, sin «sh». El repertorio pasa a obras reales: ver `repertorio-maestros.md`.
+
 # Plan de estudios · año 1 (26-ene → nov 2027)
 Guardián de la pedagogía, 7-dic-2026. Sale del currículo de Daniel (claude.ai/artifact/KZM6qJK3ehJaYkXsvuXaBF) y de `pedagogia-base.md`, sin ciudad, mundo ni premios. **E** = evidencia, **J** = juicio mío.
 
