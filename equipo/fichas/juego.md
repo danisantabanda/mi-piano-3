@@ -15,7 +15,10 @@ Cómo fluye la sesión (entrada, paradas, salida), el mundo y su apertura, los p
 - Premios: preferir los musicales; nada que se sienta como pago por practicar.
 
 ## Estado
-- Belén grande (M5–M8d) funciona; 19 lugares, 8 rincones, 9 casas, ~10 sistemas de premios. Base pedagógica propone simplificar.
+- 7-dic: flujo completo desde el logo hasta la vela, para la clase 1: `../estudios/flujo-desde-el-logo.md`. Página con 3 preguntas (ids fl-01…03, fl-00): https://claude.ai/artifact/P35WVkrrTwqeqAQCsKreym
+- El juego de noviembre (Belén, mundo, premios) queda archivado con la ciudad; se reutilizan MIDI, Tic, la cuenta y la ayuda de 3 y 5 fallos.
 
 ## Abierto
-- Propuesta del guardián: `../propuestas/juego.md`.
+- Esperando a Daniel: cómo se abre, días sin clase, qué queda tras el cierre (fl-01…03).
+- Falta en el código: medir el teclado, pantalla que no se apaga en clase, pausa y guardado al salir, puerta de papá, grabar para «oír mi página», modo concierto.
+- Pedir a Diseño lo que suma el flujo (logo animado, retratos, pausa, cuaderno cerrado, sala en 3 luces) y a Pedagogía las ~15 voces nuevas del guion.

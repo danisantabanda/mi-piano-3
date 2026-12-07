@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 1 · Diseño · 1. La apertura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;0,900;1,500;1,700&family=Alegreya+SC:wght@700;800&family=Andika:wght@400;700&family=Fraunces:opsz,wght@144,800;144,900&family=Cormorant+Garamond:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--perg:#f6ecd6;--papel:#fffdf7;--tinta:#1b1626;--ultra:#2741a8;--azul:#1f3a9e;--berm:#c0392b;--oro:#e8b33c;--oro2:#f6d77a;--sepia:#7a4d22}
+*{box-sizing:border-box}
+body{margin:0;background:#efe7d6;color:var(--tinta);font:400 17px/1.55 Andika,system-ui,sans-serif}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;margin:0}
+.env{max-width:1240px;margin:0 auto;padding:0 24px}
+header.top{background:#2a1d10;color:#fff6dc;padding:22px 0 0}
+header.top .kicker{font:700 14px/1 "Alegreya SC",serif;letter-spacing:.12em;color:var(--oro2);text-transform:uppercase}
+header.top h1{font-size:clamp(28px,4vw,44px);font-weight:800;margin:6px 0 14px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
+nav.tabs button{font:700 17px/1 Alegreya,serif;padding:12px 18px;border:0;border-radius:12px 12px 0 0;background:#4a3420;color:#f3e3bf;cursor:pointer}
+nav.tabs button[aria-selected=true]{background:var(--perg);color:var(--tinta)}
+nav.tabs button .pt{display:inline-block;margin-left:6px;background:var(--berm);color:#fff;border-radius:999px;font:700 13px/1 Andika,sans-serif;padding:3px 7px}
+main{background:var(--perg);min-height:70vh;padding:30px 0 60px}
+section.tab{display:none} section.tab.on{display:block}
+.intro{font-size:18px;max-width:70ch;margin:8px 0 18px}
+.ojo{font-size:15px;color:#6b3a14;border-left:4px solid var(--oro);padding-left:10px;margin:8px 0 0}
+/* pantalla */
+.pant{position:relative;aspect-ratio:16/9;overflow:hidden;border:3px solid var(--tinta);border-radius:14px;box-shadow:5px 5px 0 var(--tinta);background:#2a1d10;container-type:inline-size}
+.pant img.f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.velo{position:absolute;inset:0;background:radial-gradient(ellipse 36% 30% at 50% 21%,rgba(255,250,232,.62),rgba(255,250,232,0) 100%)}
+.logo{position:absolute;left:50%;top:3.2%;transform:translateX(-50%);display:flex;align-items:center}
+.logo .m{height:21cqw;filter:drop-shadow(0 .5cqw .8cqw rgba(40,20,0,.45))}
+.logo .tx{display:flex;flex-direction:column;align-items:flex-start;white-space:nowrap;margin-left:-1.4cqw;margin-top:.8cqw}
+.logo .ip{font:700 12.4cqw/.9 "Cormorant Garamond",serif;color:#1d3a8a;-webkit-text-stroke:.4cqw #c9971a;paint-order:stroke fill;letter-spacing:.01em;filter:drop-shadow(.3cqw 0 0 #fffbea) drop-shadow(-.3cqw 0 0 #fffbea) drop-shadow(0 .3cqw 0 #fffbea) drop-shadow(0 -.3cqw 0 #fffbea) drop-shadow(0 .6cqw .9cqw rgba(40,20,0,.45))}
+.logo .sub{font:700 italic 3.5cqw/1 "Cormorant Garamond",serif;color:#7a4a0e;margin:.6cqw 0 0 .6cqw;letter-spacing:.01em;text-shadow:0 0 .4cqw #fffbea,0 0 .4cqw #fffbea,0 0 .8cqw #fffbea}
+.solo{background:#f6ecd2;border:3px solid var(--tinta);border-radius:14px;box-shadow:5px 5px 0 var(--tinta);aspect-ratio:16/7;position:relative;container-type:inline-size;margin-top:22px;overflow:hidden}
+.solo .logo{top:50%;transform:translate(-50%,-50%) scale(1.5)}
+.tecla{position:absolute;left:50%;bottom:6%;transform:translateX(-50%)}
+.tecla span{display:flex;gap:1cqw;align-items:center;font:700 2.6cqw/1 Andika,sans-serif;color:#fff6dc;background:rgba(42,26,12,.72);border:.25cqw solid var(--oro);border-radius:999px;padding:1.2cqw 2.6cqw}
+.tecla svg{width:3.4cqw;height:auto}
+.anim .logo .m{animation:cae 1.2s cubic-bezier(.2,1.4,.4,1) both .4s}
+.anim .logo .tx{animation:sube 1s ease-out both 1.1s}
+.anim .tecla{animation:apar .8s ease-out both 2.4s}
+.anim .tecla span{animation:titila 1.4s ease-in-out infinite 2.4s}
+@keyframes cae{from{opacity:0;transform:scale(1.6) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes sube{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes apar{from{opacity:0}to{opacity:1}}
+@keyframes titila{0%,100%{box-shadow:0 0 0 0 rgba(232,179,60,0)}50%{box-shadow:0 0 2.4cqw .6cqw rgba(232,179,60,.85)}}
+@media (prefers-reduced-motion:reduce){.anim *{animation:none!important}}
+.ver{margin:10px 0 0;font:700 15px/1 Andika,sans-serif;background:var(--oro2);border:2px solid var(--tinta);border-radius:999px;padding:7px 14px;cursor:pointer}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{margin:0;background:var(--papel);border:3px solid var(--tinta);border-radius:14px;box-shadow:4px 4px 0 var(--tinta);overflow:hidden}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:3px solid var(--tinta)}
+.lg10 img{object-fit:contain;background:#f6efdc}
+.card.sq img{aspect-ratio:1;object-fit:contain;background:#fbf4e2}
+.card figcaption{padding:12px 16px 16px} .card b{font:800 19px/1.2 Alegreya,serif} .card p{margin:6px 0 0;font-size:16px}
+h2.sec{font-size:28px;font-weight:800;margin:30px 0 12px}
+.p{background:var(--papel);border:3px solid var(--tinta);border-radius:14px;box-shadow:4px 4px 0 var(--tinta);padding:18px 20px;margin-bottom:18px}
+.p h3{font-size:22px;font-weight:800}
+.op{display:grid;gap:8px;margin-top:12px}
+.p label{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:2px solid #d9cdb0;border-radius:10px;cursor:pointer;background:#fff}
+.p label:has(input:checked){border-color:var(--tinta);background:#fdf3d4}
+.p label.r{border-color:var(--oro);background:linear-gradient(90deg,#fff6d6,#fff)}
+.p input{accent-color:var(--berm);margin-top:4px;width:18px;height:18px;flex:none}
+.rk{font:800 14px/1 Alegreya,serif;color:#8a5a12;background:var(--oro2);border:2px solid var(--tinta);border-radius:999px;padding:3px 8px;margin-left:6px}
+.com{display:block;width:100%;margin-top:12px;font:17px/1.45 Andika,sans-serif;padding:10px 12px;border:2px solid var(--tinta);border-radius:10px;background:#fff}
+.st{font-size:14px;margin-top:6px;opacity:.75;min-height:1em} #estado{font-weight:700}
+.hecho{background:#eaf3e2;border:2px solid #4a7a3a;border-radius:12px;padding:12px 16px;margin:0 0 18px}
+@media (max-width:900px){.dos,.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><div class="env">
+<div class="kicker">Mi Piano · Guardián del diseño · Clase 1</div>
+<h1>Desde que se abre la app</h1>
+<nav class="tabs" role="tablist">
+<button role="tab" data-t="portada">Portada y logo</button>
+<button role="tab" data-t="capital">Capital iluminada</button>
+<button role="tab" data-t="logos">10 logos</button>
+<button role="tab" data-t="preguntas">Preguntas <span class="pt">1</span></button>
+<button role="tab" data-t="escenarios">Escenarios</button>
+<button role="tab" data-t="personajes">Personajes</button>
+<button role="tab" data-t="voz">Voz</button>
+<button role="tab" data-t="historial">Rondas anteriores</button>
+</nav></div></header>
+<main><div class="env">
+
+<section class="tab" id="capital">
+<p class="intro">Tenías razón: lo que fallaba era la tipografía y la composición. La M en su cuadro, seguida de letras sueltas, se lee «M… i Piano», con un hueco en medio. Aquí van 6 maneras de arreglarlo. Las revisé una por una y descarté una que salió igual a la de antes. Pulsa «Ver en la portada» para verla sobre el gran salón.</p>
+<div class="pant" id="prev"><img class="f" src="img/portada-salon-hd.webp" alt="Portada del gran salón"><img id="prevlogo" src="img/logo-m7-cut.webp" alt="" style="position:absolute;left:50%;top:3%;transform:translateX(-50%);width:46%;filter:drop-shadow(0 6px 10px rgba(40,20,0,.35))"><div class="tecla" style="bottom:6%"><span style="font-size:2.4cqw">Toca la nota DO</span></div></div>
+<h2 class="sec">Las 6 versiones</h2>
+<div class="grid"><figure class="card lg10 pick" data-l="m7"><img src="img/logo-m7.webp" alt="Logo A · Inicial con dos líneas"><figcaption><b>A · Inicial con dos líneas</b><p>La M en su cuadro carmesí y, al lado, «i Piano» con «El cuaderno de Bach» debajo. Así los dos renglones llenan la altura de la inicial y no queda el hueco entre la M y la i. Es la que recomiendo.</p><button class="ver" type="button">Ver en la portada</button></figcaption></figure><figure class="card lg10 pick" data-l="m2"><img src="img/logo-m2.webp" alt="Logo B · Inicial carmesí y letra sepia"><figcaption><b>B · Inicial carmesí y letra sepia</b><p>La misma inicial, con «i Piano» en una letra antigua color sepia. Más de libro viejo y más cálida.</p><button class="ver" type="button">Ver en la portada</button></figcaption></figure><figure class="card lg10 pick" data-l="m3"><img src="img/logo-m3.webp" alt="Logo C · Medallón y mayúsculas romanas"><figcaption><b>C · Medallón y mayúsculas romanas</b><p>La M en un medallón azul con la lira, y debajo MI PIANO en mayúsculas de oro con una cinta roja. Simétrica y solemne.</p><button class="ver" type="button">Ver en la portada</button></figcaption></figure><figure class="card lg10 pick" data-l="m5"><img src="img/logo-m5.webp" alt="Logo D · Dos iniciales, M y P"><figcaption><b>D · Dos iniciales, M y P</b><p>La M y la P iluminadas, unidas por una vid dorada. Muy fina, como un himnario.</p><button class="ver" type="button">Ver en la portada</button></figcaption></figure><figure class="card lg10 pick" data-l="m1"><img src="img/logo-m1.webp" alt="Logo E · Inicial con letra Bodoni"><figcaption><b>E · Inicial con letra Bodoni</b><p>La inicial de la primera versión con letra moderna de contraste y un subrayado dorado. Más limpia.</p><button class="ver" type="button">Ver en la portada</button></figcaption></figure><figure class="card lg10 pick" data-l="m6"><img src="img/logo-m6.webp" alt="Logo F · La M de columnas sobre un teclado"><figcaption><b>F · La M de columnas sobre un teclado</b><p>La M hecha con dos columnas barrocas sobre un teclado, y «i Piano» en cursiva. Es la más original.</p><button class="ver" type="button">Ver en la portada</button></figcaption></figure></div>
+<p class="ojo" style="margin-top:18px">Las letras las escribió Gemini y por eso tienen pequeñas imperfecciones. La que elijas la redibujo con la letra exacta por código y conservo la inicial pintada.</p>
+</section>
+
+<section class="tab" id="logos">
+<p class="intro">Diez ideas solo de logo, bien distintas entre sí. Elige una o mezcla dos (por ejemplo, «la 1 con los querubines de la 4»). La que elijas la redibujo con letras exactas por código, para que se vea nítida en cualquier tamaño.</p>
+<div class="grid"><figure class="card lg10"><img src="img/logo-l01.webp" alt="Propuesta de logo 1 · Capital iluminada"><figcaption><b>1 · Capital iluminada</b><p>La M en azul y oro con vides rojas, como Letras. Elegante y de la familia.</p></figcaption></figure><figure class="card lg10"><img src="img/logo-l02.webp" alt="Propuesta de logo 2 · Oro sobre un teclado"><figcaption><b>2 · Oro sobre un teclado</b><p>Letras doradas sobre un teclado curvo que sonríe. Dice «piano» al instante.</p></figcaption></figure><figure class="card lg10"><img src="img/logo-l03.webp" alt="Propuesta de logo 3 · Lira, pluma y cinta"><figcaption><b>3 · Lira, pluma y cinta</b><p>Escudo con laurel y la cinta roja. Clásico, de libro de música antiguo.</p></figcaption></figure><figure class="card lg10"><img src="img/logo-l04.webp" alt="Propuesta de logo 4 · Querubines músicos"><figcaption><b>4 · Querubines músicos</b><p>Cartela dorada sostenida por dos angelitos, como la cúpula de la portada.</p></figcaption></figure><figure class="card lg10"><img src="img/logo-l05.webp" alt="Propuesta de logo 5 · Caligrafía con pluma"><figcaption><b>5 · Caligrafía con pluma</b><p>«Mi Piano» firmado a pluma con sello de lacre. El más sobrio.</p></figcaption></figure><figure class="card lg10"><img src="img/logo-l06.webp" alt="Propuesta de logo 6 · Tic es el punto de la i"><figcaption><b>6 · Tic es el punto de la i</b><p>La mascota se vuelve parte del nombre. El más tierno y juguetón.</p></figcaption></figure><figure class="card lg10"><img src="img/logo-l07.webp" alt="Propuesta de logo 7 · Madera taraceada"><figcaption><b>7 · Madera taraceada</b><p>Nogal con filetes de oro y un medallón pintado, como la caja de un clave.</p></figcaption></figure><figure class="card lg10"><img src="img/logo-l08.webp" alt="Propuesta de logo 8 · En una nube del cielo"><figcaption><b>8 · En una nube del cielo</b><p>Oro sobre nubes pintadas con un angelito arpista. Soñador.</p></figcaption></figure><figure class="card lg10"><img src="img/logo-l09.webp" alt="Propuesta de logo 9 · Monograma real"><figcaption><b>9 · Monograma real</b><p>MP en oro sobre terciopelo carmesí con corona. Para ícono de la app.</p></figcaption></figure><figure class="card lg10"><img src="img/logo-l10.webp" alt="Propuesta de logo 10 · Letras de teclas"><figcaption><b>10 · Letras de teclas</b><p>Letras blancas y negras como teclas, con moño dorado. Alegre para niños.</p></figcaption></figure></div>
+</section>
+
+<section class="tab" id="portada">
+<p class="intro">Así queda la portada con el logo final: la capital iluminada que elegiste, repintada en alta definición y recortada limpia (sin bordes ni manchas), y «i Piano» con «El cuaderno de Bach» escritos por código, con letra Cormorant Garamond. Pulsa «Ver de nuevo» para ver cómo entra.</p>
+<div class="pant cq anim "><img class="f" src="img/portada-salon-hd.webp" alt="Gran salón barroco con cúpula pintada de angelitos músicos; Sarah y David en el clave a la izquierda y Bach a la derecha"><div class="velo"></div><div class="logo"><img class="m" src="img/logo-m-capital-1k.webp" alt="M capital iluminada"><div class="tx"><span class="ip">i&nbsp;Piano</span><span class="sub">El cuaderno de Bach</span></div></div><div class="tecla"><span><svg width="34" height="16" viewBox="0 0 34 16" aria-hidden="true"><rect x="1" y="1" width="32" height="14" rx="2" fill="#fff" stroke="#2a1a0c" stroke-width="1.5"/><g stroke="#2a1a0c" stroke-width="1"><line x1="7.4" y1="1" x2="7.4" y2="15"/><line x1="13.8" y1="1" x2="13.8" y2="15"/><line x1="20.2" y1="1" x2="20.2" y2="15"/><line x1="26.6" y1="1" x2="26.6" y2="15"/></g><g fill="#2a1a0c"><rect x="5.6" y="1" width="3.6" height="8"/><rect x="12" y="1" width="3.6" height="8"/><rect x="24.8" y="1" width="3.6" height="8"/></g></svg> Toca la nota DO</span></div></div><button class="ver" type="button">Ver de nuevo</button>
+<p class="ojo">Las letras ya no son de Gemini: son texto real, nítido a cualquier tamaño. La M se pintó sola sobre fondo verde para poder recortarla perfecta, a 2K.</p>
+<div class="solo"><div class="logo"><img class="m" src="img/logo-m-capital-1k.webp" alt="M capital iluminada"><div class="tx"><span class="ip">i&nbsp;Piano</span><span class="sub">El cuaderno de Bach</span></div></div></div>
+<p class="ojo">El logo solo, sobre pergamino, para guías impresas y el ícono.</p>
+</section>
+
+<section class="tab" id="preguntas">
+<p class="intro">La recomendada va primero, en dorado. Nada está marcado. Los comentarios se guardan solos.</p>
+<div class="hecho">Ya elegiste: capital A con «El cuaderno de Bach» debajo. Está armada en «Portada y logo».</div>
+<div class="p"><h3>¿Así queda el logo?</h3><div class="op"><label class=r><input type="radio" name="c1d-15" value="0">Así, perfecto <span class=rk>Recomendada</span></label><label><input type="radio" name="c1d-15" value="1">Más grande en la portada</label><label><input type="radio" name="c1d-15" value="2">Otra letra para «i Piano»</label><label><input type="radio" name="c1d-15" value="9">Otra: la escribo abajo</label></div><textarea class="com" id="c1d-15-c" rows="3" placeholder="Tus comentarios (se guardan solos)"></textarea><div class="st" id="c1d-15-s"></div></div>
+<div class="p"><h3>¿Algo más?</h3><textarea class="com" id="c1d-00-c" rows="4" placeholder="Lo que quieras decirle al equipo (se guarda solo)"></textarea><div class="st" id="c1d-00-s"></div></div>
+<p class="st" id="estado"></p>
+</section>
+
+<section class="tab" id="escenarios">
+<p class="intro">Los lugares de la clase, todos pintados en acuarela. Lo musical (teclado, notas, pentagrama) lo dibuja el código encima.</p>
+<div class="grid">
+<figure class="card"><img src="img/sala-dia.webp" alt="La sala de música de mañana, con un solo clave"><figcaption><b>Sala · mañana</b><p>Repaso, lo nuevo y la práctica.</p></figcaption></figure>
+<figure class="card"><img src="img/sala-tarde.webp" alt="La sala de música en la tarde"><figcaption><b>Sala · tarde</b><p>Para las clases de la tarde.</p></figcaption></figure>
+<figure class="card"><img src="img/sala-velas.webp" alt="La sala de música de noche con velas"><figcaption><b>Sala · velas</b><p>Cierre y conciertos.</p><p class="ojo">Puso una vela encima del clave; se quita.</p></figcaption></figure>
+<figure class="card"><img src="img/estudio-dia.webp" alt="El estudio de Bach con el cuaderno abierto"><figcaption><b>Estudio de Bach</b><p>Bienvenida y postura.</p></figcaption></figure>
+<figure class="card"><img src="img/rincon-dia.webp" alt="Rincón del escritorio con papel, lápiz y estrellas doradas"><figcaption><b>Rincón de la guía</b><p>Lápiz, papel y la lata de estrellas.</p></figcaption></figure>
+<figure class="card"><img src="img/sala-mozart.webp" alt="Mozart niño toca el clave y Bach escucha"><figcaption><b>Mozart de visita</b><p>Música de verdad.</p></figcaption></figure>
+<figure class="card"><img src="img/pausa-cuaderno.webp" alt="Cuaderno entreabierto en el escritorio"><figcaption><b>Pausa</b><p>El cuaderno entreabierto, esperando.</p></figcaption></figure>
+</div></section>
+
+<section class="tab" id="personajes">
+<p class="intro">Poses nuevas para la clase 1. En la app se recortan y el código los hace respirar y parpadear.</p>
+<div class="grid">
+<figure class="card"><img src="img/bach-poses.webp" alt="Bach abre el cuaderno, escribe, canta y espera con las manos en las rodillas"><figcaption><b>Bach</b><p>Abre el cuaderno, escribe, canta y espera con las manos en las rodillas (silencio).</p><p class="ojo">Una pose salió repetida.</p></figcaption></figure>
+<figure class="card"><img src="img/tic-posado.webp" alt="Tic posado: quieto, golpecito y paciente"><figcaption><b>Tic</b><p>Quieto, golpecito con el péndulo y paciente.</p></figcaption></figure>
+<figure class="card"><img src="img/retratos-ninos.webp" alt="Retratos de Sarah y David"><figcaption><b>Retratos</b><p>Para elegir quién toca hoy.</p></figcaption></figure>
+<figure class="card"><img src="img/ninos-venia.webp" alt="Sarah y David de pie y en venia con guiño"><figcaption><b>La venia</b><p>Al elegirlos, venia humilde con sonrisa y guiño.</p></figcaption></figure>
+<figure class="card"><img src="img/aplauso.webp" alt="Bach, Tic y Mozart aplaudiendo"><figcaption><b>El aplauso</b><p>Bach, Tic y Mozart al final de la clase.</p></figcaption></figure>
+<figure class="card"><img src="img/ninos-banco.webp" alt="Sarah y David en un solo banco frente al clave"><figcaption><b>Al clave juntos</b><p>Un solo banco, como pediste.</p></figcaption></figure>
+</div>
+<p class="ojo" style="margin-top:20px">Todavía faltan las viñetas de postura (salieron mal dos veces y las rehago una por imagen) y Mozart saludando.</p>
+</section>
+
+<section class="tab" id="voz">
+<div class="hecho"><b>Elegida: Oslo – Grandpa Storyteller.</b> Es la voz de Bach. El equipo graba todo el guion con los nombres en alemán (Yójan Sebástian Baj, Vólfgang Amadéus Mótsart).</div>
+<p class="intro">Las otras candidatas eran Alejandro (de España, grave) y El Abuelo Charlie. Ivan quedó para Letras. Todas las tomas están en <a href="https://elevenlabs.io/app/flows/FXACMaK8lfd57ovPv8OV" target="_blank" rel="noopener">tu ElevenLabs</a>.</p>
+</section>
+
+<section class="tab" id="historial">
+<p class="intro">Lo que ya respondiste, para tener a mano.</p>
+<h2 class="sec">Ronda 4 · los 4 logos que no convencieron</h2>
+<div class="grid">
+<figure class="card sq"><img src="img/logo-lira.webp" alt="Lira con pluma y laurel"><figcaption><b>A · Lira</b><p>Escudo de libro de música.</p></figcaption></figure>
+<figure class="card sq"><img src="img/logo-tic.webp" alt="Tic en medallón"><figcaption><b>B · Tic</b><p>Mascota en medallón.</p></figcaption></figure>
+<figure class="card sq"><img src="img/cartela.webp" alt="Cartela dorada"><figcaption><b>Cartela</b><p>La de la ronda 2.</p></figcaption></figure>
+</div>
+<h2 class="sec">Rondas 1 a 3 · la portada</h2>
+<div class="grid">
+<figure class="card"><img src="img/apertura-cuaderno.webp" alt="Cuaderno cerrado"><figcaption><b>Ronda 1 · A cuaderno</b><p>No elegida.</p></figcaption></figure>
+<figure class="card"><img src="img/apertura-tic.webp" alt="Tic volando"><figcaption><b>Ronda 1 · B Tic</b><p>No elegida.</p></figcaption></figure>
+<figure class="card"><img src="img/portada-c.webp" alt="Teatrito con cortinas"><figcaption><b>Ronda 2 · teatrito</b><p>«Los niños no están en el piano».</p></figcaption></figure>
+<figure class="card"><img src="img/portada-c4.webp" alt="Niños a la izquierda y Bach a la derecha"><figcaption><b>Ronda 3</b><p>Bien la composición; faltaba que ambos estuvieran sentados.</p></figcaption></figure>
+<figure class="card"><img src="img/sala-dia-antes.webp" alt="Sala con teclado extra"><figcaption><b>Antes · teclado extra</b><p>Corregido.</p></figcaption></figure>
+<figure class="card"><img src="img/ninos-dos-bancos.webp" alt="Niños en dos banquitos"><figcaption><b>Antes · dos banquitos</b><p>Corregido.</p></figcaption></figure>
+</div></section>
+
+</div></main>
+<script>
+{
+let db=null;const R={},T={};
+const est=document.getElementById("estado");
+function pinta(){for(const id in R){const r=R[id];if(r.opcion!=null){const x=document.querySelector('input[name="'+id+'"][value="'+r.opcion+'"]');if(x)x.checked=true}const c=document.getElementById(id+"-c");if(c&&r.comentario&&document.activeElement!==c)c.value=r.comentario}}
+async function guarda(id){const s=document.getElementById(id+"-s");if(!db){if(s)s.textContent="Solo lectura: no se pudo guardar";return}
+ try{const r=R[id]||{};await db.doc("respuestas/"+id).set({opcion:r.opcion??null,comentario:r.comentario||"",cuando:new Date().toISOString()});if(s)s.textContent="Guardado"}
+ catch(e){if(s)s.textContent="No se pudo guardar. Vuelve a intentarlo en un momento."}}
+document.addEventListener("change",e=>{const t=e.target;if(t.type!=="radio"||!t.name.startsWith("c1d-"))return;R[t.name]=Object.assign({},R[t.name],{opcion:+t.value});guarda(t.name)});
+document.addEventListener("input",e=>{const t=e.target;if(!t.classList||!t.classList.contains("com"))return;const id=t.id.slice(0,-2);R[id]=Object.assign({},R[id],{comentario:t.value});const s=document.getElementById(id+"-s");if(s)s.textContent="…";clearTimeout(T[id]);T[id]=setTimeout(()=>guarda(id),800)});
+(async()=>{try{db=window.claude&&await window.claude.use("db")}catch(e){db=null}
+ if(!db){est.textContent="Solo lectura: abre la página con tu cuenta para guardar";return}
+ try{const snap=await db.collection("respuestas").get();snap.docs.forEach(d=>{const v=d.data();if(v)R[d.id]={opcion:v.opcion,comentario:v.comentario}});pinta();est.textContent="Tus respuestas y comentarios se guardan solos."}
+ catch(e){est.textContent="No pude cargar tus respuestas guardadas"}})();
+}
+</script>
+<script>
+const tabs=[...document.querySelectorAll("nav.tabs button")];
+function abre(t){tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));document.querySelectorAll("section.tab").forEach(s=>s.classList.toggle("on",s.id===t));history.replaceState(null,"","#"+t)}
+tabs.forEach(b=>b.addEventListener("click",()=>abre(b.dataset.t)));
+abre((location.hash||"#portada").slice(1).replace(/[^a-z]/g,"")||"portada");
+if(!document.querySelector("section.tab.on"))abre("portada");
+document.querySelectorAll(".ver:not(.pick .ver)").forEach(b=>b.addEventListener("click",()=>{const p=b.previousElementSibling;p.classList.remove("anim");void p.offsetWidth;p.classList.add("anim")}));
+</script>
+<script>
+document.querySelectorAll(".pick .ver").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const l=b.closest(".pick").dataset.l;document.getElementById("prevlogo").src="img/logo-"+l+"-cut.webp";document.getElementById("prev").scrollIntoView({behavior:"smooth",block:"center"})}));
+</script>
+</body></html>

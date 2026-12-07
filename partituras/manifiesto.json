@@ -10,8 +10,9 @@
       "pdf": "https://imslp.org/images/7/70/PMLP55775-Mozart_12_Variations_K.265.pdf",
       "archivo": "originales/mozart-k265-breitkopf-1878.pdf",
       "uso": "Tema: Sarah mano derecha literal, la app la izquierda de Mozart; escuchar 1 variación por semana",
-      "estado": "descargada",
-      "sha256": "6ac3e5e1b81106773b8bc429ce10c8a8ace1ea2983a5fdb3e082a815df38d305"
+      "estado": "transcrita",
+      "sha256": "6ac3e5e1b81106773b8bc429ce10c8a8ace1ea2983a5fdb3e082a815df38d305",
+      "transcripcion": "transcripciones/mozart-k265-tema.json"
     },
     {
       "id": "haydn-94",
