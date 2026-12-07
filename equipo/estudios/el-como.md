@@ -1,4 +1,5 @@
 # El cómo · la metodología de la clase
+> **7-dic, Daniel:** aprobado con dos cambios: clases separadas (sin dúo de los jueves) y app lo más autónoma posible (el adulto cerca no conduce).
 Guardián de la pedagogía (con el sombrero del Guardián de la clase), 7-dic-2026. Sale de `plan-de-estudios.md` y `repertorio-maestros.md`. **E** = evidencia, **J** = juicio mío.
 
 ## 1. Los principios
