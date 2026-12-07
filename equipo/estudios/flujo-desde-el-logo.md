@@ -20,7 +20,7 @@ Sale de `el-como.md` (los momentos de la clase) y del inventario «Lo que necesi
 | # | Pantalla | Qué ve y oye el niño | Qué hace | Dura |
 |---|---|---|---|---|
 | 1 | **Logo** | Pergamino; una pluma escribe «Mi Piano» en tinta; cae el sello rojo JSB. En silencio (el sonido llega con el primer toque). Si el piano no está, abajo aparece el dibujito del cable, suave | Nada | 2,5 s |
-| 2 | **¿Quién toca hoy?** | El estudio de Bach de mañana. Dos retratos ovalados con marco dorado: Sarah y David. El que ya tuvo clase hoy tiene una vela apagada en el marco | **Toca su retrato** (toque 1). Suena su nota y Bach: «¡Buenos días, Sarah!» | 3 s |
+| 2 | **¿Quién toca hoy?** | El estudio de Bach de mañana. Dos retratos ovalados con marco dorado: Sarah y David. El que ya tuvo clase hoy queda sellado con el sello JSB (acordado con Pedagogía) | **Toca su retrato** (toque 1). Suenan los 4 primeros compases del tema de la unidad (no pueden sonar antes: el navegador exige este toque) y Bach: «¡Buenos días, Sarah!» | 3 s |
 | 3 | **Bienvenida** | Bach grande abre el cuaderno del niño. Día 1: «En 1720 empecé un cuaderno para mi hijo Friedemann. Hoy empiezo el tuyo.» Otros días, una frase que recuerda ayer: «Ayer tu DO sonó suave.» | Escucha | 6–12 s |
 | 4 | **Postura** | 4 viñetas con Sarah o David: banco, pies, espalda, mano de burbuja. «Cuando estés listo, toca la tecla más aguda.» | **Tecla aguda** (primera nota) | 30–60 s |
 | 5 | **Repaso de memoria** | Aparece arriba la tira de 7 puntos. La sala del clave; teclado espejo sin pistas | Toca de memoria | 1,5–3 min |
@@ -31,19 +31,19 @@ Sale de `el-como.md` (los momentos de la clase) y del inventario «Lo que necesi
 | 10 | **Cierre con velas** | Se encienden las velas. Bach escribe con pluma la página de hoy: «Hoy aprendiste… Mañana…» (suena la pluma). La página queda en el cuaderno | **Tecla aguda** = adiós. Bach sopla la vela | 30–60 s |
 | 11 | **Reposo** | El cuaderno cerrado con su nombre. Si el hermano no ha tocado, su retrato brilla: «¿Ahora David?» | Tocar el otro retrato, o nada | — |
 
-Después del cierre no hay mundo ni menú: lo único que se puede hacer es **«oír mi página»** (suena lo que tocó hoy, grabado por MIDI) *(J; pregunta 3)*.
+Después del cierre no hay mundo ni menú: lo único que se puede hacer es **«oír mi página»** (suena lo que tocó hoy, grabado por MIDI) y **volver a escuchar a Mozart** (propuesta de Pedagogía) *(pregunta 3)*.
 
 ## 2. Lo que puede pasar en medio (y qué hace la app)
 | Situación | Respuesta |
 |---|---|
 | Toca la pausa (arriba a la derecha) | El cuaderno se entreabre con 3 dibujos: seguir · empezar este momento otra vez · terminar por hoy (guarda) |
 | Deja de tocar (60 s, fuera de la guía) | Bach: «Te espero.» A los 3 min, pausa sola y guarda |
-| Sale de la app, entra una llamada o se apaga la pantalla | Pausa y guarda al instante. Mismo día: «¿Seguimos?» desde el inicio de ese momento. Otro día: la clase que tocaba, empezando por el repaso |
+| Sale de la app, entra una llamada o se apaga la pantalla | Pausa y guarda al instante. Mismo día: «¿Seguimos?» desde el inicio de ese momento. Otro día: repaso primero y luego la clase cortada desde «Lo nuevo» (acordado con Pedagogía) |
 | La pantalla quiere dormirse en clase | No se duerme durante la clase (Wake Lock). *Falta en el código* |
 | Se desconecta el piano | Pausa con el dibujito del cable; al reconectar, sigue solo |
 | No hay piano MIDI | Teclado en la pantalla, solo si papá lo activa (J: es de emergencia, no para todos los días) |
 | Aporrea | La música para y Bach muestra las manos en las rodillas (`el-como.md`) |
-| Abre otra vez el mismo día | El retrato con vela apagada: «Ya escribimos tu página de hoy. ¿La oímos?» Nada nuevo |
+| Abre otra vez el mismo día | El retrato sellado: «Ya escribimos tu página de hoy. ¿La oímos?» Nada nuevo |
 | Más de una semana sin clase | Reencuentro: repaso y obra, nada nuevo (`el-como.md`) |
 | Día sin clase (lunes, viernes, fin de semana) | Pregunta 2 |
 | Hay una versión nueva de la app | Se instala sola en el logo, nunca en medio de una clase |
