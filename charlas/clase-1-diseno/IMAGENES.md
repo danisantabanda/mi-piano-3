@@ -57,3 +57,8 @@ Portada HD (2K, 2752×1536): 2026-12-07-c1-portada-salon-hd-f482197e → img/por
 
 ## Ronda 7 · capital iluminada (Daniel eligió la 1 y pidió más versiones: «el problema es la tipografía y la composición»)
 m1 Bodoni 2026-12-07-logo-m1-bodoni-b68db153 · m2 Garamond sepia -m2-garamond-70110abb · m3 medallón Trajan -m3-trajan-545f06c0 · m4 arco -m4-arco-f833f0f3 (DESCARTADA: igual a la 1) · m5 dos capitales -m5-dos-capitales-64ac1985 · m6 columnas -m6-columnas-51d87b7b · m7 dos líneas (recomendada) -m7-dos-lineas-3328d9a7. Recortes *-cut.webp (fondo quitado contra fondo local + halo crema) para verlas sobre la portada HD.
+
+## Ronda 8 · Logo final (7-dic)
+- Daniel (c1d-13/14): capital A, con «El cuaderno de Bach», «bien limpio, sin mal recorte».
+- M repintada sola en 2K sobre croma verde: 2026-12-07-logo-m-capital-verde-8f17d792 → img/logo-m-capital.webp (1619×1831, alfa limpia) y logo-m-capital-1k.webp.
+- «i Piano» y subtítulo por código: Cormorant Garamond 700 (azul #1d3a8a, trazo oro #c9971a, halo crema) y 700 cursiva (#7a4a0e). Pregunta c1d-15.
