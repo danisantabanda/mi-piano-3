@@ -46,14 +46,38 @@ const G = {
   k: 'mi-piano-clase-v1',
   d: null,
   vacio() { return { calib: { lo: 21, hi: 108 }, ninos: { sarah: G.nino(), david: G.nino() }, ajustes: { teclado: false }, pasadas: 0 }; },
-  nino() { return { hechas: [], ultima: null, reg: {}, parcial: null, conoce: { cuaderno: false, tic: false, mozart: false }, grab: null, fecha_inicio: null }; },
-  cargar() { try { G.d = JSON.parse(localStorage.getItem(G.k)) || G.vacio(); } catch (e) { G.d = G.vacio(); } G.d.ninos = G.d.ninos || {}; ['sarah', 'david'].forEach(n => { G.d.ninos[n] = Object.assign(G.nino(), G.d.ninos[n] || {}); }); },
-  guardar() { try { localStorage.setItem(G.k, JSON.stringify(G.d)); } catch (e) { } },
+  nino() { return { hechas: [], ultima: null, reg: {}, parcial: null, conoce: { cuaderno: false, tic: false, mozart: false }, grab: null, fecha_inicio: null, sesiones: [] }; },
+  cargar() { try { G.d = JSON.parse(localStorage.getItem(G.k)) || G.vacio(); } catch (e) { G.d = G.vacio(); } G.d.ninos = G.d.ninos || {}; ['sarah', 'david'].forEach(n => { G.d.ninos[n] = Object.assign(G.nino(), G.d.ninos[n] || {}); if (!Array.isArray(G.d.ninos[n].sesiones)) G.d.ninos[n].sesiones = []; }); if (Q.get('demo') === '1') G.demo = true; },
+  guardar() { if (G.demo) return; try { localStorage.setItem(G.k, JSON.stringify(G.d)); } catch (e) { } }, // con ?demo=1 nada se guarda: el historial de muestra vive solo en memoria
   borrar() { try { localStorage.removeItem(G.k); } catch (e) { } G.d = G.vacio(); },
 };
 const Dia = { fijo: null, hoy() { if (Dia.fijo) return Dia.fijo; const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); },
   ms() { return Dia.fijo ? new Date(Dia.fijo + 'T09:00:00').getTime() + T.vt * 1000 : Date.now(); } };
 G.cargar(); Dia.fijo = G.d.diaFijo || null;
+// ---------- historial de sesiones (para las gráficas del panel de papá): G.d.ninos[n].sesiones, máx. 120 ----------
+const Hist = {
+  MAX: 120,
+  // al terminar una lección (completa o «terminar por hoy»): fecha, minutos, lección, ejercicios [{tag, ok, total}], aporreos, ayudas, pausas
+  registrar(n, tipo, reg, fin) {
+    const k = G.d.ninos[n]; if (!k) return; const c = C.cnt || {};
+    const s = { fecha: reg.fecha, min: +(Math.max(0, T.vt - reg.t0) / 60).toFixed(1), leccion: tipo, fin: fin === 'completa' ? 'completa' : 'terminada',
+      ejercicios: (reg.medido || []).map(m => ({ tag: m.tag, ok: m.aciertos || 0, total: m.total || 0 })), aporreos: c.aporreos || 0, ayudas: { demos: c.demos || 0, tic: c.tic || 0 }, pausas: (reg.pausas || []).length };
+    k.sesiones.push(s); if (k.sesiones.length > Hist.MAX) k.sesiones.splice(0, k.sesiones.length - Hist.MAX); G.guardar(); lg('historial', { n, tipo, min: s.min }); return s;
+  },
+  // ?demo=1: 14 días ficticios, solo en memoria (G.demo impide guardarlos)
+  sembrar() {
+    const hoy = new Date(Dia.hoy() + 'T12:00:00'), dia = i => { const d = new Date(hoy); d.setDate(d.getDate() - i); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+    const ej = (bien) => [['reto DO×4 a tempo', 4], ['DO×4 a tu ritmo', 4], ['DO RE MI espera', 3], ['DO RE MI RE DO a tu ritmo', 5], ['r3 MI suave', 4], ['r5 MI MI RE RE (Mozart)', 4]].map(([tag, total], i) => ({ tag, total, ok: bien[i] == null ? total : bien[i] }));
+    const plan = { sarah: { dias: [13, 12, 10, 9, 8, 6, 5, 3, 2, 1, 0], min: [9, 11, 8, 12, 14, 10, 13, 15, 12, 16, 14] }, david: { dias: [13, 11, 9, 8, 6, 5, 4, 2, 1, 0], min: [6, 8, 9, 7, 10, 12, 9, 11, 13, 10] } };
+    ['sarah', 'david'].forEach(n => {
+      const k = G.d.ninos[n], P = plan[n]; k.sesiones = P.dias.map((d, i) => ({ fecha: dia(d), min: P.min[i], leccion: n === 'david' && i < 5 ? 'preludio' : 'l1', fin: 'completa', ejercicios: ej([null, null, 3 - (i % 3 === 0 ? 1 : 0), i % 2 ? 4 : 5, i % 4 === 1 ? 2 : null, i % 3 === 2 ? 3 : null]), aporreos: i % 4 === 1 ? 2 : i % 5 === 0 ? 1 : 0, ayudas: { demos: i % 3 === 0 ? 1 : 0, tic: i % 5 === 2 ? 1 : 0 }, pausas: i % 6 === 3 ? 1 : 0 }));
+      k.hechas = [n === 'david' ? { id: 'preludio', fecha: dia(P.dias[0]) } : { id: 'l1', fecha: dia(P.dias[0]) }]; if (n === 'david') k.hechas.push({ id: 'l1', fecha: dia(P.dias[5]) }); k.ultima = dia(0);
+      k.reg = { l1: { tipo: 'l1', fecha: dia(0), dur: P.min[P.min.length - 1] * 60, medido: [], pausas: [], aporreos: [], cnt: {} } };
+      if (n === 'david') k.grab = [[72, 0, 70], [74, .6, 72], [76, 1.2, 68], [74, 1.8, 70], [72, 2.4, 66]];
+    }); lg('demo', {});
+  },
+};
+if (G.demo) Hist.sembrar();
 
 // ---------- piano de Mozart y sonidos de la tablet ----------
 const A = {
@@ -111,6 +135,9 @@ const A = {
   plumaSint() { if (!A.listo) return; try { const K = KitSonido, ac = K.contexto(), t = K.ahora() + .01, n = Math.floor(ac.sampleRate * .9), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); let y = 0; for (let i = 0; i < n; i++) { y = y * .6 + (Math.random() * 2 - 1) * .4; d[i] = y * (.5 + .5 * Math.sin(i / 900)) * Math.min(1, i / 800) * Math.min(1, (n - i) / 3000); } const s = ac.createBufferSource(); s.buffer = b; const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 3200; f.Q.value = .5; const g = ac.createGain(); g.gain.value = .12; s.connect(f); f.connect(g); g.connect(K.bus('efectos').entrada); s.start(t); } catch (e) { } },
   // sello de lacre sobre papel grueso: archivo si existe; si no, un golpe sordo de baja frecuencia (ruido filtrado), nada de tono
   sello() { Sfx.suena('sello', () => A.selloSint()); },
+  // sello de la página del día (cuaderno) y arpas de sección/cierre: solo suenan si existe el archivo real (sin respaldo sintético que suene a MIDI)
+  selloPagina() { Sfx.suena('sello-pagina', () => A.selloSint()); },
+  seccion() { Sfx.juega('arpa-seccion', .7); },
   selloSint() { if (!A.listo) return; try { const K = KitSonido, ac = K.contexto(), t = K.ahora() + .01, sr = ac.sampleRate, n = Math.floor(sr * .42), b = ac.createBuffer(1, n, sr), d = b.getChannelData(0); let y = 0; for (let i = 0; i < n; i++) { y = y * .93 + (Math.random() * 2 - 1) * .07; d[i] = y * 9 * Math.exp(-i / sr * 17) * Math.min(1, i / 40); } const s = ac.createBufferSource(); s.buffer = b; const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 190; f.Q.value = .9; const g = ac.createGain(); g.gain.value = 1.15; s.connect(f); f.connect(g); g.connect(K.bus('efectos').entrada); s.start(t);
     const m = Math.floor(sr * .05), b2 = ac.createBuffer(1, m, sr), d2 = b2.getChannelData(0); for (let i = 0; i < m; i++) d2[i] = (Math.random() * 2 - 1) * Math.exp(-i / sr * 90); const s2 = ac.createBufferSource(); s2.buffer = b2; const f2 = ac.createBiquadFilter(); f2.type = 'bandpass'; f2.frequency.value = 1500; f2.Q.value = .6; const g2 = ac.createGain(); g2.gain.value = .08; s2.connect(f2); f2.connect(g2); g2.connect(K.bus('efectos').entrada); s2.start(t + .004); } catch (e) { } },
   velaSoplo() { Sfx.suena('vela-soplo', () => A.velaSint()); },

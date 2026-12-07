@@ -13,7 +13,7 @@ const STUB = `(() => { const sent = window.__midi = { sent: [] }; const out = { 
 async function abrir(b, o) {
   o = o || {}; const cx = await b.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: 'block' }); await instalar(cx, BASE, { '/__hojas': '/tmp/hoja-prueba', '/clase/sfx': o.sfxDir || '/nonexistent' });
   if (o.midi !== false) await cx.addInitScript((o.sinSalida ? 'window.__sinSalida=1;' : '') + STUB);
-  const pg = await cx.newPage(), errs = []; pg.on('pageerror', e => errs.push('pageerror ' + e.message)); pg.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+  const pg = await cx.newPage(), errs = []; pg.on('pageerror', e => errs.push('pageerror ' + e.message)); pg.on('console', m => { if (m.type() === 'error' && !(/404/.test(m.text()) && !o.sfxDir)) errs.push(m.text()); }); // los 404 de sfx/ son a propósito (carpeta tapada para probar los respaldos)
   await pg.goto(BASE + (o.q || '')); await pg.waitForFunction(() => window.__clase && window.__clase.listo); return { cx, pg, errs };
 }
 const esperaPortada = pg => pg.waitForFunction(() => __clase.estado().pantalla === 'portada');
@@ -22,13 +22,15 @@ async function parar(pg) { await pg.waitForFunction(() => !!Esc.libre); await pg
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   // ---- 1 · logo y portada ----
   { const { pg, errs } = await abrir(b, { midi: false });
-    await pg.evaluate(() => { window.__c = { tocar: 0, piano: [], arpa: 0 }; const t0 = Portada.tocar; Portada.tocar = function () { __c.tocar++; return t0.apply(this, arguments); }; const p0 = KitSonido.instrumentos.piano; KitSonido.instrumentos.piano = function (d, n) { __c.piano.push([Math.round(T.vt * 100) / 100, C.pantalla, n]); return p0.apply(this, arguments); }; const a0 = KitSonido.instrumentos.arpa; KitSonido.instrumentos.arpa = function () { __c.arpa++; return a0.apply(this, arguments); }; });
+    await pg.evaluate(() => { window.__c = { tocar: 0, piano: [], arpa: 0, m: [] }; const t0 = Portada.tocar; Portada.tocar = function () { __c.tocar++; return t0.apply(this, arguments); }; const p0 = KitSonido.instrumentos.piano; KitSonido.instrumentos.piano = function (d, n) { __c.piano.push([Math.round(T.vt * 100) / 100, C.pantalla, n]); return p0.apply(this, arguments); }; const a0 = KitSonido.instrumentos.arpa; KitSonido.instrumentos.arpa = function () { __c.arpa++; return a0.apply(this, arguments); }; setInterval(() => { const a = Portada.a; __c.m.push([C.pantalla, a ? +a.currentTime.toFixed(2) : -1, a ? +a.volume.toFixed(3) : -1, !!(a && !a.paused)]); }, 200); });
     await pg.waitForFunction(() => C.pantalla === 'logo' || C.pantalla === 'portada'); const t0 = await pg.evaluate(() => T.vt);
     await pg.waitForFunction(() => C.log.some(x => x.tipo === 'logo-sello'), null, { timeout: 15000 }); const tSello = await pg.evaluate(() => C.log.find(x => x.tipo === 'logo-sello').t); await pg.screenshot({ path: OUT + '/logo-sello-cae.png' });
     await esperaPortada(pg); const tPortada = await pg.evaluate(() => C.log.filter(x => x.tipo === 'portada-do' || 1).length && T.vt);
     await pg.waitForTimeout(2500); await pg.screenshot({ path: OUT + '/portada.png' });
-    const d = await pg.evaluate(() => ({ gap: Math.max(...__c.piano.map((x, i, a) => i ? x[0] - a[i - 1][0] : 0)), enLogo: __c.piano.filter(x => x[1] === 'logo').length, enPortada: __c.piano.filter(x => x[1] === 'portada').length, vivo: A772.vivo, sfx: C.log.filter(x => /^sfx/.test(x.tipo)).map(x => x.tipo + ':' + x.id) }));
-    ok('logo: la Invención arranca en el logo y no se reinicia en la portada', d.gap < 2.5 && d.enLogo > 3 && d.enPortada > 3, JSON.stringify({ mayorHuecoEntreNotas: d.gap, enLogo: d.enLogo, enPortada: d.enPortada }));
+    const d = await pg.evaluate(() => ({ m: __c.m, tocar: C.log.filter(x => x.tipo === 'portada-musica').length, piano: __c.piano.length, vivo: A772.vivo, sfx: C.log.filter(x => /^sfx/.test(x.tipo)).map(x => x.tipo + ':' + x.id) }));
+    const enL = d.m.filter(x => x[0] === 'logo' && x[3]).length, enP = d.m.filter(x => x[0] === 'portada' && x[3]).length, ct = d.m.filter(x => x[3]).map(x => x[1]), sube = ct.every((x, k) => !k || x >= ct[k - 1] - .01), vols = d.m.filter(x => x[3] && x[2] > 0).map(x => x[2]);
+    ok('música real: la grabación (mp3) arranca en el logo y sigue en la portada sin reiniciarse', enL > 3 && enP > 3 && sube && d.tocar === 1 && d.piano === 0, JSON.stringify({ muestrasLogo: enL, muestrasPortada: enP, sinReinicio: sube, arranques: d.tocar, notasSintetizadas: d.piano }));
+    ok('música real: volumen base ≈ 0,35', vols.length > 3 && Math.max(...vols) >= .3 && Math.max(...vols) <= .4, 'máx ' + Math.max(...vols));
     ok('logo dura ~4,5 s (sello cae ~3,4 s tras empezar)', tSello >= 3.2 && tSello <= 4.6, 'sello a t=' + tSello + ' (listo en t=' + t0 + ')');
     ok('sello suena (respaldo golpe sordo, sin tono)', d.sfx.includes('sfx-respaldo:sello'), d.sfx.join(','));
     await pg.evaluate(() => { Entrada.bytes([0x90, 60, 80], performance.now(), 'midi', 'simulado'); Entrada.bytes([0x80, 60, 0], performance.now(), 'midi', 'simulado'); }); await pg.waitForTimeout(1200);
@@ -108,7 +110,7 @@ async function parar(pg) { await pg.waitForFunction(() => !!Esc.libre); await pg
     ok('choques con Bach de hojas: ninguno', await pg.evaluate(() => __clase.choques().length === 0), JSON.stringify(await pg.evaluate(() => __clase.choques())));
     ok('hojas: sin errores de consola', errs.length === 0, errs.join(' | ')); await pg.close();
   }
-  { const { pg, errs } = await abrir(b); await esperaPortada(pg); await parar(pg); // sin hojas: se usan los recortes de hoy
+  { const { pg, errs } = await abrir(b, { q: '?hojas=/__vacio&hojasIds=bach' }); await esperaPortada(pg); await parar(pg); // sin hojas: se usan los recortes de hoy
     await pg.evaluate(() => { ES({ fondo: 'sala-dia', tira: 3, kb: { lo: 48, hi: 84 }, bach: ['libro', 'g', 'der'] }); }); await pg.waitForTimeout(800); ok('sin hojas.json: se usan los recortes de siempre', await pg.evaluate(() => !Pers.tiene('bach') && !!V.pj.bach.style.backgroundImage) && errs.length === 0); await pg.close(); }
   await b.close();
   fs.writeFileSync(OUT + '/resumen-ronda2.json', JSON.stringify(R, null, 1)); console.log('RESUMEN ' + JSON.stringify({ ok: Object.values(R).filter(x => x === 'ok').length, fallas: fallos }));

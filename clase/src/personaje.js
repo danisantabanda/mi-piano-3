@@ -62,6 +62,9 @@ Personaje.prototype = {
       if (c.ojos === want) p += this.parp ? 30 : 8; else if (want === 'mira-nino' && c.ojos === 'abiertos') p += 4; else if (want === 'abiertos' && c.ojos === 'mira-nino') p += 3;
       if (p > pm) { pm = p; mejor = i; }
     });
+    // varios cuadros igual de buenos (p. ej. dos «boca media»: -o y -e): se alternan para dar variedad al hablar
+    const iguales = []; D.cuadros.forEach((c, i) => { let p = 0; if (c.pose === this.pose_) p += 100; if (c.boca === this.boca) p += 12; else if (c.boca === 'media' || this.boca === 'media') p += 5; if (c.ojos === want) p += this.parp ? 30 : 8; else if (want === 'mira-nino' && c.ojos === 'abiertos') p += 4; else if (want === 'abiertos' && c.ojos === 'mira-nino') p += 3; if (p === pm) iguales.push(i); });
+    if (iguales.length > 1) mejor = iguales[(this.alt = (this.alt || 0)) % iguales.length], this.alt++;
     return mejor;
   },
   // pinta el cuadro elegido: entre poses distintas, fundido cruzado de 150 ms entre cuadros completos; boca y ojos cambian en seco

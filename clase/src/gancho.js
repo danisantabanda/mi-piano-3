@@ -53,7 +53,7 @@ window.__clase = {
     const vis = e => { if (!e) return false; for (let n = e; n && n !== E; n = n.parentElement) { const cs = getComputedStyle(n); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < .3) return false; } const r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4; };
     const zde = e => { let n = e; while (n && n !== E) { const z = getComputedStyle(n).zIndex; if (z !== 'auto') return +z; n = n.parentElement; } return 0; };
     const nombre = e => e.id ? '#' + e.id : (e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\s+/)[0] : e.tagName);
-    const sujetos = [['bach', V.pj.bach], ['tic', V.pj.tic]].filter(([, e]) => vis(e));
+    const sujetos = [['bach', V.pj.bach], ['tic', V.pj.tic]].concat(V.est.duo && C.clase ? [['nino', V.pj[C.clase.nino]]] : []).filter(([, e]) => vis(e)); // en el dúo también se vigila al niño que toca: ni se sale ni lo tapa la partitura
     // candidatos: todo lo que cuelga de #esc y no es fondo ni capa; los sprites de la capa de personajes cuentan por separado
     const cand = []; [...E.children].forEach(e => { if (e === V.capaPj || e.classList.contains('bg') || e.id === 'oscuro') return; if (vis(e)) cand.push(e); });
     [...V.capaPj.children].forEach(e => { if (vis(e)) cand.push(e); });
@@ -73,6 +73,12 @@ window.__clase = {
       const pc = tapados / (N * N);
       if (pc > .08) out.push({ quien: q, tipo: 'tapado', pct: Math.round(pc * 100), por: Object.keys(por).map(n => n + ' ' + Math.round(por[n] / (N * N) * 100) + '%').join(', ') });
     });
+    // escena del dúo: solo se ve al niño que toca; la partitura grande no la tapa ninguna cartela ni personaje
+    if (V.est.duo) {
+      ['bach', 'mozart', 'tic'].forEach(q => { const e = V.pj[q], apaga = x => !x || x.getAnimations().some(an => an.transitionProperty === 'opacity' && an.playState === 'running'); /* aún desvaneciéndose de la escena anterior: no cuenta */ if ((vis(e) && !apaga(e)) || (q === 'tic' && vis(V.pj.ticp) && !apaga(V.pj.ticp))) out.push({ quien: q, tipo: 'no-debe-verse-en-el-duo' }); });
+      if (Part.visible && Part.cv && vis(Part.cv)) { const pb = caja(Part.cv), area = (pb.x1 - pb.x0) * (pb.y1 - pb.y0); const choca = (nombre, b) => { const w = Math.min(pb.x1, b.x1) - Math.max(pb.x0, b.x0), h = Math.min(pb.y1, b.y1) - Math.max(pb.y0, b.y0); if (w > 0 && h > 0 && w * h / area > .015) out.push({ quien: nombre, tipo: 'sobre-partitura', pct: Math.round(w * h / area * 100) }); };
+        if (V.cartelaE && vis(V.cartelaE)) choca('cartela', caja(V.cartelaE)); if (vis(V.pal)) choca('palabras', caja(V.pal)); const nn = C.clase && V.pj[C.clase.nino]; if (nn && vis(nn)) choca('nino', caja(nn)); }
+    }
     return out;
   },
   piano() { return Mus.info(); }, midiLog() { return Salida.log.slice(); }, sfx() { return { cargados: Object.keys(Sfx.buf), lista: window.SFX_LISTA || [] }; },
