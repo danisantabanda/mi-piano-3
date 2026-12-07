@@ -134,10 +134,10 @@ h2.sec{font-size:28px;font-weight:800;margin:30px 0 12px}
 </section>
 
 <section class="tab" id="animar">
-<p class="intro">Los personajes enteros, sin recortes con desvanecido: una sola figura con ojos y boca en capas. Mira a los ojos, parpadea y mueve los labios al ritmo de su voz. Elige un personaje. Con «Que hable» suena Bach (frase b-c1-050) y mueve la boca; los demás parpadean y se les ven las bocas. Tic aletea.</p>
+<p class="intro">Los personajes enteros, sin recortes con desvanecido: una sola figura con ojos y boca en capas. Mira a los ojos, parpadea y mueve los labios al ritmo de su voz. Elige un personaje. Con «Que hable» suena Bach (frase b-c1-050) y mueve la boca; los demás parpadean y se les ven las bocas. Tic balancea su péndulo.</p>
 <div class="selper" id="selper"><button class="ver on" data-p="bach" type="button">Bach</button><button class="ver" data-p="sarah" type="button">Sarah</button><button class="ver" data-p="david" type="button">David</button><button class="ver" data-p="mozart" type="button">Mozart</button><button class="ver" data-p="tic" type="button">Tic</button></div>
 <div class="dos" style="align-items:start"><div class="bach-demo" id="bd"><img class="bf" id="bf" src="personajes/bach-base.webp" alt="Bach"></div>
-<div class="regla"><b>Cómo se anima</b><p>Cada pose tiene 5 cuadros idénticos que solo cambian en la cara: ojos abiertos, ojos cerrados y tres bocas (A, O, E; la boca cerrada es el cuadro base). El código parpadea cada 3 a 6 segundos y escoge la boca según la fuerza de la voz. Así Bach mira a los ojos y habla sin deformar el dibujo.</p><button class="ver" id="habla" type="button">Que hable</button> <button class="ver" id="aletea" type="button" style="display:none">Que aletee</button> <button class="ver" id="parp" type="button">Parpadear</button><p class="ojo" style="margin-top:14px">Regla nueva para todos los personajes: ojos un poco más grandes y redondos, más tiernos. Cada personaje tiene sus cuadros de ojos y boca; Tic, su aleteo.</p></div></div>
+<div class="regla"><b>Cómo se anima</b><p>Cada pose tiene 5 cuadros idénticos que solo cambian en la cara: ojos abiertos, ojos cerrados y tres bocas (A, O, E; la boca cerrada es el cuadro base). El código parpadea cada 3 a 6 segundos y escoge la boca según la fuerza de la voz. Así Bach mira a los ojos y habla sin deformar el dibujo.</p><button class="ver" id="habla" type="button">Que hable</button> <button class="ver" id="aletea" type="button" style="display:none">Que marque el pulso</button> <button class="ver" id="parp" type="button">Parpadear</button><p class="ojo" style="margin-top:14px">Regla nueva para todos los personajes: ojos un poco más grandes y redondos, más tiernos. Cada personaje tiene sus cuadros de ojos y boca; Tic, su péndulo a un lado y al otro. Sarah, David y Tic ya tienen su parecido real: el de las fotos y los dibujos anteriores.</p></div></div>
 <div class="caras" id="caras"></div>
 </section>
 
@@ -257,11 +257,11 @@ document.querySelectorAll(".ver:not(.pick .ver)").forEach(b=>b.addEventListener(
 document.querySelectorAll(".pick .ver").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const l=b.closest(".pick").dataset.l;document.getElementById("prevlogo").src="img/logo-"+l+"-cut.webp";document.getElementById("prev").scrollIntoView({behavior:"smooth",block:"center"})}));
 
 (function(){const im=document.getElementById("bf");if(!im)return;
-const PER={bach:["base","cerrados","a","o","e"],sarah:["base","cerrados","a","o","e"],david:["base","cerrados","a","o","e"],mozart:["base","cerrados","a","o","e"],tic:["base","cerrados","alas"]};
-const NOM={base:"Mira a los ojos",cerrados:"Ojos cerrados",a:"Boca A",o:"Boca O",e:"Boca E",alas:"Alas abajo"};
+const PER={bach:["base","cerrados","a","o","e"],sarah:["base","cerrados","a","o","e"],david:["base","cerrados","a","o","e"],mozart:["base","cerrados","a","o","e"],tic:["base","cerrados","der","izq"]};
+const NOM={base:"Mira a los ojos",cerrados:"Ojos cerrados",a:"Boca A",o:"Boca O",e:"Boca E",der:"Péndulo a la derecha",izq:"Péndulo a la izquierda"};
 let P="bach",boca="base",ojos=false,hab=false,alas=false;
 const U=(k)=>"personajes/"+P+"-"+k+".webp";
-function pinta(){im.src=U(ojos?"cerrados":(P==="tic"?(alas?"alas":"base"):boca))}
+function pinta(){im.src=U(P==="tic"?(ojos?"cerrados":(alas?(alas===1?"der":"izq"):"base")):(ojos?"cerrados":boca))}
 function cargar(p){P=p;boca="base";ojos=false;alas=false;PER[p].forEach(k=>{const i=new Image();i.src=U(k)});pinta();
 document.getElementById("caras").innerHTML=PER[p].map(k=>'<figure><img src="'+U(k)+'" alt=""><b>'+NOM[k]+'</b></figure>').join("");
 document.getElementById("habla").style.display=p==="bach"?"":"none";document.getElementById("aletea").style.display=p==="tic"?"":"none";
@@ -270,7 +270,7 @@ document.querySelectorAll("#selper .ver").forEach(b=>b.onclick=()=>cargar(b.data
 function parp(){ojos=true;pinta();setTimeout(()=>{ojos=false;pinta()},130)}
 (function bucle(){setTimeout(()=>{if(!hab||Math.random()<.7)parp();bucle()},3000+Math.random()*3000)})();
 document.getElementById("parp").onclick=parp;
-document.getElementById("aletea").onclick=()=>{let n=0;const t=setInterval(()=>{alas=!alas;pinta();if(++n>9){clearInterval(t);alas=false;pinta()}},140)};
+document.getElementById("aletea").onclick=()=>{let n=0;const t=setInterval(()=>{alas=(n%2)?2:1;pinta();if(++n>9){clearInterval(t);alas=false;pinta()}},330)};
 document.getElementById("habla").onclick=()=>{const au=new Audio("voz-bach/b-c1-050.mp3");const C=new (window.AudioContext||window.webkitAudioContext)();const src=C.createMediaElementSource(au);const an=C.createAnalyser();an.fftSize=512;src.connect(an);an.connect(C.destination);const d=new Uint8Array(an.fftSize);hab=true;let t=0,ult="base";
 function paso(){an.getByteTimeDomainData(d);let m=0;for(const v of d)m+=(v-128)*(v-128);const r=Math.sqrt(m/d.length)/128;t++;
 let b="base";if(r>.2)b="a";else if(r>.11)b="e";else if(r>.045)b="o";
