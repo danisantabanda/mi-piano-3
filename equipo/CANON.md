@@ -3,6 +3,9 @@
 Es la ley del equipo. Lo leen el Cerebro y los tres guardianes antes de pensar. Si algo de aquí cambia, lo cambia el Cerebro con el visto bueno de Daniel, y se reemplaza (no se apila).
 Detalle de cada decisión: `../PROYECTO.md`. Lo que se va decidiendo ahora: `DECISIONES.md`. Lo estudiado: `estudios/BIBLIOTECA.md`.
 
+## 0. El norte (Daniel, 7-dic, «empecemos de cero»)
+**Músicos excelentes que aman la música y la disfrutan.** Toda idea pasa por tres preguntas: ¿aprenden más? ¿aman más la música? ¿los distrae del piano? Hermoso y divertido, pero al servicio de la música. Se usa **sentados al piano**, no para explorar: **cada jornada con la app es una clase** (repaso, enseñanza, guía para llenar, práctica dirigida). Propuesta desde cero: https://claude.ai/artifact/RvAQTZmfesb2RhitN8XrSh (pendiente de sus respuestas; lo que choque abajo con esto queda en revisión).
+
 ## 1. Para qué existe
 Que Sarah (6) y David (4) sean **pequeños músicos completos**: tocar, cantar, leer, acompañar e inventar. Meta visible: Sarah en el equipo de alabanza de la iglesia a los 9. David va por el mismo camino, a su paso, sin techo.
 La app enseña y hace practicar de martes a jueves (≈15 min de currículo Sarah, ≈9 min David; luego juego libre). El viernes Daniel da la clase. Hay guías impresas.

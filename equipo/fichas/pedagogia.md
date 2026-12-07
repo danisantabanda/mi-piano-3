@@ -14,7 +14,8 @@ Currículo del año, progresión de cada unidad (`../../src/progresion.js`, `PRO
 - Usar el niño simulado para medir (repeticiones seguidas, minutos, aporreo).
 
 ## Estado
-- Base pedagógica entregada (7-dic) con 10 decisiones pendientes de Daniel.
+- Cambio de rumbo (7-dic): sin ciudad ni premios; cada día es una clase. Plan de estudios del año 1 escrito: `../estudios/plan-de-estudios.md`.
 
 ## Abierto
-- Propuesta del guardián: `../propuestas/pedagogia.md`.
+- Daniel: metas por rama (piso seguro vs. su mapa), viernes que afianza en vez de presentar, sílaba del silencio, digitación de Estrellita.
+- Verificar: letras DP de Cristo me ama y Sublime gracia; Los pollitos (Parraguez); fuente de Mikrokosmos; permiso de En tu mano.
