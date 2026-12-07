@@ -48,23 +48,25 @@ Cada unidad cruza las 8 ramas. David: misma unidad, versión corta, cada idea le
 
 **Viernes, Daniel (30–40 min):** revisa las 3 hojas; corrige lo que la app no ve (postura, digitación, muñeca, afinación); canta y toca a dúo la canción; da la hoja 4; decide con el informe qué se refuerza. Ya no presenta lo nuevo (lo enseña la app): afianza y corrige (J: cambia el doc de Daniel).
 
-## 4. Unidad 1 «El pulso»: las 12 clases (Sarah; David entre paréntesis)
-| # | Repaso | Lo nuevo | Guía | Práctica | Canción |
-|---|---|---|---|---|---|
-| 1 | Toca lo que ya sabe (diagnóstico, sin saltos) | Postura; pulso con el cuerpo; negra «tan» en DO | Dibuja tu mano y numera 1–5 | DO tan×4 con Tic | Estrellita: escuchar y cantar |
-| 2 | Pulso, DO | RE y MI: posición de DO (D: solo RE) | Colorea DO RE MI en el teclado | Patrones MI RE DO | Estrellita cantada |
-| 3 | DO RE MI | Blanca «taaan» (D: MI) | Une figura ↔ sílaba | MI RE DO taaan | Estrellita: escuchar «cómo brillas» |
-| 4 | Blanca | Silencio (figura; cómo se dice: falta Daniel) (D: blanca) | Encierra los silencios | Patrones con silencio | Martinillo cantada |
-| 5 | Silencio | FA y SOL: los 5 dedos (D: silencio) | Escribe DO–SOL bajo las teclas | Subir y bajar DO-SOL | Estrellita frase 2 (FA FA MI MI RE RE DO) (D: MI MI RE RE DO) |
-| 6 | Semana | DO central: grave/agudo en el gran pentagrama | Pinta DO central entre pentagramas | ¿Grave o agudo? + patrones | Frase 2 con banda; inventar 2 min |
-| 7 | DO-SOL | Paso y salto (DO DO SOL SOL) (D: DO RE MI) | Flechas paso/salto | Saltos DO-SOL | Frase 1 sin LA |
-| 8 | Paso/salto | LA: el 5 se estira (D: repaso) | Dibuja la mano estirada | Frase 1 lenta | Frase 1 completa |
-| 9 | Frases 1 y 2 | Memoria: frases sin mirar | Ordena las frases (pegar) | Frases 1+2 a tu ritmo | Cristo me ama cantada; inventar |
-| 10 | Vencidos | Frase 3 (SOL SOL FA FA MI MI RE) (D: frase 2 a tempo) | Colorea la forma A-B-A | Frase 3 | Estrellita entera, lenta |
-| 11 | Vencidos | Sin ayudas | Dibuja el programa del concierto | Estrellita a tempo | Con banda completa |
-| 12 | Todo lo de la unidad | Nada nuevo | Carita: qué me salió, qué me cuesta | Lo que diga el repaso | Concierto (el viernes, con familia) |
+## 4. Unidad 1 «El pulso»: las 12 lecciones (las mismas para los dos)
+> **7-dic, Daniel:** una sola secuencia de lecciones para Sarah y David. David empieza un poco antes, con el **Preludio** (cuerpo y pulso, dónde viven DO y RE, dúo «RE RE DO»; en su cuaderno se llama «Preludio», sin número, para que no se comparen). Luego los dos hacen las mismas lecciones, cada uno a su paso: una lección abre solo si la anterior quedó dominada. **Cada día algo nuevo** (Daniel): si una lección se repite, trae un descubrimiento pequeño (una variación nueva de K. 265, un dato, una frase más para escuchar). Lo que va entre paréntesis abajo era la versión de David: queda superado, salvo como guía de lo que a David le puede costar más. Se cuentan lecciones, no días; máximo una lección nueva por día. Guion detallado de la lección 1: `../guion/clase-1.md`. La obra de toda la unidad es el tema de K. 265 de Mozart (la melodía de Estrellita): frase A = compases 1–8, B = 9–16.
 
-Verificar digitación de la frase 1 con Daniel (propuesta: DO-1, SOL-4, LA-5). Inventar va en las clases 6 y 9 (J: 2 min/semana basta en la unidad 1).
+| # | Repaso | Lo nuevo | Guía | Práctica | Obra (K. 265) |
+|---|---|---|---|---|---|
+| 1 | Toca lo que ya sabe (diagnóstico, sin saltos) (D: pulso con palmas) | Postura; pulso; negra «tan»; DO RE MI, dedos 1-2-3 (D: dónde vive DO y RE, entre las dos negras) | Dibuja tu mano y numera 1–5 (D: estrella en cada DO) | DO, RE, MI ×4; MI MI RE RE (D: DO en 3 alturas, RE, DO RE DO RE) | Escuchar y cantar; dúo: toca «MI MI RE RE DO», fin de la frase A (D: «RE RE DO», fin del tema) |
+| 2 | Pulso, DO RE MI (D: DO, RE) | Blanca «taaan» (D: MI) | Une figura ↔ sílaba (D: colorea DO RE MI) | MI RE DO taaan (D: DO RE MI a tu ritmo) | Dúo: su final con el DO largo (D: el mismo) |
+| 3 | Blanca | Silencio, solo con el gesto (D: blanca) | Encierra los silencios | Patrones con silencio | Escuchar la variación 1; dúo |
+| 4 | Silencio | FA y SOL: los 5 dedos (D: silencio con el gesto) | Escribe DO–SOL bajo las teclas | Subir y bajar DO-SOL | Compases 5–8 enteros: FA FA MI MI RE RE DO (D: MI MI RE RE DO) |
+| 5 | Semana | DO central: grave/agudo en el gran pentagrama | Pinta DO central entre pentagramas | ¿Grave o agudo? + patrones | Compases 5–8 con la app; inventar 2 min |
+| 6 | DO-SOL | Paso y salto (DO DO SOL SOL) (D: FA) | Flechas paso/salto | Saltos DO-SOL | Compases 1–4 sin LA |
+| 7 | Paso/salto | LA: el 5 se estira (D: repaso) | Dibuja la mano estirada | Compases 1–4 lentos | Frase A completa |
+| 8 | Frase A | Memoria: frases sin mirar | Ordena las frases (pegar) | Frase A a tu ritmo | Cristo me ama cantada; inventar |
+| 9 | Vencidos | Frase B (SOL SOL FA FA MI MI RE) (D: compases 5–8 a tempo) | Colorea la forma A-B-A | Frase B | Tema entero, lento |
+| 10 | Vencidos | A-B-A seguidas (D: frase A de oído, a su paso) | Dibuja el programa del concierto | Tema a tu ritmo | Escuchar la variación 2 |
+| 11 | Vencidos | Sin ayudas | Carita: qué me salió, qué me cuesta | Tema a tempo | Dúo completo con la app |
+| 12 | Todo lo de la unidad | Nada nuevo | Portada del concierto | Lo que diga el repaso | Concierto (el viernes, con familia) |
+
+Verificar digitación de la frase A con Daniel (propuesta: DO-1, SOL-4, LA-5). Inventar va en las lecciones 5 y 8 (J: 2 min/semana basta en la unidad 1). Verificar en la edición que los compases 5–8 son FA FA | MI MI | RE RE | DO sin adornos.
 
 ## 5. Cómo se sabe que aprendió
 - **Pase** = ≥80 % de notas a tiempo, primer intento, sin demostración ni «toca conmigo»; aporreo no cuenta.
