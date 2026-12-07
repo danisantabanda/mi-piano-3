@@ -1,0 +1,49 @@
+# Decisiones del equipo (la última manda; se reemplaza, no se apila)
+
+Formato: fecha · decisión · quién la tomó · dónde está el detalle.
+
+- 2026-12-07 · Arranque con los niños a finales de enero de 2027, sin Navidad; Belén se conserva reubicado · Daniel · memoria del proyecto, base pedagógica.
+- 2026-12-07 · Voces con ElevenLabs (cuenta de Daniel); no se clona ni imita la voz de Daniel · Daniel · hilo «Crear el equipo de Mi Piano».
+- 2026-12-07 · Se crea el equipo: Cerebro + guardianes de diseño, pedagogía y juego · Daniel · `EQUIPO.md`.
+- 2026-12-07 · Estilo gráfico (pixel art vs. gráficos más espectaculares con Gemini): en revisión, lo lleva el hilo «Decidir el estilo gráfico» · pendiente.
+- 2026-12-07 · Nuevo norte: músicos excelentes que aman la música; cada jornada es una clase al piano; quitar distracciones; la ciudad quizá sobra · Daniel · propuesta «Desde cero» https://claude.ai/artifact/RvAQTZmfesb2RhitN8XrSh (10 decisiones pendientes).
+- 2026-12-07 · Propuesta «Desde cero»: Daniel toma la recomendada en 1–7 (ciudad archivada en una rama; control con el teclado; teclado MIDI; historia = el cuaderno que Bach escribe para cada uno; cuaderno impreso por unidad que se llena en clase; viernes = afianzar, corregir, dúo; metas de Sarah = piso seguro). Cambia: 8 · clase de 15 min para los dos; 9 · el silencio solo con el gesto (sin «sh») · Daniel.
+- 2026-12-07 · El «qué»: la IA nunca compone lo que tocan. Música real y bella escrita por personas, con los grandes maestros (Bach, Mozart, Beethoven…) como profesores; no solo clásica (himnos, Colombia, folclor), pero belleza en todo. Partituras reales (IMSLP, ediciones antiguas de dominio público) transcritas a código · Daniel · `estudios/repertorio-maestros.md`.
+- Orden de trabajo de Daniel: 1 el qué (contenido) → 2 el cómo (metodología) → 3 lo hermoso (dirección de arte).
+- 2026-12-07 · El qué, 6 preguntas: Daniel toma todas las recomendadas: línea = literal, transportado y recortado (reducciones solo de época); la banda toca solo la parte original; Türk, Diabelli y Köhler entran para los dedos; Estrellita = «el tema que Mozart variaba»; himnos se cantan y acompañan; Daniel verifica a oído el viernes, hasta 2 piezas por semana.
+- 2026-12-07 · Reclutamiento de partituras: equipo Haiku (buscar) → Opus (elegir) → script (descargar) → Sonnet (transcribir y revisar) → Daniel (firmar). Carpeta `partituras/` del repo. Descarga desde el PC (Daniel no quiso abrir imslp.org en la nube); pendiente para el 7-dic en el PC.
+- 2026-12-07 · El cómo: Daniel toma las 6 recomendadas con dos cambios suyos: (1) los hermanos van separados, sin el dúo de los jueves; (2) un adulto cerca que no conduce, y «mientras más autónoma sea la app, mejor». Micrófono graba canto y trozo del jueves sin juzgar; reto de Sarah = lo que sabe se da por repasado sin saltar obra ni historia; su «dominado» del viernes vale como un pase y puede reabrir; tempo meta lo fija él al verificar (~70 % en el año 1). Doc https://claude.ai/artifact/F1DP8Fd75D8MEUfNvffj6P. Sigue: lo hermoso.
+- 2026-12-07 · Lo hermoso (respuestas lh-01…05): base = A manuscrito iluminado, PERO con fondos cinematográficos (la fotografía/luz y los personajes de B), «sana mezcla»; escenografía distinta según el momento de la clase, e incluso un personaje distinto por momento (Bach es el principal). Bach habla y se expresa (respira, parpadea, gestos); se deben ver Sarah y David (arte NUEVO desde cero). Práctica = solo la música; en introducciones y conceptos, pequeños detalles animados. Día para aprender, noche con velas en cierre y conciertos. Tic vuela (como la hoja pixel, con propulsores) pero en el estilo más real. Sello de goma «JSB» en tinta roja que papá estampa el viernes. Siguiente: propuesta v2 y luego inventario de lo que se necesita.
+- 2026-12-07 · Lo hermoso 2 (lh2): la mezcla va con FONDOS MÁS PINTADOS para que se parezcan a los personajes; personajes una pizca más hacia caricatura, sobre todo Bach (muy poquito). Bach grande al hablar, mediano al escuchar, nada en la práctica. Sarah y David en bienvenida, cierre y hoja impresa. Mozart niño aparece cuando suena su obra y Bach escucha a un lado. Tic: latón y nogal, péndulo afuera, pantalla turquesa, propulsores con humito suave. Siguiente: inventario de la clase 1. Guías impresas: NO en blanco; traen los elementos ya dibujados y el niño los completa (p. ej. las dos manos dibujadas y ellos ponen los números).
+
+## 7-dic-2026 · Lo hermoso 3 (prueba) y arranque
+- lh3-01/02/03: «Así, perfecto»: fondo pintado de la prueba 3, Bach con el paso leve hacia caricatura, Sarah y David al clave de época. **El estilo queda fijado.** (Arreglar: teclado extra al fondo, banquito único, teclas del clave.)
+- Daniel: «el guion y todo lo que hagamos, pensado desde el instante en que se abre la app (incluso desde el logo). Que no se nos quede nada por fuera.»
+- Daniel: propuestas más rápidas, tandas cortas, avances apenas salen.
+
+## 7-dic-2026 · Flujo desde el logo (respuestas de Daniel, hilo de juego)
+- fl-01 (b, con su visión): portada mágica con título, arte precioso y música suave de una Invención de Bach (BWV 772 en Do, transcrita y firmada por Daniel); letrero titilante «Toca la nota DO» y al tocarlo un sonido emocionante (glissando de arpa o piano). Se elige quién toca desde el teclado: grave David, aguda Sarah. Personajes que respiran; al elegirlos, venia humilde con sonrisa y guiño.
+- fl-02 (b): «por lecciones más que por días»: se cuenta la lección («van en la 14») y se puede tocar cualquier día. Propuesta de juego por confirmar: una sola lección nueva por día.
+- fl-03: a. Detalle en equipo/estudios/flujo-desde-el-logo.md (PR #3).
+- fl-00: al inicio emoción y expectativa; al final aplauso, delicia de haberlo logrado y gancho para volver (aplauso de Bach, Mozart y Tic; asoma la próxima página con cinta).
+
+## 7-dic-2026 · Pedagogía (guion de la clase 1, PR #4)
+- Máximo UNA lección nueva por día; después se puede oír su página, tocar con Mozart o repasar. La siguiente abre al otro día (el sueño consolida lo motor, Walker et al. 2002). No cambia lo aprobado.
+- Portada: los DO brillan suave; tecla equivocada → brilla el DO cercano y Bach: «Ese no. DO vive junto a las dos teclas negras.» A la segunda, cualquier tecla abre.
+- Guion: 139 audios y 3 cantos (equipo/guion/clase-1.md, PR #4).
+- Daniel pidió que la lección 1 tenga más que DO. Sarah: DO, RE, MI con dedos 1-2-3; dúo «MI MI RE RE DO» (final de la frase A). David: DO y RE (RE entre las dos negras); dúo «RE RE DO» con respaldo a solo el último DO. La idea de la clase sigue siendo el pulso. La unidad 1 se corre (Sarah lección 2 = la blanca; David lección 2 = MI). PR #4, commit 047d4ca.
+
+## 7-dic-2026 · Diseño: portada y voz
+- Portada = C: Sarah y David al clave, «hermosa, barroca, con buena composición»; teatrito barroco con cortinas y cartela dorada; las letras las pone el código. Logo: «Mi Piano» y debajo «El cuaderno de Bach».
+- La voz de Bach NO es «Ivan – Wise» (ya la usa Letras). Candidatas: Oslo, Alejandro, El Abuelo Charlie (pregunta c1d-06, pendiente). No generar voces de Bach hasta que elija.
+
+## 7-dic-2026 · Pedagogía (PR #4, commit 55fd023)
+- Una sola secuencia de lecciones. David empieza con un «Preludio» sin número (cuerpo y pulso, DO y RE, dúo «RE RE DO») para que los hermanos no se comparen; después ambos hacen las mismas lecciones, cada uno a su paso, por dominio. El Preludio cuenta como la lección nueva del día.
+- c1g-01/02/03 recomendadas: Bach se presenta dentro de la bienvenida; el nombre del niño solo en saludo, cierre y adiós; Tic cuenta «un, dos · un, dos» antes del dúo.
+- Regla de Daniel: «cada día algo nuevo». Lección repetida = trae un descubrimiento pequeño (variación, dato o frase nueva para escuchar).
+- Tic y Mozart se presentan solo la primera vez; luego Mozart: «¡Hola otra vez!».
+- Nombres con pronunciación original (Johann Sebastian Bach, Wolfgang Amadeus Mozart) con diccionario de alias en ElevenLabs.
+- Total: 144 audios de voz y 4 cantos.
+- Voz de Bach: «Oslo – Grandpa Storyteller» (voice_id 2lj4aExF052KSi14NJCI). Portada: título «Mi Piano» grande al centro, niños en el clave a la izquierda, Bach a la derecha, la frase de tocar la tecla debajo del título (el teatrito no: «los niños no están en el piano»).
+- Logo (Daniel, 7-dic 13:54 Bogotá): M capital iluminada en cuadro carmesí con vides; debajo «i Piano» y «El cuaderno de Bach», texto por código en Cormorant Garamond (charlas/clase-1-diseno/img/logo-m-capital.webp, rama sjn5gw, commit 806ca1a). Portada = el gran salón HD. Falta visto bueno final (c1d-15).
+- Partituras: IMSLP pide verificación humana a los programas; Daniel hace clic y Chrome las guarda, o se usa Claude in Chrome (su navegador ya verificado). Las 10 de la clase quedaron en partituras/originales/ (commit 422e8ea); Mutopia da LilyPond+MIDI libres de Bach, Petzold y Diabelli.

@@ -1,0 +1,64 @@
+# Clase 1 · diseño · tanda 1 (Gemini «pro», 7 dic 2026)
+
+| Qué | id | Referencias | Archivo | Estado |
+|---|---|---|---|---|
+| Sala de día sin el teclado extra | 2026-12-07-c1-sala-dia-3a745b09 | lh3-fondo-sala-dia-pintada-2d340eea | img/sala-dia | Bien a la primera: mesita con libros y vela en su lugar |
+| Niños al clave (1er intento) | 2026-12-07-c1-ninos-clave-705e3a95 | lh3-sarah-david-clave-b-f841057e | img/ninos-dos-bancos | Mal: siguen dos banquitos |
+| Niños en un solo banco | 2026-12-07-c1-ninos-clave-banco-5865c816 | c1-ninos-clave-705e3a95 | img/ninos-banco | Bien el banco. Ojo: se perdió la honda y el clave se oscureció |
+| Apertura A · cuaderno cerrado | 2026-12-07-c1-apertura-cuaderno-ac1131b7 | lh3 sala, lh2 rincón | img/apertura-cuaderno | Muy bien |
+| Apertura B · Tic volando | 2026-12-07-c1-apertura-tic-a0197fb0 | c1-sala-dia, lh2-tic-vuela | img/apertura-tic | Bien |
+
+Lección: para un solo banco, describir «ONE long rectangular upholstered bench… NO other stool» y decir dónde va lo que estaba encima (la linterna al piso).
+Título, sello JSB, marco y tecla: código (ver index.html).
+
+## Tanda 2 (escenarios y poses)
+| Qué | id | Archivo | Estado |
+|---|---|---|---|
+| Estudio de día repintado | 2026-12-07-c1-estudio-dia-cc28b245 | img/estudio-dia | Bien |
+| Rincón de la guía repintado | 2026-12-07-c1-rincon-dia-32a70656 | img/rincon-dia | Bien (romero de más) |
+| Sala con Mozart y Bach | 2026-12-07-c1-sala-mozart-a77f21ed | img/sala-mozart | Bien; Bach algo pequeño |
+| Bach 4 poses (abre, escribe, canta, rodillas) | 2026-12-07-c1-bach-poses-4-910a2f5b | img/bach-poses | Bien; una pose repetida |
+| Retratos Sarah y David | 2026-12-07-c1-retratos-ninos-4dfb5d68 | img/retratos-ninos | Bien |
+| Tic 4 poses | 2026-12-07-c1-tic-poses-4-bc3acce7 | — | Mal: números escritos y sin péndulo en 2 poses. Repetir pidiendo «no numbers or labels» y péndulo en cada pose |
+
+Voz: muestra de Bach (Ivan – Wise, eleven_v4) generada por el coordinador en el flow https://elevenlabs.io/app/flows/FXACMaK8lfd57ovPv8OV ; el proxy de la nube no deja bajar el MP3 (403).
+| Tic posado, 3 poses (reintento) | 2026-12-07-c1-tic-posado-8d204adf | img/tic-posado | Bien: péndulo afuera en las 3, sin texto |
+| Viñetas de postura de Sarah | 2026-12-07-c1-postura-sarah-9a7c0424 | — | Mal: de pie sobre el banquito, mano de adulto, piano moderno, burbuja suelta. Rehacer una viñeta por imagen |
+| Sala tarde | 2026-12-07-c1-sala-tarde-8ba38d81 | img/sala-tarde | Bien, mismo encuadre |
+| Sala noche con velas | 2026-12-07-c1-sala-velas-bac7833a | img/sala-velas | Bien; vela de más sobre el clave |
+| Pausa · cuaderno entreabierto | 2026-12-07-c1-pausa-cuaderno-03dcedfb | img/pausa-cuaderno | Bien, mismo escritorio que la apertura |
+| Sarah y David de pie y en venia con guiño | 2026-12-07-c1-ninos-venia-18db9c87 | img/ninos-venia | Bien |
+| Aplauso de Bach, Tic y Mozart | 2026-12-07-c1-aplauso-dee1ff94 | img/aplauso | Bien |
+| Portada con los niños de pie (prueba) | 2026-12-07-c1-portada-ninos-10bb5bd2 | — | Mal: dejó una franja vacía arriba y Tic con doble péndulo. Mejor plan: portada = sala-dia + recortes de ninos-venia animados por código (respirar, venia, guiño) |
+| Portada C barroca (teatro con cortinas) | 2026-12-07-c1-portada-c2-6d1d3550 | img/portada-c | Muy bien la composición. Ojo: honda como bolsita, banquito extra junto al clave |
+| Cartela dorada del logo (vacía) | 2026-12-07-c1-logo-cartela-d1dd8117 | img/cartela (recortada, fondo transparente) | Muy bien; letras por código |
+
+Respuestas de Daniel (ronda 1): c1d-01 = C (Sarah y David); c1d-02 = «Mi Piano / El cuaderno de Bach», «hermoso, barroco, buena composición»; c1d-04 = le encanta Ivan pero ya es la voz de Letras → 3 candidatas nuevas (Oslo 2lj4aExF052KSi14NJCI, Alejandro BsKnJiNFINLoFHTDzR0f, El Abuelo Charlie Yb8JGzcZyW5YYzenhRCm).
+| Portada C3 (niños izq., Bach der., centro libre) | 2026-12-07-c1-portada-c3-a49562ca | — | Composición bien; niños pequeños |
+| Portada C4 (acercar niños) | 2026-12-07-c1-portada-c4-241d444b | img/portada-c4 | Casi igual a C3; David más visible. Final: recortes más grandes |
+
+Ronda 2 (Daniel): c1d-05 «quedó mal, los niños no están en el piano; título grande al centro “Mi Piano”, niños en el clave a la izquierda, Bach a la derecha, debajo del título lo de presionar la tecla». c1d-06 = Oslo (2lj4aExF052KSi14NJCI) es la voz de Bach.
+
+## Ronda 4 · logo
+| Portada C5 (los dos sentados en el banco) | 2026-12-07-c1-portada-c5-d35625db | img/portada-c5 | Bien: Daniel pidió que ambos estén sentados |
+| Emblema lira + pluma + laurel | 2026-12-07-c1-logo-lira-f42a0323 | img/logo-lira (recorte) | Muy bien |
+| Emblema Tic en medallón | 2026-12-07-c1-logo-tic-2749d891 | img/logo-tic (recorte) | Bien |
+Logos C (capital iluminada) y D (caligrafía Pinyon Script + sello JSB) son puro código.
+Ronda 3 (Daniel, c1d-07): composición y look bien; faltaba que ambos estén sentados; «No me convence el logo».
+
+## Ronda 5 · inspirada en la portada de Letras 2 (pedido de Daniel)
+| M capital iluminada azul y oro con lira | 2026-12-07-c1-logo-capital-m-24004a9a | img/logo-m (recorte con halo) | Muy bien; «i Piano» por código (Fraunces 900, azul, borde oro, halo crema) |
+| Portada gran salón con cúpula de angelitos músicos | 2026-12-07-c1-portada-salon-eb13c7ac | img/portada-salon | Muy bien; niños sentados, Bach a la derecha |
+Ronda 4 (Daniel): «No me convence el logo» → pidió algo tan bonito como Letras. Página reorganizada en pestañas.
+
+## Ronda 6 · 10 logos (pedido de Daniel: «unas 10 propuestas, solo de logo») y portada HD
+ids 2026-12-07-logo-01-iluminado-648b7fcc, -02-teclado-241163f0, -03-lira-cinta-4529c020, -04-querubines-b580087c, -05-caligrafia-38c0d839, -06-tic-punto-33e4cb37, -07-madera-160b9142, -08-cielo-789a1b6a, -09-monograma-05e78151, -10-teclas-78abdd2b → img/logo-l01…l10. Traen el texto «Mi Piano» de Gemini solo como propuesta; el elegido se redibuja con letras por código.
+Portada HD (2K, 2752×1536): 2026-12-07-c1-portada-salon-hd-f482197e → img/portada-salon-hd. Daniel eligió el gran salón (c1d-10 = 0) y pidió «un poco más HD».
+
+## Ronda 7 · capital iluminada (Daniel eligió la 1 y pidió más versiones: «el problema es la tipografía y la composición»)
+m1 Bodoni 2026-12-07-logo-m1-bodoni-b68db153 · m2 Garamond sepia -m2-garamond-70110abb · m3 medallón Trajan -m3-trajan-545f06c0 · m4 arco -m4-arco-f833f0f3 (DESCARTADA: igual a la 1) · m5 dos capitales -m5-dos-capitales-64ac1985 · m6 columnas -m6-columnas-51d87b7b · m7 dos líneas (recomendada) -m7-dos-lineas-3328d9a7. Recortes *-cut.webp (fondo quitado contra fondo local + halo crema) para verlas sobre la portada HD.
+
+## Ronda 8 · Logo final (7-dic)
+- Daniel (c1d-13/14): capital A, con «El cuaderno de Bach», «bien limpio, sin mal recorte».
+- M repintada sola en 2K sobre croma verde: 2026-12-07-logo-m-capital-verde-8f17d792 → img/logo-m-capital.webp (1619×1831, alfa limpia) y logo-m-capital-1k.webp.
+- «i Piano» y subtítulo por código: Cormorant Garamond 700 (azul #1d3a8a, trazo oro #c9971a, halo crema) y 700 cursiva (#7a4a0e). Pregunta c1d-15.

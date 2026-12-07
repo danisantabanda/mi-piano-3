@@ -1,3 +1,5 @@
+> **Desde el 7-dic-2026 este archivo es historia (el juego de noviembre).** Para la app nueva, lee primero `MAPA.md` y `equipo/CANON.md`. Regla vigente: nunca se clona ni se imita la voz de Daniel; las voces son de ElevenLabs.
+
 # Mi Piano 3 · El viaje de Bach — cómo seguir en un proyecto nuevo
 
 Proyecto de Dani para Sarah (6) y David (4). Juego de piano HTML/PWA (tablet Android apaisada o PC, piano MIDI o teclado en pantalla). Los niños empiezan a inicios de diciembre.

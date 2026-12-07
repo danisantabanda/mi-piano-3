@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi Piano · Lo hermoso 2: la mezcla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Alegreya+SC:wght@700;800&family=Andika:wght@400;700&family=Noto+Music&display=swap" rel="stylesheet">
+<style>
+:root{
+  --perg:#f6ecd6; --papel:#fffdf7; --tinta:#1b1626; --ultra:#2741a8; --berm:#e0472b; --sello:#c8202c;
+  --oro:#e8b33c; --oro2:#f6d77a; --oro3:#b8862b; --noche:#17153a; --sepia:#7a4d22;
+  --do:#ff5a5a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#efe7d6;color:var(--tinta);font:400 17px/1.55 Andika, system-ui, sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+.envoltura{max-width:1240px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:Alegreya, Georgia, serif;margin:0}
+section{border-bottom:3px solid var(--tinta)}
+.intro{font-size:18px;max-width:62ch;margin:10px 0 0}
+
+/* ---------- portada ---------- */
+.portada{position:relative;overflow:hidden;color:#fff8e6;padding:64px 0 52px;background:#2a1d10}
+.portada .bgp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.portada::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,18,8,.92) 0%,rgba(28,18,8,.72) 55%,rgba(28,18,8,.25) 100%)}
+.portada .envoltura{position:relative;z-index:1;display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:start}
+.cap-portada{width:128px;height:128px;display:grid;place-items:center;border-radius:12px;font:800 96px/1 "Alegreya SC", serif;color:var(--oro2);background:radial-gradient(circle at 50% 50%, rgba(246,215,122,.42) 0 3px, transparent 4px) 0 0/22px 22px,linear-gradient(135deg,#2d4ac0,#1e3290);border:3px solid #0d0a06;box-shadow:inset 0 0 0 6px #2741a8, inset 0 0 0 9px var(--oro), 5px 5px 0 #0d0a06;text-shadow:0 3px 0 #8a5a12}
+.kicker{font:700 15px/1.2 "Alegreya SC", serif;letter-spacing:.12em;color:var(--oro2);text-transform:uppercase}
+.portada h1{font-size:clamp(36px,5.6vw,62px);line-height:1;font-weight:800;margin:6px 0 16px}
+.portada h1 em{color:var(--oro2)}
+.mezcla{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:68ch}
+.mezcla li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;font-size:clamp(17px,1.8vw,20px);line-height:1.4}
+.mezcla li b{font-family:Alegreya, serif;font-weight:800;color:var(--oro2)}
+.mezcla li span.n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--oro2);color:var(--tinta);font:800 18px/1 Alegreya, serif}
+.indice{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
+.indice a{text-decoration:none;color:var(--tinta);background:var(--papel);border:3px solid #0d0a06;border-radius:12px;box-shadow:4px 4px 0 #0d0a06;padding:8px 14px;font:700 17px/1.1 Alegreya, serif}
+.indice a:hover{transform:translate(-1px,-1px)}
+details.prompt{margin-top:18px;max-width:80ch;font-size:15px;color:#f3e6c8}
+details.prompt summary{cursor:pointer;font-weight:700}
+details.prompt p{background:rgba(0,0,0,.35);border:1px solid rgba(246,215,122,.4);border-radius:10px;padding:12px 14px;margin:8px 0 0;font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.5}
+
+/* ---------- elenco ---------- */
+.elenco{padding:56px 0 60px;background:var(--perg)}
+.elenco h2,.clase h2,.hojas h2,.preg h2{font-size:clamp(30px,4vw,44px);font-weight:800;line-height:1.05}
+.fichas{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:26px}
+.ficha{background:var(--papel);border:3px solid var(--tinta);border-radius:14px;box-shadow:5px 5px 0 var(--tinta);overflow:hidden}
+.ficha img.hoja-img{width:100%;aspect-ratio:1376/768;object-fit:cover;border-bottom:3px solid var(--tinta)}
+.ficha .txt{padding:14px 18px 18px}
+.ficha h3{font-size:26px;font-weight:800;line-height:1.1}
+.ficha h3 small{font:italic 500 17px Alegreya, serif;color:var(--sepia);margin-left:6px}
+.ficha p{margin:6px 0 0;font-size:16px}
+.ficha .ojo-critico{margin-top:8px;font-size:15px;color:#6b3a14;border-left:4px solid var(--oro);padding-left:10px}
+.ficha.ancha{grid-column:1 / -1}
+.gestos{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:18px 18px 4px;background:radial-gradient(120% 120% at 50% 0%,#fbf3df,#eedcb4)}
+.gestos figure{margin:0;display:grid;justify-items:center;gap:6px}
+.gestos img{height:150px;width:auto;filter:drop-shadow(0 6px 8px rgba(40,25,10,.3))}
+.gestos figcaption{font:700 16px/1.2 Alegreya, serif}
+.gestos figcaption small{display:block;font:400 14px/1.3 Andika, sans-serif;color:var(--sepia)}
+
+/* ---------- la clase ---------- */
+.clase{padding:56px 0 64px;background:#e8dfcc}
+.quien{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 6px;font:700 17px Alegreya, serif}
+.quien button{font:700 17px/1 Alegreya, serif;padding:10px 16px;border:3px solid var(--tinta);border-radius:999px;background:var(--papel);color:var(--tinta);cursor:pointer;box-shadow:3px 3px 0 var(--tinta)}
+.quien button[aria-pressed="true"]{background:var(--oro2)}
+.momento{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:26px;align-items:start;margin-top:34px}
+.nota h3{font-size:26px;font-weight:800;line-height:1.1;display:flex;gap:12px;align-items:center}
+.nota h3 .num{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--ultra);color:var(--oro2);font:800 20px/1 Alegreya, serif;box-shadow:0 0 0 3px var(--oro)}
+.nota dl{margin:12px 0 0;display:grid;gap:8px}
+.nota dt{font:700 14px/1.2 "Alegreya SC", serif;letter-spacing:.06em;color:var(--sepia);text-transform:uppercase}
+.nota dd{margin:0;font-size:16px;line-height:1.4}
+
+/* ---------- pantalla 16:10 ---------- */
+.scr{position:relative;aspect-ratio:16/10;container-type:inline-size;overflow:hidden;border-radius:12px;isolation:isolate;border:3px solid var(--tinta);box-shadow:6px 6px 0 var(--tinta);background:#2a1d10;color:var(--tinta)}
+.scr > *{position:absolute}
+.scr .bg{inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.scr .velo{inset:0;z-index:-1;background:radial-gradient(130% 110% at 60% 40%, rgba(255,240,210,0) 50%, rgba(60,35,10,.38) 100%)}
+.scr.noche .velo{background:radial-gradient(120% 110% at 55% 45%, rgba(10,8,30,0) 45%, rgba(8,6,24,.6) 100%)}
+/* marco de manuscrito */
+.scr::after{content:"";position:absolute;inset:1.2cqw;border:.34cqw solid var(--oro3);outline:.12cqw solid var(--oro3);outline-offset:.5cqw;border-radius:.7cqw;pointer-events:none;z-index:9;box-shadow:inset 0 0 0 .15cqw rgba(255,240,200,.35)}
+.scr .esq{width:4.2cqw;height:4.2cqw;z-index:10;background:radial-gradient(circle at 50% 50%, var(--oro2) 0 .55cqw, var(--oro3) .6cqw .85cqw, transparent .9cqw),conic-gradient(from 45deg, transparent 0 25%, var(--oro3) 25% 26%, transparent 26% 50%, var(--oro3) 50% 51%, transparent 51% 75%, var(--oro3) 75% 76%, transparent 76%)}
+.scr .esq.a{left:.3cqw;top:.3cqw}.scr .esq.b{right:.3cqw;top:.3cqw}.scr .esq.c{left:.3cqw;bottom:.3cqw}.scr .esq.d{right:.3cqw;bottom:.3cqw}
+/* tira de 7 puntos */
+.tira{top:2.7cqw;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:1.1cqw;z-index:8;white-space:nowrap;background:rgba(253,247,232,.92);border:.2cqw solid var(--oro3);border-radius:99cqw;padding:.7cqw 1.6cqw;box-shadow:0 .4cqw 1cqw rgba(40,25,10,.25)}
+.tira i{display:block;width:1.3cqw;height:1.3cqw;border-radius:50%;border:.22cqw solid var(--tinta)}
+.tira i.hecho{background:var(--tinta)}
+.tira i.ahora{background:var(--berm);box-shadow:0 0 0 .3cqw var(--oro2), 0 0 0 .5cqw var(--tinta);width:1.7cqw;height:1.7cqw}
+.tira .tl{margin-left:.6cqw;font:700 max(13px,1.9cqw)/1 "Alegreya SC", serif;color:var(--sepia)}
+/* página de pergamino */
+.pag{background:linear-gradient(180deg,rgba(253,247,232,.96),rgba(246,236,214,.96));border-radius:.8cqw;box-shadow:0 .2cqw 0 rgba(122,77,34,.35), 0 1.4cqw 2.6cqw -1cqw rgba(30,18,6,.55);padding:2cqw 2.4cqw;z-index:4}
+.pag::before{content:"";position:absolute;inset:.7cqw;border:.14cqw solid rgba(122,77,34,.45);border-radius:.5cqw;pointer-events:none}
+.capfila{display:flex;align-items:center;gap:1.4cqw}
+.capital{display:inline-grid;place-items:center;flex:none;font-family:"Alegreya SC", serif;font-weight:800;color:var(--oro2);border:.3cqw solid var(--tinta);border-radius:.8cqw;box-shadow:inset 0 0 0 .5cqw var(--ultra), inset 0 0 0 .8cqw var(--oro), .5cqw .5cqw 0 rgba(27,22,38,.85);background:radial-gradient(circle at 50% 50%, rgba(246,215,122,.42) 0 .25cqw, transparent .32cqw) 0 0/2.2cqw 2.2cqw,linear-gradient(135deg,#2d4ac0,#1e3290);text-shadow:0 .25cqw 0 #8a5a12, 0 0 1.4cqw rgba(246,215,122,.5)}
+.pag .tit{font:800 max(13px,5.6cqw)/1 Alegreya, serif}
+.pag .sub{font:italic 500 max(13px,2.3cqw)/1.2 Alegreya, serif;color:var(--sepia);margin-top:.8cqw}
+.pag .txt{font:700 max(13px,3.4cqw)/1.15 Alegreya, serif}
+/* bocadillo */
+.globo{z-index:7;background:#fffdf7;border:.32cqw solid var(--tinta);border-radius:2.6cqw;padding:1.5cqw 2.2cqw;font:700 max(13px,3.3cqw)/1.18 Alegreya, serif;box-shadow:.6cqw .6cqw 0 rgba(27,22,38,.85);max-width:40cqw}
+.globo::after{content:"";position:absolute;width:2.6cqw;height:2.6cqw;background:#fffdf7;border-right:.32cqw solid var(--tinta);border-bottom:.32cqw solid var(--tinta);bottom:-1.5cqw;transform:rotate(45deg)}
+.globo.cola-der::after{right:5cqw}.globo.cola-izq::after{left:5cqw}
+.globo .quien-habla{display:block;font:700 max(13px,1.7cqw)/1 "Alegreya SC", serif;color:var(--sepia);letter-spacing:.04em;margin-bottom:.6cqw}
+.globo b{color:var(--berm)}
+/* personajes */
+.pj{z-index:5;filter:drop-shadow(0 .6cqw .8cqw rgba(20,10,0,.45))}
+.pj img{display:block;height:100%;width:auto;max-width:none}
+.bach{transform-origin:50% 100%;animation:respira 4.6s ease-in-out infinite}
+.bach .ojo{position:absolute;height:2.2%;border-radius:50% 50% 45% 45%;background:linear-gradient(#c98a68,#d8a07c 60%,#b8735a);transform:scaleY(0);transform-origin:50% 0;animation:parpadea 5.2s infinite}
+.habla .ojo.i{left:35.6%;top:28%;width:5%}.habla .ojo.d{left:45.6%;top:28%;width:5%}
+.orgulloso .ojo.i{left:33.4%;top:28%;width:6%}.orgulloso .ojo.d{left:48.8%;top:28%;width:6%}
+.bach.gesto{animation:respira 4.6s ease-in-out infinite, gesto 7s ease-in-out infinite}
+@keyframes respira{0%,100%{transform:scale(1,1)}50%{transform:scale(1.008,1.016)}}
+@keyframes gesto{0%,100%{rotate:0deg}30%{rotate:-.8deg}60%{rotate:.6deg}}
+@keyframes parpadea{0%,93%,100%{transform:scaleY(0)}95.5%{transform:scaleY(1)}}
+.tic{z-index:6;animation:flota 3.4s ease-in-out infinite;filter:drop-shadow(0 .5cqw .6cqw rgba(20,10,0,.4))}
+.tic img{height:100%;width:auto;max-width:none}
+.tic::after{content:"";position:absolute;left:10%;right:10%;bottom:-14%;height:10%;border-radius:50%;background:radial-gradient(rgba(255,210,120,.55),transparent 70%);animation:propulsa .5s ease-in-out infinite alternate}
+@keyframes flota{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-1.4cqw) rotate(1.5deg)}}
+@keyframes propulsa{from{opacity:.45}to{opacity:.9}}
+/* música por código */
+.teclado,.pauta{z-index:6;background:rgba(253,247,232,.95);border:.25cqw solid var(--tinta);border-radius:1cqw;box-shadow:.6cqw .6cqw 0 rgba(27,22,38,.75);padding:1.2cqw}
+.teclado svg,.pauta svg{display:block;width:100%;height:auto}
+.pauta .cabezal{animation:lee 6s linear infinite}
+@keyframes lee{from{transform:translateX(0)}to{transform:translateX(var(--fin))}}
+.pulsos{z-index:6;display:flex;gap:2.4cqw}
+.pulsos span{display:grid;justify-items:center;gap:.6cqw;font:italic 700 max(13px,2.6cqw)/1 Alegreya, serif;color:var(--sepia)}
+.pulsos span::before{content:"";width:4.6cqw;height:4.6cqw;border-radius:50%;background:radial-gradient(circle at 35% 30%, #fff6cf, #e8b33c 55%, #9a6a16);border:.25cqw solid var(--tinta);animation:late 2.4s infinite}
+.pulsos span:nth-child(2)::before{animation-delay:.6s}.pulsos span:nth-child(3)::before{animation-delay:1.2s}.pulsos span:nth-child(4)::before{animation-delay:1.8s}
+@keyframes late{0%,22%,100%{transform:scale(1);box-shadow:none}4%{transform:scale(1.25);box-shadow:0 0 2cqw .4cqw rgba(246,215,122,.9)}}
+.mano{display:flex;gap:1.6cqw;margin-top:1.6cqw}
+.mano span{width:5.6cqw;height:5.6cqw;border-radius:50%;border:.35cqw solid var(--tinta);display:grid;place-items:center;font:800 max(13px,3cqw)/1 Alegreya, serif;background:#fffdf7}
+.mano span:first-child{background:var(--oro2)}
+.lapiz{width:16cqw;height:2.2cqw;margin-top:2cqw;border-radius:.4cqw;background:linear-gradient(90deg,#f0c26a 0 78%,#e6b38a 78% 90%,#3a2a1a 90%);clip-path:polygon(0 0,86% 0,100% 50%,86% 100%,0 100%);transform:rotate(-8deg);box-shadow:inset 0 -.4cqw 0 rgba(0,0,0,.15)}
+/* noche: velas */
+.vela{z-index:3;width:14cqw;height:14cqw;margin:-7cqw 0 0 -7cqw;border-radius:50%;background:radial-gradient(circle, rgba(255,214,140,.55), rgba(255,170,80,.18) 40%, transparent 70%);mix-blend-mode:screen;animation:llama 2.3s ease-in-out infinite alternate}
+.vela:nth-of-type(2n){animation-duration:1.7s}.vela:nth-of-type(3n){animation-duration:2.9s}
+@keyframes llama{0%{opacity:.7;transform:scale(1)}40%{opacity:1;transform:scale(1.06)}100%{opacity:.8;transform:scale(.97)}}
+.chispa{z-index:6;width:.8cqw;height:.8cqw;border-radius:50%;background:radial-gradient(#fff6cf,#e8b33c 60%,transparent 70%);animation:sube 5s linear infinite;opacity:0}
+@keyframes sube{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-28cqw);opacity:0}}
+.premio{z-index:7;display:flex;align-items:center;gap:2cqw}
+.premio .estrella{width:8cqw;height:8cqw;filter:drop-shadow(0 0 2cqw rgba(246,215,122,.8))}
+.premio .sellito{width:9cqw;height:9cqw;flex:none;mix-blend-mode:multiply;transform:rotate(-12deg)}
+/* práctica: casi vacía */
+.m5 .bg{filter:blur(1.4cqw) saturate(.6);transform:scale(1.08)}
+.m5 .velo{background:rgba(246,236,214,.86)}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- hoja impresa ---------- */
+.hojas{padding:56px 0 64px;background:#e9e3d6}
+.hoja-fila{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:36px;align-items:center;margin-top:26px}
+.hoja{aspect-ratio:8.5/11;container-type:inline-size;background:#fff;position:relative;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.08), 0 14px 30px -16px rgba(40,30,10,.5);font-family:Andika, sans-serif}
+.hoja > *{position:absolute}
+.hoja .h-cab{left:7cqw;right:30cqw;top:7cqw;display:flex;gap:3cqw;align-items:center}
+.hoja .h-cap{flex:none;width:17cqw;height:17cqw;font-size:13cqw;border-radius:2cqw}
+.hoja .h-tit{font:800 max(13px,5.4cqw)/1.05 Alegreya, serif}
+.hoja .h-fecha{font:italic 500 max(13px,3.6cqw)/1.2 Alegreya, serif;margin-top:1.4cqw;opacity:.8}
+.hoja .h-pers{right:4cqw;top:3cqw;height:27cqw}
+.hoja .h-consigna{left:7cqw;right:7cqw;top:32cqw;font:800 max(13px,6cqw)/1.08 Alegreya, serif}
+.hoja .h-caja{left:7cqw;right:7cqw;top:46cqw;height:46cqw;border:.75cqw solid var(--tinta);border-radius:3cqw;box-shadow:1.2cqw 1.2cqw 0 var(--tinta);display:grid;place-items:end start;padding:3cqw}
+.hoja .h-caja small{font-size:max(13px,3.4cqw);opacity:.55}
+.hoja .h-dedos{left:7cqw;right:7cqw;top:97cqw;display:flex;justify-content:space-between;align-items:center}
+.hoja .h-dedos span{width:9.5cqw;height:9.5cqw;display:grid;place-items:center;font:700 max(13px,5cqw)/1 Alegreya, serif;border-radius:50%;border:.6cqw solid var(--tinta)}
+.hoja .h-dedos span:first-child{background:var(--oro2)}
+.hoja .h-dedos em{font-style:normal;font-size:max(13px,3.4cqw);opacity:.7;width:22cqw;line-height:1.1}
+.hoja .h-pie{left:7cqw;right:7cqw;bottom:4cqw;display:grid;grid-template-columns:auto auto 1fr;gap:5cqw;align-items:end}
+.hoja .h-pie > div{display:grid;justify-items:center;gap:1cqw;font-size:max(13px,3cqw)}
+.hoja .h-pie .firma{justify-items:stretch;text-align:center}
+.hoja .h-pie .firma i{display:block;border-bottom:.35cqw solid var(--tinta);height:7cqw}
+.hoja .estrella{width:10cqw;height:10cqw}
+.hoja .sitio-sello{width:12cqw;height:12cqw;border:.4cqw dashed #d9c9a8;border-radius:50%;position:relative}
+.hoja .sitio-sello svg{position:absolute;inset:-1cqw;width:14cqw;height:14cqw;transform:rotate(-14deg);mix-blend-mode:multiply}
+.sello-grande{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center}
+.sello-grande svg{width:200px;height:200px;transform:rotate(-10deg);mix-blend-mode:multiply}
+.sello-grande p{margin:0 0 8px;font-size:18px}
+.sello-grande h3{font-size:28px;font-weight:800;margin-bottom:8px}
+
+/* ---------- preguntas ---------- */
+.preg{padding:56px 0 70px;background:var(--perg)}
+.lista{counter-reset:p;display:grid;gap:18px;margin-top:22px}
+.p{background:var(--papel);border:3px solid var(--tinta);border-radius:14px;box-shadow:4px 4px 0 var(--tinta);padding:18px 20px}
+.p h3{font-size:22px;font-weight:800;line-height:1.2;display:flex;gap:10px;align-items:baseline}
+.p.num h3::before{counter-increment:p;content:counter(p);flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ultra);color:#fff;font:700 17px/1 Andika, sans-serif}
+.p .op{display:grid;gap:8px;margin-top:12px}
+.p label{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:2px solid #d9cdb0;border-radius:10px;cursor:pointer;font-size:17px;line-height:1.35;background:#fff}
+.p label:has(input:checked){border-color:var(--tinta);background:#fdf3d4}
+.p label.r{border-color:var(--oro);background:linear-gradient(90deg,#fff6d6,#fff)}
+.p label.r:has(input:checked){background:#fbe7a6}
+.p input{accent-color:var(--berm);margin-top:4px;width:18px;height:18px;flex:none}
+.p .rk{font:800 14px/1 Alegreya, serif;color:#8a5a12;background:var(--oro2);border:2px solid var(--tinta);border-radius:999px;padding:3px 8px;margin-left:6px;white-space:nowrap}
+.p .com{display:block;width:100%;margin-top:12px;font:17px/1.45 Andika,sans-serif;padding:10px 12px;border:2px solid var(--tinta);border-radius:10px;background:#fff;resize:vertical}
+.p .com:focus{outline:3px solid var(--oro);outline-offset:1px}
+.st{font-size:14px;margin-top:6px;opacity:.75;min-height:1em}
+#estado{font-size:16px;font-weight:700;opacity:.85;margin-top:14px}
+.pie{padding:26px 0 40px;font-size:15px;opacity:.8;background:var(--perg)}
+
+/* ---------- celular ---------- */
+@media (max-width: 900px){
+  .portada .envoltura{grid-template-columns:1fr}
+  .cap-portada{width:84px;height:84px;font-size:62px}
+  .fichas{grid-template-columns:1fr}
+  .gestos{grid-template-columns:repeat(3,1fr)}
+  .gestos img{height:110px}
+  .momento{grid-template-columns:1fr;gap:14px}
+  .momento > .vista{overflow-x:auto;padding:0 10px 12px 0;-webkit-overflow-scrolling:touch}
+  .momento .scr{width:640px}
+  .momento .vista::before{content:"Desliza para ver la pantalla entera →";display:block;font-size:14px;color:var(--sepia);margin-bottom:6px}
+  .hoja-fila,.sello-grande{grid-template-columns:1fr}
+  .sello-grande svg{width:150px;height:150px}
+}
+</style>
+</head>
+<body>
+
+<header class="portada">
+  <img class="bgp" src="img/estudio.webp" alt="">
+  <div class="envoltura">
+    <div class="cap-portada">M</div>
+    <div>
+      <div class="kicker">Mi Piano 3 · Guardián del diseño · 7 de diciembre</div>
+      <h1>Lo hermoso, <em>la mezcla</em></h1>
+      <ul class="mezcla">
+        <li><span class="n">1</span><span><b>La página es manuscrito iluminado:</b> pergamino, tinta, letra capital azul y oro, marco dorado y la tira de 7 puntos.</span></li>
+        <li><span class="n">2</span><span><b>Detrás, cine:</b> la casa de Bach en Leipzig casi fotografiada, con luz de ventana de día y velas de noche; un escenario por momento.</span></li>
+        <li><span class="n">3</span><span><b>Delante, personajes pintados:</b> Bach (el profesor, que habla, respira y parpadea), Sarah, David, Tic que vuela y un invitado cuando suena su obra.</span></li>
+        <li><span class="n">4</span><span><b>Lo musical lo dibuja el código</b>, con el arcoíris DO–SI solo ahí. Calma donde se aprende, espectáculo donde se celebra.</span></li>
+      </ul>
+      <details class="prompt"><summary>El prompt base que comparten las 9 imágenes</summary>
+        <p>Cinematic storybook illustration, painterly digital art with soft volumetric window light, gentle rim light and a warm film color grade, like a miniature diorama photographed with a real lens (HD-2D feeling but NOT pixel art); rich tactile textures of wood, brass, linen and parchment; stylized but believable proportions, expressive faces; subtle illuminated-manuscript gold accents. Absolutely no text, no letters, no musical notes, no staff lines.</p>
+      </details>
+      <nav class="indice">
+        <a href="#elenco">El elenco</a>
+        <a href="#clase">La clase, momento a momento</a>
+        <a href="#hoja">La hoja y el sello</a>
+        <a href="#preguntas">6 preguntas</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- ======================= ELENCO ======================= -->
+<section class="elenco" id="elenco">
+  <div class="envoltura">
+    <h2>El elenco</h2>
+    <p class="intro">Arte nuevo, hecho hoy desde cero con Gemini (pro), usando las hojas de noviembre solo como referencia de parecido. Todo en el mismo estilo pintado, sobre pergamino, para recortarlo y ponerlo encima de los fondos.</p>
+    <div class="fichas">
+      <article class="ficha ancha">
+        <div class="gestos">
+          <figure><img src="img/bach-habla.webp" alt="Bach habla"><figcaption>Habla<small>explica, mano abierta</small></figcaption></figure>
+          <figure><img src="img/bach-sonrie.webp" alt="Bach sonríe"><figcaption>Sonríe<small>saludo, bienvenida</small></figcaption></figure>
+          <figure><img src="img/bach-escucha.webp" alt="Bach escucha"><figcaption>Escucha<small>repaso, mientras tocas</small></figcaption></figure>
+          <figure><img src="img/bach-canta.webp" alt="Bach canta"><figcaption>Canta<small>lo nuevo, el pulso</small></figcaption></figure>
+          <figure><img src="img/bach-sorprendido.webp" alt="Bach sorprendido"><figcaption>¡Sorpresa!<small>cuando sale bien</small></figcaption></figure>
+          <figure><img src="img/bach-orgulloso.webp" alt="Bach orgulloso"><figcaption>Orgulloso<small>el cierre</small></figcaption></figure>
+        </div>
+        <div class="txt">
+          <h3>Johann Sebastian Bach <small>el profesor, el principal</small></h3>
+          <p>Seis gestos para que hable y se exprese. En pantalla respira, parpadea y mueve un poco la cabeza al hablar; en la práctica desaparece.</p>
+          <p class="ojo-critico">Salió bien: misma cara en los seis. Ojo: «orgulloso» tiene lágrimas (tierno, pero quizá demasiado); «escucha» y «canta» tienen los ojos cerrados.</p>
+        </div>
+      </article>
+      <article class="ficha">
+        <img class="hoja-img" src="img/hoja-sarah.webp" alt="Hoja de personaje de Sarah: frente, caminando, al piano y tres expresiones">
+        <div class="txt">
+          <h3>Sarah <small>6 años</small></h3>
+          <p>Rubia, vestido rosa, tiara con corazón y su farol con la cruz. De frente, caminando, al piano y cuatro caras.</p>
+          <p class="ojo-critico">Salió bien la cara, igual en todas. Ojo: caminando lleva dos faroles; salió una cara triste que no pedí; el piano es de cola moderno, no clavecín.</p>
+        </div>
+      </article>
+      <article class="ficha">
+        <img class="hoja-img" src="img/hoja-david.webp" alt="Hoja de personaje de David: frente, caminando, al piano y tres expresiones">
+        <div class="txt">
+          <h3>David <small>4 años</small></h3>
+          <p>Rizos rubios, cinta roja, túnica de pastor y su honda. De frente, caminando, al piano y tres caras.</p>
+          <p class="ojo-critico">Salió muy bien y se ve más pequeño que Sarah. Ojo: la honda parece una bolsa; el piano también es de cola.</p>
+        </div>
+      </article>
+      <article class="ficha">
+        <img class="hoja-img" src="img/hoja-tic.webp" alt="Tic, el metrónomo de latón que vuela, en tres poses">
+        <div class="txt">
+          <h3>Tic <small>el metrónomo que vuela</small></h3>
+          <p>Latón y nogal, péndulo, cara de pantalla turquesa y dos propulsores. Flota, vuela rápido y guiña.</p>
+          <p class="ojo-critico">Salió bien. Ojo: en la primera pose el péndulo está detrás del cristal y en las otras afuera; hay que fijar uno.</p>
+        </div>
+      </article>
+      <article class="ficha">
+        <img class="hoja-img" src="img/hoja-mozart.webp" alt="Mozart niño: saludo, al clave y guiño">
+        <div class="txt">
+          <h3>Mozart niño <small>el invitado</small></h3>
+          <p>Aparece solo cuando suena su obra (clase 1: K. 265). Saluda, toca y le guiña al niño para tocar a dúo.</p>
+          <p class="ojo-critico">Salió bien y simpático. Es un personaje histórico, no de terceros. Ojo: es muy parecido de cara a Bach joven; el lila lo separa.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= LA CLASE ======================= -->
+<section class="clase" id="clase">
+  <div class="envoltura">
+    <h2>La clase, momento a momento</h2>
+    <p class="intro">Las siete pantallas de la clase 1, a 16:10, como se verían en la tablet del atril. Teclado, pentagrama, pulsos, mano y sellos son código; los personajes y los fondos, las imágenes nuevas.</p>
+    <div class="quien" role="group" aria-label="De quién es la clase">Clase de:
+      <button type="button" data-nino="sarah" aria-pressed="true">Sarah</button>
+      <button type="button" data-nino="david" aria-pressed="false">David</button>
+    </div>
+    <div id="momentos"></div>
+  </div>
+</section>
+
+<!-- ======================= HOJA ======================= -->
+<section class="hojas" id="hoja">
+  <div class="envoltura">
+    <h2>La hoja impresa y el sello</h2>
+    <p class="intro">Minuto 7: «Toma tu lápiz». Hoja carta, fondo blanco y poca tinta. El color va solo en la capital, el personaje y el sello rojo que papá estampa el viernes.</p>
+    <div class="hoja-fila">
+      <div class="hoja" id="lahoja"></div>
+      <div class="sello-grande">
+        <svg viewBox="0 0 200 200" role="img" aria-label="Sello de goma JSB en tinta roja" id="sello-grande"></svg>
+        <div>
+          <h3>El sello de Bach</h3>
+          <p>Un sello de goma de verdad, redondo, con «JSB» en el centro y «Leipzig» abajo. Tinta roja, un poco torcido y con el grano de la goma: se nota que lo puso papá a mano.</p>
+          <p>En la pantalla del cierre aparece el mismo sello, para que el viernes el niño lo reconozca en su hoja.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PREGUNTAS ======================= -->
+<section class="preg" id="preguntas">
+  <div class="envoltura">
+    <h2>6 preguntas para Daniel</h2>
+    <p class="intro">La recomendada va primero, en dorado. Nada está marcado: elige tú. Los comentarios se guardan solos.</p>
+    <div class="lista">
+      <div class="p num"><h3>¿Funciona la mezcla?</h3><div class="op">
+        <label class="r"><input type="radio" name="lh2-01" value="0">Sí: fondos de cine casi fotográficos, personajes pintados y un velo cálido que los une <span class="rk">recomendada</span></label>
+        <label><input type="radio" name="lh2-01" value="1">Fondos más pintados, para que se parezcan a los personajes</label>
+        <label><input type="radio" name="lh2-01" value="2">Personajes más realistas, para que se parezcan a los fondos</label>
+        <label><input type="radio" name="lh2-01" value="9">Otra: la escribo abajo</label>
+      </div><textarea class="com" id="lh2-01-c" rows="3" placeholder="Tus comentarios (se guardan solos)"></textarea><div class="st" id="lh2-01-s"></div></div>
+
+      <div class="p num"><h3>¿Cuánto Bach por pantalla?</h3><div class="op">
+        <label class="r"><input type="radio" name="lh2-02" value="0">Grande al hablar (bienvenida, lo nuevo, guía, cierre), mediano al escuchar, y nada en la práctica <span class="rk">recomendada</span></label>
+        <label><input type="radio" name="lh2-02" value="1">Siempre en la misma esquina y del mismo tamaño</label>
+        <label><input type="radio" name="lh2-02" value="2">Solo su cara en un medallón dorado</label>
+        <label><input type="radio" name="lh2-02" value="9">Otra: la escribo abajo</label>
+      </div><textarea class="com" id="lh2-02-c" rows="3" placeholder="Tus comentarios (se guardan solos)"></textarea><div class="st" id="lh2-02-s"></div></div>
+
+      <div class="p num"><h3>¿Dónde se ven Sarah y David?</h3><div class="op">
+        <label class="r"><input type="radio" name="lh2-03" value="0">En la bienvenida, en el cierre y en la hoja impresa: el niño entra y sale de su cuaderno <span class="rk">recomendada</span></label>
+        <label><input type="radio" name="lh2-03" value="1">En todas las pantallas menos la práctica</label>
+        <label><input type="radio" name="lh2-03" value="2">Solo en el cierre y los conciertos</label>
+        <label><input type="radio" name="lh2-03" value="9">Otra: la escribo abajo</label>
+      </div><textarea class="com" id="lh2-03-c" rows="3" placeholder="Tus comentarios (se guardan solos)"></textarea><div class="st" id="lh2-03-s"></div></div>
+
+      <div class="p num"><h3>¿El invitado en «Música de verdad»?</h3><div class="op">
+        <label class="r"><input type="radio" name="lh2-04" value="0">Mozart niño aparece cuando suena su obra y Bach se queda escuchando a un lado <span class="rk">recomendada</span></label>
+        <label><input type="radio" name="lh2-04" value="1">Solo Bach; Mozart como retrato en la pared</label>
+        <label><input type="radio" name="lh2-04" value="2">Mozart reemplaza a Bach en toda esa clase</label>
+        <label><input type="radio" name="lh2-04" value="9">Otra: la escribo abajo</label>
+      </div><textarea class="com" id="lh2-04-c" rows="3" placeholder="Tus comentarios (se guardan solos)"></textarea><div class="st" id="lh2-04-s"></div></div>
+
+      <div class="p num"><h3>¿Así es Tic?</h3><div class="op">
+        <label class="r"><input type="radio" name="lh2-05" value="0">Sí: latón y nogal, péndulo afuera, pantalla turquesa y propulsores con un humito suave <span class="rk">recomendada</span></label>
+        <label><input type="radio" name="lh2-05" value="1">Igual, pero sin humo: solo un brillo cálido debajo</label>
+        <label><input type="radio" name="lh2-05" value="2">Más pequeño y más simple, como un juguete</label>
+        <label><input type="radio" name="lh2-05" value="9">Otra: la escribo abajo</label>
+      </div><textarea class="com" id="lh2-05-c" rows="3" placeholder="Tus comentarios (se guardan solos)"></textarea><div class="st" id="lh2-05-s"></div></div>
+
+      <div class="p num"><h3>¿Qué hacemos ahora?</h3><div class="op">
+        <label class="r"><input type="radio" name="lh2-06" value="0">Meternos a fondo en lo que se necesita: la lista de fondos, poses, gestos y voces de la clase 1 <span class="rk">recomendada</span></label>
+        <label><input type="radio" name="lh2-06" value="1">Otra vuelta al estilo antes de hacer la lista</label>
+        <label><input type="radio" name="lh2-06" value="2">Probar ya una pantalla que funcione, con la voz de Bach</label>
+        <label><input type="radio" name="lh2-06" value="9">Otra: la escribo abajo</label>
+      </div><textarea class="com" id="lh2-06-c" rows="3" placeholder="Tus comentarios (se guardan solos)"></textarea><div class="st" id="lh2-06-s"></div></div>
+
+      <div class="p"><h3>¿Algo más sobre la mezcla?</h3><textarea class="com" id="lh2-00-c" rows="4" placeholder="Lo que quieras decirle al equipo (se guarda solo)"></textarea><div class="st" id="lh2-00-s"></div></div>
+    </div>
+    <p class="st" id="estado"></p>
+  </div>
+</section>
+<footer class="pie"><div class="envoltura">Personajes y fondos: 9 imágenes nuevas de Gemini (pro), sin texto ni música dentro; lista e ids en IMAGENES.md. Teclado, pentagrama, pulsos, mano, estrella y sello: dibujados por código.</div></footer>
+
+<script>
+(function(){
+  var NINO = {
+    sarah:{n:'Sarah', cap:'S', resto:'arah', frente:'img/sarah-frente.webp', orgullo:'img/sarah-orgullosa.webp', h:'h', a:'a'},
+    david:{n:'David', cap:'D', resto:'avid', frente:'img/david-frente.webp', orgullo:'img/david-orgulloso.webp', h:'h', a:'o'}
+  };
+  var MOM = ['Bienvenida','Repaso','Lo nuevo','La guía','Práctica','Música de verdad','Cierre'];
+  function tira(n){
+    var s='<div class="tira" aria-label="Momento '+(n+1)+' de 7">';
+    for(var i=0;i<7;i++) s+='<i class="'+(i<n?'hecho':(i===n?'ahora':''))+'"></i>';
+    return s+'<span class="tl">'+MOM[n]+'</span></div>';
+  }
+  var ESQ='<i class="esq a"></i><i class="esq b"></i><i class="esq c"></i><i class="esq d"></i>';
+  function bach(gesto,style,extra){
+    var ojos=(gesto==='habla'||gesto==='orgulloso')?'<i class="ojo i"></i><i class="ojo d"></i>':'';
+    return '<div class="pj bach '+gesto+(extra?' '+extra:'')+'" style="'+style+'"><img src="img/bach-'+gesto+'.webp" alt="Bach '+gesto+'">'+ojos+'</div>';
+  }
+  function tic(pose,style){ return '<div class="tic" style="'+style+'"><img src="img/tic-'+pose+'.webp" alt="Tic"></div>'; }
+
+  /* ---------- teclado por código ---------- */
+  var kid=0;
+  function teclado(){
+    var W=60,H=300,BW=36,BH=188,N=15,DO=7,id='k'+(kid++);
+    var s='<svg viewBox="-8 -44 '+(W*N+16)+' '+(H+60)+'" role="img" aria-label="Teclado: brilla el DO del medio"><defs>'+
+      '<radialGradient id="'+id+'g" cx="50%" cy="70%" r="75%"><stop offset="0" stop-color="#ffd2c8"/><stop offset=".45" stop-color="#ff5a5a"/><stop offset="1" stop-color="#e0383a"/></radialGradient>'+
+      '<filter id="'+id+'f" x="-80%" y="-40%" width="260%" height="180%"><feGaussianBlur stdDeviation="16"/></filter></defs>';
+    var dx=DO*W;
+    s+='<rect x="'+(dx-14)+'" y="-12" width="'+(W+28)+'" height="'+(H+24)+'" rx="18" fill="#ff5a5a" opacity=".5" filter="url(#'+id+'f)"/>';
+    for(var i=0;i<N;i++){
+      var x=i*W, isDo=(i===DO);
+      s+='<rect x="'+(x+1.5)+'" y="0" width="'+(W-3)+'" height="'+H+'" rx="6" fill="'+(isDo?'url(#'+id+'g)':'#fdf7e8')+'" stroke="#1b1626" stroke-width="3"/>';
+      if(!isDo) s+='<rect x="'+(x+6)+'" y="'+(H-16)+'" width="'+(W-12)+'" height="8" rx="4" fill="#efe2bf"/>';
+      else s+='<text x="'+(x+W/2)+'" y="'+(H-30)+'" text-anchor="middle" style="font-family:Andika,sans-serif;font-weight:700;font-size:30px" fill="#fff">DO</text>';
+    }
+    for(var j=0;j<N-1;j++){
+      var m=j%7; if(m===2||m===6) continue;
+      var bx=(j+1)*W-BW/2;
+      s+='<rect x="'+bx+'" y="0" width="'+BW+'" height="'+BH+'" rx="3" fill="#1b1626" stroke="#1b1626" stroke-width="2.4"/><rect x="'+(bx+6)+'" y="6" width="5" height="'+(BH-30)+'" rx="2.5" fill="#3b3346"/>';
+    }
+    [DO,DO+1].forEach(function(k){ s+='<circle cx="'+((k+1)*W)+'" cy="'+(BH-24)+'" r="8" fill="#e8b33c" stroke="#1b1626" stroke-width="2.5"/>'; });
+    s+='<rect x="'+(dx+W*0.2)+'" y="-34" width="'+(W*0.6)+'" height="22" rx="11" fill="#ff5a5a"/>';
+    return s+'</svg>';
+  }
+
+  /* ---------- pentagrama por código: K. 265, tema en DO, cc. 1–8 (2/4) ---------- */
+  function pauta(nombre, soloSuParte){
+    var bars = soloSuParte ? [[['C',1],['C',1]],[['C',1],['C',1]],[['C',2]]]
+      : [[['C',1],['C',1]],[['G',1],['G',1]],[['A',1],['A',1]],[['G',2]],[['F',1],['F',1]],[['E',1],['E',1]],[['D',1],['D',1]],[['C',2]]];
+    var mios = soloSuParte ? [0,1,2] : [0,7];
+    var E={C:-2,D:-1,E:0,F:1,G:2,A:3}, NOM={C:'DO',D:'RE',E:'MI',F:'FA',G:'SOL',A:'LA'};
+    function y(st){return 120-10*st;}
+    var x0=176, bw=soloSuParte?150:78, ancho=x0+bars.length*bw+10;
+    var s='<svg viewBox="0 -30 '+ancho+' 226" role="img" aria-label="'+(soloSuParte?'Pentagrama de práctica: DO DO, DO DO, DO':'Pentagrama: Mozart K. 265, tema en DO. Tu parte: DO DO al principio y DO al final')+'">';
+    if(soloSuParte){
+      s+='<rect x="'+(x0+3)+'" y="8" width="'+(3*bw-6)+'" height="172" rx="10" fill="#fbe9b0" stroke="#b8862b" stroke-width="3"/>';
+      s+='<text x="'+(x0+1.5*bw)+'" y="0" text-anchor="middle" style="font-family:\'Alegreya SC\',serif;font-weight:700;font-size:22px" fill="#7a4d22">Tu parte: DO y el pulso</text>';
+    } else mios.forEach(function(bi){
+      var bx=x0+bi*bw;
+      s+='<rect x="'+(bx+3)+'" y="8" width="'+(bw-6)+'" height="172" rx="10" fill="#f6d77a" stroke="#b8862b" stroke-width="3"/>';
+      s+='<text x="'+(bx+bw/2)+'" y="0" text-anchor="middle" style="font-family:\'Alegreya SC\',serif;font-weight:700;font-size:22px" fill="#7a4d22">'+nombre+'</text>';
+    });
+    [40,60,80,100,120].forEach(function(ly){ s+='<line x1="8" x2="'+(x0+bars.length*bw)+'" y1="'+ly+'" y2="'+ly+'" stroke="#1b1626" stroke-width="2.2"/>'; });
+    s+='<text x="4" y="131" style="font-family:\'Noto Music\';font-size:150px" fill="#1b1626">𝄞</text>';
+    s+='<text x="144" y="78" text-anchor="middle" style="font-family:Alegreya,serif;font-weight:800;font-size:46px" fill="#1b1626">2</text><text x="144" y="118" text-anchor="middle" style="font-family:Alegreya,serif;font-weight:800;font-size:46px" fill="#1b1626">4</text>';
+    bars.forEach(function(bar,bi){
+      var bx=x0+bi*bw, mine=mios.indexOf(bi)>=0;
+      bar.forEach(function(n,ni){
+        var nx = bar.length===1 ? bx+bw*0.4 : bx+bw*0.28+ni*bw*0.44, ny=y(E[n[0]]);
+        var col = mine ? '#ff5a5a' : '#1b1626';
+        if(n[0]==='C') s+='<line x1="'+(nx-19)+'" x2="'+(nx+19)+'" y1="140" y2="140" stroke="#1b1626" stroke-width="2.2"/>';
+        s+= n[1]===2 ? '<ellipse cx="'+nx+'" cy="'+ny+'" rx="11.5" ry="8" transform="rotate(-22 '+nx+' '+ny+')" fill="'+(mine?'#fff4f0':'none')+'" stroke="'+col+'" stroke-width="4"/>'
+                     : '<ellipse cx="'+nx+'" cy="'+ny+'" rx="11.5" ry="8.2" transform="rotate(-22 '+nx+' '+ny+')" fill="'+col+'"'+(mine?' stroke="#1b1626" stroke-width="1.5"':'')+'/>';
+        s+='<line x1="'+(nx+10.6)+'" x2="'+(nx+10.6)+'" y1="'+(ny-3)+'" y2="'+(ny-64)+'" stroke="#1b1626" stroke-width="3"/>';
+        if(mine) s+='<text x="'+nx+'" y="174" text-anchor="middle" style="font-family:Andika,sans-serif;font-weight:700;font-size:21px" fill="#c0302f">'+NOM[n[0]]+'</text>';
+      });
+      s+='<line x1="'+(bx+bw)+'" x2="'+(bx+bw)+'" y1="40" y2="120" stroke="#1b1626" stroke-width="'+(bi===bars.length-1?5:2.2)+'"/>';
+    });
+    s+='<g class="cabezal" style="--fin:'+(bars.length*bw)+'px"><rect x="'+(x0-6)+'" y="30" width="12" height="100" rx="6" fill="#e0472b" opacity=".25"/></g>';
+    return s+'</svg>';
+  }
+
+  var estrella='<svg class="estrella" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 L62 38 L96 38 L68 59 L79 93 L50 72 L21 93 L32 59 L4 38 L38 38 Z" fill="#f6d77a" stroke="#1b1626" stroke-width="4" stroke-linejoin="round"/></svg>';
+  var estrellaHueca='<svg class="estrella" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 L62 38 L96 38 L68 59 L79 93 L50 72 L21 93 L32 59 L4 38 L38 38 Z" fill="none" stroke="#1b1626" stroke-width="4" stroke-linejoin="round"/></svg>';
+  var sid=0;
+  function sello(cls){
+    var id='tinta'+(sid++);
+    return '<svg '+(cls?'class="'+cls+'" ':'')+'viewBox="0 0 200 200" aria-hidden="true"><defs>'+
+      '<filter id="'+id+'" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="'+(3+sid)+'" result="n"/>'+
+      '<feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.15" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>'+
+      '<path id="'+id+'arc" d="M40 100 A60 60 0 0 0 160 100"/><path id="'+id+'arc2" d="M38 100 A62 62 0 0 1 162 100"/></defs>'+
+      '<g filter="url(#'+id+')" fill="#c8202c" stroke="#c8202c">'+
+        '<circle cx="100" cy="100" r="90" fill="none" stroke-width="9"/><circle cx="100" cy="100" r="74" fill="none" stroke-width="2.5"/>'+
+        '<text x="100" y="122" text-anchor="middle" stroke="none" style="font-family:\'Alegreya SC\',serif;font-weight:800;font-size:62px;letter-spacing:2px">JSB</text>'+
+        '<text stroke="none" style="font-family:\'Alegreya SC\',serif;font-weight:700;font-size:15px;letter-spacing:4px"><textPath href="#'+id+'arc" startOffset="50%" text-anchor="middle">LEIPZIG</textPath></text>'+
+        '<text stroke="none" style="font-family:\'Alegreya SC\',serif;font-weight:700;font-size:15px;letter-spacing:3px"><textPath href="#'+id+'arc2" startOffset="50%" text-anchor="middle">BIEN HECHO</textPath></text>'+
+        '<path d="M60 100 l6 -4 l6 4 l-6 4z M128 100 l6 -4 l6 4 l-6 4z" stroke="none"/>'+
+      '</g></svg>';
+  }
+
+  /* ---------- las 7 pantallas ---------- */
+  function pantallas(k){
+    var N=NINO[k];
+    var M=[];
+    // 1 Bienvenida y postura
+    M.push({t:'Bienvenida y postura', fondo:'Estudio de Bach, de mañana', quien:'Bach (habla), '+N.n+', Tic', mov:'Bach respira, parpadea y gesticula; Tic flota. Página que se abre.',
+      html:'<div class="scr dia m1"><img class="bg" src="img/estudio.webp" alt=""><div class="velo"></div>'+ESQ+tira(0)+
+        '<div class="pag" style="left:5cqw;top:9cqw;width:40cqw"><div class="capfila"><span class="capital" style="width:12cqw;height:12cqw;font-size:9.5cqw">'+N.cap+'</span><div><div class="tit">'+N.resto+'</div><div class="sub">El cuaderno de '+N.n+' · página 1</div></div></div></div>'+
+        '<div class="pj" style="left:9cqw;bottom:3cqw;height:30cqw"><img src="'+N.frente+'" alt="'+N.n+'"></div>'+
+        '<div class="globo cola-der" style="left:47cqw;top:9cqw;max-width:32cqw"><span class="quien-habla">Bach</span>¡Buenos días, '+N.n+'! Espalda recta y pies en el suelo.</div>'+
+        bach('habla','right:5cqw;bottom:0;height:35cqw','gesto')+
+        tic('flota','right:8cqw;top:8cqw;height:12cqw')+'</div>'});
+    // 2 Repaso
+    M.push({t:'Repaso', fondo:'El mismo estudio, la cámara se corre a la derecha', quien:'Bach (escucha), Tic', mov:'Solo la tecla que suena brilla; Bach escucha.',
+      html:'<div class="scr dia m2"><img class="bg" src="img/estudio.webp" alt="" style="object-position:85% 50%"><div class="velo"></div>'+ESQ+tira(1)+
+        bach('escucha','left:4cqw;bottom:0;height:34cqw')+
+        '<div class="globo cola-izq" style="left:8cqw;top:9cqw;max-width:44cqw"><span class="quien-habla">Bach</span>¿Te acuerdas de <b>DO</b>? Vive junto a las dos negras.</div>'+
+        '<div class="teclado" style="right:5cqw;bottom:5cqw;width:56cqw">'+teclado()+'</div>'+
+        tic('flota','right:7cqw;top:9cqw;height:10cqw')+'</div>'});
+    // 3 Lo nuevo
+    M.push({t:'Lo nuevo', fondo:'Estudio de Bach, luz más cálida', quien:'Bach (canta), Tic (vuela)', mov:'Los 4 pulsos se encienden al compás; Tic vuela de uno a otro.',
+      html:'<div class="scr dia m3"><img class="bg" src="img/estudio.webp" alt="" style="object-position:30% 50%;filter:saturate(1.1) sepia(.12)"><div class="velo"></div>'+ESQ+tira(2)+
+        '<div class="pag" style="left:5cqw;top:9cqw;width:46cqw"><div class="capfila"><span class="capital" style="width:9cqw;height:9cqw;font-size:7cqw">E</span><div class="tit" style="font-size:max(13px,5cqw)">l pulso</div></div><div class="sub" style="font-size:max(13px,2.4cqw)">Lo nuevo de hoy: caminar con Tic.</div><div class="pulsos" style="position:static;margin-top:2cqw"><span>tan</span><span>tan</span><span>tan</span><span>tan</span></div></div>'+
+        tic('vuela','left:57cqw;top:9cqw;height:15cqw')+
+        '<div class="globo cola-der" style="left:20cqw;bottom:5cqw;max-width:34cqw"><span class="quien-habla">Bach</span>Tic camina: tan, tan, tan, tan.</div>'+
+        bach('canta','right:4cqw;bottom:0;height:36cqw')+'</div>'});
+    // 4 La guía
+    M.push({t:'La guía: «toma tu lápiz»', fondo:'Rincón cálido: escritorio, pluma y cuaderno abierto', quien:'Bach (habla)', mov:'El lápiz entra girando un poco; nada más se mueve.',
+      html:'<div class="scr dia m4"><img class="bg" src="img/rincon.webp" alt=""><div class="velo"></div>'+ESQ+tira(3)+
+        '<div class="pag" style="left:5cqw;top:9cqw;width:44cqw"><div class="capfila"><span class="capital" style="width:8cqw;height:8cqw;font-size:6.2cqw">T</span><div class="txt">oma tu lápiz</div></div><div class="sub">Dibuja tu mano y numera los dedos.</div><div class="mano"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><div class="lapiz"></div></div>'+
+        '<div class="globo cola-der" style="right:22cqw;top:9cqw;max-width:26cqw"><span class="quien-habla">Bach</span>El 1 es el pulgar.</div>'+
+        bach('habla','right:3cqw;bottom:0;height:34cqw','gesto')+'</div>'});
+    // 5 Práctica
+    M.push({t:'Práctica', fondo:'Casi nada: el estudio desenfocado bajo el pergamino', quien:'Nadie: solo la música (y Tic pequeño marcando el pulso)', mov:'El cabezal recorre la partitura; brilla la tecla que suena.',
+      html:'<div class="scr dia m5"><img class="bg" src="img/estudio.webp" alt=""><div class="velo"></div>'+ESQ+tira(4)+
+        '<div class="pauta" style="left:17cqw;right:17cqw;top:9.5cqw">'+pauta(N.n,true)+'</div>'+
+        '<div class="teclado" style="left:28cqw;right:28cqw;bottom:3.5cqw">'+teclado()+'</div>'+
+        tic('flota','right:4cqw;top:9cqw;height:7cqw')+'</div>'});
+    // 6 Música de verdad
+    M.push({t:'Música de verdad', fondo:'Sala de música con clave y luz de ventana', quien:'Mozart niño (el invitado), Bach escucha', mov:'El cabezal avanza con la grabación; brilla tu parte. Mozart se mece.',
+      html:'<div class="scr dia m6"><img class="bg" src="img/sala-dia.webp" alt=""><div class="velo"></div>'+ESQ+tira(5)+
+        '<div class="pag" style="left:4cqw;right:27cqw;top:9cqw;padding:1.4cqw 1.8cqw"><div class="sub" style="margin:0 0 .6cqw;font-style:normal;font-family:\'Alegreya SC\',serif;font-weight:700">Mozart · Tema de las Variaciones K. 265</div>'+pauta(N.n,false)+'</div>'+
+        bach('escucha','left:5cqw;bottom:0;height:22cqw')+
+        '<div class="globo cola-der" style="right:22cqw;bottom:13cqw;max-width:34cqw"><span class="quien-habla">Mozart</span>¡Tocamos juntos! Tú haces <b>DO DO</b>.</div>'+
+        '<div class="pj" style="right:3cqw;bottom:0;height:44cqw;animation:respira 3s ease-in-out infinite;transform-origin:50% 100%"><img src="img/mozart-guina.webp" alt="Mozart niño guiña"></div></div>'});
+    // 7 Cierre
+    var velas=[[52,6],[47,7],[57,7],[14,46],[15.6,44],[17,46],[25.6,46],[63,50]].map(function(p){return '<i class="vela" style="left:'+p[0]+'cqw;top:'+(p[1]*0.625)+'cqw"></i>';}).join('');
+    var chispas=[[30,52,0],[40,56,1.2],[58,54,2.3],[70,58,3.1],[48,60,4]].map(function(c){return '<i class="chispa" style="left:'+c[0]+'cqw;top:'+c[1]+'cqw;animation-delay:'+c[2]+'s"></i>';}).join('');
+    M.push({t:'Cierre', fondo:'La misma sala, de noche, con velas', quien:'Bach (orgulloso), '+N.n, mov:'Aquí sí el espectáculo: velas que titilan, chispas de oro, estrella y sello.',
+      html:'<div class="scr noche m7"><img class="bg" src="img/sala-noche.webp" alt=""><div class="velo"></div>'+velas+ESQ+tira(6)+chispas+
+        '<div class="pj" style="left:5cqw;bottom:0;height:26cqw"><img src="'+N.orgullo+'" alt="'+N.n+' orgullos'+N.a+'"></div>'+
+        '<div class="pag premio" style="left:30cqw;top:9cqw;padding:1.6cqw 2.6cqw">'+estrella+'<div><div class="txt" style="font-size:max(13px,3cqw)">Página 1, completa</div><div class="sub">El viernes, papá pone el sello.</div></div>'+sello('sellito')+'</div>'+
+        '<div class="globo cola-der" style="right:30cqw;bottom:22cqw;max-width:36cqw"><span class="quien-habla">Bach</span>Hoy aprendiste <b>DO</b> y el pulso. ¡Bravo, '+N.n+'!</div>'+
+        bach('orgulloso','right:5cqw;bottom:0;height:40cqw')+'</div>'});
+    return M;
+  }
+  function pinta(k){
+    document.getElementById('momentos').innerHTML = pantallas(k).map(function(m,i){
+      return '<article class="momento"><div class="vista">'+m.html+'</div><div class="nota"><h3><span class="num">'+(i+1)+'</span>'+m.t+'</h3><dl>'+
+        '<dt>Fondo</dt><dd>'+m.fondo+'</dd><dt>En escena</dt><dd>'+m.quien+'</dd><dt>Lo que se mueve</dt><dd>'+m.mov+'</dd></dl></div></article>';
+    }).join('');
+  }
+  pinta('sarah');
+  document.querySelectorAll('[data-nino]').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('[data-nino]').forEach(function(x){x.setAttribute('aria-pressed', x===b?'true':'false');});
+      pinta(b.getAttribute('data-nino'));
+    });
+  });
+
+  /* ---------- hoja impresa ---------- */
+  document.getElementById('lahoja').innerHTML =
+    '<div class="h-cab"><div class="h-cap capital">S</div><div><div class="h-tit">El cuaderno<br>de Sarah · Clase 1</div><div class="h-fecha">martes 26 de enero</div></div></div>'+
+    '<img class="h-pers" src="img/sarah-frente.webp" alt="">'+
+    '<div class="h-consigna">Dibuja tu mano y numera los dedos</div>'+
+    '<div class="h-caja"><small>Pon la mano aquí y traza con el lápiz.</small></div>'+
+    '<div class="h-dedos"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><em>1 es el pulgar</em></div>'+
+    '<div class="h-pie"><div>'+estrellaHueca+'La estrella</div><div><div class="sitio-sello">'+sello()+'</div>Sello de Bach</div><div class="firma"><i></i>Firma de papá</div></div>';
+  document.getElementById('sello-grande').outerHTML = sello().replace('<svg ','<svg role="img" aria-label="Sello de goma JSB en tinta roja" ');
+})();
+</script>
+<script>
+{
+let db=null;const R={},T={};
+const est=document.getElementById("estado");
+function pinta(){for(const id in R){const r=R[id];if(r.opcion!=null){const x=document.querySelector('input[name="'+id+'"][value="'+r.opcion+'"]');if(x)x.checked=true}const c=document.getElementById(id+"-c");if(c&&r.comentario&&document.activeElement!==c)c.value=r.comentario}}
+async function guarda(id){const s=document.getElementById(id+"-s");if(!db){if(s)s.textContent="Solo lectura: no se pudo guardar";return}
+ try{const r=R[id]||{};await db.doc("respuestas/"+id).set({opcion:r.opcion??null,comentario:r.comentario||"",cuando:new Date().toISOString()});if(s)s.textContent="Guardado"}
+ catch(e){if(s)s.textContent="No se pudo guardar. Vuelve a intentarlo en un momento."}}
+document.addEventListener("change",e=>{const t=e.target;if(t.type!=="radio"||!t.name.startsWith("lh2-"))return;R[t.name]=Object.assign({},R[t.name],{opcion:+t.value});guarda(t.name)});
+document.addEventListener("input",e=>{const t=e.target;if(!t.classList||!t.classList.contains("com"))return;const id=t.id.slice(0,-2);R[id]=Object.assign({},R[id],{comentario:t.value});const s=document.getElementById(id+"-s");if(s)s.textContent="…";clearTimeout(T[id]);T[id]=setTimeout(()=>guarda(id),800)});
+(async()=>{try{db=window.claude&&await window.claude.use("db")}catch(e){db=null}
+ if(!db){est.textContent="Solo lectura: abre la página con tu cuenta para guardar";return}
+ try{const snap=await db.collection("respuestas").get();snap.docs.forEach(d=>{const v=d.data();if(v)R[d.id]={opcion:v.opcion,comentario:v.comentario}});pinta();est.textContent="Tus respuestas y comentarios se guardan solos."}
+ catch(e){est.textContent="No pude cargar tus respuestas guardadas"}})();
+}
+</script>
+</body>
+</html>

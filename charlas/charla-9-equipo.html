@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi Piano 3 · Charla 9 · El equipo propone</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#f6ecd6; --panel:#fffaf0; --panel2:#fbf3de; --ink:#1b1626; --mute:#5a5068;
+  --ultra:#2741a8; --berm:#e0472b; --oro:#e8b33c; --oro-soft:#fbe9b4; --ok:#1f7a45;
+  --b:3px solid var(--ink); --sh:4px 4px 0 var(--ink);
+  --f-body:"Outfit",system-ui,"Segoe UI",sans-serif; --f-px:"Pixelify Sans","Outfit",monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ultra)}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 80px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ultra);color:#fff;border-bottom:var(--b)}
+header.top .wrap{padding-block:10px;display:flex;flex-direction:column;gap:8px}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand b{font-family:var(--f-px);font-size:20px;letter-spacing:.04em}
+.brand span{color:#dfe5ff;font-size:14px}
+.keys{display:grid;grid-template-columns:repeat(37,1fr);gap:2px;background:var(--ink);padding:3px;border-radius:4px}
+.keys i{height:16px;background:#e9dfc4;transition:background .25s}
+.keys i.on{background:var(--k)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 100%;min-width:0;padding:2px 2px 4px}
+.nav::-webkit-scrollbar{display:none}
+.nav a,.ctl button{font:inherit;font-size:13.5px;font-weight:600;white-space:nowrap;flex:none;background:var(--panel);color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:4px 12px;min-height:34px;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.nav a span{width:10px;height:10px;border:2px solid var(--ink);background:var(--c);margin-right:7px}
+.ctl button[aria-pressed="true"]{background:var(--oro)}
+.st{margin-left:auto;color:#fff;font-size:13px;font-variant-numeric:tabular-nums}
+.hero{padding:30px 0 8px}
+.hero .eyebrow{font-family:var(--f-px);color:var(--berm);font-size:14px;letter-spacing:.08em}
+.hero h1{font-size:clamp(28px,6vw,42px);line-height:1.1;margin:6px 0 8px;text-wrap:balance;font-weight:700}
+.hero .sub{font-size:18px;color:var(--ultra);font-weight:600;margin:0 0 14px}
+.hero p{margin:0 0 10px;max-width:66ch}
+.card{background:var(--panel);border:var(--b);box-shadow:var(--sh);border-radius:12px;padding:14px 16px;margin:0 0 18px}
+.card h3{font-family:var(--f-px);font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--ultra);margin:0 0 8px;font-weight:700}
+.idea{font-size:17px;margin:0}
+.moms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:0 0 18px}
+.mom{background:var(--panel);border:var(--b);box-shadow:3px 3px 0 var(--ink);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.4;display:flex;flex-direction:column;gap:3px}
+.mom b{font-size:15px}
+.mom .who{font-size:13px;color:var(--mute)}
+.mom .when{font-family:var(--f-px);font-size:13px;color:var(--berm)}
+.cross{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px;font-size:15px}
+.how{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:6px 0 0}
+.how b{color:var(--ink)}
+.blk{scroll-margin-top:160px}
+.blk>h2{display:flex;align-items:center;gap:12px;font-size:25px;margin:46px 0 6px;text-wrap:balance}
+.blk>h2 .dot{flex:none;width:32px;height:32px;border:var(--b);background:var(--c);color:#fff;font-family:var(--f-px);font-size:16px;display:flex;align-items:center;justify-content:center;border-radius:6px}
+.gtag{display:inline-block;font-family:var(--f-px);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--c);border:2px solid var(--ink);border-radius:6px;padding:2px 10px;margin:0 0 12px}
+.ins{background:var(--panel);border:var(--b);border-left:8px solid var(--c);box-shadow:var(--sh);border-radius:10px;padding:12px 16px;margin:0 0 18px}
+.ins h3{font-family:var(--f-px);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--c);margin:0 0 6px;font-weight:700}
+.ins p{margin:0;max-width:68ch}
+.q{background:var(--panel);border:var(--b);box-shadow:var(--sh);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.q.done{background:#f1f7e8}
+.q.done .n{background:var(--ok)}
+.qh{display:flex;gap:10px;align-items:center}
+.qh .n{font-family:var(--f-px);background:var(--c);color:#fff;border:2px solid var(--ink);border-radius:6px;font-size:15px;padding:0 7px;min-width:2.3em;text-align:center;font-variant-numeric:tabular-nums}
+.qh h4{margin:0;font-size:18px;font-weight:700;text-wrap:balance}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--ink);border-radius:9px;padding:10px 12px;cursor:pointer;background:var(--panel2);position:relative}
+.opt input{margin-top:5px;accent-color:var(--ultra);flex:none;width:16px;height:16px}
+.opt .tx{flex:1;min-width:0}
+.opt.rec{background:var(--oro-soft);border-color:var(--ink)}
+.tag{display:inline-block;font-family:var(--f-px);font-size:13px;letter-spacing:.05em;color:var(--ink);background:var(--oro);border:2px solid var(--ink);border-radius:5px;padding:0 6px;margin-left:8px;white-space:nowrap;vertical-align:1px}
+.opt:has(input:checked){background:var(--ultra);color:#fff;box-shadow:3px 3px 0 var(--ink)}
+.opt:has(input:checked) .tag{background:var(--oro)}
+textarea{font:inherit;font-size:15px;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:9px;padding:10px;min-height:62px;resize:vertical;width:100%}
+textarea::placeholder{color:#7d7388}
+textarea:focus,.opt:focus-within,.nav a:focus-visible,.ctl button:focus-visible{outline:3px solid var(--berm);outline-offset:2px}
+.saved{font-size:13px;color:var(--ok);min-height:1em;margin-top:-6px;font-weight:600}
+.empty{color:var(--mute);padding:24px 0}
+@media (prefers-reduced-motion:reduce){.keys i{transition:none}}
+@media (max-width:520px){.qh h4{font-size:17px}.q{padding:14px}.keys i{height:14px}}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="brand"><b>MI PIANO 3</b><span>Charla 9 · El equipo propone</span></div>
+  <div class="keys" id="keys" aria-hidden="true"></div>
+  <div class="ctl">
+    <nav class="nav" id="nav"></nav>
+    <button id="f-pend" type="button" aria-pressed="false">Solo sin responder</button>
+    <span class="st" id="st">Cargando respuestas…</span>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section class="hero" id="b0">
+    <div class="eyebrow">CHARLA 8 · EL EQUIPO PROPONE</div>
+    <h1>Mi Piano 3 · Charla 9 · El equipo propone</h1>
+    <p class="sub">Enero sin Navidad: lo que proponen el Cerebro y los guardianes</p>
+    <div class="card"><h3>Cómo leer esto</h3>
+      <p class="idea"><b>La idea en una frase:</b> enero llega con menos cosas y más música: una idea nueva por semana, repaso de memoria al empezar, avance por dominio, un mundo que se abre de a poco y voces nuevas de ElevenLabs; lo que ya está lindo se guarda para cuando toque.</p>
+      <p class="how"><span><b>Recomendada</b> (en dorado) es lo que haría el equipo; si dudas, déjala.</span><span><b>Otra</b> siempre está, y la caja de abajo es para lo que pienses.</span><span>Todo se guarda solo.</span></p>
+    </div>
+    <div class="moms">
+      <div class="mom"><span class="when">Esta semana</span><b>Charla 9</b><span>Daniel decide (37 preguntas, todas con recomendada)</span><span class="who">Cerebro</span></div>
+      <div class="mom"><span class="when">2.ª semana de dic</span><b>M9 · Contenido de enero</b><span>«El pulso» en 12 sesiones; canciones verificadas; Belén como ciudad del pastor David</span><span class="who">Pedagogía</span></div>
+      <div class="mom"><span class="when">3.ª semana de dic</span><b>M10 · Dominio y repaso</b><span>Cajas 0–4, pase al 80 %, 2–3 min de repaso al entrar</span><span class="who">Pedagogía + juego</span></div>
+      <div class="mom"><span class="when">Fin de dic</span><b>M11 · Sesión y mundo</b><span>Entrada en 2 toques; Sarah 5 paradas, David 3; mundo cerrado a enero</span><span class="who">Juego</span></div>
+      <div class="mom"><span class="when">Dic – 1.ª de ene</span><b>M12 · Marca y voces</b><span>Bach, narradora y Tic en ElevenLabs; laboratorio de marca v2</span><span class="who">Diseño</span></div>
+      <div class="mom"><span class="when">1.ª de ene</span><b>M13 · Panel «Esta semana»</b><span>Por hijo: dominado, le cuesta, lo que viene</span><span class="who">Juego</span></div>
+      <div class="mom"><span class="when">2.ª quincena de ene</span><b>Prueba</b><span>Niño simulado; Daniel juega la semana 1 completa</span><span class="who">Todos</span></div>
+      <div class="mom"><span class="when">Martes 26 de enero</span><b>Arranque</b><span>Sarah y David empiezan</span><span class="who">Daniel</span></div>
+    </div>
+    <div class="card"><h3>Cruces que resolvió el Cerebro</h3>
+      <ul class="cross">
+        <li><b>Repaso:</b> al entrar, antes del Patio (2–3 min Sarah, 1–2 min David).</li>
+        <li><b>David:</b> mismo camino a la mitad de velocidad, con 3 paradas fijas sin anuncios; el Coro va dentro del Patio y el Taller dentro del Teatro.</li>
+        <li><b>Mano izquierda:</b> Sarah en febrero, David en abril (pedagogía discrepa de la base: va a ti).</li>
+        <li><b>Reto de Sarah:</b> su Jingle Bells como diagnóstico, sin decorado navideño; si pasa, salta 2–3 sesiones.</li>
+        <li><b>Premios:</b> estrellas, órgano, insignia mensual e instrumentos; corcheas solo por sorpresa; tienda guardada.</li>
+        <li><b>Voces:</b> pedagogía escribe el guion, diseño elige la voz, nada se graba antes del guion de enero.</li>
+        <li><b>Estilo gráfico y letras:</b> los decide el hilo «Decidir el estilo gráfico»; el manual v2 sirve con cualquiera.</li>
+      </ul>
+    </div>
+  </section>
+  <div id="list"></div>
+</main>
+
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const B=[{"id": "ba", "k": "A", "nm": "El rumbo", "t": "El rumbo", "g": "Cerebro", "c": "#2741a8", "ins": "Menos cosas y más música; lo lindo se guarda, no se bota; arrancar el martes 26 de enero.", "q": [{"id": "c9-01", "t": "¿Con qué historia arranca enero?", "o": ["Belén como la ciudad del pastor David (1 Samuel 16); Nochebuena en dic 2027", "Eisenach, la ciudad de Bach", "Belén igual, solo sin Navidad"]}, {"id": "c9-02", "t": "¿Arrancamos el martes 26 de enero?", "o": ["Sí, martes 26", "Antes, el martes 19", "Primero de febrero"]}, {"id": "c9-03", "t": "¿Cómo quieres ver el avance mientras construimos?", "o": ["Cada momento subido a pruebas + un mensaje corto", "Solo cuando esté la semana 1 completa", "Cada día"]}, {"id": "c9-04", "t": "¿Cuánto prueba Daniel antes de los niños?", "o": ["La semana 1 completa (3 sesiones) como niño", "Solo el día 1", "Todo el mes"]}]}, {"id": "bb", "k": "B", "nm": "Cómo se aprende", "t": "Cómo se aprende", "g": "Pedagogía", "c": "#e0472b", "ins": "Repasar de memoria es lo que más falta; una idea por semana; avanzar solo cuando sale.", "q": [{"id": "c9-05", "t": "¿Cuánto nuevo por semana?", "o": ["Una idea (3 sesiones); Sarah se estira con variaciones", "Dos ideas para Sarah"]}, {"id": "c9-06", "t": "¿Cómo se avanza?", "o": ["Por dominio: 80 % a tiempo sin ayuda en 2 días distintos", "90 %", "70 %", "Por asistencia, como hoy"]}, {"id": "c9-07", "t": "¿Misiones por día?", "o": ["Una de currículo, después juego libre", "Varias si el niño quiere"]}, {"id": "c9-08", "t": "¿Repaso al empezar?", "o": ["Siempre, 2–3 min (ayer + lo más olvidado)", "Solo si hay algo vencido"]}, {"id": "c9-09", "t": "¿David va al mismo ritmo?", "o": ["Mismo camino, 9 min, a la mitad de velocidad", "Igual que Sarah"]}, {"id": "c9-10", "t": "¿Cuándo entra la mano izquierda?", "o": ["Sarah en febrero (quinta DO-SOL), David en abril", "Los dos en febrero", "Después de junio"]}, {"id": "c9-11", "t": "¿Cuándo se van los colores del pentagrama?", "o": ["En abril; se quedan en el teclado", "En julio, como estaba"]}, {"id": "c9-12", "t": "El Jingle Bells que Sarah ya toca", "o": ["Solo como diagnóstico el día 1, sin decorado navideño", "Lo quitamos", "Que lo toque al final del día 1"]}, {"id": "c9-13", "t": "Si Sarah pasa el reto de entrada", "o": ["Salta 2–3 sesiones", "Va igual que David", "Salta la semana"]}, {"id": "c9-14", "t": "Canciones de «El pulso»: Martinillo, Estrellita, Cristo me ama, Los pollitos", "o": ["Sí, esas cuatro", "Cambiar alguna (escríbela)"]}, {"id": "c9-15", "t": "Letra de «Cristo me ama»", "o": ["La de tu himnario (me la pasas)", "Una de dominio público verificada"]}, {"id": "c9-16", "t": "Concierto del mes (sesión 12)", "o": ["En la app y el viernes contigo", "Solo el viernes"]}, {"id": "c9-17", "t": "¿Te sientas al lado?", "o": ["5 min de mar a jue en febrero y marzo", "Solo el viernes"]}]}, {"id": "bc", "k": "C", "nm": "Cómo se juega", "t": "Cómo se juega", "g": "Juego y experiencia", "c": "#1f7a45", "ins": "2 toques hasta la primera nota; para David, siempre el mismo orden; el mundo se gana mes a mes.", "q": [{"id": "c9-18", "t": "Sesión de David", "o": ["3 paradas fijas (Patio, Salón, Teatro) sin anuncios", "Las 5 más cortas", "Igual que Sarah"]}, {"id": "c9-19", "t": "Anuncio de cada parada (hoy 4,6 s)", "o": ["2 s, voz + ícono, se salta tocando", "Quitarlo", "Dejarlo"]}, {"id": "c9-20", "t": "Intro de Bach al entrar", "o": ["Solo el primer día y cuando llega algo nuevo", "Siempre", "Una vez por semana"]}, {"id": "c9-21", "t": "Juego libre", "o": ["Se abre al terminar la sesión", "Siempre abierto", "Solo fines de semana"]}, {"id": "c9-22", "t": "¿Cuánto mundo abierto en enero?", "o": ["5 edificios + Tu casa + 3 rincones + 3 juegos; un lugar nuevo al mes ligado a lo que aprenden", "Todo abierto", "Abrir por dominio"]}, {"id": "c9-23", "t": "Premios", "o": ["Estrellas, órgano, insignia mensual e instrumentos que suenan", "Todos los de hoy"]}, {"id": "c9-24", "t": "Corcheas doradas", "o": ["Solo por sorpresa", "Quitarlas", "Dejarlas como están"]}, {"id": "c9-25", "t": "Tienda y trajes", "o": ["Se guardan hasta marzo", "Quitarlos", "Dejarlos"]}, {"id": "c9-26", "t": "Si un día no practican", "o": ["El repaso lo absorbe, sin castigo", "Se repite el día", "Se salta"]}, {"id": "c9-27", "t": "Panel de papá", "o": ["Pantalla «Esta semana» con 3 botones (imprimir plan, marcar dominado, repetir semana)", "Dejarlo como está"]}]}, {"id": "bd", "k": "D", "nm": "Cómo se ve y suena", "t": "Cómo se ve y cómo suena", "g": "Diseño", "c": "#7a3fa0", "ins": "El arte y el juego deben verse como un solo mundo; voces cálidas de ElevenLabs, nunca tu voz. El estilo gráfico, la corona de Sarah y las letras van en la charla «El estilo gráfico».", "q": [{"id": "c9-28", "t": "Acento de las voces", "o": ["Latino neutro con tono colombiano suave", "Colombiano marcado", "Neutro de doblaje"]}, {"id": "c9-29", "t": "Bach", "o": ["Mayor, sabio y tierno", "Adulto enérgico", "Abuelo gracioso"]}, {"id": "c9-30", "t": "Tic", "o": ["Pitidos y 1–3 palabras", "Frases normales", "Solo pitidos"]}, {"id": "c9-31", "t": "¿Sarah y David hablan?", "o": ["No, solo exclamaciones cortas", "Frases cortas", "Sí"]}, {"id": "c9-32", "t": "¿Narradora?", "o": ["Sí, mujer cálida y pausada, como un cuento", "No, solo Bach", "Narrador hombre"]}, {"id": "c9-33", "t": "Manual de marca v2", "o": ["Laboratorio vivo en HTML que suena y se mueve, y de ahí el PDF", "Solo PDF"]}, {"id": "c9-34", "t": "Música", "o": ["La canción de la unidad que crece una capa por parada", "Fondo suave por lugar"]}]}, {"id": "be", "k": "E", "nm": "Cómo seguimos", "t": "Cómo seguimos", "g": "Cerebro", "c": "#2741a8", "ins": "El orden de construcción y cómo eliges las voces.", "q": [{"id": "c9-35", "t": "¿Qué construimos primero?", "o": ["Contenido de enero + dominio y repaso", "Voces y marca", "Mundo y premios"]}, {"id": "c9-36", "t": "Pruebas de voces", "o": ["Te mando 2–3 frases por voz para que elijas escuchando", "Elige el equipo"]}, {"id": "c9-37", "t": "¿Algo que el equipo no vio o que quieres que proponga?", "o": []}]}];
+let n=1; const Q=[];
+B.forEach(b=>{b.q.forEach(x=>{Q.push(Object.assign({n:n++,b:b.id,c:b.c},x))})});
+const R={}; let db=null;
+let pend=false;
+const $=s=>document.querySelector(s); const st=$("#st");
+const isDone=id=>{const r=R[id]||{};return r.opcion!=null||!!(r.comentario||"").trim()};
+$("#keys").innerHTML=Q.map(x=>`<i style="--k:${x.c}" data-k="${x.id}" title="${x.n}"></i>`).join("");
+$("#nav").innerHTML='<a href="#b0"><span style="--c:#e8b33c"></span>Cómo leer</a>'+B.map(b=>`<a href="#${b.id}"><span style="--c:${b.c}"></span>${esc(b.nm)}</a>`).join("");
+function qHTML(x){
+  const r=R[x.id]||{};
+  const radio=(i,t,rec)=>`<input type="radio" name="${x.id}" value="${i}"${r.opcion===i?" checked":""}><span class="tx">${esc(t)}${rec?'<span class="tag">RECOMENDADA</span>':""}</span>`;
+  let opts="";
+  if(x.o.length){
+    opts=`<div class="opts" role="radiogroup" aria-label="${esc(x.t)}">`+x.o.map((t,i)=>`<label class="opt${i===0?" rec":""}">${radio(i,t,i===0)}</label>`).join("")+`<label class="opt">${radio(9,"Otra: la escribo abajo",false)}</label></div>`;
+  }
+  return `<section class="q${isDone(x.id)?" done":""}" id="${x.id}" style="--c:${x.c}"><div class="qh"><span class="n">${String(x.n).padStart(2,"0")}</span><h4>${esc(x.t)}</h4></div>`+opts+
+    `<textarea id="${x.id}-c" placeholder="${x.o.length?"Tus pensamientos (opcional)":"Escribe aquí"}">${esc(r.comentario||"")}</textarea><div class="saved" id="${x.id}-s"></div></section>`;
+}
+function render(){
+  let h="", shown=0;
+  B.forEach((b,bi)=>{
+    const qs=Q.filter(x=>x.b===b.id&&(!pend||!isDone(x.id)));
+    if(pend&&!qs.length) return;
+    h+=`<div class="blk" id="${b.id}" style="--c:${b.c}"><h2><span class="dot">${esc(b.k)}</span>${esc(b.t)}</h2><span class="gtag">Propone: ${esc(b.g)}</span>`;
+    if(!pend&&b.ins) h+=`<div class="ins"><h3>Lo que pienso</h3><p>${esc(b.ins)}</p></div>`;
+    qs.forEach(x=>{h+=qHTML(x);shown++}); h+=`</div>`;
+  });
+  $("#list").innerHTML=h; if(pend&&!shown) $("#list").insertAdjacentHTML("beforeend",'<p class="empty">No queda ninguna sin responder. ¡Gracias!</p>');
+  prog();
+}
+function prog(){
+  const d=Q.filter(x=>isDone(x.id)).length;
+  document.querySelectorAll("#keys i").forEach(k=>k.classList.toggle("on",isDone(k.dataset.k)));
+  if(db) st.textContent=`${d} de ${Q.length} respondidas`;
+}
+const timers={};
+async function save(id){
+  const r=R[id]||{}; const s=document.getElementById(id+"-s");
+  if(!db){if(s) s.textContent="Sin conexión: no se pudo guardar";return}
+  try{await db.doc("respuestas/"+id).set({opcion:r.opcion??null,comentario:r.comentario||"",cuando:new Date().toISOString()});
+    if(s) s.textContent="Guardado"; const c=document.getElementById(id); if(c) c.classList.toggle("done",isDone(id)); prog();
+  }catch(e){if(s) s.textContent="No se pudo guardar ("+(e&&e.code||"error")+"). Vuelve a intentarlo en un momento."}
+}
+document.addEventListener("change",e=>{const t=e.target;if(t.type!=="radio")return;R[t.name]=Object.assign({},R[t.name],{opcion:+t.value});save(t.name)});
+document.addEventListener("input",e=>{const t=e.target;if(t.tagName!=="TEXTAREA")return;const id=t.id.slice(0,-2);R[id]=Object.assign({},R[id],{comentario:t.value});const s=document.getElementById(id+"-s");if(s)s.textContent="…";clearTimeout(timers[id]);timers[id]=setTimeout(()=>save(id),800)});
+$("#f-pend").onclick=()=>{pend=!pend;$("#f-pend").setAttribute("aria-pressed",String(pend));render()};
+render();
+(async()=>{
+  const to=setTimeout(()=>{if(!db) st.textContent="No pude cargar tus respuestas guardadas"},10000);
+  try{db=window.claude&&await window.claude.use("db")}catch(e){db=null}
+  if(!db){clearTimeout(to);st.textContent="Solo lectura: abre la página con tu cuenta para guardar";return}
+  try{const snap=await db.collection("respuestas").get();clearTimeout(to);
+    snap.docs.forEach(d=>{const v=d.data();if(v)R[d.id]={opcion:v.opcion,comentario:v.comentario}});
+    const a=document.activeElement&&document.activeElement.id; render(); if(a&&document.getElementById(a))document.getElementById(a).focus();
+  }catch(e){clearTimeout(to);st.textContent="No pude cargar tus respuestas guardadas"}
+})();
+</script>
