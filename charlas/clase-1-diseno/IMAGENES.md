@@ -22,3 +22,5 @@ Título, sello JSB, marco y tecla: código (ver index.html).
 | Tic 4 poses | 2026-12-07-c1-tic-poses-4-bc3acce7 | — | Mal: números escritos y sin péndulo en 2 poses. Repetir pidiendo «no numbers or labels» y péndulo en cada pose |
 
 Voz: muestra de Bach (Ivan – Wise, eleven_v4) generada por el coordinador en el flow https://elevenlabs.io/app/flows/FXACMaK8lfd57ovPv8OV ; el proxy de la nube no deja bajar el MP3 (403).
+| Tic posado, 3 poses (reintento) | 2026-12-07-c1-tic-posado-8d204adf | img/tic-posado | Bien: péndulo afuera en las 3, sin texto |
+| Viñetas de postura de Sarah | 2026-12-07-c1-postura-sarah-9a7c0424 | — | Mal: de pie sobre el banquito, mano de adulto, piano moderno, burbuja suelta. Rehacer una viñeta por imagen |
