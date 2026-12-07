@@ -30,3 +30,7 @@ Voz: muestra de Bach (Ivan – Wise, eleven_v4) generada por el coordinador en e
 | Sarah y David de pie y en venia con guiño | 2026-12-07-c1-ninos-venia-18db9c87 | img/ninos-venia | Bien |
 | Aplauso de Bach, Tic y Mozart | 2026-12-07-c1-aplauso-dee1ff94 | img/aplauso | Bien |
 | Portada con los niños de pie (prueba) | 2026-12-07-c1-portada-ninos-10bb5bd2 | — | Mal: dejó una franja vacía arriba y Tic con doble péndulo. Mejor plan: portada = sala-dia + recortes de ninos-venia animados por código (respirar, venia, guiño) |
+| Portada C barroca (teatro con cortinas) | 2026-12-07-c1-portada-c2-6d1d3550 | img/portada-c | Muy bien la composición. Ojo: honda como bolsita, banquito extra junto al clave |
+| Cartela dorada del logo (vacía) | 2026-12-07-c1-logo-cartela-d1dd8117 | img/cartela (recortada, fondo transparente) | Muy bien; letras por código |
+
+Respuestas de Daniel (ronda 1): c1d-01 = C (Sarah y David); c1d-02 = «Mi Piano / El cuaderno de Bach», «hermoso, barroco, buena composición»; c1d-04 = le encanta Ivan pero ya es la voz de Letras → 3 candidatas nuevas (Oslo 2lj4aExF052KSi14NJCI, Alejandro BsKnJiNFINLoFHTDzR0f, El Abuelo Charlie Yb8JGzcZyW5YYzenhRCm).
