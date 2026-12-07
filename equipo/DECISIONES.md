@@ -26,3 +26,8 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - fl-02 (b): «por lecciones más que por días»: se cuenta la lección («van en la 14») y se puede tocar cualquier día. Propuesta de juego por confirmar: una sola lección nueva por día.
 - fl-03: a. Detalle en equipo/estudios/flujo-desde-el-logo.md (PR #3).
 - fl-00: al inicio emoción y expectativa; al final aplauso, delicia de haberlo logrado y gancho para volver (aplauso de Bach, Mozart y Tic; asoma la próxima página con cinta).
+
+## 7-dic-2026 · Pedagogía (guion de la clase 1, PR #4)
+- Máximo UNA lección nueva por día; después se puede oír su página, tocar con Mozart o repasar. La siguiente abre al otro día (el sueño consolida lo motor, Walker et al. 2002). No cambia lo aprobado.
+- Portada: los DO brillan suave; tecla equivocada → brilla el DO cercano y Bach: «Ese no. DO vive junto a las dos teclas negras.» A la segunda, cualquier tecla abre.
+- Guion: 139 audios y 3 cantos (equipo/guion/clase-1.md, PR #4).
