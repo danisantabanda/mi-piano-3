@@ -115,7 +115,7 @@ const Voz = {
     const dur = T.vel > 1 ? Math.min(real, .3 * T.vel) : real;
     lg('frase', { id, quien });
     C.frases = C.frases || []; C.frases.push(id);
-    if (quien === 'bach') V.habla(true); else V.cartela(quien, texto);
+    if (quien === 'bach') { V.habla(true); try { Portada.duck(true); } catch (e) { } } else V.cartela(quien, texto);
     if (Q.get('subtitulos') === '1' && quien === 'bach') V.subtitulo(texto);
     let a = null;
     if (quien === 'bach' && Voz.dur[id] && !(window.__sinVoz)) {
@@ -123,7 +123,7 @@ const Voz = {
     }
     Voz.actual = { a, id };
     return M.espera((fin, p) => {
-      const prev = p.cancel; p.x = T.en(dur + (op.pausa || 0.12), () => { if (a) Voz.audios.delete(a); if (quien === 'bach') V.habla(false); else if (!op.quedar) V.cartelaOculta(); V.subtitulo(null); Voz.actual = null; fin(); });
+      const prev = p.cancel; p.x = T.en(dur + (op.pausa || 0.12), () => { if (a) Voz.audios.delete(a); if (quien === 'bach') { V.habla(false); try { Portada.duck(false); } catch (e) { } } else if (!op.quedar) V.cartelaOculta(); V.subtitulo(null); Voz.actual = null; fin(); });
     });
   },
 };

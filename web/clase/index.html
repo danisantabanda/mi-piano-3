@@ -1586,7 +1586,7 @@ const Voz = {
     const dur = T.vel > 1 ? Math.min(real, .3 * T.vel) : real;
     lg('frase', { id, quien });
     C.frases = C.frases || []; C.frases.push(id);
-    if (quien === 'bach') V.habla(true); else V.cartela(quien, texto);
+    if (quien === 'bach') { V.habla(true); try { Portada.duck(true); } catch (e) { } } else V.cartela(quien, texto);
     if (Q.get('subtitulos') === '1' && quien === 'bach') V.subtitulo(texto);
     let a = null;
     if (quien === 'bach' && Voz.dur[id] && !(window.__sinVoz)) {
@@ -1594,7 +1594,7 @@ const Voz = {
     }
     Voz.actual = { a, id };
     return M.espera((fin, p) => {
-      const prev = p.cancel; p.x = T.en(dur + (op.pausa || 0.12), () => { if (a) Voz.audios.delete(a); if (quien === 'bach') V.habla(false); else if (!op.quedar) V.cartelaOculta(); V.subtitulo(null); Voz.actual = null; fin(); });
+      const prev = p.cancel; p.x = T.en(dur + (op.pausa || 0.12), () => { if (a) Voz.audios.delete(a); if (quien === 'bach') { V.habla(false); try { Portada.duck(false); } catch (e) { } } else if (!op.quedar) V.cartelaOculta(); V.subtitulo(null); Voz.actual = null; fin(); });
     });
   },
 };
@@ -2469,13 +2469,23 @@ const Flujo = { activo: 0 };
 const A772 = { x: [], vivo: false };
 // ---------- música de la portada: Invención 1 de Bach (BWV 772), datos de Mutopia ----------
 const Portada = {
-  parar() { A772.vivo = false; A772.x.forEach(T.cancelar); A772.x = []; },
+  g: null, base: .55,
+  // su propio volumen: más suave que la voz, baja cuando habla Bach y se desvanece al salir
+  nodo() { if (!A.listo) return null; const K = KitSonido; if (!Portada.g) { Portada.g = K.contexto().createGain(); Portada.g.gain.value = 0; Portada.g.connect(K.bus('piano').entrada); } return Portada.g; },
+  vol(v, tau) { const g = Portada.nodo(); if (!g) return; const t = KitSonido.ahora(); g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(v, t, tau || .12); },
+  duck(si) { if (A772.vivo) Portada.vol(si ? Portada.base * .45 : Portada.base, si ? .08 : .3); },
+  parar() { A772.vivo = false; A772.x.forEach(T.cancelar); A772.x = []; Portada.vol(0, .18); },
   tocar() {
-    Portada.parar(); A772.vivo = true; const D = MUSICA.bwv772, b = 60 / 74; let t0 = T.vt + .6, fin = 0;
-    D.notas.forEach(([n, t, d]) => { A772.x.push(T.enAudio(t0 + t * b, at => A.piano(n, 46, at, d * b * 1.1 + .2))); fin = Math.max(fin, t + d); });
+    A772.x.forEach(T.cancelar); A772.x = []; A772.vivo = true; Portada.vol(Portada.base, .2); const D = MUSICA.bwv772, b = 60 / 74; let t0 = T.vt + .6, fin = 0;
+    D.notas.forEach(([n, t, d]) => { A772.x.push(T.enAudio(t0 + t * b, at => { if (!A772.vivo || document.hidden) return; const g = Portada.nodo(); if (!g) return; try { KitSonido.instrumentos.piano(g, n, Math.max(at, KitSonido.ahora()), d * b * 1.1 + .2, 52 / 127); } catch (e) { } })); fin = Math.max(fin, t + d); });
     A772.x.push(T.en(t0 + fin * b + 3 - T.vt, () => { if (A772.vivo) Portada.tocar(); }, true));
   },
 };
+// al salir de la app (otra app, pantalla apagada) la música se apaga suave; al volver a la portada, empieza de nuevo
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { if (A772.vivo) { Portada.parar(); A772.volver = true; } try { if (A.listo) setTimeout(() => { if (document.hidden) KitSonido.contexto().suspend(); }, 400); } catch (e) { } }
+  else { try { if (A.listo) KitSonido.contexto().resume(); } catch (e) { } if (A772.volver && C.pantalla === 'portada') { A772.volver = false; Portada.tocar(); } else A772.volver = false; }
+});
 A772.x.push = A772.x.push; // (lista de temporizadores de la portada)
 function ritmoAudioBloqueado() { return !(A.listo && KitSonido.contexto().state === 'running'); }
 async function mostrarLogo() {
@@ -2503,8 +2513,9 @@ async function mostrarPortada() {
 }
 // los niños «respiran»: una copia de la zona del piano en la portada, con bordes difuminados, que se escala apenas
 function respiran(p) {
+  p.querySelectorAll('.resp').forEach(x => x.remove()); if (!respiran.enganche) { respiran.enganche = true; addEventListener('resize', () => setTimeout(() => { const pp = V.pantallas.portada; if (pp && C.pantalla === 'portada') respiran(pp); }, 60)); }
   const H = V.H, s = Math.max(1280 / 2752, H / 1536), ox = (1280 - 2752 * s) / 2, oy = (H - 1536 * s) / 2, R = [60, 660, 620, 1450];
-  const d = el('div', '', p); d.style.cssText = 'position:absolute;left:' + (R[0] * s + ox) + 'px;top:' + (R[1] * s + oy) + 'px;width:' + ((R[2] - R[0]) * s) + 'px;height:' + ((R[3] - R[1]) * s) + 'px;background:url(arte/portada-salon-hd.webp) -' + (R[0] * s) + 'px -' + (R[1] * s) + 'px/' + (2752 * s) + 'px ' + (1536 * s) + 'px no-repeat;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 52%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 52%,#000 58%,transparent 100%);transform-origin:40% 90%;animation:resp 4.2s ease-in-out infinite;pointer-events:none';
+  const d = el('div', 'resp', p); d.style.cssText = 'position:absolute;left:' + (R[0] * s + ox) + 'px;top:' + (R[1] * s + oy) + 'px;width:' + ((R[2] - R[0]) * s) + 'px;height:' + ((R[3] - R[1]) * s) + 'px;background:url(arte/portada-salon-hd.webp) -' + (R[0] * s) + 'px -' + (R[1] * s) + 'px/' + (2752 * s) + 'px ' + (1536 * s) + 'px no-repeat;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 52%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 52%,#000 58%,transparent 100%);transform-origin:40% 90%;animation:resp 4.2s ease-in-out infinite;pointer-events:none';
 }
 
 // ---------- ¿Quién toca hoy? ----------
