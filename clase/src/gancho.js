@@ -60,17 +60,22 @@ window.__clase = {
     // y las pantallas internas (cartela de ya-hizo, etc.) no tapan a nadie: solo se miran los elementos directos y los sprites
     sujetos.forEach(([q, e]) => {
       if (e.getAnimations().some(an => ['left', 'top', 'opacity'].includes(an.transitionProperty))) return; // en pleno desplazamiento: se mide cuando se asienta
-      const b = caja(e), a = (b.x1 - b.x0) * (b.y1 - b.y0), zs = zde(e), mot = [];
+      let b = caja(e); const body = b, zs = zde(e); let pend = null;
+      // el péndulo es parte de Tic: su caja (varilla + bola) se suma a la de Tic, y no debe meterse en el teclado
+      if (q === 'tic' && vis(V.pj.ticp)) { const rod = V.pj.ticp.firstChild, r1 = caja(rod), r2 = caja(rod.firstChild); pend = { x0: Math.min(r1.x0, r2.x0), y0: Math.min(r1.y0, r2.y0), x1: Math.max(r1.x1, r2.x1), y1: Math.max(r1.y1, r2.y1), z: zde(V.pj.ticp) }; b = { x0: Math.min(b.x0, pend.x0), y0: Math.min(b.y0, pend.y0), x1: Math.max(b.x1, pend.x1), y1: Math.max(b.y1, pend.y1) }; }
       if (b.x0 < -2 || b.y0 < -2 || b.x1 > 1282 || b.y1 > V.H + 2) out.push({ quien: q, tipo: 'fuera', caja: [b.x0, b.y0, b.x1, b.y1].map(Math.round) });
+      if (pend && V.kbVisible && pend.y1 > V.kbTop() + .5) out.push({ quien: q, tipo: 'pendulo-sobre-teclado', pct: Math.round(pend.y1 - V.kbTop()), por: 'péndulo baja a ' + Math.round(pend.y1) + ' y el teclado empieza en ' + Math.round(V.kbTop()) });
       const rs = [];
-      cand.forEach(c => { if (c === e || c === V.pj[q === 'tic' ? 'ticp' : '__']) return; if (c.classList.contains('pant') && !c.classList.contains('on')) return; if (zde(c) <= zs) return; if (c.getAnimations().some(an => an.transitionProperty === 'opacity' && an.playState === 'running')) return; if (c.classList.contains('pant')) return; if (['sello', 'btn-pausa', 'tira'].includes(c.id)) return; const r = caja(c); rs.push({ c, r }); });
+      cand.forEach(c => { if (c === e || c === V.pj[q === 'tic' ? 'ticp' : '__']) return; if (c.classList.contains('pant') && !c.classList.contains('on')) return; if (zde(c) <= zs) return; if (c.getAnimations().some(an => an.transitionProperty === 'opacity' && an.playState === 'running')) return; if (c.classList.contains('pant')) return; if (['sello', 'btn-pausa', 'tira'].includes(c.id)) return; const r = caja(c); rs.push({ c, r, z: zde(c) }); });
+      const dentro = (p, r) => p.x >= r.x0 && p.x <= r.x1 && p.y >= r.y0 && p.y <= r.y1;
       let tapados = 0, N = 30, por = {};
-      for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const px = b.x0 + (i + .5) / N * (b.x1 - b.x0), py = b.y0 + (j + .5) / N * (b.y1 - b.y0); const hit = rs.find(({ r }) => px >= r.x0 && px <= r.x1 && py >= r.y0 && py <= r.y1); if (hit) { tapados++; const nm = nombre(hit.c); por[nm] = (por[nm] || 0) + 1; } }
+      for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const p = { x: b.x0 + (i + .5) / N * (b.x1 - b.x0), y: b.y0 + (j + .5) / N * (b.y1 - b.y0) }; const zp = pend && dentro(p, pend) && !dentro(p, body) ? pend.z : zs; const hit = rs.find(h => h.z > zp && dentro(p, h.r)); if (hit) { tapados++; const nm = nombre(hit.c); por[nm] = (por[nm] || 0) + 1; } }
       const pc = tapados / (N * N);
       if (pc > .08) out.push({ quien: q, tipo: 'tapado', pct: Math.round(pc * 100), por: Object.keys(por).map(n => n + ' ' + Math.round(por[n] / (N * N) * 100) + '%').join(', ') });
     });
     return out;
   },
+  piano() { return Mus.info(); }, midiLog() { return Salida.log.slice(); }, sfx() { return { cargados: Object.keys(Sfx.buf), lista: window.SFX_LISTA || [] }; },
   frases() { return (C.frases || []).slice(); },
   guardado() { return JSON.parse(JSON.stringify(G.d)); },
   pausar() { Pausa.abrir('boton', { tecla: false }); }, panel() { Panel.abrir(); },
@@ -79,7 +84,7 @@ window.__clase = {
 (async function arrancar() {
   Voz.txt = (window.VOZ || {}).txt || {}; Voz.dur = (window.VOZ || {}).dur || {};
   V.iniciar();
-  await Promise.all(ARTE.map(cargarImg)); prepararSprites();
+  await Promise.all(ARTE.map(cargarImg)); prepararSprites(); try { await Pers.cargar(); } catch (e) { console.warn('hojas', e); }
   try { await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]); } catch (e) { }
   Entrada.alCambiar = () => {
     const hay = Entrada.dispositivos.length > 0; if (hay) C.arr.huboPiano = true;
@@ -87,7 +92,8 @@ window.__clase = {
     else if (hay && C.pausa && C.pausa.cable) { try { new Audio('voces/b-gen-012.ogg').play().catch(() => { }); } catch (e) { } Pausa.seguir(); }
     if (hay) C.huboPiano2 = true;
   };
-  try { Entrada.iniciarMidi(); } catch (e) { }
+  const alCamb = Entrada.alCambiar; Entrada.alCambiar = () => { alCamb && alCamb(); try { Salida.buscar(); } catch (e) { } };
+  try { Entrada.iniciarMidi(); } catch (e) { } try { Salida.iniciar(); } catch (e) { }
   window.__clase.listo = true; C.listo = true; lg('listo', {});
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => { });
   sesion().catch(e => { if (e !== CANCELA) console.error(e); });

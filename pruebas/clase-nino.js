@@ -4,12 +4,13 @@
 //  d) Sarah 'aporrea' unos minutos              e) 'quieto' hasta la pausa sola   f) 'duda'
 const { chromium } = require(require('child_process').execSync('npm root -g').toString().trim() + '/playwright');
 const fs = require('fs');
+const { instalar } = require('./_servir-web.js');
 const A = process.argv.slice(2), ESC = (A[0] || 'a,b,c,d,e,f').split(','), VEL = +(A[1] || 15), OUT = A[2] || '/tmp/clase-capturas', BASE = process.env.CLASE_URL || 'http://localhost:8765/clase/';
 fs.mkdirSync(OUT, { recursive: true });
 const espera = ms => new Promise(r => setTimeout(r, ms));
 const resumen = [];
 async function abrir(b, tam) {
-  const cx = await b.newContext({ viewport: tam || (process.env.VP ? { width: +process.env.VP.split('x')[0], height: +process.env.VP.split('x')[1] } : { width: 1280, height: 800 }), hasTouch: true }), pg = await cx.newPage();
+  const cx = await b.newContext({ viewport: tam || (process.env.VP ? { width: +process.env.VP.split('x')[0], height: +process.env.VP.split('x')[1] } : { width: 1280, height: 800 }), hasTouch: true, serviceWorkers: 'block' }); await instalar(cx, BASE); const pg = await cx.newPage();
   const errs = []; pg.on('pageerror', e => errs.push('pageerror: ' + e.message)); pg.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
   return { cx, pg, errs };
 }

@@ -119,33 +119,48 @@ V.sp = function (id, sp, x, y, w, op) {
   d.style.zIndex = op.z || 5; d.style.transform = op.tf || ''; d.classList.toggle('resp', op.resp !== false);
   return d;
 };
+// un personaje con cuadros completos en una pose, apoyado sobre el suelo en x (centro) y a «bottom» px del borde de abajo; null si no tiene hojas (se usa el recorte de siempre)
+V.persona = function (id, pose, x, alto, bottom, z) { if (!Pers.tiene(id)) return null; const P = Pers.crear(id); P.pose(pose); return P.colocar({ alto, x, bottom, z: z || 7 }); };
 V.ocultar = id => { const d = V.pj[id]; if (d) d.style.opacity = 0; };
 V.limpiarPj = () => { Object.keys(V.pj).forEach(k => { V.pj[k].style.opacity = 0; }); V.cartelaOculta(); V.palabras(null); V.partitura && V.partitura(null); V.hoja(null); V.chips(null); V.est.bach = null; V.est.tic = null; };
 const TAM = { g: 500, m: 360, p: 250 };
+const POSE_HOJA = { libro: 'libro', escribe: 'escribe', escribe2: 'escribe', canta: 'canta', rodillas: 'sentado' };
 V.bach = function (pose, tam, lado, op) {
   op = op || {}; if (!pose) { V.ocultar('bach'); V.est.bach = null; return; }
+  if (Pers.tiene('bach')) { // cuadros completos (hojas): sin recortes ni disolvencias
+    const P = Pers.crear('bach'), kb = V.kbVisible ? 150 : 8; V.est.bach = { pose, tam, lado, kbAntes: V.kbVisible };
+    P.pose(POSE_HOJA[pose] || pose); P.colocar({ alto: TAM[tam || 'm'] * (pose === 'rodillas' ? .86 : 1), lado, bottom: op.bottom != null ? op.bottom : kb, z: 6 }); V.bachE = P.el; return P.el;
+  }
   const sp = SP.bach[pose], h = TAM[tam || 'm'], w = h * sp.w / sp.h, kb = V.kbVisible ? 150 : 8;
   const x = lado === 'izq' ? 40 : lado === 'centro' ? (1280 - w) / 2 : 1280 - w - 36;
   V.est.bach = { pose, tam, lado, kbAntes: V.kbVisible }; const d = V.sp('bach', sp, x, 0, w, { bottom: op.bottom != null ? op.bottom : kb, resp: true, z: 6, fade: pose === 'rodillas' ? 0 : 15 });
   V.bachE = d; d.classList.toggle('habla', !!V.hablaOn); return d;
 };
-V.habla = function (si) { V.hablaOn = si; const d = V.pj.bach; if (d) d.classList.toggle('habla', !!si && d.style.opacity != 0); };
+V.habla = function (si) { V.hablaOn = si; const d = V.pj.bach; if (Pers.inst.bach) { const P = Pers.inst.bach; P.libre = !!si; if (!si) P.calla(); return; } if (d) d.classList.toggle('habla', !!si && d.style.opacity != 0); };
 V.sentarse = function (si) { if (si && V.est.bach) { V.est.bachGuard = Object.assign({}, V.est.bach); V.bach('rodillas', V.est.bach.tam, V.est.bach.lado); if (V.est.tic) V.tic('duerme'); } else if (!si && V.est.bachGuard) { const b = V.est.bachGuard; V.est.bachGuard = null; V.bach(b.pose, b.tam, b.lado); if (V.est.tic) V.tic('posado'); } };
-// Tic: cuerpo (recortado) + péndulo dibujado por código que se mueve con el pulso
+// Tic: cuerpo (cuadro completo si hay hojas; si no, el recorte) + péndulo dibujado por código que se mueve con el pulso.
+// El péndulo cuelga ENTERO y por delante de lo que tenga debajo (z 23, sobre el teclado espejo): Tic se sube lo justo para que no se meta en el teclado.
+const Z_TIC = 9, Z_PEND = 23, R_PEND = 92, BOLA = 16;
+V.kbTop = function () { return V.kbVisible ? V.H - (V.tecl.classList.contains('grande') ? 168 : 150) : V.H - 6; };
 V.tic = function (estado, x, y, esc) {
   if (!estado) { V.ocultar('tic'); V.ocultar('ticp'); V.est.tic = null; return; }
-  const st = V.est.tic || { x: x != null ? x : 560, y: y != null ? y : 300, esc: esc || .7 }; if (x != null) st.x = x; if (y != null) st.y = y; if (esc) st.esc = esc; st.estado = estado; V.est.tic = st;
-  const clave = estado === 'vuela' ? 'vuela' : estado === 'duerme' ? 'duerme' : 'cuerpo', sp = SP.tic[clave], w = sp.w * st.esc * (clave === 'vuela' ? .82 : 1);
-  V.sp('tic', sp, st.x, st.y, w, { z: 9, resp: false });
-  const d = V.pj.tic; d.dataset.estado = estado;
-  let p = V.pj.ticp; if (!p) { p = V.pj.ticp = el('div', 'sp', V.capaPj); p.style.cssText += ';width:0;height:0;filter:none;transition:opacity .7s'; p.innerHTML = '<div class="rod" style="position:absolute;left:-2px;top:0;width:5px;height:92px;background:linear-gradient(#e8b93c,#a97a14);border-radius:3px;transform-origin:50% 0"><div style="position:absolute;left:-11px;bottom:-14px;width:27px;height:27px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a0,#c9971a 60%,#7a5410)"></div></div>'; }
-  const h = d.offsetHeight || sp.h * st.esc; p.style.left = (st.x + w * .43) + 'px'; p.style.top = (st.y + (clave === 'cuerpo' || clave === 'duerme' ? h - 2 : h * .8)) + 'px'; p.style.zIndex = 8; p.style.opacity = estado === 'vuela' ? 0 : 1; V.rod = p.firstChild; V.rod.style.height = (92 * st.esc / .7) + 'px';
+  const st = V.est.tic || { x0: x != null ? x : 560, y0: y != null ? y : 300, esc: esc || .7 }; if (x != null) st.x0 = x; if (y != null) st.y0 = y; if (esc) st.esc = esc; st.estado = estado; V.est.tic = st;
+  const clave = estado === 'vuela' ? 'vuela' : estado === 'duerme' ? 'duerme' : 'cuerpo', sp = SP.tic[clave], w = sp.w * st.esc * (clave === 'vuela' ? .82 : 1), h = w * sp.h / sp.w;
+  const bajo = clave === 'vuela' ? h * .8 : h - 2, R = R_PEND * st.esc / .7, total = bajo + R + BOLA;
+  st.x = st.x0; st.y = st.y0; if (clave !== 'vuela') st.y = Math.min(st.y0, Math.max(40, V.kbTop() - 8 - total)); // el péndulo termina antes del teclado
+  let d;
+  if (Pers.tiene('tic')) { const P = Pers.crear('tic'); P.pose(estado === 'vuela' ? 'vuela' : estado === 'duerme' ? 'duerme' : 'posado'); d = P.colocar({ alto: h, x: st.x + w / 2, bottom: V.H - (st.y + h), z: Z_TIC }); }
+  else d = V.sp('tic', sp, st.x, st.y, w, { z: Z_TIC, resp: false });
+  d.dataset.estado = estado;
+  let p = V.pj.ticp; if (!p) { p = V.pj.ticp = el('div', 'sp', V.capaPj); p.style.cssText += ';width:0;height:0;filter:none;transition:opacity .7s'; p.innerHTML = '<div class="rod" style="position:absolute;left:-2px;top:0;width:5px;height:' + R_PEND + 'px;background:linear-gradient(#e8b93c,#a97a14);border-radius:3px;transform-origin:50% 0"><div class="bola" style="position:absolute;left:-11px;bottom:-14px;width:27px;height:27px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a0,#c9971a 60%,#7a5410)"></div></div>'; }
+  p.style.left = (st.x + w * .43) + 'px'; p.style.top = (st.y + bajo) + 'px'; p.style.zIndex = Z_PEND; p.style.opacity = estado === 'vuela' ? 0 : 1; V.rod = p.firstChild; V.rod.style.height = R + 'px';
 };
 // el péndulo sigue al pulso (tiempo virtual); sin pulso, cuelga quieto
 V.pulso = { t0: 0, b: 1, act: false };
 V.cuadro = function () {
   if (V.rod) { let a = 0; if (V.pulso.act) { a = 26 * Math.cos(Math.PI * (T.vt - V.pulso.t0) / V.pulso.b); } V.rod.style.transform = 'rotate(' + a.toFixed(1) + 'deg)'; }
   if (V.partitura && V.partIlum) V.partIlum();
+  Pers.cuadro();
 };
 V.palabras = function (txt, hl, peq) { V.pal.classList.toggle('sm', !!peq); if (txt == null) { V.pal.style.opacity = 0; return; } const ws = Array.isArray(txt) ? txt : String(txt).split(' '); V.pal.innerHTML = ws.map((w, i) => '<span class="' + (hl === i || hl === 'todas' ? 'on' : '') + '">' + w + '</span>').join(''); V.pal.style.opacity = 1; };
 V.tira = function (n) { V.tiraE.style.opacity = n ? 1 : 0; [...V.tiraE.children].forEach((i, k) => { i.className = n && k + 1 < n ? 'hecho' : n && k + 1 === n ? 'ahora' : ''; }); V.est.tira = n; };
@@ -158,9 +173,11 @@ V.cartela = function (quien, texto, op) {
   op = op || {}; let c = V.cartelaE; if (!c) { c = V.cartelaE = el('div', 'cartela', V.E); c.style.zIndex = 26; c.innerHTML = '<div class="retrato"></div><div class="quien"></div><div class="tx"></div>'; }
   c.className = 'cartela' + (op.canto ? ' canto' : '') + (V.est.cartelaArriba ? ' arriba' : V.est.fondo === 'sala-mozart' ? ' mz' : ''); c.style.opacity = 1;
   c.querySelector('.tx').textContent = (op.canto ? '♪ ' : '') + texto; c.querySelector('.quien').textContent = { mozart: 'Mozart', tic: 'Tic', bach: 'Bach' }[quien] || '';
-  const r = c.querySelector('.retrato'); const sp = SP.ret[quien]; if (sp) { r.style.backgroundImage = 'url(' + sp.url + ')'; r.style.display = ''; } else r.style.display = 'none';
+  const r = c.querySelector('.retrato'); const sp = SP.ret[quien];
+  if (Pers.tiene(quien) && Pers.datos[quien].cara) { const P = Pers.crear(quien); const pon = cn => { const css = Pers.caraCSS(quien, cn, 88); if (css) r.style.background = css; }; r.style.display = ''; pon(P.D.cuadros[P.act]); P.alCambiar = pon; }
+  else if (sp) { r.style.backgroundImage = 'url(' + sp.url + ')'; r.style.display = ''; } else r.style.display = 'none';
 };
-V.cartelaOculta = function () { if (V.cartelaE) V.cartelaE.style.opacity = 0; };
+V.cartelaOculta = function () { if (V.cartelaE) V.cartelaE.style.opacity = 0; ['mozart', 'tic'].forEach(k => { if (Pers.inst[k]) { Pers.inst[k].alCambiar = null; Pers.inst[k].calla(); } }); };
 
 // ---------- teclado espejo ----------
 V.kb = { lo: 48, hi: 84, teclas: {}, estados: {}, dedos: [] };

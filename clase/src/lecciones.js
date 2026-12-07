@@ -6,7 +6,7 @@ const NOMBRES = { sarah: 'Sarah', david: 'David' };
 // escribir a pluma: el texto se revela de izquierda a derecha durante dur segundos (virtuales)
 function plumaEn(e, texto, dur) { e.textContent = texto; e.classList.remove('esc'); e.style.setProperty('--dur', Math.max(.2, dur / T.vel) + 's'); void e.offsetWidth; e.classList.add('esc'); A.pluma(); }
 const durVoz = id => Voz.dur[id] || 3;
-const ninoPie = (w) => { const n = S_(); V.sp('nino', SP[n].pie, 90, 0, w || 230, { bottom: V.kbVisible ? 150 : 30, z: 7 }); };
+const ninoPie = (w) => { const n = S_(); w = w || 230; if (V.persona(n, 'de-pie', 90 + w / 2, w * SP[n].pie.h / SP[n].pie.w, V.kbVisible ? 150 : 30, 7)) return; V.sp('nino', SP[n].pie, 90, 0, w, { bottom: V.kbVisible ? 150 : 30, z: 7 }); };
 // la lista de DO del piano que cuentan (sin las teclas de control)
 const DOs = () => { const r = []; for (let n = G.d.calib.lo; n <= G.d.calib.hi; n++) if (n % 12 === 0 && !Ctl.esControl(n)) r.push(n); return r; };
 const PART_POS = { top: 62, h: 296, w: 620 }; // estrecha: deja libre la derecha (Bach pintado del fondo, Bach recortado y Tic)
@@ -214,7 +214,9 @@ async function mCierre() {
   C.arr.idx = 0; C.arr.esperando = [60]; C.arr.modo = 'casilla'; C.arr.paso = 'casilla'; C.arr.diag = false; C.arr.serial = (C.arr.serial || 0) + 1; Quieto.parar();
   const ev = await Esc.sig(l1 ? 30 : 60); C.arr.modo = null; if (ev) { $('#cas').classList.add('ok'); A.sello(); } await dormir(.8);
   // el aplauso: Bach, Tic y Mozart
-  V.pj.bach.style.opacity = 0; V.sp('apB', SP.ap.bach, 6, 0, 300, { bottom: 10, z: 30, resp: false, fade: 12 }); V.sp('apT', SP.ap.tic, 560, 0, 150, { bottom: 24, z: 30, resp: false }); V.sp('apM', SP.ap.mozart, 970, 0, 300, { bottom: 10, z: 30, resp: false, fade: 12 });
+  V.pj.bach.style.opacity = 0;
+  // Bach, Tic y Mozart aplauden: cuadros completos (pose «aplaude») si hay hojas; si no, los recortes de siempre
+  [['apB', 'bach', SP.ap.bach, 6, 300, 10, 12], ['apT', 'tic', SP.ap.tic, 560, 150, 24, 0], ['apM', 'mozart', SP.ap.mozart, 970, 300, 10, 12]].forEach(([k, id, sp, x, w, bot, fade]) => { const e = V.persona(id, 'aplaude', x + w / 2, w * sp.h / sp.w, bot, 30); if (e) V.pj[k] = e; else V.sp(k, sp, x, 0, w, { bottom: bot, z: 30, resp: false, fade }); });
   ['apB', 'apT', 'apM'].forEach(k => V.pj[k].classList.add('habla')); A.aplauso(); A.feliz();
   V.est.cartelaArriba = true; const pm = moz('m-gen-001', { quedar: false }); await bach('b-gen-037'); await pm; await dormir(1.4);
   ['apB', 'apT', 'apM'].forEach(k => { V.pj[k].classList.remove('habla'); V.pj[k].style.opacity = 0; });
@@ -225,7 +227,7 @@ async function mCierre() {
   pc.classList.remove('on'); [36, 48, 55, 60, 64, 67, 72].forEach((x, i) => T.enAudio(T.vt + .05 + i * .02, at => A.piano(x, 66, at, 3))); await dormir(1.2);
   await bach('b-gen-026');
   // Bach sopla la vela
-  const v = V.vela(true); v.classList.add('apaga'); V.oscuro(true); A.sello(); await dormir(2.5); lg('vela-apagada', {}); C.clase.velaApagada = true;
+  const v = V.vela(true); v.classList.add('apaga'); V.oscuro(true); A.velaSoplo(); await dormir(2.5); lg('vela-apagada', {}); C.clase.velaApagada = true;
 }
 
 // ---------- el guion de cada clase ----------
