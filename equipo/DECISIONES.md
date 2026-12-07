@@ -44,3 +44,4 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - Tic y Mozart se presentan solo la primera vez; luego Mozart: «¡Hola otra vez!».
 - Nombres con pronunciación original (Johann Sebastian Bach, Wolfgang Amadeus Mozart) con diccionario de alias en ElevenLabs.
 - Total: 144 audios de voz y 4 cantos.
+- Voz de Bach: «Oslo – Grandpa Storyteller» (voice_id 2lj4aExF052KSi14NJCI). Portada: título «Mi Piano» grande al centro, niños en el clave a la izquierda, Bach a la derecha, la frase de tocar la tecla debajo del título (el teatrito no: «los niños no están en el piano»).
