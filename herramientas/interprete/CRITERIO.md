@@ -48,5 +48,6 @@ Las reglas son constantes con nombre al principio de `herramientas/interprete/in
 - Torcer el tiempo para «expresar»: si se oye torcido, el tope está mal o la carta pide demasiado.
 - Las dos manos igual de fuertes en Mozart.
 - Pedal en Bach, o en el clave.
+- Velocity por encima de 122: el EW Piano de cola 290 (el piano elegido para render en ECOSET) falla en la capa más alta.
 - Calderón o ritardando donde la partitura no los pide.
 - Inventar un adorno «de época» que no está escrito.

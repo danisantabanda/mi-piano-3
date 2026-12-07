@@ -40,6 +40,7 @@ REPETIDA_EXTRA = -4         # segunda de dos notas iguales seguidas (si no cae e
 TERMINACION_SUAVE = -6      # final de frase corto que llega por grado conjunto descendente
 CLAVE_VEL_MIN, CLAVE_VEL_MAX = 72, 88
 CLAVE_REF_MIN, CLAVE_REF_MAX = 36, 110   # rango de entrada que se comprime a 72-88
+VEL_TOPE = 122               # EW Piano de cola 290 falla en la capa más alta: nunca pasar de 122 (Daniel, 7-dic)
 JITTER_VEL = 4
 JITTER_MS = 5.0
 ADELANTO_MELODIA_MS = 6.0   # piano clásico: melodía adelantada sobre el acompañamiento
@@ -250,7 +251,7 @@ def interpretar(notas, info, carta):
             v = CLAVE_VEL_MIN + x * (CLAVE_VEL_MAX - CLAVE_VEL_MIN)
         vel = int(round(v))
         vel = max(CLAVE_VEL_MIN, min(CLAVE_VEL_MAX, vel)) if clave else vel
-        vel = max(1, min(127, vel))
+        vel = max(1, min(VEL_TOPE, vel))
 
         # microtiempo (ms)
         ms = 0.0
