@@ -6,7 +6,7 @@
 <title>Clase 1 · Diseño · 1. La apertura</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Alegreya+SC:wght@700;800&family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Alegreya+SC:wght@700;800&family=Andika:wght@400;700&family=Pinyon+Script&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --perg:#f6ecd6; --papel:#fffdf7; --tinta:#1b1626; --ultra:#2741a8; --berm:#e0472b;
@@ -135,6 +135,23 @@ section{border-bottom:3px solid var(--tinta)}
 .voces div{background:var(--papel);border:3px solid var(--tinta);border-radius:12px;padding:14px 16px;box-shadow:4px 4px 0 var(--tinta)}
 .voces b{font:800 19px/1.2 Alegreya,serif;display:block}
 @media (max-width:900px){.voces{grid-template-columns:1fr}}
+
+.logos{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px}
+.lg .pant{aspect-ratio:16/9;container-type:inline-size}
+.lg .marca img.emb{position:static;inset:auto;height:auto}
+.lg .pant img.f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lg .pant .veil{position:absolute;inset:0;background:radial-gradient(ellipse 36% 46% at 56% 34%,rgba(255,246,220,.82),rgba(255,246,220,0) 100%)}
+.marca{position:absolute;left:56%;top:2%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;width:44%}
+.marca .t{font:900 7.4cqw/1 "Cinzel Decorative",serif;color:#5a2e0e;text-shadow:0 1px 0 #fff3d0,0 0 14px rgba(255,240,200,.9);white-space:nowrap}
+.marca .s{font:700 italic 2.6cqw/1 Alegreya,serif;color:#8a5a12;margin-top:4px;text-shadow:0 0 8px #fff3d0}
+.marca .chip{margin-top:1.4cqw;font:700 2.3cqw/1 Andika,sans-serif;background:rgba(255,253,247,.9);border:2px solid #2a1a0c;border-radius:999px;padding:5px 10px;color:#2a1a0c}
+.lgA .emb{width:44%;margin-bottom:-1cqw}
+.lgB .emb{width:38%;margin-bottom:.5cqw}
+.lgC .t{font-family:"Alegreya SC",serif;font-weight:800}
+.cap{display:inline-grid;place-items:center;width:1.25em;height:1.25em;margin-right:.08em;border-radius:6px;color:#f6d77a;background:radial-gradient(circle,rgba(246,215,122,.45) 0 2px,transparent 3px) 0 0/12px 12px,linear-gradient(135deg,#2d4ac0,#1e3290);box-shadow:inset 0 0 0 3px #2741a8,inset 0 0 0 5px #e8b33c,2px 2px 0 #0d0a06;text-shadow:0 2px 0 #8a5a12;vertical-align:middle;font-size:1.15em}
+.lgD .t{font:400 11cqw/1 "Pinyon Script",cursive;color:#5a2e0e}
+.lgD .sello2{width:13%;aspect-ratio:1;margin-top:4px}
+@media (max-width:900px){.logos{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -150,10 +167,23 @@ section{border-bottom:3px solid var(--tinta)}
         <li><span class="n">2</span><span><b>Los dos arreglos que pediste:</b> la sala sin el teclado extra del fondo y los niños en un solo banco.</span></li>
         <li><span class="n">3</span><span><b>3 preguntas cortas</b> con caja de comentario. Nada está marcado.</span></li>
       </ul>
-      <nav class="indice"><a href="#ronda2">Ronda 3</a><a href="#apertura">La apertura</a><a href="#arreglos">Arreglos</a><a href="#escenarios">Escenarios</a><a href="#poses">Poses</a><a href="#venia">Venia y aplauso</a><a href="#luces">Luces</a><a href="#voz">Voz de Bach</a><a href="#preguntas">Preguntas</a></nav>
+      <nav class="indice"><a href="#logo">Ronda 4 · logo</a><a href="#ronda2">Ronda 3</a><a href="#apertura">La apertura</a><a href="#arreglos">Arreglos</a><a href="#escenarios">Escenarios</a><a href="#poses">Poses</a><a href="#venia">Venia y aplauso</a><a href="#luces">Luces</a><a href="#voz">Voz de Bach</a><a href="#preguntas">Preguntas</a></nav>
     </div>
   </div>
 </header>
+
+<section class="comp" id="logo" style="background:#efe0bb">
+  <div class="envoltura">
+    <div class="kicker" style="color:#8a5a12">Ronda 4 · el logo</div>
+    <h2>Cuatro logos distintos, ya puestos en tu portada</h2>
+    <p class="intro">La portada ya tiene a los dos niños sentados en el banco, uno junto al otro (antes parecía que Sarah cargaba a David). Encima van cuatro ideas de logo bien distintas. Las letras siempre las pone el código; Gemini solo pinta el emblema.</p>
+    <div class="logos"><article class="op3 lg lgA"><div class="pant"><img class="f" src="img/portada-c5.webp" alt=""><div class="veil"></div><div class="marca"><img class="emb" src="img/logo-lira.webp" alt="Lira dorada con pluma, corona de laurel y lazo rojo"><div class="t">Mi Piano</div><div class="s">El cuaderno de Bach</div><div class="chip">Toca la nota DO</div></div></div>
+<div class="txt"><h3>A · Lira, pluma y laurel <span class="recom">Recomendada</span></h3><p>El escudo de un libro de música del siglo XVIII: la lira es la música y la pluma es el cuaderno que Bach escribe. Se ve elegante también en pequeño, como ícono de la app.</p></div></article><article class="op3 lg lgB"><div class="pant"><img class="f" src="img/portada-c5.webp" alt=""><div class="veil"></div><div class="marca"><img class="emb" src="img/logo-tic.webp" alt="Tic volando dentro de un medallón dorado con cielo azul"><div class="t">Mi Piano</div><div class="s">El cuaderno de Bach</div><div class="chip">Toca la nota DO</div></div></div>
+<div class="txt"><h3>B · Tic en su medallón</h3><p>La mascota en un marco dorado con cielo azul. Es la más tierna y la que los niños reconocen al instante.</p></div></article><article class="op3 lg lgC"><div class="pant"><img class="f" src="img/portada-c5.webp" alt=""><div class="veil"></div><div class="marca"><div class="t"><span class="cap">M</span>i Piano</div><div class="s">El cuaderno de Bach</div><div class="chip">Toca la nota DO</div></div></div>
+<div class="txt"><h3>C · Letra capital iluminada</h3><p>La M pintada como en los manuscritos, en azul ultramar y oro, igual que el marco de las pantallas. Es puro código, así que se anima sola: el oro brilla al aparecer.</p></div></article><article class="op3 lg lgD"><div class="pant"><img class="f" src="img/portada-c5.webp" alt=""><div class="veil"></div><div class="marca"><div class="t">Mi Piano</div><svg class="sello2" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#b8261b"/><circle cx="50" cy="50" r="37" fill="none" stroke="#f3c9a8" stroke-width="2.5" stroke-dasharray="3 3"/><text x="50" y="61" text-anchor="middle" font-family="Alegreya SC, serif" font-weight="800" font-size="30" fill="#fff1e0">JSB</text></svg><div class="chip">Toca la nota DO</div></div></div>
+<div class="txt"><h3>D · Caligrafía y sello</h3><p>«Mi Piano» escrito a pluma, como si Bach lo hubiera firmado, con el sello rojo JSB debajo. Es la más sobria y la más de época.</p></div></article></div>
+  </div>
+</section>
 
 <section class="comp" id="ronda2" style="background:#f3e6c4">
   <div class="envoltura">
@@ -323,6 +353,20 @@ section{border-bottom:3px solid var(--tinta)}
     <h2>Preguntas para Daniel</h2>
     <p class="intro">La recomendada va primero, en dorado. Nada está marcado: elige tú. Los comentarios se guardan solos.</p>
     <div class="lista">
+      <div class="p num"><h3>¿Cuál logo?</h3><div class="op">
+        <label class="r"><input type="radio" name="c1d-08" value="0">A · Lira, pluma y laurel <span class="rk">Recomendada</span></label>
+        <label><input type="radio" name="c1d-08" value="1">B · Tic en su medallón</label>
+        <label><input type="radio" name="c1d-08" value="2">C · Letra capital iluminada</label>
+        <label><input type="radio" name="c1d-08" value="3">D · Caligrafía y sello</label>
+        <label><input type="radio" name="c1d-08" value="9">Mezcla u otra: la escribo abajo</label>
+      </div><textarea class="com" id="c1d-08-c" rows="3" placeholder="Tus comentarios (se guardan solos)"></textarea><div class="st" id="c1d-08-s"></div></div>
+
+      <div class="p num"><h3>¿Lleva «El cuaderno de Bach» debajo?</h3><div class="op">
+        <label class="r"><input type="radio" name="c1d-09" value="0">Sí, pequeño debajo de «Mi Piano» <span class="rk">Recomendada</span></label>
+        <label><input type="radio" name="c1d-09" value="1">No, solo «Mi Piano»</label>
+        <label><input type="radio" name="c1d-09" value="9">Otra: la escribo abajo</label>
+      </div><textarea class="com" id="c1d-09-c" rows="3" placeholder="Tus comentarios (se guardan solos)"></textarea><div class="st" id="c1d-09-s"></div></div>
+
       <div class="p num"><h3>¿Así la portada?</h3><div class="op">
         <label class="r"><input type="radio" name="c1d-07" value="0">Sí; en la final pon a los niños más grandes <span class="rk">Recomendada</span></label>
         <label><input type="radio" name="c1d-07" value="1">Sí, así tal cual</label>

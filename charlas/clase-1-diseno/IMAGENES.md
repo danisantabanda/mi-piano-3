@@ -38,3 +38,10 @@ Respuestas de Daniel (ronda 1): c1d-01 = C (Sarah y David); c1d-02 = «Mi Piano 
 | Portada C4 (acercar niños) | 2026-12-07-c1-portada-c4-241d444b | img/portada-c4 | Casi igual a C3; David más visible. Final: recortes más grandes |
 
 Ronda 2 (Daniel): c1d-05 «quedó mal, los niños no están en el piano; título grande al centro “Mi Piano”, niños en el clave a la izquierda, Bach a la derecha, debajo del título lo de presionar la tecla». c1d-06 = Oslo (2lj4aExF052KSi14NJCI) es la voz de Bach.
+
+## Ronda 4 · logo
+| Portada C5 (los dos sentados en el banco) | 2026-12-07-c1-portada-c5-d35625db | img/portada-c5 | Bien: Daniel pidió que ambos estén sentados |
+| Emblema lira + pluma + laurel | 2026-12-07-c1-logo-lira-f42a0323 | img/logo-lira (recorte) | Muy bien |
+| Emblema Tic en medallón | 2026-12-07-c1-logo-tic-2749d891 | img/logo-tic (recorte) | Bien |
+Logos C (capital iluminada) y D (caligrafía Pinyon Script + sello JSB) son puro código.
+Ronda 3 (Daniel, c1d-07): composición y look bien; faltaba que ambos estén sentados; «No me convence el logo».
