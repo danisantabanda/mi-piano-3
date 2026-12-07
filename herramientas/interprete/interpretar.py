@@ -22,15 +22,15 @@ import verificar as ver
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 
 # ---------------------------------------------------------------- constantes afinables
-DINAMICA_BASE = {'pp': 36, 'p': 48, 'mp': 58, 'mf': 70, 'f': 84, 'ff': 96}
-ARCO_CUMBRE = 10            # velocity extra en la cumbre de la frase
-ARCO_FINAL = -8             # velocity extra en la última nota de la frase
+DINAMICA_BASE = {'pp': 28, 'p': 40, 'mp': 52, 'mf': 64, 'f': 80, 'ff': 96}  # centro más suave para tener hacia dónde subir y bajar (Daniel, 7-dic)
+ARCO_CUMBRE = 14            # velocity extra en la cumbre de la frase
+ARCO_FINAL = -10            # velocity extra en la última nota de la frase
 ACENTO_FUERTE = 6           # primer tiempo del compás
 ACENTO_TERCER_TIEMPO_4_4 = 3
 ACENTO_CONTRATIEMPO = -3    # nota fuera de tiempo
 ACENTO_SEMICORCHEA_2_4 = -2  # semicorcheas en 2.ª/4.ª posición del tiempo
-CONTORNO_FACTOR = 0.5       # por semitono sobre la altura media de la frase de esa voz
-CONTORNO_TOPE = 6
+CONTORNO_FACTOR = 0.6       # por semitono sobre la altura media de la frase de esa voz
+CONTORNO_TOPE = 8
 MELODIA_EXTRA = 8           # voz de "melodia" sobre la otra (piano)
 ACOMP_ESCALA = 0.6          # el acompañamiento sigue el arco y los acentos, pero más plano
 ACOMP_BAJA = 4              # y un poco más abajo (C. P. E. Bach: el bajo sostiene, no compite)
@@ -40,8 +40,8 @@ REPETIDA_EXTRA = -4         # segunda de dos notas iguales seguidas (si no cae e
 TERMINACION_SUAVE = -6      # final de frase corto que llega por grado conjunto descendente
 CLAVE_VEL_MIN, CLAVE_VEL_MAX = 72, 88
 CLAVE_REF_MIN, CLAVE_REF_MAX = 36, 110   # rango de entrada que se comprime a 72-88
-JITTER_VEL = 2
-JITTER_MS = 3.0
+JITTER_VEL = 4
+JITTER_MS = 5.0
 ADELANTO_MELODIA_MS = 6.0   # piano clásico: melodía adelantada sobre el acompañamiento
 CUMBRE_TARDE_MS = 8.0       # piano: la nota cumbre llega tarde
 CUMBRE_TARDE_CLAVE_MS = 10.0  # clave: el tiempo fuerte de la cumbre llega tarde

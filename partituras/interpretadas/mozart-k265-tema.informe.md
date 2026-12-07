@@ -3,8 +3,8 @@
 - Obra: `mozart-k265-tema` · fuente: `partituras/transcripciones/mozart-k265-tema.json`
 - Instrumento: piano · época: clasico · tempo: 96 negras/min · compás 2/4
 - Notas: **96** (las mismas del original; ninguna agregada, quitada ni cambiada de altura)
-- Rango de velocity: **37–97**
-- Desvío máximo de tiempo: **9.1 ms** (tope 15 ms; fuera del ritardando final)
+- Rango de velocity: **27–96**
+- Desvío máximo de tiempo: **10.4 ms** (tope 15 ms; fuera del ritardando final)
 - Respiraciones: **5**
 - Pedal: ligero (6 pedaladas)
 - Final: {"ritardando": 0.1, "tiempos": 2, "fermata": false}

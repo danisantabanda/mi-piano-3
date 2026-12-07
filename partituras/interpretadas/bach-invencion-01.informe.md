@@ -3,7 +3,7 @@
 - Obra: `bach-invencion-01` · fuente: `partituras/originales/mutopia/bach-bwv772/bach-invention-01.mid`
 - Instrumento: piano · época: barroco · tempo: 76 negras/min · compás 4/4
 - Notas: **458** (las mismas del original; ninguna agregada, quitada ni cambiada de altura)
-- Rango de velocity: **45–88**
+- Rango de velocity: **35–88**
 - Desvío máximo de tiempo: **9.9 ms** (tope 15 ms; fuera del ritardando final)
 - Respiraciones: **0**
 - Pedal: nada (0 pedaladas)
