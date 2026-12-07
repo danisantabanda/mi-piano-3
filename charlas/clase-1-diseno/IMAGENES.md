@@ -24,3 +24,6 @@ Título, sello JSB, marco y tecla: código (ver index.html).
 Voz: muestra de Bach (Ivan – Wise, eleven_v4) generada por el coordinador en el flow https://elevenlabs.io/app/flows/FXACMaK8lfd57ovPv8OV ; el proxy de la nube no deja bajar el MP3 (403).
 | Tic posado, 3 poses (reintento) | 2026-12-07-c1-tic-posado-8d204adf | img/tic-posado | Bien: péndulo afuera en las 3, sin texto |
 | Viñetas de postura de Sarah | 2026-12-07-c1-postura-sarah-9a7c0424 | — | Mal: de pie sobre el banquito, mano de adulto, piano moderno, burbuja suelta. Rehacer una viñeta por imagen |
+| Sala tarde | 2026-12-07-c1-sala-tarde-8ba38d81 | img/sala-tarde | Bien, mismo encuadre |
+| Sala noche con velas | 2026-12-07-c1-sala-velas-bac7833a | img/sala-velas | Bien; vela de más sobre el clave |
+| Pausa · cuaderno entreabierto | 2026-12-07-c1-pausa-cuaderno-03dcedfb | img/pausa-cuaderno | Bien, mismo escritorio que la apertura |
