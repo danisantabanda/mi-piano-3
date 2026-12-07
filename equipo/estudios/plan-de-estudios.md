@@ -48,8 +48,8 @@ Cada unidad cruza las 8 ramas. David: misma unidad, versión corta, cada idea le
 
 **Viernes, Daniel (30–40 min):** revisa las 3 hojas; corrige lo que la app no ve (postura, digitación, muñeca, afinación); canta y toca a dúo la canción; da la hoja 4; decide con el informe qué se refuerza. Ya no presenta lo nuevo (lo enseña la app): afianza y corrige (J: cambia el doc de Daniel).
 
-## 4. Unidad 1 «El pulso»: las 12 lecciones (Sarah; David entre paréntesis)
-> **7-dic, Daniel:** la lección 1 trae más que DO. Sarah aprende DO RE MI y David DO y RE; la unidad se corre una lección. Se cuentan lecciones, no días; máximo una lección nueva por día. Guion detallado de la lección 1: `../guion/clase-1.md`. La obra de toda la unidad es el tema de K. 265 de Mozart (la melodía de Estrellita): frase A = compases 1–8, B = 9–16.
+## 4. Unidad 1 «El pulso»: las 12 lecciones (las mismas para los dos)
+> **7-dic, Daniel:** una sola secuencia de lecciones para Sarah y David. David empieza un poco antes, con el **Preludio** (cuerpo y pulso, dónde viven DO y RE, dúo «RE RE DO»; en su cuaderno se llama «Preludio», sin número, para que no se comparen). Luego los dos hacen las mismas lecciones, cada uno a su paso: una lección abre solo si la anterior quedó dominada. **Cada día algo nuevo** (Daniel): si una lección se repite, trae un descubrimiento pequeño (una variación nueva de K. 265, un dato, una frase más para escuchar). Lo que va entre paréntesis abajo era la versión de David: queda superado, salvo como guía de lo que a David le puede costar más. Se cuentan lecciones, no días; máximo una lección nueva por día. Guion detallado de la lección 1: `../guion/clase-1.md`. La obra de toda la unidad es el tema de K. 265 de Mozart (la melodía de Estrellita): frase A = compases 1–8, B = 9–16.
 
 | # | Repaso | Lo nuevo | Guía | Práctica | Obra (K. 265) |
 |---|---|---|---|---|---|
