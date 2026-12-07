@@ -18,6 +18,7 @@ Desde el 7-dic-2026 la app es otra: **cada día, una lección de 15 minutos al p
 | Guion de cada lección, palabra por palabra | `equipo/guion/clase-1.md` | Pedagogía |
 | Recorrido desde el logo hasta la vela | `equipo/estudios/flujo-desde-el-logo.md` | Juego y experiencia |
 | Arte aprobado (logo, portada, escenarios, poses) | `charlas/clase-1-diseno/` (imágenes e ids de Gemini) | Diseño |
+| Manual de marca v2 (el cuaderno de Bach) | página «Mi Piano · Galería de arte y manual de marca» (https://claude.ai/artifact/CJtFRrGmeawhSHRSGCUfvB) y `charlas/clase-1-diseno/`. Reemplaza a `marca/` (época del pixel y la ciudad) | Diseño |
 | Voces (frases, URLs, audios) | `voces/clase-1/` | Diseño (las genera el Cerebro) |
 | Partituras originales (PDF) | `partituras/originales/` | Cerebro |
 | Transcripciones para el código | `partituras/transcripciones/` | Cerebro, las firma Daniel |
