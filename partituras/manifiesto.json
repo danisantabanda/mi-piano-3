@@ -82,10 +82,31 @@
       "archivo": "originales/diabelli-op149-peters-1877.pdf",
       "uso": "Dúo: el niño el primo de 5 notas, la app o Daniel el secondo",
       "estado": "elegida"
+    },
+    {
+      "id": "bach-bwv772",
+      "unidad": 0,
+      "obra": "Bach, Invención 1 en Do mayor, BWV 772 (música de la portada)",
+      "imslp": 747,
+      "edicion": "Bach-Gesellschaft Ausgabe, Band 3, Breitkopf & Härtel, 1853",
+      "pdf": "https://imslp.org/images/1/11/BWV0772.pdf",
+      "archivo": "originales/bach-bwv772-bga-1853.pdf",
+      "uso": "Música suave de la portada; Daniel transcribe y firma",
+      "estado": "elegida"
+    },
+    {
+      "id": "bach-bwv772-friedemann",
+      "unidad": 0,
+      "obra": "Bach, Invención 1 (Praeambulum) en el Clavier-Büchlein de W. F. Bach, 1720",
+      "imslp": 866544,
+      "edicion": "Manuscrito, copia de Wilhelm Friedemann Bach, 1720",
+      "pdf": "https://imslp.org/images/e/ec/PMLP738086-Bach-BWV-772-Klavierbuchlein.pdf",
+      "archivo": "originales/bach-bwv772-klavierbuchlein-1720.pdf",
+      "uso": "Facsímil para el cuaderno: la página que Bach escribió para su hijo; contraste con la BGA",
+      "estado": "elegida"
     }
   ],
   "pendientes": [
-    "Bach, Invención 1 en Do, BWV 772 (música de la portada, decidido 7-dic): elegir edición antigua (Bach-Gesellschaft vol. 3, 1853, o Peters) y añadirla a obras",
     "Beethoven, Sinfonía 9, IV: elegir partitura y ver la transcripción de Liszt (S. 464)",
     "Köhler op. 190: una sola edición encontrada, revisar",
     "Bach BWV 841, corales, Schumann op. 68, Bartók Sz. 42 (ed. 1909), Morales Pino, Calvo"
