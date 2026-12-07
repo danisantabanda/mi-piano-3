@@ -48,3 +48,9 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - Logo (Daniel, 7-dic 13:54 Bogotá): M capital iluminada en cuadro carmesí con vides; debajo «i Piano» y «El cuaderno de Bach», texto por código en Cormorant Garamond (charlas/clase-1-diseno/img/logo-m-capital.webp, rama sjn5gw, commit 806ca1a). Portada = el gran salón HD. Falta visto bueno final (c1d-15).
 - Partituras: IMSLP pide verificación humana a los programas; Daniel hace clic y Chrome las guarda, o se usa Claude in Chrome (su navegador ya verificado). Las 10 de la clase quedaron en partituras/originales/ (commit 422e8ea); Mutopia da LilyPond+MIDI libres de Bach, Petzold y Diabelli.
 - Manual de marca v2 «el cuaderno de Bach» (pedido de Daniel): vive en la página «Mi Piano · Galería de arte y manual de marca» (https://claude.ai/artifact/CJtFRrGmeawhSHRSGCUfvB). Reemplaza a marca/, que queda como archivo de la época del pixel y la ciudad.
+
+## 7-dic-2026 · Personajes, lección y cinta (Daniel y guardianes)
+- Personajes aprobados por Daniel: Sarah y David con su parecido real (pelo más corto; David más fuerte), Bach con ojos grandes, Mozart como estaba, Tic = robot metrónomo de cobre con ojos celestes, péndulo al centro, cuadros der/izq para el clic, sin alas (flota con cohetes). Archivos en charlas/clase-1-diseno/personajes/ ({bach,sarah,david,mozart}-{base,cerrados,a,o,e}.webp, tic-{base,cerrados,der,izq}.webp). Regla: ojos grandes en todos.
+- Lección 1: se queda en 15 minutos (Daniel). Estrellita completa; el niño que va bien suma 13:30, con 1:30 de margen.
+- Cinta «dónde vamos»: línea de tinta que escribe la pluma de Bach, 7 sellos, sin números, avanza solo al terminar un momento (decisión del Cerebro).
+- Pantalla de partitura: partitura grande y solo el niño de la clase (Sarah o David), sin Bach ni Mozart de fondo (apuntes de Daniel).
