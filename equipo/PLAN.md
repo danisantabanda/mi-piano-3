@@ -8,7 +8,7 @@ Enero llega con **menos cosas y más música**: una idea nueva por semana, repas
 ## Calendario por momentos
 | Momento | Qué | Dueño | Cuándo |
 |---|---|---|---|
-| **Charla 8** | Daniel decide (≈36 preguntas, todo con recomendada) | Cerebro | esta semana |
+| **Charla 9** | Daniel decide (37 preguntas, todo con recomendada) | Cerebro | esta semana |
 | **M9 · Contenido de enero** | Unidad «El pulso» en 12 sesiones (mar–jue desde el 26-ene); canciones verificadas a oído; Belén → ciudad del pastor David; guion de voces | Pedagogía | 2.ª semana de dic |
 | **M10 · Dominio y repaso** | Cajas 0–4 con repaso a 1·2·4·8 días de práctica; pase = 80 % a tiempo sin ayuda; 2–3 min de repaso al entrar; tempo por canción (70 % → +4 tras 2 pases); fuera el +6 | Pedagogía + juego | 3.ª semana de dic |
 | **M11 · Sesión y mundo de enero** | Entrada en 2 toques; Sarah 5 paradas con anuncio de 2 s; David 3 paradas fijas; mundo cerrado a lo de enero con candados lindos; premios musicales | Juego | fin de dic |
@@ -26,5 +26,5 @@ Enero llega con **menos cosas y más música**: una idea nueva por semana, repas
 - **Voces:** pedagogía escribe el guion, diseño elige y dirige la voz, Sonnet hace la tanda. Nada se graba antes del guion de enero.
 - **Estilo gráfico y letras:** no se deciden aquí; el hilo de estilo manda. El manual v2 se arma para servir con cualquiera.
 
-## Lo que Daniel decide (Charla 8)
-Lista de preguntas para la charla en `charla-8-preguntas.md`.
+## Lo que Daniel decide (Charla 9)
+Lista de preguntas para la charla en `charla-9-preguntas.md`.

@@ -14,6 +14,8 @@ Cada entrada: qué es, dónde está, y lo que sacamos en 1–3 líneas. Al estud
 5. Arte y música · https://claude.ai/artifact/8PzxnkveycRKFJWJN27ohy
 6. Belén · https://claude.ai/artifact/Ttm9BWeLKW4XX9ETjxXXdG
 7. Prueba del día 1 como niño · https://claude.ai/artifact/PH2bBgeZNZhy5mA8Jcd2SU
+8. El estilo gráfico (hilo «Decidir el estilo gráfico», ids c8-01…c8-26) · https://claude.ai/artifact/4p3DguDER7VYH5b7Y8GMXp
+9. El equipo propone (ids c9-01…c9-37; plan en `../PLAN.md`, preguntas en `../charla-9-preguntas.md`) · https://claude.ai/artifact/12nwvPk1qxEBKmjBCnmsEt
 Decisiones de todas: `../PROYECTO.md`. Doc vivo del currículo: https://claude.ai/artifact/KZM6qJK3ehJaYkXsvuXaBF
 
 ## Referencias de arte
