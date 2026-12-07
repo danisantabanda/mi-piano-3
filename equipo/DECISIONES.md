@@ -20,3 +20,9 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - lh3-01/02/03: «Así, perfecto»: fondo pintado de la prueba 3, Bach con el paso leve hacia caricatura, Sarah y David al clave de época. **El estilo queda fijado.** (Arreglar: teclado extra al fondo, banquito único, teclas del clave.)
 - Daniel: «el guion y todo lo que hagamos, pensado desde el instante en que se abre la app (incluso desde el logo). Que no se nos quede nada por fuera.»
 - Daniel: propuestas más rápidas, tandas cortas, avances apenas salen.
+
+## 7-dic-2026 · Flujo desde el logo (respuestas de Daniel, hilo de juego)
+- fl-01 (b, con su visión): portada mágica con título, arte precioso y música suave de una Invención de Bach (BWV 772 en Do, transcrita y firmada por Daniel); letrero titilante «Toca la nota DO» y al tocarlo un sonido emocionante (glissando de arpa o piano). Se elige quién toca desde el teclado: grave David, aguda Sarah. Personajes que respiran; al elegirlos, venia humilde con sonrisa y guiño.
+- fl-02 (b): «por lecciones más que por días»: se cuenta la lección («van en la 14») y se puede tocar cualquier día. Propuesta de juego por confirmar: una sola lección nueva por día.
+- fl-03: a. Detalle en equipo/estudios/flujo-desde-el-logo.md (PR #3).
+- fl-00: al inicio emoción y expectativa; al final aplauso, delicia de haberlo logrado y gancho para volver (aplauso de Bach, Mozart y Tic; asoma la próxima página con cinta).
