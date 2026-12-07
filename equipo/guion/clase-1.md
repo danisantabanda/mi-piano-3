@@ -236,7 +236,7 @@ Solo la música: teclado espejo y Tic sobre un fondo suave. Bach no está en pan
 | 2 | Bach: b-c1-082 | Brilla el RE; mano con el 2 marcado; palabra «RE» | Igual | Nota nueva: RE, dedo 2 | 4 RE, a tempo |
 | 3 | Bach: b-c1-083 | Brilla el MI; mano con el 3; «p» y «suave» | Igual | MI, dedo 3, suave: fuerza < 55 (ajustable por piano) | 4 MI. Si suena fuerte, no es error: Bach b-c1-033 y se repite una vez |
 | 4 | Bach: b-c1-084 | Teclado; DO, RE, MI, RE brillan en orden; palabras | Tic, golpecito tras cada nota | A tu ritmo, cuatro notas distintas | DO RE MI RE, parejos (±20 %) |
-| 5 | Bach: b-c1-085 | Partitura: «MI MI RE RE» en dorado | Cuenta y clics a 60 | Fragmento literal de Mozart (compases 6–7 del tema), a tempo | MI MI RE RE, a tempo |
+| 5 | Bach: b-c1-085 | Partitura: «MI MI RE RE» en dorado | Cuenta y clics a 60 | Las notas de Mozart (compases 6–7) en negras parejas: ejercicio, no la obra (en la obra el segundo RE es más corto) | MI MI RE RE, a tempo |
 | 6 | Bach: b-c1-086 | MI y RE un registro más arriba; «f» y «fuerte» | Igual | Registro agudo, fuerte y bonito: fuerza 80–115, sin aporreo | MI MI RE RE agudos. Si supera 115: b-c1-031 y repite una vez |
 | 7 | Bach: b-c1-035 | DO, RE, MI, RE; Tic con el péndulo más rápido | Cuenta y clics a 72 | Tempo 72 | DO RE MI RE, a tempo |
 
@@ -252,7 +252,7 @@ Mozart niño al piano de su sala. Bach escucha sentado a un lado. La pantalla mu
 | 12:50 | Mozart: **Sarah (1.ª vez):** m-c1-001-s y m-c1-002. **David en su lección 1, o Sarah si repite:** m-gen-002 («¡Hola otra vez! Hoy escuchas una variación nueva.»), sin presentación | Saluda con una reverencia pequeña | Mozart grande, Bach mediano | Voz | Nada |
 | 13:02 | Bach: b-c1-038 | Bach se sienta a escuchar; Mozart toca | Partitura; el compás que suena se ilumina | **El tema completo** (≈ 40 s) | Nada. Las teclas suenan en el piano y no cuentan. |
 | 13:42 | Bach: b-c1-039, luego canta | Bach marca el pulso con la mano | Partitura, solo la frase A | **Canto c-03** (frase A con «la», 8 compases, con Mozart). El micrófono graba | Nada |
-| 13:58 | Bach: b-c1-040 | Señala el piano | Las 5 notas MI MI RE RE DO brillan en dorado | — | **Dúo. El niño termina la frase A, en la primera A y en la última.** La app toca desde el principio. **Antes de cada entrada, la música se detiene en un calderón tras «FA FA»** (compás 5) y espera su MI; luego la app la sigue «a tu ritmo» (Tic, golpecito) y continúa con la frase siguiente. El último DO dura más (en la partitura, 2 pulsos): **no se mide su duración**. 4 s sin tocar en el calderón: b-c1-041. Error: la nota brilla y la música espera, sin frase. Aporreo: §0.4, y se retoma desde el comienzo de esa frase A. |
+| 13:58 | Bach: b-c1-040 | Señala el piano | Las 5 notas MI MI RE RE DO brillan en dorado | — | **Dúo. El niño termina la frase A, en la primera A y en la última.** La app toca desde el principio. **Antes de cada entrada, la música se detiene en un calderón tras «FA FA»** (compás 5) y espera su MI; luego la app la sigue «a tu ritmo» (Tic, golpecito) y continúa con la frase siguiente. **Compás 7 (transcripción del 7-dic):** RE negra, RE corchea con puntillo y MI semicorchea. El niño toca los dos RE; **la semicorchea MI la toca la app** justo después de su segundo RE, y la obra suena literal. Solo se mide el inicio de cada nota del niño. El último DO dura más (en la partitura, 2 pulsos): **no se mide su duración**. 4 s sin tocar en el calderón: b-c1-041. Error: la nota brilla y la música espera, sin frase. Aporreo: §0.4, y se retoma desde el comienzo de esa frase A. |
 | 14:25 | Mozart: m-c1-003 | Mozart se gira hacia el niño, contento | Igual | Voz | Luego, cierre. Si el reto de 2.2 salió bien (ahí sobró tiempo): **segundo dúo a tempo**, con Tic: «un, dos · un, dos» (el compás real de Mozart, 2/4). En 2/4 Tic usa t-gen-001 y t-gen-002 (decidido, c1g-03). |
 
 ### 2.7 Cierre · 14:30–15:00 · estudio de Bach, de noche, con una vela
@@ -340,7 +340,7 @@ Como 2.6, pero la pantalla no muestra la partitura: muestra **el piano de Mozart
 | 12:05 | Mozart: m-c1-001-d y m-c1-002 (presentación: solo la primera vez que conoce a Mozart) | Reverencia | Mozart grande | Voz | Nada |
 | 12:17 | Bach: b-c1-038 | Bach escucha | Mozart toca | **El tema completo** | Nada |
 | 12:57 | Bach: b-c1-073 | Señala los tres dorados | RE, RE y DO brillan suave | Voz | Nada |
-| 13:05 | — | Mozart toca; Bach marca el pulso | RE, RE y DO dorados | **El tema; antes del final, la música se detiene en un calderón tras «MI MI»** (compás 6) | **Espera. «RE RE DO»** (RE del medio; DO cualquiera, lo aprendió en 3 alturas; el último DO largo, no se mide su duración). Al tocar, la app lo sigue «a tu ritmo» y toca con él el final de Mozart. 4 s sin tocar: b-c1-074. 8 s: brillan más las tres notas. |
+| 13:05 | — | Mozart toca; Bach marca el pulso | RE, RE y DO dorados | **El tema; antes del final, la música se detiene en un calderón tras «MI MI»** (compás 6) | **Espera. «RE RE DO»** (RE del medio; DO cualquiera, lo aprendió en 3 alturas; el último DO largo, no se mide su duración). Al tocar, la app lo sigue «a tu ritmo» y toca con él el final de Mozart; la semicorchea MI del compás 7, tras su segundo RE, la toca la app (igual que en 2.6). 4 s sin tocar: b-c1-074. 8 s: brillan más las tres notas. |
 | 13:45 | Mozart: m-c1-003 | Se gira hacia él | — | Voz | Nada |
 | 13:50 | Bach: b-c1-075 | — | — | — | **Segunda vez, solo la frase A** con el mismo calderón tras «MI MI». Si sonó fuerte (> 80), Bach no lo corrige: solo pide «más suave todavía». **Si en los 2 intentos acertó 1 o menos de las 3 notas**, la tercera vez la app pide solo el último DO (b-c1-092); Bach no lo presenta como fallo. |
 
@@ -678,7 +678,7 @@ Ya está en el inventario: estudio de Bach, sala con el clave, rincón del escri
 37. Grabar el canto con el micrófono y guardarlo para el panel.
 
 **Para confirmar y para el plan**
-38. **Verificar en la edición** que los compases 5–8 del tema son FA FA | MI MI | RE RE | DO, sin adornos (si hay adorno, la app lo toca y el niño no). El último DO dura 2 pulsos.
+38. **Verificado en la transcripción (7-dic):** compases 5–8 = FA FA | MI MI | RE negra, RE corchea con puntillo + MI semicorchea | DO blanca. La semicorchea la toca la app; el niño toca MI MI RE RE DO (Sarah) o RE RE DO (David). Falta la firma de Daniel a oído. Duda abierta del transcriptor, no del niño: compases 4, 12 y 20 (¿blanca o dos negras?).
 39. La unidad 1 se corre: RE y MI ya entran en la lección 1 (David ve RE antes, en el Preludio); la lección 2 es la misma para los dos (la blanca). Actualizar `plan-de-estudios.md`.
 
 ---
