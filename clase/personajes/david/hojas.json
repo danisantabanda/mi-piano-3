@@ -1,0 +1,43 @@
+{
+ "id": "david",
+ "ancho": 464,
+ "alto": 1000,
+ "altoVisible": 998,
+ "anchoVisible": 462,
+ "pie": [
+  232,
+  999
+ ],
+ "cuadros": [
+  {
+   "archivo": "de-pie-cerrada.webp",
+   "pose": "de-pie",
+   "boca": "cerrada",
+   "ojos": "abiertos"
+  },
+  {
+   "archivo": "de-pie-abierta.webp",
+   "pose": "de-pie",
+   "boca": "abierta",
+   "ojos": "abiertos"
+  },
+  {
+   "archivo": "de-pie-media-o.webp",
+   "pose": "de-pie",
+   "boca": "media",
+   "ojos": "abiertos"
+  },
+  {
+   "archivo": "de-pie-media-e.webp",
+   "pose": "de-pie",
+   "boca": "media",
+   "ojos": "abiertos"
+  },
+  {
+   "archivo": "de-pie-cerrada-ojoscerrados.webp",
+   "pose": "de-pie",
+   "boca": "cerrada",
+   "ojos": "cerrados"
+  }
+ ]
+}

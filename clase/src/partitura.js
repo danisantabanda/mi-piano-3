@@ -17,8 +17,8 @@ const Part = {
     c.beginPath(); c.arc(-1.2 * s, 3.5 * s, .35 * s, 0, 7); c.fillStyle = '#2c1a0c'; c.fill(); c.restore(); },
   // medidas = [[ [midi,dur], … ], …] ; dibuja filas de 4
   dibujar() {
-    const op = Part.op; if (!op || !Part.cv) return; const cv = Part.cv, c = cv.getContext('2d'), W = cv.width / 2, H = cv.height / 2, s = Part.S;
-    c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, W, H);
+    const op = Part.op; if (!op || !Part.cv) return; const esc = op.escala || 1, cv = Part.cv, c = cv.getContext('2d'), W = cv.width / 2 / esc, H = cv.height / 2 / esc, s = Part.S; // escala: la partitura grande del dúo (todo crece parejo)
+    c.setTransform(2 * esc, 0, 0, 2 * esc, 0, 0); c.clearRect(0, 0, W, H);
     const ms = op.medidas, desde = op.desde || 0, hasta = Math.min(ms.length, desde + (op.cuantos || 8)), filas = Math.ceil((hasta - desde) / 4);
     const yIni = op.yIni != null ? op.yIni : (filas === 1 ? H / 2 - 20 : 74), sep = op.sep || 128;
     for (let f = 0; f < filas; f++) {
@@ -56,7 +56,7 @@ const Part = {
         xs.forEach(p => { if (p.dor) { c.fillStyle = '#7a4a0e'; c.font = '700 17px Andika,sans-serif'; c.textAlign = 'center'; c.fillText(nom(p.n), p.x, yb + 40); } });
       }
     }
-    if (op.titulo) { c.fillStyle = '#7a4a0e'; c.font = 'italic 700 22px "Cormorant Garamond",serif'; c.textAlign = 'right'; c.fillText(op.titulo, W - 24, H - 10); }
+    if (op.titulo) { c.fillStyle = '#7a4a0e'; c.font = 'italic 700 22px "Cormorant Garamond",serif'; c.textAlign = 'right'; c.fillText(op.titulo, W - 24, H - (esc > 1 ? 5 : 10)); }
   },
   set(o) { if (!Part.op) return; Object.assign(Part.op, o); Part.dibujar(); },
 };
@@ -64,6 +64,6 @@ const Part = {
 V.partitura = function (op, pos) {
   if (!Part.cv) { Part.cv = el('canvas', 'musica-cv', V.E); Part.cv.width = 2400; Part.cv.height = 680; Part.cv.style.opacity = 0; Part.cv.style.zIndex = 10; }
   if (!op) { Part.cv.style.opacity = 0; Part.visible = false; return; }
-  Part.op = op; Part.dor = new Set(); Part.comp = -1; const sty = Part.cv.style; sty.left = '40px'; sty.right = 'auto'; sty.width = (pos && pos.w ? pos.w : 1200) + 'px'; sty.top = ((pos && pos.top) || 100) + 'px'; sty.height = ((pos && pos.h) || 340) + 'px';
+  if (pos && pos.escala) op.escala = pos.escala; else op.escala = op.escala || 1; Part.op = op; Part.dor = new Set(); Part.comp = -1; const sty = Part.cv.style; sty.left = '40px'; sty.right = 'auto'; sty.width = (pos && pos.w ? pos.w : 1200) + 'px'; sty.top = ((pos && pos.top) || 100) + 'px'; sty.height = ((pos && pos.h) || 340) + 'px';
   Part.cv.width = 2 * parseInt(sty.width); Part.cv.height = 2 * parseInt(sty.height); Part.visible = true; Part.cv.style.opacity = 1; Part.dibujar();
 };

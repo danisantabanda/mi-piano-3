@@ -24,19 +24,45 @@ let nv = 0; fs.readdirSync(path.join(ROOT, 'voces/clase-1/bach')).filter(f => f.
 
 // ---- arte (solo lo que se usa) ----
 const vistas = rd(SRC, 'vistas.js'), arte = /\/\*@arte\*\/'([^']+)'/.exec(vistas)[1].split(' ');
-arte.forEach(a => fs.copyFileSync(path.join(ROOT, 'charlas/clase-1-diseno/img', a + '.webp'), path.join(WEB, 'arte', a + '.webp')));
+arte.forEach(a => { const propio = path.join(__dirname, 'arte', a + '.webp'); fs.copyFileSync(fs.existsSync(propio) ? propio : path.join(ROOT, 'charlas/clase-1-diseno/img', a + '.webp'), path.join(WEB, 'arte', a + '.webp')); }); // clase/arte/ manda sobre las láminas de charlas/
+
+// ---- sonidos opcionales de ElevenLabs: clase/sfx/<id>.mp3 → web/clase/sfx/ (si no hay archivo, la app usa su respaldo) ----
+fs.mkdirSync(path.join(WEB, 'sfx'), { recursive: true });
+const SFX_IDS = ['sello', 'arpa-seccion', 'arpa-cierre', 'pluma', 'pagina', 'sello-pagina', 'vela-soplo', 'aplauso-sala', 'campanita-tic'];
+const sfxDir = path.join(__dirname, 'sfx'), sfx = fs.existsSync(sfxDir) ? fs.readdirSync(sfxDir).filter(f => /\.mp3$/i.test(f) && SFX_IDS.includes(f.replace(/\.mp3$/i, ''))).map(f => f.replace(/\.mp3$/i, '')) : [];
+sfx.forEach(id => fs.copyFileSync(path.join(sfxDir, id + '.mp3'), path.join(WEB, 'sfx', id + '.mp3')));
+
+// ---- música de la portada: grabación real de la Invención 1 (clase/musica/portada-bwv772.mp3, ≈1,6 MB; se carga sin bloquear) ----
+const MUSICA_ARCH = fs.readdirSync(path.join(__dirname, 'musica')).filter(f => /\.mp3$/i.test(f));
+fs.mkdirSync(path.join(WEB, 'musica'), { recursive: true }); MUSICA_ARCH.forEach(f => fs.copyFileSync(path.join(__dirname, 'musica', f), path.join(WEB, 'musica', f)));
+
+// ---- personajes con hojas (cuadros completos): clase/personajes/<id>/hojas.json + los cuadros que lista ----
+const PERS = {}, persArchivos = [], persDir = path.join(__dirname, 'personajes');
+['bach', 'mozart', 'tic', 'sarah', 'david'].forEach(id => {
+  const hj = path.join(persDir, id, 'hojas.json'); if (!fs.existsSync(hj)) return;
+  const meta = JSON.parse(fs.readFileSync(hj, 'utf8')); if (!meta.cuadros || !meta.cuadros.length) return;
+  fs.mkdirSync(path.join(WEB, 'personajes', id), { recursive: true });
+  meta.cuadros.forEach(c => { const o = path.join(persDir, id, c.archivo); if (!fs.existsSync(o)) throw new Error('personajes/' + id + ': falta ' + c.archivo); fs.copyFileSync(o, path.join(WEB, 'personajes', id, c.archivo)); persArchivos.push('personajes/' + id + '/' + c.archivo); });
+  PERS[id] = meta;
+});
+
+// ---- la guía imprimible (guia/) y las hojas de la clase: la mano de niño y el dibujo por código ----
+fs.copyFileSync(path.join(__dirname, 'arte', 'mano-nino.webp'), path.join(WEB, 'arte', 'mano-nino.webp'));
+const hojasJs = rd(__dirname, 'guia', 'hojas.js');
 
 // ---- el código ----
-const app = 'window.VOZ = ' + JSON.stringify({ txt, dur }) + ';\n' + ['nucleo', 'vistas', 'partitura', 'motor', 'lecciones', 'flujo', 'gancho'].map(f => '/* ---- ' + f + '.js ---- */\n' + rd(SRC, f + '.js')).join('\n');
-let html = rd(SRC, 'index.html').replace('/*@css*/', () => rd(SRC, 'estilos.css')).replace('/*@entrada*/', () => rd(ROOT, 'src/entrada.js')).replace('/*@kit*/', () => rd(ROOT, 'src/kit-sonido.js')).replace('/*@app*/', () => app.replace(/<\/script/gi, '<\\/script'));
+const app = 'window.VOZ = ' + JSON.stringify({ txt, dur }) + ';\nwindow.SFX_LISTA = ' + JSON.stringify(sfx) + ';\nwindow.PERSONAJES = ' + JSON.stringify(PERS) + ';\n' + '/* ---- guia/hojas.js ---- */\n' + hojasJs + '\n' + ['nucleo', 'vistas', 'personaje', 'partitura', 'motor', 'lecciones', 'flujo', 'panel', 'gancho'].map(f => '/* ---- ' + f + '.js ---- */\n' + rd(SRC, f + '.js')).join('\n');
+let html = rd(SRC, 'index.html').replace('/*@css*/', () => rd(SRC, 'estilos.css') + '\n' + rd(SRC, 'panel.css')).replace('/*@entrada*/', () => rd(ROOT, 'src/entrada.js')).replace('/*@kit*/', () => rd(ROOT, 'src/kit-sonido.js')).replace('/*@app*/', () => app.replace(/<\/script/gi, '<\\/script'));
 fs.writeFileSync(path.join(WEB, 'index.html'), html);
+fs.mkdirSync(path.join(WEB, 'guia'), { recursive: true });
+fs.writeFileSync(path.join(WEB, 'guia', 'index.html'), rd(__dirname, 'guia', 'index.html').replace('/*@hojas*/', () => hojasJs));
 
 // ---- PWA: manifiesto, íconos y service worker propio (scope ./ = clase/, cache-first, sin internet) ----
 fs.writeFileSync(path.join(WEB, 'manifest.webmanifest'), JSON.stringify({ name: 'Mi Piano · El cuaderno de Bach', short_name: 'Mi Piano', lang: 'es-CO', start_url: './', scope: './', id: './clase', display: 'fullscreen', orientation: 'landscape', background_color: '#2a1b0c', theme_color: '#2a1b0c',
   icons: [{ src: 'icono-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icono-512.png', sizes: '512x512', type: 'image/png' }, { src: 'icono-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] }, null, 2));
 ['icono-192.png', 'icono-512.png', 'icono-maskable-512.png', 'apple-touch-icon.png'].forEach(f => fs.copyFileSync(path.join(ROOT, 'clase/iconos', f), path.join(WEB, f)));
-const archivos = ['./', 'index.html', 'musica.js', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'apple-touch-icon.png'].concat(arte.map(a => 'arte/' + a + '.webp'), fs.readdirSync(path.join(WEB, 'voces')).map(f => 'voces/' + f));
-const version = crypto.createHash('sha1').update(html).update(fs.readFileSync(path.join(WEB, 'musica.js'))).digest('hex').slice(0, 10);
+const archivos = ['./', 'index.html', 'guia/', 'guia/index.html', 'arte/mano-nino.webp', 'musica.js', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'apple-touch-icon.png'].concat(arte.map(a => 'arte/' + a + '.webp'), fs.readdirSync(path.join(WEB, 'voces')).map(f => 'voces/' + f), sfx.map(id => 'sfx/' + id + '.mp3'), MUSICA_ARCH.map(f => 'musica/' + f), persArchivos);
+const version = crypto.createHash('sha1').update(html).update(fs.readFileSync(path.join(WEB, 'musica.js'))).update(fs.readFileSync(path.join(WEB, 'guia', 'index.html'))).digest('hex').slice(0, 10);
 fs.writeFileSync(path.join(WEB, 'sw.js'), `// Service worker de «El cuaderno de Bach» (scope clase/): cache-first, para usar sin internet. Versión ${version}
 const V = 'clase-${version}', LISTA = ${JSON.stringify(archivos)};
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => Promise.all(LISTA.map(u => c.add(u).catch(() => { })))).then(() => self.skipWaiting())); });
@@ -46,4 +72,4 @@ self.addEventListener('fetch', e => {
   e.respondWith(caches.open(V).then(c => c.match(r, { ignoreSearch: true }).then(h => h || fetch(r).then(n => { if (n && n.ok && n.status === 200) c.put(r, n.clone()).catch(() => { }); return n; }).catch(() => (r.mode === 'navigate' ? c.match('index.html') : undefined)))));
 });
 `);
-console.log('clase/: index.html ' + (html.length / 1024).toFixed(0) + ' KB · ' + arte.length + ' láminas · ' + nv + ' voces · sw ' + version);
+console.log('clase/: index.html ' + (html.length / 1024).toFixed(0) + ' KB · ' + arte.length + ' láminas · ' + nv + ' voces · ' + sfx.length + ' sfx · ' + Object.keys(PERS).length + ' personajes con hojas · sw ' + version);

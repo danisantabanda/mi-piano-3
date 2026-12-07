@@ -17,7 +17,7 @@ function ES(o) {
   V.palabras(o.pal != null ? o.pal : null);
   V.partitura(o.part || null, o.partPos);
   V.est.cartelaArriba = false; V.hoja(null); V.chips(null); V.cartelaOculta(); V.aviso(null); V.controles(null); V.sentarse(false); V.est.bachGuard = null;
-  V.pulso.act = false; V.subtitulo(null);
+  V.pulso.act = false; V.subtitulo(null); V.est.duo = false;
 }
 // ---------- notas esperadas ----------
 const DO_ = { pc: 0 };
@@ -186,7 +186,7 @@ const Duo = {
       Part.dor = new Set(dorados.map(d => d.c + ':' + d.i)); Part.set({ desde: base, comp: -1 });
       const t = Duo.trecho(base, c0, T.vt + .3, null, c => Part.set({ comp: c, desde: base })); await dormir(t - T.vt + .1);
       // calderón: espera
-      Part.set({ comp: c0 }); let i = 0, ult = null, antes = null; V.tic('posado', 806, 380, .5);
+      Part.set({ comp: c0 }); let i = 0, ult = null, antes = null;
       const esp = dorados.map(d => d.n - 12); C.arr.esperando = esp; C.arr.paso = 'duo'; C.arr.serial = (C.arr.serial || 0) + 1; C.arr.modo = 'duo'; C.arr.diag = false;
       const marcar = () => { C.arr.idx = i; V.kb.pista(i < dorados.length ? [dorados[i].n - 12] : [], true); Part.dor = new Set(dorados.slice(0, 0).map(d => d.c + ':' + d.i)); dorados.forEach(d => Part.dor.add(d.c + ':' + d.i)); Part.dibujar(); };
       marcar(); let falla = 0, aporr = false, espT = 0, error1 = new Array(dorados.length).fill(false);

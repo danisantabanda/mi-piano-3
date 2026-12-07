@@ -4,12 +4,13 @@
 //  d) Sarah 'aporrea' unos minutos              e) 'quieto' hasta la pausa sola   f) 'duda'
 const { chromium } = require(require('child_process').execSync('npm root -g').toString().trim() + '/playwright');
 const fs = require('fs');
+const { instalar } = require('./_servir-web.js');
 const A = process.argv.slice(2), ESC = (A[0] || 'a,b,c,d,e,f').split(','), VEL = +(A[1] || 15), OUT = A[2] || '/tmp/clase-capturas', BASE = process.env.CLASE_URL || 'http://localhost:8765/clase/';
 fs.mkdirSync(OUT, { recursive: true });
 const espera = ms => new Promise(r => setTimeout(r, ms));
 const resumen = [];
 async function abrir(b, tam) {
-  const cx = await b.newContext({ viewport: tam || (process.env.VP ? { width: +process.env.VP.split('x')[0], height: +process.env.VP.split('x')[1] } : { width: 1280, height: 800 }), hasTouch: true }), pg = await cx.newPage();
+  const cx = await b.newContext({ viewport: tam || (process.env.VP ? { width: +process.env.VP.split('x')[0], height: +process.env.VP.split('x')[1] } : { width: 1280, height: 800 }), hasTouch: true, serviceWorkers: 'block' }); await instalar(cx, BASE); const pg = await cx.newPage();
   const errs = []; pg.on('pageerror', e => errs.push('pageerror: ' + e.message)); pg.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
   return { cx, pg, errs };
 }
@@ -31,7 +32,7 @@ async function correr(pg, tag, fin, maxSeg, extra) {
     const m = st.pantalla + '|' + (st.leccion || '') + '|' + (st.momento || '');
     if (st.pantalla !== ultP) { ultP = st.pantalla; pantallas.push(st.pantalla); }
     if (m !== ultM) { ultM = m; if (st.momento) momentos.push(st.momento); await espera(900); ultPaso = st.paso; await pg.screenshot({ path: `${OUT}/${tag}-${String(ncap++).padStart(2, '0')}-${(st.momento || st.pantalla).replace(/[^\wáéíóúñ]+/gi, '_')}.png` }); ultCap = Date.now(); }
-    else if (st.paso !== ultPaso) { ultPaso = st.paso;  }
+    else if (st.paso !== ultPaso) { ultPaso = st.paso; if (/^guia hoja/.test(st.paso || '')) { await espera(700); await pg.screenshot({ path: `${OUT}/${tag}-hoja-${st.paso.replace(/\D/g, '')}.png` }); } } // cada hoja de «La guía en papel»
     else if (Date.now() - ultCap > 25000) { ultCap = Date.now(); await pg.screenshot({ path: `${OUT}/${tag}-${String(ncap++).padStart(2, '0')}-${(st.momento || st.pantalla).replace(/[^\wáéíóúñ]+/gi, '_')}-b.png` }); }
     
     if (!ap && await pg.evaluate(() => !!(V.pj.apB && V.pj.apB.style.opacity === '1' && getComputedStyle(V.pj.apB).opacity > .95)).catch(() => false)) { ap = true; await espera(500); await pg.screenshot({ path: `${OUT}/${tag}-aplauso.png` }); }
@@ -44,7 +45,7 @@ async function datos(pg) { return pg.evaluate(() => { const e = __clase.estado(t
 const cerrada = (st, tipo) => st.ultimaClase && st.ultimaClase.fin === 'completa' && (!tipo || st.ultimaClase.tipo === tipo);
 function informe(tag, nombre, r, d, errs, extra) {
   const log = d.st.log, vela = log.some(x => x.tipo === 'vela-apagada'), u = d.st.ultimaClase;
-  const o = Object.assign({ escenario: tag, nombre, llegoAlCierre: !!(u && u.fin === 'completa'), velaApagada: vela, minutosSimulados: u ? +(u.dur / 60).toFixed(1) : +(d.st.vt / 60).toFixed(1), segundosReales: +r.seg.toFixed(0), momentos: r.momentos, pantallas: r.pantallas, choquesTotal: r.choques.length, choques: Object.values(r.choques.reduce((m, c) => { const k = c.momento + '|' + c.quien + '|' + c.tipo + '|' + (c.por || ''); (m[k] = m[k] || Object.assign({ n: 0, pasos: [], max: 0 }, c)); m[k].n++; m[k].max = Math.max(m[k].max, c.pct || 0); if (c.paso && !m[k].pasos.includes(c.paso)) m[k].pasos.push(c.paso); return m; }, {})).map(c => c.momento + ' · ' + c.quien + ' · ' + c.tipo + (c.por ? ' por ' + c.por + ' (máx ' + c.max + '%)' : ' ' + JSON.stringify(c.caja)) + ' · ×' + c.n + ' · pasos ' + c.pasos.slice(0, 4).join(',')), frasesDichas: d.frases.length, frasesUnicas: new Set(d.frases).size, erroresConsola: errs.length, errores: errs.slice(0, 5), cnt: d.st.cnt, pausas: log.filter(x => x.tipo === 'pausa').map(x => x.motivo), ejercicios: log.filter(x => x.tipo === 'ej').map(x => x.tag + ' ' + (x.ok ? 'ok' : 'NO') + ' ' + x.aciertos + '/' + x.total + (x.intentos > 1 ? ' (' + x.intentos + ' intentos)' : '')), duo: Object.values(d.guardado.ninos).flatMap(k => Object.values(k.reg).map(r => (r.tipo || '') + ': ' + (r.duo || []).join(' · '))).filter(x => /\d/.test(x)) }, extra || {});
+  const o = Object.assign({ escenario: tag, nombre, llegoAlCierre: !!(u && u.fin === 'completa'), velaApagada: vela, minutosSimulados: u ? +(u.dur / 60).toFixed(1) : +(d.st.vt / 60).toFixed(1), segundosReales: +r.seg.toFixed(0), momentos: r.momentos, hojasGuia: log.filter(x => x.tipo === 'hoja-lista').length, sesionesGuardadas: Object.values(d.guardado.ninos).map(k => (k.sesiones || []).length), pantallas: r.pantallas, choquesTotal: r.choques.length, choques: Object.values(r.choques.reduce((m, c) => { const k = c.momento + '|' + c.quien + '|' + c.tipo + '|' + (c.por || ''); (m[k] = m[k] || Object.assign({ n: 0, pasos: [], max: 0 }, c)); m[k].n++; m[k].max = Math.max(m[k].max, c.pct || 0); if (c.paso && !m[k].pasos.includes(c.paso)) m[k].pasos.push(c.paso); return m; }, {})).map(c => c.momento + ' · ' + c.quien + ' · ' + c.tipo + (c.por ? ' por ' + c.por + ' (máx ' + c.max + '%)' : ' ' + JSON.stringify(c.caja)) + ' · ×' + c.n + ' · pasos ' + c.pasos.slice(0, 4).join(',')), frasesDichas: d.frases.length, frasesUnicas: new Set(d.frases).size, erroresConsola: errs.length, errores: errs.slice(0, 5), cnt: d.st.cnt, pausas: log.filter(x => x.tipo === 'pausa').map(x => x.motivo), ejercicios: log.filter(x => x.tipo === 'ej').map(x => x.tag + ' ' + (x.ok ? 'ok' : 'NO') + ' ' + x.aciertos + '/' + x.total + (x.intentos > 1 ? ' (' + x.intentos + ' intentos)' : '')), duo: Object.values(d.guardado.ninos).flatMap(k => Object.values(k.reg).map(r => (r.tipo || '') + ': ' + (r.duo || []).join(' · '))).filter(x => /\d/.test(x)) }, extra || {});
   resumen.push(o); console.log(JSON.stringify(o)); return o;
 }
 (async () => {

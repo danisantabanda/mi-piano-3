@@ -134,7 +134,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1a1008;font-family:
 #p-panel button.pel{background:#f3c9c0}
 .sinfirmar{display:inline-block;font:italic 16px Alegreya,serif;color:#8a4a10;border:1px dashed #8a4a10;border-radius:8px;padding:1px 8px;margin-left:8px}
 #p-nopiano{z-index:48;background:rgba(20,12,4,.9);display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff6dc;font:700 30px Andika,sans-serif;text-align:center;gap:18px}
-#toque-sonido{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:46;font:700 17px Andika,sans-serif;color:#fff6dc;background:rgba(42,26,12,.7);border:2px solid var(--oro);padding:6px 16px;border-radius:14px;cursor:pointer;display:none}
+#toque-sonido{z-index:52!important;position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:46;font:700 17px Andika,sans-serif;color:#fff6dc;background:rgba(42,26,12,.7);border:2px solid var(--oro);padding:6px 16px;border-radius:14px;cursor:pointer;display:none}
 .musica-cv{position:absolute;left:40px;right:40px;top:104px;height:340px;z-index:10;border-radius:14px;background:rgba(250,240,208,.93);border:3px solid var(--oro);box-shadow:0 8px 22px rgba(0,0,0,.4);transition:opacity .6s}
 .hoja{position:absolute;left:50%;top:96px;transform:translateX(-50%);width:760px;height:380px;z-index:10;border-radius:10px;background:radial-gradient(ellipse at 50% 40%,#f8eccb,#eadba7);border:3px solid var(--oro);box-shadow:0 8px 22px rgba(0,0,0,.45);transition:opacity .6s}
 .chips{position:absolute;left:50%;top:160px;transform:translateX(-50%);display:flex;gap:16px;z-index:12}
@@ -146,8 +146,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1a1008;font-family:
 #depurar{position:absolute;right:6px;bottom:2px;font:10px monospace;color:#fff;opacity:.0;z-index:99}
 
 .vela.ll .cuerpo{display:none}
-.logo .ip{transition:clip-path 1.1s ease-out .55s}
-.logo .sb{transition:opacity .8s ease 1.3s}
+.logo .ip{transition:clip-path 1.7s ease-out .9s}
+.logo .sb{transition:opacity 1.1s ease 2.2s}
 .bl.marca,.bl.ten{}
 #kb .bl.ten,#kb .ng.ten{animation:piz 1.8s ease-in-out infinite}
 .resp2{animation:resp 4.2s ease-in-out infinite}
@@ -156,6 +156,91 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1a1008;font-family:
 .retr.sell .cuadcerr{display:block}
 .cuadcerr::before{content:"";position:absolute;right:14px;top:-4px;bottom:-4px;width:12px;background:linear-gradient(90deg,#8f1b1b,#c23030,#8f1b1b);box-shadow:0 0 4px rgba(0,0,0,.4)}
 .cuadcerr::after{content:"";position:absolute;left:10px;top:10px;width:46px;height:36px;border:2px solid rgba(232,185,60,.8);border-radius:3px}
+
+#sel-piano .opc{display:flex;gap:18px;flex-wrap:wrap;margin:4px 0 8px}
+#sel-piano .opc button{flex:1;min-width:380px;text-align:left;display:flex;flex-direction:column;gap:4px;font-weight:400;margin:0;padding:12px 18px;background:rgba(255,250,232,.7)}
+#sel-piano .opc button b{font:700 22px Andika,sans-serif}
+#sel-piano .opc button span{font:500 17px/1.3 Andika,sans-serif}
+#sel-piano .opc button.sel{border-color:#c9971a;border-width:4px;background:#ffe9a8;box-shadow:0 0 0 3px rgba(201,151,26,.35)}
+.pers .fr{position:absolute;left:0;top:0;max-width:none;pointer-events:none;user-select:none}
+
+/* barra «ruta»: dónde van en la clase (discreta, sin números) */
+#ruta{position:absolute;left:112px;right:112px;top:20px;height:28px;z-index:41;opacity:0;transition:opacity .9s;pointer-events:none}
+#ruta .lin{position:absolute;left:0;right:0;top:13px;height:2px;border-radius:2px;background:rgba(201,151,26,.4);box-shadow:0 0 6px rgba(232,185,60,.25)}
+#ruta .hec{position:absolute;left:0;top:12px;height:4px;border-radius:3px;width:0;background:linear-gradient(90deg,rgba(232,185,60,.25),#e8b93c);box-shadow:0 0 8px rgba(232,185,60,.7);transition:width 1.4s ease}
+#ruta .mojones i{position:absolute;top:10px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:rgba(243,230,196,.9);border:1.5px solid var(--oro)}
+#ruta .tic{position:absolute;top:-1px;width:40px;height:30px;margin-left:-20px;left:0;background:center/contain no-repeat;transition:left 1.4s ease;filter:drop-shadow(0 2px 3px rgba(40,20,0,.55))}
+#ruta.sin .hec,#ruta.sin .tic{transition:none}
+.chip img.manoic{width:78px;height:78px;object-fit:cover;border-radius:12px}
+.cartela.duo{left:auto;right:36px;bottom:158px;top:auto;max-width:480px}
+.musica-cv{background:rgba(250,240,208,.975)}
+
+/* ===== Panel de papá (panel.js) y hojas de la guía en la clase (lecciones.js · mGuia) ===== */
+#p-panel{background:radial-gradient(ellipse at 50% 0%,#fbf1d4,#f1e2b6 70%);padding:0;overflow-y:auto;overflow-x:hidden}
+#p-panel .pn{padding:26px 48px 56px;max-width:1280px;margin:0 auto}
+#p-panel .cab{display:flex;align-items:center;gap:20px;padding-bottom:14px;margin-bottom:16px;border-bottom:3px double var(--oro)}
+#p-panel .sellojsb{width:62px;height:62px;flex:none;border-radius:50%;background:radial-gradient(circle at 36% 32%,#b02a2a,#8a1414 62%,#5e0c0c);color:#f3d9a0;display:flex;align-items:center;justify-content:center;font:700 italic 22px "Cormorant Garamond",serif;box-shadow:0 3px 7px rgba(0,0,0,.4),inset 0 0 0 2px rgba(243,217,160,.55)}
+#p-panel .tit{margin-right:auto}
+#p-panel h1{font:700 italic 46px/1 "Cormorant Garamond",serif;color:var(--azul);margin:0}
+#p-panel .psub{font:600 italic 20px "Cormorant Garamond",serif;color:#7a4a0e;margin-top:3px}
+#p-panel .bt,#p-panel button{font:700 18px Andika,sans-serif;margin:0;padding:10px 20px;border-radius:14px;border:2px solid var(--oro);background:#fff6dc;color:var(--tinta);cursor:pointer;text-decoration:none;display:inline-block;transition:background .2s,transform .1s}
+#p-panel .bt:active,#p-panel button:active{transform:scale(.97)}
+#p-panel #pn-volver{background:var(--azul);color:#fff;border-color:var(--azul)}
+#p-panel button.pel{background:#f3d3cb;border-color:#8a1414;color:#6a0e0e}
+#p-panel button.peq{font-size:16px;padding:8px 16px;margin-top:6px}
+#p-panel .res{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}
+#p-panel .tar{background:rgba(255,252,240,.8);border:2px solid var(--oro);border-radius:18px;padding:12px 18px;display:flex;flex-direction:column;gap:2px}
+#p-panel .tar i{font:600 italic 17px "Cormorant Garamond",serif;color:#7a4a0e}
+#p-panel .tar b{font:700 22px Andika,sans-serif;color:var(--tinta)}
+#p-panel .tar span{font:400 15px Andika,sans-serif;color:#8a7a5a}
+#p-panel .tar .pt{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:1px}
+#p-panel .pt.ok{background:#4f8a5b}#p-panel .pt.no{background:#b0a080}
+#p-panel .ninos{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+#p-panel .nino{background:rgba(255,252,240,.82);border:2px solid var(--oro);border-radius:22px;padding:18px 22px 16px;box-shadow:0 4px 14px rgba(90,60,10,.14)}
+#p-panel .nino header{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+#p-panel .av{width:52px;height:52px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font:700 italic 30px "Cormorant Garamond",serif;color:#fff;box-shadow:inset 0 0 0 3px rgba(255,255,255,.45)}
+#p-panel .av-sarah{background:#8a1414}#p-panel .av-david{background:#1d3a8a}
+#p-panel .nino .tt{margin-right:auto}
+#p-panel .nino h2{font:700 italic 36px/1 "Cormorant Garamond",serif;color:var(--tinta)}
+#p-panel .lec{font:400 17px Andika,sans-serif;color:#6a5a3a;margin-top:2px}
+#p-panel .lec b{color:var(--azul)}
+#p-panel .anillo{width:70px;height:70px;flex:none}
+#p-panel .anw{display:flex;flex-direction:column;align-items:center}
+#p-panel .un{font:italic 600 14px "Cormorant Garamond",serif;color:#7a4a0e;margin-top:-2px}
+#p-panel .nino h4{font:700 italic 21px "Cormorant Garamond",serif;color:#7a4a0e;margin:14px 0 4px;padding-bottom:2px;border-bottom:1px solid #e6dcbf}
+#p-panel .gr{width:100%;height:auto;display:block}
+#p-panel .gr .oir:hover circle{fill:#2b52c0}
+#p-panel details.det{margin-top:12px;font:400 15px Andika,sans-serif;border-top:1px solid #e6dcbf;padding-top:8px}
+#p-panel details.det summary{cursor:pointer;color:#7a4a0e;font-weight:700;outline:none}
+#p-panel details.det .fila{font-size:15px;line-height:1.4;margin:5px 0;color:#4a3a22}
+#p-panel h3.sec{font:700 italic 32px "Cormorant Garamond",serif;color:var(--azul);margin:30px 0 10px;padding-bottom:4px;border-bottom:3px double var(--oro)}
+#p-panel .aj{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+#p-panel .aj #sel-piano{background:rgba(255,252,240,.82);border:2px solid var(--oro);border-radius:18px;padding:14px 18px}
+#p-panel .aj #sel-piano h3{font:700 italic 24px "Cormorant Garamond",serif;color:#7a4a0e;margin:0 0 6px}
+#p-panel .aj #sel-piano .fila{font-size:15px;line-height:1.35;margin:4px 0}
+#p-panel #sel-piano .opc{display:flex;flex-direction:column;gap:10px;margin:4px 0 8px}
+#p-panel #sel-piano .opc button{min-width:0;flex:none;padding:10px 16px;border-radius:14px}
+#p-panel #sel-piano .opc button b{font:700 19px Andika,sans-serif}
+#p-panel #sel-piano .opc button span{font:400 14.5px/1.3 Andika,sans-serif;color:#5a4a2c}
+#p-panel .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+#p-panel .grid button{width:100%;padding:12px 10px;font-size:16px}
+#p-panel .grid button.pel{grid-column:1/-1}
+#p-panel .grid .med{grid-column:1/-1;font:400 17px Andika,sans-serif;background:#fff6dc;border-radius:12px;padding:10px 14px;border:2px dashed var(--oro)}
+#p-panel .cred{background:rgba(255,252,240,.7);border:2px solid #e0cf9c;border-radius:16px;padding:12px 20px;font:400 15.5px/1.4 Andika,sans-serif;color:#4a3a22}
+#p-panel .cred p{margin:5px 0}
+#p-panel .sinfirmar{font:italic 14px Alegreya,serif;padding:0 8px;margin-left:6px}
+
+/* hojas de la guía en la clase */
+.hoja .hj{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:14px 22px 12px;text-align:center}
+.hoja .hj-t{font:700 italic 34px/1.05 "Cormorant Garamond",serif;color:#7a4a0e;flex:none;padding:0 86px}
+.hoja .hj-n{position:absolute;right:16px;top:14px;font:700 15px Andika,sans-serif;color:#7a4a0e;border:2px solid var(--oro);border-radius:10px;padding:0 9px;background:rgba(255,250,232,.8)}
+.hoja .hj-d{flex:1;min-height:0;width:100%;margin:6px 0;display:flex;align-items:center;justify-content:center}
+.hoja .hj-d>svg{height:100%;width:auto;max-width:100%}
+.hoja .hj-mano{height:100%;width:100%;display:flex;justify-content:center}
+.hoja .hj-mano>svg{height:100%;width:auto}
+.hoja .hj-p{font:700 24px/1.25 Andika,sans-serif;color:var(--tinta);flex:none;min-height:30px}
+.hoja .hj-p .dd{display:inline-block;width:32px;height:32px;line-height:32px;border-radius:50%;color:#fff;border:2px solid var(--tinta);font-size:20px;vertical-align:middle}
+.hoja .hj-ver{position:absolute;left:14px;top:12px;font:600 12px Andika,sans-serif;color:#8a7a5a;opacity:.6;text-decoration:none}
 </style></head>
 <body><div id="marco"><div id="esc"></div></div>
 <script>// =====================================================================
@@ -1468,6 +1553,140 @@ const Entrada = (function () {
 </script>
 <script src="musica.js"></script>
 <script>window.VOZ = {"txt":{"b-gen-001":"¿Quién viene hoy a clase?","b-gen-002":"David, toca una tecla de este lado. Sarah, de este otro.","b-gen-003":"Toca otra vez para empezar.","b-gen-004":"Hoy ya hiciste tu lección. ¿Quién viene ahora?","b-gen-005":"Hoy ya escribimos tu página. En la próxima lección seguimos.","b-gen-006":"¿Tocamos otra vez con Mozart? Toca la tecla más aguda.","b-gen-007":"Hoy también te espera papá.","b-gen-008":"Estoy preparando tu cuaderno. Muy pronto empezamos.","b-gen-009":"Aquí íbamos. Sigamos.","b-gen-010":"Hoy descansamos. ¿Escuchamos música juntos?","b-gen-011":"Primero, la espalda alta y la mano redonda.","b-gen-011b":"Uy, ya no oigo tu piano. Llama a papá o a mamá.","b-gen-012":"Ya te oigo otra vez. Sigamos desde aquí.","b-gen-013":"Hoy necesito oír tu piano. Llama a papá o a mamá.","b-gen-014-s":"¿Sigues ahí? Cuando estés lista, toca la tecla más aguda.","b-gen-014-d":"¿Sigues ahí? Cuando estés listo, toca la tecla más aguda.","b-gen-015":"Te espero aquí. Toca la tecla más aguda y seguimos.","b-gen-016":"Manos en las rodillas.","b-gen-017":"Ahora sí. Un sonido bonito.","b-gen-018":"Vamos a mover el cuerpo un momento.","b-gen-019":"Qué bonito juegas. Ahora escucha conmigo.","b-gen-020":"Al final de la clase, el piano es todo tuyo.","b-gen-021":"Si me oyes, toca la tecla más aguda del piano.","b-gen-022":"Te oigo. Así empezamos cada día.","b-gen-023-s":"Adiós, Sarah. Toca la tecla más aguda para cerrar tu cuaderno.","b-gen-023-d":"Adiós, David. Toca la tecla más aguda para cerrar tu cuaderno.","b-gen-024":"Mira cómo lo hago yo.","b-gen-025":"Ahora lo tocamos juntos.","b-gen-026":"Hasta mañana.","b-gen-027":"Los dos cuadernos ya duermen. Hasta mañana.","b-gen-028":"¿Y ahora, quién sigue?","b-gen-029":"¿Terminaste? Toca cualquier tecla.","b-gen-030":"¿La oímos?","b-gen-031":"¿Seguimos?","b-gen-033":"Toca la nota DO para empezar.","b-gen-034":"Ese no. DO vive junto a las dos teclas negras.","b-gen-035-s":"¡Buenos días, Sarah!","b-gen-035-d":"¡Buenos días, David!","b-gen-036":"La próxima lección te espera mañana.","b-gen-037":"¡Bravo! Lo lograste.","b-gen-038":"Hoy volvemos a esta lección, con algo nuevo.","b-gen-p01":"Siéntate en la mitad del banco, frente al DO del medio.","b-gen-p02":"Los pies, quietos en el suelo.","b-gen-p02b":"Los pies, quietos en tu cajón.","b-gen-p03":"La espalda, alta como una vela.","b-gen-p04":"La mano, redonda, como si guardara una burbuja.","b-gen-p05":"Respira conmigo.","b-gen-p06-s":"Cuando estés lista, toca la tecla más aguda.","b-gen-p06-d":"Cuando estés listo, toca la tecla más aguda.","b-c1-001":"Hola, Sarah. Soy Johann Sebastian Bach, y voy a ser tu maestro.","b-c1-002":"En 1720 empecé un cuaderno para mi hijo Friedemann. Hoy empiezo el tuyo, Sarah.","b-c1-003":"Antes de enseñarte, quiero oírte.","b-c1-004":"Busca el DO del medio y tócalo cuatro veces con Tic.","b-c1-005":"No importa. Eso lo aprendemos hoy.","b-c1-006":"Ahora toca todos los DO que encuentres, de abajo hacia arriba.","b-c1-007":"Escucha y repite lo que yo toco.","b-c1-008":"Gracias. Ya sé por dónde empezar.","b-c1-009":"Toda la música tiene un corazón que late. Se llama pulso.","b-c1-010":"Este es Tic. Él cuida el pulso.","b-c1-011":"Palmas en las rodillas, con Tic.","b-c1-012":"Ahora más despacio.","b-c1-013":"Ahora más rápido.","b-c1-014":"Cada latido es un tan. Canta conmigo.","b-c1-015":"Mira y escucha.","b-c1-016":"Tu turno. Toca DO cuando brille.","b-c1-017":"Ahora a tu ritmo. Cuatro tan, parejitos.","b-c1-018":"Ahora con Tic. Él cuenta, y tú entras.","b-c1-019":"Eso que tocaste se escribe así. Se llama negra, y dice tan.","b-c1-020":"Toma tu lápiz y la hoja de la mano.","b-c1-021":"En el cuaderno de Friedemann numeré los dedos. El pulgar es el uno; el meñique, el cinco.","b-c1-022":"Cuando termines, toca cualquier tecla.","b-c1-024":"¿Ya? Qué rápido. Si terminaste, toca otra vez.","b-c1-031":"Fuerte, sí; que no grite. Otra vez.","b-c1-032":"Ahora con el pulgar, el dedo uno.","b-c1-033":"Más suave todavía. Otra vez.","b-c1-034":"Tic va a ir más despacito.","b-c1-035":"Tic va a ir un poquito más rápido.","b-c1-037":"Hoy viene un amigo: Wolfgang Amadeus Mozart.","b-c1-038":"Escuchemos su canción.","b-c1-039":"Cantemos el comienzo con la, la, la.","b-c1-040":"Tú terminas la frase: MI, MI, RE, RE, DO.","b-c1-041":"Te toca: MI, MI, RE, RE, DO.","b-c1-042-s":"Hoy aprendiste el pulso, DO, RE y MI, Sarah.","b-c1-042-d":"Hoy aprendiste MI y la negra, que dice tan, David.","b-c1-043":"¿Notaste que tu último DO dura más?","b-c1-044":"Marca en tu hoja la casilla de hoy.","b-c1-045":"Ahora escribe los números en tu mano dibujada.","b-c1-050":"Hola, David. Soy Johann Sebastian Bach, y voy a ser tu maestro.","b-c1-051":"Hace mucho empecé un cuaderno para mi hijo Friedemann. Hoy empiezo el tuyo, David.","b-c1-052":"Ahora las manos duermen en las rodillas.","b-c1-053":"Ahora las palmas van al piano. Cualquier tecla, con Tic.","b-c1-054":"Mira las teclas negras. Algunas van de dos en dos, como Sarah y David.","b-c1-055":"Toca dos negras juntas.","b-c1-056":"Al lado de las dos negras, abajo, vive DO.","b-c1-057":"Toca el DO del medio. Mira cómo brilla.","b-c1-058":"Ahora un DO abajo, donde suena como un oso.","b-c1-059":"Ahora un DO arriba, donde suena como un pajarito.","b-c1-060":"Ese DO de abajo sonó redondo.","b-c1-061":"Tu sonido suave quedó muy bonito.","b-c1-062":"Tus cuatro tan quedaron parejitos, con Tic.","b-c1-063":"Tus palmas y Tic iban juntos.","b-c1-064":"Los brazos se mecen, despacio, con Tic.","b-c1-065":"Ahora busca un DO tú solo.","b-c1-066":"Ya sabes dónde vive DO.","b-c1-067":"Toma tu hoja y tus estrellas.","b-c1-068":"Pega una estrella en cada DO, junto a las dos negras.","b-c1-069":"Escucha esta canción y canta conmigo: la, la, la.","b-c1-070":"Cuatro tan en DO, a tu ritmo.","b-c1-071":"Ahora en el DO de abajo.","b-c1-073":"Mozart toca, y tú terminas: RE, RE, DO.","b-c1-074":"Ahora tu RE, RE, DO.","b-c1-075":"Otra vez: RE, RE, DO, más suave todavía.","b-c1-076":"Hoy aprendiste dónde vive DO, y a su vecina RE.","b-c1-077":"En la próxima lección: MI, y una nota que se dice tan.","b-c1-078":"Pinta la estrellita de hoy en tu hoja.","b-c1-079":"DO tiene dos vecinas: RE y MI.","b-c1-080":"Pulgar en DO, dedo dos en RE, dedo tres en MI.","b-c1-081":"Toca DO, RE y MI con tus dedos uno, dos y tres.","b-c1-082":"Ahora RE, con el dedo dos.","b-c1-083":"Ahora MI, con el dedo tres, suave.","b-c1-084":"Ahora DO, RE, MI, RE. A tu ritmo.","b-c1-085":"Esto es un pedacito de Mozart: MI, MI, RE, RE.","b-c1-086":"Ahora MI, MI, RE, RE, arriba, fuerte y bonito.","b-c1-087":"En la próxima lección: la nota larga.","b-c1-088":"Entre las dos negras vive RE, la vecina de DO.","b-c1-089":"Ahora RE, entre las dos negras.","b-c1-090":"Ahora DO, RE, DO, RE, uno por uno.","b-c1-091":"Ahora DO, RE, DO, RE, muy suave.","b-c1-092":"Ahora solo el último DO, largo y suave.","b-c1-093":"Ahora a tu ritmo: sube y baja.","b-c1-094":"¿Te acuerdas de RE, entre las dos negras? Hoy conocerás a MI.","b-c1-095":"Ahora el DO del medio, tú solo.","b-c1-096":"Ahora RE, tú solo."},"dur":{"b-c1-001":5.29,"b-c1-002":7.45,"b-c1-003":2.89,"b-c1-004":4.81,"b-c1-005":2.97,"b-c1-006":4.49,"b-c1-007":3.69,"b-c1-008":3.29,"b-c1-009":4.81,"b-c1-010":3.21,"b-c1-011":3.37,"b-c1-012":2.33,"b-c1-013":1.77,"b-c1-014":3.53,"b-c1-015":1.93,"b-c1-016":3.29,"b-c1-017":3.77,"b-c1-018":4.41,"b-c1-019":5.13,"b-c1-020":3.61,"b-c1-021":6.57,"b-c1-022":3.05,"b-c1-024":4.49,"b-c1-031":3.37,"b-c1-032":3.69,"b-c1-033":2.81,"b-c1-034":2.33,"b-c1-035":2.57,"b-c1-037":3.85,"b-c1-038":1.93,"b-c1-039":2.97,"b-c1-040":3.85,"b-c1-041":4.01,"b-c1-042-d":4.25,"b-c1-042-s":4.17,"b-c1-043":2.97,"b-c1-044":3.45,"b-c1-045":3.93,"b-c1-050":5.53,"b-c1-051":5.93,"b-c1-052":2.97,"b-c1-053":5.05,"b-c1-054":5.37,"b-c1-055":2.89,"b-c1-056":3.93,"b-c1-057":4.09,"b-c1-058":3.93,"b-c1-059":3.77,"b-c1-060":2.89,"b-c1-061":3.05,"b-c1-062":3.85,"b-c1-063":2.65,"b-c1-064":4.09,"b-c1-065":2.65,"b-c1-066":2.09,"b-c1-067":2.57,"b-c1-068":4.57,"b-c1-069":4.49,"b-c1-070":3.05,"b-c1-071":2.25,"b-c1-073":4.17,"b-c1-074":2.97,"b-c1-075":4.65,"b-c1-076":4.09,"b-c1-077":4.97,"b-c1-078":3.45,"b-c1-079":3.53,"b-c1-080":5.61,"b-c1-081":5.37,"b-c1-082":3.29,"b-c1-083":3.53,"b-c1-084":3.93,"b-c1-085":5.05,"b-c1-086":4.81,"b-c1-087":3.61,"b-c1-088":4.09,"b-c1-089":3.37,"b-c1-090":4.25,"b-c1-091":4.17,"b-c1-092":3.77,"b-c1-093":3.13,"b-c1-094":4.57,"b-c1-095":3.37,"b-c1-096":2.97,"b-gen-001":1.93,"b-gen-002":4.97,"b-gen-003":1.93,"b-gen-004":3.45,"b-gen-005":4.17,"b-gen-006":4.01,"b-gen-007":2.57,"b-gen-008":3.69,"b-gen-009":2.41,"b-gen-010":3.53,"b-gen-011":4.09,"b-gen-011b":4.33,"b-gen-012":3.37,"b-gen-013":4.25,"b-gen-014-d":4.41,"b-gen-014-s":4.57,"b-gen-015":3.85,"b-gen-016":1.93,"b-gen-017":3.21,"b-gen-018":2.49,"b-gen-019":3.77,"b-gen-020":3.69,"b-gen-021":4.33,"b-gen-022":3.61,"b-gen-023-d":4.41,"b-gen-023-s":4.49,"b-gen-024":1.85,"b-gen-025":2.17,"b-gen-026":1.45,"b-gen-027":3.53,"b-gen-028":2.17,"b-gen-029":2.73,"b-gen-030":1.21,"b-gen-031":1.21,"b-gen-033":2.17,"b-gen-034":3.77,"b-gen-035-d":2.01,"b-gen-035-s":1.93,"b-gen-036":2.97,"b-gen-037":2.49,"b-gen-038":3.21,"b-gen-p01":3.85,"b-gen-p02":2.81,"b-gen-p02b":2.73,"b-gen-p03":3.37,"b-gen-p04":4.41,"b-gen-p05":1.69,"b-gen-p06-d":3.53,"b-gen-p06-s":3.45}};
+window.SFX_LISTA = ["arpa-cierre","arpa-seccion","pagina","pluma","sello-pagina","sello"];
+window.PERSONAJES = {"bach":{"id":"bach","ancho":464,"alto":1000,"altoVisible":998,"anchoVisible":462,"pie":[232,999],"cara":[232,146,299],"cuadros":[{"archivo":"de-pie-cerrada.webp","pose":"de-pie","boca":"cerrada","ojos":"abiertos"},{"archivo":"de-pie-abierta.webp","pose":"de-pie","boca":"abierta","ojos":"abiertos"},{"archivo":"de-pie-media-o.webp","pose":"de-pie","boca":"media","ojos":"abiertos"},{"archivo":"de-pie-media-e.webp","pose":"de-pie","boca":"media","ojos":"abiertos"},{"archivo":"de-pie-cerrada-ojoscerrados.webp","pose":"de-pie","boca":"cerrada","ojos":"cerrados"}]},"mozart":{"id":"mozart","ancho":461,"alto":1000,"altoVisible":998,"anchoVisible":459,"pie":[230,999],"cara":[230,146,299],"cuadros":[{"archivo":"de-pie-cerrada.webp","pose":"de-pie","boca":"cerrada","ojos":"abiertos"},{"archivo":"de-pie-abierta.webp","pose":"de-pie","boca":"abierta","ojos":"abiertos"},{"archivo":"de-pie-media-o.webp","pose":"de-pie","boca":"media","ojos":"abiertos"},{"archivo":"de-pie-media-e.webp","pose":"de-pie","boca":"media","ojos":"abiertos"},{"archivo":"de-pie-cerrada-ojoscerrados.webp","pose":"de-pie","boca":"cerrada","ojos":"cerrados"}]},"tic":{"id":"tic","ancho":760,"alto":484,"altoVisible":483,"anchoVisible":669,"pie":[380,484],"cara":[380,214,299],"cuadros":[{"archivo":"posado.webp","pose":"posado","boca":"cerrada","ojos":"abiertos"},{"archivo":"vuela.webp","pose":"vuela","boca":"cerrada","ojos":"abiertos"},{"archivo":"duerme.webp","pose":"duerme","boca":"cerrada","ojos":"cerrados"},{"archivo":"posado-ojoscerrados.webp","pose":"posado","boca":"cerrada","ojos":"cerrados"}]},"sarah":{"id":"sarah","ancho":419,"alto":1000,"altoVisible":998,"anchoVisible":417,"pie":[210,999],"cuadros":[{"archivo":"de-pie-cerrada.webp","pose":"de-pie","boca":"cerrada","ojos":"abiertos"},{"archivo":"de-pie-abierta.webp","pose":"de-pie","boca":"abierta","ojos":"abiertos"},{"archivo":"de-pie-media-o.webp","pose":"de-pie","boca":"media","ojos":"abiertos"},{"archivo":"de-pie-media-e.webp","pose":"de-pie","boca":"media","ojos":"abiertos"},{"archivo":"de-pie-cerrada-ojoscerrados.webp","pose":"de-pie","boca":"cerrada","ojos":"cerrados"}]},"david":{"id":"david","ancho":464,"alto":1000,"altoVisible":998,"anchoVisible":462,"pie":[232,999],"cuadros":[{"archivo":"de-pie-cerrada.webp","pose":"de-pie","boca":"cerrada","ojos":"abiertos"},{"archivo":"de-pie-abierta.webp","pose":"de-pie","boca":"abierta","ojos":"abiertos"},{"archivo":"de-pie-media-o.webp","pose":"de-pie","boca":"media","ojos":"abiertos"},{"archivo":"de-pie-media-e.webp","pose":"de-pie","boca":"media","ojos":"abiertos"},{"archivo":"de-pie-cerrada-ojoscerrados.webp","pose":"de-pie","boca":"cerrada","ojos":"cerrados"}]}};
+/* ---- guia/hojas.js ---- */
+'use strict';
+// =====================================================================
+//  LAS HOJAS DE LA GUÍA: dibujadas por código (SVG). Las usan la clase («La guía en papel») y la guía imprimible (guia/index.html).
+//  Hojas.html(id, {papel, mano}) → <svg>…</svg>.  papel = true: contornos para trazar y pintar; false: ya dibujadas, para la pantalla.
+// =====================================================================
+const Hojas = (() => {
+  const NC = { DO: '#ff5a5a', RE: '#ff9a3c', MI: '#ffd046', FA: '#5fd36a', SOL: '#3fc7f0', LA: '#5a7dff', SI: '#b86bff' }; // los colores de las notas de la app
+  const NO = { DO: '#c23345', RE: '#c8641c', MI: '#c99412', FA: '#2f9a4a', SOL: '#1e8bbd', LA: '#3450c4', SI: '#7f3fc8' };
+  const TINTA = '#3b2412', ORO = '#c9971a', AZUL = '#1d3a8a', SELLO = '#8a1414', PAPEL = '#fffdf3';
+  const TX = (x, y, t, o) => { o = o || {}; return '<text x="' + x + '" y="' + y + '" font-family="' + (o.fam || 'Andika,sans-serif') + '" font-weight="' + (o.w || 700) + '" font-size="' + (o.s || 28) + '" fill="' + (o.c || TINTA) + '" text-anchor="' + (o.a || 'middle') + '"' + (o.i ? ' font-style="italic"' : '') + '>' + t + '</text>'; };
+  const SER = 'Cormorant Garamond,serif';
+  const estrella = (cx, cy, r, o) => { o = o || {}; let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .42 : r; d += (i ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(1) + ' ' + (cy + rr * Math.sin(a)).toFixed(1); }
+    return '<path d="' + d + 'z" fill="' + (o.relleno || 'none') + '" stroke="' + (o.trazo || '#9a6e10') + '" stroke-width="' + (o.g || 3) + '" stroke-linejoin="round"' + (o.punteado ? ' stroke-dasharray="7 6"' : '') + '/>'; };
+  const corazon = (cx, cy, s, c) => '<path transform="translate(' + cx + ' ' + cy + ') scale(' + s + ')" d="M0 28C-34 4 -30 -26 -14 -26 -6 -26 0 -20 0 -14 0 -20 6 -26 14 -26 30 -26 34 4 0 28z" fill="' + c + '" stroke="' + TINTA + '" stroke-width="' + (3 / s).toFixed(2) + '" stroke-linejoin="round"/>';
+  // negra: cabeza ovalada inclinada + plica a la derecha. (x, y) = centro de la cabeza; s = el espacio entre líneas del pentagrama
+  const negra = (x, y, s, o) => { o = o || {}; const rx = s * .66, ry = s * .5, tr = o.punteado ? ' stroke="' + TINTA + '" stroke-width="2.4" stroke-dasharray="5 4" fill="' + (o.relleno || 'none') + '"' : ' fill="' + (o.relleno || TINTA) + '"'; const px = x + rx * .93;
+    return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" transform="rotate(-20 ' + x + ' ' + y + ')"' + tr + '/><path d="M' + px + ' ' + (y - ry * .25) + 'V' + (y - (o.tallo || s * 3.4)) + '" stroke="' + TINTA + '" stroke-width="' + Math.max(2.4, s * .13).toFixed(1) + '" fill="none"' + (o.punteado ? ' stroke-dasharray="5 4"' : '') + ' stroke-linecap="round"/>'; };
+  // pentagrama con clave de sol (la misma de la partitura). y0 = línea de arriba; s = espacio. Devuelve {svg, y(nota)}: C4 = 0, D4 = 1, E4 = 2…
+  const pauta = (x0, y0, w, s) => {
+    let g = ''; for (let i = 0; i < 5; i++) g += '<path d="M' + x0 + ' ' + (y0 + i * s) + 'H' + (x0 + w) + '" stroke="' + TINTA + '" stroke-width="2.2"/>';
+    const yG = y0 + 3 * s, k = s, cx = x0 + 3.4 * s;
+    g += '<g transform="translate(' + cx + ' ' + yG + ')" fill="none" stroke="' + TINTA + '" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M' + .1 * k + ' ' + 3.2 * k + 'L' + .1 * k + ' ' + -3.4 * k + 'C' + .1 * k + ' ' + -5.6 * k + ' ' + 1.9 * k + ' ' + -5.6 * k + ' ' + 1.7 * k + ' ' + -3.6 * k + 'C' + 1.5 * k + ' ' + -1.9 * k + ' ' + -1.9 * k + ' ' + -1.4 * k + ' ' + -1.7 * k + ' ' + .8 * k + 'C' + -1.5 * k + ' ' + 2.3 * k + ' ' + .9 * k + ' ' + 2.4 * k + ' ' + 1.2 * k + ' ' + .6 * k + 'C' + 1.5 * k + ' ' + -1.2 * k + ' ' + -.6 * k + ' ' + -1.6 * k + ' ' + -.7 * k + ' ' + .2 * k + 'M' + .1 * k + ' ' + 3.2 * k + 'C' + .1 * k + ' ' + 4.4 * k + ' ' + -1.2 * k + ' ' + 4.6 * k + ' ' + -1.2 * k + ' ' + 3.5 * k + '"/></g>';
+    const y = idx => y0 + 4 * s + (2 - idx) * s / 2; // E4 en la línea de abajo
+    return { svg: g, y, ancho: w };
+  };
+  const linea = (xc, y, s) => '<path d="M' + (xc - s * 1.1) + ' ' + y + 'H' + (xc + s * 1.1) + '" stroke="' + TINTA + '" stroke-width="2.2"/>'; // línea adicional (DO central)
+  // teclado: n blancas desde DO (índice 0 = DO). marcas {i: {c: color, t: etiqueta, lleno: bool}}, estrellas [i], dosNegras: pinta el grupo de dos negras con borde dorado
+  const teclado = (x0, y0, w, h, n, o) => {
+    o = o || {}; const kw = w / n, bw = kw * .58, bh = h * .62; let g = '', neg = '';
+    const NOM = ['DO', 'RE', 'MI', 'FA', 'SOL', 'LA', 'SI'];
+    for (let i = 0; i < n; i++) {
+      const m = (o.marcas || {})[i], x = x0 + i * kw;
+      g += '<rect x="' + x + '" y="' + y0 + '" width="' + kw + '" height="' + h + '" rx="5" fill="' + (m && m.lleno ? m.c : PAPEL) + '" stroke="' + TINTA + '" stroke-width="2.6"/>';
+      if (m && m.lleno) g += '<rect x="' + (x + 3) + '" y="' + (y0 + 3) + '" width="' + (kw - 6) + '" height="' + (h - 6) + '" rx="3" fill="#fff" opacity=".22"/>';
+      if (m) { g += TX(x + kw / 2, y0 + h - 18, m.t, { s: Math.min(34, kw * .46), c: m.lleno ? TINTA : NO[m.t] || AZUL }); if (!m.lleno && o.papel) g += '<circle cx="' + (x + kw / 2) + '" cy="' + (y0 + h - 60) + '" r="' + Math.min(20, kw * .26) + '" fill="none" stroke="' + (NO[m.t] || ORO) + '" stroke-width="3" stroke-dasharray="6 5"/>'; }
+      else if (o.todas) g += TX(x + kw / 2, y0 + h - 14, NOM[i % 7], { s: Math.min(22, kw * .36), c: '#9a8a6a', w: 600 });
+    }
+    for (let i = 0; i < n - 1; i++) { const k = i % 7; if (k === 2 || k === 6) continue; neg += '<rect x="' + (x0 + (i + 1) * kw - bw / 2) + '" y="' + y0 + '" width="' + bw + '" height="' + bh + '" rx="4" fill="#2a1a0a" stroke="' + ((o.dosNegras && (k === 0 || k === 1)) ? ORO : '#000') + '" stroke-width="' + ((o.dosNegras && (k === 0 || k === 1)) ? 4 : 1.5) + '"/>'; }
+    let ext = '';
+    if (o.dosNegras) for (let i = 0; i < n - 1; i++) if (i % 7 === 0) { const xa = x0 + (i + 1) * kw - bw / 2, xb = x0 + (i + 2) * kw + bw / 2; ext += '<path d="M' + xa + ' ' + (y0 + bh + 10) + 'v10H' + xb + 'v-10" fill="none" stroke="' + ORO + '" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>'; }
+    (o.estrellas || []).forEach(i => { ext += estrella(x0 + i * kw + kw / 2, y0 + h - 78, Math.min(28, kw * .4), { relleno: o.papel ? 'none' : '#e8b93c', punteado: o.papel, trazo: o.papel ? '#9a6e10' : '#9a6e10' }); });
+    return g + neg + ext;
+  };
+  const R = {};
+  // ---------- Lección 1 ----------
+  // hoja 1 · la mano: los dedos 1-2-3 llevan DO RE MI. En la clase la mano la dibuja SVG.manoHoja (op.mano); en papel va la acuarela de mano-nino.webp con los números.
+  R.mano = {
+    titulo: 'Hoja 1 · la mano', pie: 'Escribe el número en cada dedo. El uno, DO. El dos, RE. El tres, MI.',
+    svg(op) {
+      const k = .78, ox = -88, oy = -84, tip = [[230, 455], [390, 200], [535, 160], [660, 210], [760, 345]], off = [[34, 18], [0, 58], [0, 58], [0, 56], [-8, 54]], col = ['#c23030', '#d97a1a', '#c9971a', '#4a8a3a', '#2a5ab0'], etq = ['DO', 'RE', 'MI', '', ''];
+      let g = '<defs><clipPath id="hc"><rect x="0" y="0" width="600" height="640" rx="16"/></clipPath></defs>';
+      if (op && !op.papel && op.mano) return '<div class="hj-mano">' + op.mano + '</div>';
+      g += '<g clip-path="url(#hc)"><image href="' + ((op && op.base) || 'arte/') + 'mano-nino.webp" x="' + ox + '" y="' + oy + '" width="' + 1024 * k + '" height="' + 1024 * k + '" preserveAspectRatio="none"/></g><rect x="1.5" y="1.5" width="597" height="637" rx="16" fill="none" stroke="' + ORO + '" stroke-width="3"/>';
+      tip.forEach(([tx, ty], i) => { const cx = tx * k + ox + off[i][0], cy = ty * k + oy + off[i][1], on = i < 3; g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (on ? 27 : 22) + '" fill="' + (on ? col[i] : '#d9c9a0') + '" stroke="' + TINTA + '" stroke-width="3"/>' + TX(cx, cy + 10, i + 1, { s: on ? 30 : 25, c: '#fff' }); if (etq[i]) g += TX(cx, cy - 36, etq[i], { s: 28, c: NO[etq[i]] }); });
+      return g;
+    },
+  };
+  // hoja 2 · las figuras: el pulso y la negra «tan»
+  R.figuras = {
+    titulo: 'Hoja 2 · el pulso y la negra', pie: 'Traza la negra grande y las cuatro del pentagrama. Cada una dice «tan».',
+    svg(op) {
+      const p = op && op.papel; let g = '';
+      // el pulso: un corazón que late y cuatro latidos
+      g += corazon(76, 78, 1.25, '#e86a6a') + TX(212, 56, 'el pulso', { s: 40, fam: SER, i: 1, c: SELLO, a: 'start' });
+      for (let i = 0; i < 4; i++) { const cx = 222 + i * 108; g += '<circle cx="' + cx + '" cy="112" r="28" fill="' + (p ? 'none' : '#f5c9b8') + '" stroke="' + SELLO + '" stroke-width="3.4"' + (p ? ' stroke-dasharray="7 5"' : '') + '/>' + TX(cx, 123, i + 1, { s: 30, c: SELLO }); }
+      g += '<path d="M24 196H576" stroke="' + ORO + '" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>';
+      // la negra grande
+      g += negra(124, 364, 92, { punteado: p, relleno: p ? 'none' : TINTA, tallo: 150 });
+      g += TX(300, 296, 'negra', { s: 74, fam: SER, i: 1, c: AZUL, a: 'start' }) + TX(300, 358, 'dice «tan»', { s: 44, c: '#7a4a0e', a: 'start' });
+      g += '<path d="M24 422H576" stroke="' + ORO + '" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>';
+      // cuatro negras en un pentagrama sencillo
+      const P = pauta(30, 494, 540, 22), x = [190, 295, 400, 505]; g += P.svg; x.forEach(xx => { g += linea(xx, P.y(0), 22) + negra(xx, P.y(0), 22, { punteado: p, relleno: p ? 'none' : TINTA }); });
+      x.forEach(xx => { g += TX(xx, 634, 'tan', { s: 30, c: AZUL }); });
+      return g;
+    },
+  };
+  // hoja 3 · el teclado con DO RE MI y la frase MI MI RE RE DO
+  R.teclado = {
+    titulo: 'Hoja 3 · DO RE MI', pie: 'Pinta DO, RE y MI del color de la nota. Abajo, la frase de Mozart: MI MI RE RE DO.',
+    svg(op) {
+      const p = op && op.papel, ll = !p; let g = '';
+      g += teclado(20, 20, 560, 250, 8, { papel: p, marcas: { 0: { c: NC.DO, t: 'DO', lleno: ll }, 1: { c: NC.RE, t: 'RE', lleno: ll }, 2: { c: NC.MI, t: 'MI', lleno: ll } }, todas: true });
+      g += '<path d="M24 322H576" stroke="' + ORO + '" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>' + TX(300, 362, 'la frase de Mozart', { s: 36, fam: SER, i: 1, c: '#7a4a0e' });
+      const P = pauta(30, 398, 540, 24), notas = [['MI', 2], ['MI', 2], ['RE', 1], ['RE', 1], ['DO', 0]], x = [190, 270, 350, 430, 510]; g += P.svg;
+      notas.forEach(([n, idx], i) => { if (idx === 0) g += linea(x[i], P.y(0), 24); g += negra(x[i], P.y(idx), 24, { punteado: p, relleno: p ? 'none' : TINTA }) + TX(x[i], 556, n, { s: 34, c: NO[n] }); });
+      g += TX(300, 612, 'tan · tan · tan · tan · tan', { s: 24, c: '#8a6a40', w: 600 });
+      return g;
+    },
+  };
+  // ---------- Preludio (David) ----------
+  R.estrellas = {
+    titulo: 'La hoja de David · una estrella en cada DO', pie: 'Pega o dibuja una estrella en cada DO, junto a las dos negras.',
+    svg(op) {
+      const p = op && op.papel; let g = '';
+      g += teclado(20, 50, 560, 330, 8, { papel: p, estrellas: [0, 7], dosNegras: true });
+      g += TX(300, 450, 'DO vive a la izquierda de las dos negras', { s: 28, c: AZUL });
+      g += '<g transform="translate(300 540)">' + estrella(0, 0, 60, { relleno: p ? 'none' : '#e8b93c', punteado: p }) + '</g>' + TX(300, 636, p ? 'tu estrella' : 'la estrella del DO', { s: 26, c: '#8a6a40', w: 600 });
+      return g;
+    },
+  };
+  R['do-re'] = {
+    titulo: 'La hoja de David · DO y RE', pie: 'DO está a la izquierda de las dos negras. RE, en medio de ellas.',
+    svg(op) {
+      const p = op && op.papel, ll = !p; let g = '';
+      g += teclado(60, 40, 480, 300, 3, { papel: p, dosNegras: true, marcas: { 0: { c: NC.DO, t: 'DO', lleno: ll }, 1: { c: NC.RE, t: 'RE', lleno: ll } } });
+      g += estrella(60 + 80, 40 + 300 - 140, 30, { relleno: p ? 'none' : '#e8b93c', punteado: p });
+      g += TX(300, 396, 'las dos negras', { s: 30, c: '#7a4a0e', i: 1, fam: SER });
+      const P = pauta(30, 470, 540, 22), x = [240, 360]; g += P.svg; g += linea(x[0], P.y(0), 22) + negra(x[0], P.y(0), 22, { punteado: p, relleno: p ? 'none' : TINTA }) + negra(x[1], P.y(1), 22, { punteado: p, relleno: p ? 'none' : TINTA });
+      g += TX(x[0], 630, 'DO', { s: 34, c: NO.DO }) + TX(x[1], 622, 'RE', { s: 34, c: NO.RE });
+      return g;
+    },
+  };
+  R.palmas = {
+    titulo: 'La hoja de David · las palmas con Tic', pie: 'Una palma por cada tan. Pinta una palma cada vez que Tic haga tic.',
+    svg(op) {
+      const p = op && op.papel; let g = '';
+      g += corazon(70, 70, 1.1, '#e86a6a') + TX(190, 84, 'tic · tic · tic · tic', { s: 38, fam: SER, i: 1, c: SELLO, a: 'start' });
+      for (let f = 0; f < 2; f++) for (let i = 0; i < 4; i++) { const cx = 90 + i * 140, cy = 250 + f * 170; g += '<circle cx="' + cx + '" cy="' + cy + '" r="56" fill="' + (p ? 'none' : (f ? '#f5e1a0' : '#f5c9b8')) + '" stroke="' + TINTA + '" stroke-width="3.4"' + (p ? ' stroke-dasharray="8 6"' : '') + '/>' + TX(cx, cy + 12, i + 1, { s: 38, c: f ? '#7a4a0e' : SELLO }); }
+      g += TX(300, 596, 'palma · palma · palma · palma', { s: 26, c: '#8a6a40', w: 600 });
+      return g;
+    },
+  };
+  const orden = { l1: ['mano', 'figuras', 'teclado'], preludio: ['estrellas', 'do-re', 'palmas'] };
+  return {
+    NC, NO, R, orden,
+    titulo: id => R[id].titulo, pie: id => R[id].pie,
+    // el dibujo de la hoja (600 × 640)
+    svg(id, op) { const s = R[id].svg(op || {}); return s.charAt(0) === '<' && s.indexOf('<div') === 0 ? s : '<svg viewBox="0 0 600 640" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:100%">' + s + '</svg>'; },
+  };
+})();
+
 /* ---- nucleo.js ---- */
 'use strict';
 // =====================================================================
@@ -1517,14 +1736,38 @@ const G = {
   k: 'mi-piano-clase-v1',
   d: null,
   vacio() { return { calib: { lo: 21, hi: 108 }, ninos: { sarah: G.nino(), david: G.nino() }, ajustes: { teclado: false }, pasadas: 0 }; },
-  nino() { return { hechas: [], ultima: null, reg: {}, parcial: null, conoce: { cuaderno: false, tic: false, mozart: false }, grab: null, fecha_inicio: null }; },
-  cargar() { try { G.d = JSON.parse(localStorage.getItem(G.k)) || G.vacio(); } catch (e) { G.d = G.vacio(); } G.d.ninos = G.d.ninos || {}; ['sarah', 'david'].forEach(n => { G.d.ninos[n] = Object.assign(G.nino(), G.d.ninos[n] || {}); }); },
-  guardar() { try { localStorage.setItem(G.k, JSON.stringify(G.d)); } catch (e) { } },
+  nino() { return { hechas: [], ultima: null, reg: {}, parcial: null, conoce: { cuaderno: false, tic: false, mozart: false }, grab: null, fecha_inicio: null, sesiones: [] }; },
+  cargar() { try { G.d = JSON.parse(localStorage.getItem(G.k)) || G.vacio(); } catch (e) { G.d = G.vacio(); } G.d.ninos = G.d.ninos || {}; ['sarah', 'david'].forEach(n => { G.d.ninos[n] = Object.assign(G.nino(), G.d.ninos[n] || {}); if (!Array.isArray(G.d.ninos[n].sesiones)) G.d.ninos[n].sesiones = []; }); if (Q.get('demo') === '1') G.demo = true; },
+  guardar() { if (G.demo) return; try { localStorage.setItem(G.k, JSON.stringify(G.d)); } catch (e) { } }, // con ?demo=1 nada se guarda: el historial de muestra vive solo en memoria
   borrar() { try { localStorage.removeItem(G.k); } catch (e) { } G.d = G.vacio(); },
 };
 const Dia = { fijo: null, hoy() { if (Dia.fijo) return Dia.fijo; const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); },
   ms() { return Dia.fijo ? new Date(Dia.fijo + 'T09:00:00').getTime() + T.vt * 1000 : Date.now(); } };
 G.cargar(); Dia.fijo = G.d.diaFijo || null;
+// ---------- historial de sesiones (para las gráficas del panel de papá): G.d.ninos[n].sesiones, máx. 120 ----------
+const Hist = {
+  MAX: 120,
+  // al terminar una lección (completa o «terminar por hoy»): fecha, minutos, lección, ejercicios [{tag, ok, total}], aporreos, ayudas, pausas
+  registrar(n, tipo, reg, fin) {
+    const k = G.d.ninos[n]; if (!k) return; const c = C.cnt || {};
+    const s = { fecha: reg.fecha, min: +(Math.max(0, T.vt - reg.t0) / 60).toFixed(1), leccion: tipo, fin: fin === 'completa' ? 'completa' : 'terminada',
+      ejercicios: (reg.medido || []).map(m => ({ tag: m.tag, ok: m.aciertos || 0, total: m.total || 0 })), aporreos: c.aporreos || 0, ayudas: { demos: c.demos || 0, tic: c.tic || 0 }, pausas: (reg.pausas || []).length };
+    k.sesiones.push(s); if (k.sesiones.length > Hist.MAX) k.sesiones.splice(0, k.sesiones.length - Hist.MAX); G.guardar(); lg('historial', { n, tipo, min: s.min }); return s;
+  },
+  // ?demo=1: 14 días ficticios, solo en memoria (G.demo impide guardarlos)
+  sembrar() {
+    const hoy = new Date(Dia.hoy() + 'T12:00:00'), dia = i => { const d = new Date(hoy); d.setDate(d.getDate() - i); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+    const ej = (bien) => [['reto DO×4 a tempo', 4], ['DO×4 a tu ritmo', 4], ['DO RE MI espera', 3], ['DO RE MI RE DO a tu ritmo', 5], ['r3 MI suave', 4], ['r5 MI MI RE RE (Mozart)', 4]].map(([tag, total], i) => ({ tag, total, ok: bien[i] == null ? total : bien[i] }));
+    const plan = { sarah: { dias: [13, 12, 10, 9, 8, 6, 5, 3, 2, 1, 0], min: [9, 11, 8, 12, 14, 10, 13, 15, 12, 16, 14] }, david: { dias: [13, 11, 9, 8, 6, 5, 4, 2, 1, 0], min: [6, 8, 9, 7, 10, 12, 9, 11, 13, 10] } };
+    ['sarah', 'david'].forEach(n => {
+      const k = G.d.ninos[n], P = plan[n]; k.sesiones = P.dias.map((d, i) => ({ fecha: dia(d), min: P.min[i], leccion: n === 'david' && i < 5 ? 'preludio' : 'l1', fin: 'completa', ejercicios: ej([null, null, 3 - (i % 3 === 0 ? 1 : 0), i % 2 ? 4 : 5, i % 4 === 1 ? 2 : null, i % 3 === 2 ? 3 : null]), aporreos: i % 4 === 1 ? 2 : i % 5 === 0 ? 1 : 0, ayudas: { demos: i % 3 === 0 ? 1 : 0, tic: i % 5 === 2 ? 1 : 0 }, pausas: i % 6 === 3 ? 1 : 0 }));
+      k.hechas = [n === 'david' ? { id: 'preludio', fecha: dia(P.dias[0]) } : { id: 'l1', fecha: dia(P.dias[0]) }]; if (n === 'david') k.hechas.push({ id: 'l1', fecha: dia(P.dias[5]) }); k.ultima = dia(0);
+      k.reg = { l1: { tipo: 'l1', fecha: dia(0), dur: P.min[P.min.length - 1] * 60, medido: [], pausas: [], aporreos: [], cnt: {} } };
+      if (n === 'david') k.grab = [[72, 0, 70], [74, .6, 72], [76, 1.2, 68], [74, 1.8, 70], [72, 2.4, 66]];
+    }); lg('demo', {});
+  },
+};
+if (G.demo) Hist.sembrar();
 
 // ---------- piano de Mozart y sonidos de la tablet ----------
 const A = {
@@ -1533,6 +1776,7 @@ const A = {
     if (A.listo) { try { KitSonido.reanudar(); } catch (e) { } return; }
     try { KitSonido.iniciar({ perfil: 'tablet' }); A.listo = true; } catch (e) { A.listo = false; console.warn('sonido', e); return; }
     try { KitSonido.nivel('voz', 0); } catch (e) { }
+    Sfx.precargar();
     const s = document.createElement('script'); s.src = '../piano-datos.js'; s.async = true;
     s.onload = () => { if (window.PIANO_SALAMANDER && window.PIANO_SALAMANDER.datos) A.salamander(window.PIANO_SALAMANDER).catch(() => A.hornear()); else A.hornear(); };
     s.onerror = () => A.hornear(); document.head.appendChild(s);
@@ -1553,26 +1797,98 @@ const A = {
   },
   // reloj de audio ↔ virtual
   deVirtual(vt) { return KitSonido.ahora() + Math.max(0, (vt - T.vt)) / T.vel; },
-  silencio() { try { if (A.listo) KitSonido.piano.silencio(); } catch (e) { } },
+  silencio() { try { if (A.listo) KitSonido.piano.silencio(); } catch (e) { } try { Salida.silencio(); } catch (e) { } },
   lat(fuente) { return fuente === 'simulado' ? 0 : (A.listo ? Math.min(.15, KitSonido.latenciaSalida()) : .03) + .01; },
   // piano (Mozart/tablet). at = instante de audio; dur en segundos reales
-  piano(n, v = 80, at, dur = .9) { if (!A.listo) return; try { const K = KitSonido; at = Math.max(at || 0, K.ahora()); if (K.piano.notasZona.length) K.instrumentos.piano(K.bus('piano'), n, at, dur, v / 127); else K.instrumentos.ep(K.bus('piano'), n, at, dur, v / 127 * .8); } catch (e) { } },
+  // Toda la música del adulto (Mozart, demostraciones, la Invención) pasa por aquí: según «Sonido del piano» suena en la tablet (Salamander)
+  // o se manda por MIDI de salida al piano del niño. op.local = siempre en la tablet (teclado del computador, pantalla, pruebas).
+  piano(n, v = 80, at, dur = .9, op) { if (Mus.aMidi(op)) { Salida.nota(n, v, at, dur); return; } A.pianoApp(n, v, at, dur); },
+  pianoApp(n, v = 80, at, dur = .9) { if (!A.listo) return; try { const K = KitSonido; at = Math.max(at || 0, K.ahora()); if (K.piano.notasZona.length) K.instrumentos.piano(K.bus('piano'), n, at, dur, v / 127); else K.instrumentos.ep(K.bus('piano'), n, at, dur, v / 127 * .8); } catch (e) { } },
+  // lo que toca el niño en su piano MIDI, cuando se elige «Piano de la app»: suena en la tablet mientras la tecla está abajo
+  ninoOn(n, v) { if (!A.listo) return; try { const K = KitSonido, bus = K.bus('piano'); A.vivas = A.vivas || {}; const t = K.ahora(); A.vivas[n] = K.piano.notasZona.length ? K.instrumentos.piano(bus, n, t, null, (v || 90) / 127) : K.instrumentos.ep(bus, n, t, 1.2, (v || 90) / 127 * .8); } catch (e) { } },
+  ninoOff(n) { try { if (A.vivas && A.vivas[n] && A.listo) { KitSonido.piano.soltar(n); } if (A.vivas) delete A.vivas[n]; } catch (e) { } },
   suave(n, at) { A.piano(n, 34, at, .7); },
   // el clave de Bach (cuerda pulsada)
-  clave(n, at, dur = .5, v = .8) { if (!A.listo) return; try { const K = KitSonido; K.instrumentos.arpa(K.bus('efectos'), n, Math.max(at || 0, K.ahora()), dur, v); } catch (e) { } },
+  clave(n, at, dur = .5, v = .8) { if (Mus.aMidi()) { Salida.nota(n, Math.round(v * 110), at, Math.max(.25, dur)); return; } if (!A.listo) return; try { const K = KitSonido; K.instrumentos.arpa(K.bus('efectos'), n, Math.max(at || 0, K.ahora()), dur, v); } catch (e) { } },
   tic(uno, at) { if (!A.listo) return; try { const K = KitSonido, t = Math.max(at || 0, K.ahora()); K.percusion.palitos(K.bus('efectos'), t, uno ? .75 : .5); if (uno) K.instrumentos.celesta(K.bus('efectos'), 91, t, .5, .3); } catch (e) { } },
   // la cuenta de Tic: pitido que sube en el uno
   cuenta(k, at) { if (!A.listo) return; try { const K = KitSonido; K.instrumentos.flauta(K.bus('efectos'), k === 1 ? 91 : 86, Math.max(at || 0, K.ahora()), .1, .35); } catch (e) { } },
   pito(notas, at) { if (!A.listo) return; try { const K = KitSonido; let t = Math.max(at || 0, K.ahora()); notas.forEach((n, i) => { K.instrumentos.flauta(K.bus('efectos'), n, t + i * .13, .11, .45); K.instrumentos.celesta(K.bus('efectos'), n, t + i * .13, .2, .2); }); } catch (e) { } },
-  hola() { A.pito([84, 88, 91]); }, feliz() { A.pito([88, 91, 96, 100]); },
+  hola() { Sfx.suena('campanita-tic', () => A.pito([84, 88, 91])); }, feliz() { A.pito([88, 91, 96, 100]); },
   palma(at, v = .7) { if (!A.listo) return; try { const K = KitSonido, t = Math.max(at || 0, K.ahora()); K.percusion.rim(K.bus('efectos'), t, v); K.percusion.shaker(K.bus('efectos'), t + .01, v * .6); } catch (e) { } },
-  aplauso() { if (!A.listo) return; try { const K = KitSonido, t0 = K.ahora() + .05; for (let i = 0; i < 36; i++) { const t = t0 + Math.random() * 2.4; K.percusion.rim(K.bus('efectos'), t, .18 + Math.random() * .2); K.percusion.shaker(K.bus('efectos'), t + .01, .25); } } catch (e) { } },
-  glissando() { if (!A.listo) return; try { const K = KitSonido, t = K.ahora() + .03; for (let i = 0; i < 14; i++) K.instrumentos.arpa(K.bus('efectos'), 60 + [0, 2, 4, 5, 7, 9, 11][i % 7] + 12 * Math.floor(i / 7), t + i * .055, .9, .7 - i * .02); K.instrumentos.celesta(K.bus('efectos'), 96, t + .8, 1, .3); } catch (e) { } },
-  pluma() { if (!A.listo) return; try { const K = KitSonido, ac = K.contexto(), t = K.ahora() + .01, n = Math.floor(ac.sampleRate * .9), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); let y = 0; for (let i = 0; i < n; i++) { y = y * .6 + (Math.random() * 2 - 1) * .4; d[i] = y * (.5 + .5 * Math.sin(i / 900)) * Math.min(1, i / 800) * Math.min(1, (n - i) / 3000); } const s = ac.createBufferSource(); s.buffer = b; const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 3200; f.Q.value = .5; const g = ac.createGain(); g.gain.value = .12; s.connect(f); f.connect(g); g.connect(K.bus('efectos').entrada); s.start(t); } catch (e) { } },
-  sello() { if (!A.listo) return; try { const K = KitSonido, t = K.ahora() + .01; K.percusion.timbal(K.bus('efectos'), t, .6, 40); } catch (e) { } },
-  pagina() { A.pluma(); },
+  aplauso() { Sfx.suena('aplauso-sala', () => A.aplausoSint()); },
+  aplausoSint() { if (!A.listo) return; try { const K = KitSonido, t0 = K.ahora() + .05; for (let i = 0; i < 36; i++) { const t = t0 + Math.random() * 2.4; K.percusion.rim(K.bus('efectos'), t, .18 + Math.random() * .2); K.percusion.shaker(K.bus('efectos'), t + .01, .25); } } catch (e) { } },
+  // cambio de sección (al tocar DO en la portada): archivo de ElevenLabs si existe; si no, un glissando en el piano Salamander con pedal (nunca el arpa sintética)
+  glissando() { Sfx.suena('arpa-seccion', () => A.glissandoPiano()); },
+  glissandoPiano() { if (!A.listo) return; try { const K = KitSonido, t = K.ahora() + .04, esc = [0, 2, 4, 5, 7, 9, 11], N = 19; try { K.piano.pedal(true); } catch (e) { } for (let i = 0; i < N; i++) { const n = 60 + esc[i % 7] + 12 * Math.floor(i / 7); A.pianoApp(n, 30 + Math.round(i * .9) + (i === N - 1 ? 8 : 0), t + i * .072, 2.2); } setTimeout(() => { try { K.piano.pedal(false); } catch (e) { } }, 3600); } catch (e) { } },
+  pluma() { Sfx.suena('pluma', () => A.plumaSint()); },
+  plumaSint() { if (!A.listo) return; try { const K = KitSonido, ac = K.contexto(), t = K.ahora() + .01, n = Math.floor(ac.sampleRate * .9), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); let y = 0; for (let i = 0; i < n; i++) { y = y * .6 + (Math.random() * 2 - 1) * .4; d[i] = y * (.5 + .5 * Math.sin(i / 900)) * Math.min(1, i / 800) * Math.min(1, (n - i) / 3000); } const s = ac.createBufferSource(); s.buffer = b; const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 3200; f.Q.value = .5; const g = ac.createGain(); g.gain.value = .12; s.connect(f); f.connect(g); g.connect(K.bus('efectos').entrada); s.start(t); } catch (e) { } },
+  // sello de lacre sobre papel grueso: archivo si existe; si no, un golpe sordo de baja frecuencia (ruido filtrado), nada de tono
+  sello() { Sfx.suena('sello', () => A.selloSint()); },
+  // sello de la página del día (cuaderno) y arpas de sección/cierre: solo suenan si existe el archivo real (sin respaldo sintético que suene a MIDI)
+  selloPagina() { Sfx.suena('sello-pagina', () => A.selloSint()); },
+  seccion() { Sfx.juega('arpa-seccion', .7); },
+  selloSint() { if (!A.listo) return; try { const K = KitSonido, ac = K.contexto(), t = K.ahora() + .01, sr = ac.sampleRate, n = Math.floor(sr * .42), b = ac.createBuffer(1, n, sr), d = b.getChannelData(0); let y = 0; for (let i = 0; i < n; i++) { y = y * .93 + (Math.random() * 2 - 1) * .07; d[i] = y * 9 * Math.exp(-i / sr * 17) * Math.min(1, i / 40); } const s = ac.createBufferSource(); s.buffer = b; const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 190; f.Q.value = .9; const g = ac.createGain(); g.gain.value = 1.15; s.connect(f); f.connect(g); g.connect(K.bus('efectos').entrada); s.start(t);
+    const m = Math.floor(sr * .05), b2 = ac.createBuffer(1, m, sr), d2 = b2.getChannelData(0); for (let i = 0; i < m; i++) d2[i] = (Math.random() * 2 - 1) * Math.exp(-i / sr * 90); const s2 = ac.createBufferSource(); s2.buffer = b2; const f2 = ac.createBiquadFilter(); f2.type = 'bandpass'; f2.frequency.value = 1500; f2.Q.value = .6; const g2 = ac.createGain(); g2.gain.value = .08; s2.connect(f2); f2.connect(g2); g2.connect(K.bus('efectos').entrada); s2.start(t + .004); } catch (e) { } },
+  velaSoplo() { Sfx.suena('vela-soplo', () => A.velaSint()); },
+  velaSint() { if (!A.listo) return; try { const K = KitSonido, ac = K.contexto(), t = K.ahora() + .01, sr = ac.sampleRate, n = Math.floor(sr * .9), b = ac.createBuffer(1, n, sr), d = b.getChannelData(0); let y = 0; for (let i = 0; i < n; i++) { const x = i / n; y = y * .5 + (Math.random() * 2 - 1) * .5; d[i] = y * Math.sin(Math.PI * Math.pow(x, .6)) * .9; } const s = ac.createBufferSource(); s.buffer = b; const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = .7; f.frequency.setValueAtTime(1500, t); f.frequency.exponentialRampToValueAtTime(450, t + .9); const g = ac.createGain(); g.gain.value = .22; s.connect(f); f.connect(g); g.connect(K.bus('efectos').entrada); s.start(t); } catch (e) { } },
+  pagina() { Sfx.suena('pagina', () => A.paginaSint()); },
+  paginaSint() { if (!A.listo) return; try { const K = KitSonido, ac = K.contexto(), t = K.ahora() + .01, sr = ac.sampleRate, n = Math.floor(sr * .5), b = ac.createBuffer(1, n, sr), d = b.getChannelData(0); let y = 0; for (let i = 0; i < n; i++) { const x = i / n; y = y * .55 + (Math.random() * 2 - 1) * .45; d[i] = y * Math.pow(Math.sin(Math.PI * Math.pow(x, .5)), 2) * (.6 + .4 * Math.sin(i / 380)); } const s = ac.createBufferSource(); s.buffer = b; const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2600; f.Q.value = .45; const g = ac.createGain(); g.gain.value = .14; s.connect(f); f.connect(g); g.connect(K.bus('efectos').entrada); s.start(t); } catch (e) { } },
   suspender() { try { if (A.listo) KitSonido.contexto().suspend(); } catch (e) { } },
   reanudar() { try { if (A.listo) KitSonido.contexto().resume(); } catch (e) { } },
+};
+
+// ---------- salida MIDI: la música de la app suena en el piano del niño ----------
+// Web MIDI entrega entradas y salidas en el mismo MIDIAccess (requestMIDIAccess pide ambos permisos); aquí se piden las salidas.
+const Salida = {
+  acc: null, out: null, nombre: '', lista: [], pedido: null, estado: 'sin-pedir', sonando: {}, log: [], enviados: 0,
+  iniciar() {
+    if (Salida.pedido) return Salida.pedido;
+    if (!navigator.requestMIDIAccess) { Salida.estado = 'sin-soporte'; return (Salida.pedido = Promise.resolve()); }
+    Salida.pedido = navigator.requestMIDIAccess({ sysex: false }).then(acc => { Salida.acc = acc; Salida.estado = 'listo'; const f = () => Salida.buscar(); if (acc.addEventListener) acc.addEventListener('statechange', f); else acc.onstatechange = f; Salida.buscar(); }).catch(() => { Salida.estado = 'sin-permiso'; });
+    return Salida.pedido;
+  },
+  // la salida del mismo piano que toca el niño (mismo nombre que la entrada); si no, la primera que no sea «Midi Through»
+  buscar() {
+    const ls = []; if (Salida.acc) Salida.acc.outputs.forEach(o => { if (o.state !== 'disconnected') ls.push(o); });
+    const reales = ls.filter(o => !/through|thru/i.test(o.name || '')), ent = (window.Entrada && Entrada.dispositivos || []).map(String);
+    const igual = reales.find(o => ent.some(n => n && o.name && (o.name.includes(n) || n.includes(o.name))));
+    const antes = Salida.out; Salida.out = igual || reales[0] || null; Salida.nombre = Salida.out ? (Salida.out.name || 'Piano MIDI') : ''; Salida.lista = reales.map(o => o.name || 'MIDI');
+    if (antes !== Salida.out && C.pantalla === 'panel') { try { Panel.dibujar(); } catch (e) { } }
+    lg('midi-salidas', { n: Salida.lista.length, usa: Salida.nombre });
+  },
+  hay() { return !!Salida.out; },
+  // instante de audio (reloj de AudioContext) → reloj de performance.now() para send(msg, timestamp); la latencia de salida de la tablet alinea el piano con Tic y las voces
+  ts(at) { const K = window.KitSonido; let ah = 0; try { ah = K.ahora(); } catch (e) { } let lat = 0; try { lat = A.listo ? Math.min(.15, K.latenciaSalida()) : 0; } catch (e) { } return performance.now() + Math.max(0, (at || 0) - ah) * 1000 + lat * 1000; },
+  nota(n, v, at, dur) {
+    if (!Salida.out || n < 0 || n > 127) return; n = Math.round(n); const vel = Math.max(1, Math.min(127, Math.round(v == null ? 80 : v))), ts = Salida.ts(at), tOff = ts + Math.max(.05, dur == null ? .5 : dur) * 1000;
+    try {
+      if (Salida.sonando[n] != null && Salida.sonando[n] > ts) Salida.out.send([0x80, n, 0], Math.max(performance.now(), ts - 2)); // la misma tecla otra vez: se suelta antes
+      Salida.out.send([0x90, n, vel], ts); Salida.out.send([0x80, n, 0], tOff); Salida.sonando[n] = tOff; Salida.enviados++;
+      Salida.log.push({ n, vel, on: ts, off: tOff, at: at || 0 }); if (Salida.log.length > 600) Salida.log.splice(0, 200);
+    } catch (e) { }
+  },
+  silencio() { if (!Salida.out) return; try { if (Salida.out.clear) Salida.out.clear(); } catch (e) { } try { const t = performance.now(); Object.keys(Salida.sonando).forEach(n => Salida.out.send([0x80, +n, 0], t)); Salida.sonando = {}; Salida.out.send([0xb0, 123, 0], t); Salida.out.send([0xb0, 64, 0], t); } catch (e) { } },
+};
+// «Sonido del piano»: 'app' (Salamander en la tablet) o 'mio' (el piano que tocamos, por MIDI de salida). Sin ajuste: «Mi piano» si hay salida MIDI; si no, Salamander.
+const Mus = {
+  ajuste() { return (G.d.ajustes && G.d.ajustes.piano) || 'auto'; },
+  modo() { const a = Mus.ajuste(); if (a === 'app') return 'app'; return Salida.hay() ? 'mio' : 'app'; },
+  cayo() { return Mus.ajuste() === 'mio' && !Salida.hay(); }, // pidió su piano y no hay salida MIDI: suena el Salamander
+  aMidi(op) { return !(op && op.local) && Mus.modo() === 'mio'; },
+  poner(a) { G.d.ajustes = G.d.ajustes || {}; G.d.ajustes.piano = a; G.guardar(); lg('piano-ajuste', { a, modo: Mus.modo() }); },
+  info() { return { ajuste: Mus.ajuste(), modo: Mus.modo(), salida: Salida.nombre || null, salidas: Salida.lista.slice(), cayo: Mus.cayo(), enviados: Salida.enviados }; },
+};
+// ---------- efectos de sonido opcionales: web/clase/sfx/<id>.mp3 (de ElevenLabs). Si el archivo existe se usa; si no, el respaldo ----------
+const Sfx = {
+  buf: {}, pidio: {},
+  precargar() {
+    if (!A.listo) return; const K = KitSonido;
+    (window.SFX_LISTA || []).forEach(id => { if (Sfx.pidio[id]) return; Sfx.pidio[id] = 1; try { fetch('sfx/' + id + '.mp3').then(r => r.ok ? r.arrayBuffer() : null).then(b => b && new Promise((res, rej) => { const p = K.contexto().decodeAudioData(b, res, rej); if (p && p.then) p.then(res, rej); })).then(buf => { if (buf) Sfx.buf[id] = buf; }).catch(() => { }); } catch (e) { } });
+  },
+  hay(id) { return !!Sfx.buf[id]; },
+  juega(id, vol) { if (!Sfx.buf[id] || !A.listo) return false; try { const K = KitSonido, ac = K.contexto(), s = ac.createBufferSource(), g = ac.createGain(); s.buffer = Sfx.buf[id]; g.gain.value = vol == null ? .9 : vol; s.connect(g); g.connect(K.bus('efectos').entrada); s.start(K.ahora() + .01); lg('sfx', { id }); return true; } catch (e) { return false; } },
+  suena(id, respaldo) { if (!Sfx.juega(id)) { lg('sfx-respaldo', { id }); try { respaldo && respaldo(); } catch (e) { } } },
 };
 
 // ---------- voces: Bach (audio real), Mozart y Tic (texto en pantalla) ----------
@@ -1586,11 +1902,11 @@ const Voz = {
     const dur = T.vel > 1 ? Math.min(real, .3 * T.vel) : real;
     lg('frase', { id, quien });
     C.frases = C.frases || []; C.frases.push(id);
-    if (quien === 'bach') { V.habla(true); try { Portada.duck(true); } catch (e) { } } else V.cartela(quien, texto);
+    if (quien === 'bach') { V.habla(true); try { Portada.duck(true); } catch (e) { } } else { V.cartela(quien, texto); Pers.texto(quien, texto, dur); } // Mozart y Tic (sin voz): la boca sigue las sílabas del texto
     if (Q.get('subtitulos') === '1' && quien === 'bach') V.subtitulo(texto);
     let a = null;
     if (quien === 'bach' && Voz.dur[id] && !(window.__sinVoz)) {
-      try { a = new Audio('voces/' + id + '.ogg'); a.volume = 1; Voz.audios.add(a); a.play().catch(() => { }); if (T.vel > 1) T.en(.3 * T.vel, () => { try { a.pause(); } catch (e) { } }); } catch (e) { }
+      try { a = new Audio('voces/' + id + '.ogg'); a.volume = 1; Voz.audios.add(a); Pers.voz('bach', a, texto, dur); a.play().catch(() => { }); if (T.vel > 1) T.en(.3 * T.vel, () => { try { a.pause(); } catch (e) { } }); } catch (e) { }
     }
     Voz.actual = { a, id };
     return M.espera((fin, p) => {
@@ -1645,16 +1961,18 @@ const Ctl = {
 C.cnt = {};
 const Grab = { activa: false, notas: [], t0: 0, inicio() { Grab.activa = true; Grab.notas = []; Grab.t0 = T.vt; }, fin() { Grab.activa = false; return Grab.notas.slice(); } };
 function alNota(ev) {
-  if (!ev.on) { if (ev.fuente !== 'midi') A.listo && 0; return; }
   const sim = Entrada.ultimoDispositivo === 'simulado' && ev.fuente === 'midi';
   const fuente = sim ? 'simulado' : ev.fuente;
+  if (!ev.on) { if ((fuente === 'midi' || fuente === 'simulado') && Mus.modo() === 'app') A.ninoOff(ev.nota); return; }
   if (fuente !== 'midi' && fuente !== 'simulado') C.arr.teclado = true;
   if (!C.gestoAudio) { A.iniciar(); }
   const n = ev.nota, t = T.vt - A.lat(fuente) * T.vel;
   const e = { n, fuerza: ev.fuerza, t, fuente, tv: T.vt };
   C.cnt.notas = (C.cnt.notas || 0) + 1;
-  // lo que toca el niño suena en SU piano; solo el teclado del computador o el de pantalla suenan en la tablet
-  if (fuente === 'teclado' || fuente === 'pantalla') A.piano(n, ev.fuerza || 90, 0, 1);
+  // lo que toca el niño suena en SU piano; solo el teclado del computador o el de pantalla suenan en la tablet,
+  // y con «Piano de la app (Salamander)» también suena en la tablet lo que toca en su piano MIDI
+  if (fuente === 'teclado' || fuente === 'pantalla') A.piano(n, ev.fuerza || 90, 0, 1, { local: true });
+  else if (Mus.modo() === 'app') A.ninoOn(n, ev.fuerza || 90);
   V.kb && V.kb.tocar(n);
   if (Grab.activa) Grab.notas.push([n, +(T.vt - Grab.t0).toFixed(3), ev.fuerza]);
   // pausa: solo las teclas de control (y solo para reanudar)
@@ -1676,7 +1994,7 @@ addEventListener('keydown', e => {
   Entrada._nota(aguda ? G.d.calib.hi : G.d.calib.lo, 90, true, performance.now(), 'teclado');
 }, true);
 // pantalla: «Toca la pantalla una vez para encender el sonido»
-function primerGesto() { C.gestoAudio = true; A.iniciar(); try { Entrada.iniciarMidi && Entrada.estado === 'sin-midi' && Entrada.iniciarMidi(); } catch (e) { } const t = $('#toque-sonido'); if (t) t.style.display = 'none'; }
+function primerGesto() { C.gestoAudio = true; A.iniciar(); try { Salida.iniciar(); } catch (e) { } try { Portada.arrancaTrasGesto(); } catch (e) { } try { Entrada.iniciarMidi && Entrada.estado === 'sin-midi' && Entrada.iniciarMidi(); } catch (e) { } const t = $('#toque-sonido'); if (t) t.style.display = 'none'; }
 ['pointerdown', 'keydown', 'touchend'].forEach(ev => addEventListener(ev, primerGesto, { capture: true, once: false }));
 
 // ---------- pausa ----------
@@ -1701,7 +2019,7 @@ async function wakeLock(si) { try { if (si && navigator.wakeLock) wl = await nav
 // =====================================================================
 //  VISTAS: fondos, personajes recortados por código, teclado espejo, palabras, cartelas, iconos
 // =====================================================================
-const ARTE = (/*@arte*/'portada-salon-hd estudio-dia sala-dia sala-tarde sala-mozart sala-velas rincon-dia pausa-cuaderno retratos-ninos ninos-venia bach-poses tic-posado aplauso logo-m-capital-1k cartela').split(' ');
+const ARTE = (/*@arte*/'portada-salon-hd estudio-dia sala-dia sala-tarde sala-velas rincon-dia pausa-cuaderno mano-nino retratos-ninos ninos-venia bach-poses tic-posado aplauso logo-m-capital-1k cartela').split(' ');
 const IMG = {};
 // rectángulos medidos sobre las láminas de 1376×768
 const REC = {
@@ -1763,14 +2081,18 @@ const SVG = {
   banco: '<svg viewBox="0 0 64 64"><rect x="8" y="30" width="48" height="12" rx="4" fill="#f3ead0" stroke="#3b2412" stroke-width="3"/><path d="M14 42v14M50 42v14" stroke="#3b2412" stroke-width="4" stroke-linecap="round"/><path d="M26 30v-6M38 30v-6" stroke="#c9971a" stroke-width="4" stroke-linecap="round"/></svg>',
   pies: '<svg viewBox="0 0 64 64"><path d="M14 44c0-10 6-22 10-22s6 10 4 22z" fill="#f3ead0" stroke="#3b2412" stroke-width="3"/><path d="M34 44c0-10 6-22 10-22s6 10 4 22z" fill="#f3ead0" stroke="#3b2412" stroke-width="3"/><path d="M8 54h48" stroke="#3b2412" stroke-width="4" stroke-linecap="round"/></svg>',
   espalda: '<svg viewBox="0 0 64 64"><path d="M32 8v48" stroke="#3b2412" stroke-width="6" stroke-linecap="round"/><path d="M22 18l10-10 10 10" fill="none" stroke="#c9971a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="14" r="0" /></svg>',
-  mano: '<svg viewBox="0 0 64 64"><path d="M12 44c0-16 10-26 22-26s20 8 20 22c0 6-4 10-10 10H22c-6 0-10-2-10-6z" fill="#f3ead0" stroke="#3b2412" stroke-width="3"/><circle cx="32" cy="30" r="9" fill="none" stroke="#c9971a" stroke-width="3" stroke-dasharray="3 3"/></svg>',
+  // icono de la postura de la mano: la mano de niño de verdad (arte/mano-nino.webp)
+  mano: '<img class="manoic" src="arte/mano-nino.webp" alt="">',
   cable: '<svg viewBox="0 0 220 90"><path d="M10 45h60" stroke="#f3ead0" stroke-width="8" stroke-linecap="round"/><rect x="70" y="30" width="34" height="30" rx="4" fill="#cfcfcf" stroke="#3b2412" stroke-width="3"/><rect x="118" y="30" width="34" height="30" rx="4" fill="#cfcfcf" stroke="#3b2412" stroke-width="3"/><path d="M152 45h58" stroke="#f3ead0" stroke-width="8" stroke-linecap="round"/><path d="M106 20l6 50" stroke="#c23030" stroke-width="5" stroke-linecap="round"/></svg>',
   negra: '<svg viewBox="0 0 30 80"><ellipse cx="11" cy="62" rx="11" ry="8" transform="rotate(-20 11 62)" fill="#3b2412"/><path d="M21 59V8" stroke="#3b2412" stroke-width="3"/></svg>',
-  // la mano dibujada con los dedos numerados (hoja 1) ; marcados = dedos resaltados
-  manoHoja(marc) { const c = ['#c23030', '#d97a1a', '#c9971a', '#4a8a3a', '#2a5ab0'], f = [[40, 150, 20, 96], [86, 96, 70, 30], [128, 80, 128, 16], [170, 96, 186, 30], [212, 150, 236, 100]];
-    let s = '<svg viewBox="0 0 260 230" width="100%" height="100%"><path d="M60 214C30 170 34 130 56 112 70 100 84 118 90 128L92 60C94 40 120 40 122 60L124 100 130 36C132 14 158 14 160 36L160 100 170 50C174 30 198 34 196 54L190 118 214 86C228 70 246 82 238 100 224 150 218 190 190 214z" fill="#f6dcb4" stroke="#3b2412" stroke-width="4" stroke-linejoin="round"/>';
-    [[56, 118], [92, 52], [140, 30], [180, 50], [226, 96]].forEach(([x, y], i) => { const on = !marc || marc.includes(i + 1); s += '<circle cx="' + x + '" cy="' + y + '" r="' + (on ? 17 : 13) + '" fill="' + (on ? c[i] : '#cdbb94') + '" stroke="#3b2412" stroke-width="3"/><text x="' + x + '" y="' + (y + 8) + '" font-family="Andika,sans-serif" font-weight="700" font-size="22" fill="#fff" text-anchor="middle">' + (i + 1) + '</text>'; });
-    return s + '</svg>'; },
+  // la mano de niño (arte/mano-nino.webp, 1024×1024) con círculos numerados 1-5 puestos por código sobre las puntas; marc = dedos resaltados en dorado (el resto, más tenues)
+  manoHoja(marc) {
+    const P = [[242, 470], [393, 230], [537, 190], [661, 240], [757, 363]]; // centros de los círculos, un poco por dentro de cada punta (px del original)
+    let s = '<div class="mano" style="position:relative;height:100%;aspect-ratio:1/1;max-width:100%;margin:0 auto"><img src="arte/mano-nino.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 64% 62% at 50% 52%,#000 66%,transparent 100%);mask-image:radial-gradient(ellipse 64% 62% at 50% 52%,#000 66%,transparent 100%)" draggable="false">';
+    P.forEach(([x, y], i) => { const on = !marc || marc.includes(i + 1);
+      s += '<div class="dedo' + (on ? ' on' : '') + '" style="position:absolute;left:' + (x / 10.24).toFixed(2) + '%;top:' + (y / 10.24).toFixed(2) + '%;width:11.5%;height:11.5%;margin:-5.75% 0 0 -5.75%;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 ' + (on ? 1 : .8) + 'em Andika,sans-serif;color:' + (on ? '#fff' : 'rgba(255,246,220,.9)') + ';container-type:size;background:' + (on ? 'radial-gradient(circle at 35% 30%,#ffe48a,#c9971a 70%)' : 'rgba(150,120,70,.45)') + ';border:3px solid ' + (on ? '#8a5a08' : 'rgba(90,60,20,.4)') + ';box-shadow:' + (on ? '0 0 0 4px rgba(255,214,90,.55),0 0 18px 6px rgba(255,200,60,.75)' : 'none') + ';opacity:' + (on ? 1 : .6) + '"><span style="font-size:60cqh;line-height:1;text-shadow:0 1px 2px rgba(80,40,0,.7)">' + (i + 1) + '</span></div>'; });
+    return s + '</div>';
+  },
 };
 
 // ---------- escena ----------
@@ -1782,6 +2104,7 @@ V.iniciar = function () {
   V.capaPj = el('div', 'cap', E); V.capaPj.style.pointerEvents = 'none';
   V.pal = el('div', '', E); V.pal.id = 'palabras';
   V.tiraE = el('div', '', E); V.tiraE.id = 'tira'; for (let i = 0; i < 7; i++) el('i', '', V.tiraE); V.tiraE.style.opacity = 0;
+  V.rutaE = el('div', '', E, '<div class="lin"></div><div class="hec"></div><div class="mojones"></div><div class="tic"></div>'); V.rutaE.id = 'ruta'; // barra sutil «dónde vamos»: un Tic diminuto avanza por una línea dorada
   V.sello = el('div', '', E, 'JSB'); V.sello.id = 'sello';
   V.btnPausa = el('div', '', E, SVG.cuaderno); V.btnPausa.id = 'btn-pausa'; V.btnPausa.style.display = 'none';
   V.tecl = el('div', '', E); V.tecl.id = 'teclado'; V.kbE = el('div', '', V.tecl); V.kbE.id = 'kb'; V.tecl.style.opacity = 0; V.tecl.style.pointerEvents = 'none';
@@ -1818,36 +2141,72 @@ V.sp = function (id, sp, x, y, w, op) {
   d.style.zIndex = op.z || 5; d.style.transform = op.tf || ''; d.classList.toggle('resp', op.resp !== false);
   return d;
 };
+// un personaje con cuadros completos en una pose, apoyado sobre el suelo en x (centro) y a «bottom» px del borde de abajo; null si no tiene hojas (se usa el recorte de siempre)
+V.persona = function (id, pose, x, alto, bottom, z) { if (!Pers.tiene(id)) return null; const P = Pers.crear(id); P.pose(pose); P.el.classList.remove('resp'); return P.colocar({ alto, x, bottom, z: z || 7 }); };
 V.ocultar = id => { const d = V.pj[id]; if (d) d.style.opacity = 0; };
 V.limpiarPj = () => { Object.keys(V.pj).forEach(k => { V.pj[k].style.opacity = 0; }); V.cartelaOculta(); V.palabras(null); V.partitura && V.partitura(null); V.hoja(null); V.chips(null); V.est.bach = null; V.est.tic = null; };
-const TAM = { g: 500, m: 360, p: 250 };
+const TAM = { g: 470, m: 430, p: 300 }; // alto de Bach (cuerpo entero): ~430 px junto a la acción
+const POSE_HOJA = { libro: 'libro', escribe: 'escribe', escribe2: 'escribe', canta: 'canta', rodillas: 'sentado' };
 V.bach = function (pose, tam, lado, op) {
   op = op || {}; if (!pose) { V.ocultar('bach'); V.est.bach = null; return; }
+  if (Pers.tiene('bach')) { // cuadros completos (hojas): sin recortes ni disolvencias
+    const P = Pers.crear('bach'), kb = V.kbVisible ? V.H - V.kbTop() - 6 : 8; V.est.bach = { pose, tam, lado, kbAntes: V.kbVisible }; // los pies quedan apoyados justo en el borde del teclado espejo
+    P.pose(POSE_HOJA[pose] || pose); P.colocar({ alto: TAM[tam || 'm'], lado, bottom: op.bottom != null ? op.bottom : kb, z: 6 }); V.bachE = P.el; return P.el;
+  }
   const sp = SP.bach[pose], h = TAM[tam || 'm'], w = h * sp.w / sp.h, kb = V.kbVisible ? 150 : 8;
   const x = lado === 'izq' ? 40 : lado === 'centro' ? (1280 - w) / 2 : 1280 - w - 36;
   V.est.bach = { pose, tam, lado, kbAntes: V.kbVisible }; const d = V.sp('bach', sp, x, 0, w, { bottom: op.bottom != null ? op.bottom : kb, resp: true, z: 6, fade: pose === 'rodillas' ? 0 : 15 });
   V.bachE = d; d.classList.toggle('habla', !!V.hablaOn); return d;
 };
-V.habla = function (si) { V.hablaOn = si; const d = V.pj.bach; if (d) d.classList.toggle('habla', !!si && d.style.opacity != 0); };
+V.habla = function (si) { V.hablaOn = si; const d = V.pj.bach; if (Pers.inst.bach) { const P = Pers.inst.bach; P.libre = !!si; if (!si) P.calla(); return; } if (d) d.classList.toggle('habla', !!si && d.style.opacity != 0); };
 V.sentarse = function (si) { if (si && V.est.bach) { V.est.bachGuard = Object.assign({}, V.est.bach); V.bach('rodillas', V.est.bach.tam, V.est.bach.lado); if (V.est.tic) V.tic('duerme'); } else if (!si && V.est.bachGuard) { const b = V.est.bachGuard; V.est.bachGuard = null; V.bach(b.pose, b.tam, b.lado); if (V.est.tic) V.tic('posado'); } };
-// Tic: cuerpo (recortado) + péndulo dibujado por código que se mueve con el pulso
+// Tic: cuerpo (cuadro completo si hay hojas; si no, el recorte) + péndulo dibujado por código que se mueve con el pulso.
+// El péndulo cuelga ENTERO y por delante de lo que tenga debajo (z 23, sobre el teclado espejo): Tic se sube lo justo para que no se meta en el teclado.
+const Z_TIC = 9, Z_PEND = 23, R_PEND = 92, BOLA = 16;
+V.kbTop = function () { return V.kbVisible ? V.H - (V.tecl.classList.contains('grande') ? 168 : 150) : V.H - 6; };
 V.tic = function (estado, x, y, esc) {
   if (!estado) { V.ocultar('tic'); V.ocultar('ticp'); V.est.tic = null; return; }
-  const st = V.est.tic || { x: x != null ? x : 560, y: y != null ? y : 300, esc: esc || .7 }; if (x != null) st.x = x; if (y != null) st.y = y; if (esc) st.esc = esc; st.estado = estado; V.est.tic = st;
-  const clave = estado === 'vuela' ? 'vuela' : estado === 'duerme' ? 'duerme' : 'cuerpo', sp = SP.tic[clave], w = sp.w * st.esc * (clave === 'vuela' ? .82 : 1);
-  V.sp('tic', sp, st.x, st.y, w, { z: 9, resp: false });
-  const d = V.pj.tic; d.dataset.estado = estado;
-  let p = V.pj.ticp; if (!p) { p = V.pj.ticp = el('div', 'sp', V.capaPj); p.style.cssText += ';width:0;height:0;filter:none;transition:opacity .7s'; p.innerHTML = '<div class="rod" style="position:absolute;left:-2px;top:0;width:5px;height:92px;background:linear-gradient(#e8b93c,#a97a14);border-radius:3px;transform-origin:50% 0"><div style="position:absolute;left:-11px;bottom:-14px;width:27px;height:27px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a0,#c9971a 60%,#7a5410)"></div></div>'; }
-  const h = d.offsetHeight || sp.h * st.esc; p.style.left = (st.x + w * .43) + 'px'; p.style.top = (st.y + (clave === 'cuerpo' || clave === 'duerme' ? h - 2 : h * .8)) + 'px'; p.style.zIndex = 8; p.style.opacity = estado === 'vuela' ? 0 : 1; V.rod = p.firstChild; V.rod.style.height = (92 * st.esc / .7) + 'px';
+  const st = V.est.tic || { x0: x != null ? x : 560, y0: y != null ? y : 300, esc: esc || .7 }; if (x != null) st.x0 = x; if (y != null) st.y0 = y; if (esc) st.esc = esc; st.estado = estado; V.est.tic = st;
+  const clave = estado === 'vuela' ? 'vuela' : estado === 'duerme' ? 'duerme' : 'cuerpo', sp = SP.tic[clave], hojas = Pers.tiene('tic'), TD = hojas && Pers.datos.tic;
+  // con hojas (cuadro completo, sin péndulo): el ancho lo da la escala y el alto sale del dibujo; sin hojas, el recorte de siempre
+  const w = hojas ? 340 * st.esc / .7 : sp.w * st.esc * (clave === 'vuela' ? .82 : 1), h = hojas ? w * TD.altoVisible / TD.anchoVisible : w * sp.h / sp.w;
+  const bajo = hojas ? h - 2 : clave === 'vuela' ? h * .8 : h - 2, R = R_PEND * st.esc / .7, total = bajo + R + BOLA;
+  st.x = st.x0; st.y = st.y0; if (clave !== 'vuela') st.y = Math.min(st.y0, Math.max(40, V.kbTop() - 8 - total)); // el péndulo termina antes del teclado
+  let d;
+  if (hojas) { const P = Pers.crear('tic'); P.pose(estado === 'vuela' ? 'vuela' : estado === 'duerme' ? 'duerme' : 'posado'); d = P.colocar({ alto: h, x: st.x + w / 2, bottom: V.H - (st.y + h), z: Z_TIC }); }
+  else d = V.sp('tic', sp, st.x, st.y, w, { z: Z_TIC, resp: false });
+  d.dataset.estado = estado;
+  let p = V.pj.ticp; if (!p) { p = V.pj.ticp = el('div', 'sp', V.capaPj); p.style.cssText += ';width:0;height:0;filter:none;transition:opacity .7s'; p.innerHTML = '<div class="rod" style="position:absolute;left:-2px;top:0;width:5px;height:' + R_PEND + 'px;background:linear-gradient(#e8b93c,#a97a14);border-radius:3px;transform-origin:50% 0"><div class="bola" style="position:absolute;left:-11px;bottom:-14px;width:27px;height:27px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a0,#c9971a 60%,#7a5410)"></div></div>'; }
+  p.style.left = (st.x + w * (hojas ? .5 : .43)) + 'px'; p.style.top = (st.y + bajo) + 'px'; p.style.zIndex = Z_PEND; p.style.opacity = estado === 'vuela' ? 0 : 1; V.rod = p.firstChild; V.rod.style.height = R + 'px';
 };
 // el péndulo sigue al pulso (tiempo virtual); sin pulso, cuelga quieto
 V.pulso = { t0: 0, b: 1, act: false };
 V.cuadro = function () {
   if (V.rod) { let a = 0; if (V.pulso.act) { a = 26 * Math.cos(Math.PI * (T.vt - V.pulso.t0) / V.pulso.b); } V.rod.style.transform = 'rotate(' + a.toFixed(1) + 'deg)'; }
   if (V.partitura && V.partIlum) V.partIlum();
+  V.rutaCuadro(); Pers.cuadro();
+};
+// ---------- barra «ruta»: progreso real de la clase (momento + fracción dentro del momento; sin números ni texto) ----------
+// La fracción dentro del momento crece con el tiempo y con los ejercicios hechos y nunca llega al final del momento (el siguiente momento la empuja).
+V.ruta = { v: -1, n: 0, img: false, max: 0, clase: null };
+V.rutaProgreso = function () {
+  const c = C.clase; if (!c || c.libre || !LECCIONES[c.tipo]) return -1; const n = LECCIONES[c.tipo].momentos.length;
+  if (c.velaApagada || c.fin === 'completa') return 1;
+  const ejs = Math.max(0, ((c.reg && c.reg.medido) ? c.reg.medido.length : 0) - (c.ej0 || 0)), dt = Math.max(0, T.vt - (c.tMom != null ? c.tMom : T.vt)), f = .92 * (1 - Math.exp(-(dt + 14 * ejs) / 110));
+  return Math.min(1, ((c.idx || 0) + f) / n);
+};
+V.rutaCuadro = function () {
+  const R = V.ruta, E = V.rutaE; if (!E) return; const on = C.pantalla === 'clase' && !!C.clase && !C.clase.libre;
+  const vis = on && !C.panel; if (vis !== R.vis) { R.vis = vis; E.style.opacity = vis ? 1 : 0; }
+  if (!on) { R.clase = null; R.max = 0; return; }
+  const L = LECCIONES[C.clase.tipo]; if (!L) return;
+  if (R.n !== L.momentos.length) { R.n = L.momentos.length; E.querySelector('.mojones').innerHTML = new Array(R.n + 1).fill('<i></i>').join(''); [...E.querySelectorAll('.mojones i')].forEach((m, i) => { m.style.left = (i / R.n * 100) + '%'; }); }
+  if (!R.img) { const url = Pers.tiene('tic') ? Pers.datos.tic.cuadros[0].url : (SP.tic.cuerpo && SP.tic.cuerpo.url); if (url) { E.querySelector('.tic').style.backgroundImage = 'url(' + url + ')'; R.img = true; } }
+  if (R.clase !== C.clase) { R.clase = C.clase; R.max = 0; E.classList.add('sin'); void E.offsetWidth; requestAnimationFrame(() => E.classList.remove('sin')); } // clase nueva: el Tic vuelve al inicio sin recorrer la barra
+  const p = Math.max(R.max, V.rutaProgreso()); R.max = p; const q = Math.round(p * 1000) / 10; if (q !== R.v) { R.v = q; E.querySelector('.hec').style.width = q + '%'; E.querySelector('.tic').style.left = q + '%'; }
 };
 V.palabras = function (txt, hl, peq) { V.pal.classList.toggle('sm', !!peq); if (txt == null) { V.pal.style.opacity = 0; return; } const ws = Array.isArray(txt) ? txt : String(txt).split(' '); V.pal.innerHTML = ws.map((w, i) => '<span class="' + (hl === i || hl === 'todas' ? 'on' : '') + '">' + w + '</span>').join(''); V.pal.style.opacity = 1; };
-V.tira = function (n) { V.tiraE.style.opacity = n ? 1 : 0; [...V.tiraE.children].forEach((i, k) => { i.className = n && k + 1 < n ? 'hecho' : n && k + 1 === n ? 'ahora' : ''; }); V.est.tira = n; };
+V.tira = function (n) { V.tiraE.style.opacity = 0; /* la tira de 7 puntos se reemplazó por la barra «ruta» (más discreta) */ [...V.tiraE.children].forEach((i, k) => { i.className = n && k + 1 < n ? 'hecho' : n && k + 1 === n ? 'ahora' : ''; }); V.est.tira = n; };
 V.aviso = function (txt, peq) { V.avisoE.style.opacity = txt ? 1 : 0; if (txt) { V.avisoE.textContent = txt; V.avisoE.classList.toggle('peq', !!peq); } };
 V.subtitulo = function (txt) { if (!V.subE) V.subE = el('div', 'sub', V.E); V.subE.style.opacity = txt ? 1 : 0; if (txt) V.subE.textContent = txt; };
 V.controles = function (o) { V.ctlD.style.opacity = o && o.pluma ? 1 : 0; V.ctlI.style.opacity = o && o.flecha ? 1 : 0; };
@@ -1855,11 +2214,13 @@ V.oscuro = si => V.osc.classList.toggle('on', !!si);
 // cartela de pergamino con borde dorado (Mozart, Tic y los cantos de Bach)
 V.cartela = function (quien, texto, op) {
   op = op || {}; let c = V.cartelaE; if (!c) { c = V.cartelaE = el('div', 'cartela', V.E); c.style.zIndex = 26; c.innerHTML = '<div class="retrato"></div><div class="quien"></div><div class="tx"></div>'; }
-  c.className = 'cartela' + (op.canto ? ' canto' : '') + (V.est.cartelaArriba ? ' arriba' : V.est.fondo === 'sala-mozart' ? ' mz' : ''); c.style.opacity = 1;
+  c.className = 'cartela' + (op.canto ? ' canto' : '') + (V.est.cartelaArriba ? ' arriba' : V.est.duo ? ' duo' : ''); c.style.opacity = 1;
   c.querySelector('.tx').textContent = (op.canto ? '♪ ' : '') + texto; c.querySelector('.quien').textContent = { mozart: 'Mozart', tic: 'Tic', bach: 'Bach' }[quien] || '';
-  const r = c.querySelector('.retrato'); const sp = SP.ret[quien]; if (sp) { r.style.backgroundImage = 'url(' + sp.url + ')'; r.style.display = ''; } else r.style.display = 'none';
+  const r = c.querySelector('.retrato'); const sp = SP.ret[quien];
+  if (Pers.tiene(quien) && Pers.datos[quien].cara) { const P = Pers.crear(quien); const pon = cn => { const css = Pers.caraCSS(quien, cn, 88); if (css) r.style.background = css; }; r.style.display = ''; pon(P.D.cuadros[P.act]); P.alCambiar = pon; }
+  else if (sp) { r.style.backgroundImage = 'url(' + sp.url + ')'; r.style.display = ''; } else r.style.display = 'none';
 };
-V.cartelaOculta = function () { if (V.cartelaE) V.cartelaE.style.opacity = 0; };
+V.cartelaOculta = function () { if (V.cartelaE) V.cartelaE.style.opacity = 0; ['mozart', 'tic'].forEach(k => { if (Pers.inst[k]) { Pers.inst[k].alCambiar = null; Pers.inst[k].calla(); } }); };
 
 // ---------- teclado espejo ----------
 V.kb = { lo: 48, hi: 84, teclas: {}, estados: {}, dedos: [] };
@@ -1903,6 +2264,126 @@ V.pausaUI = function (si, op) {
 };
 V.vela = function (si, x, y) { let v = V.velaE; if (!v) { v = V.velaE = el('div', 'vela', V.E, '<div class="llama"></div><div class="cuerpo"></div>'); v.style.zIndex = 45; } if (x != null) { v.style.left = x + 'px'; v.style.top = y + 'px'; } v.style.opacity = si ? 1 : 0; v.classList.remove('apaga'); return v; };
 
+/* ---- personaje.js ---- */
+'use strict';
+// =====================================================================
+//  PERSONAJE: cuadros completos (hojas) con pose, boca y ojos, que parpadean, hablan y miran al niño.
+//  Cada personaje (bach, mozart, tic, sarah, david) tiene clase/personajes/<id>/hojas.json con sus cuadros PNG/WEBP
+//  (mismo tamaño y mismo encuadre). Sin hojas.json se usa lo de antes (los recortes): nada se rompe. Ver clase/personajes/LEEME.md
+// =====================================================================
+const Pers = {
+  datos: {}, inst: {}, base: 'personajes', ids: ['bach', 'mozart', 'tic', 'sarah', 'david'],
+  tiene(id) { return !!Pers.datos[id]; },
+  // carga los hojas.json que haya: los que armó el build (window.PERSONAJES) o, en pruebas, ?hojas=/ruta&hojasIds=bach (ruta/<id>/hojas.json)
+  async cargar() {
+    const lista = [], ext = Q.get('hojas');
+    if (ext) { const ids = (Q.get('hojasIds') || 'bach').split(',').filter(Boolean); for (const id of ids) { try { const r = await fetch(ext.replace(/\/$/, '') + '/' + id + '/hojas.json'); if (r.ok) lista.push([id, await r.json(), ext.replace(/\/$/, '') + '/' + id]); } catch (e) { } } }
+    else Object.keys(window.PERSONAJES || {}).forEach(id => lista.push([id, window.PERSONAJES[id], Pers.base + '/' + id]));
+    await Promise.all(lista.map(([id, meta, dir]) => Pers.preparar(id, meta, dir)));
+  },
+  async preparar(id, meta, dir) {
+    if (!meta || !meta.cuadros || !meta.cuadros.length) return;
+    const cuadros = meta.cuadros.map(c => Object.assign({ pose: 'de-pie', boca: 'cerrada', ojos: 'abiertos' }, c, { url: dir + '/' + c.archivo }));
+    await Promise.all(cuadros.map(c => new Promise(res => { const i = new Image(); i.onload = () => { c.w = i.naturalWidth; c.h = i.naturalHeight; res(); }; i.onerror = () => { c.malo = true; res(); }; i.src = c.url; })));
+    const buenos = cuadros.filter(c => !c.malo); if (!buenos.length) return;
+    const ancho = meta.ancho || buenos[0].w, alto = meta.alto || buenos[0].h, pie = meta.pie || [ancho / 2, alto - 4];
+    buenos.forEach(c => { c.pie = c.pie || pie; });
+    const poses = [...new Set(buenos.map(c => c.pose))];
+    Pers.datos[id] = { id, ancho, alto, altoVisible: meta.altoVisible || alto, anchoVisible: meta.anchoVisible || ancho, pie, cara: meta.cara || null, cuadros: buenos, poses, base: poses.includes('de-pie') ? 'de-pie' : poses[0] };
+  },
+  crear(id) { return Pers.inst[id] || (Pers.inst[id] = new Personaje(id)); },
+  // la voz de Bach (un <audio>): la boca sigue el volumen real
+  voz(id, audio, texto, dur) { if (!Pers.tiene(id)) return; const p = Pers.crear(id); if (!p.conectar(audio)) p.texto(texto, dur); },
+  texto(id, texto, dur) { if (Pers.tiene(id)) Pers.crear(id).texto(texto, dur); },
+  calla(id) { if (Pers.inst[id]) Pers.inst[id].calla(); },
+  // patrón de boca por sílabas del texto (para quien aún no tiene voz): [{t seg, boca}], ~5,5 sílabas/s
+  patron(texto) {
+    const out = []; let t = 0; const pal = String(texto || '').replace(/[«»"]/g, '').split(/(\s+|[,.;:!?¡¿…]+)/).filter(x => x && x.trim() !== '' || /\s/.test(x));
+    pal.forEach(w => {
+      if (/^[,.;:!?¡¿…]+$/.test(w)) { out.push({ t, boca: 'cerrada' }); t += /[.!?…]/.test(w) ? .32 : .2; return; }
+      if (/^\s+$/.test(w)) { out.push({ t, boca: 'cerrada' }); t += .05; return; }
+      const sil = w.toLowerCase().match(/[aeiouáéíóúüy]+/g) || ['a'];
+      sil.forEach(s => { const ab = /[aáoó]/.test(s) ? 'abierta' : /[eé]/.test(s) ? (Math.random() < .5 ? 'abierta' : 'media') : 'media'; out.push({ t, boca: 'media' }); out.push({ t: t + .05, boca: ab }); out.push({ t: t + .13, boca: 'cerrada' }); t += .18; });
+    });
+    out.push({ t, boca: 'cerrada' }); return { pasos: out, dur: t };
+  },
+  // retrato redondo (cartela) a partir del cuadro actual: usa «cara» [cx, cy, lado] del hojas.json
+  caraCSS(id, c, px) { const D = Pers.datos[id]; if (!D || !D.cara || !c) return null; const k = px / D.cara[2]; return 'url(' + c.url + ') ' + (-(D.cara[0] - D.cara[2] / 2) * k).toFixed(1) + 'px ' + (-(D.cara[1] - D.cara[2] / 2) * k).toFixed(1) + 'px/' + (c.w * k).toFixed(1) + 'px ' + (c.h * k).toFixed(1) + 'px no-repeat'; },
+};
+
+function Personaje(id) {
+  const D = this.D = Pers.datos[id]; this.id = id;
+  const e = this.el = V.pj[id] = el('div', 'sp pers', V.capaPj); e.style.opacity = 0;
+  this.imgs = D.cuadros.map((c, i) => { const im = new Image(); im.src = c.url; im.className = 'fr'; im.draggable = false; im.style.opacity = 0; e.appendChild(im); return im; });
+  this.pose_ = D.base; this.boca = 'cerrada'; this.mira = false; this.parp = false; this.act = -1; this.zc = 1; this.k = 1; this.fuente = null; this.libre = false;
+  this.proxParp = performance.now() + rnd(3000, 6000); this.finParp = 0; this.ultBoca = 0; this.cambios = { boca: 0, ojos: 0, pose: 0 }; this.hist = [];
+  this.refrescar(true);
+}
+Personaje.prototype = {
+  // el cuadro que mejor responde a lo pedido: la pose manda; luego la boca; luego los ojos (parpadeo > mirar > abiertos)
+  elegir() {
+    const D = this.D, want = this.parp ? 'cerrados' : this.mira ? 'mira-nino' : 'abiertos'; let mejor = 0, pm = -1;
+    D.cuadros.forEach((c, i) => {
+      let p = 0; if (c.pose === this.pose_) p += 100;
+      if (c.boca === this.boca) p += 12; else if (c.boca === 'media' || this.boca === 'media') p += 5;
+      if (c.ojos === want) p += this.parp ? 30 : 8; else if (want === 'mira-nino' && c.ojos === 'abiertos') p += 4; else if (want === 'abiertos' && c.ojos === 'mira-nino') p += 3;
+      if (p > pm) { pm = p; mejor = i; }
+    });
+    // varios cuadros igual de buenos (p. ej. dos «boca media»: -o y -e): se alternan para dar variedad al hablar
+    const iguales = []; D.cuadros.forEach((c, i) => { let p = 0; if (c.pose === this.pose_) p += 100; if (c.boca === this.boca) p += 12; else if (c.boca === 'media' || this.boca === 'media') p += 5; if (c.ojos === want) p += this.parp ? 30 : 8; else if (want === 'mira-nino' && c.ojos === 'abiertos') p += 4; else if (want === 'abiertos' && c.ojos === 'mira-nino') p += 3; if (p === pm) iguales.push(i); });
+    if (iguales.length > 1) mejor = iguales[(this.alt = (this.alt || 0)) % iguales.length], this.alt++;
+    return mejor;
+  },
+  // pinta el cuadro elegido: entre poses distintas, fundido cruzado de 150 ms entre cuadros completos; boca y ojos cambian en seco
+  refrescar(forzar) {
+    const i = this.elegir(); if (i === this.act && !forzar) return; const D = this.D, nuevo = this.imgs[i], viejo = this.imgs[this.act], cn = D.cuadros[i], cv = D.cuadros[this.act];
+    this.imgs.forEach((im, j) => { if (j !== i && j !== this.act) { im.style.transition = 'none'; im.style.opacity = 0; } });
+    nuevo.style.zIndex = ++this.zc; this.ajustarPie(i);
+    if (viejo && cv && cv.pose !== cn.pose) {
+      this.cambios.pose++; nuevo.style.transition = 'none'; nuevo.style.opacity = 0; void nuevo.offsetWidth; nuevo.style.transition = 'opacity 150ms linear'; nuevo.style.opacity = 1;
+      setTimeout(() => { if (this.act === i && viejo !== nuevo) { viejo.style.transition = 'none'; viejo.style.opacity = 0; } }, 165);
+    } else { if (viejo) { viejo.style.transition = 'none'; viejo.style.opacity = 0; } nuevo.style.transition = 'none'; nuevo.style.opacity = 1; if (cv) { if (cv.boca !== cn.boca) this.cambios.boca++; if (cv.ojos !== cn.ojos) this.cambios.ojos++; } }
+    this.act = i; this.hist.push([Math.round(performance.now()), cn.pose, cn.boca, cn.ojos]); if (this.hist.length > 80) this.hist.shift();
+    if (this.alCambiar) this.alCambiar(cn);
+  },
+  ajustarPie(i) { const c = this.D.cuadros[i], D = this.D, dx = (D.pie[0] - c.pie[0]) * this.k, dy = (D.pie[1] - c.pie[1]) * this.k; this.imgs[i].style.transform = dx || dy ? 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)' : ''; },
+  pose(p) { if (p === this.pose_) return; this.pose_ = this.D.poses.includes(p) ? p : this.D.base; this.refrescar(); },
+  // medidas: la altura del personaje (cabeza a pies, sin margen del cuadro) y su apoyo sobre el «pie» del cuadro
+  colocar(o) {
+    const D = this.D, k = this.k = o.alto / D.altoVisible, w = D.ancho * k, h = D.alto * k, vis = D.anchoVisible * k;
+    const cx = o.lado === 'izq' ? 40 + vis / 2 : o.lado === 'centro' ? 640 : o.x != null ? o.x : 1280 - 36 - vis / 2, pieY = V.H - (o.bottom != null ? o.bottom : 8);
+    const s = this.el.style; s.width = w + 'px'; s.height = h + 'px'; s.left = Math.max(0, Math.min(1280 - w, cx - D.pie[0] * k)) + 'px'; s.top = (pieY - D.pie[1] * k) + 'px'; s.zIndex = o.z || 6; s.opacity = o.op == null ? 1 : o.op; s.webkitMaskImage = s.maskImage = '';
+    this.imgs.forEach(im => { im.style.width = w + 'px'; im.style.height = h + 'px'; }); if (this.act >= 0) this.ajustarPie(this.act);
+    return this.el;
+  },
+  // la boca sigue el volumen real del <audio> de la voz (AnalyserNode sobre el elemento)
+  conectar(audio) {
+    try {
+      if (!A.listo) return false; const ac = KitSonido.contexto(); if (!ac || !audio) return false;
+      const src = ac.createMediaElementSource(audio), an = ac.createAnalyser(); an.fftSize = 512; an.smoothingTimeConstant = .35; src.connect(an); an.connect(ac.destination);
+      this.an = an; this.buf = new Uint8Array(an.fftSize); this.fuente = 'audio'; this.audio = audio; this.pasos = null; this.ultBoca = 0; audio.addEventListener('ended', () => { if (this.audio === audio) this.calla(); }); return true;
+    } catch (e) { return false; }
+  },
+  texto(txt, dur) { const p = Pers.patron(txt); this.pasos = p.pasos; this.t0 = T.vt; this.fuente = 'texto'; this.durT = dur || p.dur; },
+  calla() { this.fuente = null; this.pasos = null; this.an = null; this.audio = null; this.mira = false; this.setBoca('cerrada', true); },
+  setBoca(b, ya) { if (b === this.boca) return; const ahora = performance.now(); if (!ya && ahora - this.ultBoca < 80) return; this.ultBoca = ahora; this.boca = b; (this.bocaT = this.bocaT || []).push([Math.round(ahora), b, !!ya]); if (this.bocaT.length > 300) this.bocaT.shift(); this.refrescar(); },
+  // cada cuadro de pantalla: parpadeo cada 3–6 s (ojos cerrados 120 ms), mirada al niño mientras habla, boca por volumen o por sílabas
+  tick() {
+    const ahora = performance.now(), vis = +this.el.style.opacity > .05;
+    if (this.parp && ahora >= this.finParp) { this.parp = false; this.proxParp = ahora + rnd(3000, 6000); this.refrescar(); }
+    else if (!this.parp && ahora >= this.proxParp) { if (vis) { this.parp = true; this.finParp = ahora + 120; this.cambios.parp = (this.cambios.parp || 0) + 1; this.refrescar(); } else this.proxParp = ahora + rnd(3000, 6000); }
+    const habla = this.fuente || this.libre; if (habla !== this.mira) { this.mira = !!habla; this.refrescar(); }
+    if (this.fuente === 'audio' && this.an) {
+      this.an.getByteTimeDomainData(this.buf); let s = 0; for (let j = 0; j < this.buf.length; j++) { const x = (this.buf[j] - 128) / 128; s += x * x; } const r = Math.sqrt(s / this.buf.length); this.nivel = r;
+      this.setBoca(r < .02 ? 'cerrada' : r < .07 ? 'media' : 'abierta');
+    } else if (this.fuente === 'texto' && this.pasos) {
+      const t = T.vt - this.t0; let b = 'cerrada'; for (let j = 0; j < this.pasos.length && this.pasos[j].t <= t; j++) b = this.pasos[j].boca; if (t > this.durT + .3) { this.calla(); return; } this.setBoca(b);
+    } else if (this.libre && !this.fuente) { const ph = Math.floor(ahora / 140) % 5; this.setBoca(ph === 0 || ph === 3 ? 'media' : ph === 1 || ph === 2 ? 'abierta' : 'cerrada'); }
+    else if (!this.fuente && !this.libre && this.boca !== 'cerrada') this.setBoca('cerrada', true);
+  },
+};
+Pers.cuadro = function () { Object.keys(Pers.inst).forEach(k => { try { Pers.inst[k].tick(); } catch (e) { } }); };
+
 /* ---- partitura.js ---- */
 'use strict';
 // =====================================================================
@@ -1923,8 +2404,8 @@ const Part = {
     c.beginPath(); c.arc(-1.2 * s, 3.5 * s, .35 * s, 0, 7); c.fillStyle = '#2c1a0c'; c.fill(); c.restore(); },
   // medidas = [[ [midi,dur], … ], …] ; dibuja filas de 4
   dibujar() {
-    const op = Part.op; if (!op || !Part.cv) return; const cv = Part.cv, c = cv.getContext('2d'), W = cv.width / 2, H = cv.height / 2, s = Part.S;
-    c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, W, H);
+    const op = Part.op; if (!op || !Part.cv) return; const esc = op.escala || 1, cv = Part.cv, c = cv.getContext('2d'), W = cv.width / 2 / esc, H = cv.height / 2 / esc, s = Part.S; // escala: la partitura grande del dúo (todo crece parejo)
+    c.setTransform(2 * esc, 0, 0, 2 * esc, 0, 0); c.clearRect(0, 0, W, H);
     const ms = op.medidas, desde = op.desde || 0, hasta = Math.min(ms.length, desde + (op.cuantos || 8)), filas = Math.ceil((hasta - desde) / 4);
     const yIni = op.yIni != null ? op.yIni : (filas === 1 ? H / 2 - 20 : 74), sep = op.sep || 128;
     for (let f = 0; f < filas; f++) {
@@ -1962,7 +2443,7 @@ const Part = {
         xs.forEach(p => { if (p.dor) { c.fillStyle = '#7a4a0e'; c.font = '700 17px Andika,sans-serif'; c.textAlign = 'center'; c.fillText(nom(p.n), p.x, yb + 40); } });
       }
     }
-    if (op.titulo) { c.fillStyle = '#7a4a0e'; c.font = 'italic 700 22px "Cormorant Garamond",serif'; c.textAlign = 'right'; c.fillText(op.titulo, W - 24, H - 10); }
+    if (op.titulo) { c.fillStyle = '#7a4a0e'; c.font = 'italic 700 22px "Cormorant Garamond",serif'; c.textAlign = 'right'; c.fillText(op.titulo, W - 24, H - (esc > 1 ? 5 : 10)); }
   },
   set(o) { if (!Part.op) return; Object.assign(Part.op, o); Part.dibujar(); },
 };
@@ -1970,7 +2451,7 @@ const Part = {
 V.partitura = function (op, pos) {
   if (!Part.cv) { Part.cv = el('canvas', 'musica-cv', V.E); Part.cv.width = 2400; Part.cv.height = 680; Part.cv.style.opacity = 0; Part.cv.style.zIndex = 10; }
   if (!op) { Part.cv.style.opacity = 0; Part.visible = false; return; }
-  Part.op = op; Part.dor = new Set(); Part.comp = -1; const sty = Part.cv.style; sty.left = '40px'; sty.right = 'auto'; sty.width = (pos && pos.w ? pos.w : 1200) + 'px'; sty.top = ((pos && pos.top) || 100) + 'px'; sty.height = ((pos && pos.h) || 340) + 'px';
+  if (pos && pos.escala) op.escala = pos.escala; else op.escala = op.escala || 1; Part.op = op; Part.dor = new Set(); Part.comp = -1; const sty = Part.cv.style; sty.left = '40px'; sty.right = 'auto'; sty.width = (pos && pos.w ? pos.w : 1200) + 'px'; sty.top = ((pos && pos.top) || 100) + 'px'; sty.height = ((pos && pos.h) || 340) + 'px';
   Part.cv.width = 2 * parseInt(sty.width); Part.cv.height = 2 * parseInt(sty.height); Part.visible = true; Part.cv.style.opacity = 1; Part.dibujar();
 };
 
@@ -1994,7 +2475,7 @@ function ES(o) {
   V.palabras(o.pal != null ? o.pal : null);
   V.partitura(o.part || null, o.partPos);
   V.est.cartelaArriba = false; V.hoja(null); V.chips(null); V.cartelaOculta(); V.aviso(null); V.controles(null); V.sentarse(false); V.est.bachGuard = null;
-  V.pulso.act = false; V.subtitulo(null);
+  V.pulso.act = false; V.subtitulo(null); V.est.duo = false;
 }
 // ---------- notas esperadas ----------
 const DO_ = { pc: 0 };
@@ -2163,7 +2644,7 @@ const Duo = {
       Part.dor = new Set(dorados.map(d => d.c + ':' + d.i)); Part.set({ desde: base, comp: -1 });
       const t = Duo.trecho(base, c0, T.vt + .3, null, c => Part.set({ comp: c, desde: base })); await dormir(t - T.vt + .1);
       // calderón: espera
-      Part.set({ comp: c0 }); let i = 0, ult = null, antes = null; V.tic('posado', 806, 380, .5);
+      Part.set({ comp: c0 }); let i = 0, ult = null, antes = null;
       const esp = dorados.map(d => d.n - 12); C.arr.esperando = esp; C.arr.paso = 'duo'; C.arr.serial = (C.arr.serial || 0) + 1; C.arr.modo = 'duo'; C.arr.diag = false;
       const marcar = () => { C.arr.idx = i; V.kb.pista(i < dorados.length ? [dorados[i].n - 12] : [], true); Part.dor = new Set(dorados.slice(0, 0).map(d => d.c + ':' + d.i)); dorados.forEach(d => Part.dor.add(d.c + ':' + d.i)); Part.dibujar(); };
       marcar(); let falla = 0, aporr = false, espT = 0, error1 = new Array(dorados.length).fill(false);
@@ -2198,22 +2679,24 @@ const NOMBRES = { sarah: 'Sarah', david: 'David' };
 // escribir a pluma: el texto se revela de izquierda a derecha durante dur segundos (virtuales)
 function plumaEn(e, texto, dur) { e.textContent = texto; e.classList.remove('esc'); e.style.setProperty('--dur', Math.max(.2, dur / T.vel) + 's'); void e.offsetWidth; e.classList.add('esc'); A.pluma(); }
 const durVoz = id => Voz.dur[id] || 3;
-const ninoPie = (w) => { const n = S_(); V.sp('nino', SP[n].pie, 90, 0, w || 230, { bottom: V.kbVisible ? 150 : 30, z: 7 }); };
+// el niño que toca, de cuerpo entero, a la izquierda y con los pies sobre el borde del teclado (o en el suelo si no hay teclado)
+const ninoPie = (alto) => { const n = S_(); alto = alto || 430; const bot = V.kbVisible ? V.H - V.kbTop() - 6 : 8; if (V.persona(n, 'de-pie', 170, alto, bot, 7)) return; const w = alto * SP[n].pie.w / SP[n].pie.h; V.sp('nino', SP[n].pie, 90, 0, w, { bottom: bot + 22, z: 7 }); };
 // la lista de DO del piano que cuentan (sin las teclas de control)
 const DOs = () => { const r = []; for (let n = G.d.calib.lo; n <= G.d.calib.hi; n++) if (n % 12 === 0 && !Ctl.esControl(n)) r.push(n); return r; };
-const PART_POS = { top: 62, h: 296, w: 620 }; // estrecha: deja libre la derecha (Bach pintado del fondo, Bach recortado y Tic)
+const PART_POS = { top: 66, h: 392, w: 1190, escala: 1.35 }; // grande y limpia: casi todo el ancho; en esta escena solo se ve al niño que toca (abajo a la izquierda)
+const PART_CHICA = { top: 62, h: 296, w: 620 }; // la partitura estrecha de las escenas con Bach y Tic a la derecha (canto en la práctica del Preludio)
 const POS_TIC = [690, 270, .6]; // a la derecha de las hojas y la partitura (≤ x 700) y a la izquierda de Bach (≥ x 870)
 
 // ---------- 1 · Bienvenida y postura (los dos) ----------
 async function mBienvenida() {
   const n = S_(), tipo = C.clase.tipo, k = G.d.ninos[n], nuevo = !k.conoce.cuaderno, rep = C.clase.repetida;
-  ES({ fondo: 'estudio-dia', tira: 1, kb: false, bach: ['libro', 'g', 'der'] }); ninoPie(250);
+  ES({ fondo: 'estudio-dia', tira: 1, kb: false, bach: ['libro', 'g', 'der'] }); ninoPie(430);
   if (rep) { await bach('b-gen-035-' + sfx()); await bach('b-gen-038'); }
   else if (tipo === 'preludio') await bach('b-c1-050'); else if (n === 'sarah' && nuevo) await bach('b-c1-001'); else await bach('b-c1-094');
   await control({ pre: 'b-gen-021', aviso: '¿Se oye a Bach? Sube el volumen de la tablet.' }); await bach('b-gen-022');
   // el cuaderno con su nombre a pluma
   if (!rep && ((tipo === 'preludio') || (n === 'sarah' && nuevo))) {
-    V.hoja('<div style="text-align:center;padding-top:70px"><div style="font:italic 700 34px \'Cormorant Garamond\',serif;color:#7a4a0e">Cuaderno de</div><div class="lin" id="nomEsc" style="font:700 italic 110px \'Cormorant Garamond\',serif;color:#2c1a0c;min-height:130px"></div></div>', { w: 560, h: 340, top: 120, left: '35%' });
+    V.hoja('<div style="text-align:center;padding-top:70px"><div style="font:italic 700 34px \'Cormorant Garamond\',serif;color:#7a4a0e">Cuaderno de</div><div class="lin" id="nomEsc" style="font:700 italic 110px \'Cormorant Garamond\',serif;color:#2c1a0c;min-height:130px"></div></div>', { w: 560, h: 340, top: 120, left: '41%' });
     const idn = tipo === 'preludio' ? 'b-c1-051' : 'b-c1-002'; plumaEn($('#nomEsc'), NOMBRES[n], durVoz(idn)); await bach(idn); await dormir(1.2); V.hoja(null); k.conoce.cuaderno = true; G.guardar();
   } else if (tipo === 'l1' && n === 'david') await dormir(.5);
   // postura: cuatro gestos que Bach hace él mismo; se marca cada parte mientras la dice
@@ -2294,25 +2777,49 @@ async function mVecinas() { // 2.3b
   await bach('b-c1-093'); await ej({ tag: 'DO RE MI RE DO a tu ritmo', notas: [60, 62, 64, 62, 60], modo: 'ritmo', pista: 'tenue', pal: ['DO', 'RE', 'MI', 'RE', 'DO'], parejo: .2 });
 }
 
-// ---------- 4 · La guía en papel ----------
+// ---------- 4 · La guía en papel: de 2 a 3 hojas seguidas, todas en el mismo momento (rincón del escritorio) ----------
+// Las hojas se dibujan por código (guia/hojas.js, las mismas de la guía imprimible). Cada hoja se ve grande; Bach habla con sus voces
+// (si no hay voz para algo, va como texto en la hoja); al terminar una, cualquier tecla pasa a la siguiente; tras la última, la clase sigue.
+const HOJA_POS = { w: 620, h: 560, top: 146, left: '34%' };
+function hojaGuia(titulo, dib, pie, num) {
+  V.hoja('<div class="hj"><div class="hj-t">' + titulo + '</div>' + (num ? '<div class="hj-n">' + num + '</div>' : '') + '<div class="hj-d">' + dib + '</div><div class="hj-p">' + pie + '</div><a class="hj-ver" href="guia/" target="_blank" rel="noopener">papá: ver<br>la guía ↗</a></div>', HOJA_POS);
+}
+function hojaDe(id, num, marc) { // la hoja del catálogo (Hojas) con su título y su pie
+  const mano = id === 'mano' ? SVG.manoHoja(marc || [1, 2, 3]) : null;
+  const pie = id === 'mano' ? '<span class="dd" style="background:' + Hojas.NC.DO + '">1</span> DO &nbsp; <span class="dd" style="background:' + Hojas.NC.RE + '">2</span> RE &nbsp; <span class="dd" style="background:' + Hojas.NC.MI + '">3</span> MI' : Hojas.pie(id);
+  hojaGuia(Hojas.titulo(id), Hojas.svg(id, { papel: false, mano }), pie, num); A.pagina();
+}
+// la espera de cada hoja: cualquier tecla = «terminé». Antes de 20 s: b-c1-024. Sin tecla: 3 min b-gen-029 (pregunta suave); 4 min: «quieto».
+async function esperaHoja(i) {
+  C.arr.idx = 0; C.arr.esperando = [60]; C.arr.modo = 'guia'; C.arr.paso = 'guia hoja ' + (i + 1); C.arr.guiaMin = 22; C.arr.diag = false; C.arr.serial = (C.arr.serial || 0) + 1; const t0 = T.vt; Quieto.poner([[240, 3]]);
+  const dicho29 = T.en(180, () => fondo(bach('b-gen-029'))); let antes = false;
+  Esc.armado = true; await bach('b-c1-022');
+  for (;;) { const ev = await Esc.sig(); if (!ev) continue; if (T.vt - t0 < 20 && !antes) { antes = true; await bach('b-c1-024'); continue; } break; }
+  T.cancelar(dicho29); Quieto.parar(); C.arr.guiaMin = 0; C.arr.modo = null; lg('hoja-lista', { i: i + 1 });
+}
 async function mGuia() {
-  const n = S_(), tipo = C.clase.tipo;
+  const n = S_(), tipo = C.clase.tipo, tot = tipo === 'l1' ? 3 : 3, nu = i => (i + 1) + ' / ' + tot;
   ES({ fondo: 'rincon-dia', tira: 4, kb: false, bach: ['escribe', 'm', 'der'] });
   if (tipo === 'l1') {
-    V.hoja('<div style="padding:10px 30px;text-align:center"><div style="font:italic 700 30px \'Cormorant Garamond\',serif;color:#7a4a0e">Hoja 1 · la mano</div><div style="width:300px;height:290px;margin:4px auto">' + SVG.manoHoja() + '</div></div>', { w: 560, h: 380, top: 110, left: '32%' });
-    await bach('b-c1-020'); V.hoja('<div style="padding:8px 26px;text-align:center"><div style="font:italic 700 26px \'Cormorant Garamond\',serif;color:#7a4a0e">«Applicatio», cuaderno de Friedemann</div><div style="width:240px;height:230px;margin:2px auto">' + SVG.manoHoja([1, 5]) + '</div><div style="font:600 22px Alegreya,serif">el pulgar es el uno · el meñique, el cinco</div></div>', { w: 560, h: 380, top: 110, left: '32%' });
-    await bach('b-c1-021'); V.hoja('<div style="width:300px;height:290px;margin:40px auto">' + SVG.manoHoja() + '</div>', { w: 560, h: 380, top: 110, left: '32%' }); await bach('b-c1-045');
+    // hoja 1 · la mano con los dedos 1-2-3 (DO RE MI)
+    await bach('b-c1-020'); hojaDe('mano', nu(0), [1, 2, 3]);
+    await bach('b-c1-021'); hojaGuia('«Applicatio», cuaderno de Friedemann', Hojas.svg('mano', { mano: SVG.manoHoja([1, 5]) }), 'el pulgar es el uno · el meñique, el cinco', nu(0));
+    await bach('b-c1-045'); hojaDe('mano', nu(0), [1, 2, 3]); await esperaHoja(0);
+    // hoja 2 · las figuras: el pulso y la negra «tan»
+    V.hoja(null); await dormir(.4); hojaDe('figuras', nu(1)); await bach('b-c1-019'); await esperaHoja(1);
+    // hoja 3 · el teclado DO RE MI para colorear y la frase MI MI RE RE DO
+    V.hoja(null); await dormir(.4); hojaDe('teclado', nu(2)); await bach('b-c1-080'); await esperaHoja(2);
+    V.hoja(null);
+    V.bach('libro', 'm', 'der'); await bach('b-c1-081'); V.hoja('<div style="width:240px;height:230px;margin:10px auto">' + SVG.manoHoja([1, 2, 3]) + '</div>', { w: 300, h: 270, top: 110, left: '32%' }); V.kb.mostrar(true, { lo: 48, hi: 84 }); V.kb.dedos({ 60: 1, 62: 2, 64: 3 }); await ej({ tag: 'DO RE MI con los dedos 1-2-3', notas: [60, 62, 64], pal: ['DO', 'RE', 'MI'], pista: 'sigue', quieto: [[20, 1], [60, 2], [180, 3]] }); V.hoja(null);
   } else {
-    const hojaK = '<div style="padding:12px 24px;text-align:center"><div style="font:italic 700 30px \'Cormorant Garamond\',serif;color:#7a4a0e">La hoja de David · una estrella en cada DO</div><svg viewBox="0 0 420 150" style="width:480px;margin:10px auto">' + [...Array(8).keys()].map(i => '<rect x="' + (10 + i * 50) + '" y="10" width="48" height="130" fill="#fffdf3" stroke="#3b2412" stroke-width="3"/>').join('') + [0, 1, 3, 4, 5].map(i => '<rect x="' + (10 + (i + 1) * 50 - 14) + '" y="10" width="28" height="80" fill="#2a1a0a"/>').join('') + '<path d="M35 112l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#e8b93c" stroke="#9a6e10" stroke-width="2"/></svg></div>';
-    await bach('b-c1-067'); V.hoja(hojaK, { w: 560, h: 330, top: 110, left: '32%' }); await bach('b-c1-068');
+    // hoja 1 · el teclado con una estrella en cada DO
+    await bach('b-c1-067'); hojaDe('estrellas', nu(0)); await bach('b-c1-068'); await esperaHoja(0);
+    // hoja 2 · el DO y el RE junto a las dos negras
+    V.hoja(null); await dormir(.4); hojaDe('do-re', nu(1)); await bach('b-c1-088'); await esperaHoja(1);
+    // hoja 3 · las palmas con Tic (el pulso)
+    V.hoja(null); await dormir(.4); hojaDe('palmas', nu(2)); await bach('b-c1-011'); await esperaHoja(2);
+    V.hoja(null);
   }
-  // espera: cualquier tecla = «terminé». Antes de 20 s: b-c1-024. Sin tecla: 3 min b-gen-029; 4 min «quieto».
-  C.arr.idx = 0; C.arr.esperando = [60]; C.arr.modo = 'guia'; C.arr.paso = 'guia'; C.arr.guiaMin = 22; C.arr.diag = false; C.arr.serial = (C.arr.serial || 0) + 1; const t0 = T.vt; Quieto.poner([[240, 3]]);
-  const dicho29 = T.en(180, () => fondo(bach('b-gen-029'))); const antes = []; 
-  Esc.armado = true; await bach('b-c1-022');
-  for (;;) { const ev = await Esc.sig(); if (!ev) continue; if (T.vt - t0 < 20 && !antes.length) { antes.push(1); await bach('b-c1-024'); continue; } break; }
-  T.cancelar(dicho29); Quieto.parar(); C.arr.guiaMin = 0; C.arr.modo = null; V.hoja(null);
-  if (tipo === 'l1') { V.bach('libro', 'm', 'der'); await bach('b-c1-081'); V.hoja('<div style="width:240px;height:230px;margin:10px auto">' + SVG.manoHoja([1, 2, 3]) + '</div>', { w: 300, h: 270, top: 110, left: '32%' }); V.kb.mostrar(true, { lo: 48, hi: 84 }); V.kb.dedos({ 60: 1, 62: 2, 64: 3 }); await ej({ tag: 'DO RE MI con los dedos 1-2-3', notas: [60, 62, 64], pal: ['DO', 'RE', 'MI'], pista: 'sigue', quieto: [[20, 1], [60, 2], [180, 3]] }); V.hoja(null); }
 }
 
 // ---------- 5 · Práctica dirigida (L1) ----------
@@ -2347,15 +2854,19 @@ async function mPractica() {
 // ---------- 6 · Música de verdad: el dúo con Mozart ----------
 function frasaA(c0, c1) { const K = MUSICA.k265, r = []; for (let c = c0; c < c1; c++) K.rh[c].forEach(([n, d]) => r.push([n - 12, d])); return r; }
 async function cantoFraseA(vol) {
-  const K = MUSICA.k265, b = 60 / 72; V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'la, la, la…', yIni: 46, sep: 118 }, PART_POS); Part.set({ comp: 0 });
+  const K = MUSICA.k265, b = 60 / 72; V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'la, la, la…', yIni: 46, sep: 118 }, V.est.duo ? PART_POS : PART_CHICA); Part.set({ comp: 0 });
   Duo.trecho(0, 8, T.vt + .25, new Set(K.rh.slice(0, 8).flatMap((m, c) => m.map((_, i) => c + ':' + i))), c => Part.set({ comp: c })); // Mozart acompaña: mano izquierda
   await canto('c-03', frasaA(0, 8), { bpm: 72, vol: vol || .8, pos: [380, 320] });
   Part.set({ comp: -1 });
 }
+// la escena del dúo: fondo sin gente (sala-tarde), solo el niño que toca (pequeño, abajo a la izquierda, con su respiración) y las frases en cartela abajo a la derecha
+function escenaDuo(n, conPartitura) {
+  ES({ fondo: 'sala-tarde', tira: 6, kb: { lo: 48, hi: 84 }, bach: null }); V.est.duo = true; V.est.cartelaArriba = false;
+  const e = V.persona(n, 'de-pie', 118, conPartitura ? 190 : 340, V.H - V.kbTop() - 6, 7); if (e) e.classList.add('resp'); else V.sp('nino', SP[n].pie, 40, 0, conPartitura ? 100 : 160, { bottom: V.H - V.kbTop() - 2, z: 7 });
+}
 async function mMozart() {
   const n = S_(), tipo = C.clase.tipo, k = G.d.ninos[n], conoce = k.conoce.mozart, K = MUSICA.k265, rep = C.clase.repetida;
-  ES({ fondo: 'sala-mozart', tira: 6, kb: { lo: 48, hi: 84 }, bach: null }); V.est.cartelaArriba = false;
-  Grab.inicio();
+  Grab.inicio(); escenaDuo(n, tipo === 'l1');
   if (!conoce) await bach('b-c1-037');
   if (!conoce) { await moz('m-c1-001-' + sfx(), { pausa: .3 }); await moz('m-c1-002'); } else await moz('m-gen-002');
   k.conoce.mozart = true; G.guardar();
@@ -2404,9 +2915,12 @@ async function mCierre() {
   const idc = l1 ? 'b-c1-044' : 'b-c1-078'; await bach(idc);
   // espera: cualquier tecla = la marqué (30 s lección 1; 1 min Preludio; si no toca, sigue solo)
   C.arr.idx = 0; C.arr.esperando = [60]; C.arr.modo = 'casilla'; C.arr.paso = 'casilla'; C.arr.diag = false; C.arr.serial = (C.arr.serial || 0) + 1; Quieto.parar();
-  const ev = await Esc.sig(l1 ? 30 : 60); C.arr.modo = null; if (ev) { $('#cas').classList.add('ok'); A.sello(); } await dormir(.8);
+  const ev = await Esc.sig(l1 ? 30 : 60); C.arr.modo = null; if (ev) { $('#cas').classList.add('ok'); A.selloPagina(); } await dormir(.8);
   // el aplauso: Bach, Tic y Mozart
-  V.pj.bach.style.opacity = 0; V.sp('apB', SP.ap.bach, 6, 0, 300, { bottom: 10, z: 30, resp: false, fade: 12 }); V.sp('apT', SP.ap.tic, 560, 0, 150, { bottom: 24, z: 30, resp: false }); V.sp('apM', SP.ap.mozart, 970, 0, 300, { bottom: 10, z: 30, resp: false, fade: 12 });
+  V.pj.bach.style.opacity = 0;
+  // Bach, Tic y Mozart aplauden: cuadros completos (pose «aplaude») si hay hojas; si no, los recortes de siempre
+  const AP = { bach: [190, 430, 10], tic: [640, 230, 24], mozart: [1090, 430, 10] }; // [centro x, alto, pie] con cuadros completos
+  [['apB', 'bach', SP.ap.bach, 6, 300, 10, 12], ['apT', 'tic', SP.ap.tic, 560, 150, 24, 0], ['apM', 'mozart', SP.ap.mozart, 970, 300, 10, 12]].forEach(([k, id, sp, x, w, bot, fade]) => { const h = AP[id], e = V.persona(id, 'aplaude', h[0], h[1], h[2], 30); if (e) V.pj[k] = e; else V.sp(k, sp, x, 0, w, { bottom: bot, z: 30, resp: false, fade }); });
   ['apB', 'apT', 'apM'].forEach(k => V.pj[k].classList.add('habla')); A.aplauso(); A.feliz();
   V.est.cartelaArriba = true; const pm = moz('m-gen-001', { quedar: false }); await bach('b-gen-037'); await pm; await dormir(1.4);
   ['apB', 'apT', 'apM'].forEach(k => { V.pj[k].classList.remove('habla'); V.pj[k].style.opacity = 0; });
@@ -2414,10 +2928,10 @@ async function mCierre() {
   V.bach('escribe', 'p', 'izq'); $('.pagina').classList.add('sigue'); $('.prox').classList.add('ver'); A.pagina(); await dormir(3);
   // adiós: tecla aguda cierra el cuaderno con el acorde final (DO mayor)
   const r = await control({ pre: 'b-gen-023-' + sfx(), quieto: [[180, 3]] });
-  pc.classList.remove('on'); [36, 48, 55, 60, 64, 67, 72].forEach((x, i) => T.enAudio(T.vt + .05 + i * .02, at => A.piano(x, 66, at, 3))); await dormir(1.2);
+  pc.classList.remove('on'); if (!Sfx.juega('arpa-cierre', .9)) [36, 48, 55, 60, 64, 67, 72].forEach((x, i) => T.enAudio(T.vt + .05 + i * .02, at => A.piano(x, 66, at, 3))); await dormir(1.2); // arpa real de cierre; sin archivo, el acorde de DO mayor
   await bach('b-gen-026');
   // Bach sopla la vela
-  const v = V.vela(true); v.classList.add('apaga'); V.oscuro(true); A.sello(); await dormir(2.5); lg('vela-apagada', {}); C.clase.velaApagada = true;
+  const v = V.vela(true); v.classList.add('apaga'); V.oscuro(true); A.velaSoplo(); await dormir(2.5); lg('vela-apagada', {}); C.clase.velaApagada = true;
 }
 
 // ---------- el guion de cada clase ----------
@@ -2467,30 +2981,46 @@ LECCIONES.preludio = { nombre: 'Preludio', momentos: [['Bienvenida y postura', m
 // =====================================================================
 const Flujo = { activo: 0 };
 const A772 = { x: [], vivo: false };
-// ---------- música de la portada: Invención 1 de Bach (BWV 772), datos de Mutopia ----------
+// ---------- música de la portada: la grabación real de la Invención 1 de Bach (BWV 772) con piano real (clase/musica/portada-bwv772.mp3) ----------
+// Se oye igual con «Mi piano» o «Salamander» (es una grabación, no pasa por el selector). Empieza en el logo y sigue en la portada: ~0,35 de volumen,
+// baja a ~0,15 mientras habla Bach, en bucle con 3 s de silencio, y se apaga suave al tocar DO o al salir de la app.
 const Portada = {
-  g: null, base: .55,
-  // su propio volumen: más suave que la voz, baja cuando habla Bach y se desvanece al salir
-  nodo() { if (!A.listo) return null; const K = KitSonido; if (!Portada.g) { Portada.g = K.contexto().createGain(); Portada.g.gain.value = 0; Portada.g.connect(K.bus('piano').entrada); } return Portada.g; },
-  vol(v, tau) { const g = Portada.nodo(); if (!g) return; const t = KitSonido.ahora(); g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(v, t, tau || .12); },
-  duck(si) { if (A772.vivo) Portada.vol(si ? Portada.base * .45 : Portada.base, si ? .08 : .3); },
-  parar() { A772.vivo = false; A772.x.forEach(T.cancelar); A772.x = []; Portada.vol(0, .18); },
-  tocar() {
-    A772.x.forEach(T.cancelar); A772.x = []; A772.vivo = true; Portada.vol(Portada.base, .2); const D = MUSICA.bwv772, b = 60 / 74; let t0 = T.vt + .6, fin = 0;
-    D.notas.forEach(([n, t, d]) => { A772.x.push(T.enAudio(t0 + t * b, at => { if (!A772.vivo || document.hidden) return; const g = Portada.nodo(); if (!g) return; try { KitSonido.instrumentos.piano(g, n, Math.max(at, KitSonido.ahora()), d * b * 1.1 + .2, 52 / 127); } catch (e) { } })); fin = Math.max(fin, t + d); });
-    A772.x.push(T.en(t0 + fin * b + 3 - T.vt, () => { if (A772.vivo) Portada.tocar(); }, true));
+  a: null, base: .35, obj: 0, tim: null, alFin: null,
+  audio() {
+    if (Portada.a) return Portada.a; const a = Portada.a = new Audio('musica/portada-bwv772.mp3'); a.preload = 'auto'; a.volume = 0;
+    a.addEventListener('ended', () => { if (A772.vivo) { A772.x.push(T.en(3, () => { if (A772.vivo) Portada.empieza(); }, true)); lg('portada-bucle', {}); } });
+    return a;
   },
+  // volumen suave (constante de tiempo tau en segundos reales); alFin() cuando llega a ~0
+  vol(v, tau, alFin) {
+    Portada.obj = v; Portada.alFin = alFin || null; Portada.tau = tau || .15; if (Portada.tim) return; const a = Portada.audio();
+    Portada.tim = setInterval(() => { const d = Portada.obj - a.volume, k = 1 - Math.exp(-.04 / (Portada.tau || .15)); let nv = a.volume + d * k; if (Math.abs(d) < .004) { nv = Portada.obj; clearInterval(Portada.tim); Portada.tim = null; if (nv <= .004 && Portada.alFin) { const f = Portada.alFin; Portada.alFin = null; f(); } } try { a.volume = Math.max(0, Math.min(1, nv)); } catch (e) { } }, 40);
+  },
+  duck(si) { A772.duck = !!si; if (A772.vivo) Portada.vol(si ? .15 : Portada.base, si ? .1 : .35); },
+  parar() { A772.vivo = false; A772.x.forEach(T.cancelar); A772.x = []; const a = Portada.a; if (!a) return; Portada.vol(0, .15, () => { if (!A772.vivo) { try { a.pause(); } catch (e) { } } }); },
+  empieza() {
+    const a = Portada.audio(); try { a.currentTime = 0; } catch (e) { } A772.ok = false; Portada.vol(A772.duck ? .15 : Portada.base, .3);
+    const pr = a.play(); if (pr && pr.then) pr.then(() => { A772.ok = true; lg('portada-musica', { ok: true }); }, () => { A772.ok = false; });
+  },
+  tocar() { A772.x.forEach(T.cancelar); A772.x = []; A772.vivo = true; Portada.empieza(); },
+  // empieza ya en el logo (si el navegador deja); si estaba bloqueado, arranca de nuevo con el primer toque o tecla
+  arranca() { if (!A772.vivo) Portada.tocar(); },
+  arrancaTrasGesto() { [60, 400, 1000].forEach(ms => setTimeout(() => { if ((C.pantalla === 'logo' || C.pantalla === 'portada') && A772.vivo && !A772.ok && Portada.a && (Portada.a.paused || Portada.a.volume <= .01)) { Portada.empieza(); } }, ms)); },
 };
 // al salir de la app (otra app, pantalla apagada) la música se apaga suave; al volver a la portada, empieza de nuevo
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { if (A772.vivo) { Portada.parar(); A772.volver = true; } try { if (A.listo) setTimeout(() => { if (document.hidden) KitSonido.contexto().suspend(); }, 400); } catch (e) { } }
-  else { try { if (A.listo) KitSonido.contexto().resume(); } catch (e) { } if (A772.volver && C.pantalla === 'portada') { A772.volver = false; Portada.tocar(); } else A772.volver = false; }
+  else { try { if (A.listo) KitSonido.contexto().resume(); } catch (e) { } if (A772.volver && (C.pantalla === 'portada' || C.pantalla === 'logo')) { A772.volver = false; Portada.tocar(); } else A772.volver = false; }
 });
 A772.x.push = A772.x.push; // (lista de temporizadores de la portada)
 function ritmoAudioBloqueado() { return !(A.listo && KitSonido.contexto().state === 'running'); }
 async function mostrarLogo() {
   C.pantalla = 'logo'; const p = V.pantalla('logo', true); p.innerHTML = '<div class="perg"></div><div class="logo"><img class="m" src="arte/logo-m-capital-1k.webp" alt=""><div class="tx"><span class="ip">i&nbsp;Piano</span><span class="sb">El cuaderno de Bach</span></div></div><div class="jsb">JSB</div>';
-  V.sello.style.opacity = 0; await dormirG(.2); $('.logo', p).classList.add('ver'); await dormirG(1.7); const j = $('.jsb', p); j.style.left = 'calc(50% + 300px)'; j.style.top = 'calc(50% + 70px)'; j.classList.add('cae'); A.sello(); await dormirG(.6);
+  V.sello.style.opacity = 0;
+  // la música de fondo (Invención 1 de Bach) arranca YA en el logo si el navegador deja; si no, con el primer toque o tecla
+  A.iniciar(); try { Salida.iniciar(); } catch (e) { } Portada.arranca(); setTimeout(() => { if (C.pantalla === 'logo' && (ritmoAudioBloqueado() || !A772.ok)) V.toque.style.display = 'block'; }, 900);
+  // ~4,5 s: la M cae, «i Piano» y el subtítulo se escriben, y al final cae el sello JSB con su golpe
+  await dormirG(.3); $('.logo', p).classList.add('ver'); await dormirG(3.1); const j = $('.jsb', p); j.style.left = 'calc(50% + 300px)'; j.style.top = 'calc(50% + 70px)'; j.classList.add('cae'); A.sello(); lg('logo-sello', {}); await dormirG(1.1);
 }
 // pausas globales (fuera de las clases): el reloj virtual también las mueve
 const dormirG = seg => new Promise(res => { T.en(seg, res, true); });
@@ -2503,7 +3033,7 @@ async function mostrarPortada() {
   V.kb.mostrar(true, { grande: true, lo: 36, hi: 96 }); V.kb.limpiar(); const dos = []; for (let n = 36; n <= 96; n++) if (n % 12 === 0) dos.push(n); V.kb.poner(dos, 'ten'); V.kb.marcaDO(true);
   V.pantalla('logo', false); await dormirG(.9); if (flujo !== Flujo.activo) return;
   $('.letrero', p).style.opacity = ''; $('.letrero', p).style.animationDelay = '0s'; $('.letrero', p).style.opacity = 1;
-  A.iniciar(); Portada.tocar(); setTimeout(() => { if (C.pantalla === 'portada' && ritmoAudioBloqueado()) V.toque.style.display = 'block'; }, 900);
+  A.iniciar(); Portada.arranca(); setTimeout(() => { if (C.pantalla === 'portada' && (ritmoAudioBloqueado() || !A772.ok)) V.toque.style.display = 'block'; }, 900); // sigue sin cortes: la música ya sonaba desde el logo
   // esperar el DO: tecla que no es DO → el DO más cercano brilla + b-gen-034; a la 2.ª equivocada, cualquier tecla abre
   let malas = 0, hecho = false, ult = T.vt;
   const dicho = T.en(6, function rep() { if (hecho || C.pantalla !== 'portada') return; fondo(Voz.decir('bach', 'b-gen-033')); T.en(15, rep, true); }, true);
@@ -2533,7 +3063,10 @@ async function quienToca(post) {
   p.innerHTML = ['david', 'sarah'].map((n, i) => '<div class="retr ' + (sell(n) ? 'sell' : '') + '" data-n="' + n + '" style="left:' + (i ? 910 : 70) + 'px"><div class="ov" style="background-image:url(' + SP.ret[n].url + ')"><i></i></div><div class="nom">' + NOMBRES[n] + '</div><div class="cuadcerr"></div><div class="jsb sellado">JSB</div></div>').join('');
   V.kb.mostrar(true, { grande: true, lo: 36, hi: 84 }); V.kb.limpiar(); V.kb.poner([60], 'ten');
   V.bach(null);
-  const retr = n => $('.retr[data-n=' + n + ']', p); let elegido = null, ult = T.vt, hecho = false; const venia = n => { const r = retr(n); r.classList.add('venia'); const vw = n === 'david' ? 170 : 200, sp = V.sp('venia', SP[n].venia, n === 'david' ? 382 : 710, 0, vw, { bottom: 176, z: 30, resp: false }); sp.style.transition = 'opacity .5s'; setTimeout(() => { r.classList.remove('venia'); V.pj.venia && (V.pj.venia.style.opacity = 0); }, 1900 / T.vel + 300); };
+  const retr = n => $('.retr[data-n=' + n + ']', p); let elegido = null, ult = T.vt, hecho = false; const venia = n => { const r = retr(n); r.classList.add('venia'); const vw = n === 'david' ? 170 : 200, vx = n === 'david' ? 382 : 710; let sp = V.persona(n, 'saluda', vx + vw / 2, 360, 176, 30); // cuerpo entero: da un paso al centro y hace una venía (se inclina) 
+    if (sp) { sp.style.transition = 'opacity .5s, transform .6s ease'; sp.style.transformOrigin = '50% 100%'; sp.style.opacity = 0; void sp.offsetWidth; sp.style.opacity = 1; setTimeout(() => { sp.style.transform = 'rotate(' + (n === 'david' ? 7 : -7) + 'deg) translateY(8px)'; }, 650 / T.vel + 200); setTimeout(() => { sp.style.transform = ''; }, 1500 / T.vel + 300); }
+    else { sp = V.sp('venia', SP[n].venia, vx, 0, vw, { bottom: 176, z: 30, resp: false }); sp.style.transition = 'opacity .5s'; }
+    setTimeout(() => { r.classList.remove('venia'); sp.style.opacity = 0; if (sp.style.transform) sp.style.transform = ''; }, 1900 / T.vel + 300); };
   await dormirG(.5); if (flujo !== Flujo.activo) return;
   let ocupado = true; const intro = (async () => { if (post) { await Voz.decir('bach', 'b-gen-004'); if (post.hermanoPendiente) { retr(post.otro).classList.add('brilla'); await Voz.decir('bach', 'b-gen-028'); } } else { await Voz.decir('bach', 'b-gen-001'); await Voz.decir('bach', 'b-gen-002'); } ocupado = false; ult = T.vt; })(); fondo(intro);
   C.arr.quienListo = true;
@@ -2565,7 +3098,7 @@ async function yaHizo(n) {
   T.cancelar(quieto); pc.classList.remove('on'); return 'volver';
 }
 async function duoLibre(tipo, n) {
-  C.clase = { nino: n, tipo, reg: {}, idx: 0, libre: true, enMomento: false }; ES({ fondo: 'sala-mozart', tira: 0, kb: { lo: 48, hi: 84 } }); const K = MUSICA.k265;
+  C.clase = { nino: n, tipo, reg: {}, idx: 0, libre: true, enMomento: false }; escenaDuo(n, tipo === 'l1'); const K = MUSICA.k265;
   if (tipo === 'l1') { V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, yIni: 46, sep: 118 }, PART_POS); await Duo.entrada({ base: 0, c0: 5, id4: 'b-c1-041', notas: [{ c: 5, i: 0, n: 76 }, { c: 5, i: 1, n: 76 }, { c: 6, i: 0, n: 74 }, { c: 6, i: 1, n: 74 }, { c: 7, i: 0, n: 72 }] }); }
   else { V.palabras(['RE', 'RE', 'DO'], 'todas'); await Duo.entrada({ base: 0, c0: 6, id4: 'b-c1-074', notas: [{ c: 6, i: 0, n: 74 }, { c: 6, i: 1, n: 74 }, { c: 7, i: 0, n: 72 }] }); }
   V.partitura(null); V.palabras(null); C.clase = null; await dormirG(.5);
@@ -2589,7 +3122,7 @@ const Clase = {
     };
     Grab.activa = false; let fin = 'completa';
     for (let idx = inicio; idx < L.momentos.length; idx++) {
-      C.clase.idx = idx; C.clase.momento = L.momentos[idx][0]; lg('momento', { tipo, idx, nombre: C.clase.momento });
+      C.clase.idx = idx; C.clase.momento = L.momentos[idx][0]; C.clase.tMom = T.vt; C.clase.ej0 = (reg.medido || []).length; lg('momento', { tipo, idx, nombre: C.clase.momento }); if (idx > inicio) A.seccion(); // arpa de cambio de sección
       if (!op.prueba) { k.parcial = { tipo, idx, fecha: hoy, ms: Dia.ms() }; G.guardar(); }
       for (;;) {
         C.clase.enMomento = true;
@@ -2610,43 +3143,13 @@ const Clase = {
       reg.dur = +(T.vt - reg.t0).toFixed(1); reg.frases = (C.frases || []).length; reg.cnt = Object.assign({}, C.cnt);
       k.hechas.push({ id: tipo, fecha: hoy }); k.ultima = hoy; k.parcial = null; k.reg[tipo] = reg; G.guardar();
     } else if (fin === 'terminada' && !op.prueba) { reg.incompleta = true; k.reg[tipo + '-incompleta'] = reg; G.guardar(); }
+    if (!op.prueba && fin !== 'error') { try { Hist.registrar(n, tipo, reg, fin); } catch (e) { console.error(e); } } // historial para las gráficas del panel de papá
     lg('clase-fin', { fin, tipo, dur: +(T.vt - reg.t0).toFixed(1) }); C.ultimaClase = { fin, tipo, nino: n, dur: +(T.vt - reg.t0).toFixed(1) };
     C.clase.fin = fin; const rr = C.clase; C.clase = null; return rr;
   },
 };
 
-// ---------- panel de papá ----------
-const Panel = {
-  abrir() {
-    if (C.panel) return; C.panel = true; T.congelado = T.congelado; const p = V.pantalla('panel', true); Panel.dibujar(); lg('panel', {}); if (C.clase && !C.pausa) { Pausa.abrir('panel', { tecla: false }); V.pantalla('pausa', false); }
-  },
-  cerrar() { C.panel = false; V.pantalla('panel', false); if (C.pausa && C.pausa.motivo === 'panel') { Pausa.otra(); } },
-  tarjeta(n) {
-    const k = G.d.ninos[n], hoy = Dia.hoy(), h = ['preludio', 'l1'].filter(x => k.reg[x]).map(x => { const r = k.reg[x], c = r.cnt || {}; const med = (r.medido || []).map(m => m.tag + ': ' + (m.ok ? '✓' : '·') + ' ' + m.aciertos + '/' + m.total + (m.intentos > 1 ? ' (' + m.intentos + '.º intento)' : '')).join('<br>');
-      const min = Math.floor((r.dur || 0) / 60), seg = Math.round((r.dur || 0) % 60);
-      return '<div class="fila"><b>' + (x === 'preludio' ? 'Preludio' : 'Lección 1') + '</b> · hecha ' + r.fecha + ' · ' + min + ' min ' + seg + ' s</div>' + (n === 'sarah' && k.reto ? '<div class="fila">Reto de entrada: ' + (k.reto.do4 || '') + ' · DO encontrados ' + (k.reto.doTodos || '') + ' · ecos ' + (k.reto.ecos || '') + '</div>' : '') + (n === 'david' && k.reto && k.reto.partes ? '<div class="fila">Repaso: ' + Object.entries(k.reto.partes).map(([a, b]) => a + ' ' + (b ? '✓' : '✗')).join(' · ') + '</div>' : '') +
-        '<div class="fila">Lo medido:<br>' + (med || '—') + '</div><div class="fila">Ayudas: Bach demostró ' + (c.demos || 0) + ' vez(es) · Tic tocó con él/ella ' + (c.tic || 0) + ' vez(es)</div><div class="fila">Aporreos: ' + (c.aporreos || 0) + (r.aporreos && r.aporreos.length ? ' (' + r.aporreos.map(a => 'momento ' + (a.momento + 1)).join(', ') + ')' : '') + ' · fallos ' + (c.fallos || 0) + ' · «toca otra cosa» ' + (c.otras || 0) + ' · pausas ' + ((r.pausas || []).length) + ' · quieto ' + (c.quieto || 0) + '</div><div class="fila">Duetos con Mozart (aciertos/notas): ' + ((r.duo || []).join(' · ') || '—') + '</div><div class="fila">Para el viernes: ¿numeró bien los dedos? ¿mano redonda en el dedo 1?</div>';
-    }).join('<hr>');
-    const par = k.parcial ? '<div class="fila">Incompleta: ' + k.parcial.tipo + ' (se quedó en el momento ' + (k.parcial.idx + 1) + ')</div>' : '';
-    return '<div class="col"><h3>' + NOMBRES[n] + (k.ultima === hoy ? ' · hoy ya hizo su lección' : '') + '</h3>' + (h || '<div class="fila">Todavía sin lecciones.</div>') + par + '<div class="fila">Lecciones hechas: ' + (k.hechas.map(x => x.id + ' (' + x.fecha + ')').join(', ') || '—') + '</div></div>';
-  },
-  dibujar() {
-    const p = V.pantalla('panel', true); const sf = '<span class="sinfirmar">sin firmar</span>';
-    p.innerHTML = '<h1>Panel de papá</h1><div class="fila">Hoy: <b>' + Dia.hoy() + '</b> · piano: ' + (Entrada.dispositivos.join(', ') || 'no detectado') + ' · teclas medidas: ' + G.d.calib.lo + ' a ' + G.d.calib.hi + (G.d.ajustes.teclado ? ' · teclado en pantalla activo' : '') + '</div><div class="fila">Obras: Invención 1 en Do, BWV 772 (Mutopia)' + sf + ' · Tema K. 265 (transcripción 7-dic)' + sf + ' · Praeludium BWV 846a: sin transcribir (la guía en papel va en silencio)</div>' +
-      '<div class="tab">' + Panel.tarjeta('sarah') + Panel.tarjeta('david') + '</div><h3>Ajustes</h3><div id="pb"></div>';
-    const b = $('#pb', p), btn = (t, f, c) => { const x = el('button', c || '', b, t); x.onclick = f; return x; };
-    btn('Volver', () => Panel.cerrar());
-    btn('Simular día siguiente', () => { const d = new Date(Dia.hoy() + 'T12:00:00'); d.setDate(d.getDate() + 1); Dia.fijo = G.d.diaFijo = d.toISOString().slice(0, 10); G.guardar(); lg('dia', { fijo: Dia.fijo }); Panel.dibujar(); });
-    ['sarah|l1|Probar (no cuenta): Lección 1 de Sarah', 'david|preludio|Probar (no cuenta): Preludio de David', 'david|l1|Probar (no cuenta): Lección 1 de David'].forEach(x => { const [a, b, t] = x.split('|'); btn(t, () => { try { sessionStorage.setItem('mp-prueba', a + ':' + b); } catch (e) { } location.href = location.pathname + location.search; }); });
-    btn('Medir teclado (toca la más grave y la más aguda)', () => Panel.medir());
-    btn('Teclado en pantalla: ' + (G.d.ajustes.teclado ? 'sí' : 'no'), () => { G.d.ajustes.teclado = !G.d.ajustes.teclado; G.guardar(); Panel.dibujar(); });
-    btn('Borrar progreso', () => { if (confirm('¿Borrar todo el progreso de Sarah y David?')) { G.borrar(); Dia.fijo = null; Panel.dibujar(); lg('borrar', {}); } }, 'pel');
-  },
-  medir() {
-    const p = V.pantalla('panel', true); const fila = el('div', 'fila', $('#pb', p), '<b>Toca la tecla MÁS GRAVE del piano…</b>'); const prev = Esc.libre; let paso = 0, lo = null;
-    Esc.libre = e => { if (paso === 0) { lo = e.n; paso = 1; fila.innerHTML = 'Más grave: ' + lo + '. <b>Ahora toca la más AGUDA…</b>'; } else { const hi = e.n; if (hi > lo + 24) { G.d.calib = { lo, hi }; G.guardar(); Esc.libre = prev; Panel.dibujar(); } else fila.innerHTML = 'Esa no es más aguda. Toca la más aguda.'; } };
-  },
-};
+// ---------- panel de papá: ahora vive en panel.js ----------
 // ---------- el recorrido ----------
 async function sesion() {
   let prueba = null; try { prueba = sessionStorage.getItem('mp-prueba'); sessionStorage.removeItem('mp-prueba'); } catch (e) { }
@@ -2675,6 +3178,139 @@ async function sesion() {
     post = { n, hermanoPendiente: G.d.ninos[otro].ultima !== hoy, otro };
   }
 }
+
+/* ---- panel.js ---- */
+'use strict';
+// =====================================================================
+//  PANEL DE PAPÁ: sello JSB 3 s → resumen, una tarjeta por niño con gráficas SVG hechas por código, ajustes y créditos.
+//  Los datos salen de G.d.ninos[n].sesiones (nucleo.js · Hist). Con ?demo=1 se siembran 14 días ficticios solo en memoria.
+// =====================================================================
+const PN = { azul: '#1d3a8a', oro: '#c9971a', sello: '#8a1414', verde: '#4f8a5b', verde2: '#9cc4a0', tinta: '#3b2412', rejilla: '#e6dcbf', suave: '#8a7a5a', pista: '#efe5c6' };
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'], DIAS_L = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'], MESES_L = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const fMas = (f, d) => { const x = new Date(f + 'T12:00:00'); x.setDate(x.getDate() + d); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
+const fCorta = f => { const x = new Date(f + 'T12:00:00'); return x.getDate() + ' ' + MESES[x.getMonth()]; };
+const SEC = { sarah: ['l1'], david: ['preludio', 'l1'] }; // las lecciones de la unidad 1 de cada niño
+const NOM_LEC = { preludio: 'Preludio', l1: 'Lección 1' };
+const pnT = (x, y, t, o) => { o = o || {}; return '<text x="' + x + '" y="' + y + '" font-family="Andika,sans-serif" font-size="' + (o.s || 12) + '" font-weight="' + (o.w || 400) + '" fill="' + (o.c || PN.suave) + '" text-anchor="' + (o.a || 'middle') + '">' + t + '</text>'; };
+
+const Panel = {
+  abrir() {
+    if (C.panel) return; C.panel = true; V.pantalla('panel', true); Panel.dibujar(); lg('panel', {}); if (C.clase && !C.pausa) { Pausa.abrir('panel', { tecla: false }); V.pantalla('pausa', false); }
+  },
+  cerrar() { C.panel = false; V.pantalla('panel', false); if (C.pausa && C.pausa.motivo === 'panel') { Pausa.otra(); } },
+  // «Sonido del piano»: Salamander de la tablet o el piano que tocamos (MIDI de salida)
+  selPiano() {
+    const m = Mus.info(), sel = x => (m.ajuste === x || (m.ajuste === 'auto' && m.modo === x)) ? ' sel' : '';
+    const salida = m.salida ? 'Salida MIDI detectada: <b>' + m.salida + '</b>.' : '<b>No hay salida MIDI</b>' + (Salida.estado === 'sin-permiso' ? ' (el navegador no dio permiso)' : Salida.estado === 'sin-soporte' ? ' (este navegador no tiene Web MIDI)' : '') + ': mientras tanto suena el Salamander de la tablet.';
+    return '<div id="sel-piano"><h3>Sonido del piano</h3><div class="opc">' +
+      '<button data-p="app" id="pn-app" class="' + sel('app').trim() + '"><b>Piano de la app (Salamander)</b><span>La tablet toca la música (Mozart, Bach, demostraciones) y también lo que toca el niño. Baja el volumen del piano para no oír doble.</span></button>' +
+      '<button data-p="mio" id="pn-mio" class="' + sel('mio').trim() + '"><b>Mi piano (el que tocamos)</b><span>Lo que toca el niño suena solo en su piano; la música de la app se envía por MIDI al piano. Tic, las voces y los efectos siempre suenan en la tablet.</span></button></div>' +
+      '<div class="fila" id="pn-estado">Ahora: <b>' + (m.modo === 'mio' ? 'Mi piano (por MIDI)' : 'Piano de la app (Salamander)') + '</b>' + (m.ajuste === 'auto' ? ' · elegido solo (hay salida MIDI = Mi piano; si no, Salamander)' : '') + (m.cayo ? ' · pediste «Mi piano» pero no hay salida MIDI: suena el Salamander' : '') + '</div><div class="fila" id="pn-salida">' + salida + '</div>' +
+      '<button id="pn-prueba" class="peq">Probar el sonido (DO RE MI)</button></div>';
+  },
+  probarPiano() { A.iniciar(); try { Salida.iniciar(); } catch (e) { } const t = (A.listo ? KitSonido.ahora() : 0) + .08; [60, 62, 64].forEach((n, i) => A.piano(n, 80, t + i * .5, .6)); lg('piano-prueba', { modo: Mus.modo() }); },
+  // «oír cómo lo tocó»: la grabación del dúo de su última clase (suena aunque la clase esté en pausa: usa el reloj de audio, no el virtual)
+  oir(n) { const g = G.d.ninos[n].grab; if (!g || !g.length) return; A.iniciar(); const t = (A.listo ? KitSonido.ahora() : 0) + .1; g.forEach(([nn, tt, v]) => A.piano(nn, v || 80, t + tt, .9)); lg('panel-oir', { n }); },
+
+  // ---------- datos ----------
+  sesiones(n) { return (G.d.ninos[n].sesiones || []).slice(); },
+  minPorDia(n, dias) { const hoy = Dia.hoy(), m = {}; Panel.sesiones(n).forEach(s => { m[s.fecha] = (m[s.fecha] || 0) + (s.min || 0); }); const r = []; for (let i = dias - 1; i >= 0; i--) { const f = fMas(hoy, -i); r.push({ f, min: +(m[f] || 0).toFixed(1) }); } return r; },
+  racha(n) { const dias = new Set(Panel.sesiones(n).map(s => s.fecha)), hoy = Dia.hoy(); let f = dias.has(hoy) ? hoy : fMas(hoy, -1), r = 0; while (dias.has(f)) { r++; f = fMas(f, -1); } return r; },
+
+  // ---------- gráficas (SVG por código; azul tinta, oro, rojo sello y verdes suaves; sin 3D) ----------
+  vacio(w, h, t) { return '<svg viewBox="0 0 ' + w + ' ' + h + '" class="gr">' + pnT(w / 2, h / 2 + 4, t, { s: 14, c: PN.suave }) + '</svg>'; },
+  // (a) minutos de práctica por día, últimos 14 días
+  gMinutos(n) {
+    const d = Panel.minPorDia(n, 14), W = 520, H = 168, x0 = 30, y0 = 14, x1 = W - 6, y1 = H - 28, mx = Math.max(20, Math.ceil(Math.max(...d.map(x => x.min)) / 10) * 10);
+    if (!d.some(x => x.min > 0)) return Panel.vacio(W, 80, 'Todavía no hay clases guardadas');
+    let g = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="gr" role="img" aria-label="Minutos de práctica por día">';
+    [0, .5, 1].forEach(k => { const y = y1 - k * (y1 - y0); g += '<path d="M' + x0 + ' ' + y + 'H' + x1 + '" stroke="' + PN.rejilla + '" stroke-width="1"' + (k ? ' stroke-dasharray="3 4"' : '') + '/>' + pnT(x0 - 6, y + 4, Math.round(mx * k), { a: 'end', s: 11 }); });
+    const bw = (x1 - x0) / d.length;
+    d.forEach((x, i) => { const cx = x0 + bw * (i + .5), h = x.min / mx * (y1 - y0), hoy = i === d.length - 1;
+      if (x.min > 0) g += '<rect x="' + (cx - bw * .3) + '" y="' + (y1 - h) + '" width="' + bw * .6 + '" height="' + h + '" rx="4" fill="' + (hoy ? PN.oro : PN.azul) + '"><title>' + fCorta(x.f) + ' · ' + x.min + ' min</title></rect>' + pnT(cx, y1 - h - 4, Math.round(x.min), { s: 11, c: PN.tinta, w: 700 });
+      else g += '<circle cx="' + cx + '" cy="' + (y1 - 3) + '" r="2" fill="' + PN.rejilla + '"/>';
+      if (i % 2 === (d.length - 1) % 2) g += pnT(cx, H - 10, fCorta(x.f).replace(' ', '&nbsp;'), { s: 10.5 });
+    });
+    return g + '</svg>';
+  },
+  // (b) lecciones completadas y racha: números grandes + los últimos 14 días como puntos
+  gRacha(n) {
+    const k = G.d.ninos[n], d = Panel.minPorDia(n, 14), r = Panel.racha(n), comp = k.hechas.length, W = 520, H = 96;
+    let g = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="gr" role="img" aria-label="Lecciones completadas y racha">';
+    g += pnT(6, 44, comp, { s: 44, c: PN.azul, w: 700, a: 'start' }) + pnT(6, 66, comp === 1 ? 'lección completada' : 'lecciones completadas', { s: 12, a: 'start' });
+    g += pnT(176, 44, r, { s: 44, c: r ? PN.oro : PN.suave, w: 700, a: 'start' }) + pnT(176, 66, r === 1 ? 'día seguido' : 'días seguidos', { s: 12, a: 'start' });
+    const x0 = 300, bw = (W - 8 - x0) / 14;
+    d.forEach((x, i) => { const cx = x0 + bw * (i + .5), on = x.min > 0; g += '<circle cx="' + cx + '" cy="38" r="' + (bw * .34) + '" fill="' + (on ? PN.verde : 'none') + '" stroke="' + (on ? PN.verde : PN.rejilla) + '" stroke-width="2"><title>' + fCorta(x.f) + (on ? ' · practicó' : ' · sin clase') + '</title></circle>'; });
+    g += pnT(x0, 70, 'últimos 14 días', { s: 11, a: 'start' }) + pnT(W - 8, 70, 'hoy', { s: 11, a: 'end' });
+    return g + '</svg>';
+  },
+  // (c) acierto por ejercicio en la última clase: barras horizontales con ✓ / ⚠ y, si hay grabación, ▶
+  gEjercicios(n) {
+    const ss = Panel.sesiones(n), u = ss[ss.length - 1]; if (!u || !(u.ejercicios || []).length) return Panel.vacio(520, 80, 'Sin ejercicios medidos todavía');
+    const k = G.d.ninos[n], hayGrab = !!(k.grab && k.grab.length); let L = u.ejercicios.map(e => ({ e, bien: e.ok >= e.total }));
+    if (L.length > 9) { const mal = L.filter(x => !x.bien), bien = L.filter(x => x.bien); L = L.filter(x => mal.includes(x) || bien.slice(0, Math.max(0, 9 - mal.length)).includes(x)).slice(0, 9); }
+    const fh = 25, W = 520, H = L.length * fh + 6, xl = 190, xb = 342, xw = xb - xl - 6; let g = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="gr" role="img" aria-label="Acierto por ejercicio en la última clase">';
+    L.forEach(({ e, bien }, i) => { const y = 3 + i * fh, p = e.total ? e.ok / e.total : 0, col = bien ? PN.verde : PN.sello, tag = e.tag.length > 27 ? e.tag.slice(0, 26) + '…' : e.tag;
+      g += pnT(xl - 28, y + 15, tag, { a: 'end', s: 12, c: PN.tinta }) + '<g class="mk">' + pnT(xl - 14, y + 16, bien ? '✓' : '⚠', { s: 13, c: col, w: 700 }) + '</g>';
+      g += '<rect x="' + xl + '" y="' + (y + 5) + '" width="' + xw + '" height="12" rx="6" fill="' + PN.pista + '"/><rect x="' + xl + '" y="' + (y + 5) + '" width="' + Math.max(p ? 8 : 0, xw * p) + '" height="12" rx="6" fill="' + (bien ? PN.verde2 : '#d79a94') + '" stroke="' + col + '" stroke-width="1.2"><title>' + e.tag + ' · ' + e.ok + ' de ' + e.total + '</title></rect>';
+      g += pnT(xb + 6, y + 15, e.ok + '/' + e.total, { a: 'start', s: 12, c: PN.tinta, w: 700 });
+      if (!bien && hayGrab) g += '<g class="oir" data-n="' + n + '" style="cursor:pointer"><title>oír cómo lo tocó</title><circle cx="' + (xb + 66) + '" cy="' + (y + 11) + '" r="10" fill="' + PN.azul + '"/><path d="M' + (xb + 62.5) + ' ' + (y + 6) + 'l9 5-9 5z" fill="#fff"/></g>' + pnT(xb + 82, y + 15, 'oír cómo lo tocó', { a: 'start', s: 11 });
+    });
+    return g + '</svg>';
+  },
+  // (d) ayudas y aporreos por clase: barras apiladas pequeñas (últimas 10 clases)
+  gAyudas(n) {
+    const ss = Panel.sesiones(n).slice(-10); if (!ss.length) return Panel.vacio(520, 70, 'Sin clases todavía');
+    const W = 520, H = 110, x0 = 8, y1 = H - 22, y0 = 8, S = ss.map(s => [s.ayudas ? s.ayudas.demos || 0 : 0, s.ayudas ? s.ayudas.tic || 0 : 0, s.aporreos || 0]), mx = Math.max(3, ...S.map(a => a[0] + a[1] + a[2])), cols = [PN.azul, PN.oro, PN.sello], nom = ['Bach demostró', 'Tic tocó contigo', 'aporreos'];
+    let g = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="gr" role="img" aria-label="Ayudas y aporreos por clase">', bw = Math.min(24, 290 / (ss.length * 1.5));
+    g += '<path d="M' + x0 + ' ' + y1 + 'H' + (x0 + ss.length * bw * 1.5) + '" stroke="' + PN.rejilla + '"/>';
+    ss.forEach((s, i) => { let y = y1; const cx = x0 + 6 + i * bw * 1.5; S[i].forEach((v, j) => { if (!v) return; const h = v / mx * (y1 - y0); y -= h; g += '<rect x="' + cx + '" y="' + y + '" width="' + bw + '" height="' + (h - 1) + '" rx="3" fill="' + cols[j] + '"><title>' + fCorta(s.fecha) + ' · ' + nom[j] + ': ' + v + '</title></rect>'; }); g += pnT(cx + bw / 2, H - 8, fCorta(s.fecha).split(' ')[0], { s: 10.5 }); });
+    const lx = 340; nom.forEach((t, j) => { g += '<rect x="' + lx + '" y="' + (20 + j * 24) + '" width="12" height="12" rx="3" fill="' + cols[j] + '"/>' + pnT(lx + 20, 31 + j * 24, t, { a: 'start', s: 12, c: PN.tinta }); });
+    return g + '</svg>';
+  },
+  anillo(hechas, total) { const r = 30, c = 2 * Math.PI * r, p = total ? Math.min(1, hechas / total) : 0;
+    return '<svg viewBox="0 0 76 76" class="anillo" role="img" aria-label="Unidad 1: ' + hechas + ' de ' + total + '"><circle cx="38" cy="38" r="' + r + '" fill="none" stroke="' + PN.pista + '" stroke-width="9"/><circle cx="38" cy="38" r="' + r + '" fill="none" stroke="' + PN.oro + '" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + (c * p) + ' ' + c + '" transform="rotate(-90 38 38)"/><text x="38" y="44" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="19" fill="' + PN.azul + '">' + hechas + '/' + total + '</text></svg>'; },
+
+  detalle(n) { // el registro fino de la última clase (lo que había antes), plegado
+    const k = G.d.ninos[n], x = ['preludio', 'l1'].filter(z => k.reg[z]).pop(); if (!x) return '';
+    const r = k.reg[x], c = r.cnt || {}, med = (r.medido || []).map(m => m.tag + ': ' + (m.ok ? '✓' : '·') + ' ' + m.aciertos + '/' + m.total + (m.intentos > 1 ? ' (' + m.intentos + '.º intento)' : '')).join('<br>');
+    return '<details class="det"><summary>Detalle de la última clase · ' + NOM_LEC[x] + ' · ' + r.fecha + '</summary>' + (n === 'sarah' && k.reto ? '<div class="fila">Reto de entrada: ' + (k.reto.do4 || '') + ' · DO encontrados ' + (k.reto.doTodos || '') + ' · ecos ' + (k.reto.ecos || '') + '</div>' : '') + (n === 'david' && k.reto && k.reto.partes ? '<div class="fila">Repaso: ' + Object.entries(k.reto.partes).map(([a, b]) => a + ' ' + (b ? '✓' : '✗')).join(' · ') + '</div>' : '') +
+      '<div class="fila">Lo medido:<br>' + (med || '—') + '</div><div class="fila">Fallos ' + (c.fallos || 0) + ' · «toca otra cosa» ' + (c.otras || 0) + ' · quieto ' + (c.quieto || 0) + (r.aporreos && r.aporreos.length ? ' · aporreos en ' + r.aporreos.map(a => 'momento ' + (a.momento + 1)).join(', ') : '') + '</div><div class="fila">Duetos con Mozart (aciertos/notas): ' + ((r.duo || []).join(' · ') || '—') + '</div><div class="fila">Para el viernes: ¿numeró bien los dedos? ¿mano redonda en el dedo 1?</div></details>';
+  },
+  tarjeta(n) {
+    const k = G.d.ninos[n], hoy = Dia.hoy(), sig = lecciónSiguiente(n), seq = SEC[n], hechas = seq.filter(x => k.hechas.some(h => h.id === x)).length, p = k.parcial;
+    const actual = sig.ninguna ? 'Unidad 1 terminada' : sig.ya ? 'Hoy ya hizo su lección' : NOM_LEC[sig.id];
+    const sub = p ? 'Quedó a medias: ' + NOM_LEC[p.tipo] + ' (momento ' + (p.idx + 1) + ')' : sig.ya ? 'Sello JSB de hoy' : sig.ninguna ? 'Nada pendiente' : 'Le toca hoy';
+    return '<section class="nino" data-n="' + n + '"><header><div class="av av-' + n + '">' + NOMBRES[n][0] + '</div><div class="tt"><h2>' + NOMBRES[n] + '</h2><div class="lec"><b>' + actual + '</b> · ' + sub + '</div></div>' + '<div class="anw">' + Panel.anillo(hechas, seq.length) + '<div class="un">unidad 1</div></div></header>' +
+      '<h4>Minutos de práctica · últimos 14 días</h4>' + Panel.gMinutos(n) + '<h4>Lecciones completadas y racha</h4>' + Panel.gRacha(n) + '<h4>Acierto por ejercicio · última clase</h4>' + Panel.gEjercicios(n) + '<h4>Ayudas y aporreos por clase</h4>' + Panel.gAyudas(n) + Panel.detalle(n) + '</section>';
+  },
+  resumen() {
+    const x = new Date(Dia.hoy() + 'T12:00:00'), m = Mus.info(), disp = Entrada.dispositivos.join(', ');
+    return '<div class="res"><div class="tar"><i>Hoy</i><b>' + DIAS_L[x.getDay()] + ' ' + x.getDate() + ' de ' + MESES_L[x.getMonth()] + '</b>' + (G.d.diaFijo ? '<span>día simulado</span>' : '') + '</div>' +
+      '<div class="tar"><i>Piano conectado</i><b><span class="pt ' + (disp ? 'ok' : 'no') + '"></span>' + (disp || 'no detectado') + '</b><span>teclas medidas ' + G.d.calib.lo + ' a ' + G.d.calib.hi + (G.d.ajustes.teclado ? ' · teclado en pantalla' : '') + '</span></div>' +
+      '<div class="tar"><i>Sonido del piano</i><b>' + (m.modo === 'mio' ? 'Mi piano (MIDI)' : 'Salamander (tablet)') + '</b><span>' + (m.ajuste === 'auto' ? 'elegido solo' : 'elegido por ti') + (m.cayo ? ' · sin salida MIDI' : '') + '</span></div></div>';
+  },
+  dibujar() {
+    const p = V.pantalla('panel', true), sf = '<span class="sinfirmar">sin firmar</span>';
+    p.innerHTML = '<div class="pn"><header class="cab"><div class="sellojsb">JSB</div><div class="tit"><h1>Panel de papá</h1><div class="psub">Mi Piano · El cuaderno de Bach' + (G.demo ? ' · <b>datos de muestra (no se guardan)</b>' : '') + '</div></div><a class="bt" id="pn-guia" href="guia/" target="_blank" rel="noopener">Ver la guía</a><button class="bt" id="pn-volver">Volver</button></header>' +
+      Panel.resumen() + '<div class="ninos">' + Panel.tarjeta('sarah') + Panel.tarjeta('david') + '</div>' +
+      '<h3 class="sec">Ajustes</h3><div class="aj">' + Panel.selPiano() + '<div class="grid" id="pb"></div></div>' +
+      '<h3 class="sec">Créditos</h3><div class="cred"><p><b>Invención 1 en Do, BWV 772</b> · Johann Sebastian Bach (BGA, 1853) · transcripción en LilyPond de Jeff Covey, Mutopia Project · licencia CC BY-SA 3.0 ' + sf + '</p><p><b>Tema de las 12 variaciones K. 265</b> · Mozart · edición Breitkopf, 1878 ' + sf + '</p><p><b>Praeludium BWV 846a</b>: sin transcribir (en la guía en papel no suena nada).</p><p>Voces y sonidos generados con ElevenLabs. «Sin firmar» marca lo que Daniel aún no ha firmado.</p></div></div>';
+    p.querySelectorAll('#sel-piano button[data-p]').forEach(x => { x.onclick = () => { Mus.poner(x.dataset.p); Panel.dibujar(); }; });
+    const pb = $('#pn-prueba', p); if (pb) pb.onclick = () => Panel.probarPiano();
+    $('#pn-volver', p).onclick = () => Panel.cerrar();
+    p.querySelectorAll('.oir').forEach(x => { x.onclick = () => Panel.oir(x.dataset.n); });
+    const b = $('#pb', p), btn = (t, f, c) => { const x = el('button', c || '', b, t); x.onclick = f; return x; };
+    btn('Medir teclado', () => Panel.medir()); btn('Teclado en pantalla: ' + (G.d.ajustes.teclado ? 'sí' : 'no'), () => { G.d.ajustes.teclado = !G.d.ajustes.teclado; G.guardar(); Panel.dibujar(); });
+    btn('Simular día siguiente', () => { const d = new Date(Dia.hoy() + 'T12:00:00'); d.setDate(d.getDate() + 1); Dia.fijo = G.d.diaFijo = d.toISOString().slice(0, 10); G.guardar(); lg('dia', { fijo: Dia.fijo }); Panel.dibujar(); });
+    ['sarah|l1|Probar: Lección 1 de Sarah', 'david|preludio|Probar: Preludio de David', 'david|l1|Probar: Lección 1 de David'].forEach(x => { const [a, c, t] = x.split('|'); btn(t, () => { try { sessionStorage.setItem('mp-prueba', a + ':' + c); } catch (e) { } location.href = location.pathname + location.search; }).title = 'no cuenta en el progreso'; });
+    btn('Borrar progreso', () => { if (confirm('¿Borrar todo el progreso de Sarah y David?')) { G.borrar(); Dia.fijo = null; Panel.dibujar(); lg('borrar', {}); } }, 'pel');
+  },
+  medir() {
+    const p = V.pantalla('panel', true); const fila = el('div', 'fila med', $('#pb', p), '<b>Toca la tecla MÁS GRAVE del piano…</b>'); const prev = Esc.libre; let paso = 0, lo = null;
+    Esc.libre = e => { if (paso === 0) { lo = e.n; paso = 1; fila.innerHTML = 'Más grave: ' + lo + '. <b>Ahora toca la más AGUDA…</b>'; } else { const hi = e.n; if (hi > lo + 24) { G.d.calib = { lo, hi }; G.guardar(); Esc.libre = prev; Panel.dibujar(); } else fila.innerHTML = 'Esa no es más aguda. Toca la más aguda.'; } };
+  },
+};
 
 /* ---- gancho.js ---- */
 'use strict';
@@ -2732,24 +3368,35 @@ window.__clase = {
     const vis = e => { if (!e) return false; for (let n = e; n && n !== E; n = n.parentElement) { const cs = getComputedStyle(n); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < .3) return false; } const r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4; };
     const zde = e => { let n = e; while (n && n !== E) { const z = getComputedStyle(n).zIndex; if (z !== 'auto') return +z; n = n.parentElement; } return 0; };
     const nombre = e => e.id ? '#' + e.id : (e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\s+/)[0] : e.tagName);
-    const sujetos = [['bach', V.pj.bach], ['tic', V.pj.tic]].filter(([, e]) => vis(e));
+    const sujetos = [['bach', V.pj.bach], ['tic', V.pj.tic]].concat(V.est.duo && C.clase ? [['nino', V.pj[C.clase.nino]]] : []).filter(([, e]) => vis(e)); // en el dúo también se vigila al niño que toca: ni se sale ni lo tapa la partitura
     // candidatos: todo lo que cuelga de #esc y no es fondo ni capa; los sprites de la capa de personajes cuentan por separado
     const cand = []; [...E.children].forEach(e => { if (e === V.capaPj || e.classList.contains('bg') || e.id === 'oscuro') return; if (vis(e)) cand.push(e); });
     [...V.capaPj.children].forEach(e => { if (vis(e)) cand.push(e); });
     // y las pantallas internas (cartela de ya-hizo, etc.) no tapan a nadie: solo se miran los elementos directos y los sprites
     sujetos.forEach(([q, e]) => {
       if (e.getAnimations().some(an => ['left', 'top', 'opacity'].includes(an.transitionProperty))) return; // en pleno desplazamiento: se mide cuando se asienta
-      const b = caja(e), a = (b.x1 - b.x0) * (b.y1 - b.y0), zs = zde(e), mot = [];
+      let b = caja(e); const body = b, zs = zde(e); let pend = null;
+      // el péndulo es parte de Tic: su caja (varilla + bola) se suma a la de Tic, y no debe meterse en el teclado
+      if (q === 'tic' && vis(V.pj.ticp)) { const rod = V.pj.ticp.firstChild, r1 = caja(rod), r2 = caja(rod.firstChild); pend = { x0: Math.min(r1.x0, r2.x0), y0: Math.min(r1.y0, r2.y0), x1: Math.max(r1.x1, r2.x1), y1: Math.max(r1.y1, r2.y1), z: zde(V.pj.ticp) }; b = { x0: Math.min(b.x0, pend.x0), y0: Math.min(b.y0, pend.y0), x1: Math.max(b.x1, pend.x1), y1: Math.max(b.y1, pend.y1) }; }
       if (b.x0 < -2 || b.y0 < -2 || b.x1 > 1282 || b.y1 > V.H + 2) out.push({ quien: q, tipo: 'fuera', caja: [b.x0, b.y0, b.x1, b.y1].map(Math.round) });
+      if (pend && V.kbVisible && pend.y1 > V.kbTop() + .5) out.push({ quien: q, tipo: 'pendulo-sobre-teclado', pct: Math.round(pend.y1 - V.kbTop()), por: 'péndulo baja a ' + Math.round(pend.y1) + ' y el teclado empieza en ' + Math.round(V.kbTop()) });
       const rs = [];
-      cand.forEach(c => { if (c === e || c === V.pj[q === 'tic' ? 'ticp' : '__']) return; if (c.classList.contains('pant') && !c.classList.contains('on')) return; if (zde(c) <= zs) return; if (c.getAnimations().some(an => an.transitionProperty === 'opacity' && an.playState === 'running')) return; if (c.classList.contains('pant')) return; if (['sello', 'btn-pausa', 'tira'].includes(c.id)) return; const r = caja(c); rs.push({ c, r }); });
+      cand.forEach(c => { if (c === e || c === V.pj[q === 'tic' ? 'ticp' : '__']) return; if (c.classList.contains('pant') && !c.classList.contains('on')) return; if (zde(c) <= zs) return; if (c.getAnimations().some(an => an.transitionProperty === 'opacity' && an.playState === 'running')) return; if (c.classList.contains('pant')) return; if (['sello', 'btn-pausa', 'tira'].includes(c.id)) return; const r = caja(c); rs.push({ c, r, z: zde(c) }); });
+      const dentro = (p, r) => p.x >= r.x0 && p.x <= r.x1 && p.y >= r.y0 && p.y <= r.y1;
       let tapados = 0, N = 30, por = {};
-      for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const px = b.x0 + (i + .5) / N * (b.x1 - b.x0), py = b.y0 + (j + .5) / N * (b.y1 - b.y0); const hit = rs.find(({ r }) => px >= r.x0 && px <= r.x1 && py >= r.y0 && py <= r.y1); if (hit) { tapados++; const nm = nombre(hit.c); por[nm] = (por[nm] || 0) + 1; } }
+      for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const p = { x: b.x0 + (i + .5) / N * (b.x1 - b.x0), y: b.y0 + (j + .5) / N * (b.y1 - b.y0) }; const zp = pend && dentro(p, pend) && !dentro(p, body) ? pend.z : zs; const hit = rs.find(h => h.z > zp && dentro(p, h.r)); if (hit) { tapados++; const nm = nombre(hit.c); por[nm] = (por[nm] || 0) + 1; } }
       const pc = tapados / (N * N);
       if (pc > .08) out.push({ quien: q, tipo: 'tapado', pct: Math.round(pc * 100), por: Object.keys(por).map(n => n + ' ' + Math.round(por[n] / (N * N) * 100) + '%').join(', ') });
     });
+    // escena del dúo: solo se ve al niño que toca; la partitura grande no la tapa ninguna cartela ni personaje
+    if (V.est.duo) {
+      ['bach', 'mozart', 'tic'].forEach(q => { const e = V.pj[q], apaga = x => !x || x.getAnimations().some(an => an.transitionProperty === 'opacity' && an.playState === 'running'); /* aún desvaneciéndose de la escena anterior: no cuenta */ if ((vis(e) && !apaga(e)) || (q === 'tic' && vis(V.pj.ticp) && !apaga(V.pj.ticp))) out.push({ quien: q, tipo: 'no-debe-verse-en-el-duo' }); });
+      if (Part.visible && Part.cv && vis(Part.cv)) { const pb = caja(Part.cv), area = (pb.x1 - pb.x0) * (pb.y1 - pb.y0); const choca = (nombre, b) => { const w = Math.min(pb.x1, b.x1) - Math.max(pb.x0, b.x0), h = Math.min(pb.y1, b.y1) - Math.max(pb.y0, b.y0); if (w > 0 && h > 0 && w * h / area > .015) out.push({ quien: nombre, tipo: 'sobre-partitura', pct: Math.round(w * h / area * 100) }); };
+        if (V.cartelaE && vis(V.cartelaE)) choca('cartela', caja(V.cartelaE)); if (vis(V.pal)) choca('palabras', caja(V.pal)); const nn = C.clase && V.pj[C.clase.nino]; if (nn && vis(nn)) choca('nino', caja(nn)); }
+    }
     return out;
   },
+  piano() { return Mus.info(); }, midiLog() { return Salida.log.slice(); }, sfx() { return { cargados: Object.keys(Sfx.buf), lista: window.SFX_LISTA || [] }; },
   frases() { return (C.frases || []).slice(); },
   guardado() { return JSON.parse(JSON.stringify(G.d)); },
   pausar() { Pausa.abrir('boton', { tecla: false }); }, panel() { Panel.abrir(); },
@@ -2758,7 +3405,7 @@ window.__clase = {
 (async function arrancar() {
   Voz.txt = (window.VOZ || {}).txt || {}; Voz.dur = (window.VOZ || {}).dur || {};
   V.iniciar();
-  await Promise.all(ARTE.map(cargarImg)); prepararSprites();
+  await Promise.all(ARTE.map(cargarImg)); prepararSprites(); try { await Pers.cargar(); } catch (e) { console.warn('hojas', e); }
   try { await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]); } catch (e) { }
   Entrada.alCambiar = () => {
     const hay = Entrada.dispositivos.length > 0; if (hay) C.arr.huboPiano = true;
@@ -2766,7 +3413,8 @@ window.__clase = {
     else if (hay && C.pausa && C.pausa.cable) { try { new Audio('voces/b-gen-012.ogg').play().catch(() => { }); } catch (e) { } Pausa.seguir(); }
     if (hay) C.huboPiano2 = true;
   };
-  try { Entrada.iniciarMidi(); } catch (e) { }
+  const alCamb = Entrada.alCambiar; Entrada.alCambiar = () => { alCamb && alCamb(); try { Salida.buscar(); } catch (e) { } };
+  try { Entrada.iniciarMidi(); } catch (e) { } try { Salida.iniciar(); } catch (e) { }
   window.__clase.listo = true; C.listo = true; lg('listo', {});
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => { });
   sesion().catch(e => { if (e !== CANCELA) console.error(e); });

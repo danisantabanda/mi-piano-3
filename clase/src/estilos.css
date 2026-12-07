@@ -126,7 +126,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1a1008;font-family:
 #p-panel button.pel{background:#f3c9c0}
 .sinfirmar{display:inline-block;font:italic 16px Alegreya,serif;color:#8a4a10;border:1px dashed #8a4a10;border-radius:8px;padding:1px 8px;margin-left:8px}
 #p-nopiano{z-index:48;background:rgba(20,12,4,.9);display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff6dc;font:700 30px Andika,sans-serif;text-align:center;gap:18px}
-#toque-sonido{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:46;font:700 17px Andika,sans-serif;color:#fff6dc;background:rgba(42,26,12,.7);border:2px solid var(--oro);padding:6px 16px;border-radius:14px;cursor:pointer;display:none}
+#toque-sonido{z-index:52!important;position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:46;font:700 17px Andika,sans-serif;color:#fff6dc;background:rgba(42,26,12,.7);border:2px solid var(--oro);padding:6px 16px;border-radius:14px;cursor:pointer;display:none}
 .musica-cv{position:absolute;left:40px;right:40px;top:104px;height:340px;z-index:10;border-radius:14px;background:rgba(250,240,208,.93);border:3px solid var(--oro);box-shadow:0 8px 22px rgba(0,0,0,.4);transition:opacity .6s}
 .hoja{position:absolute;left:50%;top:96px;transform:translateX(-50%);width:760px;height:380px;z-index:10;border-radius:10px;background:radial-gradient(ellipse at 50% 40%,#f8eccb,#eadba7);border:3px solid var(--oro);box-shadow:0 8px 22px rgba(0,0,0,.45);transition:opacity .6s}
 .chips{position:absolute;left:50%;top:160px;transform:translateX(-50%);display:flex;gap:16px;z-index:12}
@@ -138,8 +138,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1a1008;font-family:
 #depurar{position:absolute;right:6px;bottom:2px;font:10px monospace;color:#fff;opacity:.0;z-index:99}
 
 .vela.ll .cuerpo{display:none}
-.logo .ip{transition:clip-path 1.1s ease-out .55s}
-.logo .sb{transition:opacity .8s ease 1.3s}
+.logo .ip{transition:clip-path 1.7s ease-out .9s}
+.logo .sb{transition:opacity 1.1s ease 2.2s}
 .bl.marca,.bl.ten{}
 #kb .bl.ten,#kb .ng.ten{animation:piz 1.8s ease-in-out infinite}
 .resp2{animation:resp 4.2s ease-in-out infinite}
@@ -148,3 +148,21 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1a1008;font-family:
 .retr.sell .cuadcerr{display:block}
 .cuadcerr::before{content:"";position:absolute;right:14px;top:-4px;bottom:-4px;width:12px;background:linear-gradient(90deg,#8f1b1b,#c23030,#8f1b1b);box-shadow:0 0 4px rgba(0,0,0,.4)}
 .cuadcerr::after{content:"";position:absolute;left:10px;top:10px;width:46px;height:36px;border:2px solid rgba(232,185,60,.8);border-radius:3px}
+
+#sel-piano .opc{display:flex;gap:18px;flex-wrap:wrap;margin:4px 0 8px}
+#sel-piano .opc button{flex:1;min-width:380px;text-align:left;display:flex;flex-direction:column;gap:4px;font-weight:400;margin:0;padding:12px 18px;background:rgba(255,250,232,.7)}
+#sel-piano .opc button b{font:700 22px Andika,sans-serif}
+#sel-piano .opc button span{font:500 17px/1.3 Andika,sans-serif}
+#sel-piano .opc button.sel{border-color:#c9971a;border-width:4px;background:#ffe9a8;box-shadow:0 0 0 3px rgba(201,151,26,.35)}
+.pers .fr{position:absolute;left:0;top:0;max-width:none;pointer-events:none;user-select:none}
+
+/* barra «ruta»: dónde van en la clase (discreta, sin números) */
+#ruta{position:absolute;left:112px;right:112px;top:20px;height:28px;z-index:41;opacity:0;transition:opacity .9s;pointer-events:none}
+#ruta .lin{position:absolute;left:0;right:0;top:13px;height:2px;border-radius:2px;background:rgba(201,151,26,.4);box-shadow:0 0 6px rgba(232,185,60,.25)}
+#ruta .hec{position:absolute;left:0;top:12px;height:4px;border-radius:3px;width:0;background:linear-gradient(90deg,rgba(232,185,60,.25),#e8b93c);box-shadow:0 0 8px rgba(232,185,60,.7);transition:width 1.4s ease}
+#ruta .mojones i{position:absolute;top:10px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:rgba(243,230,196,.9);border:1.5px solid var(--oro)}
+#ruta .tic{position:absolute;top:-1px;width:40px;height:30px;margin-left:-20px;left:0;background:center/contain no-repeat;transition:left 1.4s ease;filter:drop-shadow(0 2px 3px rgba(40,20,0,.55))}
+#ruta.sin .hec,#ruta.sin .tic{transition:none}
+.chip img.manoic{width:78px;height:78px;object-fit:cover;border-radius:12px}
+.cartela.duo{left:auto;right:36px;bottom:158px;top:auto;max-width:480px}
+.musica-cv{background:rgba(250,240,208,.975)}

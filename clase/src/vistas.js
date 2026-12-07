@@ -2,7 +2,7 @@
 // =====================================================================
 //  VISTAS: fondos, personajes recortados por código, teclado espejo, palabras, cartelas, iconos
 // =====================================================================
-const ARTE = (/*@arte*/'portada-salon-hd estudio-dia sala-dia sala-tarde sala-mozart sala-velas rincon-dia pausa-cuaderno retratos-ninos ninos-venia bach-poses tic-posado aplauso logo-m-capital-1k cartela').split(' ');
+const ARTE = (/*@arte*/'portada-salon-hd estudio-dia sala-dia sala-tarde sala-velas rincon-dia pausa-cuaderno mano-nino retratos-ninos ninos-venia bach-poses tic-posado aplauso logo-m-capital-1k cartela').split(' ');
 const IMG = {};
 // rectángulos medidos sobre las láminas de 1376×768
 const REC = {
@@ -64,14 +64,18 @@ const SVG = {
   banco: '<svg viewBox="0 0 64 64"><rect x="8" y="30" width="48" height="12" rx="4" fill="#f3ead0" stroke="#3b2412" stroke-width="3"/><path d="M14 42v14M50 42v14" stroke="#3b2412" stroke-width="4" stroke-linecap="round"/><path d="M26 30v-6M38 30v-6" stroke="#c9971a" stroke-width="4" stroke-linecap="round"/></svg>',
   pies: '<svg viewBox="0 0 64 64"><path d="M14 44c0-10 6-22 10-22s6 10 4 22z" fill="#f3ead0" stroke="#3b2412" stroke-width="3"/><path d="M34 44c0-10 6-22 10-22s6 10 4 22z" fill="#f3ead0" stroke="#3b2412" stroke-width="3"/><path d="M8 54h48" stroke="#3b2412" stroke-width="4" stroke-linecap="round"/></svg>',
   espalda: '<svg viewBox="0 0 64 64"><path d="M32 8v48" stroke="#3b2412" stroke-width="6" stroke-linecap="round"/><path d="M22 18l10-10 10 10" fill="none" stroke="#c9971a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="14" r="0" /></svg>',
-  mano: '<svg viewBox="0 0 64 64"><path d="M12 44c0-16 10-26 22-26s20 8 20 22c0 6-4 10-10 10H22c-6 0-10-2-10-6z" fill="#f3ead0" stroke="#3b2412" stroke-width="3"/><circle cx="32" cy="30" r="9" fill="none" stroke="#c9971a" stroke-width="3" stroke-dasharray="3 3"/></svg>',
+  // icono de la postura de la mano: la mano de niño de verdad (arte/mano-nino.webp)
+  mano: '<img class="manoic" src="arte/mano-nino.webp" alt="">',
   cable: '<svg viewBox="0 0 220 90"><path d="M10 45h60" stroke="#f3ead0" stroke-width="8" stroke-linecap="round"/><rect x="70" y="30" width="34" height="30" rx="4" fill="#cfcfcf" stroke="#3b2412" stroke-width="3"/><rect x="118" y="30" width="34" height="30" rx="4" fill="#cfcfcf" stroke="#3b2412" stroke-width="3"/><path d="M152 45h58" stroke="#f3ead0" stroke-width="8" stroke-linecap="round"/><path d="M106 20l6 50" stroke="#c23030" stroke-width="5" stroke-linecap="round"/></svg>',
   negra: '<svg viewBox="0 0 30 80"><ellipse cx="11" cy="62" rx="11" ry="8" transform="rotate(-20 11 62)" fill="#3b2412"/><path d="M21 59V8" stroke="#3b2412" stroke-width="3"/></svg>',
-  // la mano dibujada con los dedos numerados (hoja 1) ; marcados = dedos resaltados
-  manoHoja(marc) { const c = ['#c23030', '#d97a1a', '#c9971a', '#4a8a3a', '#2a5ab0'], f = [[40, 150, 20, 96], [86, 96, 70, 30], [128, 80, 128, 16], [170, 96, 186, 30], [212, 150, 236, 100]];
-    let s = '<svg viewBox="0 0 260 230" width="100%" height="100%"><path d="M60 214C30 170 34 130 56 112 70 100 84 118 90 128L92 60C94 40 120 40 122 60L124 100 130 36C132 14 158 14 160 36L160 100 170 50C174 30 198 34 196 54L190 118 214 86C228 70 246 82 238 100 224 150 218 190 190 214z" fill="#f6dcb4" stroke="#3b2412" stroke-width="4" stroke-linejoin="round"/>';
-    [[56, 118], [92, 52], [140, 30], [180, 50], [226, 96]].forEach(([x, y], i) => { const on = !marc || marc.includes(i + 1); s += '<circle cx="' + x + '" cy="' + y + '" r="' + (on ? 17 : 13) + '" fill="' + (on ? c[i] : '#cdbb94') + '" stroke="#3b2412" stroke-width="3"/><text x="' + x + '" y="' + (y + 8) + '" font-family="Andika,sans-serif" font-weight="700" font-size="22" fill="#fff" text-anchor="middle">' + (i + 1) + '</text>'; });
-    return s + '</svg>'; },
+  // la mano de niño (arte/mano-nino.webp, 1024×1024) con círculos numerados 1-5 puestos por código sobre las puntas; marc = dedos resaltados en dorado (el resto, más tenues)
+  manoHoja(marc) {
+    const P = [[242, 470], [393, 230], [537, 190], [661, 240], [757, 363]]; // centros de los círculos, un poco por dentro de cada punta (px del original)
+    let s = '<div class="mano" style="position:relative;height:100%;aspect-ratio:1/1;max-width:100%;margin:0 auto"><img src="arte/mano-nino.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 64% 62% at 50% 52%,#000 66%,transparent 100%);mask-image:radial-gradient(ellipse 64% 62% at 50% 52%,#000 66%,transparent 100%)" draggable="false">';
+    P.forEach(([x, y], i) => { const on = !marc || marc.includes(i + 1);
+      s += '<div class="dedo' + (on ? ' on' : '') + '" style="position:absolute;left:' + (x / 10.24).toFixed(2) + '%;top:' + (y / 10.24).toFixed(2) + '%;width:11.5%;height:11.5%;margin:-5.75% 0 0 -5.75%;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 ' + (on ? 1 : .8) + 'em Andika,sans-serif;color:' + (on ? '#fff' : 'rgba(255,246,220,.9)') + ';container-type:size;background:' + (on ? 'radial-gradient(circle at 35% 30%,#ffe48a,#c9971a 70%)' : 'rgba(150,120,70,.45)') + ';border:3px solid ' + (on ? '#8a5a08' : 'rgba(90,60,20,.4)') + ';box-shadow:' + (on ? '0 0 0 4px rgba(255,214,90,.55),0 0 18px 6px rgba(255,200,60,.75)' : 'none') + ';opacity:' + (on ? 1 : .6) + '"><span style="font-size:60cqh;line-height:1;text-shadow:0 1px 2px rgba(80,40,0,.7)">' + (i + 1) + '</span></div>'; });
+    return s + '</div>';
+  },
 };
 
 // ---------- escena ----------
@@ -83,6 +87,7 @@ V.iniciar = function () {
   V.capaPj = el('div', 'cap', E); V.capaPj.style.pointerEvents = 'none';
   V.pal = el('div', '', E); V.pal.id = 'palabras';
   V.tiraE = el('div', '', E); V.tiraE.id = 'tira'; for (let i = 0; i < 7; i++) el('i', '', V.tiraE); V.tiraE.style.opacity = 0;
+  V.rutaE = el('div', '', E, '<div class="lin"></div><div class="hec"></div><div class="mojones"></div><div class="tic"></div>'); V.rutaE.id = 'ruta'; // barra sutil «dónde vamos»: un Tic diminuto avanza por una línea dorada
   V.sello = el('div', '', E, 'JSB'); V.sello.id = 'sello';
   V.btnPausa = el('div', '', E, SVG.cuaderno); V.btnPausa.id = 'btn-pausa'; V.btnPausa.style.display = 'none';
   V.tecl = el('div', '', E); V.tecl.id = 'teclado'; V.kbE = el('div', '', V.tecl); V.kbE.id = 'kb'; V.tecl.style.opacity = 0; V.tecl.style.pointerEvents = 'none';
@@ -119,36 +124,72 @@ V.sp = function (id, sp, x, y, w, op) {
   d.style.zIndex = op.z || 5; d.style.transform = op.tf || ''; d.classList.toggle('resp', op.resp !== false);
   return d;
 };
+// un personaje con cuadros completos en una pose, apoyado sobre el suelo en x (centro) y a «bottom» px del borde de abajo; null si no tiene hojas (se usa el recorte de siempre)
+V.persona = function (id, pose, x, alto, bottom, z) { if (!Pers.tiene(id)) return null; const P = Pers.crear(id); P.pose(pose); P.el.classList.remove('resp'); return P.colocar({ alto, x, bottom, z: z || 7 }); };
 V.ocultar = id => { const d = V.pj[id]; if (d) d.style.opacity = 0; };
 V.limpiarPj = () => { Object.keys(V.pj).forEach(k => { V.pj[k].style.opacity = 0; }); V.cartelaOculta(); V.palabras(null); V.partitura && V.partitura(null); V.hoja(null); V.chips(null); V.est.bach = null; V.est.tic = null; };
-const TAM = { g: 500, m: 360, p: 250 };
+const TAM = { g: 470, m: 430, p: 300 }; // alto de Bach (cuerpo entero): ~430 px junto a la acción
+const POSE_HOJA = { libro: 'libro', escribe: 'escribe', escribe2: 'escribe', canta: 'canta', rodillas: 'sentado' };
 V.bach = function (pose, tam, lado, op) {
   op = op || {}; if (!pose) { V.ocultar('bach'); V.est.bach = null; return; }
+  if (Pers.tiene('bach')) { // cuadros completos (hojas): sin recortes ni disolvencias
+    const P = Pers.crear('bach'), kb = V.kbVisible ? V.H - V.kbTop() - 6 : 8; V.est.bach = { pose, tam, lado, kbAntes: V.kbVisible }; // los pies quedan apoyados justo en el borde del teclado espejo
+    P.pose(POSE_HOJA[pose] || pose); P.colocar({ alto: TAM[tam || 'm'], lado, bottom: op.bottom != null ? op.bottom : kb, z: 6 }); V.bachE = P.el; return P.el;
+  }
   const sp = SP.bach[pose], h = TAM[tam || 'm'], w = h * sp.w / sp.h, kb = V.kbVisible ? 150 : 8;
   const x = lado === 'izq' ? 40 : lado === 'centro' ? (1280 - w) / 2 : 1280 - w - 36;
   V.est.bach = { pose, tam, lado, kbAntes: V.kbVisible }; const d = V.sp('bach', sp, x, 0, w, { bottom: op.bottom != null ? op.bottom : kb, resp: true, z: 6, fade: pose === 'rodillas' ? 0 : 15 });
   V.bachE = d; d.classList.toggle('habla', !!V.hablaOn); return d;
 };
-V.habla = function (si) { V.hablaOn = si; const d = V.pj.bach; if (d) d.classList.toggle('habla', !!si && d.style.opacity != 0); };
+V.habla = function (si) { V.hablaOn = si; const d = V.pj.bach; if (Pers.inst.bach) { const P = Pers.inst.bach; P.libre = !!si; if (!si) P.calla(); return; } if (d) d.classList.toggle('habla', !!si && d.style.opacity != 0); };
 V.sentarse = function (si) { if (si && V.est.bach) { V.est.bachGuard = Object.assign({}, V.est.bach); V.bach('rodillas', V.est.bach.tam, V.est.bach.lado); if (V.est.tic) V.tic('duerme'); } else if (!si && V.est.bachGuard) { const b = V.est.bachGuard; V.est.bachGuard = null; V.bach(b.pose, b.tam, b.lado); if (V.est.tic) V.tic('posado'); } };
-// Tic: cuerpo (recortado) + péndulo dibujado por código que se mueve con el pulso
+// Tic: cuerpo (cuadro completo si hay hojas; si no, el recorte) + péndulo dibujado por código que se mueve con el pulso.
+// El péndulo cuelga ENTERO y por delante de lo que tenga debajo (z 23, sobre el teclado espejo): Tic se sube lo justo para que no se meta en el teclado.
+const Z_TIC = 9, Z_PEND = 23, R_PEND = 92, BOLA = 16;
+V.kbTop = function () { return V.kbVisible ? V.H - (V.tecl.classList.contains('grande') ? 168 : 150) : V.H - 6; };
 V.tic = function (estado, x, y, esc) {
   if (!estado) { V.ocultar('tic'); V.ocultar('ticp'); V.est.tic = null; return; }
-  const st = V.est.tic || { x: x != null ? x : 560, y: y != null ? y : 300, esc: esc || .7 }; if (x != null) st.x = x; if (y != null) st.y = y; if (esc) st.esc = esc; st.estado = estado; V.est.tic = st;
-  const clave = estado === 'vuela' ? 'vuela' : estado === 'duerme' ? 'duerme' : 'cuerpo', sp = SP.tic[clave], w = sp.w * st.esc * (clave === 'vuela' ? .82 : 1);
-  V.sp('tic', sp, st.x, st.y, w, { z: 9, resp: false });
-  const d = V.pj.tic; d.dataset.estado = estado;
-  let p = V.pj.ticp; if (!p) { p = V.pj.ticp = el('div', 'sp', V.capaPj); p.style.cssText += ';width:0;height:0;filter:none;transition:opacity .7s'; p.innerHTML = '<div class="rod" style="position:absolute;left:-2px;top:0;width:5px;height:92px;background:linear-gradient(#e8b93c,#a97a14);border-radius:3px;transform-origin:50% 0"><div style="position:absolute;left:-11px;bottom:-14px;width:27px;height:27px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a0,#c9971a 60%,#7a5410)"></div></div>'; }
-  const h = d.offsetHeight || sp.h * st.esc; p.style.left = (st.x + w * .43) + 'px'; p.style.top = (st.y + (clave === 'cuerpo' || clave === 'duerme' ? h - 2 : h * .8)) + 'px'; p.style.zIndex = 8; p.style.opacity = estado === 'vuela' ? 0 : 1; V.rod = p.firstChild; V.rod.style.height = (92 * st.esc / .7) + 'px';
+  const st = V.est.tic || { x0: x != null ? x : 560, y0: y != null ? y : 300, esc: esc || .7 }; if (x != null) st.x0 = x; if (y != null) st.y0 = y; if (esc) st.esc = esc; st.estado = estado; V.est.tic = st;
+  const clave = estado === 'vuela' ? 'vuela' : estado === 'duerme' ? 'duerme' : 'cuerpo', sp = SP.tic[clave], hojas = Pers.tiene('tic'), TD = hojas && Pers.datos.tic;
+  // con hojas (cuadro completo, sin péndulo): el ancho lo da la escala y el alto sale del dibujo; sin hojas, el recorte de siempre
+  const w = hojas ? 340 * st.esc / .7 : sp.w * st.esc * (clave === 'vuela' ? .82 : 1), h = hojas ? w * TD.altoVisible / TD.anchoVisible : w * sp.h / sp.w;
+  const bajo = hojas ? h - 2 : clave === 'vuela' ? h * .8 : h - 2, R = R_PEND * st.esc / .7, total = bajo + R + BOLA;
+  st.x = st.x0; st.y = st.y0; if (clave !== 'vuela') st.y = Math.min(st.y0, Math.max(40, V.kbTop() - 8 - total)); // el péndulo termina antes del teclado
+  let d;
+  if (hojas) { const P = Pers.crear('tic'); P.pose(estado === 'vuela' ? 'vuela' : estado === 'duerme' ? 'duerme' : 'posado'); d = P.colocar({ alto: h, x: st.x + w / 2, bottom: V.H - (st.y + h), z: Z_TIC }); }
+  else d = V.sp('tic', sp, st.x, st.y, w, { z: Z_TIC, resp: false });
+  d.dataset.estado = estado;
+  let p = V.pj.ticp; if (!p) { p = V.pj.ticp = el('div', 'sp', V.capaPj); p.style.cssText += ';width:0;height:0;filter:none;transition:opacity .7s'; p.innerHTML = '<div class="rod" style="position:absolute;left:-2px;top:0;width:5px;height:' + R_PEND + 'px;background:linear-gradient(#e8b93c,#a97a14);border-radius:3px;transform-origin:50% 0"><div class="bola" style="position:absolute;left:-11px;bottom:-14px;width:27px;height:27px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a0,#c9971a 60%,#7a5410)"></div></div>'; }
+  p.style.left = (st.x + w * (hojas ? .5 : .43)) + 'px'; p.style.top = (st.y + bajo) + 'px'; p.style.zIndex = Z_PEND; p.style.opacity = estado === 'vuela' ? 0 : 1; V.rod = p.firstChild; V.rod.style.height = R + 'px';
 };
 // el péndulo sigue al pulso (tiempo virtual); sin pulso, cuelga quieto
 V.pulso = { t0: 0, b: 1, act: false };
 V.cuadro = function () {
   if (V.rod) { let a = 0; if (V.pulso.act) { a = 26 * Math.cos(Math.PI * (T.vt - V.pulso.t0) / V.pulso.b); } V.rod.style.transform = 'rotate(' + a.toFixed(1) + 'deg)'; }
   if (V.partitura && V.partIlum) V.partIlum();
+  V.rutaCuadro(); Pers.cuadro();
+};
+// ---------- barra «ruta»: progreso real de la clase (momento + fracción dentro del momento; sin números ni texto) ----------
+// La fracción dentro del momento crece con el tiempo y con los ejercicios hechos y nunca llega al final del momento (el siguiente momento la empuja).
+V.ruta = { v: -1, n: 0, img: false, max: 0, clase: null };
+V.rutaProgreso = function () {
+  const c = C.clase; if (!c || c.libre || !LECCIONES[c.tipo]) return -1; const n = LECCIONES[c.tipo].momentos.length;
+  if (c.velaApagada || c.fin === 'completa') return 1;
+  const ejs = Math.max(0, ((c.reg && c.reg.medido) ? c.reg.medido.length : 0) - (c.ej0 || 0)), dt = Math.max(0, T.vt - (c.tMom != null ? c.tMom : T.vt)), f = .92 * (1 - Math.exp(-(dt + 14 * ejs) / 110));
+  return Math.min(1, ((c.idx || 0) + f) / n);
+};
+V.rutaCuadro = function () {
+  const R = V.ruta, E = V.rutaE; if (!E) return; const on = C.pantalla === 'clase' && !!C.clase && !C.clase.libre;
+  const vis = on && !C.panel; if (vis !== R.vis) { R.vis = vis; E.style.opacity = vis ? 1 : 0; }
+  if (!on) { R.clase = null; R.max = 0; return; }
+  const L = LECCIONES[C.clase.tipo]; if (!L) return;
+  if (R.n !== L.momentos.length) { R.n = L.momentos.length; E.querySelector('.mojones').innerHTML = new Array(R.n + 1).fill('<i></i>').join(''); [...E.querySelectorAll('.mojones i')].forEach((m, i) => { m.style.left = (i / R.n * 100) + '%'; }); }
+  if (!R.img) { const url = Pers.tiene('tic') ? Pers.datos.tic.cuadros[0].url : (SP.tic.cuerpo && SP.tic.cuerpo.url); if (url) { E.querySelector('.tic').style.backgroundImage = 'url(' + url + ')'; R.img = true; } }
+  if (R.clase !== C.clase) { R.clase = C.clase; R.max = 0; E.classList.add('sin'); void E.offsetWidth; requestAnimationFrame(() => E.classList.remove('sin')); } // clase nueva: el Tic vuelve al inicio sin recorrer la barra
+  const p = Math.max(R.max, V.rutaProgreso()); R.max = p; const q = Math.round(p * 1000) / 10; if (q !== R.v) { R.v = q; E.querySelector('.hec').style.width = q + '%'; E.querySelector('.tic').style.left = q + '%'; }
 };
 V.palabras = function (txt, hl, peq) { V.pal.classList.toggle('sm', !!peq); if (txt == null) { V.pal.style.opacity = 0; return; } const ws = Array.isArray(txt) ? txt : String(txt).split(' '); V.pal.innerHTML = ws.map((w, i) => '<span class="' + (hl === i || hl === 'todas' ? 'on' : '') + '">' + w + '</span>').join(''); V.pal.style.opacity = 1; };
-V.tira = function (n) { V.tiraE.style.opacity = n ? 1 : 0; [...V.tiraE.children].forEach((i, k) => { i.className = n && k + 1 < n ? 'hecho' : n && k + 1 === n ? 'ahora' : ''; }); V.est.tira = n; };
+V.tira = function (n) { V.tiraE.style.opacity = 0; /* la tira de 7 puntos se reemplazó por la barra «ruta» (más discreta) */ [...V.tiraE.children].forEach((i, k) => { i.className = n && k + 1 < n ? 'hecho' : n && k + 1 === n ? 'ahora' : ''; }); V.est.tira = n; };
 V.aviso = function (txt, peq) { V.avisoE.style.opacity = txt ? 1 : 0; if (txt) { V.avisoE.textContent = txt; V.avisoE.classList.toggle('peq', !!peq); } };
 V.subtitulo = function (txt) { if (!V.subE) V.subE = el('div', 'sub', V.E); V.subE.style.opacity = txt ? 1 : 0; if (txt) V.subE.textContent = txt; };
 V.controles = function (o) { V.ctlD.style.opacity = o && o.pluma ? 1 : 0; V.ctlI.style.opacity = o && o.flecha ? 1 : 0; };
@@ -156,11 +197,13 @@ V.oscuro = si => V.osc.classList.toggle('on', !!si);
 // cartela de pergamino con borde dorado (Mozart, Tic y los cantos de Bach)
 V.cartela = function (quien, texto, op) {
   op = op || {}; let c = V.cartelaE; if (!c) { c = V.cartelaE = el('div', 'cartela', V.E); c.style.zIndex = 26; c.innerHTML = '<div class="retrato"></div><div class="quien"></div><div class="tx"></div>'; }
-  c.className = 'cartela' + (op.canto ? ' canto' : '') + (V.est.cartelaArriba ? ' arriba' : V.est.fondo === 'sala-mozart' ? ' mz' : ''); c.style.opacity = 1;
+  c.className = 'cartela' + (op.canto ? ' canto' : '') + (V.est.cartelaArriba ? ' arriba' : V.est.duo ? ' duo' : ''); c.style.opacity = 1;
   c.querySelector('.tx').textContent = (op.canto ? '♪ ' : '') + texto; c.querySelector('.quien').textContent = { mozart: 'Mozart', tic: 'Tic', bach: 'Bach' }[quien] || '';
-  const r = c.querySelector('.retrato'); const sp = SP.ret[quien]; if (sp) { r.style.backgroundImage = 'url(' + sp.url + ')'; r.style.display = ''; } else r.style.display = 'none';
+  const r = c.querySelector('.retrato'); const sp = SP.ret[quien];
+  if (Pers.tiene(quien) && Pers.datos[quien].cara) { const P = Pers.crear(quien); const pon = cn => { const css = Pers.caraCSS(quien, cn, 88); if (css) r.style.background = css; }; r.style.display = ''; pon(P.D.cuadros[P.act]); P.alCambiar = pon; }
+  else if (sp) { r.style.backgroundImage = 'url(' + sp.url + ')'; r.style.display = ''; } else r.style.display = 'none';
 };
-V.cartelaOculta = function () { if (V.cartelaE) V.cartelaE.style.opacity = 0; };
+V.cartelaOculta = function () { if (V.cartelaE) V.cartelaE.style.opacity = 0; ['mozart', 'tic'].forEach(k => { if (Pers.inst[k]) { Pers.inst[k].alCambiar = null; Pers.inst[k].calla(); } }); };
 
 // ---------- teclado espejo ----------
 V.kb = { lo: 48, hi: 84, teclas: {}, estados: {}, dedos: [] };
