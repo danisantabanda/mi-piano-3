@@ -62,3 +62,6 @@ m1 Bodoni 2026-12-07-logo-m1-bodoni-b68db153 · m2 Garamond sepia -m2-garamond-7
 - Daniel (c1d-13/14): capital A, con «El cuaderno de Bach», «bien limpio, sin mal recorte».
 - M repintada sola en 2K sobre croma verde: 2026-12-07-logo-m-capital-verde-8f17d792 → img/logo-m-capital.webp (1619×1831, alfa limpia) y logo-m-capital-1k.webp.
 - «i Piano» y subtítulo por código: Cormorant Garamond 700 (azul #1d3a8a, trazo oro #c9971a, halo crema) y 700 cursiva (#7a4a0e). Pregunta c1d-15.
+
+## Posturas (8-dic, personajes nuevos)
+Recortes en charlas/clase-1-diseno/posturas/ (bach-sentarse, bach-pies, bach-espalda, bach-mano, sarah-sentada, sarah-espalda, david-pies, david-espalda, david-mano). Ids Gemini: sarah-sentada 2026-12-08-Misma-Sarah-de-la-referencia-10936e48; sarah-espalda …-6a385919; david-pies 2026-12-08-Mismo-David-de-la-referencia-5d4fb87d; david-espalda …-e26f29a6; david-mano …-88d43e41; bach-sentarse 2026-12-08-Mismo-Johann-Sebastian-Bach-de-43f3aab9; bach-espalda …-57aaf38d; bach-mano …-3c84e468; bach-pies …-007955a7.
