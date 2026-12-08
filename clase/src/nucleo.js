@@ -279,6 +279,7 @@ function alNota(ev) {
   const n = ev.nota, t = T.vt - A.lat(fuente) * T.vel;
   const e = { n, fuerza: ev.fuerza, t, fuente, tv: T.vt };
   C.cnt.notas = (C.cnt.notas || 0) + 1;
+  { const M = C.manos = C.manos || { ult: null, seg: 0 }; if (M.ult != null) M.seg += Math.min(7, Math.max(0, T.vt - M.ult)); M.ult = T.vt; } // «manos en las teclas»: una nota hace menos de 7 s
   // lo que toca el niño suena en SU piano; solo el teclado del computador o el de pantalla suenan en la tablet,
   // y con «Piano de la app (Salamander)» también suena en la tablet lo que toca en su piano MIDI
   if (fuente === 'teclado' || fuente === 'pantalla') A.piano(n, ev.fuerza || 90, 0, 1, { local: true });

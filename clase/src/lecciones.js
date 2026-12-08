@@ -170,7 +170,7 @@ async function esperaHoja() {
 // reloj de piano: el tiempo de clase menos la Hora del lápiz (los 15 min son solo de piano)
 const pianoT = () => T.vt - (reg().t0 != null ? reg().t0 : T.vt) - (reg().lapiz || 0);
 async function mGuia() {
-  const n = S_(), tipo = C.clase.tipo, id = Hojas.idDe(n, tipo), tLapiz0 = T.vt;
+  const n = S_(), tipo = C.clase.tipo, id = Hojas.idDe(n, tipo), tLapiz0 = T.vt; if (C.manos) C.manos.ult = null;
   ES({ fondo: 'rincon-dia', tira: 4, kb: false, bach: ['escribe', 'm', 'der'] });
   if (tipo === 'l1') {
     await bach('b-c1-103'); // Hora del lápiz: tres hojitas, una por una: Bach explica, el niño lo hace y toca una tecla
@@ -240,8 +240,8 @@ function escenaDuo(n, conPartitura) {
 async function guiadaCompleta() { return [await rondaCapa(C.clase.tipo === 'l1' ? 3 : 2, C.clase.tipo === 'l1' ? 'b-c1-120' : 'b-c1-123')]; }
 // ---------- 2.2 · Estrellita completa en tres capas (guion 8-dic): luz → una luz por frase → de memoria ----------
 const PRIMERAS = [0, 4, 8, 12, 16, 20];
-async function rondaCapa(capa, id) {
-  const K = MUSICA.k265, notas = []; for (let c = 0; c < 24; c++) K.rh[c].forEach(([n, d], i) => { if (d !== .25) notas.push({ c, i, n, ini: PRIMERAS.includes(c) && i === 0 }); });
+async function rondaCapa(capa, id, hasta) {
+  const K = MUSICA.k265, notas = []; for (let c = 0; c < (hasta || 24); c++) K.rh[c].forEach(([n, d], i) => { if (d !== .25) notas.push({ c, i, n, ini: PRIMERAS.includes(c) && i === 0 }); });
   const R = { aciertos: 0, ayuda: 0, tocadas: 0, total: notas.length }; Part.est = {};
   V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Estrellita · Mozart, K. 265', yIni: 46, sep: 118 }, PART_POS); Part.dor = new Set(); Part.dibujar();
   if (id) await bachOTexto(id);
@@ -386,6 +386,18 @@ async function mP_Practica() { // 3.6 + 3.5 cuerpo y canto (rondas 4–6)
   V.bach('canta', 'm', 'der'); await bach('b-c1-069'); await cantoFraseA(.8); await cantoFraseA(.45);
   ES({ fondo: 'sala-tarde', tira: 5, kb: { lo: 36, hi: 84 }, bach: null, tic: ['posado', POS_TIC[0], POS_TIC[1], POS_TIC[2]] });
   await rondasPreludio(3, 6);
+  await juegosPreludio();
+}
+// 3.5 · tres juegos de 2–3 notas: al revés, eco de Bach (y quién toca), y la primera frase de Estrellita en dúo
+async function juegosPreludio() {
+  ES({ fondo: 'sala-dia', tira: 5, kb: { lo: 36, hi: 84 }, bach: ['rodillas', 'm', 'der'], tic: ['posado', POS_TIC[0], POS_TIC[1], POS_TIC[2]] });
+  await bach('b-c1-121'); V.palabras(['RE', 'DO']); await ej({ tag: 'juego 1 al revés RE DO', notas: [62, 60], modo: 'ritmo', pista: 'sigue', pal: ['RE', 'DO'], parejo: .3 }); V.palabras(null);
+  await bach('b-c1-117'); V.palabras('ECO'); await clave([62, 60], { bpm: 72 }); await ej({ tag: 'juego 2 eco RE DO', notas: [62, 60], diag: true, espMax: 8 }); V.palabras(null);
+  await bach('b-c1-118'); V.palabras('TÚ'); const lib = Object.assign(() => true, { hint: 60 });
+  const r = await ej({ tag: 'juego 2 tú tocas', notas: [lib, lib, lib], modo: 'ritmo', pista: 'ninguna', parejo: .6, pistaFn: () => [], diag: true, espMax: 10 }); V.palabras(null);
+  await dormir(.4); await clave([60, 62, 60], { bpm: 72 });
+  await bach('b-c1-122'); V.bach(null); V.tic(null); await rondaCapa(2, null, 4);
+  const K = MUSICA.k265; Duo.trecho(4, 8, T.vt + .3, null, c => Part.set({ comp: c }), {}); await dormir(2 * 4 * Duo.b + .8); V.partitura(null);
 }
 async function mP_Guia() { return mGuia(); }
 async function mP_Cuerpo() { /* incluido en mLoNuevo (3.2) */ }
