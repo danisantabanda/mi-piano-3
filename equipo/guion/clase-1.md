@@ -667,7 +667,7 @@ Para: **S** = solo Sarah (ecos de entrada o primer día) · **D·L1** = solo Dav
 | b-c1-065 | D·Preludio | Ahora busca un DO tú solo. | [curious] [encouraging] |
 | b-c1-066 | D·Preludio | Ya sabes dónde vive DO. | [warm] [proud] |
 | b-c1-067 | D·Preludio | Toma tu lápiz y tus estrellas. Son dos hojitas. | [cheerful] [warm] |
-| b-c1-068 | D·Preludio | Primera hojita, tu teclado. Pega una estrella en cada DO, junto a las dos negras. | [clear] [warm] |
+| b-c1-068 | D·Preludio | Primera hojita, tu teclado. Colorea una estrella en cada DO, junto a las dos negras. | [clear] [warm] |
 | b-c1-069 | D·Preludio | Escucha esta canción y canta conmigo: la, la, la. | [cheerful] [warm] |
 | b-c1-070 | D·Preludio | Cuatro tan en DO, a tu ritmo. | [calm] [clear] |
 | b-c1-071 | D·Preludio | Ahora en el DO de abajo. | [playful] [deep] |
@@ -707,9 +707,9 @@ Para: **S** = solo Sarah (ecos de entrada o primer día) · **D·L1** = solo Dav
 | b-c1-104-s | S | Primera hojita, tu mano: escribe del uno al cinco en cada dedo. | [clear] [warm] |
 | b-c1-104-d | D·L1 | Primera hojita, tu mano: colorea el uno, el dos y el tres. | [cheerful] [clear] |
 | b-c1-105-s | S | Segunda hojita, tu teclado. Dibuja una estrella en cada DO. Escribe DO, RE y MI, con sus dedos uno, dos y tres. | [clear] [warm] |
-| b-c1-105-d | D·L1 | Segunda hojita, tu teclado. Pega una estrella en cada DO. Colorea DO, RE y MI del color de su dedo. | [cheerful] [clear] |
+| b-c1-105-d | D·L1 | Segunda hojita, tu teclado. Colorea una estrella en cada DO. Colorea DO, RE y MI del color de su dedo. | [cheerful] [clear] |
 | b-c1-106-s | S | Tercera hojita, tus figuras. Une la negra con su tan. Dibuja cuatro negras, bien rellenas, una bajo cada círculo. | [clear] [warm] |
-| b-c1-106-d | D·L1 | Tercera hojita, tus figuras. Colorea las cuatro negras, la cabeza entera. Pega un círculo en cada una. | [cheerful] [clear] |
+| b-c1-106-d | D·L1 | Tercera hojita, tus figuras. Colorea las cuatro negras, la cabeza entera. Colorea un círculo en cada una. | [cheerful] [clear] |
 | b-c1-107 | D·Preludio | Segunda hojita, tu mano. Colorea el pulgar, el dedo uno. | [clear] [warm] |
 | b-c1-108 | los dos (**NUEVA**, ronda 1) | Esta es Estrellita. Toca cada tecla que brille, una vez, con el dedo que quieras. | [warm] [inviting] |
 | b-c1-109 | los dos (**NUEVA**, 2.3) | Una tecla, un tic. Toca con Tic, con el dedo que quieras. | [cheerful] [clear] |
