@@ -238,7 +238,7 @@ Bach grande al hablar, mediano al escuchar.
 | 3:45 | Bach: b-c1-016 | Señala el piano | El DO del medio brilla | — | **Espera. 4 DO.** Cada DO tocado apaga el brillo y lo vuelve a encender para el siguiente. Error, duda: §0.4. **≥ 80 % → sube.** Si no, repite con un cambio: «más despacito» (b-c1-034). |
 | 4:07 | Bach: b-c1-017 | Mano en el corazón | Teclado; el DO brilla tenue | Tic, golpecito tras cada nota | **A tu ritmo. 4 DO parejos** (cada espacio entre notas a ±20 % del promedio). ≥ 80 % → sube. |
 | 4:29 | Bach: b-c1-018 | Asiente hacia Tic | Teclado; Tic con el péndulo | Cuenta «un, dos, tres, cuá» y 4 clics a 60 | **A tempo. 4 DO** (±0,22 s). ≥ 80 % → sigue. Error o no entra: §0.4. |
-| 4:52 | Bach: b-c1-019 | Señala la pantalla | **Sobre cada DO que tocó el niño aparece una negra**, una tras otra, en el ritmo en que la tocó. Palabra «tan» | Voz | Nada |
+| 4:52 | Bach: b-c1-019 | Señala la pantalla | **Sobre cada DO que tocó el niño aparece una negra, con la cabeza RELLENA**, una tras otra, en el ritmo en que la tocó. Al final, una negra grande, rellena, con el título «la negra · tan» una sola vez (sin «tan» junto a cada DO). La cabeza rellena es la señal de la negra: si estuviera solo con contorno sería otra figura (la blanca, que llega en la lección 2); por eso Bach lo dice (b-c1-019) | Voz | Nada |
 
 ### 2.3b Las vecinas de DO: RE y MI · 5:00–6:15 · sala con el clave
 Bach grande al hablar, mediano al escuchar. Todo con la posición de DO: pulgar en DO, dedo dos en RE, dedo tres en MI.
@@ -261,7 +261,7 @@ Bach mediano, sentado a su escritorio con la pluma. Junto a él, el **facsímil 
 | 6:19 | Bach: b-c1-021 | Señala el facsímil | El facsímil; luego, la hojita 1 | Voz | Nada |
 | 6:27 | **Guía 1, «Mi mano».** Bach: b-c1-104-s (S) / b-c1-104-d (D), y b-c1-022 | Escribe (S) / colorea (D) en su cuaderno | Hojita 1 grande: **una mano de niño con forma real**. S escribe 1–5 en las yemas; D colorea los dedos 1, 2 y 3, cada uno de un color | Voz; luego silencio | **Espera. Cualquier tecla = terminé.** Si la tecla llega **antes de 20 s:** b-c1-024; vale la siguiente. **3 min sin tecla:** b-gen-029 (una sola vez). **4 min:** §0.4 «quieto». |
 | 7:17 | **Guía 2, «Mi teclado».** Bach: b-c1-105-s (S) / b-c1-105-d (D), y b-c1-022 | Señala el teclado de la hoja | Hojita 2 grande: teclado dibujado con DO, RE y MI. **Una estrella en cada DO**; DO, RE y MI con su dedo 1-2-3 sobre cada tecla. S dibuja y escribe; D pega estrellas y colorea | Voz; luego silencio | Igual |
-| 8:08 | **Guía 3, «Mis figuras».** Bach: b-c1-106-s (S) / b-c1-106-d (D), y b-c1-022 | Señala la negra | Hojita 3 grande: **las figuras que aprendió hoy: la negra «tan»**, con 4 círculos del pulso. S une la negra con su sílaba «tan», calca y dibuja 4 negras «tan tan tan tan» bajo los círculos. D colorea las 4 negras y pega un círculo en cada una | Voz; luego silencio | Igual |
+| 8:08 | **Guía 3, «Mis figuras».** Bach: b-c1-106-s (S) / b-c1-106-d (D), y b-c1-022 | Señala la negra | Hojita 3 grande: **las figuras que aprendió hoy: la negra**, con 4 círculos del pulso. «tan» sale solo en el título de la hoja, no junto a cada nota ni a cada DO. **La negra va siempre con la cabeza rellena** (con solo el contorno sería una blanca): S une la negra con su «tan», calca y dibuja 4 negras con la cabeza bien rellena bajo los círculos. D colorea las 4 negras (la cabeza entera) y pega un círculo en cada una | Voz; luego silencio | Igual |
 | 9:00 | — | — | — | — | Si las hojitas tardaron, la práctica se acorta (ver 2.5); si sobró tiempo, se suma a la práctica. |
 
 La app no ve la hoja ni mide nada aquí. Los dedos 1-2-3 sobre DO, RE y MI se comprueban en la práctica (rondas 1 a 4). Las frases viejas de la hoja de la mano (b-c1-020, b-c1-045 y b-c1-081) ya no se generan (§7.2).
@@ -417,7 +417,7 @@ Ver §4.1.
 
 **El cierre es un rito (una vez por lección, al final): el «¡Bravo! Lo lograste.» no premia un acierto.**
 
-**La página del cuaderno.** Pergamino, letra de Bach. **Lección 1 (los dos):** arriba, escrito «Lección 1»; «Hoy: el pulso, DO, RE y MI.» con una negra y DO, RE, MI dibujados (en la página de David, lección 1: «Hoy: MI y la negra, que dice tan.»); «Próxima lección: la nota larga.» **Preludio (solo David):** arriba, escrito «Preludio», sin número; «Hoy: dónde vive DO y su vecina RE.» con el DO y el RE junto a las dos negras; «Próxima lección: MI, y una nota que se dice tan.» Abajo, un espacio en blanco para el sello JSB que papá estampa el viernes. La página **no tiene notas ni puntajes**. Al abrirla otro día, suena la música de ese día (el trozo de Mozart).
+**La página del cuaderno.** Pergamino, letra de Bach. **Lección 1 (los dos):** arriba, escrito «Lección 1»; «Hoy: el pulso, DO, RE y MI.» con una negra (cabeza rellena) y DO, RE, MI dibujados (en la página de David, lección 1: «Hoy: MI y la negra, que dice tan.»); «Próxima lección: la nota larga.» **Preludio (solo David):** arriba, escrito «Preludio», sin número; «Hoy: dónde vive DO y su vecina RE.» con el DO y el RE junto a las dos negras; «Próxima lección: MI, y una nota que se dice tan.» Abajo, un espacio en blanco para el sello JSB que papá estampa el viernes. La página **no tiene notas ni puntajes**. Al abrirla otro día, suena la música de ese día (el trozo de Mozart).
 
 ### 4.2 Cómo se sale
 - Tras cerrar el cuaderno, la app vuelve a «Quién toca hoy». El retrato del niño queda sellado y su cuaderno cerrado con cinta. Bach: b-gen-004 (propone al otro).
@@ -561,7 +561,7 @@ Para: **S** = solo Sarah (reto de entrada o primer día) · **D·L1** = solo Dav
 | b-c1-016 | los dos | Tu turno. Toca DO cuando brille. | [encouraging] [clear] |
 | b-c1-017 | los dos | Ahora a tu ritmo. Cuatro tan, parejitos. | [calm] [warm] |
 | b-c1-018 | los dos | Ahora con Tic. Él cuenta, y tú entras. | [clear] [encouraging] |
-| b-c1-019 | los dos | Eso que tocaste se escribe así. Se llama negra, y dice tan. | [warm] [proud] |
+| b-c1-019 | los dos | Se escribe así: la negra, y dice tan. Su cabeza va rellena, no hueca. | [warm] [proud] |
 | b-c1-020 | — | (reemplazada por b-c1-103; no se genera) | — |
 | b-c1-021 | los dos | En el cuaderno de Friedemann numeré los dedos. El pulgar es el uno; el meñique, el cinco. | [warm] [storytelling] |
 | b-c1-022 | los dos | Cuando termines, toca cualquier tecla. | [calm] [patient] |
@@ -648,8 +648,8 @@ Para: **S** = solo Sarah (reto de entrada o primer día) · **D·L1** = solo Dav
 | b-c1-104-d | D·L1 | Primera hojita, tu mano: colorea el uno, el dos y el tres. | [cheerful] [clear] |
 | b-c1-105-s | S | Segunda hojita, tu teclado. Dibuja una estrella en cada DO. Escribe DO, RE y MI, con sus dedos uno, dos y tres. | [clear] [warm] |
 | b-c1-105-d | D·L1 | Segunda hojita, tu teclado. Pega una estrella en cada DO. Colorea DO, RE y MI del color de su dedo. | [cheerful] [clear] |
-| b-c1-106-s | S | Tercera hojita, tus figuras. Une la negra con su tan. Dibuja cuatro negras, una bajo cada círculo. | [clear] [warm] |
-| b-c1-106-d | D·L1 | Tercera hojita, tus figuras. Colorea las cuatro negras. Pega un círculo en cada una. | [cheerful] [clear] |
+| b-c1-106-s | S | Tercera hojita, tus figuras. Une la negra con su tan. Dibuja cuatro negras, bien rellenas, una bajo cada círculo. | [clear] [warm] |
+| b-c1-106-d | D·L1 | Tercera hojita, tus figuras. Colorea las cuatro negras, la cabeza entera. Pega un círculo en cada una. | [cheerful] [clear] |
 | b-c1-107 | D·Preludio | Segunda hojita, tu mano. Colorea el pulgar, el dedo uno. | [clear] [warm] |
 
 ### 7.3 Mozart · todas las clases (m-gen) y clase 1 (m-c1)

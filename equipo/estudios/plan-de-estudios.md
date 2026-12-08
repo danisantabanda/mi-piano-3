@@ -54,7 +54,7 @@ Cada unidad cruza las 8 ramas. David: misma unidad, versión corta, cada idea le
 | # | Repaso | Lo nuevo | Guía | Práctica | Obra (K. 265) |
 |---|---|---|---|---|---|
 | 1 | Toca lo que ya sabe (diagnóstico, sin saltos) (D: pulso con palmas) | Postura; pulso; negra «tan»; DO RE MI, dedos 1-2-3 (D: dónde vive DO y RE, entre las dos negras) | Hora del lápiz: mano, teclado DO RE MI y la negra (3 hojitas) | DO, RE, MI ×4; MI MI RE RE (D: DO en 3 alturas, RE, DO RE DO RE) | Estrellita completa: escuchar y cantar la frase A; dúo con tres entradas (MI MI RE RE DO · MI MI RE RE · MI MI RE RE DO) |
-| 2 | Pulso, DO RE MI (D: DO, RE) | Blanca «taaan» (D: MI) | Une figura ↔ sílaba (D: colorea DO RE MI) | MI RE DO taaan (D: DO RE MI a tu ritmo) | Dúo: su final con el DO largo (D: el mismo) |
+| 2 | Pulso, DO RE MI (D: DO, RE) | Blanca «taaan»: la misma nota con la cabeza hueca; la negra va rellena (D: MI) | Une figura ↔ sílaba (D: colorea DO RE MI) | MI RE DO taaan (D: DO RE MI a tu ritmo) | Dúo: su final con el DO largo (D: el mismo) |
 | 3 | Blanca | Silencio, solo con el gesto (D: blanca) | Encierra los silencios | Patrones con silencio | Escuchar la variación 1; dúo |
 | 4 | Silencio | FA y SOL: los 5 dedos (D: silencio con el gesto) | Escribe DO–SOL bajo las teclas | Subir y bajar DO-SOL | Compases 5–8 enteros: FA FA MI MI RE RE DO (D: MI MI RE RE DO) |
 | 5 | Semana | DO central: grave/agudo en el gran pentagrama | Pinta DO central entre pentagramas | ¿Grave o agudo? + patrones | Compases 5–8 con la app; inventar 2 min |
