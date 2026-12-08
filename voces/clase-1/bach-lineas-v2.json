@@ -114,13 +114,13 @@
   "motivo": "nueva"
  },
  {
-  "id": "b-c1-108",
+  "id": "b-gui-001",
   "texto": "Segunda hojita, tu teclado. Rodea con tu lápiz el DO y el RE.",
   "prompt": "[calm] [warm] Segunda hojita, tu teclado. Rodea con tu lápiz el DO y el RE.",
   "motivo": "nueva (la hoja de David pide rodear DO y RE; audio pendiente de bajar, ElevenLabs 5aXrQak8Icy5boaGIcO4)"
  },
  {
-  "id": "b-c1-109",
+  "id": "b-gui-002",
   "texto": "Tercera hojita, las palmas. Pinta un círculo por cada tic de Tic.",
   "prompt": "[calm] [warm] Tercera hojita, las palmas. Pinta un círculo por cada tic de Tic.",
   "motivo": "nueva (audio pendiente de bajar, ElevenLabs 7pubqlYH0VxiUUAopTCU)"
