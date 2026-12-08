@@ -2,7 +2,7 @@
 // =====================================================================
 //  VISTAS: fondos, personajes recortados por código, teclado espejo, palabras, cartelas, iconos
 // =====================================================================
-const ARTE = (/*@arte*/'retrato-sarah retrato-david retrato-bach retrato-mozart retrato-tic portada-fondo portada-ninos portada-bach estudio-dia sala-dia sala-tarde sala-velas rincon-dia pausa-cuaderno mano-nino retratos-ninos ninos-venia bach-poses tic-posado aplauso logo-m-capital-1k cartela').split(' ');
+const ARTE = (/*@arte*/'libro-1 libro-2 libro-3 libro-4 libro-5 postura-bach-sentarse postura-bach-pies postura-bach-espalda postura-bach-mano postura-sarah-sentada postura-sarah-espalda postura-david-pies postura-david-espalda postura-david-mano retrato-sarah retrato-david retrato-bach retrato-mozart retrato-tic portada-fondo portada-ninos portada-bach estudio-dia sala-dia sala-tarde sala-velas rincon-dia pausa-cuaderno mano-nino retratos-ninos ninos-venia bach-poses tic-posado aplauso logo-m-capital-1k cartela').split(' ');
 const IMG = {};
 // rectángulos medidos sobre las láminas de 1376×768
 const REC = {
@@ -72,7 +72,7 @@ const SVG = {
     const P = [[242, 470], [393, 230], [537, 190], [661, 240], [757, 363]]; // centros de los círculos, un poco por dentro de cada punta (px del original)
     let s = '<div class="mano" style="position:relative;height:100%;aspect-ratio:1/1;max-width:100%;margin:0 auto"><img src="arte/mano-nino.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 64% 62% at 50% 52%,#000 66%,transparent 100%);mask-image:radial-gradient(ellipse 64% 62% at 50% 52%,#000 66%,transparent 100%)" draggable="false">';
     P.forEach(([x, y], i) => { const on = !marc || marc.includes(i + 1);
-      s += '<div class="dedo' + (on ? ' on' : '') + '" style="position:absolute;left:' + (x / 10.24).toFixed(2) + '%;top:' + (y / 10.24).toFixed(2) + '%;width:11.5%;height:11.5%;margin:-5.75% 0 0 -5.75%;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 ' + (on ? 1 : .8) + 'em Andika,sans-serif;color:' + (on ? '#fff' : 'rgba(255,246,220,.9)') + ';container-type:size;background:' + (on ? 'radial-gradient(circle at 35% 30%,#ffe48a,#c9971a 70%)' : 'rgba(150,120,70,.45)') + ';border:3px solid ' + (on ? '#8a5a08' : 'rgba(90,60,20,.4)') + ';box-shadow:' + (on ? '0 0 0 4px rgba(255,214,90,.55),0 0 18px 6px rgba(255,200,60,.75)' : 'none') + ';opacity:' + (on ? 1 : .6) + '"><span style="font-size:60cqh;line-height:1;text-shadow:0 1px 2px rgba(80,40,0,.7)">' + (i + 1) + '</span></div>'; });
+      s += '<div class="dedo' + (on ? ' on' : '') + '" style="position:absolute;left:' + (x / 10.24).toFixed(2) + '%;top:' + (y / 10.24).toFixed(2) + '%;width:11.5%;height:11.5%;margin:-5.75% 0 0 -5.75%;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 ' + (on ? 1 : .8) + 'em Andika,sans-serif;color:' + (on ? '#fff' : 'rgba(255,246,220,.9)') + ';container-type:size;background:' + (on ? 'radial-gradient(circle at 35% 30%,#5b82e0,#1d3a8a 70%)' : 'rgba(150,120,70,.45)') + ';border:3px solid ' + (on ? '#fff' : 'rgba(90,60,20,.4)') + ';box-shadow:' + (on ? '0 0 0 4px rgba(70,110,220,.5),0 0 18px 6px rgba(70,110,230,.7)' : 'none') + ';opacity:' + (on ? 1 : .6) + '"><span style="font-size:60cqh;line-height:1;text-shadow:0 1px 2px rgba(80,40,0,.7)">' + (i + 1) + '</span></div>'; });
     return s + '</div>';
   },
 };
@@ -111,7 +111,7 @@ V.encajar = function () {
 V.pantalla = (id, on) => { let p = V.pantallas[id]; if (!p) { p = V.pantallas[id] = el('div', 'pant', V.E); p.id = 'p-' + id; } p.classList.toggle('on', !!on); return p; };
 V.fondo = function (nombre, ms) {
   if (V.bgN === nombre) return; V.bgN = nombre; const n = V.bg[1 - V.bgI], v = V.bg[V.bgI];
-  n.style.backgroundImage = nombre ? 'url(arte/' + nombre + '.webp)' : 'none'; n.style.backgroundPosition = 'center';
+  n.style.backgroundImage = nombre ? 'url(arte/' + nombre + '.webp)' : 'none'; n.style.backgroundPosition = 'center'; n.style.transition = 'none'; n.style.transform = ''; void n.offsetWidth; n.style.transition = '';
   n.classList.add('on'); v.classList.remove('on'); V.bgI = 1 - V.bgI; V.est.fondo = nombre; if (ms === 0) { n.style.transition = v.style.transition = 'none'; requestAnimationFrame(() => { n.style.transition = v.style.transition = ''; }); }
 };
 // personajes: una capa de sprites por nombre
@@ -187,7 +187,7 @@ V.rutaCuadro = function () {
   if (R.clase !== C.clase) { R.clase = C.clase; R.max = 0; E.classList.add('sin'); void E.offsetWidth; requestAnimationFrame(() => E.classList.remove('sin')); } // clase nueva: el Tic vuelve al inicio sin recorrer la barra
   const p = Math.max(R.max, V.rutaProgreso()); R.max = p; const q = Math.round(p * 1000) / 10; if (q !== R.v) { R.v = q; E.querySelector('.hec').style.width = q + '%'; E.querySelector('.tic').style.left = q + '%'; }
 };
-V.palabras = function (txt, hl, peq) { V.pal.classList.toggle('sm', !!peq); if (txt == null) { V.pal.style.opacity = 0; return; } const ws = Array.isArray(txt) ? txt : String(txt).split(' '); V.pal.innerHTML = ws.map((w, i) => '<span class="' + (hl === i || hl === 'todas' ? 'on' : '') + '">' + w + '</span>').join(''); V.pal.style.opacity = 1; };
+V.palabras = function (txt, hl, peq) { V.pal.classList.toggle('sm', !!peq); V.pal.classList.toggle('duo', !!V.est.duo); /* con la partitura grande, las palabras van debajo de ella */ if (txt == null) { V.pal.style.opacity = 0; return; } const ws = Array.isArray(txt) ? txt : String(txt).split(' '); V.pal.innerHTML = ws.map((w, i) => '<span class="' + (hl === i || hl === 'todas' ? 'on' : '') + '">' + w + '</span>').join(''); V.pal.style.opacity = 1; };
 V.tira = function (n) { V.tiraE.style.opacity = 0; /* la tira de 7 puntos se reemplazó por la barra «ruta» (más discreta) */ [...V.tiraE.children].forEach((i, k) => { i.className = n && k + 1 < n ? 'hecho' : n && k + 1 === n ? 'ahora' : ''; }); V.est.tira = n; };
 V.aviso = function (txt, peq) { V.avisoE.style.opacity = txt ? 1 : 0; if (txt) { V.avisoE.textContent = txt; V.avisoE.classList.toggle('peq', !!peq); } };
 V.subtitulo = function (txt) { if (!V.subE) V.subE = el('div', 'sub', V.E); V.subE.style.opacity = txt ? 1 : 0; if (txt) V.subE.textContent = txt; };
@@ -245,3 +245,6 @@ V.pausaUI = function (si, op) {
   p.classList.add('on');
 };
 V.vela = function (si, x, y) { let v = V.velaE; if (!v) { v = V.velaE = el('div', 'vela', V.E, '<div class="llama"></div><div class="cuerpo"></div>'); v.style.zIndex = 45; } if (x != null) { v.style.left = x + 'px'; v.style.top = y + 'px'; } v.style.opacity = si ? 1 : 0; v.classList.remove('apaga'); return v; };
+
+// zoom lento del fondo actual (planos de cine del cuaderno): de 100 % a «a» en «seg» segundos
+V.zoomFondo = function (a, seg) { const n = V.bg[V.bgI]; n.style.transition = 'opacity .6s, transform ' + seg + 's ease-out'; n.style.transform = 'scale(' + a + ')'; };

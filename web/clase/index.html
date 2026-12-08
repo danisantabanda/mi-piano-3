@@ -24,6 +24,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1a1008;font-family:
 #palabras span{padding:0 12px;border-radius:10px;transition:background .2s,color .2s}
 #palabras span.on{background:var(--oro2);color:#fff;text-shadow:0 1px 2px rgba(90,50,0,.6)}
 #palabras.sm{font-size:36px}
+#palabras.duo{top:466px}
 #tira{z-index:41;position:absolute;left:50%;top:14px;transform:translateX(-50%);display:flex;gap:14px;padding:8px 22px;border-radius:30px;background:rgba(243,230,196,.82);border:2px solid var(--oro);transition:opacity .6s}
 #tira i{display:block;width:16px;height:16px;border-radius:50%;border:2px solid var(--tinta);background:transparent;transition:all .5s}
 #tira i.hecho{background:var(--sello);border-color:#6a1010}
@@ -65,7 +66,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1a1008;font-family:
 .ng.neg{display:block}
 .bl.mal,.ng.mal{background:linear-gradient(#e3dcec,#b8aac8)}
 @keyframes piz{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
-.kdedo{position:absolute;bottom:12px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:#fbf1d8;border:3px solid var(--oro);text-align:center;font:700 19px/24px Andika,sans-serif;z-index:3;color:var(--tinta)}
+.kdedo{position:absolute;bottom:12px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:#1d3a8a;border:3px solid #fff;text-align:center;font:700 19px/24px Andika,sans-serif;z-index:3;color:#fff}
 .pant{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .8s ease}
 .pant.on{opacity:1;pointer-events:auto}
 #p-logo{background:radial-gradient(ellipse at center,#f6ebcc,#e2c88e 70%,#c9a460);display:flex;align-items:center;justify-content:center;z-index:50}
@@ -2027,7 +2028,7 @@ async function wakeLock(si) { try { if (si && navigator.wakeLock) wl = await nav
 // =====================================================================
 //  VISTAS: fondos, personajes recortados por código, teclado espejo, palabras, cartelas, iconos
 // =====================================================================
-const ARTE = (/*@arte*/'retrato-sarah retrato-david retrato-bach retrato-mozart retrato-tic portada-fondo portada-ninos portada-bach estudio-dia sala-dia sala-tarde sala-velas rincon-dia pausa-cuaderno mano-nino retratos-ninos ninos-venia bach-poses tic-posado aplauso logo-m-capital-1k cartela').split(' ');
+const ARTE = (/*@arte*/'libro-1 libro-2 libro-3 libro-4 libro-5 postura-bach-sentarse postura-bach-pies postura-bach-espalda postura-bach-mano postura-sarah-sentada postura-sarah-espalda postura-david-pies postura-david-espalda postura-david-mano retrato-sarah retrato-david retrato-bach retrato-mozart retrato-tic portada-fondo portada-ninos portada-bach estudio-dia sala-dia sala-tarde sala-velas rincon-dia pausa-cuaderno mano-nino retratos-ninos ninos-venia bach-poses tic-posado aplauso logo-m-capital-1k cartela').split(' ');
 const IMG = {};
 // rectángulos medidos sobre las láminas de 1376×768
 const REC = {
@@ -2097,7 +2098,7 @@ const SVG = {
     const P = [[242, 470], [393, 230], [537, 190], [661, 240], [757, 363]]; // centros de los círculos, un poco por dentro de cada punta (px del original)
     let s = '<div class="mano" style="position:relative;height:100%;aspect-ratio:1/1;max-width:100%;margin:0 auto"><img src="arte/mano-nino.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 64% 62% at 50% 52%,#000 66%,transparent 100%);mask-image:radial-gradient(ellipse 64% 62% at 50% 52%,#000 66%,transparent 100%)" draggable="false">';
     P.forEach(([x, y], i) => { const on = !marc || marc.includes(i + 1);
-      s += '<div class="dedo' + (on ? ' on' : '') + '" style="position:absolute;left:' + (x / 10.24).toFixed(2) + '%;top:' + (y / 10.24).toFixed(2) + '%;width:11.5%;height:11.5%;margin:-5.75% 0 0 -5.75%;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 ' + (on ? 1 : .8) + 'em Andika,sans-serif;color:' + (on ? '#fff' : 'rgba(255,246,220,.9)') + ';container-type:size;background:' + (on ? 'radial-gradient(circle at 35% 30%,#ffe48a,#c9971a 70%)' : 'rgba(150,120,70,.45)') + ';border:3px solid ' + (on ? '#8a5a08' : 'rgba(90,60,20,.4)') + ';box-shadow:' + (on ? '0 0 0 4px rgba(255,214,90,.55),0 0 18px 6px rgba(255,200,60,.75)' : 'none') + ';opacity:' + (on ? 1 : .6) + '"><span style="font-size:60cqh;line-height:1;text-shadow:0 1px 2px rgba(80,40,0,.7)">' + (i + 1) + '</span></div>'; });
+      s += '<div class="dedo' + (on ? ' on' : '') + '" style="position:absolute;left:' + (x / 10.24).toFixed(2) + '%;top:' + (y / 10.24).toFixed(2) + '%;width:11.5%;height:11.5%;margin:-5.75% 0 0 -5.75%;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 ' + (on ? 1 : .8) + 'em Andika,sans-serif;color:' + (on ? '#fff' : 'rgba(255,246,220,.9)') + ';container-type:size;background:' + (on ? 'radial-gradient(circle at 35% 30%,#5b82e0,#1d3a8a 70%)' : 'rgba(150,120,70,.45)') + ';border:3px solid ' + (on ? '#fff' : 'rgba(90,60,20,.4)') + ';box-shadow:' + (on ? '0 0 0 4px rgba(70,110,220,.5),0 0 18px 6px rgba(70,110,230,.7)' : 'none') + ';opacity:' + (on ? 1 : .6) + '"><span style="font-size:60cqh;line-height:1;text-shadow:0 1px 2px rgba(80,40,0,.7)">' + (i + 1) + '</span></div>'; });
     return s + '</div>';
   },
 };
@@ -2136,7 +2137,7 @@ V.encajar = function () {
 V.pantalla = (id, on) => { let p = V.pantallas[id]; if (!p) { p = V.pantallas[id] = el('div', 'pant', V.E); p.id = 'p-' + id; } p.classList.toggle('on', !!on); return p; };
 V.fondo = function (nombre, ms) {
   if (V.bgN === nombre) return; V.bgN = nombre; const n = V.bg[1 - V.bgI], v = V.bg[V.bgI];
-  n.style.backgroundImage = nombre ? 'url(arte/' + nombre + '.webp)' : 'none'; n.style.backgroundPosition = 'center';
+  n.style.backgroundImage = nombre ? 'url(arte/' + nombre + '.webp)' : 'none'; n.style.backgroundPosition = 'center'; n.style.transition = 'none'; n.style.transform = ''; void n.offsetWidth; n.style.transition = '';
   n.classList.add('on'); v.classList.remove('on'); V.bgI = 1 - V.bgI; V.est.fondo = nombre; if (ms === 0) { n.style.transition = v.style.transition = 'none'; requestAnimationFrame(() => { n.style.transition = v.style.transition = ''; }); }
 };
 // personajes: una capa de sprites por nombre
@@ -2212,7 +2213,7 @@ V.rutaCuadro = function () {
   if (R.clase !== C.clase) { R.clase = C.clase; R.max = 0; E.classList.add('sin'); void E.offsetWidth; requestAnimationFrame(() => E.classList.remove('sin')); } // clase nueva: el Tic vuelve al inicio sin recorrer la barra
   const p = Math.max(R.max, V.rutaProgreso()); R.max = p; const q = Math.round(p * 1000) / 10; if (q !== R.v) { R.v = q; E.querySelector('.hec').style.width = q + '%'; E.querySelector('.tic').style.left = q + '%'; }
 };
-V.palabras = function (txt, hl, peq) { V.pal.classList.toggle('sm', !!peq); if (txt == null) { V.pal.style.opacity = 0; return; } const ws = Array.isArray(txt) ? txt : String(txt).split(' '); V.pal.innerHTML = ws.map((w, i) => '<span class="' + (hl === i || hl === 'todas' ? 'on' : '') + '">' + w + '</span>').join(''); V.pal.style.opacity = 1; };
+V.palabras = function (txt, hl, peq) { V.pal.classList.toggle('sm', !!peq); V.pal.classList.toggle('duo', !!V.est.duo); /* con la partitura grande, las palabras van debajo de ella */ if (txt == null) { V.pal.style.opacity = 0; return; } const ws = Array.isArray(txt) ? txt : String(txt).split(' '); V.pal.innerHTML = ws.map((w, i) => '<span class="' + (hl === i || hl === 'todas' ? 'on' : '') + '">' + w + '</span>').join(''); V.pal.style.opacity = 1; };
 V.tira = function (n) { V.tiraE.style.opacity = 0; /* la tira de 7 puntos se reemplazó por la barra «ruta» (más discreta) */ [...V.tiraE.children].forEach((i, k) => { i.className = n && k + 1 < n ? 'hecho' : n && k + 1 === n ? 'ahora' : ''; }); V.est.tira = n; };
 V.aviso = function (txt, peq) { V.avisoE.style.opacity = txt ? 1 : 0; if (txt) { V.avisoE.textContent = txt; V.avisoE.classList.toggle('peq', !!peq); } };
 V.subtitulo = function (txt) { if (!V.subE) V.subE = el('div', 'sub', V.E); V.subE.style.opacity = txt ? 1 : 0; if (txt) V.subE.textContent = txt; };
@@ -2270,6 +2271,9 @@ V.pausaUI = function (si, op) {
   p.classList.add('on');
 };
 V.vela = function (si, x, y) { let v = V.velaE; if (!v) { v = V.velaE = el('div', 'vela', V.E, '<div class="llama"></div><div class="cuerpo"></div>'); v.style.zIndex = 45; } if (x != null) { v.style.left = x + 'px'; v.style.top = y + 'px'; } v.style.opacity = si ? 1 : 0; v.classList.remove('apaga'); return v; };
+
+// zoom lento del fondo actual (planos de cine del cuaderno): de 100 % a «a» en «seg» segundos
+V.zoomFondo = function (a, seg) { const n = V.bg[V.bgI]; n.style.transition = 'opacity .6s, transform ' + seg + 's ease-out'; n.style.transform = 'scale(' + a + ')'; };
 
 /* ---- personaje.js ---- */
 'use strict';
@@ -2695,20 +2699,48 @@ const PART_CHICA = { top: 62, h: 296, w: 620 }; // la partitura estrecha de las 
 const POS_TIC = [690, 270, .6]; // a la derecha de las hojas y la partitura (≤ x 700) y a la izquierda de Bach (≥ x 870)
 
 // ---------- 1 · Bienvenida y postura (los dos) ----------
+// «cuadro al lado»: Bach hace el gesto (su dibujo) y, al lado, el niño de la clase (solo él, nunca el hermano) en la misma pose
+const POSTURA_NINO = { sarah: { banco: 'sentada', espalda: 'espalda' }, david: { pies: 'pies', espalda: 'espalda', mano: 'mano' } };
+function posturaVista(g, n) {
+  let c = document.getElementById('postura-vista'); if (!c) { c = el('div', '', V.E); c.id = 'postura-vista'; c.style.cssText = 'position:absolute;inset:0;z-index:7;pointer-events:none;transition:opacity .4s'; }
+  const bi = IMG['postura-bach-' + { banco: 'sentarse', pies: 'pies', espalda: 'espalda', mano: 'mano' }[g]], nk = POSTURA_NINO[n][g], ni = nk && IMG['postura-' + n + '-' + nk];
+  const alto = V.H - 150, w = im => im ? im.naturalWidth * Math.min(alto, 470) / im.naturalHeight : 0;
+  c.innerHTML = (bi ? '<img src="' + bi.src + '" style="position:absolute;right:70px;bottom:' + (V.kbVisible ? 20 : 30) + 'px;height:' + Math.min(alto, 470) + 'px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))">' : '')
+    + '<div style="position:absolute;left:70px;top:150px;width:300px;height:360px;border:6px solid #c9971a;border-radius:18px;background:#f8efd6;box-shadow:0 8px 18px rgba(0,0,0,.4);overflow:hidden;text-align:center">'
+    + (ni ? '<img src="' + ni.src + '" style="height:92%;margin-top:14px">' : '<img src="personajes/' + n + '/de-pie-cerrada.webp" style="height:94%;margin-top:10px">') + '</div>';
+  c.style.opacity = 1; return c;
+}
+const quitaPostura = () => { const c = document.getElementById('postura-vista'); if (c) c.style.opacity = 0; };
+// ¿hacemos los 4 gestos completos? las 3 primeras lecciones de cada niño y tras una semana sin clase (si no, solo b-gen-011)
+function posturaCompleta(n, tipo) {
+  const k = G.d.ninos[n], ss = k.sesiones || [], u = ss.length ? ss[ss.length - 1].fecha : null; if (ss.length < 3 || C.clase.repetida) return true;
+  const d = u ? (Date.parse(Dia.hoy()) - Date.parse(u)) / 864e5 : 99; return !(d < 7);
+}
 async function mBienvenida() {
   const n = S_(), tipo = C.clase.tipo, k = G.d.ninos[n], nuevo = !k.conoce.cuaderno, rep = C.clase.repetida;
-  ES({ fondo: 'estudio-dia', tira: 1, kb: false, bach: ['libro', 'g', 'der'] }); ninoPie(430);
+  const libro = !rep && ((tipo === 'preludio') || (n === 'sarah' && nuevo)), idA = tipo === 'preludio' ? 'b-c1-050' : 'b-c1-001', idB = tipo === 'preludio' ? 'b-c1-051' : 'b-c1-002';
+  ES({ fondo: libro ? 'libro-1' : 'estudio-dia', tira: 1, kb: false, bach: libro ? null : ['libro', 'g', 'der'] }); if (!libro) ninoPie(430);
   if (rep) { await bach('b-gen-035-' + sfx()); await bach('b-gen-038'); }
-  else if (tipo === 'preludio') await bach('b-c1-050'); else if (n === 'sarah' && nuevo) await bach('b-c1-001'); else await bach('b-c1-094');
+  else if (libro) { // planos de cine: 1 el estudio (zoom lento) · 2 primer plano del maestro
+    V.zoomFondo(1.15, durVoz(idA) * .9); const p = bach(idA); T.en(durVoz(idA) * .55, () => { V.fondo('libro-2'); V.zoomFondo(1.08, durVoz(idA) * .5); }); await p;
+    ES({ fondo: 'estudio-dia', tira: 1, kb: false, bach: ['libro', 'g', 'der'] }); ninoPie(430);
+  } else await bach('b-c1-094');
   await control({ pre: 'b-gen-021', aviso: '¿Se oye a Bach? Sube el volumen de la tablet.' }); await bach('b-gen-022');
-  // el cuaderno con su nombre a pluma
-  if (!rep && ((tipo === 'preludio') || (n === 'sarah' && nuevo))) {
+  if (libro) { // 3 el recuerdo de 1720 con Friedemann (sepia, vela) · 4 la pluma · 5 el cuaderno nuevo con su nombre a pluma
+    V.bach(null); V.limpiarPj(); V.fondo('libro-3'); V.zoomFondo(1.08, durVoz(idB) * .4); const d = durVoz(idB);
+    T.en(d * .4, () => { V.fondo('libro-4'); V.zoomFondo(1.06, d * .3); Sfx.suena('pluma'); }); T.en(d * .68, () => { V.fondo('libro-5'); });
+    const pb = bach(idB); await dormir(d * .72);
     V.hoja('<div style="text-align:center;padding-top:70px"><div style="font:italic 700 34px \'Cormorant Garamond\',serif;color:#7a4a0e">Cuaderno de</div><div class="lin" id="nomEsc" style="font:700 italic 110px \'Cormorant Garamond\',serif;color:#2c1a0c;min-height:130px"></div></div>', { w: 560, h: 340, top: 120, left: '41%' });
-    const idn = tipo === 'preludio' ? 'b-c1-051' : 'b-c1-002'; plumaEn($('#nomEsc'), NOMBRES[n], durVoz(idn)); await bach(idn); await dormir(1.2); V.hoja(null); k.conoce.cuaderno = true; G.guardar();
+    plumaEn($('#nomEsc'), NOMBRES[n], d * .26); await pb; await dormir(1.2); V.hoja(null); k.conoce.cuaderno = true; G.guardar();
+    ES({ fondo: 'estudio-dia', tira: 1, kb: false, bach: null }); ninoPie(430);
   } else if (tipo === 'l1' && n === 'david') await dormir(.5);
-  // postura: cuatro gestos que Bach hace él mismo; se marca cada parte mientras la dice
+  // postura: cuatro gestos; Bach lo hace y lo dice, al lado el niño de la clase hace lo mismo, «Ahora tú.» y 3 s de silencio
   const parte = [['banco', 'banco', 'b-gen-p01'], ['pies', 'pies', n === 'david' ? 'b-gen-p02b' : 'b-gen-p02'], ['espalda', 'espalda', 'b-gen-p03'], ['mano', 'mano', 'b-gen-p04']];
-  for (let i = 0; i < parte.length; i++) { V.chips(parte.map(p => [p[0], p[1]]), i); V.palabras(parte[i][1], null); await bach(parte[i][2]); await dormir(2); }
+  if (posturaCompleta(n, tipo)) {
+    V.bach(null); V.limpiarPj();
+    for (let i = 0; i < parte.length; i++) { posturaVista(parte[i][0], n); V.chips(parte.map(p => [p[0], p[1]]), i); V.palabras(parte[i][1], null); await bach(parte[i][2]); await dormir(2); await bach('b-gen-039'); await dormir(3); }
+    quitaPostura(); V.bach('libro', 'g', 'der'); ninoPie(430);
+  } else { V.bach('libro', 'g', 'der'); await bach('b-gen-011'); }
   V.palabras(['inhala', 'exhala']); V.chips(null); await bach('b-gen-p05'); await dormir(4); V.palabras(null);
   await control({ pre: 'b-gen-p06-' + sfx() }); V.chips(null);
 }

@@ -15,20 +15,48 @@ const PART_CHICA = { top: 62, h: 296, w: 620 }; // la partitura estrecha de las 
 const POS_TIC = [690, 270, .6]; // a la derecha de las hojas y la partitura (≤ x 700) y a la izquierda de Bach (≥ x 870)
 
 // ---------- 1 · Bienvenida y postura (los dos) ----------
+// «cuadro al lado»: Bach hace el gesto (su dibujo) y, al lado, el niño de la clase (solo él, nunca el hermano) en la misma pose
+const POSTURA_NINO = { sarah: { banco: 'sentada', espalda: 'espalda' }, david: { pies: 'pies', espalda: 'espalda', mano: 'mano' } };
+function posturaVista(g, n) {
+  let c = document.getElementById('postura-vista'); if (!c) { c = el('div', '', V.E); c.id = 'postura-vista'; c.style.cssText = 'position:absolute;inset:0;z-index:7;pointer-events:none;transition:opacity .4s'; }
+  const bi = IMG['postura-bach-' + { banco: 'sentarse', pies: 'pies', espalda: 'espalda', mano: 'mano' }[g]], nk = POSTURA_NINO[n][g], ni = nk && IMG['postura-' + n + '-' + nk];
+  const alto = V.H - 150, w = im => im ? im.naturalWidth * Math.min(alto, 470) / im.naturalHeight : 0;
+  c.innerHTML = (bi ? '<img src="' + bi.src + '" style="position:absolute;right:70px;bottom:' + (V.kbVisible ? 20 : 30) + 'px;height:' + Math.min(alto, 470) + 'px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))">' : '')
+    + '<div style="position:absolute;left:70px;top:150px;width:300px;height:360px;border:6px solid #c9971a;border-radius:18px;background:#f8efd6;box-shadow:0 8px 18px rgba(0,0,0,.4);overflow:hidden;text-align:center">'
+    + (ni ? '<img src="' + ni.src + '" style="height:92%;margin-top:14px">' : '<img src="personajes/' + n + '/de-pie-cerrada.webp" style="height:94%;margin-top:10px">') + '</div>';
+  c.style.opacity = 1; return c;
+}
+const quitaPostura = () => { const c = document.getElementById('postura-vista'); if (c) c.style.opacity = 0; };
+// ¿hacemos los 4 gestos completos? las 3 primeras lecciones de cada niño y tras una semana sin clase (si no, solo b-gen-011)
+function posturaCompleta(n, tipo) {
+  const k = G.d.ninos[n], ss = k.sesiones || [], u = ss.length ? ss[ss.length - 1].fecha : null; if (ss.length < 3 || C.clase.repetida) return true;
+  const d = u ? (Date.parse(Dia.hoy()) - Date.parse(u)) / 864e5 : 99; return !(d < 7);
+}
 async function mBienvenida() {
   const n = S_(), tipo = C.clase.tipo, k = G.d.ninos[n], nuevo = !k.conoce.cuaderno, rep = C.clase.repetida;
-  ES({ fondo: 'estudio-dia', tira: 1, kb: false, bach: ['libro', 'g', 'der'] }); ninoPie(430);
+  const libro = !rep && ((tipo === 'preludio') || (n === 'sarah' && nuevo)), idA = tipo === 'preludio' ? 'b-c1-050' : 'b-c1-001', idB = tipo === 'preludio' ? 'b-c1-051' : 'b-c1-002';
+  ES({ fondo: libro ? 'libro-1' : 'estudio-dia', tira: 1, kb: false, bach: libro ? null : ['libro', 'g', 'der'] }); if (!libro) ninoPie(430);
   if (rep) { await bach('b-gen-035-' + sfx()); await bach('b-gen-038'); }
-  else if (tipo === 'preludio') await bach('b-c1-050'); else if (n === 'sarah' && nuevo) await bach('b-c1-001'); else await bach('b-c1-094');
+  else if (libro) { // planos de cine: 1 el estudio (zoom lento) · 2 primer plano del maestro
+    V.zoomFondo(1.15, durVoz(idA) * .9); const p = bach(idA); T.en(durVoz(idA) * .55, () => { V.fondo('libro-2'); V.zoomFondo(1.08, durVoz(idA) * .5); }); await p;
+    ES({ fondo: 'estudio-dia', tira: 1, kb: false, bach: ['libro', 'g', 'der'] }); ninoPie(430);
+  } else await bach('b-c1-094');
   await control({ pre: 'b-gen-021', aviso: '¿Se oye a Bach? Sube el volumen de la tablet.' }); await bach('b-gen-022');
-  // el cuaderno con su nombre a pluma
-  if (!rep && ((tipo === 'preludio') || (n === 'sarah' && nuevo))) {
+  if (libro) { // 3 el recuerdo de 1720 con Friedemann (sepia, vela) · 4 la pluma · 5 el cuaderno nuevo con su nombre a pluma
+    V.bach(null); V.limpiarPj(); V.fondo('libro-3'); V.zoomFondo(1.08, durVoz(idB) * .4); const d = durVoz(idB);
+    T.en(d * .4, () => { V.fondo('libro-4'); V.zoomFondo(1.06, d * .3); Sfx.suena('pluma'); }); T.en(d * .68, () => { V.fondo('libro-5'); });
+    const pb = bach(idB); await dormir(d * .72);
     V.hoja('<div style="text-align:center;padding-top:70px"><div style="font:italic 700 34px \'Cormorant Garamond\',serif;color:#7a4a0e">Cuaderno de</div><div class="lin" id="nomEsc" style="font:700 italic 110px \'Cormorant Garamond\',serif;color:#2c1a0c;min-height:130px"></div></div>', { w: 560, h: 340, top: 120, left: '41%' });
-    const idn = tipo === 'preludio' ? 'b-c1-051' : 'b-c1-002'; plumaEn($('#nomEsc'), NOMBRES[n], durVoz(idn)); await bach(idn); await dormir(1.2); V.hoja(null); k.conoce.cuaderno = true; G.guardar();
+    plumaEn($('#nomEsc'), NOMBRES[n], d * .26); await pb; await dormir(1.2); V.hoja(null); k.conoce.cuaderno = true; G.guardar();
+    ES({ fondo: 'estudio-dia', tira: 1, kb: false, bach: null }); ninoPie(430);
   } else if (tipo === 'l1' && n === 'david') await dormir(.5);
-  // postura: cuatro gestos que Bach hace él mismo; se marca cada parte mientras la dice
+  // postura: cuatro gestos; Bach lo hace y lo dice, al lado el niño de la clase hace lo mismo, «Ahora tú.» y 3 s de silencio
   const parte = [['banco', 'banco', 'b-gen-p01'], ['pies', 'pies', n === 'david' ? 'b-gen-p02b' : 'b-gen-p02'], ['espalda', 'espalda', 'b-gen-p03'], ['mano', 'mano', 'b-gen-p04']];
-  for (let i = 0; i < parte.length; i++) { V.chips(parte.map(p => [p[0], p[1]]), i); V.palabras(parte[i][1], null); await bach(parte[i][2]); await dormir(2); }
+  if (posturaCompleta(n, tipo)) {
+    V.bach(null); V.limpiarPj();
+    for (let i = 0; i < parte.length; i++) { posturaVista(parte[i][0], n); V.chips(parte.map(p => [p[0], p[1]]), i); V.palabras(parte[i][1], null); await bach(parte[i][2]); await dormir(2); await bach('b-gen-039'); await dormir(3); }
+    quitaPostura(); V.bach('libro', 'g', 'der'); ninoPie(430);
+  } else { V.bach('libro', 'g', 'der'); await bach('b-gen-011'); }
   V.palabras(['inhala', 'exhala']); V.chips(null); await bach('b-gen-p05'); await dormir(4); V.palabras(null);
   await control({ pre: 'b-gen-p06-' + sfx() }); V.chips(null);
 }
