@@ -146,7 +146,7 @@ async function duoLibre(tipo, n) {
 const Clase = {
   async correr(n, tipo, op) {
     op = op || {}; const L = LECCIONES[tipo], k = G.d.ninos[n], hoy = Dia.hoy();
-    const reg = { tipo, fecha: hoy, t0: T.vt, medido: [], pausas: [], aporreos: [], frases: 0 };
+    C.manos = { ult: null, seg: 0 }; const reg = { tipo, fecha: hoy, t0: T.vt, medido: [], pausas: [], aporreos: [], frases: 0 };
     C.clase = { nino: n, tipo, reg, idx: 0, enMomento: false, prueba: !!op.prueba, repetida: !!op.repetida, atajo: false, momento: '' }; C.cnt = {}; C.frases = []; C.arr = {}; Quieto.parar();
     C.pantalla = 'clase'; V.btnPausa.style.display = ''; wakeLock(true); let inicio = 0;
     if (k.parcial && k.parcial.tipo === tipo && !op.prueba) { // retomar (§1.8)
@@ -178,7 +178,7 @@ const Clase = {
     }
     C.clase.enMomento = false; wakeLock(false); V.btnPausa.style.display = 'none'; Quieto.parar(); Quieto.alQuieto = null;
     if (fin === 'completa' && !op.prueba) {
-      reg.dur = +(T.vt - reg.t0).toFixed(1); reg.frases = (C.frases || []).length; reg.cnt = Object.assign({}, C.cnt);
+      reg.dur = +(T.vt - reg.t0).toFixed(1); { const pt = Math.max(1, reg.dur - (reg.lapiz || 0)); reg.manosPct = Math.round(100 * Math.min(1, ((C.manos && C.manos.seg) || 0) / pt)); } reg.frases = (C.frases || []).length; reg.cnt = Object.assign({}, C.cnt);
       k.hechas.push({ id: tipo, fecha: hoy }); k.ultima = hoy; k.parcial = null; k.reg[tipo] = reg; G.guardar();
     } else if (fin === 'terminada' && !op.prueba) { reg.incompleta = true; k.reg[tipo + '-incompleta'] = reg; G.guardar(); }
     if (!op.prueba && fin !== 'error') { try { Hist.registrar(n, tipo, reg, fin); } catch (e) { console.error(e); } } // historial para las gráficas del panel de papá
