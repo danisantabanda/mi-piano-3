@@ -11,3 +11,11 @@ Guardián de la pedagogía. Salen de sus comentarios sobre la escaleta de las cl
 8. **Nada depende de papá;** su clase semanal es un extra.
 9. **David:** Preludio de ~8 clases (propuesta; falta que Daniel confirme el número) y luego las mismas lecciones, unas 8 clases detrás de Sarah.
 10. **Guías en código;** el PDF solo para imprimir.
+
+## Reglas añadidas el 8-dic (comentarios de Daniel sobre las guías y las clases 31–60)
+11. **Solo lápiz y colores.** Las guías no piden recortar, pegar, pegatinas ni otros materiales: se colorea, se rodea, se une, se calca, se escribe, se numera.
+12. **La guía también repasa.** No es solo dibujar el concepto de hoy: al menos uno de los tres bloques practica y afianza algo visto antes.
+13. **Los juegos del Preludio** (colorear, jugar con el cuerpo) pueden valer también para Sarah (por definir con Daniel).
+14. **No soltar lo recién introducido:** si ayer se introdujo algo (p. ej. 3/4), hoy se repasa antes de seguir.
+15. **Concierto en privado para Dios:** el último concierto de cada tanda incluye tocar a solas, puerta cerrada (Mateo 6:6), como un regalo a Dios.
+16. **Acompañamientos de piezas con banda** (p. ej. Cristo me ama acompañada, clase 36) se producen con el MCP de ECOSET y sincronizados con las notas de la app (intérprete). Un video incrustado de YouTube vale cuando haga falta (Kyrie, coral).
