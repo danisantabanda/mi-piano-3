@@ -15,14 +15,14 @@ html,body{background:#2a1b0c;color:var(--tinta);font-family:Andika,sans-serif;-w
 .hojas{padding:22px 0 60px;display:flex;flex-direction:column;align-items:center;gap:22px}
 .pag{display:none;width:210mm;height:297mm;position:relative;zoom:var(--z);background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.55);overflow:hidden;break-after:page;page-break-after:always}
 .pag svg{position:absolute;inset:0;width:100%;height:100%}
-body[data-g="sarah-l1"] #p-sarah-l1,body[data-g="david-preludio"] #p-david-preludio,body[data-g="david-l1"] #p-david-l1,body[data-g="todas"] .pag{display:block}
+.pag.on,body[data-g="todas"] .pag{display:block}
 @page{size:A4 portrait;margin:0}
 @media print{
   html,body{background:#fff}
   .barra{display:none}
   .hojas{padding:0;display:block}
   .pag{display:none!important}
-  body[data-g="sarah-l1"] #p-sarah-l1,body[data-g="david-preludio"] #p-david-preludio,body[data-g="david-l1"] #p-david-l1,body[data-g="todas"] .pag{display:block!important}
+  .pag.on,body[data-g="todas"] .pag{display:block!important}
   .pag{zoom:1!important;box-shadow:none;margin:0;width:210mm;height:297mm;background:#fff;break-after:page;page-break-after:always}
   .pag:last-of-type{break-after:auto;page-break-after:auto}
 }
@@ -53,7 +53,7 @@ const Hojas = (() => {
     '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="url(#sg-' + id + ')"/><circle cx="' + cx + '" cy="' + cy + '" r="' + (r * .84) + '" fill="none" stroke="#f3d9a0" stroke-width="' + (r * .05) + '" opacity=".6"/>' + TX(cx, cy + r * .24, 'JSB', { s: r * .78, fam: SER, i: 1, c: '#f3d9a0' });
   // negra: cabeza ovalada inclinada + plica a la derecha. (x, y) = centro de la cabeza; s = el espacio entre líneas del pentagrama. Sin relleno (para colorear); traza = punteada
   const negra = (x, y, s, o) => { o = o || {}; const rx = s * .66, ry = s * .5, px = x + rx * .93, g = Math.max(.4, s * .13);
-    return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" transform="rotate(-20 ' + x + ' ' + y + ')" fill="' + (o.traza ? '#d9d5df' : TINTA) + '" stroke="' + TINTA + '" stroke-width="' + g.toFixed(2) + '"' + (o.traza ? ' stroke-dasharray="' + (s * .22).toFixed(2) + ' ' + (s * .2).toFixed(2) + '"' : '') + '/>' +
+    return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" transform="rotate(-20 ' + x + ' ' + y + ')" fill="' + (o.hueca ? '#fff' : o.traza ? '#d9d5df' : TINTA) + '" stroke="' + TINTA + '" stroke-width="' + g.toFixed(2) + '"' + (o.traza ? ' stroke-dasharray="' + (s * .22).toFixed(2) + ' ' + (s * .2).toFixed(2) + '"' : '') + '/>' +
       '<path d="M' + px.toFixed(2) + ' ' + (y - ry * .25).toFixed(2) + 'V' + (y - (o.tallo || s * 3.4)).toFixed(2) + '" stroke="' + TINTA + '" stroke-width="' + g.toFixed(2) + '" fill="none" stroke-linecap="round"' + (o.traza ? ' stroke-dasharray="' + (s * .22).toFixed(2) + ' ' + (s * .2).toFixed(2) + '"' : '') + '/>'; };
   // pentagrama con clave de sol. y0 = línea de arriba; s = espacio. y(idx): C4 = 0, D4 = 1, E4 = 2… (E4 en la línea de abajo)
   const pauta = (x0, y0, w, s) => {
@@ -137,14 +137,44 @@ const Hojas = (() => {
     return g;
   };
 
+  let BASE = 'arte/';
+  const bloqueFiguras = y => { // lección 2: unir cada figura con su sonido (negra «tan», blanca «taaan»)
+    let g = encab(14, y, '1', 'Corto y largo', 'Une cada figura con su sonido.');
+    g += negra(34, y + 22, 5, { tallo: 13 }) + negra(34, y + 44, 5, { tallo: 13, hueca: 1 });
+    g += '<circle cx="52" cy="' + (y + 22) + '" r="1.6" fill="#fff" stroke="' + TINTA + '" stroke-width=".5"/><circle cx="52" cy="' + (y + 44) + '" r="1.6" fill="#fff" stroke="' + TINTA + '" stroke-width=".5"/>';
+    // a la derecha, en desorden: «taaan» arriba y «tan» abajo
+    g += '<circle cx="118" cy="' + (y + 22) + '" r="1.6" fill="#fff" stroke="' + TINTA + '" stroke-width=".5"/><circle cx="118" cy="' + (y + 44) + '" r="1.6" fill="#fff" stroke="' + TINTA + '" stroke-width=".5"/>';
+    g += TX(126, y + 24, 'taaan', { s: 11, fam: SER, i: 1, a: 'start' }) + TX(126, y + 46, 'tan', { s: 11, fam: SER, i: 1, a: 'start' });
+    [[0, 2], [1, 1]].forEach(([r, n]) => { for (let i = 0; i < n * 1; i++) g += '<circle cx="' + (166 + i * 9) + '" cy="' + (y + 22 + r * 22 - 1.6) + '" r="3" fill="#fff" stroke="' + TINTA + '" stroke-width=".5"/>'; });
+    g += TX(166, y + 12, 'cuántos pulsos', { s: 3.6, c: GRIS, w: 400, a: 'start' });
+    return g;
+  };
+  const bloqueCincoDedos = y => { // lección 2: cinco dedos, cinco teclas (une la bolita del dedo con su tecla)
+    const op = { base: BASE }; let g = encab(14, y, '2', 'Cinco dedos, cinco teclas', 'Une cada dedo con su tecla.');
+    const m = mano(op, 'der', 14, y + 20, 36, { 1: 'DO', 2: 'RE', 3: 'MI' });
+    g += m.svg + teclado(66, y + 36, 125, 22, 5, { etiquetas: { 0: 'DO', 1: 'RE', 2: 'MI' } });
+    for (let i = 0; i < 5; i++) g += '<circle cx="' + (66 + 125 / 10 + i * 25).toFixed(1) + '" cy="' + (y + 36) + '" r="1.4" fill="#fff" stroke="' + TINTA + '" stroke-width=".5"/>';
+    g += TX(128, y + 27, 'toca con Bach: sube y baja', { s: 3.8, c: GRIS, w: 400 });
+    return g;
+  };
+  const bloqueBlanca = y => { // lección 2: MI RE DO taaan en el pentagrama (calcar)
+    let g = encab(14, y, '3', 'La blanca «taaan»', 'La cabeza de la blanca va hueca. Calca: MI · RE · DO taaan.');
+    const by = y + 8; g += negra(36, by + 14, 5, { tallo: 12, hueca: 1 }) + TX(52, by + 15, 'blanca · taaan', { s: 11, fam: SER, i: 1, a: 'start' });
+    const P = pauta(16, by + 24, 178, 4); g += P.svg;
+    [[90, 2, 'MI', 'tan', 0], [125, 1, 'RE', 'tan', 0], [160, 0, 'DO', 'taaan', 1]].forEach(([xx, idx, n, sil, h]) => {
+      if (idx === 0) g += adicional(xx, P.y(0), 4);
+      g += negra(xx, P.y(idx), 4, { traza: true, hueca: h }) + TX(xx, P.y(0) + 8, n, { s: 4 }) + TX(xx, P.y(0) + 13, sil, { s: 3.8, c: GRIS, w: 400 }); });
+    return g;
+  };
   const GUIAS = {
     'sarah-l1': { nino: 'Sarah', leccion: 'Lección 1', tab: 'Sarah · Lección 1', cara: 'sarah', bloques: ['manos', 'negra', 'teclado'] },
     'david-preludio': { nino: 'David', leccion: 'Preludio', tab: 'David · Preludio', cara: 'david', bloques: ['estrellas', 'doRe', 'palmas'] },
+    'sarah-l2': { nino: 'Sarah', leccion: 'Lección 2', tab: 'Sarah · Lección 2', cara: 'sarah', bloques: ['figuras', 'cincoDedos', 'blanca'] },
     'david-l1': { nino: 'David', leccion: 'Lección 1', tab: 'David · Lección 1', cara: 'david', bloques: ['manos', 'negra', 'teclado'] },
   };
-  const ORDEN = ['sarah-l1', 'david-preludio', 'david-l1'];
+  const ORDEN = ['sarah-l1', 'sarah-l2', 'david-preludio', 'david-l1'];
   const CARAS = { sarah: [634, 653], david: [517, 649] }; // px de clase/arte/cara-<id>-color.png
-  const BLOQUES = { manos: (op, y) => bloqueManos(op, y), negra: (op, y) => bloqueNegra(y), teclado: (op, y) => bloqueTeclado(y), estrellas: (op, y) => bloqueEstrellas(y), doRe: (op, y) => bloqueDoRe(y), palmas: (op, y) => bloquePalmas(y) };
+  const BLOQUES = { manos: (op, y) => bloqueManos(op, y), negra: (op, y) => bloqueNegra(y), teclado: (op, y) => bloqueTeclado(y), estrellas: (op, y) => bloqueEstrellas(y), doRe: (op, y) => bloqueDoRe(y), palmas: (op, y) => bloquePalmas(y), figuras: (op, y) => bloqueFiguras(y), cincoDedos: (op, y) => { BASE = op.base; return bloqueCincoDedos(y); }, blanca: (op, y) => bloqueBlanca(y) };
   const MARCOS = [[44, 78], [128, 72], [206, 76]]; // [arriba, alto] de cada bloque (mm); 6 mm entre ellos
   // la hoja entera (210 × 297 mm)
   const hoja = (id, op) => {
@@ -171,7 +201,7 @@ const Hojas = (() => {
   const IDS = Hojas.ORDEN, TABS = IDS.concat(['todas']);
   document.getElementById('hojas').innerHTML = IDS.map(id => '<article class="pag" id="p-' + id + '" aria-label="' + Hojas.titulo(id) + '">' + Hojas.svg(id, { base: '../arte/' }) + '</article>').join('');
   document.getElementById('tabs').innerHTML = TABS.map(t => '<button id="b-' + t + '">' + (t === 'todas' ? 'Todas' : Hojas.GUIAS[t].tab) + '</button>').join('');
-  const poner = g => { document.body.dataset.g = g; TABS.forEach(x => document.getElementById('b-' + x).classList.toggle('sel', x === g)); };
+  const poner = g => { document.body.dataset.g = g; IDS.forEach(x => document.getElementById('p-' + x).classList.toggle('on', x === g)); TABS.forEach(x => document.getElementById('b-' + x).classList.toggle('sel', x === g)); };
   TABS.forEach(g => { document.getElementById('b-' + g).onclick = () => poner(g); });
   document.getElementById('imprimir').onclick = () => window.print();
   const q = new URLSearchParams(location.search).get('g'); poner(TABS.includes(q) ? q : q === 'todo' ? 'todas' : IDS[0]);

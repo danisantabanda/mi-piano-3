@@ -15,14 +15,14 @@ html,body{background:#2a1b0c;color:var(--tinta);font-family:Andika,sans-serif;-w
 .hojas{padding:22px 0 60px;display:flex;flex-direction:column;align-items:center;gap:22px}
 .pag{display:none;width:210mm;height:297mm;position:relative;zoom:var(--z);background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.55);overflow:hidden;break-after:page;page-break-after:always}
 .pag svg{position:absolute;inset:0;width:100%;height:100%}
-body[data-g="sarah-l1"] #p-sarah-l1,body[data-g="david-preludio"] #p-david-preludio,body[data-g="david-l1"] #p-david-l1,body[data-g="todas"] .pag{display:block}
+.pag.on,body[data-g="todas"] .pag{display:block}
 @page{size:A4 portrait;margin:0}
 @media print{
   html,body{background:#fff}
   .barra{display:none}
   .hojas{padding:0;display:block}
   .pag{display:none!important}
-  body[data-g="sarah-l1"] #p-sarah-l1,body[data-g="david-preludio"] #p-david-preludio,body[data-g="david-l1"] #p-david-l1,body[data-g="todas"] .pag{display:block!important}
+  .pag.on,body[data-g="todas"] .pag{display:block!important}
   .pag{zoom:1!important;box-shadow:none;margin:0;width:210mm;height:297mm;background:#fff;break-after:page;page-break-after:always}
   .pag:last-of-type{break-after:auto;page-break-after:auto}
 }
@@ -38,7 +38,7 @@ body[data-g="sarah-l1"] #p-sarah-l1,body[data-g="david-preludio"] #p-david-prelu
   const IDS = Hojas.ORDEN, TABS = IDS.concat(['todas']);
   document.getElementById('hojas').innerHTML = IDS.map(id => '<article class="pag" id="p-' + id + '" aria-label="' + Hojas.titulo(id) + '">' + Hojas.svg(id, { base: '../arte/' }) + '</article>').join('');
   document.getElementById('tabs').innerHTML = TABS.map(t => '<button id="b-' + t + '">' + (t === 'todas' ? 'Todas' : Hojas.GUIAS[t].tab) + '</button>').join('');
-  const poner = g => { document.body.dataset.g = g; TABS.forEach(x => document.getElementById('b-' + x).classList.toggle('sel', x === g)); };
+  const poner = g => { document.body.dataset.g = g; IDS.forEach(x => document.getElementById('p-' + x).classList.toggle('on', x === g)); TABS.forEach(x => document.getElementById('b-' + x).classList.toggle('sel', x === g)); };
   TABS.forEach(g => { document.getElementById('b-' + g).onclick = () => poner(g); });
   document.getElementById('imprimir').onclick = () => window.print();
   const q = new URLSearchParams(location.search).get('g'); poner(TABS.includes(q) ? q : q === 'todo' ? 'todas' : IDS[0]);
