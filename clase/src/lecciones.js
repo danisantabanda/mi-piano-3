@@ -236,6 +236,16 @@ function escenaDuo(n, conPartitura) {
   ES({ fondo: 'sala-tarde', tira: 6, kb: { lo: 48, hi: 84 }, bach: null }); V.est.duo = true; V.est.cartelaArriba = false;
   const e = V.persona(n, 'de-pie', 118, conPartitura ? 190 : 340, V.H - V.kbTop() - 6, 7); if (e) e.classList.add('resp'); else V.sp('nino', SP[n].pie, 40, 0, conPartitura ? 100 : 160, { bottom: V.H - V.kbTop() - 2, z: 7 });
 }
+// Estrellita completa, guiada: la tecla que brilla es la que sigue; el niño toca la melodía entera (3 partes) aunque la perfeccione después y Mozart le va acompañando
+async function guiadaCompleta() {
+  const K = MUSICA.k265, res = [];
+  for (const [a, z, id] of [[0, 8, 'b-gen-042'], [8, 16, 'b-gen-043'], [16, 24, 'b-gen-044']]) {
+    const notas = []; for (let c = a; c < z; c++) K.rh[c].forEach(([n, d], i) => { if (d !== .25) notas.push({ c, i, n }); }); // la semicorchea la toca la app
+    V.partitura({ medidas: K.rh, desde: a, cuantos: 8, titulo: 'Mozart · 12 variaciones K. 265 · tema', yIni: 46, sep: 118 }, PART_POS);
+    res.push(await Duo.entrada({ base: 0, desde: a, abs: true, c0: a, ver: a, notas, id4: id, sinClic: true, mantener: false }));
+  }
+  return res;
+}
 async function mMozart() {
   const n = S_(), tipo = C.clase.tipo, k = G.d.ninos[n], conoce = k.conoce.mozart, K = MUSICA.k265, rep = C.clase.repetida;
   Grab.inicio(); escenaDuo(n, true);
@@ -251,24 +261,12 @@ async function mMozart() {
   if (L1) {
     await bach('b-c1-039'); await cantoFraseA(.8);
     await bach('b-c1-040'); await bach('b-c1-097'); await bach('b-c1-098'); await bach('b-c1-099'); await bach('b-c1-100-' + sfx()); V.bach(null);
-    res.push(await Duo.entrada({ base: 0, c0: 5, notas: notasL1, id4: 'b-c1-041' })); // entrada 1 · c.6–8 · la música te espera
-    // entrada 2 · c.11–12 «MI MI RE RE» · la app te sigue; los c.13–16 los toca ella
-    res.push(await Duo.entrada({ base: 0, desde: 8, abs: true, c0: 10, notas: [{ c: 10, i: 0, n: 76 }, { c: 10, i: 1, n: 76 }, { c: 11, i: 0, n: 74 }, { c: 11, i: 1, n: 74 }], id4: 'b-c1-102' }));
-    { const t = Duo.trecho(12, 16, T.vt + .3, null, c => Part.set({ comp: c, desde: 8 })); await dormir(t - T.vt + .2); }
-    Part.set({ desde: 16 });
-    let tercera;
-    if (n === 'sarah') tercera = await Duo.entradaTempo({ base: 16 }); // entrada 3 · c.22–24 · a tempo con Tic (si no entra, la app toca el final)
-    else tercera = await Duo.entrada({ base: 16, c0: 5, notas: notasL1, id4: 'b-c1-041' }); // David: otra vez a su ritmo
-    res.push(tercera);
+    res.push(...await guiadaCompleta()); const tercera = { entro: true };
     await moz('m-c1-003'); if (n === 'david' || tercera.entro) await bach('b-c1-101'); // si Sarah no entró a la tercera, Bach omite b-c1-101
     if (C.clase.atajo) { V.palabras(['un', 'dos', '·', 'un', 'dos']); await dormir(1.5); V.palabras(null); res.push(await Duo.entrada({ base: 0, c0: 5, notas: notasL1, id4: 'b-c1-041' })); await moz('m-c1-004'); }
   } else {
-    await bach('b-c1-073'); V.kb.pista([62, 62, 60], false); await dormir(1.5); V.kb.pista([]);
-    // (la entrada ya trae los compases de antes: no hay 16 compases solo de escuchar)
-    const r1 = await Duo.entrada({ base: 16, c0: 6, notas: notasD, id4: 'b-c1-074' }); res.push(r1);
-    await moz('m-c1-003'); await bach('b-c1-075');
-    const r2 = await Duo.entrada({ base: 0, c0: 6, notas: notasD, id4: 'b-c1-074' }); res.push(r2);
-    if (r1.aciertos + r2.aciertos <= 1) { await bach('b-c1-092'); res.push(await Duo.entrada({ base: 0, c0: 7, notas: [{ c: 7, i: 0, n: 72 }], id4: 'b-c1-074' })); }
+    await bach('b-c1-073'); V.kb.pista([62, 62, 60], false); await dormir(1.2); V.kb.pista([]); // «Mozart toca, y tú terminas…»: ahora David toca la canción completa con la tecla que brilla
+    res.push(...await guiadaCompleta()); await moz('m-c1-003'); await bach('b-c1-101');
   }
   k.grab = Grab.fin(); G.d.ninos[n].grab = k.grab.slice(0, 400); (reg().duo = res.map(r => r.aciertos + '/' + (r.tocadas || 0)));
   V.partitura(null); V.palabras(null); V.cartelaOculta(); G.guardar();
