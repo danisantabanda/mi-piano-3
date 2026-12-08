@@ -1617,7 +1617,7 @@ const Hojas = (() => {
     const arch = lado === 'izq' ? 'der' : 'izq';
     const k = h / IMG_H, w = IMG_W * k; let g = '<image href="' + op.base + 'mano-' + arch + '-linea.png" x="' + x + '" y="' + y + '" width="' + w.toFixed(2) + '" height="' + h + '" preserveAspectRatio="none"/>';
     PUNTAS[arch].forEach(([px, py], i) => { const cx = x + px * k, cy = y + py * k, r = i === 0 ? 4.4 : 4.4;
-      g += '<circle cx="' + cx.toFixed(2) + '" cy="' + cy.toFixed(2) + '" r="' + r + '" fill="' + DEDO[i] + '" stroke="#fff" stroke-width=".7"/><circle cx="' + cx.toFixed(2) + '" cy="' + cy.toFixed(2) + '" r="' + r + '" fill="none" stroke="' + TINTA + '" stroke-width=".35"/>' ; // bolita vacía: el niño escribe el número
+      g += '<circle cx="' + cx.toFixed(2) + '" cy="' + cy.toFixed(2) + '" r="' + r + '" fill="#fff" stroke="' + DEDO[i] + '" stroke-width="1.1"/>' ; // bolita vacía: el niño escribe el número
       const nt = notas && notas[i + 1]; if (nt) g += TX(cx, cy - 6.4, nt, { s: 5.2 }); });
     return { svg: g, w, x0: x, x1: x + w };
   };
