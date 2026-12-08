@@ -145,17 +145,21 @@ async function esperaHoja() {
   for (;;) { const ev = await Esc.sig(); if (!ev) continue; if (T.vt - t0 < 20 && !antes) { antes = true; await bach('b-c1-024'); continue; } break; }
   T.cancelar(dicho29); Quieto.parar(); C.arr.guiaMin = 0; C.arr.modo = null; lg('hoja-lista', { i: 1 });
 }
+// reloj de piano: el tiempo de clase menos la Hora del lápiz (los 15 min son solo de piano)
+const pianoT = () => T.vt - (reg().t0 != null ? reg().t0 : T.vt) - (reg().lapiz || 0);
 async function mGuia() {
-  const n = S_(), tipo = C.clase.tipo, id = Hojas.idDe(n, tipo);
+  const n = S_(), tipo = C.clase.tipo, id = Hojas.idDe(n, tipo), tLapiz0 = T.vt;
   ES({ fondo: 'rincon-dia', tira: 4, kb: false, bach: ['escribe', 'm', 'der'] });
   if (tipo === 'l1') {
-    await bach('b-c1-020'); hojaGuia(id); // la hoja del niño: las dos manos, la negra, el teclado
-    await bach('b-c1-021'); await bach('b-c1-045'); await bach('b-c1-080'); await bach('b-c1-019'); await esperaHoja();
+    await bach('b-c1-103'); hojaGuia(id); // Hora del lápiz: tres hojitas en una sola hoja (mano, teclado, figuras)
+    await bach('b-c1-104-' + sfx()); await bach('b-c1-105-' + sfx()); await bach('b-c1-106-' + sfx()); await esperaHoja();
+    reg().lapiz = (reg().lapiz || 0) + (T.vt - tLapiz0);
     V.hoja(null);
     V.bach('libro', 'm', 'der'); await bach('b-c1-081'); V.hoja('<div style="width:240px;height:230px;margin:10px auto">' + SVG.manoHoja([1, 2, 3]) + '</div>', { w: 300, h: 270, top: 110, left: '32%' }); V.kb.mostrar(true, { lo: 48, hi: 84 }); V.kb.dedos({ 60: 1, 62: 2, 64: 3 }); await ej({ tag: 'DO RE MI con los dedos 1-2-3', notas: [60, 62, 64], pal: ['DO', 'RE', 'MI'], pista: 'sigue', quieto: [[20, 1], [60, 2], [180, 3]] }); V.hoja(null);
   } else {
     await bach('b-c1-067'); hojaGuia(id); // la hoja de David: estrellas en los DO, DO y RE, las palmas
-    await bach('b-c1-068'); await bach('b-c1-088'); await bach('b-c1-011'); await esperaHoja();
+    await bach('b-c1-068'); await bach('b-c1-107'); await bach('b-c1-011'); await esperaHoja();
+    reg().lapiz = (reg().lapiz || 0) + (T.vt - tLapiz0);
     V.hoja(null);
   }
 }
@@ -176,7 +180,7 @@ async function mPractica() {
   ];
   let mejor = null;
   for (let i = 0; i < rondas.length; i++) {
-    const c = rondas[i]; if (i > 0 && T.vt - ini >= 180 && i < 6) { lg('practica-corta', { ronda: i + 1 }); continue; } if (i === 6 && T.vt - ini >= 180) break;
+    const c = rondas[i]; if (i > 0 && i !== 4 && i < 5 && pianoT() >= 9.5 * 60) { lg('practica-corta', { ronda: i + 1 }); continue; } /* la ronda 5 (prepara el dúo) nunca se salta */ if (i === 5 && pianoT() >= 10 * 60) { lg('practica-corta', { ronda: 6 }); continue; } if (i === 6 && pianoT() >= 10.5 * 60) break;
     V.kb.dedos(c.dedos || null); V.kb.limpiar(['piz', 'ten']);
     if (c.part) V.partitura({ medidas: [[[76, 1], [76, 1]], [[74, 1], [74, 1]]], sinCompas: false, cuantos: 2, yIni: 70, titulo: 'Mozart, K. 265 (ejercicio)', desde: 0 }, { top: 150, h: 190, w: 620 }); else V.partitura(null);
     if (c.part) { Part.dor = new Set(['0:0', '0:1', '1:0', '1:1']); Part.dibujar(); }
@@ -209,18 +213,24 @@ async function mMozart() {
   if (!conoce) { await moz('m-c1-001-' + sfx(), { pausa: .3 }); await moz('m-c1-002'); } else await moz('m-gen-002');
   k.conoce.mozart = true; G.guardar();
   const L1 = tipo === 'l1';
-  if (L1) V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Mozart · 12 variaciones K. 265 · tema', yIni: 46, sep: 118 }, PART_POS), Part.dor = new Set(['5:0', '5:1', '6:0', '6:1', '7:0', '21:0', '21:1', '22:0', '22:1', '23:0']), Part.dibujar(); else { V.palabras(['RE', 'RE', 'DO'], 'todas'); }
+  if (L1) V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Mozart · 12 variaciones K. 265 · tema', yIni: 46, sep: 118 }, PART_POS), Part.dor = new Set(['5:0', '5:1', '6:0', '6:1', '7:0', '10:0', '10:1', '11:0', '11:1', '21:0', '21:1', '22:0', '22:1', '23:0']), Part.dibujar(); else { V.palabras(['RE', 'RE', 'DO'], 'todas'); }
   await bach('b-c1-038'); await Duo.tocarTodo(); // el tema completo
   const notasL1 = [{ c: 5, i: 0, n: 76 }, { c: 5, i: 1, n: 76 }, { c: 6, i: 0, n: 74 }, { c: 6, i: 1, n: 74 }, { c: 7, i: 0, n: 72 }];
   const notasD = [{ c: 6, i: 0, n: 74 }, { c: 6, i: 1, n: 74 }, { c: 7, i: 0, n: 72 }];
   let res = [];
   if (L1) {
     await bach('b-c1-039'); await cantoFraseA(.8);
-    await bach('b-c1-040'); V.bach(null);
-    res.push(await Duo.entrada({ base: 0, c0: 5, notas: notasL1, id4: 'b-c1-041' }));
-    const t = Duo.trecho(8, 16, T.vt + .2, null, c => Part.set({ comp: c, desde: 8 })); await dormir(t - T.vt + .2);
-    Part.set({ desde: 16 }); res.push(await Duo.entrada({ base: 16, c0: 5, notas: notasL1, id4: 'b-c1-041' }));
-    await moz('m-c1-003');
+    await bach('b-c1-040'); await bach('b-c1-097'); await bach('b-c1-098'); await bach('b-c1-099'); await bach('b-c1-100-' + sfx()); V.bach(null);
+    res.push(await Duo.entrada({ base: 0, c0: 5, notas: notasL1, id4: 'b-c1-041' })); // entrada 1 · c.6–8 · la música te espera
+    // entrada 2 · c.11–12 «MI MI RE RE» · la app te sigue; los c.13–16 los toca ella
+    res.push(await Duo.entrada({ base: 0, desde: 8, abs: true, c0: 10, notas: [{ c: 10, i: 0, n: 76 }, { c: 10, i: 1, n: 76 }, { c: 11, i: 0, n: 74 }, { c: 11, i: 1, n: 74 }], id4: 'b-c1-102' }));
+    { const t = Duo.trecho(12, 16, T.vt + .3, null, c => Part.set({ comp: c, desde: 8 })); await dormir(t - T.vt + .2); }
+    Part.set({ desde: 16 });
+    let tercera;
+    if (n === 'sarah') tercera = await Duo.entradaTempo({ base: 16 }); // entrada 3 · c.22–24 · a tempo con Tic (si no entra, la app toca el final)
+    else tercera = await Duo.entrada({ base: 16, c0: 5, notas: notasL1, id4: 'b-c1-041' }); // David: otra vez a su ritmo
+    res.push(tercera);
+    await moz('m-c1-003'); if (n === 'david' || tercera.entro) await bach('b-c1-101'); // si Sarah no entró a la tercera, Bach omite b-c1-101
     if (C.clase.atajo) { V.palabras(['un', 'dos', '·', 'un', 'dos']); await dormir(1.5); V.palabras(null); res.push(await Duo.entrada({ base: 0, c0: 5, notas: notasL1, id4: 'b-c1-041' })); await moz('m-c1-004'); }
   } else {
     await bach('b-c1-073'); V.kb.pista([62, 62, 60], false); await dormir(1.5); V.kb.pista([]);

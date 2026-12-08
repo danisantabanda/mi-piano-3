@@ -174,7 +174,7 @@ V.ruta = { v: -1, n: 0, img: false, max: 0, clase: null };
 V.rutaProgreso = function () {
   const c = C.clase; if (!c || c.libre || !LECCIONES[c.tipo]) return -1; const n = LECCIONES[c.tipo].momentos.length;
   if (c.velaApagada || c.fin === 'completa') return 1;
-  const ejs = Math.max(0, ((c.reg && c.reg.medido) ? c.reg.medido.length : 0) - (c.ej0 || 0)), dt = Math.max(0, T.vt - (c.tMom != null ? c.tMom : T.vt)), f = .92 * (1 - Math.exp(-(dt + 14 * ejs) / 110));
+  const ejs = Math.max(0, ((c.reg && c.reg.medido) ? c.reg.medido.length : 0) - (c.ej0 || 0)), dt = Math.max(0, T.vt - (c.tMom != null ? c.tMom : T.vt)), f = Math.min(.85, .12 * ejs); /* solo avanza al terminar un ejercicio o un momento */
   return Math.min(1, ((c.idx || 0) + f) / n);
 };
 V.rutaCuadro = function () {
@@ -183,7 +183,8 @@ V.rutaCuadro = function () {
   if (!on) { R.clase = null; R.max = 0; return; }
   const L = LECCIONES[C.clase.tipo]; if (!L) return;
   if (R.n !== L.momentos.length) { R.n = L.momentos.length; E.querySelector('.mojones').innerHTML = new Array(R.n + 1).fill('<i></i>').join(''); [...E.querySelectorAll('.mojones i')].forEach((m, i) => { m.style.left = (i / R.n * 100) + '%'; }); }
-  if (!R.img) { const url = Pers.tiene('tic') ? Pers.datos.tic.cuadros[0].url : (SP.tic.cuerpo && SP.tic.cuerpo.url); if (url) { E.querySelector('.tic').style.backgroundImage = 'url(' + url + ')'; R.img = true; } }
+  if (!R.img) { E.querySelector('.tic').style.backgroundImage = 'url("data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M54 5C36 7 22 21 18 43l-6 13 4 2 6-10C44 45 56 27 54 5z" fill="#e8b93c" stroke="#7a4a0e" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 46C28 34 38 24 50 12" stroke="#7a4a0e" stroke-width="2" fill="none"/></svg>') + '")'; R.img = true; } // la pluma dorada de Bach (distinta de la pluma de las pausas)
+  [...E.querySelectorAll('.mojones i')].forEach((m, i) => m.classList.toggle('ok', i > 0 && i <= (C.clase.idx || 0) + (C.clase.velaApagada ? 1 : 0))); // sello rojo por cada momento terminado
   if (R.clase !== C.clase) { R.clase = C.clase; R.max = 0; E.classList.add('sin'); void E.offsetWidth; requestAnimationFrame(() => E.classList.remove('sin')); } // clase nueva: el Tic vuelve al inicio sin recorrer la barra
   const p = Math.max(R.max, V.rutaProgreso()); R.max = p; const q = Math.round(p * 1000) / 10; if (q !== R.v) { R.v = q; E.querySelector('.hec').style.width = q + '%'; E.querySelector('.tic').style.left = q + '%'; }
 };

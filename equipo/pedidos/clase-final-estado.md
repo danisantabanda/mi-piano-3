@@ -17,3 +17,11 @@ Rama `claude/clase-final` (partida de `main`). PR en borrador; **nada publicado*
 - **Cinta «dónde vamos»** con 7 sellos: existe la barra de ruta de la ronda 3; falta pasar a la línea de tinta con pluma dorada.
 - Tic: péndulo dibujado por código al tempo (está), clic con cuadros der/izq (arte listo; falta animar el cambio).
 - Pendientes que no bloquean: voz de Beethoven; firma de Daniel del MIDI de K. 265; Salamander vs piano oficial.
+
+## Ronda 2 de revisión (8-dic): hecho
+- Diseño (6 arreglos): portada con los pies sobre el teclado, Tic sin péndulo propio (pieza «cuerpo sin péndulo»), «Quién toca hoy» sobre el rincón, aplauso entero (la página sube y se achica), limpieza sin fundido de personajes, 3 posturas nuevas.
+- Pedagogía: reloj de piano (la Hora del lápiz no cuenta), el recorte de práctica usa ese reloj y nunca quita la ronda 5, entrada 2 del dúo (c.11–12), entrada 3 de Sarah a tempo con Tic (±0,22 s; si no entra la app toca el final) y de David a su ritmo, ids b-c1-097…107 conectados (lápiz en 3 hojitas), cinta con sellos rojos y pluma dorada que avanza solo al terminar ejercicios o momentos.
+
+## Aún falta (Pedagogía §4, medios)
+- Alargar a 13:15 de piano: repaso de 1:45 con dos ecos (DO-RE-MI y MI-RE-DO), palmas a tres tempos, Preludio con 6 rondas, cuenta de Tic una vez por ronda, ayudas en tempo y dúo.
+- Ids sin usar: b-gen-007, 008, 013, b-c1-060 (casos de borde).
