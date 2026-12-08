@@ -49,7 +49,7 @@ async function mostrarLogo() {
 const dormirG = seg => new Promise(res => { T.en(seg, res, true); });
 async function mostrarPortada() {
   C.pantalla = 'portada'; V.sello.style.opacity = .9; V.btnPausa.style.display = 'none'; const flujo = ++Flujo.activo;
-  V.fondo('portada-salon-hd'); V.bach(null); V.tic(null); V.limpiarPj(); V.tira(0); V.palabras(null);
+  V.fondo('portada-fondo'); V.bach(null); V.tic(null); V.limpiarPj(); V.tira(0); V.palabras(null);
   const p = V.pantalla('portada', true); p.innerHTML = '<div class="velo"></div><div class="logo ver" style="--s:1"><img class="m" src="arte/logo-m-capital-1k.webp" alt=""><div class="tx"><span class="ip">i&nbsp;Piano</span><span class="sb">El cuaderno de Bach</span></div></div><div class="letrero" style="opacity:0">Toca la nota DO</div>';
   p.style.background = 'transparent'; p.style.zIndex = 5; p.style.opacity = ''; p.style.transition = ''; $('.logo', p).style.transform = 'translateX(-50%) scale(.6)';
   respiran(p);
@@ -67,8 +67,11 @@ async function mostrarPortada() {
 // los niños «respiran»: una copia de la zona del piano en la portada, con bordes difuminados, que se escala apenas
 function respiran(p) {
   p.querySelectorAll('.resp').forEach(x => x.remove()); if (!respiran.enganche) { respiran.enganche = true; addEventListener('resize', () => setTimeout(() => { const pp = V.pantallas.portada; if (pp && C.pantalla === 'portada') respiran(pp); }, 60)); }
-  const H = V.H, s = Math.max(1280 / 2752, H / 1536), ox = (1280 - 2752 * s) / 2, oy = (H - 1536 * s) / 2, R = [60, 660, 620, 1450];
-  const d = el('div', 'resp', p); d.style.cssText = 'position:absolute;left:' + (R[0] * s + ox) + 'px;top:' + (R[1] * s + oy) + 'px;width:' + ((R[2] - R[0]) * s) + 'px;height:' + ((R[3] - R[1]) * s) + 'px;background:url(arte/portada-salon-hd.webp) -' + (R[0] * s) + 'px -' + (R[1] * s) + 'px/' + (2752 * s) + 'px ' + (1536 * s) + 'px no-repeat;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 52%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 52%,#000 58%,transparent 100%);transform-origin:40% 90%;animation:resp 4.2s ease-in-out infinite;pointer-events:none';
+  // portada por capas (2400×1350): el salón vacío de fondo (V.fondo), Sarah y David al clave (respiran) y Bach que invita (apenas se mece); posiciones medidas sobre la portada final aprobada
+  const H = V.H, s = Math.max(1280 / 2400, H / 1350), ox = (1280 - 2400 * s) / 2, oy = (H - 1350 * s) / 2;
+  const capa = (nombre, w, h, k, x, y, anim, origen) => { const d = el('div', 'resp', p); d.style.cssText = 'position:absolute;left:' + (x * s + ox) + 'px;top:' + (y * s + oy) + 'px;width:' + (w * k * s) + 'px;height:' + (h * k * s) + 'px;background:url(arte/' + nombre + '.webp) 0 0/100% 100% no-repeat;transform-origin:' + origen + ';animation:' + anim + ';pointer-events:none;z-index:1'; return d; };
+  capa('portada-ninos', 1712, 1474, .52, 70, 514, 'resp 4.2s ease-in-out infinite', '40% 92%');
+  capa('portada-bach', 1323, 1900, .5, 1640, 340, 'resp 5.6s ease-in-out infinite .8s', '50% 96%');
 }
 
 // ---------- ¿Quién toca hoy? ----------

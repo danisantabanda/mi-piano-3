@@ -2,7 +2,7 @@
 // =====================================================================
 //  VISTAS: fondos, personajes recortados por código, teclado espejo, palabras, cartelas, iconos
 // =====================================================================
-const ARTE = (/*@arte*/'portada-salon-hd estudio-dia sala-dia sala-tarde sala-velas rincon-dia pausa-cuaderno mano-nino retratos-ninos ninos-venia bach-poses tic-posado aplauso logo-m-capital-1k cartela').split(' ');
+const ARTE = (/*@arte*/'retrato-sarah retrato-david retrato-bach retrato-mozart retrato-tic portada-fondo portada-ninos portada-bach estudio-dia sala-dia sala-tarde sala-velas rincon-dia pausa-cuaderno mano-nino retratos-ninos ninos-venia bach-poses tic-posado aplauso logo-m-capital-1k cartela').split(' ');
 const IMG = {};
 // rectángulos medidos sobre las láminas de 1376×768
 const REC = {
@@ -49,8 +49,7 @@ function prepararSprites() {
   Object.keys(REC.david).forEach(k => SP.david[k] = recorte(N, REC.david[k], true));
   Object.keys(REC.tic).forEach(k => SP.tic[k] = recorte(T_, REC.tic[k], true, REC.ticBorra[k]));
   Object.keys(REC.ap).forEach(k => SP.ap[k] = recorte(P, REC.ap[k], true));
-  SP.ret.sarah = recorte(R, RET.sarah, false); SP.ret.david = recorte(R, RET.david, false);
-  SP.ret.bach = recorte(L, RET.bach, false); SP.ret.mozart = recorte(P, RET.mozart, false); SP.ret.tic = recorte(T_, [160, 195, 400, 380], true);
+  ['sarah', 'david', 'bach', 'mozart', 'tic'].forEach(k => { const im = IMG['retrato-' + k]; SP.ret[k] = im ? { url: im.src, w: im.naturalWidth, h: im.naturalHeight } : null; }); // retratos de los personajes finales (cara de cada hoja)
 }
 
 // ---------- iconos dibujados ----------
@@ -112,7 +111,7 @@ V.encajar = function () {
 V.pantalla = (id, on) => { let p = V.pantallas[id]; if (!p) { p = V.pantallas[id] = el('div', 'pant', V.E); p.id = 'p-' + id; } p.classList.toggle('on', !!on); return p; };
 V.fondo = function (nombre, ms) {
   if (V.bgN === nombre) return; V.bgN = nombre; const n = V.bg[1 - V.bgI], v = V.bg[V.bgI];
-  n.style.backgroundImage = nombre ? 'url(arte/' + nombre + '.webp)' : 'none'; if (nombre === 'portada-salon-hd') n.style.backgroundPosition = 'center'; else n.style.backgroundPosition = 'center';
+  n.style.backgroundImage = nombre ? 'url(arte/' + nombre + '.webp)' : 'none'; n.style.backgroundPosition = 'center';
   n.classList.add('on'); v.classList.remove('on'); V.bgI = 1 - V.bgI; V.est.fondo = nombre; if (ms === 0) { n.style.transition = v.style.transition = 'none'; requestAnimationFrame(() => { n.style.transition = v.style.transition = ''; }); }
 };
 // personajes: una capa de sprites por nombre
