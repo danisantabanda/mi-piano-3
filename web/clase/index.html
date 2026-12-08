@@ -2153,7 +2153,7 @@ V.sp = function (id, sp, x, y, w, op) {
 // un personaje con cuadros completos en una pose, apoyado sobre el suelo en x (centro) y a «bottom» px del borde de abajo; null si no tiene hojas (se usa el recorte de siempre)
 V.persona = function (id, pose, x, alto, bottom, z) { if (!Pers.tiene(id)) return null; const P = Pers.crear(id); P.pose(pose); P.el.classList.remove('resp'); return P.colocar({ alto, x, bottom, z: z || 7 }); };
 V.ocultar = id => { const d = V.pj[id]; if (d) d.style.opacity = 0; };
-V.limpiarPj = () => { Object.keys(V.pj).forEach(k => { const s = V.pj[k].style; s.transition = 'none'; s.opacity = 0; void V.pj[k].offsetWidth; s.transition = ''; }); /* sin fundido: nadie se queda a medias sobre la escena que sigue */ V.cartelaOculta(); V.palabras(null); V.partitura && V.partitura(null); V.hoja(null); V.chips(null); V.est.bach = null; V.est.tic = null; };
+V.limpiarPj = () => { Object.keys(V.pj).forEach(k => { const s = V.pj[k].style; s.transition = 'none'; s.opacity = 0; void V.pj[k].offsetWidth; s.transition = ''; }); /* sin fundido: nadie se queda a medias sobre la escena que sigue */ V.cartelaOculta(); V.palabras(null); V.partitura && V.partitura(null); V.hoja(null); V.chips(null); V.est.bach = null; V.est.tic = null; V.est.cartelaArriba = false; };
 const TAM = { g: 470, m: 430, p: 300 }; // alto de Bach (cuerpo entero): ~430 px junto a la acción
 const POSE_HOJA = { libro: 'libro', escribe: 'escribe', escribe2: 'escribe', canta: 'canta', rodillas: 'sentado' };
 V.bach = function (pose, tam, lado, op) {
@@ -2537,7 +2537,7 @@ async function aporreo() {
   await bach('b-gen-016'); await dormir(2); await bach('b-gen-017');
   if (k >= 2 && !C.clase.cuerpoHecho) { C.clase.cuerpoHecho = true; await bach('b-gen-018'); V.tic('posado', POS_TIC[0], POS_TIC[1], POS_TIC[2]); await pulso(60, 30); }
   if (k >= 3 && C.clase && !C.clase.salidaAporreo) { // el 3.er aporreo: sin castigo; Bach lo invita a escuchar a Mozart y cierra con «mañana seguimos»
-    C.clase.salidaAporreo = true; Esc.limpiar(); lg('aporreo-salida', { k }); await bach('b-gen-019'); await escucharMozart(); await bach('b-gen-026'); C.accion = 'terminar'; throw CANCELA;
+    C.clase.salidaAporreo = true; Esc.limpiar(); lg('aporreo-salida', { k }); await bach('b-gen-019'); await escucharMozart(); await bach('b-gen-026'); { const kk = G.d.ninos[C.clase.nino]; if (kk) { kk.cierreAmable = Dia.hoy(); G.guardar(); } } try { Grab.fin(); } catch (e) { } C.accion = 'terminar'; throw CANCELA;
   }
   if (guard) V.bach(guard.pose, guard.tam, guard.lado); Esc.limpiar();
 }
@@ -3052,13 +3052,13 @@ LECCIONES.preludio = { nombre: 'Preludio', momentos: [['Bienvenida y postura', m
 // =====================================================================
 const Flujo = { activo: 0 };
 const A772 = { x: [], vivo: false };
-// ---------- música de la portada: la grabación real de la Invención 1 de Bach (BWV 772) con piano real (clase/musica/portada-bwv772.mp3) ----------
+// ---------- música de la portada: la grabación real de la Invención 1 de Bach (BWV 772) con piano real (clase/musica/portada-bwv772-interpretada.mp3) ----------
 // Se oye igual con «Mi piano» o «Salamander» (es una grabación, no pasa por el selector). Empieza en el logo y sigue en la portada: ~0,35 de volumen,
 // baja a ~0,15 mientras habla Bach, en bucle con 3 s de silencio, y se apaga suave al tocar DO o al salir de la app.
 const Portada = {
   a: null, base: .35, obj: 0, tim: null, alFin: null,
   audio() {
-    if (Portada.a) return Portada.a; const a = Portada.a = new Audio('musica/portada-bwv772.mp3'); a.preload = 'auto'; a.volume = 0;
+    if (Portada.a) return Portada.a; const a = Portada.a = new Audio('musica/portada-bwv772-interpretada.mp3'); a.preload = 'auto'; a.volume = 0;
     a.addEventListener('ended', () => { if (A772.vivo) { A772.x.push(T.en(3, () => { if (A772.vivo) Portada.empieza(); }, true)); lg('portada-bucle', {}); } });
     return a;
   },
@@ -3119,8 +3119,8 @@ function respiran(p) {
   const H = V.H, s = Math.max(1280 / 2400, H / 1350), ox = (1280 - 2400 * s) / 2, oy = (H - 1350 * s) / 2;
   const kbTop = H - 168; // el teclado espejo grande tapa abajo: los pies de cada uno quedan justo sobre las teclas
   const capa = (nombre, w, h, k, x, y, anim, origen) => {
-    const w0 = w * k * s, h0 = h * k * s, y0 = y * s + oy, f = Math.min(1, (kbTop + 10 - y0) / h0), ww = w0 * f, hh = h0 * f, cx = x * s + ox + w0 / 2;
-    const d = el('div', 'resp', p); d.style.cssText = 'position:absolute;left:' + Math.max(8, Math.min(1280 - ww - 8, cx - ww / 2)) + 'px;top:' + (kbTop + 10 - hh) + 'px;width:' + ww + 'px;height:' + hh + 'px;background:url(arte/' + nombre + '.webp) 0 0/100% 100% no-repeat;transform-origin:' + origen + ';animation:' + anim + ';pointer-events:none;z-index:1'; return d;
+    const w0 = w * k * s, h0 = h * k * s, y0 = y * s + oy, f = Math.min(1, (kbTop + 4 - y0) / h0), ww = w0 * f, hh = h0 * f, cx = x * s + ox + w0 / 2;
+    const d = el('div', 'resp', p); d.style.cssText = 'position:absolute;left:' + Math.max(8, Math.min(1280 - ww - 8, cx - ww / 2)) + 'px;top:' + (kbTop + 4 - hh) + 'px;width:' + ww + 'px;height:' + hh + 'px;background:url(arte/' + nombre + '.webp) 0 0/100% 100% no-repeat;transform-origin:' + origen + ';animation:' + anim + ';pointer-events:none;z-index:1'; return d;
   };
   capa('portada-ninos', 1712, 1474, .52, 70, 514, 'resp 4.2s ease-in-out infinite', '40% 92%');
   capa('portada-bach', 1323, 1900, .5, 1640, 340, 'resp 5.6s ease-in-out infinite .8s', '50% 96%');
@@ -3130,7 +3130,7 @@ function respiran(p) {
 function lecciónSiguiente(n) {
   const k = G.d.ninos[n], seq = n === 'david' ? ['preludio', 'l1'] : ['l1'], hoy = Dia.hoy();
   const hechas = k.hechas.map(h => h.id);
-  if (k.ultima === hoy) return { ya: true };
+  if (k.ultima === hoy || k.cierreAmable === hoy) return { ya: true }; // cierreAmable: hoy se cerró con «mañana seguimos» (3.er aporreo)
   const s = seq.find(x => !hechas.includes(x)); return s ? { id: s } : { ninguna: true };
 }
 async function quienToca(post) {
@@ -3495,7 +3495,7 @@ window.__clase = {
   const alCamb = Entrada.alCambiar; Entrada.alCambiar = () => { alCamb && alCamb(); try { Salida.buscar(); } catch (e) { } };
   try { Entrada.iniciarMidi(); } catch (e) { } try { Salida.iniciar(); } catch (e) { }
   window.__clase.listo = true; C.listo = true; lg('listo', {});
-  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => { });
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => { }); const hubo = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener('controllerchange', () => { if (hubo && !window.__recargo && (C.pantalla === 'logo' || C.pantalla === 'portada')) { window.__recargo = 1; location.reload(); } }); // versión nueva: si aún está en la portada, se recarga sola
   sesion().catch(e => { if (e !== CANCELA) console.error(e); });
 })();
 </script>

@@ -68,11 +68,11 @@ const archivos = ['./', 'index.html', 'guia/', 'guia/index.html', 'musica.js', '
 const version = crypto.createHash('sha1').update(html).update(fs.readFileSync(path.join(WEB, 'musica.js'))).update(fs.readFileSync(path.join(WEB, 'guia', 'index.html'))).digest('hex').slice(0, 10);
 fs.writeFileSync(path.join(WEB, 'sw.js'), `// Service worker de «El cuaderno de Bach» (scope clase/): cache-first, para usar sin internet. Versión ${version}
 const V = 'clase-${version}', LISTA = ${JSON.stringify(archivos)};
-self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => Promise.all(LISTA.map(u => c.add(u).catch(() => { })))).then(() => self.skipWaiting())); });
+self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => Promise.all(LISTA.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => { })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('clase-') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return; const u = new URL(r.url); if (u.origin !== location.origin) return;
-  e.respondWith(caches.open(V).then(c => c.match(r, { ignoreSearch: true }).then(h => h || fetch(r).then(n => { if (n && n.ok && n.status === 200) c.put(r, n.clone()).catch(() => { }); return n; }).catch(() => (r.mode === 'navigate' ? c.match('index.html') : undefined)))));
+  e.respondWith(caches.open(V).then(c => c.match(r, { ignoreSearch: true }).then(h => h || fetch(r, { cache: 'reload' }).then(n => { if (n && n.ok && n.status === 200) c.put(r, n.clone()).catch(() => { }); return n; }).catch(() => (r.mode === 'navigate' ? c.match('index.html') : undefined)))));
 });
 `);
 console.log('clase/: index.html ' + (html.length / 1024).toFixed(0) + ' KB · ' + arte.length + ' láminas · ' + nv + ' voces · ' + sfx.length + ' sfx · ' + Object.keys(PERS).length + ' personajes con hojas · sw ' + version);
