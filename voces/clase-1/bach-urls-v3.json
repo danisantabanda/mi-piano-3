@@ -1,0 +1,87 @@
+[
+ {
+  "prompt": "[warm] [inviting] Esta es Estrellita. Toca cada tecla que brille, una vez, con el dedo que quieras.",
+  "url": "https://elevenlabsusercontent.com/database/workspace/26762cda30b84a13b583e5153150a3c3/content_generation/tb8GBRtX4IPhL1MtTQEX/FKmBQ7QGF8KbcpRndkar/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bwarm%5D%20%5Binvitin_2026-12-08T20%3A17%3A11.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bwarm%255D%2520%255Binvitin_2026-12-08T20%253A17%253A11.mp3&Expires=1796770800&KeyName=assets-cdn-key-1&Signature=6H7zJ_WI5Cyb0P2pLUomJX0ccYo=",
+  "id": "b-c1-108"
+ },
+ {
+  "prompt": "[cheerful] [clear] Una tecla, un tic. Toca con Tic, con el dedo que quieras.",
+  "url": "https://elevenlabsusercontent.com/database/workspace/26762cda30b84a13b583e5153150a3c3/content_generation/EOSaLi8VdG1WkZbU2mpP/YIrmz6dB4hpRKjNs7Gn3/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bcheerful%5D%20%5Bcle_2026-12-08T20%3A17%3A13.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bcheerful%255D%2520%255Bcle_2026-12-08T20%253A17%253A13.mp3&Expires=1796770800&KeyName=assets-cdn-key-1&Signature=RF9FD47MaT90zUETBQJkVlCshu0=",
+  "id": "b-c1-109"
+ },
+ {
+  "prompt": "[calm] [encouraging] Otra vez. Ahora solo brilla la primera tecla de cada frase.",
+  "url": "https://elevenlabsusercontent.com/database/workspace/26762cda30b84a13b583e5153150a3c3/content_generation/5W0VxgcDKvDbNtBZ6ZIP/NVFUrwiJb3RfBFb1gFHX/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bcalm%5D%20%5Bencoura_2026-12-08T20%3A17%3A13.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bcalm%255D%2520%255Bencoura_2026-12-08T20%253A17%253A13.mp3&Expires=1796770800&KeyName=assets-cdn-key-1&Signature=81OpG6Ax3MtRMPe5ScKnsB5jhHk=",
+  "id": "b-c1-110"
+ },
+ {
+  "prompt": "[warm] [confident] Ahora de memoria, sin luces. Tus dedos ya la saben.",
+  "url": "https://elevenlabsusercontent.com/database/workspace/26762cda30b84a13b583e5153150a3c3/content_generation/kDN6TnZmm035QAaaSBjH/wmVLR4syjJUWdgRjZkdY/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bwarm%5D%20%5Bconfide_2026-12-08T20%3A17%3A13.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bwarm%255D%2520%255Bconfide_2026-12-08T20%253A17%253A13.mp3&Expires=1796770800&KeyName=assets-cdn-key-1&Signature=AKvEBXFjzk_m4yl-N69BwzwbeOc=",
+  "id": "b-c1-111"
+ },
+ {
+  "prompt": "[curious] [warm] ¿Cuál tocaste al final? ¿do?",
+  "url": "https://elevenlabsusercontent.com/database/workspace/26762cda30b84a13b583e5153150a3c3/content_generation/QAZs6h5hPDIHUphLzOZd/3B72mqm4OlDuKdUXtf0y/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bcurious%5D%20%5Bwarm_2026-12-08T20%3A17%3A14.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bcurious%255D%2520%255Bwarm_2026-12-08T20%253A17%253A14.mp3&Expires=1796770800&KeyName=assets-cdn-key-1&Signature=JS4eaPaHJJAivGlRMwby5k8OniI=",
+  "id": "b-c1-112"
+ },
+ {
+  "prompt": "[curious] [warm] ¿Y antes del final? ¿re?",
+  "url": "https://elevenlabsusercontent.com/database/workspace/26762cda30b84a13b583e5153150a3c3/content_generation/F2H7hgs3RyM7OueqcK3i/OjpfG1AP6lfISTHJEN0a/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bcurious%5D%20%5Bwarm_2026-12-08T20%3A17%3A15.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bcurious%255D%2520%255Bwarm_2026-12-08T20%253A17%253A15.mp3&Expires=1796770800&KeyName=assets-cdn-key-1&Signature=2P3JGm4lqJ9TctTExW9t0YtUx70=",
+  "id": "b-c1-113"
+ },
+ {
+  "prompt": "[curious] [warm] ¿Y antes de los dos re? ¿mi?",
+  "url": "https://elevenlabsusercontent.com/database/workspace/26762cda30b84a13b583e5153150a3c3/content_generation/0b9ohB0QHHgq9pjOrWjK/pumRG7kgzTrHba2fnvEg/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bcurious%5D%20%5Bwarm_2026-12-08T20%3A17%3A16.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bcurious%255D%2520%255Bwarm_2026-12-08T20%253A17%253A16.mp3&Expires=1796770800&KeyName=assets-cdn-key-1&Signature=I2rkZ44yU5LL4JUZcoZT87f2rsQ=",
+  "id": "b-c1-114"
+ },
+ {
+  "prompt": "[clear] [encouraging] Toca do, re y mi, una vez, con los dedos uno, dos y tres.",
+  "url": "https://elevenlabsusercontent.com/database/workspace/26762cda30b84a13b583e5153150a3c3/content_generation/osqUzrpvpX5dNDWso3HZ/47MdGPIKlfbILNi8V9u5/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bclear%5D%20%5Bencour_2026-12-08T20%3A17%3A18.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bclear%255D%2520%255Bencour_2026-12-08T20%253A17%253A18.mp3&Expires=1796770800&KeyName=assets-cdn-key-1&Signature=WY_BpOVknnJHHFZv-lQQX6z6toA=",
+  "id": "b-c1-115"
+ },
+ {
+  "prompt": "[softly] [playful] Otra vez, ahora suave como una pluma.",
+  "url": "https://elevenlabsusercontent.com/database/workspace/26762cda30b84a13b583e5153150a3c3/content_generation/QWu2ae3B1iTqr8y0HqXw/qERbH8hSPH5HR4UOHadP/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bsoftly%5D%20%5Bplayf_2026-12-08T20%3A17%3A17.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bsoftly%255D%2520%255Bplayf_2026-12-08T20%253A17%253A17.mp3&Expires=1796770800&KeyName=assets-cdn-key-1&Signature=HIP3Ul7yf46HborIIGkvsPZqA90=",
+  "id": "b-c1-116"
+ },
+ {
+  "prompt": "[clear] [warm] Yo toco, tú repites igual: una vez, con un dedo por tecla.",
+  "url": "https://elevenlabsusercontent.com/database/workspace/26762cda30b84a13b583e5153150a3c3/content_generation/2GaPytXHXDUlBuC1MJDl/zQZW4GNnkrY1KbiZrGRA/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bclear%5D%20%5Bwarm%5D%20_2026-12-08T20%3A17%3A28.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bclear%255D%2520%255Bwarm%255D%2520_2026-12-08T20%253A17%253A28.mp3&Expires=1796770800&KeyName=assets-cdn-key-1&Signature=DyF8THvpAxl1L1_zmcF5Qa3_aDI=",
+  "id": "b-c1-117"
+ },
+ {
+  "prompt": "[playful] [warm] Ahora toca tú, y yo te imito.",
+  "url": "https://elevenlabsusercontent.com/database/workspace/26762cda30b84a13b583e5153150a3c3/content_generation/e5SskwD5XwMzhCopHV9I/zDQvAKgdMpjRirSKst2c/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bplayful%5D%20%5Bwarm_2026-12-08T20%3A17%3A29.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bplayful%255D%2520%255Bwarm_2026-12-08T20%253A17%253A29.mp3&Expires=1796770800&KeyName=assets-cdn-key-1&Signature=AspMnGoabmxN2HQBtvhfH8gzlKU=",
+  "id": "b-c1-118"
+ },
+ {
+  "prompt": "[excited] [warm] Ahora tú, encima de Mozart: la primera frase, una vez.",
+  "url": "https://elevenlabsusercontent.com/database/workspace/26762cda30b84a13b583e5153150a3c3/content_generation/0L4wUNogcfKZc6MdOMCF/WIc1akc9ec6RwlKmimuU/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bexcited%5D%20%5Bwarm_2026-12-08T20%3A17%3A30.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bexcited%255D%2520%255Bwarm_2026-12-08T20%253A17%253A30.mp3&Expires=1796770800&KeyName=assets-cdn-key-1&Signature=PR5zmeDp9s3aXlbJtjFNoPEtv38=",
+  "id": "b-c1-119"
+ },
+ {
+  "prompt": "[excited] [proud] Ahora toda Estrellita, de memoria, con Mozart. Tic cuenta.",
+  "url": "https://elevenlabsusercontent.com/database/workspace/26762cda30b84a13b583e5153150a3c3/content_generation/7UDE5updG7zGA7E9mtDc/wEV8U08KXtrup0axb5uU/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bexcited%5D%20%5Bprou_2026-12-08T20%3A17%3A31.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bexcited%255D%2520%255Bprou_2026-12-08T20%253A17%253A31.mp3&Expires=1796770800&KeyName=assets-cdn-key-1&Signature=N6U01eezmC7Yo9B50WwlJl8K5zQ=",
+  "id": "b-c1-120"
+ },
+ {
+  "prompt": "[playful] [clear] Ahora al revés: re, do, una vez cada uno.",
+  "url": "https://elevenlabsusercontent.com/database/workspace/26762cda30b84a13b583e5153150a3c3/content_generation/K7Qx9APrbFNbUQlu8g9U/7r9u3rWZeFb3h7en0FO9/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bplayful%5D%20%5Bclea_2026-12-08T20%3A17%3A31.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bplayful%255D%2520%255Bclea_2026-12-08T20%253A17%253A31.mp3&Expires=1796770800&KeyName=assets-cdn-key-1&Signature=RE_judJ93SrS7MNQmWoVYc4qBfw=",
+  "id": "b-c1-121"
+ },
+ {
+  "prompt": "[excited] [warm] Tú tocas el comienzo de Estrellita, una vez. Mozart toca el resto.",
+  "url": "https://elevenlabsusercontent.com/database/workspace/26762cda30b84a13b583e5153150a3c3/content_generation/gU2fXPW0WsP1eLZBTLHC/JurAbqvrUD2e40AZpTml/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bexcited%5D%20%5Bwarm_2026-12-08T20%3A17%3A33.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bexcited%255D%2520%255Bwarm_2026-12-08T20%253A17%253A33.mp3&Expires=1796770800&KeyName=assets-cdn-key-1&Signature=lGFqwRZktOJEZ88GMUMsMzuYpBM=",
+  "id": "b-c1-122"
+ },
+ {
+  "prompt": "[excited] [proud] Ahora toda Estrellita con Mozart. Toca las teclas que brillan.",
+  "url": "https://elevenlabsusercontent.com/database/workspace/26762cda30b84a13b583e5153150a3c3/content_generation/oa3bDBcyVJjUMh6Z4R2M/iKpuPcGqaD3CIANETh1L/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bexcited%5D%20%5Bprou_2026-12-08T20%3A17%3A33.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bexcited%255D%2520%255Bprou_2026-12-08T20%253A17%253A33.mp3&Expires=1796770800&KeyName=assets-cdn-key-1&Signature=-iWmwGWIpKoawddbJIk20bK8Lag=",
+  "id": "b-c1-123"
+ },
+ {
+  "prompt": "[warm] [playful] Mira las teclas negras. Algunas van de dos en dos, como hermanos.",
+  "url": "https://elevenlabsusercontent.com/database/workspace/26762cda30b84a13b583e5153150a3c3/content_generation/WqRX68lR7q3ERtm7KP4u/6pNz5fLzMrEoNh1HeSXC/content.mp3?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_audio_elevenlabs-v4_%5Bwarm%5D%20%5Bplayful_2026-12-08T20%3A17%3A34.mp3%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_audio_elevenlabs-v4_%255Bwarm%255D%2520%255Bplayful_2026-12-08T20%253A17%253A34.mp3&Expires=1796770800&KeyName=assets-cdn-key-1&Signature=0F1PP40xU1whkHZhI5271ZuCnk8=",
+  "id": "b-c1-124"
+ }
+]
