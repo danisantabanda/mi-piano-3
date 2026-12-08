@@ -99,8 +99,9 @@ V.iniciar = function () {
   V.pantallas = {};
   const bucle = () => { V.cuadro(); requestAnimationFrame(bucle); }; requestAnimationFrame(bucle);
   V.encajar(); addEventListener('resize', V.encajar);
-  V.sello.addEventListener('pointerdown', e => { V.sello.classList.add('cargando'); V.selloT = setTimeout(() => { V.sello.classList.remove('cargando'); Panel.abrir(); }, 3000); });
-  ['pointerup', 'pointerleave', 'pointercancel'].forEach(n => V.sello.addEventListener(n, () => { clearTimeout(V.selloT); V.sello.classList.remove('cargando'); }));
+  V.sello.addEventListener('contextmenu', e => e.preventDefault()); /* la pulsación larga no debe abrir menús ni cancelar el gesto */
+  V.sello.addEventListener('pointerdown', e => { try { V.sello.setPointerCapture(e.pointerId); } catch (x) { } clearTimeout(V.selloT); V.sello.classList.add('cargando'); V.selloT = setTimeout(() => { V.sello.classList.remove('cargando'); Panel.abrir(); }, 3000); });
+  ['pointerup', 'pointercancel'].forEach(n => V.sello.addEventListener(n, () => { clearTimeout(V.selloT); V.sello.classList.remove('cargando'); }));
   V.btnPausa.addEventListener('pointerdown', () => { if (C.clase && !C.pausa) Pausa.abrir('boton', { tecla: false }); });
 };
 V.encajar = function () {
@@ -188,7 +189,10 @@ V.rutaCuadro = function () {
   if (R.clase !== C.clase) { R.clase = C.clase; R.max = 0; E.classList.add('sin'); void E.offsetWidth; requestAnimationFrame(() => E.classList.remove('sin')); } // clase nueva: el Tic vuelve al inicio sin recorrer la barra
   const p = Math.max(R.max, V.rutaProgreso()); R.max = p; const q = Math.round(p * 1000) / 10; if (q !== R.v) { R.v = q; E.querySelector('.hec').style.width = q + '%'; E.querySelector('.tic').style.left = q + '%'; }
 };
-V.palabras = function (txt, hl, peq) { V.pal.classList.toggle('sm', !!peq); V.pal.classList.toggle('duo', !!V.est.duo); /* con la partitura grande, las palabras van debajo de ella */ if (txt == null) { V.pal.style.opacity = 0; return; } const ws = Array.isArray(txt) ? txt : String(txt).split(' '); V.pal.innerHTML = ws.map((w, i) => '<span class="' + (hl === i || hl === 'todas' ? 'on' : '') + '">' + w + '</span>').join(''); V.pal.style.opacity = 1; };
+V.palabras = function (txt, hl, peq) { V.pal.classList.toggle('sm', !!peq); V.pal.classList.toggle('duo', !!V.est.duo); /* con la partitura grande, las palabras van debajo de ella */ if (txt == null) { V.pal.style.opacity = 0; return; } const ws = Array.isArray(txt) ? txt : String(txt).split(' '); V.pal.innerHTML = ws.map((w, i) => '<span class="' + (hl === i || hl === 'todas' ? 'on' : '') + ((V.palMarcas && V.palMarcas.length === ws.length && V.palMarcas[i]) ? ' ' + V.palMarcas[i] : '') + '">' + w + '</span>').join(''); V.pal.style.opacity = 1; };
+// retroalimentación por nota: la palabra de la nota queda en verde (bien) o en rojo suave (no era esa o fuera de tiempo)
+V.marcas = n => { V.palMarcas = new Array(n).fill(null); };
+V.marca = (j, estado) => { if (!V.palMarcas || j < 0 || j >= V.palMarcas.length) return; V.palMarcas[j] = estado; const sp = V.pal.children[j]; if (sp && V.pal.children.length === V.palMarcas.length) { sp.classList.remove('ok', 'mal'); sp.classList.add(estado); } };
 V.tira = function (n) { V.tiraE.style.opacity = 0; /* la tira de 7 puntos se reemplazó por la barra «ruta» (más discreta) */ [...V.tiraE.children].forEach((i, k) => { i.className = n && k + 1 < n ? 'hecho' : n && k + 1 === n ? 'ahora' : ''; }); V.est.tira = n; };
 V.aviso = function (txt, peq) { V.avisoE.style.opacity = txt ? 1 : 0; if (txt) { V.avisoE.textContent = txt; V.avisoE.classList.toggle('peq', !!peq); } };
 V.subtitulo = function (txt) { if (!V.subE) V.subE = el('div', 'sub', V.E); V.subE.style.opacity = txt ? 1 : 0; if (txt) V.subE.textContent = txt; };

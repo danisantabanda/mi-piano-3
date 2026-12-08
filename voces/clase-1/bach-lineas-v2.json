@@ -124,5 +124,17 @@
   "texto": "Tercera hojita, las palmas. Pinta un círculo por cada tic de Tic.",
   "prompt": "[calm] [warm] Tercera hojita, las palmas. Pinta un círculo por cada tic de Tic.",
   "motivo": "nueva (audio pendiente de bajar, ElevenLabs 7pubqlYH0VxiUUAopTCU)"
+ },
+ {
+  "id": "b-gen-040",
+  "texto": "Otra vez, con calma. Tú puedes.",
+  "prompt": "[calm] [warm] Otra vez, con calma. Tú puedes.",
+  "motivo": "nueva (reintentos; audio pendiente de bajar)"
+ },
+ {
+  "id": "b-gen-041",
+  "texto": "Esto lo seguimos practicando otro día. Vamos con lo que sigue.",
+  "prompt": "[calm] [warm] Esto lo seguimos practicando otro día. Vamos con lo que sigue.",
+  "motivo": "nueva (salida amable tras varios intentos; audio pendiente de bajar)"
  }
 ]

@@ -45,7 +45,7 @@ window.__clase = {
   fecha(f) { Dia.fijo = f; G.d.diaFijo = f; G.guardar(); },
   vel(x) { T.vel = Math.max(1, +x || 1); },
   reset() { try { localStorage.removeItem(G.k); sessionStorage.clear(); } catch (e) { } location.reload(); },
-  nino(tipo, quien) { Sim.tipo = tipo || 'bueno'; Sim.quien = quien || 'sarah'; Sim.activo = Sim.tipo !== 'nada' || true; Sim.sig = ''; Sim.qn = 0; Sim.pn = 0; Sim.serieR = Sim.serieT = -1; lg('nino', { tipo: Sim.tipo, quien: Sim.quien }); },
+  nino(tipo, quien) { if (!navigator.webdriver && !Q.get('sim')) return; /* el niño simulado SOLO existe en pruebas automáticas (navegador de prueba o ?sim=1), nunca en la app real */ Sim.tipo = tipo || 'bueno'; Sim.quien = quien || 'sarah'; Sim.activo = Sim.tipo !== 'nada' || true; Sim.sig = ''; Sim.qn = 0; Sim.pn = 0; Sim.serieR = Sim.serieT = -1; lg('nino', { tipo: Sim.tipo, quien: Sim.quien }); },
   // choques(): para Bach y Tic visibles (cajas reales), ¿se salen de la pantalla o los tapa (>8 % de su área) algo con z mayor?
   choques() {
     const E = V.E, er = E.getBoundingClientRect(), k = er.width / 1280, out = [];
