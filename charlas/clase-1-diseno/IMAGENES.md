@@ -65,3 +65,6 @@ m1 Bodoni 2026-12-07-logo-m1-bodoni-b68db153 · m2 Garamond sepia -m2-garamond-7
 
 ## Posturas (8-dic, personajes nuevos)
 Recortes en charlas/clase-1-diseno/posturas/ (bach-sentarse, bach-pies, bach-espalda, bach-mano, sarah-sentada, sarah-espalda, david-pies, david-espalda, david-mano). Ids Gemini: sarah-sentada 2026-12-08-Misma-Sarah-de-la-referencia-10936e48; sarah-espalda …-6a385919; david-pies 2026-12-08-Mismo-David-de-la-referencia-5d4fb87d; david-espalda …-e26f29a6; david-mano …-88d43e41; bach-sentarse 2026-12-08-Mismo-Johann-Sebastian-Bach-de-43f3aab9; bach-espalda …-57aaf38d; bach-mano …-3c84e468; bach-pies …-007955a7.
+
+## Hojas de personaje
+Bach 1-giro 2026-12-08-Hoja-de-personaje-turnaround-de-4418ac21; 2-brazos 2026-12-08-Hoja-de-personaje-de-Johann-f0295320
