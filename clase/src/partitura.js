@@ -3,7 +3,7 @@
 //  PARTITURA dibujada por código (nunca una imagen): pentagrama de clave de sol, 2/4, duraciones reales del JSON
 // =====================================================================
 const Part = {
-  cv: null, op: null, dor: new Set(), comp: -1, pag: 0, visible: false,
+  cv: null, op: null, dor: new Set(), comp: -1, pag: 0, visible: false, ph: null, est: {},
   S: 14, // espacio entre líneas
   diat(n) { const pc = ((n % 12) + 12) % 12, oct = Math.floor(n / 12) - 1, L = { 0: 0, 2: 1, 4: 2, 5: 3, 7: 4, 9: 5, 11: 6, 1: 0, 3: 1, 6: 3, 8: 4, 10: 5 }[pc]; return L + 7 * oct; },
   clave(c, x, yG) { const s = Part.S; c.save(); c.translate(x, yG); c.strokeStyle = '#2c1a0c'; c.lineWidth = 3.4; c.lineCap = 'round'; c.lineJoin = 'round';
@@ -35,15 +35,15 @@ const Part = {
         if (mi === ms.length - 1) { c.lineWidth = 4; c.beginPath(); c.moveTo(mx + mw + 5, yb); c.lineTo(mx + mw + 5, yb - 4 * s); c.stroke(); }
         c.fillStyle = 'rgba(60,40,20,.5)'; c.font = '600 14px Alegreya,serif'; c.textAlign = 'left'; c.fillText(String((op.numero0 || 1) + mi), mx + 5, yb - 4 * s - 38);
         let on = 0; const xs = [];
-        notas.forEach(([n, d], i) => { const x = mx + 28 + (on / 2) * (mw - 56), dia = Part.diat(n), y = yb - (dia - 30) * s / 2, dor = Part.dor.has(mi + ':' + i) || (op.todoDorado && op.todoDorado.has(mi + ':' + i)); xs.push({ x, y, d, n, dor, dia }); on += d; });
+        notas.forEach(([n, d], i) => { const x = mx + 28 + (on / 2) * (mw - 56), dia = Part.diat(n), y = yb - (dia - 30) * s / 2, dor = Part.dor.has(mi + ':' + i) || (op.todoDorado && op.todoDorado.has(mi + ':' + i)); xs.push({ x, y, d, n, dor, dia, st: Part.est && Part.est[mi + ':' + i] }); on += d; });
         xs.forEach((p, i) => { // adornos: rayitas adicionales
           c.strokeStyle = '#2c1a0c'; c.lineWidth = 1.5; for (let l = 40; l >= 40 && p.dia >= 40; l -= 2) { if (p.dia >= l) { const yy = yb - (l - 30) * s / 2; c.beginPath(); c.moveTo(p.x - 13, yy); c.lineTo(p.x + 13, yy); c.stroke(); } }
           if (p.dia <= 28) for (let l = 28; l >= p.dia; l -= 2) { const yy = yb - (l - 30) * s / 2; c.beginPath(); c.moveTo(p.x - 13, yy); c.lineTo(p.x + 13, yy); c.stroke(); }
-          const tinta = p.dor ? '#b87d0c' : '#2c1a0c';
-          if (p.dor) { c.save(); c.fillStyle = 'rgba(255,208,70,.55)'; c.shadowColor = '#ffcf3a'; c.shadowBlur = 18; c.beginPath(); c.arc(p.x, p.y, 17, 0, 7); c.fill(); c.restore(); }
+          const tinta = p.st === 'ok' ? '#1f7a43' : p.st === 'mal' ? '#7a7392' : p.dor ? '#b87d0c' : '#2c1a0c';
+          if (p.dor || p.st) { c.save(); c.fillStyle = p.st === 'ok' ? 'rgba(90,200,120,.55)' : p.st === 'mal' ? 'rgba(185,178,205,.5)' : 'rgba(255,208,70,.55)'; c.shadowColor = p.st === 'ok' ? '#4fd17c' : p.st === 'mal' ? '#b9b2cd' : '#ffcf3a'; c.shadowBlur = 18; c.beginPath(); c.arc(p.x, p.y, 17, 0, 7); c.fill(); c.restore(); }
           c.save(); c.translate(p.x, p.y); c.rotate(-.35); c.beginPath(); c.ellipse(0, 0, 8.6, 6, 0, 0, 7); const hueco = p.d >= 2;
-          if (hueco) { c.lineWidth = p.dor ? 3.2 : 2.4; c.strokeStyle = tinta; if (p.dor) { c.fillStyle = '#ffe28a'; c.fill(); } c.stroke(); }
-          else { c.fillStyle = p.dor ? '#f0b21c' : '#2c1a0c'; c.fill(); if (p.dor) { c.lineWidth = 1.6; c.strokeStyle = '#8a5a08'; c.stroke(); } } c.restore();
+          if (hueco) { c.lineWidth = (p.dor || p.st) ? 3.2 : 2.4; c.strokeStyle = tinta; if (p.dor || p.st) { c.fillStyle = p.st === 'ok' ? '#9be3b0' : p.st === 'mal' ? '#d9d4e6' : '#ffe28a'; c.fill(); } c.stroke(); }
+          else { c.fillStyle = p.st === 'ok' ? '#2fae63' : p.st === 'mal' ? '#a39bb8' : p.dor ? '#f0b21c' : '#2c1a0c'; c.fill(); if (p.dor || p.st) { c.lineWidth = 1.6; c.strokeStyle = p.st === 'ok' ? '#14502b' : p.st === 'mal' ? '#5b5470' : '#8a5a08'; c.stroke(); } } c.restore();
           if (p.d >= 4) return; c.strokeStyle = tinta; c.fillStyle = tinta; c.lineWidth = p.dor ? 2.6 : 2;
           const abajo = p.dia >= 34, sx = abajo ? p.x - 8 : p.x + 8, ey = abajo ? p.y + 40 : p.y - 40;
           if (p.d >= 2 || true) { c.beginPath(); c.moveTo(sx, p.y); c.lineTo(sx, ey); c.stroke(); }
@@ -56,14 +56,29 @@ const Part = {
         xs.forEach(p => { if (p.dor) { c.fillStyle = '#7a4a0e'; c.font = '700 17px Andika,sans-serif'; c.textAlign = 'center'; c.fillText(nom(p.n), p.x, yb + 40); } });
       }
     }
+    if (Part.ph != null) { // la línea que avanza a tempo sobre las notas (Part.ph = posición en negras desde la primera nota)
+      const n = hasta - desde, beat = Math.min(Part.ph, 2 * n), mi = Math.max(0, Math.min(n - 1, Math.floor(beat / 2))), off = beat - 2 * mi, f = Math.floor(mi / 4), k = mi % 4;
+      const yb = yIni + f * sep + 4 * s, xIni = f === 0 && !op.sinCompas ? 150 : 112, mw = (W - 30 - xIni) / 4, x = xIni + k * mw + 28 + (off / 2) * (mw - 56);
+      c.save(); c.shadowColor = '#ffcf3a'; c.shadowBlur = 14; c.strokeStyle = '#e0a21a'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, yb - 4 * s - 24); c.lineTo(x, yb + 22); c.stroke(); c.restore();
+    }
     if (op.titulo) { c.fillStyle = '#7a4a0e'; c.font = 'italic 700 22px "Cormorant Garamond",serif'; c.textAlign = 'right'; c.fillText(op.titulo, W - 24, H - (esc > 1 ? 5 : 10)); }
   },
+  // la línea que avanza: ph = (compás absoluto · 2) + negras transcurridas − (compás de la primera fila · 2); sigue mientras suena y se queda en el último punto
+  sigue(t0, beat0, b, fin) {
+    const id = Part.cur = (Part.cur || 0) + 1;
+    const paso = () => { if (Part.cur !== id || !Part.visible || !Part.op) return; const bt = beat0 + Math.max(-.45, (T.vt - t0) / b); Part.ph = bt - 2 * (Part.op.desde || 0); Part.dibujar(); if (T.vt < fin) requestAnimationFrame(paso); };
+    paso();
+  },
+  // la figura reacciona: verde si la tocó bien, rojo suave si no era esa
+  marca(c, i, st) { Part.est = Part.est || {}; Part.est[c + ':' + i] = st; Part.dibujar(); },
+  quitaLinea() { Part.cur = (Part.cur || 0) + 1; Part.ph = null; },
   set(o) { if (!Part.op) return; Object.assign(Part.op, o); Part.dibujar(); },
 };
 // V.partitura(null) la oculta; V.partitura({medidas, desde, cuantos, titulo}) la muestra
 V.partitura = function (op, pos) {
   if (!Part.cv) { Part.cv = el('canvas', 'musica-cv', V.E); Part.cv.width = 2400; Part.cv.height = 680; Part.cv.style.opacity = 0; Part.cv.style.zIndex = 10; }
-  if (!op) { Part.cv.style.opacity = 0; Part.visible = false; return; }
-  if (pos && pos.escala) op.escala = pos.escala; else op.escala = op.escala || 1; Part.op = op; Part.dor = new Set(); Part.comp = -1; const sty = Part.cv.style; sty.left = '40px'; sty.right = 'auto'; sty.width = (pos && pos.w ? pos.w : 1200) + 'px'; sty.top = ((pos && pos.top) || 100) + 'px'; sty.height = ((pos && pos.h) || 340) + 'px';
+  if (!op) { Part.cv.style.opacity = 0; Part.visible = false; Part.quitaLinea(); return; }
+  Part.quitaLinea();
+  if (pos && pos.escala) op.escala = pos.escala; else op.escala = op.escala || 1; Part.op = op; Part.dor = new Set(); Part.est = {}; Part.comp = -1; const sty = Part.cv.style; sty.left = '40px'; sty.right = 'auto'; sty.width = (pos && pos.w ? pos.w : 1200) + 'px'; sty.top = ((pos && pos.top) || 100) + 'px'; sty.height = ((pos && pos.h) || 340) + 'px';
   Part.cv.width = 2 * parseInt(sty.width); Part.cv.height = 2 * parseInt(sty.height); Part.visible = true; Part.cv.style.opacity = 1; Part.dibujar();
 };

@@ -112,5 +112,47 @@
   "texto": "Segunda hojita, tu mano. Colorea el pulgar, el dedo uno.",
   "prompt": "[clear] [warm] Segunda hojita, tu mano. Colorea el pulgar, el dedo uno.",
   "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-108",
+  "texto": "Segunda hojita, tu teclado. Rodea con tu lápiz el DO y el RE.",
+  "prompt": "[calm] [warm] Segunda hojita, tu teclado. Rodea con tu lápiz el DO y el RE.",
+  "motivo": "nueva (la hoja de David pide rodear DO y RE; audio pendiente de bajar, ElevenLabs 5aXrQak8Icy5boaGIcO4)"
+ },
+ {
+  "id": "b-c1-109",
+  "texto": "Tercera hojita, las palmas. Pinta un círculo por cada tic de Tic.",
+  "prompt": "[calm] [warm] Tercera hojita, las palmas. Pinta un círculo por cada tic de Tic.",
+  "motivo": "nueva (audio pendiente de bajar, ElevenLabs 7pubqlYH0VxiUUAopTCU)"
+ },
+ {
+  "id": "b-gen-040",
+  "texto": "Otra vez, con calma. Tú puedes.",
+  "prompt": "[calm] [warm] Otra vez, con calma. Tú puedes.",
+  "motivo": "nueva (reintentos; audio pendiente de bajar)"
+ },
+ {
+  "id": "b-gen-041",
+  "texto": "Esto lo seguimos practicando otro día. Vamos con lo que sigue.",
+  "prompt": "[calm] [warm] Esto lo seguimos practicando otro día. Vamos con lo que sigue.",
+  "motivo": "nueva (salida amable tras varios intentos; audio pendiente de bajar)"
+ },
+ {
+  "id": "b-gen-042",
+  "texto": "Ahora toca tú Estrellita completa. Sigue la tecla que brilla, a tu ritmo.",
+  "prompt": "[warm] Ahora toca tú Estrellita completa. Sigue la tecla que brilla, a tu ritmo.",
+  "motivo": "nueva (Estrellita completa guiada; audio pendiente de bajar)"
+ },
+ {
+  "id": "b-gen-043",
+  "texto": "¡Qué bonito! Sigue con la segunda parte.",
+  "prompt": "[warm] ¡Qué bonito! Sigue con la segunda parte.",
+  "motivo": "nueva (Estrellita completa guiada; audio pendiente de bajar)"
+ },
+ {
+  "id": "b-gen-044",
+  "texto": "Última parte. Tú puedes.",
+  "prompt": "[warm] Última parte. Tú puedes.",
+  "motivo": "nueva (Estrellita completa guiada; audio pendiente de bajar)"
  }
 ]

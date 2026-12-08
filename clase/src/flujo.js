@@ -85,6 +85,8 @@ function lecciónSiguiente(n) {
   if (k.ultima === hoy || k.cierreAmable === hoy) return { ya: true }; // cierreAmable: hoy se cerró con «mañana seguimos» (3.er aporreo)
   const s = seq.find(x => !hechas.includes(x)); return s ? { id: s } : { ninguna: true };
 }
+// la próxima lección que le toca a n (sin mirar si ya hizo hoy), o null si ya hizo todas las que existen
+function lecciónProxima(n) { const seq = n === 'david' ? ['preludio', 'l1'] : ['l1'], hechas = G.d.ninos[n].hechas.map(h => h.id); return seq.find(x => !hechas.includes(x)) || null; }
 async function quienToca(post) {
   const flujo = ++Flujo.activo; C.pantalla = 'quien'; C.quien = null; V.fondo('rincon-dia'); V.limpiarPj(); V.tira(0); V.btnPausa.style.display = 'none'; V.palabras(null);
   { const pp = V.pantallas.portada; if (pp) { pp.style.transition = 'none'; pp.style.opacity = 0; pp.classList.remove('on'); } const pc0 = V.pantallas.cuaderno; if (pc0) { pc0.classList.remove('on'); pc0.style.transition = 'opacity .8s'; pc0.style.opacity = 0; setTimeout(() => { if (C.pantalla === 'quien') pc0.innerHTML = ''; }, 900); } }
@@ -115,6 +117,10 @@ async function bach_(r) { await Voz.decir('bach', 'b-gen-035-' + (r === 'david' 
 async function yaHizo(n) {
   C.pantalla = 'ya-hizo'; V.pantalla('quien', false); V.fondo('sala-tarde'); V.limpiarPj(); V.kb.mostrar(false); V.bach('libro', 'm', 'izq'); const k = G.d.ninos[n], h = k.hechas[k.hechas.length - 1] || { id: 'l1' };
   const P = paginaHTML(h.id, n), pc = V.pantalla('cuaderno', true); pc.style.opacity = ''; pc.style.transition = ''; pc.style.background = 'rgba(14,8,2,.35)'; pc.innerHTML = '<div class="pagina">' + P.html + '</div>'; plumaEn($('#l-hoy'), P.hoy, .1); plumaEn($('#l-prox'), P.prox, .1);
+  // volver a entrar el mismo día: nunca se queda fuera → puede repetir la lección de hoy (DO del medio) o adelantar la de mañana (RE)
+  const hoyOk = k.ultima === Dia.hoy(), prox0 = lecciónProxima(n), rid = hoyOk ? h.id : (prox0 || h.id), prox = hoyOk ? prox0 : null, tarj = (tecla, txt) => '<div style="background:#fffdf3;border:4px solid #c9971a;border-radius:16px;padding:10px 18px;font:700 26px Andika,sans-serif;color:#2c1a0c;text-align:center;box-shadow:0 6px 14px rgba(0,0,0,.35)"><div style="font-size:20px;color:#1d3a8a">' + tecla + '</div>' + txt + '</div>';
+  const op = document.createElement('div'); op.id = 'ya-opciones'; op.style.cssText = 'position:absolute;left:0;right:0;bottom:26px;display:flex;gap:22px;justify-content:center;z-index:40;pointer-events:none';
+  op.innerHTML = tarj('Toca DO del medio', 'Hacer otra vez la lección de hoy') + (prox ? tarj('Toca RE', 'Hacer la lección de mañana') : '') + tarj('Tecla más aguda', 'Escuchar a Mozart') + tarj('Tecla más grave', 'Otro niño'); pc.appendChild(op); V.kb.mostrar(true, { lo: 48, hi: 72 }); V.kb.pista(prox ? [60, 62] : [60], true);
   await Voz.decir('bach', 'b-gen-005'); await Voz.decir('bach', 'b-gen-036'); await Voz.decir('bach', 'b-gen-030'); // solo oír su página o escuchar a Mozart (sin dúo libre, decisión de Daniel)
   Esc.control = null; let res = null; const quieto = T.en(120, () => { res = 'dormir'; Esc.libre && Esc.libre({ n: -1 }); }, true);
   C.arr.idx = 0; C.arr.esperando = [60]; C.arr.modo = 'ya-hizo'; C.arr.serial = (C.arr.serial || 0) + 1;
@@ -122,10 +128,12 @@ async function yaHizo(n) {
     const e = await new Promise(rs => { Esc.libre = ev => rs(ev); }); Esc.libre = null;
     if (e.n === -1) { pc.classList.remove('on'); V.oscuro(true); V.vela(true, 590, 300); lg('vela', {}); return 'dormir'; }
     if (Ctl.esGrave(e.n)) break;
+    if (e.n === 60) { T.cancelar(quieto); pc.classList.remove('on'); V.kb.pista([]); lg('ya-repetir', { id: rid }); return { repetir: rid }; }
+    if (e.n === 62 && prox) { T.cancelar(quieto); pc.classList.remove('on'); V.kb.pista([]); lg('ya-adelantar', { id: prox }); return { adelantar: prox }; }
     if (Ctl.esAguda(e.n)) { pc.classList.remove('on'); await escucharMozart(); pc.classList.add('on'); continue; }
     const g = (k.grab || []); if (g.length) { const t0 = T.vt + .3; g.forEach(([nn, tt, v]) => T.enAudio(t0 + tt, at => A.piano(nn, v || 80, at, .9))); await dormirG((g[g.length - 1][1]) + 1.2); }
   }
-  T.cancelar(quieto); pc.classList.remove('on'); return 'volver';
+  T.cancelar(quieto); pc.classList.remove('on'); V.kb.pista([]); return 'volver';
 }
 async function duoLibre(tipo, n) {
   C.clase = { nino: n, tipo, reg: {}, idx: 0, libre: true, enMomento: false }; escenaDuo(n, tipo === 'l1'); const K = MUSICA.k265;
@@ -186,19 +194,18 @@ async function sesion() {
   if (!prueba) { await mostrarLogo(); await mostrarPortada(); }
   let post = null;
   for (;;) {
-    let n, tipo, esPrueba = false;
+    let n, tipo, esPrueba = false, repite = false;
     if (prueba) { [n, tipo] = prueba.split(':'); esPrueba = true; prueba = null; }
     else {
       for (;;) {
         n = await quienToca(post); post = null; const s = lecciónSiguiente(n);
         try { if (new Date(Dia.hoy() + 'T12:00:00').getDay() === 5 && !s.ya) await Voz.decir('bach', 'b-gen-007'); } catch (e) { } // viernes: «Hoy también te espera papá»
-        if (s.ya) { await Voz.decir('bach', 'b-gen-004'); const r = await yaHizo(n); if (r === 'dormir') return; continue; }
-        if (s.ninguna) { await Voz.decir('bach', 'b-gen-010'); const r = await yaHizo(n); if (r === 'dormir') return; continue; }
+        if (s.ya || s.ninguna) { await Voz.decir('bach', s.ya ? 'b-gen-004' : 'b-gen-010'); const r = await yaHizo(n); if (r === 'dormir') return; if (r && r.repetir) { tipo = r.repetir; repite = true; break; } if (r && r.adelantar) { tipo = r.adelantar; break; } continue; }
         tipo = s.id; break;
       }
     }
     V.pantalla('quien', false); V.pantalla('portada', false); V.pantalla('logo', false); V.pantalla('cuaderno', false); V.oscuro(false); V.vela(false);
-    const rr = await Clase.correr(n, tipo, { prueba: esPrueba });
+    const rr = await Clase.correr(n, tipo, { prueba: esPrueba, repetida: repite });
     V.pantalla('cuaderno', false);
     if (esPrueba) { lg('prueba-fin', {}); try { location.href = location.pathname + location.search; } catch (e) { } return; }
     const hoy = Dia.hoy(), otro = n === 'david' ? 'sarah' : 'david';
