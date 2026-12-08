@@ -13,7 +13,9 @@ h1,h2,h3{font-family:Alegreya,Georgia,serif;margin:0}
 header.top{background:#2a1d10;color:#fff6dc;padding:22px 0 0}
 header.top .kicker{font:700 14px/1 "Alegreya SC",serif;letter-spacing:.12em;color:var(--oro2);text-transform:uppercase}
 header.top h1{font-size:clamp(28px,4vw,44px);font-weight:800;margin:6px 0 14px}
-nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end}
+nav.tabs .grp{flex-basis:100%;font:600 italic 15px "Cormorant Garamond",serif;color:#e8b33c;letter-spacing:.04em;margin:8px 0 -2px 4px}
+nav.tabs button.old{background:#3a2818;color:#cdb98f;font-size:15px;padding:9px 14px}
 nav.tabs button{font:700 17px/1 Alegreya,serif;padding:12px 18px;border:0;border-radius:12px 12px 0 0;background:#4a3420;color:#f3e3bf;cursor:pointer}
 nav.tabs button[aria-selected=true]{background:var(--perg);color:var(--tinta)}
 nav.tabs button .pt{display:inline-block;margin-left:6px;background:var(--berm);color:#fff;border-radius:999px;font:700 13px/1 Andika,sans-serif;padding:3px 7px}
@@ -78,20 +80,42 @@ h2.sec{font-size:28px;font-weight:800;margin:30px 0 12px}
 <div class="kicker">Mi Piano · El cuaderno de Bach · Guardián del diseño</div>
 <h1>Galería de arte y manual de marca</h1>
 <nav class="tabs" role="tablist">
-<button role="tab" data-t="portada">Portada y logo</button>
+<span class="grp">Lo nuevo</span>
+<button role="tab" data-t="portadanueva">Portada</button>
 <button role="tab" data-t="animar">Personajes animados</button>
 <button role="tab" data-t="hojas">Hojas de personaje</button>
-<button role="tab" data-t="posturas">Posturas</button>
+<button role="tab" data-t="posturas">Posturas y manos</button>
+<button role="tab" data-t="libro">Escena del libro</button>
+<span class="grp">Para consultar</span>
 <button role="tab" data-t="manual">Manual de marca</button>
-<button role="tab" data-t="capital">Capital iluminada</button>
-<button role="tab" data-t="logos">10 logos</button>
-<button role="tab" data-t="preguntas">Preguntas <span class="pt">4</span></button>
-<button role="tab" data-t="escenarios">Escenarios</button>
-<button role="tab" data-t="personajes">Personajes</button>
 <button role="tab" data-t="voz">Voces</button>
-<button role="tab" data-t="historial">Rondas anteriores</button>
+<button role="tab" data-t="preguntas">Respuestas</button>
+<span class="grp">Pruebas y rondas anteriores</span>
+<button role="tab" data-t="portada" class="old">Logo final y portada vieja</button>
+<button role="tab" data-t="capital" class="old">Capital iluminada</button>
+<button role="tab" data-t="logos" class="old">10 logos</button>
+<button role="tab" data-t="escenarios" class="old">Escenarios</button>
+<button role="tab" data-t="personajes" class="old">Poses viejas</button>
+<button role="tab" data-t="historial" class="old">Rondas anteriores</button>
 </nav></div></header>
 <main><div class="env">
+
+<section class="tab" id="portadanueva">
+<p class="intro">Portada armada por capas, como pediste: el salón vacío, los niños al clave y Bach se pintaron por separado y grandes, y los uní yo. El logo y «Toca la nota DO» van por código. Las capas sueltas (portada/fondo-salon, ninos-clave, bach) le sirven al prototipo para animar cada una (respirar, la invitación de Bach).</p>
+<div class="pant cq anim "><img class="f" src="img/portada-final.webp" alt="Portada nueva: gran salón, Sarah y David al clave a la izquierda, Bach a la derecha invitando"><div class="velo"></div><div class="logo"><img class="m" src="img/logo-m-capital-1k.webp" alt="M capital iluminada"><div class="tx"><span class="ip">i&nbsp;Piano</span><span class="sub">El cuaderno de Bach</span></div></div><div class="tecla"><span><svg width="34" height="16" viewBox="0 0 34 16" aria-hidden="true"><rect x="1" y="1" width="32" height="14" rx="2" fill="#fff" stroke="#2a1a0c" stroke-width="1.5"/><g stroke="#2a1a0c" stroke-width="1"><line x1="7.4" y1="1" x2="7.4" y2="15"/><line x1="13.8" y1="1" x2="13.8" y2="15"/><line x1="20.2" y1="1" x2="20.2" y2="15"/><line x1="26.6" y1="1" x2="26.6" y2="15"/></g><g fill="#2a1a0c"><rect x="5.6" y="1" width="3.6" height="8"/><rect x="12" y="1" width="3.6" height="8"/><rect x="24.8" y="1" width="3.6" height="8"/></g></svg> Toca la nota DO</span></div></div><button class="ver" type="button">Ver de nuevo</button>
+</section>
+
+<section class="tab" id="libro">
+<p class="intro">La explicación del cuaderno, en 5 planos de cine con el mismo texto de siempre (b-c1-001 y b-c1-002; para David, b-c1-050 y 051). Unos 14 segundos en total. Los cortes caen justo con las frases y el recuerdo de Friedemann va en sepia con vela.</p>
+<div class="grid">
+<figure class="card"><img src="libro/1-estudio.webp" alt="Plano general · el estudio"><figcaption><b>1. Plano general · el estudio</b><p><i>0:00 · Bach: «Hola, Sarah. Soy Johann Sebastian Bach…»</i></p><p>Abrimos amplio: la sala, el clave, el cuaderno cerrado. La cámara se acerca despacio (zoom 100→115 % en 4 s).</p></figcaption></figure>
+<figure class="card"><img src="libro/2-primer-plano.webp" alt="Primer plano · el maestro"><figcaption><b>2. Primer plano · el maestro</b><p><i>«…y voy a ser tu maestro.»</i></p><p>Corte a su cara. Mira a los ojos del niño; boca y parpadeo animados con la voz.</p></figcaption></figure>
+<figure class="card"><img src="libro/3-friedemann.webp" alt="Recuerdo · 1720, con Friedemann"><figcaption><b>3. Recuerdo · 1720, con Friedemann</b><p><i>b-c1-002: «En 1720 empecé un cuaderno para mi hijo Friedemann.»</i></p><p>Fundido lento a sepia y luz de vela (1 s): Bach le muestra el cuaderno a su hijo. Suena muy suave el clave.</p></figcaption></figure>
+<figure class="card"><img src="libro/4-pluma.webp" alt="Primerísimo plano · la pluma"><figcaption><b>4. Primerísimo plano · la pluma</b><p><i>(misma frase, sigue)</i></p><p>Corte a la pluma escribiendo las primeras notas; sonido de pluma sobre papel. La cámara baja un poco con el trazo.</p></figcaption></figure>
+<figure class="card"><img src="libro/5-cuaderno-nuevo.webp" alt="De vuelta al presente · tu cuaderno"><figcaption><b>5. De vuelta al presente · tu cuaderno</b><p><i>«Hoy empiezo el tuyo, Sarah.»</i></p><p>Fundido a la luz de día: Bach abre un cuaderno NUEVO y mira al niño. Al decir el nombre, el nombre aparece a pluma en la página (lo escribe el código, letra Cormorant cursiva).</p></figcaption></figure>
+</div>
+<p class="ojo" style="margin-top:20px">El nombre del niño lo escribe el código en el cuaderno, nunca Gemini (ley: las letras y la música las dibuja el código).</p>
+</section>
 
 <section class="tab" id="hojas">
 <p class="intro">Hojas de personaje completas, máximo 6 cuadros por hoja (5 hojas por personaje: giro, brazos, cara, su oficio, piezas). Toca una para verla en grande.</p>
@@ -140,6 +164,7 @@ h2.sec{font-size:28px;font-weight:800;margin:30px 0 12px}
 <figure class="card"><img src="posturas/david-pies.webp" alt="David · pies en su cajita" style="background:#f6ecd6"><figcaption><b>David · pies en su cajita</b><p>Se sienta al centro; la cajita lo sube.</p></figcaption></figure>
 <figure class="card"><img src="posturas/david-espalda.webp" alt="David · espalda recta" style="background:#f6ecd6"><figcaption><b>David · espalda recta</b><p>De perfil.</p></figcaption></figure>
 <figure class="card"><img src="posturas/david-mano.webp" alt="David · mano de burbuja" style="background:#f6ecd6"><figcaption><b>David · mano de burbuja</b><p>Muestra la mano redonda.</p></figcaption></figure>
+<figure class="card"><img src="guia/manos-numeros.webp" alt="Las dos manos de niño en línea con los dedos numerados del 1 al 5, el pulgar es el 1" style="background:#fffdf7"><figcaption><b>Guía · Las dos manos</b><p>Solo línea, sin relleno. A color solo las bolitas de los dedos (azul ultramar). El pulgar es el 1 en las dos manos. Hay versiones por separado: mano izquierda, mano derecha y solo línea para que el niño escriba los números.</p></figcaption></figure>
 </div>
 <p class="ojo" style="margin-top:20px">Ojo: Sarah queda con su pelo largo original; si la quieres con una pizca menos, lo ajusto en la siguiente tanda.</p>
 </section>
@@ -216,6 +241,7 @@ h2.sec{font-size:28px;font-weight:800;margin:30px 0 12px}
 </section>
 
 <section class="tab" id="preguntas">
+<p class="intro">Todas contestadas. Lo que elegiste: logo final «Así, perfecto»; las 133 frases de Bach «Bien, así queda»; voz de Mozart = Charlee; voz de Tic = Winki. Pediste además elegir la voz de Beethoven. Si cambias algo aquí, se guarda solo.</p>
 <p class="intro">La recomendada va primero, en dorado. Nada está marcado. Los comentarios se guardan solos.</p>
 <div class="hecho">Ya elegiste: capital A con «El cuaderno de Bach» debajo. Está armada en «Portada y logo».</div>
 <div class="p"><h3>¿Así queda el logo?</h3><div class="op"><label class=r><input type="radio" name="c1d-15" value="0">Así, perfecto <span class=rk>Recomendada</span></label><label><input type="radio" name="c1d-15" value="1">Más grande en la portada</label><label><input type="radio" name="c1d-15" value="2">Otra letra para «i Piano»</label><label><input type="radio" name="c1d-15" value="9">Otra: la escribo abajo</label></div><textarea class="com" id="c1d-15-c" rows="3" placeholder="Tus comentarios (se guardan solos)"></textarea><div class="st" id="c1d-15-s"></div></div>
@@ -302,8 +328,8 @@ document.addEventListener("input",e=>{const t=e.target;if(!t.classList||!t.class
 const tabs=[...document.querySelectorAll("nav.tabs button")];
 function abre(t){tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));document.querySelectorAll("section.tab").forEach(s=>s.classList.toggle("on",s.id===t));history.replaceState(null,"","#"+t)}
 tabs.forEach(b=>b.addEventListener("click",()=>abre(b.dataset.t)));
-abre((location.hash||"#portada").slice(1).replace(/[^a-z]/g,"")||"portada");
-if(!document.querySelector("section.tab.on"))abre("portada");
+abre((location.hash||"#portadanueva").slice(1).replace(/[^a-z]/g,"")||"portadanueva");
+if(!document.querySelector("section.tab.on"))abre("portadanueva");
 document.querySelectorAll(".ver:not(.pick .ver)").forEach(b=>b.addEventListener("click",()=>{const p=b.previousElementSibling;p.classList.remove("anim");void p.offsetWidth;p.classList.add("anim")}));
 </script>
 <script>
