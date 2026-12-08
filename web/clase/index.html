@@ -1593,7 +1593,7 @@ const Hojas = (() => {
     return { svg: g, y: idx => y0 + 4 * s + (2 - idx) * s / 2 };
   };
   const adicional = (xc, y, s) => L(xc - s * 1.1, y, xc + s * 1.1, y, .4); // línea adicional (DO central)
-  // teclado: n blancas desde DO, todo en línea (sin relleno). etiquetas: {i: 'DO'}; estrellas: [i] (círculo punteado donde se pega); dosNegras: corchete en cada grupo de dos
+  // teclado: n blancas desde DO, todo en línea (sin relleno). etiquetas: {i: 'DO'}; estrellas: [i] (estrella punteada para colorear); dosNegras: corchete en cada grupo de dos
   const teclado = (x0, y0, w, h, n, o) => {
     o = o || {}; const kw = w / n, bw = kw * .58, bh = h * .62; let g = '', neg = '', ext = '';
     for (let i = 0; i < n; i++) {
@@ -1607,8 +1607,10 @@ const Hojas = (() => {
     (o.estrellas || []).forEach(i => { ext += estrella(x0 + i * kw + kw / 2, y0 + h - 15, Math.min(6.5, kw * .38), { punteado: true }); });
     return g + neg + ext;
   };
-  const encab = (x, y, num, titulo, instr) => '<circle cx="' + (x + 4) + '" cy="' + (y - 2) + '" r="4.2" fill="#fffdf7" stroke="' + ORO + '" stroke-width=".8"/>' + TX(x + 4, y - .4, num, { s: 5.2, fam: SER, c: '#1d3a8a' }) +
+  const encab0 = (x, y, num, titulo, instr) => '<circle cx="' + (x + 4) + '" cy="' + (y - 2) + '" r="4.2" fill="#fffdf7" stroke="' + ORO + '" stroke-width=".8"/>' + TX(x + 4, y - .4, num, { s: 5.2, fam: SER, c: '#1d3a8a' }) +
     TX(x + 11, y, titulo, { s: 7.4, fam: SER, i: 1, a: 'start' }) + TX(x + 11, y + 5.6, instr, { s: 3.6, c: GRIS, w: 400, a: 'start' });
+
+  const encab = (x, y, num, titulo, instr, repaso) => encab0(x, y, num, titulo, instr) + (repaso ? '<rect x="168" y="' + (y - 6.4) + '" width="26" height="7" rx="3.5" fill="#fffdf7" stroke="' + ORO + '" stroke-width=".8"/>' + TX(181, y - 1.4, 'Repaso', { s: 3.8, fam: SAN }) : ''); // repaso = 1: rótulo «Repaso» (el bloque practica algo visto antes)
 
   // ---------- la mano en línea (PNG de línea negra con fondo transparente): bolitas de color puestas sobre las puntas medidas con PIL ----------
   const IMG_W = 590, IMG_H = 679;
@@ -1644,14 +1646,14 @@ const Hojas = (() => {
   };
   const bloqueTeclado = y => { // el teclado con DO RE MI y la frase MI MI RE RE DO
     let g = encab(14, y, '3', 'DO · RE · MI', 'Pinta DO, RE y MI. Abajo, la frase: MI MI RE RE DO.');
-    g += teclado(20, y + 8, 170, 23, 8, { etiquetas: { 0: 'DO', 1: 'RE', 2: 'MI' }, todas: true });
+    g += teclado(20, y + 7, 170, 19, 8, { etiquetas: { 0: 'DO', 1: 'RE', 2: 'MI' } });
     const P = pauta(16, y + 38, 178, 4), notas = [['MI', 2], ['MI', 2], ['RE', 1], ['RE', 1], ['DO', 0]], x = [80, 105, 130, 155, 180]; g += P.svg;
     notas.forEach(([n, idx], i) => { if (idx === 0) g += adicional(x[i], P.y(0), 4); g += negra(x[i], P.y(idx), 4, { traza: true }) + TX(x[i], P.y(0) + 8, n, { s: 4.4 }); });
     return g;
   };
-  const bloqueEstrellas = y => { // Preludio 1: teclado con una estrella para pegar en cada DO
-    let g = encab(14, y, '1', 'Una estrella en cada DO', 'Pega una estrella en cada DO.');
-    g += teclado(20, y + 12, 170, 42, 8, { dosNegras: true, estrellas: [0, 7], etiquetas: { 0: 'DO', 7: 'DO' }, todas: true });
+  const bloqueEstrellas = y => { // Preludio 1: teclado con una estrella para colorear en cada DO
+    let g = encab(14, y, '1', 'Una estrella en cada DO', 'Colorea una estrella en cada DO.');
+    g += teclado(20, y + 12, 170, 42, 8, { dosNegras: true, estrellas: [0, 7], etiquetas: { 0: 'DO', 7: 'DO' } });
     return g;
   };
   const bloqueDoRe = y => { // Preludio 2: el DO y el RE junto a las dos negras (rodear)
@@ -1763,10 +1765,10 @@ const Hojas = (() => {
       g += teclado(x0, y + 12, w, 34, 6, { etiquetas: { 0: 'DO', 1: 'RE', 2: 'MI', 3: 'FA', 4: 'SOL', 5: 'LA' } }) + estrella(x0 + kw * 5.68, y + 27, 4.2, { punteado: true });
       for (let i = 0; i < 6; i++) g += cir(x0 + kw * (i + .5), y + 55, 4.2, DEDO[0]); return g; },
     l7c: (op, y) => { let g = encab(14, y, '3', 'La frase A', 'Calca: DO DO SOL SOL LA LA SOL.'); return g + renglon(y + 26, FRASE_A(false)); },
-    l8a: (op, y) => { let g = encab(14, y, '1', 'Las frases de la canción', 'Recorta las tres frases y pégalas en el orden que cantas.');
-      [0, 1, 2].forEach(i => { const x = 20 + i * 60, cx = x + 26, cy = y + 19; g += '<rect x="' + x + '" y="' + (y + 11) + '" width="52" height="16" rx="2" fill="none" stroke="' + TINTA + '" stroke-width=".5" stroke-dasharray="1.6 1.2"/>';
+    l8a: (op, y) => { let g = encab(14, y, '1', 'Las frases de la canción', 'Escucha y numera 1, 2, 3 las frases en el orden que cantas.');
+      [0, 1, 2].forEach(i => { const x = 20 + i * 60, cx = x + 26, cy = y + 19; g += '<rect x="' + x + '" y="' + (y + 11) + '" width="52" height="16" rx="2" fill="none" stroke="' + TINTA + '" stroke-width=".5"/>';
         g += i === 0 ? cir(cx, cy, 4.5) : i === 1 ? '<rect x="' + (cx - 4.5) + '" y="' + (cy - 4.5) + '" width="9" height="9" fill="#fff" stroke="' + TINTA + '" stroke-width=".5"/>' : '<path d="M' + cx + ' ' + (cy - 5) + 'L' + (cx + 5) + ' ' + (cy + 4) + 'H' + (cx - 5) + 'z" fill="#fff" stroke="' + TINTA + '" stroke-width=".5" stroke-linejoin="round"/>';
-        g += punt(x, y + 33, 52, 24) + TX(x + 26, y + 31, 'recorta', { s: 3.6, c: GRIS, w: 400 }) + cir(x + 8, y + 40, 4.2, DEDO[0]) + TX(x + 8, y + 41.4, i + 1, { s: 4.2 }) + TX(x + 29, y + 47.5, 'pega aquí', { s: 3.6, c: GRIS, w: 400 }); });
+        g += cir(cx, y + 40, 6, DEDO[0]) + TX(cx, y + 54, 'escribe aquí el número', { s: 3.6, c: GRIS, w: 400 }); });
       return g; },
     l8b: (op, y) => { let g = encab(14, y, '2', 'Dios te ama', 'Pinta el corazón y dibuja a alguien que te ama.'); return g + corazon(44, y + 32, 15) + punt(80, y + 12, 110, 48, 'dibuja aquí a alguien que te ama'); },
     l8c: (op, y) => { let g = encab(14, y, '3', 'Mi nota en el pentagrama', 'Calca el DO. Después dibuja tú los dos SOL.'); const y0 = y + 26, P = pauta(16, y0, 178, 4); g += P.svg;
@@ -1790,7 +1792,7 @@ const Hojas = (() => {
     l11a: (op, y) => { let g = encab(14, y, '1', 'Cómo me fue', 'Dibuja o escribe: qué me salió y qué me cuesta.');
       [['Me salió', 1], ['Me cuesta', 0]].forEach(([t, a], i) => { const x = 14 + i * 94; g += '<rect x="' + x + '" y="' + (y + 11) + '" width="88" height="52" rx="3" fill="none" stroke="' + GRIS + '" stroke-width=".5" stroke-dasharray="2 1.6"/>' + carita(x + 14, y + 25, 8, a) + TX(x + 28, y + 27, t, { s: 6.2, a: 'start', fam: SER, i: 1 }) + L(x + 6, y + 44, x + 82, y + 44, .35, GRIS, '1.4 1.2') + L(x + 6, y + 55, x + 82, y + 55, .35, GRIS, '1.4 1.2'); });
       return g; },
-    l11b: (op, y) => { let g = encab(14, y, '2', '¿Qué nota es?', 'Escribe el nombre de cada nota.'); const y0 = y + 22, P = pauta(16, y0, 178, 4); g += P.svg;
+    l11b: (op, y) => { let g = encab(14, y, '2', '¿Qué nota es?', 'Escribe el nombre de cada nota.', 1); const y0 = y + 22, P = pauta(16, y0, 178, 4); g += P.svg;
       [['MI', 2], ['SOL', 4], ['DO', 0], ['LA', 5], ['RE', 1], ['FA', 3]].forEach(([n, i], k) => { const x = 54 + k * 26; if (i === 0) g += adicional(x, P.y(0), 4); g += negra(x, P.y(i), 4) + L(x - 6, P.y(0) + 9, x + 6, P.y(0) + 9, .4); });
       return g; },
     l11c: (op, y) => { let g = encab(14, y, '3', 'Lo que ya toco sin ayuda', 'Pinta una estrella por cada cosa que ya toco sola.');
@@ -1800,23 +1802,23 @@ const Hojas = (() => {
       g += '<rect x="40" y="' + (y + 11) + '" width="130" height="53" rx="3" fill="#fff" stroke="' + TINTA + '" stroke-width=".6"/>' + TX(46, y + 17, 'J.J.', { s: 4.6, fam: SER, i: 1, a: 'start', c: GRIS }) + TX(105, y + 22, 'Mi pequeño concierto', { s: 8.4, fam: SER, i: 1 }) + punt(52, y + 26, 106, 17, 'dibuja aquí')
         + '<text x="105" y="' + (y + 54) + '" font-family="' + SER + '" font-weight="700" font-style="italic" font-size="10" text-anchor="middle" fill="none" stroke="' + TINTA + '" stroke-width=".35" stroke-dasharray="1 .8">S.D.G.</text>' + TX(105, y + 60, 'Soli Deo Gloria · Solo a Dios la gloria', { s: 3.6, c: GRIS, w: 400 });
       return g; },
-    l12b: (op, y) => encab(14, y, '2', 'Las notas del tema', 'Calca la frase: DO DO SOL SOL LA LA SOL. La última, larga.') + renglon(y + 26, FRASE_A(true)),
+    l12b: (op, y) => encab(14, y, '2', 'Las notas del tema', 'Calca la frase: DO DO SOL SOL LA LA SOL. La última, larga.', 1) + renglon(y + 26, FRASE_A(true)),
     l12c: (op, y) => { let g = encab(14, y, '3', 'Mi concierto en cuatro pasos', 'Pinta la estrella cuando hagas cada paso.');
       ['Preparar', 'Saludar', 'Tocar', 'Agradecer'].forEach((t, i) => { const x = 16 + i * 46; g += caja(x, y + 11, 42, 48) + cir(x + 7, y + 18, 4.2, DEDO[0]) + TX(x + 7, y + 19.4, i + 1, { s: 4.2 }) + TX(x + 21, y + 33, t, { s: 5.2, fam: SER, i: 1 }) + estrella(x + 21, y + 48, 7, { punteado: true }); });
       return g; },
   };
-  // ---------- David (4 años, no lee ni escribe): lecciones 2 a 12 y Preludio 2 a 8. Colorea, rodea, pega, une con línea gruesa o pasa el dedo sobre trazos grandes ----------
-  const pega = (x, y, r) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="none" stroke="' + GRIS + '" stroke-width=".6" stroke-dasharray="1.6 1.4"/>'; // dónde va la pegatina
+  // ---------- David (4 años, no lee ni escribe): lecciones 2 a 12 y Preludio 2 a 8. Colorea, rodea, une con línea gruesa o pasa el dedo sobre trazos grandes ----------
+  const circP = (x, y, r) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="none" stroke="' + GRIS + '" stroke-width=".6" stroke-dasharray="1.6 1.4"/>'; // círculo punteado para colorear o dibujar
   const pto = (x, y) => '<circle cx="' + x + '" cy="' + y + '" r="2.6" fill="#fff" stroke="' + TINTA + '" stroke-width=".9"/>'; // punto para unir
   const huella = (x, y, k) => { k = k || 1; return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + (2.3 * k) + '" ry="' + (3.6 * k) + '" fill="none" stroke="' + TINTA + '" stroke-width=".6" transform="rotate(12 ' + x + ' ' + y + ')"/><ellipse cx="' + (x + .2 * k) + '" cy="' + (y - 4.4 * k) + '" rx="' + (1.1 * k) + '" ry="' + (.9 * k) + '" fill="none" stroke="' + TINTA + '" stroke-width=".5"/>'; };
   const onda = (x, y, len) => { let d = 'M' + x + ' ' + y; for (let t = 0; t <= len; t += 1) d += 'L' + (x + t).toFixed(1) + ' ' + (y + Math.sin(t / 2.1) * 3).toFixed(2); return '<path d="' + d + '" fill="none" stroke="' + TINTA + '" stroke-width="1.1" stroke-linecap="round"/>'; };
   const flechaG = (x1, y1, x2, y2) => { const a = Math.atan2(y2 - y1, x2 - x1), c = 3.2; return L(x1, y1, x2, y2, 1.1, TINTA, '2.2 1.8') + L(x2, y2, x2 - c * Math.cos(a - .5), y2 - c * Math.sin(a - .5), 1.1) + L(x2, y2, x2 - c * Math.cos(a + .5), y2 - c * Math.sin(a + .5), 1.1); };
   const arcoG = (x1, y1, x2, y2, h) => { const cx = (x1 + x2) / 2, cy = Math.min(y1, y2) - 2 * h, a = Math.atan2(y2 - cy, x2 - cx), c = 3;
     return '<path d="M' + x1 + ' ' + y1 + 'Q' + cx + ' ' + cy + ' ' + x2 + ' ' + y2 + '" fill="none" stroke="' + TINTA + '" stroke-width="1.1" stroke-dasharray="2.2 1.8" stroke-linecap="round"/>' + L(x2, y2, x2 - c * Math.cos(a - .5), y2 - c * Math.sin(a - .5), 1.1) + L(x2, y2, x2 - c * Math.cos(a + .5), y2 - c * Math.sin(a + .5), 1.1); };
-  // renglón de pentagrama GRANDE (espacio 6 mm). notas: {x, i (C4 = 0), m, n}. m: 't' calco gris para colorear · 'ht' blanca hueca de calco · 'k' llena · 'h' hueca · 'p' círculo para pegatina · 'e' estrella para pegar · 'c' punto para colorear · 's' puño. n = nombre (opcional, solo los que conoce)
+  // renglón de pentagrama GRANDE (espacio 6 mm). notas: {x, i (C4 = 0), m, n}. m: 't' calco gris para colorear · 'ht' blanca hueca de calco · 'k' llena · 'h' hueca · 'p' círculo punteado para colorear · 'e' estrella para colorear · 'c' punto para colorear · 's' puño. n = nombre (opcional, solo los que conoce)
   const dRen = (y0, notas, o) => { o = o || {}; const s = 6, P = pauta(16, y0, 178, s); let g = P.svg;
     notas.forEach(q => { const yy = P.y(q.i); if (q.i === 0 && q.m !== 's') g += L(q.x - s * 1.1, yy, q.x + s * 1.1, yy, .45);
-      if (q.m === 'p') g += pega(q.x, yy, s * .85); else if (q.m === 'e') g += estrella(q.x, yy, s * .9, { punteado: true });
+      if (q.m === 'p') g += circP(q.x, yy, s * .85); else if (q.m === 'e') g += estrella(q.x, yy, s * .9, { punteado: true });
       else if (q.m === 'c') g += '<circle cx="' + q.x + '" cy="' + yy + '" r="' + (s * .6) + '" fill="#fff" stroke="' + TINTA + '" stroke-width=".8"/>';
       else if (q.m === 's') g += puno(q.x, yy, 11);
       else g += negra(q.x, yy, s, { traza: q.m === 't' || q.m === 'ht', hueca: q.m === 'h' || q.m === 'ht', tallo: o.sinTallo ? .1 : s * 3.2 });
@@ -1844,6 +1846,49 @@ const Hojas = (() => {
     return teclado(x0, ky, w, 26, 5, { etiquetas: nombres }) + arcoG(kx(0), ky - 3, kx(1), ky - 3, 5) + TX((kx(0) + kx(1)) / 2, ky - 12, 'pasito', { s: 4.4 }) + arcoG(kx(2), ky - 3, kx(4), ky - 3, 10) + TX(kx(3), ky - 17, 'salto', { s: 4.4 }); };
   const manoTeclas = (op, y, notasMano, nombres, n) => { const m = mano(op, 'der', 20, y + 20, 40, notasMano); return m.svg + teclado(70, y + 34, 120, 24, n, { etiquetas: nombres }); };
 
+  // ---------- bloques de REPASO (rótulo «Repaso»): practican algo visto en lecciones anteriores ----------
+  const fraseX = (lista, h) => { const n = lista.length; return lista.map(([nom, i], k) => ({ x: Math.round(54 + k * (132 / (n - 1))), i, n: nom, h: h && k === n - 1 })); };
+  const cajaFig = (cx, by, tipo, lab) => caja(cx - 22, by, 44, 24) + negra(cx - 2, by + 14, 5, { tallo: 11, hueca: tipo !== 'N', traza: tipo === 'n' || tipo === 'b' }) + TX(cx, by + 21.5, lab, { s: 4, fam: SER, i: 1 });
+  const rodeaNotas = (y, lista) => { const P = pauta(16, y + 22, 178, 4); let g = P.svg; lista.forEach(([n, i], k) => { const x = 56 + k * 25; if (i === 0) g += adicional(x, P.y(0), 4); g += negra(x, P.y(i), 4) + TX(x, P.y(0) + 8, n, { s: 4.2 }); }); return g; };
+  const iguales = y => { let g = ''; const fig = (t, x, yy) => (t === 'A' ? cir(x, yy, 7) : '<rect x="' + (x - 7) + '" y="' + (yy - 7) + '" width="14" height="14" fill="#fff" stroke="' + TINTA + '" stroke-width=".6"/>') + TX(x + 14, yy + 3, t, { s: 8, fam: SER, i: 1 });
+    return g + fig('A', 40, y + 24) + pto(70, y + 24) + fig('B', 40, y + 46) + pto(70, y + 46) + fig('B', 140, y + 24) + pto(124, y + 24) + fig('A', 140, y + 46) + pto(124, y + 46); };
+  const gravesAgudos = y => teclado(20, y + 11, 170, 32, 8, { dosNegras: true }) + flechaG(105, y + 50, 26, y + 50) + TX(26, y + 57, 'grave', { s: 4.4, a: 'start' }) + flechaG(105, y + 50, 184, y + 50) + TX(184, y + 57, 'agudo', { s: 4.4, a: 'end' });
+  const graveAgudoFilas = y => { let g = ''; [0, 1, 2].forEach(r => { const yy = y + 11 + r * 16; g += cir(36, yy + 6.5, 4.6, DEDO[0]) + TX(36, yy + 8.2, r + 1, { s: 4.8 }) + caja(70, yy, 50, 13) + caja(130, yy, 50, 13) + flechaG(95, yy + 2, 95, yy + 11) + flechaG(155, yy + 11, 155, yy + 2); }); return g; };
+  const fraseTemaBolitas = y => { let g = ''; ['FA', 'FA', 'MI', 'MI', 'RE', 'RE', 'DO'].forEach((n, i) => { const cx = 28 + i * 25.5; g += '<circle cx="' + cx + '" cy="' + (y + 28) + '" r="9" fill="#fff" stroke="' + TINTA + '" stroke-width=".7"/>' + TX(cx, y + 47, n, { s: 6 }); }); return g; };
+  const BR = {
+    // Sarah
+    rDoReMi: (op, y) => { const P = pauta(16, y + 31, 178, 4); let g = encab(14, y, '2', 'DO · RE · MI', 'Pinta DO, RE y MI. Calca: MI MI RE RE DO.', 1) + teclado(20, y + 7, 170, 19, 8, { etiquetas: { 0: 'DO', 1: 'RE', 2: 'MI' } }) + P.svg;
+      [['MI', 2], ['MI', 2], ['RE', 1], ['RE', 1], ['DO', 0]].forEach(([n, i], k) => { const x = 80 + k * 25; if (i === 0) g += adicional(x, P.y(0), 4); g += negra(x, P.y(i), 4, { traza: 1 }) + TX(x, P.y(0) + 8, n, { s: 4.2 }); }); return g; },
+    rTanTaan: (op, y) => encab(14, y, '2', 'Completa el ritmo', 'Calca las figuras que faltan.', 1) + [[40, 'N', 'tan'], [105, 'N', 'tan'], [170, 'b', 'taaan']].map(([cx, t, l]) => cajaFig(cx, y + 10, t, l)).join('') + [[40, 'B', 'taaan'], [105, 'n', 'tan'], [170, 'b', 'taaan']].map(([cx, t, l]) => cajaFig(cx, y + 37, t, l)).join(''),
+    rCalcaMiMi: (op, y) => encab(14, y, '2', 'MI MI RE RE DO', 'Calca la frase. La última nota es larga: taaan.', 1) + renglon(y + 24, fraseX([['MI', 2], ['MI', 2], ['RE', 1], ['RE', 1], ['DO', 0]], true)),
+    rPunosS: (op, y) => encab(14, y, '2', 'Encierra los silencios', 'Rodea con un círculo cada puño.', 1) + rodeaPuños(y, ['NNSN', 'SNNS']),
+    rDedosTema: (op, y) => encab(14, y, '2', 'Mis dedos en el tema', 'Escribe el dedo: FA FA MI MI RE RE DO.', 1) + cajasDedos(y, ['FA', 'FA', 'MI', 'MI', 'RE', 'RE', 'DO']),
+    rRodeaDO: (op, y) => encab(14, y, '2', '¿Dónde está el DO?', 'Rodea todos los DO.', 1) + rodeaNotas(y, [['DO', 0], ['SOL', 4], ['DO', 0], ['MI', 2], ['FA', 3], ['DO', 0]]),
+    rFraseA: (op, y) => encab(14, y, '3', 'La frase A', 'Calca: DO DO SOL SOL LA LA SOL.', 1) + renglon(y + 24, FRASE_A(false)),
+    rDedosA: (op, y) => encab(14, y, '3', 'Mis dedos en la frase A', 'Escribe el dedo: DO DO SOL SOL LA LA SOL.', 1) + cajasDedos(y, ['DO', 'DO', 'SOL', 'SOL', 'LA', 'LA', 'SOL']),
+    rFraseB: (op, y) => encab(14, y, '2', 'La frase B', 'Calca: SOL SOL FA FA MI MI RE.', 1) + renglon(y + 24, fraseX([['SOL', 4], ['SOL', 4], ['FA', 3], ['FA', 3], ['MI', 2], ['MI', 2], ['RE', 1]])),
+    // David
+    rpEstrellas: (op, y) => encab(14, y, '2', 'Una estrella en cada DO', 'Colorea una estrella en cada DO.', 1) + teclado(20, y + 11, 170, 36, 8, { dosNegras: true, estrellas: [0, 7], etiquetas: { 0: 'DO', 7: 'DO' } }),
+    rpTresTeclas: (op, y) => encab(14, y, '2', 'Sus tres teclas', 'Colorea DO, RE y MI.', 1) + teclado(30, y + 11, 150, 36, 3, { dosNegras: true, etiquetas: { 0: 'DO', 1: 'RE', 2: 'MI' } }),
+    rpCortoLargo: (op, y) => encab(14, y, '2', 'Corto y largo', 'Une sonido y camino.', 1) + corLar(y, [ondaCorta, ondaLarga]),
+    rpGraves: (op, y) => encab(14, y, '2', 'Graves y agudos', 'Pasa el dedo: baja y sube.', 1) + gravesAgudos(y),
+    rpPunos: (op, y) => encab(14, y, '2', 'Encierra los silencios', 'Rodea cada puño.', 1) + rodeaPuños(y, ['NNSN', 'SNNS']),
+    rpCincoTeclas: (op, y) => encab(14, y, '2', 'Sus cinco teclas', 'Colorea las cinco teclas.', 1) + teclado(30, y + 11, 150, 36, 5, { dosNegras: true, etiquetas: { 0: 'DO', 1: 'RE', 2: 'MI' } }) + bolitasDedos(30, 150, 5, y + 53),
+    rpPasito: (op, y) => encab(14, y, '2', 'Pasito y salto', 'Pasa el dedo por el arco.', 1) + tecladoArcos(y, {}),
+    rdDoReMi: (op, y) => encab(14, y, '2', 'DO · RE · MI', 'Colorea DO, RE y MI.', 1) + teclado(20, y + 11, 170, 36, 8, { dosNegras: true, etiquetas: { 0: 'DO', 1: 'RE', 2: 'MI' } }),
+    rdCortoLargo: (op, y) => encab(14, y, '2', 'Corto y largo', 'Une nota y camino.', 1) + corLar(y, [negraFig, blancaFig]),
+    rdPunos: (op, y) => encab(14, y, '2', 'Encierra los silencios', 'Rodea cada puño.', 1) + rodeaPuños(y, ['NNSN', 'SNNS']),
+    rdTema: (op, y) => encab(14, y, '2', 'La frase del tema', 'Colorea cada bolita.', 1) + fraseTemaBolitas(y),
+    rdGraveAgudo: (op, y) => encab(14, y, '2', '¿Grave o agudo?', 'Escucha y rodea la flecha.', 1) + graveAgudoFilas(y),
+    rdSalto: (op, y) => encab(14, y, '2', '¿Pasito o salto?', 'Escucha y rodea el salto.', 1) + pasoSalto(y, [true, false], 22, 26),
+    rdFraseA: (op, y) => encab(14, y, '3', 'La frase A', 'Colorea cada nota.', 1) + dRen(y + 18, FRASE_A(false).map(q => Object.assign(q, { m: 't' }))).svg,
+    rdOrdenar: (op, y) => { let g = encab(14, y, '2', 'Las frases de la canción', 'Numera las frases: 1, 2, 3.', 1);
+      [0, 1, 2].forEach(i => { const x = 20 + i * 60, cx = x + 26, cy = y + 22; g += '<rect x="' + x + '" y="' + (y + 11) + '" width="52" height="22" rx="2" fill="none" stroke="' + TINTA + '" stroke-width=".5"/>';
+        g += i === 0 ? cir(cx, cy, 6) : i === 1 ? '<rect x="' + (cx - 6) + '" y="' + (cy - 6) + '" width="12" height="12" fill="#fff" stroke="' + TINTA + '" stroke-width=".5"/>' : '<path d="M' + cx + ' ' + (cy - 7) + 'L' + (cx + 7) + ' ' + (cy + 5) + 'H' + (cx - 7) + 'z" fill="#fff" stroke="' + TINTA + '" stroke-width=".5" stroke-linejoin="round"/>';
+        g += cir(cx, y + 46, 7, DEDO[0]); }); return g; },
+    rdIguales: (op, y) => encab(14, y, '2', 'Las partes iguales', 'Une las partes iguales.', 1) + iguales(y),
+  };
+
   const BD = {
     // ----- Preludio 2 a 8 -----
     p2a: (op, y) => encab(14, y, '1', 'Mis tres dedos', 'Colorea los tres dedos.') + mano(op, 'der', 82, y + 11, 54, { 1: 'DO', 2: 'RE', 3: 'MI' }).svg,
@@ -1852,7 +1897,7 @@ const Hojas = (() => {
     p3a: (op, y) => encab(14, y, '1', 'Corto y largo', 'Une sonido y camino.') + corLar(y, [ondaCorta, ondaLarga]),
     p3b: (op, y) => { let g = encab(14, y, '2', 'Pasitos y camino', 'Pasa el dedo por las huellas.'); for (let i = 0; i < 4; i++) g += huella(40 + i * 40, y + 27, 1.7);
       g += L(30, y + 45, 176, y + 45, 1.1, TINTA, '2.2 1.8') + L(176, y + 45, 172, y + 42.5, 1.1) + L(176, y + 45, 172, y + 47.5, 1.1); for (let i = 0; i < 9; i++) g += huella(34 + i * 15, y + 45 + (i % 2 ? 3 : -3), .9); return g; },
-    p3c: (op, y) => { const R = dRen(y + 18, [{ x: 90, i: 1, m: 'p' }, { x: 140, i: 0, m: 'p' }]); let g = encab(14, y, '3', 'Dos pegatinas', 'Pega dos pegatinas.') + R.svg;
+    p3c: (op, y) => { const R = dRen(y + 18, [{ x: 90, i: 1, m: 'c' }, { x: 140, i: 0, m: 'c' }]); let g = encab(14, y, '3', 'Dos puntos de color', 'Colorea los dos puntos.') + R.svg;
       g += huella(90, y + 61, 1); for (let i = 0; i < 5; i++) g += huella(128 + i * 8, y + 61 + (i % 2 ? 1 : -1), .7); return g; },
     p4a: (op, y) => { let g = encab(14, y, '1', 'Arriba y abajo', 'Dibuja arriba y abajo.');
       g += punt(36, y + 10, 152, 26, 'aquí, el pajarito') + punt(36, y + 40, 152, 26, 'aquí, el oso') + flechaG(22, y + 34, 22, y + 12) + flechaG(22, y + 42, 22, y + 64); return g; },
@@ -1874,15 +1919,15 @@ const Hojas = (() => {
       g += '<rect x="46" y="' + (y + 10) + '" width="118" height="56" rx="3" fill="#fff" stroke="' + TINTA + '" stroke-width=".6"/>' + TX(105, y + 24, 'Mi Preludio', { s: 11, fam: SER, i: 1 }) + estrella(105, y + 45, 15, { g: .9 }); return g; },
     p8b: (op, y) => { let g = encab(14, y, '2', 'La firma de mi mano', 'Dibuja alrededor de tu mano.');
       return g + '<rect x="62" y="' + (y + 10) + '" width="86" height="48" rx="6" fill="none" stroke="' + GRIS + '" stroke-width=".6" stroke-dasharray="2 1.6"/>' + TX(105, y + 37, 'pon aquí tu mano', { s: 4.2, c: GRIS, w: 400 }); },
-    p8c: (op, y) => { const R = dRen(y + 20, [{ x: 76, i: 0, m: 'e' }, { x: 116, i: 1, m: 't' }, { x: 156, i: 2, m: 't' }]); return encab(14, y, '3', 'Mi estrella en el DO', 'Pega tu estrella en el DO.') + R.svg + TX(76, y + 61, 'DO', { s: 4.6 }); },
+    p8c: (op, y) => { const R = dRen(y + 20, [{ x: 76, i: 0, m: 'e' }, { x: 116, i: 1, m: 't' }, { x: 156, i: 2, m: 't' }]); return encab(14, y, '3', 'Mi estrella en el DO', 'Colorea tu estrella en el DO.') + R.svg + TX(76, y + 61, 'DO', { s: 4.6 }); },
     // ----- Lecciones 2 a 12 -----
     d2a: (op, y) => encab(14, y, '1', 'Corto y largo', 'Une nota y camino.') + corLar(y, [negraFig, blancaFig]),
     d2b: (op, y) => { const m = mano(op, 'der', 20, y + 20, 40, { 1: 'DO', 2: 'RE', 3: 'MI' }); let g = encab(14, y, '2', 'Cinco dedos, cinco teclas', 'Une cada dedo con su tecla.') + m.svg + teclado(70, y + 36, 120, 22, 5, { etiquetas: { 0: 'DO', 1: 'RE', 2: 'MI' } });
       for (let i = 0; i < 5; i++) g += pto(70 + 12 + i * 24, y + 36); return g; },
-    d2c: (op, y) => { const R = dRen(y + 20, [{ x: 76, i: 2, m: 't' }, { x: 112, i: 1, m: 't' }, { x: 148, i: 0, m: 'p' }]); return encab(14, y, '3', 'La blanca', 'Pega la blanca al final.') + R.svg + negra(184, y + 8, 5, { tallo: 12, hueca: 1 }) + TX(76, y + 61, 'MI', { s: 4.6 }) + TX(112, y + 61, 'RE', { s: 4.6 }) + TX(148, y + 61, 'DO', { s: 4.6 }); },
+    d2c: (op, y) => { const R = dRen(y + 20, [{ x: 76, i: 2, m: 't' }, { x: 112, i: 1, m: 't' }, { x: 148, i: 0, m: 'ht' }]); return encab(14, y, '3', 'La blanca', 'Calca la blanca al final.') + R.svg + TX(76, y + 61, 'MI', { s: 4.6 }) + TX(112, y + 61, 'RE', { s: 4.6 }) + TX(148, y + 61, 'DO', { s: 4.6 }); },
     d3a: (op, y) => encab(14, y, '1', 'El puño: silencio', 'Toca tres, cierra el puño.') + cuatroCajas(y, 40),
     d3b: (op, y) => encab(14, y, '2', 'Encierra los silencios', 'Rodea cada puño.') + rodeaPuños(y, ['NNSN', 'SNNS']),
-    d3c: (op, y) => { const R = dRen(y + 18, [{ x: 66, i: 2, m: 't', n: 'MI' }, { x: 104, i: 1, m: 't', n: 'RE' }, { x: 142, i: 0, m: 'p' }, { x: 180, i: 0, m: 't', n: 'DO' }]); return encab(14, y, '3', 'Un silencio en el renglón', 'Pega el puño en medio.') + R.svg + puno(176, y + 12, 9); },
+    d3c: (op, y) => { const R = dRen(y + 18, [{ x: 66, i: 2, m: 't', n: 'MI' }, { x: 104, i: 1, m: 't', n: 'RE' }, { x: 142, i: 0, m: 'p' }, { x: 180, i: 0, m: 't', n: 'DO' }]); return encab(14, y, '3', 'Un silencio en el renglón', 'Dibuja el puño en medio.') + R.svg; },
     d4a: (op, y) => encab(14, y, '1', 'Cinco dedos, cinco notas', 'Colorea FA y SOL.') + manoTeclas(op, y, { 1: 'DO', 2: 'RE', 3: 'MI' }, { 0: 'DO', 1: 'RE', 2: 'MI', 3: 'FA', 4: 'SOL' }, 5) + bolitasDedos(70, 120, 5, y + 62),
     d4b: (op, y) => { let g = encab(14, y, '2', 'La frase del tema', 'Colorea cada bolita.'); ['FA', 'FA', 'MI', 'MI', 'RE', 'RE', 'DO'].forEach((n, i) => { const cx = 28 + i * 25.5; g += '<circle cx="' + cx + '" cy="' + (y + 28) + '" r="9" fill="#fff" stroke="' + TINTA + '" stroke-width=".7"/>' + TX(cx, y + 47, n, { s: 6 }); }); return g; },
     d4c: (op, y) => encab(14, y, '3', 'Las cinco notas', 'Colorea las cinco notas.') + dRen(y + 18, ['DO', 'RE', 'MI', 'FA', 'SOL'].map((n, i) => ({ x: 66 + i * 28, i, m: 't', n }))).svg,
@@ -1902,10 +1947,10 @@ const Hojas = (() => {
       return g + flechaG(m.x1 + 1, y + 26, x0 + kw * 5.5, y + 26); },
     d7b: (op, y) => { const x0 = 30, w = 150; return encab(14, y, '2', 'El dedo 5 se estira', 'Colorea el LA.') + teclado(x0, y + 11, w, 34, 6, { etiquetas: { 0: 'DO', 1: 'RE', 2: 'MI', 3: 'FA', 4: 'SOL', 5: 'LA' } }) + estrella(x0 + w / 6 * 5.5, y + 27, 4.6, { punteado: true }) + bolitasDedos(x0, w, 6, y + 52); },
     d7c: (op, y) => encab(14, y, '3', 'La frase A', 'Colorea cada nota.') + dRen(y + 18, FRASE_A(false).map(q => Object.assign(q, { m: 't' }))).svg,
-    d8a: (op, y) => { let g = encab(14, y, '1', 'Las frases de la canción', 'Pega las frases en orden.');
-      [0, 1, 2].forEach(i => { const x = 20 + i * 60, cx = x + 26, cy = y + 22; g += '<rect x="' + x + '" y="' + (y + 11) + '" width="52" height="22" rx="2" fill="none" stroke="' + TINTA + '" stroke-width=".5" stroke-dasharray="1.6 1.2"/>';
+    d8a: (op, y) => { let g = encab(14, y, '1', 'Las frases de la canción', 'Numera las frases: 1, 2, 3.');
+      [0, 1, 2].forEach(i => { const x = 20 + i * 60, cx = x + 26, cy = y + 22; g += '<rect x="' + x + '" y="' + (y + 11) + '" width="52" height="22" rx="2" fill="none" stroke="' + TINTA + '" stroke-width=".5"/>';
         g += i === 0 ? cir(cx, cy, 6) : i === 1 ? '<rect x="' + (cx - 6) + '" y="' + (cy - 6) + '" width="12" height="12" fill="#fff" stroke="' + TINTA + '" stroke-width=".5"/>' : '<path d="M' + cx + ' ' + (cy - 7) + 'L' + (cx + 7) + ' ' + (cy + 5) + 'H' + (cx - 7) + 'z" fill="#fff" stroke="' + TINTA + '" stroke-width=".5" stroke-linejoin="round"/>';
-        g += punt(x, y + 40, 52, 22); for (let k = 0; k <= i; k++) g += cir(x + 8 + k * 7, y + 47, 2.4, DEDO[0]); }); return g; },
+        g += cir(cx, y + 46, 7, DEDO[0]); }); return g; },
     d8b: (op, y) => encab(14, y, '2', 'Dios te ama', 'Colorea el corazón. Dibuja.') + corazon(44, y + 34, 18) + punt(82, y + 12, 108, 50, 'dibuja aquí a alguien que te ama'),
     d8c: (op, y) => { const R = dRen(y + 18, [{ x: 66, i: 0, m: 't', n: 'DO' }, { x: 104, i: 0, m: 't', n: 'DO' }, { x: 142, i: 4, m: 'e', n: 'SOL' }, { x: 180, i: 4, m: 'e', n: 'SOL' }]); return encab(14, y, '3', 'Mis notas', 'Pega dos estrellas en SOL.') + R.svg; },
     d9a: (op, y) => { let g = encab(14, y, '1', 'Las partes A · B · A', 'Colorea igual las A.');
@@ -1923,46 +1968,46 @@ const Hojas = (() => {
       [['Me salió', 1], ['Me cuesta', 0]].forEach(([t, a], i) => { const x = 20 + i * 90; g += '<rect x="' + x + '" y="' + (y + 11) + '" width="80" height="52" rx="3" fill="none" stroke="' + GRIS + '" stroke-width=".5" stroke-dasharray="2 1.6"/>' + carita(x + 40, y + 31, 15, a) + TX(x + 40, y + 57, t, { s: 5.2, fam: SER, i: 1 }); }); return g; },
     d11b: (op, y) => { let g = encab(14, y, '2', 'Lo que ya toco sin ayuda', 'Una estrella por cada logro.');
       ['El tema de Mozart', 'El dúo con la app', 'Mis cinco dedos'].forEach((t, r) => { const yy = y + 22 + r * 14; g += TX(26, yy, t, { s: 6.4, a: 'start', fam: SER, i: 1 }) + estrella(160, yy - 2.4, 6, { punteado: true }); }); return g; },
-    d11c: (op, y) => { const R = dRen(y + 18, [['DO', 0], ['SOL', 4], ['DO', 0], ['MI', 2], ['RE', 1], ['DO', 0]].map(([n, i], k) => ({ x: 62 + k * 25, i, m: 'k', n }))); return encab(14, y, '3', '¿Dónde está el DO?', 'Rodea todos los DO.') + R.svg; },
+    d11c: (op, y) => { const R = dRen(y + 18, [['DO', 0], ['SOL', 4], ['DO', 0], ['MI', 2], ['RE', 1], ['DO', 0]].map(([n, i], k) => ({ x: 62 + k * 25, i, m: 'k', n }))); return encab(14, y, '3', '¿Dónde está el DO?', 'Rodea todos los DO.', 1) + R.svg; },
     d12a: (op, y) => { let g = encab(14, y, '1', 'La portada del concierto', 'Dibuja tu portada y firma.');
       g += '<rect x="40" y="' + (y + 11) + '" width="130" height="53" rx="3" fill="#fff" stroke="' + TINTA + '" stroke-width=".6"/>' + TX(46, y + 17, 'J.J.', { s: 4.6, fam: SER, i: 1, a: 'start', c: GRIS }) + TX(105, y + 22, 'Mi pequeño concierto', { s: 8.4, fam: SER, i: 1 }) + punt(52, y + 26, 106, 17, 'dibuja aquí')
         + '<text x="105" y="' + (y + 57) + '" font-family="' + SER + '" font-weight="700" font-style="italic" font-size="14" text-anchor="middle" fill="none" stroke="' + TINTA + '" stroke-width=".45" stroke-dasharray="1 .8">S.D.G.</text>'; return g; },
     d12b: (op, y) => { let g = encab(14, y, '2', 'Mi concierto en cuatro pasos', 'Una estrella por cada paso.');
       ['Preparar', 'Saludar', 'Tocar', 'Agradecer'].forEach((t, i) => { const x = 16 + i * 46; g += caja(x, y + 11, 42, 48); for (let k = 0; k <= i; k++) g += cir(x + 8 + k * 7, y + 18, 2.4, DEDO[0]); g += TX(x + 21, y + 33, t, { s: 5.2, fam: SER, i: 1 }) + estrella(x + 21, y + 47, 7, { punteado: true }); }); return g; },
-    d12c: (op, y) => encab(14, y, '3', 'Las notas del tema', 'Colorea las siete notas.') + dRen(y + 18, FRASE_A(true).map((q, k) => Object.assign(q, { m: k === 6 ? 'ht' : 't' }))).svg,
+    d12c: (op, y) => encab(14, y, '3', 'Las notas del tema', 'Colorea las siete notas.', 1) + dRen(y + 18, FRASE_A(true).map((q, k) => Object.assign(q, { m: k === 6 ? 'ht' : 't' }))).svg,
   };
-  Object.assign(B2, BD);
+  Object.assign(B2, BD, BR);
   const GUIAS = {
     'sarah-l1': { nino: 'Sarah', leccion: 'Lección 1', tab: 'Sarah · Lección 1', cara: 'sarah', bloques: ['manos', 'negra', 'teclado'] },
     'david-preludio': { nino: 'David', leccion: 'Preludio', tab: 'David · Preludio', cara: 'david', bloques: ['estrellas', 'doRe', 'palmas'] },
-    'sarah-l2': { nino: 'Sarah', leccion: 'Lección 2', tab: 'Sarah · Lección 2', cara: 'sarah', bloques: ['figuras', 'cincoDedos', 'blanca'] },
-    'sarah-l3': { nino: 'Sarah', leccion: 'Lección 3', tab: 'Sarah · Lección 3', cara: 'sarah', bloques: ['l3a', 'l3b', 'l3c'] },
-    'sarah-l4': { nino: 'Sarah', leccion: 'Lección 4', tab: 'Sarah · Lección 4', cara: 'sarah', bloques: ['l4a', 'l4b', 'l4c'] },
-    'sarah-l5': { nino: 'Sarah', leccion: 'Lección 5', tab: 'Sarah · Lección 5', cara: 'sarah', bloques: ['l5a', 'l5b', 'l5c'] },
-    'sarah-l6': { nino: 'Sarah', leccion: 'Lección 6', tab: 'Sarah · Lección 6', cara: 'sarah', bloques: ['l6a', 'l6b', 'l6c'] },
-    'sarah-l7': { nino: 'Sarah', leccion: 'Lección 7', tab: 'Sarah · Lección 7', cara: 'sarah', bloques: ['l7a', 'l7b', 'l7c'] },
-    'sarah-l8': { nino: 'Sarah', leccion: 'Lección 8', tab: 'Sarah · Lección 8', cara: 'sarah', bloques: ['l8a', 'l8b', 'l8c'] },
-    'sarah-l9': { nino: 'Sarah', leccion: 'Lección 9', tab: 'Sarah · Lección 9', cara: 'sarah', bloques: ['l9a', 'l9b', 'l9c'] },
-    'sarah-l10': { nino: 'Sarah', leccion: 'Lección 10', tab: 'Sarah · Lección 10', cara: 'sarah', bloques: ['l10a', 'l10b', 'l10c'] },
+    'sarah-l2': { nino: 'Sarah', leccion: 'Lección 2', tab: 'Sarah · Lección 2', cara: 'sarah', bloques: ['figuras', 'rDoReMi', 'blanca'] },
+    'sarah-l3': { nino: 'Sarah', leccion: 'Lección 3', tab: 'Sarah · Lección 3', cara: 'sarah', bloques: ['l3a', 'rTanTaan', 'l3c'] },
+    'sarah-l4': { nino: 'Sarah', leccion: 'Lección 4', tab: 'Sarah · Lección 4', cara: 'sarah', bloques: ['l4a', 'rCalcaMiMi', 'l4c'] },
+    'sarah-l5': { nino: 'Sarah', leccion: 'Lección 5', tab: 'Sarah · Lección 5', cara: 'sarah', bloques: ['l5a', 'rPunosS', 'l5c'] },
+    'sarah-l6': { nino: 'Sarah', leccion: 'Lección 6', tab: 'Sarah · Lección 6', cara: 'sarah', bloques: ['l6a', 'rDedosTema', 'l6c'] },
+    'sarah-l7': { nino: 'Sarah', leccion: 'Lección 7', tab: 'Sarah · Lección 7', cara: 'sarah', bloques: ['l7a', 'rRodeaDO', 'l7c'] },
+    'sarah-l8': { nino: 'Sarah', leccion: 'Lección 8', tab: 'Sarah · Lección 8', cara: 'sarah', bloques: ['l8a', 'l8b', 'rFraseA'] },
+    'sarah-l9': { nino: 'Sarah', leccion: 'Lección 9', tab: 'Sarah · Lección 9', cara: 'sarah', bloques: ['l9a', 'l9b', 'rDedosA'] },
+    'sarah-l10': { nino: 'Sarah', leccion: 'Lección 10', tab: 'Sarah · Lección 10', cara: 'sarah', bloques: ['l10a', 'rFraseB', 'l10c'] },
     'sarah-l11': { nino: 'Sarah', leccion: 'Lección 11', tab: 'Sarah · Lección 11', cara: 'sarah', bloques: ['l11a', 'l11b', 'l11c'] },
     'sarah-l12': { nino: 'Sarah', leccion: 'Lección 12', tab: 'Sarah · Lección 12', cara: 'sarah', bloques: ['l12a', 'l12b', 'l12c'] },
-    'david-preludio-2': { nino: 'David', leccion: 'Preludio 2', tab: 'David · Preludio 2', cara: 'david', bloques: ['p2a', 'p2b', 'p2c'] },
-    'david-preludio-3': { nino: 'David', leccion: 'Preludio 3', tab: 'David · Preludio 3', cara: 'david', bloques: ['p3a', 'p3b', 'p3c'] },
-    'david-preludio-4': { nino: 'David', leccion: 'Preludio 4', tab: 'David · Preludio 4', cara: 'david', bloques: ['p4a', 'p4b', 'p4c'] },
-    'david-preludio-5': { nino: 'David', leccion: 'Preludio 5', tab: 'David · Preludio 5', cara: 'david', bloques: ['p5a', 'p5b', 'p5c'] },
-    'david-preludio-6': { nino: 'David', leccion: 'Preludio 6', tab: 'David · Preludio 6', cara: 'david', bloques: ['p6a', 'p6b', 'p6c'] },
-    'david-preludio-7': { nino: 'David', leccion: 'Preludio 7', tab: 'David · Preludio 7', cara: 'david', bloques: ['p7a', 'p7b', 'p7c'] },
-    'david-preludio-8': { nino: 'David', leccion: 'Preludio 8', tab: 'David · Preludio 8', cara: 'david', bloques: ['p8a', 'p8b', 'p8c'] },
+    'david-preludio-2': { nino: 'David', leccion: 'Preludio 2', tab: 'David · Preludio 2', cara: 'david', bloques: ['p2a', 'rpEstrellas', 'p2c'] },
+    'david-preludio-3': { nino: 'David', leccion: 'Preludio 3', tab: 'David · Preludio 3', cara: 'david', bloques: ['p3a', 'rpTresTeclas', 'p3c'] },
+    'david-preludio-4': { nino: 'David', leccion: 'Preludio 4', tab: 'David · Preludio 4', cara: 'david', bloques: ['p4a', 'rpCortoLargo', 'p4c'] },
+    'david-preludio-5': { nino: 'David', leccion: 'Preludio 5', tab: 'David · Preludio 5', cara: 'david', bloques: ['p5a', 'rpGraves', 'p5c'] },
+    'david-preludio-6': { nino: 'David', leccion: 'Preludio 6', tab: 'David · Preludio 6', cara: 'david', bloques: ['p6a', 'rpPunos', 'p6c'] },
+    'david-preludio-7': { nino: 'David', leccion: 'Preludio 7', tab: 'David · Preludio 7', cara: 'david', bloques: ['p7a', 'rpCincoTeclas', 'p7c'] },
+    'david-preludio-8': { nino: 'David', leccion: 'Preludio 8', tab: 'David · Preludio 8', cara: 'david', bloques: ['p8a', 'rpPasito', 'p8c'] },
     'david-l1': { nino: 'David', leccion: 'Lección 1', tab: 'David · Lección 1', cara: 'david', bloques: ['manos', 'negra', 'teclado'] },
-    'david-l2': { nino: 'David', leccion: 'Lección 2', tab: 'David · Lección 2', cara: 'david', bloques: ['d2a', 'd2b', 'd2c'] },
-    'david-l3': { nino: 'David', leccion: 'Lección 3', tab: 'David · Lección 3', cara: 'david', bloques: ['d3a', 'd3b', 'd3c'] },
-    'david-l4': { nino: 'David', leccion: 'Lección 4', tab: 'David · Lección 4', cara: 'david', bloques: ['d4a', 'd4b', 'd4c'] },
-    'david-l5': { nino: 'David', leccion: 'Lección 5', tab: 'David · Lección 5', cara: 'david', bloques: ['d5a', 'd5b', 'd5c'] },
-    'david-l6': { nino: 'David', leccion: 'Lección 6', tab: 'David · Lección 6', cara: 'david', bloques: ['d6a', 'd6b', 'd6c'] },
-    'david-l7': { nino: 'David', leccion: 'Lección 7', tab: 'David · Lección 7', cara: 'david', bloques: ['d7a', 'd7b', 'd7c'] },
-    'david-l8': { nino: 'David', leccion: 'Lección 8', tab: 'David · Lección 8', cara: 'david', bloques: ['d8a', 'd8b', 'd8c'] },
-    'david-l9': { nino: 'David', leccion: 'Lección 9', tab: 'David · Lección 9', cara: 'david', bloques: ['d9a', 'd9b', 'd9c'] },
-    'david-l10': { nino: 'David', leccion: 'Lección 10', tab: 'David · Lección 10', cara: 'david', bloques: ['d10a', 'd10b', 'd10c'] },
+    'david-l2': { nino: 'David', leccion: 'Lección 2', tab: 'David · Lección 2', cara: 'david', bloques: ['d2a', 'rdDoReMi', 'd2c'] },
+    'david-l3': { nino: 'David', leccion: 'Lección 3', tab: 'David · Lección 3', cara: 'david', bloques: ['d3a', 'rdCortoLargo', 'd3c'] },
+    'david-l4': { nino: 'David', leccion: 'Lección 4', tab: 'David · Lección 4', cara: 'david', bloques: ['d4a', 'rdPunos', 'd4c'] },
+    'david-l5': { nino: 'David', leccion: 'Lección 5', tab: 'David · Lección 5', cara: 'david', bloques: ['d5a', 'rdTema', 'd5c'] },
+    'david-l6': { nino: 'David', leccion: 'Lección 6', tab: 'David · Lección 6', cara: 'david', bloques: ['d6a', 'rdGraveAgudo', 'd6c'] },
+    'david-l7': { nino: 'David', leccion: 'Lección 7', tab: 'David · Lección 7', cara: 'david', bloques: ['d7a', 'rdSalto', 'd7c'] },
+    'david-l8': { nino: 'David', leccion: 'Lección 8', tab: 'David · Lección 8', cara: 'david', bloques: ['d8a', 'd8b', 'rdFraseA'] },
+    'david-l9': { nino: 'David', leccion: 'Lección 9', tab: 'David · Lección 9', cara: 'david', bloques: ['d9a', 'rdOrdenar', 'd9c'] },
+    'david-l10': { nino: 'David', leccion: 'Lección 10', tab: 'David · Lección 10', cara: 'david', bloques: ['d10a', 'rdIguales', 'd10c'] },
     'david-l11': { nino: 'David', leccion: 'Lección 11', tab: 'David · Lección 11', cara: 'david', bloques: ['d11a', 'd11b', 'd11c'] },
     'david-l12': { nino: 'David', leccion: 'Lección 12', tab: 'David · Lección 12', cara: 'david', bloques: ['d12a', 'd12b', 'd12c'] },
   };
