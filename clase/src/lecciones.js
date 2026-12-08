@@ -193,6 +193,12 @@ async function mPractica() {
   V.partitura(null); V.kb.dedos(null); V.kb.mostrar(true, { lo: 48, hi: 84 });
 }
 
+// ---------- escuchar a Mozart: el tema completo con su partitura, sin que el niño toque (salida del aporreo y «¿tocamos otra vez?») ----------
+async function escucharMozart() {
+  const K = MUSICA.k265; V.bach(null); V.tic(null); V.palabras(null); V.est.duo = true; Esc.limpiar(); A.silencio();
+  V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Mozart · 12 variaciones K. 265 · tema', yIni: 46, sep: 118 }, PART_POS);
+  await Duo.tocarTodo(); V.partitura(null); V.est.duo = false;
+}
 // ---------- 6 · Música de verdad: el dúo con Mozart ----------
 function frasaA(c0, c1) { const K = MUSICA.k265, r = []; for (let c = c0; c < c1; c++) K.rh[c].forEach(([n, d]) => r.push([n - 12, d])); return r; }
 async function cantoFraseA(vol) {

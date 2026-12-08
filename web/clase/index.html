@@ -2536,6 +2536,9 @@ async function aporreo() {
   Voz.parar(); V.pulso.act = false; A.silencio(); Esc.limpiar(); V.kb.pista([]); const guard = V.est.bach; V.bach('rodillas', 'm', guard ? guard.lado : 'der');
   await bach('b-gen-016'); await dormir(2); await bach('b-gen-017');
   if (k >= 2 && !C.clase.cuerpoHecho) { C.clase.cuerpoHecho = true; await bach('b-gen-018'); V.tic('posado', POS_TIC[0], POS_TIC[1], POS_TIC[2]); await pulso(60, 30); }
+  if (k >= 3 && C.clase && !C.clase.salidaAporreo) { // el 3.er aporreo: sin castigo; Bach lo invita a escuchar a Mozart y cierra con «mañana seguimos»
+    C.clase.salidaAporreo = true; Esc.limpiar(); lg('aporreo-salida', { k }); await bach('b-gen-019'); await escucharMozart(); await bach('b-gen-026'); C.accion = 'terminar'; throw CANCELA;
+  }
   if (guard) V.bach(guard.pose, guard.tam, guard.lado); Esc.limpiar();
 }
 async function otraCosa() {
@@ -2905,6 +2908,12 @@ async function mPractica() {
   V.partitura(null); V.kb.dedos(null); V.kb.mostrar(true, { lo: 48, hi: 84 });
 }
 
+// ---------- escuchar a Mozart: el tema completo con su partitura, sin que el niño toque (salida del aporreo y «¿tocamos otra vez?») ----------
+async function escucharMozart() {
+  const K = MUSICA.k265; V.bach(null); V.tic(null); V.palabras(null); V.est.duo = true; Esc.limpiar(); A.silencio();
+  V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Mozart · 12 variaciones K. 265 · tema', yIni: 46, sep: 118 }, PART_POS);
+  await Duo.tocarTodo(); V.partitura(null); V.est.duo = false;
+}
 // ---------- 6 · Música de verdad: el dúo con Mozart ----------
 function frasaA(c0, c1) { const K = MUSICA.k265, r = []; for (let c = c0; c < c1; c++) K.rh[c].forEach(([n, d]) => r.push([n - 12, d])); return r; }
 async function cantoFraseA(vol) {
@@ -3154,14 +3163,14 @@ async function bach_(r) { await Voz.decir('bach', 'b-gen-035-' + (r === 'david' 
 async function yaHizo(n) {
   C.pantalla = 'ya-hizo'; V.pantalla('quien', false); V.fondo('sala-tarde'); V.limpiarPj(); V.kb.mostrar(false); V.bach('libro', 'm', 'izq'); const k = G.d.ninos[n], h = k.hechas[k.hechas.length - 1] || { id: 'l1' };
   const P = paginaHTML(h.id, n), pc = V.pantalla('cuaderno', true); pc.style.opacity = ''; pc.style.transition = ''; pc.style.background = 'rgba(14,8,2,.35)'; pc.innerHTML = '<div class="pagina">' + P.html + '</div>'; plumaEn($('#l-hoy'), P.hoy, .1); plumaEn($('#l-prox'), P.prox, .1);
-  await Voz.decir('bach', 'b-gen-005'); await Voz.decir('bach', 'b-gen-036'); await Voz.decir('bach', 'b-gen-030'); await Voz.decir('bach', 'b-gen-006');
+  await Voz.decir('bach', 'b-gen-005'); await Voz.decir('bach', 'b-gen-036'); await Voz.decir('bach', 'b-gen-030'); // solo oír su página o escuchar a Mozart (sin dúo libre, decisión de Daniel)
   Esc.control = null; let res = null; const quieto = T.en(120, () => { res = 'dormir'; Esc.libre && Esc.libre({ n: -1 }); }, true);
   C.arr.idx = 0; C.arr.esperando = [60]; C.arr.modo = 'ya-hizo'; C.arr.serial = (C.arr.serial || 0) + 1;
   for (;;) {
     const e = await new Promise(rs => { Esc.libre = ev => rs(ev); }); Esc.libre = null;
     if (e.n === -1) { pc.classList.remove('on'); V.oscuro(true); V.vela(true, 590, 300); lg('vela', {}); return 'dormir'; }
     if (Ctl.esGrave(e.n)) break;
-    if (Ctl.esAguda(e.n)) { pc.classList.remove('on'); await duoLibre(h.id, n); pc.classList.add('on'); continue; }
+    if (Ctl.esAguda(e.n)) { pc.classList.remove('on'); await escucharMozart(); pc.classList.add('on'); continue; }
     const g = (k.grab || []); if (g.length) { const t0 = T.vt + .3; g.forEach(([nn, tt, v]) => T.enAudio(t0 + tt, at => A.piano(nn, v || 80, at, .9))); await dormirG((g[g.length - 1][1]) + 1.2); }
   }
   T.cancelar(quieto); pc.classList.remove('on'); return 'volver';

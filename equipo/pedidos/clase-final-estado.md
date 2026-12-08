@@ -25,3 +25,9 @@ Rama `claude/clase-final` (partida de `main`). PR en borrador; **nada publicado*
 ## Aún falta (Pedagogía §4, medios)
 - Alargar a 13:15 de piano: repaso de 1:45 con dos ecos (DO-RE-MI y MI-RE-DO), palmas a tres tempos, Preludio con 6 rondas, cuenta de Tic una vez por ronda, ayudas en tempo y dúo.
 - Ids sin usar: b-gen-007, 008, 013, b-c1-060 (casos de borde).
+
+## Ronda 3 (Juego, 8-dic): hecho
+- 3.er aporreo en la clase: Bach invita a escuchar a Mozart (tema con partitura) y cierra con «hasta mañana»; la clase queda guardada. El escenario d ya termina (antes se quedaba en «Repaso»).
+- «Ya hizo»: la tecla aguda ya no abre el dúo libre; escucha a Mozart (se quitó b-gen-006, que invitaba a tocar).
+- Retomar otro día: ya empieza por bienvenida y repaso y sigue desde «Lo nuevo» (la clase siempre arranca de cero un día nuevo; solo el mismo día retoma el momento).
+- Pendiente anotado (no bloquea): panel de papá «Esta semana».
