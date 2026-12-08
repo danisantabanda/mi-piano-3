@@ -81,3 +81,4 @@ libro/1-estudio 2026-12-08-Escena-de-cine-plano-general-3b6f86c3; 2-primer-plano
 
 ## Portada nueva (8-dic)
 img/portada-final.webp = 2026-12-08-Portada-de-app-panoramica-16-9-3b134852 (salón HD + personajes finales). Logo y «Toca la nota DO» por código.
+Portada v2 por capas: fondo 2026-12-08-El-mismo-gran-salon-barroco-dd091305, niños 2026-12-08-Sarah-y-David-exactamente-como-761e5135, Bach 2026-12-08-Johann-Sebastian-Bach-exactamente-el-274a4127; capas en portada/, unida en img/portada-final.webp (niños h860 x50, Bach h960 x1640, sombra suave).
