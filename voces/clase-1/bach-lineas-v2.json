@@ -154,5 +154,107 @@
   "texto": "Última parte. Tú puedes.",
   "prompt": "[warm] Última parte. Tú puedes.",
   "motivo": "nueva (Estrellita completa guiada; audio pendiente de bajar)"
+ },
+ {
+  "id": "b-c1-108",
+  "texto": "Esta es Estrellita. Toca cada tecla que brille, una vez, con el dedo que quieras.",
+  "prompt": "[warm] [inviting] Esta es Estrellita. Toca cada tecla que brille, una vez, con el dedo que quieras.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-109",
+  "texto": "Una tecla, un tic. Toca con Tic, con el dedo que quieras.",
+  "prompt": "[cheerful] [clear] Una tecla, un tic. Toca con Tic, con el dedo que quieras.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-110",
+  "texto": "Otra vez. Ahora solo brilla la primera tecla de cada frase.",
+  "prompt": "[calm] [encouraging] Otra vez. Ahora solo brilla la primera tecla de cada frase.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-111",
+  "texto": "Ahora de memoria, sin luces. Tus dedos ya la saben.",
+  "prompt": "[warm] [confident] Ahora de memoria, sin luces. Tus dedos ya la saben.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-112",
+  "texto": "¿Cuál tocaste al final? ¿DO?",
+  "prompt": "[curious] [warm] ¿Cuál tocaste al final? ¿DO?",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-113",
+  "texto": "¿Y antes del final? ¿RE?",
+  "prompt": "[curious] [warm] ¿Y antes del final? ¿RE?",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-114",
+  "texto": "¿Y antes de los dos RE? ¿MI?",
+  "prompt": "[curious] [warm] ¿Y antes de los dos RE? ¿MI?",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-115",
+  "texto": "Toca DO, RE y MI, una vez, con los dedos uno, dos y tres.",
+  "prompt": "[clear] [encouraging] Toca DO, RE y MI, una vez, con los dedos uno, dos y tres.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-116",
+  "texto": "Otra vez, ahora suave como una pluma.",
+  "prompt": "[softly] [playful] Otra vez, ahora suave como una pluma.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-117",
+  "texto": "Yo toco, tú repites igual: una vez, con un dedo por tecla.",
+  "prompt": "[clear] [warm] Yo toco, tú repites igual: una vez, con un dedo por tecla.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-118",
+  "texto": "Ahora toca tú, y yo te imito.",
+  "prompt": "[playful] [warm] Ahora toca tú, y yo te imito.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-119",
+  "texto": "Ahora tú, encima de Mozart: la primera frase, una vez.",
+  "prompt": "[excited] [warm] Ahora tú, encima de Mozart: la primera frase, una vez.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-120",
+  "texto": "Ahora toda Estrellita, de memoria, con Mozart. Tic cuenta.",
+  "prompt": "[excited] [proud] Ahora toda Estrellita, de memoria, con Mozart. Tic cuenta.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-121",
+  "texto": "Ahora al revés: RE, DO, una vez cada uno.",
+  "prompt": "[playful] [clear] Ahora al revés: RE, DO, una vez cada uno.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-122",
+  "texto": "Tú tocas el comienzo de Estrellita, una vez. Mozart toca el resto.",
+  "prompt": "[excited] [warm] Tú tocas el comienzo de Estrellita, una vez. Mozart toca el resto.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-123",
+  "texto": "Ahora toda Estrellita con Mozart. Toca las teclas que brillan.",
+  "prompt": "[excited] [proud] Ahora toda Estrellita con Mozart. Toca las teclas que brillan.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-124",
+  "texto": "Mira las teclas negras. Algunas van de dos en dos, como hermanos.",
+  "prompt": "[warm] [playful] Mira las teclas negras. Algunas van de dos en dos, como hermanos.",
+  "motivo": "nueva"
  }
 ]

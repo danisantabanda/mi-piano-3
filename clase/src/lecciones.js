@@ -237,14 +237,46 @@ function escenaDuo(n, conPartitura) {
   const e = V.persona(n, 'de-pie', 118, conPartitura ? 190 : 340, V.H - V.kbTop() - 6, 7); if (e) e.classList.add('resp'); else V.sp('nino', SP[n].pie, 40, 0, conPartitura ? 100 : 160, { bottom: V.H - V.kbTop() - 2, z: 7 });
 }
 // Estrellita completa, guiada: la tecla que brilla es la que sigue; el niño toca la melodía entera (3 partes) aunque la perfeccione después y Mozart le va acompañando
-async function guiadaCompleta() {
-  const K = MUSICA.k265, res = [];
-  for (const [a, z, id] of [[0, 8, 'b-gen-042'], [8, 16, 'b-gen-043'], [16, 24, 'b-gen-044']]) {
-    const notas = []; for (let c = a; c < z; c++) K.rh[c].forEach(([n, d], i) => { if (d !== .25) notas.push({ c, i, n }); }); // la semicorchea la toca la app
-    V.partitura({ medidas: K.rh, desde: a, cuantos: 8, titulo: 'Mozart · 12 variaciones K. 265 · tema', yIni: 46, sep: 118 }, PART_POS);
-    res.push(await Duo.entrada({ base: 0, desde: a, abs: true, c0: a, ver: a, notas, id4: id, sinClic: true, mantener: false }));
+async function guiadaCompleta() { return [await rondaCapa(C.clase.tipo === 'l1' ? 3 : 2, C.clase.tipo === 'l1' ? 'b-c1-120' : 'b-c1-123')]; }
+// ---------- 2.2 · Estrellita completa en tres capas (guion 8-dic): luz → una luz por frase → de memoria ----------
+const PRIMERAS = [0, 4, 8, 12, 16, 20];
+async function rondaCapa(capa, id) {
+  const K = MUSICA.k265, notas = []; for (let c = 0; c < 24; c++) K.rh[c].forEach(([n, d], i) => { if (d !== .25) notas.push({ c, i, n, ini: PRIMERAS.includes(c) && i === 0 }); });
+  const R = { aciertos: 0, ayuda: 0, tocadas: 0, total: notas.length }; Part.est = {};
+  V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Estrellita · Mozart, K. 265', yIni: 46, sep: 118 }, PART_POS); Part.dor = new Set(); Part.dibujar();
+  if (id) await bachOTexto(id);
+  C.arr.esperando = notas.map(d => d.n - 12); C.arr.paso = 'capa ' + capa; C.arr.modo = 'duo'; C.arr.diag = false; C.arr.serial = (C.arr.serial || 0) + 1;
+  Quieto.poner([[20, 1], [60, 2], [180, 3]]); let i = 0, esp = 0;
+  const luz = () => { C.arr.idx = i; const d = notas[i]; const ver = capa === 1 || (capa === 2 && d && d.ini) || esp >= 4; V.kb.pista(d && ver ? [d.n - 12] : [], true); if (d) { const dd = d.c - (d.c % 8); Part.set({ desde: dd, comp: d.c }); } };
+  luz();
+  while (i < notas.length) {
+    const ev = await Esc.sig(4);
+    if (!ev) { esp += 4; if (esp >= 4 && capa > 1) { luz(); R.ayuda += esp === 4 ? 1 : 0; } continue; }
+    esp = 0; if (aporreando(ev)) { await aporreo(); luz(); continue; }
+    const d = notas[i]; R.tocadas++;
+    if (ev.n >= 60 && ev.n <= 83 && ev.n % 12 === (d.n - 12) % 12) {
+      R.aciertos++; Part.marca(d.c, d.i, 'ok'); const lh = K.lh[d.c][d.i]; if (lh) T.enAudio(T.vt + .02, at => A.piano(lh[0], 46, at, 1.2));
+      if (d.i === 1 && K.rh[d.c][2] && K.rh[d.c][2][1] === .25) T.enAudio(T.vt + .3, at => A.piano(K.rh[d.c][2][0], 66, at, .5));
+      i++; luz();
+    } else { V.kb.mal(ev.n); V.kb.pista([d.n - 12], true); }
   }
-  return res;
+  Quieto.parar(); V.kb.pista([]); await dormir(.8);
+  V.palabras(R.aciertos + ' de ' + R.total); await dormir(1.6); V.palabras(null);
+  return R;
+}
+async function ancla(id, nota, nombre) {
+  await bachOTexto(id); V.kb.pista([nota], true); C.arr.esperando = [nota]; C.arr.paso = 'ancla ' + nombre; C.arr.modo = 'diag'; C.arr.diag = true; C.arr.idx = 0; C.arr.serial = (C.arr.serial || 0) + 1;
+  const fin = T.vt + 8; while (T.vt < fin) { const ev = await Esc.sig(fin - T.vt); if (!ev) break; if (ev.n >= 60 && ev.n <= 83) break; }
+  V.kb.pista([]); V.palabras(nombre); await dormir(1.6); V.palabras(null);
+}
+async function mEstrellita() {
+  const n = S_(); ES({ fondo: 'sala-dia', tira: 2, kb: { grande: false, lo: 48, hi: 84 }, bach: null });
+  const reg_ = []; 
+  reg_.push(await rondaCapa(1, 'b-c1-108')); await ancla('b-c1-112', 60, 'DO');
+  reg_.push(await rondaCapa(2, 'b-c1-110')); await ancla('b-c1-113', 62, 'RE');
+  reg_.push(await rondaCapa(3, 'b-c1-111')); await ancla('b-c1-114', 64, 'MI');
+  V.partitura(null); (reg().capas = reg_.map(r => r.aciertos + '/' + r.total + (r.ayuda ? ' ayuda ' + r.ayuda : '')));
+  if (reg_[2].ayuda === 0 && reg_[2].aciertos / reg_[2].total >= .8) reg().deMemoria = true;
 }
 async function mMozart() {
   const n = S_(), tipo = C.clase.tipo, k = G.d.ninos[n], conoce = k.conoce.mozart, K = MUSICA.k265, rep = C.clase.repetida;
@@ -254,7 +286,7 @@ async function mMozart() {
   k.conoce.mozart = true; G.guardar();
   const L1 = tipo === 'l1';
   if (L1) V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Mozart · 12 variaciones K. 265 · tema', yIni: 46, sep: 118 }, PART_POS), Part.dor = new Set(['5:0', '5:1', '6:0', '6:1', '7:0', '10:0', '10:1', '11:0', '11:1', '21:0', '21:1', '22:0', '22:1', '23:0']), Part.dibujar(); else { V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Mozart · 12 variaciones K. 265 · tema', yIni: 46, sep: 118 }, PART_POS); Part.dor = new Set(['21:0', '21:1', '22:0']); Part.dibujar(); } // David también ve la partitura: en oro, su «RE RE DO» del final
-  await bach('b-c1-038'); await Duo.tocarTodo(8); // solo la primera frase (8 compases): menos escuchar, más tocar; el tema completo se oye al final de la clase
+  await bach('b-c1-038'); await Duo.tocarTodo(); // solo la primera frase (8 compases): menos escuchar, más tocar; el tema completo se oye al final de la clase
   const notasL1 = [{ c: 5, i: 0, n: 76 }, { c: 5, i: 1, n: 76 }, { c: 6, i: 0, n: 74 }, { c: 6, i: 1, n: 74 }, { c: 7, i: 0, n: 72 }];
   const notasD = [{ c: 6, i: 0, n: 74 }, { c: 6, i: 1, n: 74 }, { c: 7, i: 0, n: 72 }];
   let res = [];
@@ -314,7 +346,7 @@ async function mCierre() {
 
 // ---------- el guion de cada clase ----------
 const LECCIONES = {
-  l1: { nombre: 'Lección 1', momentos: [['Bienvenida y postura', mBienvenida], ['Repaso', mRepaso], ['Lo nuevo: el pulso y la negra «tan»', mLoNuevo], ['Las vecinas de DO: RE y MI', mVecinas], ['La guía en papel', mGuia], ['Práctica dirigida', mPractica], ['Música de verdad: dúo con Mozart', mMozart], ['Cierre', mCierre]] },
+  l1: { nombre: 'Lección 1', momentos: [['Bienvenida y postura', mBienvenida], ['Repaso', mRepaso], ['Estrellita en tres capas', mEstrellita], ['Lo nuevo: el pulso y la negra «tan»', mLoNuevo], ['Las vecinas de DO: RE y MI', mVecinas], ['La guía en papel', mGuia], ['Práctica dirigida', mPractica], ['Música de verdad: dúo con Mozart', mMozart], ['Cierre', mCierre]] },
 };
 // ---------- Preludio (§3), solo David ----------
 async function mP_LoNuevo() { // 3.3
@@ -357,4 +389,4 @@ async function mP_Practica() { // 3.6 + 3.5 cuerpo y canto (rondas 4–6)
 }
 async function mP_Guia() { return mGuia(); }
 async function mP_Cuerpo() { /* incluido en mLoNuevo (3.2) */ }
-LECCIONES.preludio = { nombre: 'Preludio', momentos: [['Bienvenida y postura', mBienvenida], ['Cuerpo: el pulso', mLoNuevo], ['Lo nuevo: dónde vive DO y su vecina RE', mP_LoNuevo], ['Práctica con Tic', mP_Practica1], ['La guía en papel', mGuia], ['Cuerpo, canto y práctica', mP_Practica], ['Música de verdad: dúo con Mozart', mMozart], ['Cierre', mCierre]] };
+LECCIONES.preludio = { nombre: 'Preludio', momentos: [['Bienvenida y postura', mBienvenida], ['Estrellita en tres capas', mEstrellita], ['Cuerpo: el pulso', mLoNuevo], ['Lo nuevo: dónde vive DO y su vecina RE', mP_LoNuevo], ['Práctica con Tic', mP_Practica1], ['La guía en papel', mGuia], ['Cuerpo, canto y práctica', mP_Practica], ['Música de verdad: dúo con Mozart', mMozart], ['Cierre', mCierre]] };
