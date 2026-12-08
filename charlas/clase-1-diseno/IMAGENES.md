@@ -70,3 +70,4 @@ Recortes en charlas/clase-1-diseno/posturas/ (bach-sentarse, bach-pies, bach-esp
 Bach 1-giro 2026-12-08-Hoja-de-personaje-turnaround-de-4418ac21; 2-brazos 2026-12-08-Hoja-de-personaje-de-Johann-f0295320
 Bach 1-giro v2 2026-12-08-Hoja-de-giro-turnaround-del-341a41cb (figura 4 espejada); 3-cara 2026-12-08-Hoja-de-expresiones-del-mismo-18011c5c (6 de 9 celdas). Regla de Daniel: máximo 6 cuadros por hoja.
 Bach 2-brazos v2 2K 2026-12-08-Hoja-de-personaje-del-mismo-44584181 + contorno exterior por código (MaxFilter 9, tinta #1b1626).
+Bach 1-giro v3 2K 2026-12-08-Hoja-de-giro-del-mismo-071b98c7 (figura 4 espejada); 4-oficio 2026-12-08-Hoja-de-acciones-del-mismo-926d87cc; 5-piezas 2026-12-08-Hoja-de-piezas-para-animacion-de2d1d90. Todas 2K 3:2 con contorno por código (/tmp/hoja.py: MaxFilter 9 tinta #1b1626).
