@@ -3030,22 +3030,29 @@ async function mP_LoNuevo() { // 3.3
   await bach('b-c1-090'); await ej({ tag: 'DO RE DO RE', notas: [60, 62, 60, 62], pista: 'sigue', pal: ['DO', 'RE', 'DO', 'RE'] });
   V.kb.bordes(false); V.bach('libro', 'm', 'der'); await bach('b-c1-066'); await dormir(.5);
 }
-async function mP_Practica() { // 3.6 + 3.5 cuerpo y canto
+const RONDAS_P = [['b-c1-070', 'r1 DO ×4', [60, 60, 60, 60], 'DO'], ['b-c1-071', 'r2 DO grave', [0, 1, 2, 3].map(() => ({ pc: 0, lo: 24, hi: 59, hint: 48 })), 'DO grave'], ['b-c1-089', 'r3 RE', [62, 62, 62, 62], 'RE'], ['b-c1-091', 'r4 DO RE DO RE suave', [60, 62, 60, 62], ['DO', 'RE', 'DO', 'RE']], ['b-c1-089', 'r5 RE (vuelta)', [62, 62, 62, 62], 'RE'], ['b-c1-091', 'r6 DO RE DO RE suave (vuelta)', [60, 62, 60, 62], ['DO', 'RE', 'DO', 'RE']]];
+async function rondasPreludio(a, b) {
+  for (let i = a; i < b; i++) {
+    const [id, tag, notas, pal] = RONDAS_P[i]; await bach(id); const c = { tag, notas, modo: 'ritmo', pista: 'sigue', pal, parejo: .25, pistaFn: i === 1 ? () => [48] : null };
+    if (i === 3 || i === 5) c.fuerza = { max: 60 }; const r = await ej(c);
+    if (!r.ok && !r.noEntra) { await bach('b-c1-052'); await pulso(60, 12); }
+  }
+}
+// prueba de Daniel: la guía llegaba con muy poco piano → las 3 primeras rondas (DO, DO grave, RE) van ANTES de la guía; el resto (canto y rondas 4–6) después
+async function mP_Practica1() {
+  ES({ fondo: 'sala-tarde', tira: 4, kb: { lo: 36, hi: 84 }, bach: null, tic: ['posado', POS_TIC[0], POS_TIC[1], POS_TIC[2]] });
+  await rondasPreludio(0, 3);
+}
+async function mP_Practica() { // 3.6 + 3.5 cuerpo y canto (rondas 4–6)
   ES({ fondo: 'sala-dia', tira: 5, kb: { lo: 36, hi: 84 }, bach: ['rodillas', 'm', 'der'], tic: ['posado', POS_TIC[0], POS_TIC[1], POS_TIC[2]] });
   await bach('b-c1-064'); await pulso(60, 16);
   V.bach('canta', 'm', 'der'); await bach('b-c1-069'); await cantoFraseA(.8); await cantoFraseA(.45);
   ES({ fondo: 'sala-tarde', tira: 5, kb: { lo: 36, hi: 84 }, bach: null, tic: ['posado', POS_TIC[0], POS_TIC[1], POS_TIC[2]] });
-  const rondas = [['b-c1-070', 'r1 DO ×4', [60, 60, 60, 60], 'DO'], ['b-c1-071', 'r2 DO grave', [0, 1, 2, 3].map(() => ({ pc: 0, lo: 24, hi: 59, hint: 48 })), 'DO grave'], ['b-c1-089', 'r3 RE', [62, 62, 62, 62], 'RE'], ['b-c1-091', 'r4 DO RE DO RE suave', [60, 62, 60, 62], ['DO', 'RE', 'DO', 'RE']], ['b-c1-089', 'r5 RE (vuelta)', [62, 62, 62, 62], 'RE'], ['b-c1-091', 'r6 DO RE DO RE suave (vuelta)', [60, 62, 60, 62], ['DO', 'RE', 'DO', 'RE']]];
-  let dijo = false;
-  for (let i = 0; i < rondas.length; i++) {
-    const [id, tag, notas, pal] = rondas[i]; await bach(id); const c = { tag, notas, modo: 'ritmo', pista: 'sigue', pal, parejo: .25, pistaFn: i === 1 ? () => [48] : null };
-    if (i === 3 || i === 5) c.fuerza = { max: 60 }; let r = await ej(c);
-    if (!r.ok && !r.noEntra) { await bach('b-c1-052'); await pulso(60, 12); } else if (r.ok && !dijo && i >= 1) { dijo = true; }
-  }
+  await rondasPreludio(3, 6);
 }
 async function mP_Guia() { return mGuia(); }
 async function mP_Cuerpo() { /* incluido en mLoNuevo (3.2) */ }
-LECCIONES.preludio = { nombre: 'Preludio', momentos: [['Bienvenida y postura', mBienvenida], ['Cuerpo: el pulso', mLoNuevo], ['Lo nuevo: dónde vive DO y su vecina RE', mP_LoNuevo], ['La guía en papel', mGuia], ['Cuerpo, canto y práctica', mP_Practica], ['Música de verdad: dúo con Mozart', mMozart], ['Cierre', mCierre]] };
+LECCIONES.preludio = { nombre: 'Preludio', momentos: [['Bienvenida y postura', mBienvenida], ['Cuerpo: el pulso', mLoNuevo], ['Lo nuevo: dónde vive DO y su vecina RE', mP_LoNuevo], ['Práctica con Tic', mP_Practica1], ['La guía en papel', mGuia], ['Cuerpo, canto y práctica', mP_Practica], ['Música de verdad: dúo con Mozart', mMozart], ['Cierre', mCierre]] };
 
 /* ---- flujo.js ---- */
 'use strict';
