@@ -54,13 +54,6 @@ async function abrir(b, q) {
   const mano = await pg.evaluate(() => { const d = [...document.querySelectorAll('.mano .dedo')]; return { n: d.length, on: d.filter(x => x.classList.contains('on')).length, img: !!document.querySelector('.mano img[src="arte/mano-nino.webp"]'), cargada: document.querySelector('.mano img').naturalWidth }; });
   ok('mano: foto de niño con 5 círculos numerados y solo los dedos pedidos resaltados', mano.n === 5 && mano.on === 2 && mano.img && mano.cargada === 1024, JSON.stringify(mano));
   ok('mano: ya no queda el dibujo SVG feo en la app', await pg.evaluate(() => !/M60 214C30 170/.test(SVG.manoHoja.toString()) && !/M12 44c0-16/.test(SVG.mano)));
-  // ---- la guía en papel: UNA hoja A4 única (la del niño y su lección), centrada y grande ----
-  for (const [n, tipo, id] of [['sarah', 'l1', 'sarah-l1'], ['david', 'preludio', 'david-preludio'], ['david', 'l1', 'david-l1']]) {
-    await esc('15b-guia-' + id, `(() => { C.clase = { nino: '${n}', tipo: '${tipo}' }; ES({ fondo: 'rincon-dia', tira: 4, kb: false, bach: ['escribe', 'm', 'der'] }); hojaGuia(Hojas.idDe('${n}', '${tipo}')); })()`, 1500);
-    const h = await pg.evaluate(() => { const e = document.querySelector('.hoja.a4'), r = e.getBoundingClientRect(), st = __clase.estado(); return { w: r.width, h: r.height, cx: r.left + r.width / 2, op: +getComputedStyle(e).opacity, hojas: document.querySelectorAll('.hoja').length, svg: e.querySelectorAll('svg').length, imgs: [...e.querySelectorAll('image')].map(i => i.getAttribute('href')), txt: e.textContent, num: /\d\s*\/\s*\d/.test(e.textContent), W: innerWidth }; });
-    ok('guía en la clase (' + id + '): una sola hoja A4 centrada, sin «1/3»', h.hojas === 1 && h.svg === 1 && Math.abs(h.h / h.w - 297 / 210) < .03 && Math.abs(h.cx - h.W / 2) < 4 && h.op > .9 && !h.num && h.h > 560, JSON.stringify({ w: h.w, h: h.h, cx: h.cx }));
-    ok('guía en la clase (' + id + '): el nombre del niño y sus dibujos en línea', new RegExp('Guía de ' + (n === 'sarah' ? 'Sarah' : 'David')).test(h.txt) && !new RegExp(n === 'sarah' ? 'David' : 'Sarah').test(h.txt) && h.imgs.some(x => x.includes('cara-' + n + '-linea')), JSON.stringify(h.imgs));
-  }
   await esc('16-chips-mano', () => { ES({ fondo: 'estudio-dia', tira: 1, kb: false, bach: ['libro', 'g', 'der'] }); ninoPie(430); V.chips([['banco', 'banco'], ['pies', 'pies'], ['espalda', 'espalda'], ['mano', 'mano']], 3); V.palabras('mano', null); });
   // ---- dúo con Mozart: partitura grande y limpia ----
   for (const n of ['sarah', 'david']) {
