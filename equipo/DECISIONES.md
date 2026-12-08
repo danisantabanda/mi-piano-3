@@ -54,3 +54,11 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - Lección 1: se queda en 15 minutos (Daniel). Estrellita completa; el niño que va bien suma 13:30, con 1:30 de margen.
 - Cinta «dónde vamos»: línea de tinta que escribe la pluma de Bach, 7 sellos, sin números, avanza solo al terminar un momento (decisión del Cerebro).
 - Pantalla de partitura: partitura grande y solo el niño de la clase (Sarah o David), sin Bach ni Mozart de fondo (apuntes de Daniel).
+
+## 7/8-dic-2026 · Diseño: aprobaciones de Daniel (galería)
+- c1d-15: logo final «Así, perfecto». c1d-16: las 133 frases de Bach, «Bien, así queda».
+- c1d-17: voz de Mozart = Charlee (voice_id Z4xMMei7qJ1IRLfYRLmE). c1d-18: voz de Tic = Winki (voice_id XgzC6sja29Hfrswp9tbu), no la recomendada Bobby.
+- c1d-00: Daniel quiere elegir también la voz de Beethoven (pendiente: proponer candidatas).
+- Aprobados: portada final por capas (img/portada-final.webp y portada/), las 25 hojas de personaje, la escena del libro en 5 planos.
+- Regla: las bolitas de los dedos van en AZUL; el arcoíris es solo para las notas.
+- Tic: sin piernas (flota con cohetes); su péndulo lo dibuja el código para oscilar exacto al tempo.
