@@ -78,3 +78,6 @@ Tic: 1-giro de 2026-12-08-Hoja-de-giro-de-Tic-b4ae4d7b (6 de 8, perfil espejado,
 
 ## Escena del libro (8-dic)
 libro/1-estudio 2026-12-08-Escena-de-cine-plano-general-3b6f86c3; 2-primer-plano …-primer-plano-3d28b7f0; 3-friedemann …-recuerdo-del-e2da65f1; 4-pluma …-primerisimo-plano-3e13e1a6 (la 1.ª versión, 6e2f29d1, dibujó una estrella en la página: descartada); 5-cuaderno-nuevo …-de-vuelta-122ba2b2.
+
+## Portada nueva (8-dic)
+img/portada-final.webp = 2026-12-08-Portada-de-app-panoramica-16-9-3b134852 (salón HD + personajes finales). Logo y «Toca la nota DO» por código.
