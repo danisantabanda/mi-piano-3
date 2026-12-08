@@ -2,16 +2,11 @@
  "id": "bach",
  "ancho": 464,
  "alto": 1000,
- "altoVisible": 998,
- "anchoVisible": 462,
+ "altoVisible": 1000,
+ "anchoVisible": 464,
  "pie": [
   232,
-  999
- ],
- "cara": [
-  232,
-  146,
-  299
+  1000
  ],
  "cuadros": [
   {
@@ -44,5 +39,10 @@
    "boca": "cerrada",
    "ojos": "cerrados"
   }
+ ],
+ "cara": [
+  232,
+  146,
+  299
  ]
 }

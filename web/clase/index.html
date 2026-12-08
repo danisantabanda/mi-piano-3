@@ -24,6 +24,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1a1008;font-family:
 #palabras span{padding:0 12px;border-radius:10px;transition:background .2s,color .2s}
 #palabras span.on{background:var(--oro2);color:#fff;text-shadow:0 1px 2px rgba(90,50,0,.6)}
 #palabras.sm{font-size:36px}
+#palabras.duo{top:466px}
 #tira{z-index:41;position:absolute;left:50%;top:14px;transform:translateX(-50%);display:flex;gap:14px;padding:8px 22px;border-radius:30px;background:rgba(243,230,196,.82);border:2px solid var(--oro);transition:opacity .6s}
 #tira i{display:block;width:16px;height:16px;border-radius:50%;border:2px solid var(--tinta);background:transparent;transition:all .5s}
 #tira i.hecho{background:var(--sello);border-color:#6a1010}
@@ -65,7 +66,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1a1008;font-family:
 .ng.neg{display:block}
 .bl.mal,.ng.mal{background:linear-gradient(#e3dcec,#b8aac8)}
 @keyframes piz{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
-.kdedo{position:absolute;bottom:12px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:#fbf1d8;border:3px solid var(--oro);text-align:center;font:700 19px/24px Andika,sans-serif;z-index:3;color:var(--tinta)}
+.kdedo{position:absolute;bottom:12px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:#1d3a8a;border:3px solid #fff;text-align:center;font:700 19px/24px Andika,sans-serif;z-index:3;color:#fff}
 .pant{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .8s ease}
 .pant.on{opacity:1;pointer-events:auto}
 #p-logo{background:radial-gradient(ellipse at center,#f6ebcc,#e2c88e 70%,#c9a460);display:flex;align-items:center;justify-content:center;z-index:50}
@@ -169,6 +170,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1a1008;font-family:
 #ruta .lin{position:absolute;left:0;right:0;top:13px;height:2px;border-radius:2px;background:rgba(201,151,26,.4);box-shadow:0 0 6px rgba(232,185,60,.25)}
 #ruta .hec{position:absolute;left:0;top:12px;height:4px;border-radius:3px;width:0;background:linear-gradient(90deg,rgba(232,185,60,.25),#e8b93c);box-shadow:0 0 8px rgba(232,185,60,.7);transition:width 1.4s ease}
 #ruta .mojones i{position:absolute;top:10px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:rgba(243,230,196,.9);border:1.5px solid var(--oro)}
+#ruta .mojones i.ok{background:radial-gradient(circle at 35% 30%,#d94a4a,#8a1414);border-color:#6a0f0f;box-shadow:0 0 5px rgba(160,30,30,.6)}
 #ruta .tic{position:absolute;top:-1px;width:40px;height:30px;margin-left:-20px;left:0;background:center/contain no-repeat;transition:left 1.4s ease;filter:drop-shadow(0 2px 3px rgba(40,20,0,.55))}
 #ruta.sin .hec,#ruta.sin .tic{transition:none}
 .chip img.manoic{width:78px;height:78px;object-fit:cover;border-radius:12px}
@@ -1557,9 +1559,9 @@ const Entrada = (function () {
 })(typeof window !== 'undefined' ? window : this);
 </script>
 <script src="musica.js"></script>
-<script>window.VOZ = {"txt":{"b-gen-001":"¿Quién viene hoy a clase?","b-gen-002":"David, toca una tecla de este lado. Sarah, de este otro.","b-gen-003":"Toca otra vez para empezar.","b-gen-004":"Hoy ya hiciste tu lección. ¿Quién viene ahora?","b-gen-005":"Hoy ya escribimos tu página. En la próxima lección seguimos.","b-gen-006":"¿Tocamos otra vez con Mozart? Toca la tecla más aguda.","b-gen-007":"Hoy también te espera papá.","b-gen-008":"Estoy preparando tu cuaderno. Muy pronto empezamos.","b-gen-009":"Aquí íbamos. Sigamos.","b-gen-010":"Hoy descansamos. ¿Escuchamos música juntos?","b-gen-011":"Primero, la espalda alta y la mano redonda.","b-gen-011b":"Uy, ya no oigo tu piano. Llama a papá o a mamá.","b-gen-012":"Ya te oigo otra vez. Sigamos desde aquí.","b-gen-013":"Hoy necesito oír tu piano. Llama a papá o a mamá.","b-gen-014-s":"¿Sigues ahí? Cuando estés lista, toca la tecla más aguda.","b-gen-014-d":"¿Sigues ahí? Cuando estés listo, toca la tecla más aguda.","b-gen-015":"Te espero aquí. Toca la tecla más aguda y seguimos.","b-gen-016":"Manos en las rodillas.","b-gen-017":"Ahora sí. Un sonido bonito.","b-gen-018":"Vamos a mover el cuerpo un momento.","b-gen-019":"Qué bonito juegas. Ahora escucha conmigo.","b-gen-020":"Al final de la clase, el piano es todo tuyo.","b-gen-021":"Si me oyes, toca la tecla más aguda del piano.","b-gen-022":"Te oigo. Así empezamos cada día.","b-gen-023-s":"Adiós, Sarah. Toca la tecla más aguda para cerrar tu cuaderno.","b-gen-023-d":"Adiós, David. Toca la tecla más aguda para cerrar tu cuaderno.","b-gen-024":"Mira cómo lo hago yo.","b-gen-025":"Ahora lo tocamos juntos.","b-gen-026":"Hasta mañana.","b-gen-027":"Los dos cuadernos ya duermen. Hasta mañana.","b-gen-028":"¿Y ahora, quién sigue?","b-gen-029":"¿Terminaste? Toca cualquier tecla.","b-gen-030":"¿La oímos?","b-gen-031":"¿Seguimos?","b-gen-033":"Toca la nota DO para empezar.","b-gen-034":"Ese no. DO vive junto a las dos teclas negras.","b-gen-035-s":"¡Buenos días, Sarah!","b-gen-035-d":"¡Buenos días, David!","b-gen-036":"La próxima lección te espera mañana.","b-gen-037":"¡Bravo! Lo lograste.","b-gen-038":"Hoy volvemos a esta lección, con algo nuevo.","b-gen-p01":"Siéntate en la mitad del banco, frente al DO del medio.","b-gen-p02":"Los pies, quietos en el suelo.","b-gen-p02b":"Los pies, quietos en tu cajón.","b-gen-p03":"La espalda, alta como una vela.","b-gen-p04":"La mano, redonda, como si guardara una burbuja.","b-gen-p05":"Respira conmigo.","b-gen-p06-s":"Cuando estés lista, toca la tecla más aguda.","b-gen-p06-d":"Cuando estés listo, toca la tecla más aguda.","b-c1-001":"Hola, Sarah. Soy Johann Sebastian Bach, y voy a ser tu maestro.","b-c1-002":"En 1720 empecé un cuaderno para mi hijo Friedemann. Hoy empiezo el tuyo, Sarah.","b-c1-003":"Antes de enseñarte, quiero oírte.","b-c1-004":"Busca el DO del medio y tócalo cuatro veces con Tic.","b-c1-005":"No importa. Eso lo aprendemos hoy.","b-c1-006":"Ahora toca todos los DO que encuentres, de abajo hacia arriba.","b-c1-007":"Escucha y repite lo que yo toco.","b-c1-008":"Gracias. Ya sé por dónde empezar.","b-c1-009":"Toda la música tiene un corazón que late. Se llama pulso.","b-c1-010":"Este es Tic. Él cuida el pulso.","b-c1-011":"Palmas en las rodillas, con Tic.","b-c1-012":"Ahora más despacio.","b-c1-013":"Ahora más rápido.","b-c1-014":"Cada latido es un tan. Canta conmigo.","b-c1-015":"Mira y escucha.","b-c1-016":"Tu turno. Toca DO cuando brille.","b-c1-017":"Ahora a tu ritmo. Cuatro tan, parejitos.","b-c1-018":"Ahora con Tic. Él cuenta, y tú entras.","b-c1-019":"Eso que tocaste se escribe así. Se llama negra, y dice tan.","b-c1-020":"Toma tu lápiz y la hoja de la mano.","b-c1-021":"En el cuaderno de Friedemann numeré los dedos. El pulgar es el uno; el meñique, el cinco.","b-c1-022":"Cuando termines, toca cualquier tecla.","b-c1-024":"¿Ya? Qué rápido. Si terminaste, toca otra vez.","b-c1-031":"Fuerte, sí; que no grite. Otra vez.","b-c1-032":"Ahora con el pulgar, el dedo uno.","b-c1-033":"Más suave todavía. Otra vez.","b-c1-034":"Tic va a ir más despacito.","b-c1-035":"Tic va a ir un poquito más rápido.","b-c1-037":"Hoy viene un amigo: Wolfgang Amadeus Mozart.","b-c1-038":"Escuchemos su canción.","b-c1-039":"Cantemos el comienzo con la, la, la.","b-c1-040":"Tú terminas la frase: MI, MI, RE, RE, DO.","b-c1-041":"Te toca: MI, MI, RE, RE, DO.","b-c1-042-s":"Hoy aprendiste el pulso, DO, RE y MI, Sarah.","b-c1-042-d":"Hoy aprendiste MI y la negra, que dice tan, David.","b-c1-043":"¿Notaste que tu último DO dura más?","b-c1-044":"Marca en tu hoja la casilla de hoy.","b-c1-045":"Ahora escribe los números en tu mano dibujada.","b-c1-050":"Hola, David. Soy Johann Sebastian Bach, y voy a ser tu maestro.","b-c1-051":"Hace mucho empecé un cuaderno para mi hijo Friedemann. Hoy empiezo el tuyo, David.","b-c1-052":"Ahora las manos duermen en las rodillas.","b-c1-053":"Ahora las palmas van al piano. Cualquier tecla, con Tic.","b-c1-054":"Mira las teclas negras. Algunas van de dos en dos, como Sarah y David.","b-c1-055":"Toca dos negras juntas.","b-c1-056":"Al lado de las dos negras, abajo, vive DO.","b-c1-057":"Toca el DO del medio. Mira cómo brilla.","b-c1-058":"Ahora un DO abajo, donde suena como un oso.","b-c1-059":"Ahora un DO arriba, donde suena como un pajarito.","b-c1-060":"Ese DO de abajo sonó redondo.","b-c1-061":"Tu sonido suave quedó muy bonito.","b-c1-062":"Tus cuatro tan quedaron parejitos, con Tic.","b-c1-063":"Tus palmas y Tic iban juntos.","b-c1-064":"Los brazos se mecen, despacio, con Tic.","b-c1-065":"Ahora busca un DO tú solo.","b-c1-066":"Ya sabes dónde vive DO.","b-c1-067":"Toma tu hoja y tus estrellas.","b-c1-068":"Pega una estrella en cada DO, junto a las dos negras.","b-c1-069":"Escucha esta canción y canta conmigo: la, la, la.","b-c1-070":"Cuatro tan en DO, a tu ritmo.","b-c1-071":"Ahora en el DO de abajo.","b-c1-073":"Mozart toca, y tú terminas: RE, RE, DO.","b-c1-074":"Ahora tu RE, RE, DO.","b-c1-075":"Otra vez: RE, RE, DO, más suave todavía.","b-c1-076":"Hoy aprendiste dónde vive DO, y a su vecina RE.","b-c1-077":"En la próxima lección: MI, y una nota que se dice tan.","b-c1-078":"Pinta la estrellita de hoy en tu hoja.","b-c1-079":"DO tiene dos vecinas: RE y MI.","b-c1-080":"Pulgar en DO, dedo dos en RE, dedo tres en MI.","b-c1-081":"Toca DO, RE y MI con tus dedos uno, dos y tres.","b-c1-082":"Ahora RE, con el dedo dos.","b-c1-083":"Ahora MI, con el dedo tres, suave.","b-c1-084":"Ahora DO, RE, MI, RE. A tu ritmo.","b-c1-085":"Esto es un pedacito de Mozart: MI, MI, RE, RE.","b-c1-086":"Ahora MI, MI, RE, RE, arriba, fuerte y bonito.","b-c1-087":"En la próxima lección: la nota larga.","b-c1-088":"Entre las dos negras vive RE, la vecina de DO.","b-c1-089":"Ahora RE, entre las dos negras.","b-c1-090":"Ahora DO, RE, DO, RE, uno por uno.","b-c1-091":"Ahora DO, RE, DO, RE, muy suave.","b-c1-092":"Ahora solo el último DO, largo y suave.","b-c1-093":"Ahora a tu ritmo: sube y baja.","b-c1-094":"¿Te acuerdas de RE, entre las dos negras? Hoy conocerás a MI.","b-c1-095":"Ahora el DO del medio, tú solo.","b-c1-096":"Ahora RE, tú solo."},"dur":{"b-c1-001":5.29,"b-c1-002":7.45,"b-c1-003":2.89,"b-c1-004":4.81,"b-c1-005":2.97,"b-c1-006":4.49,"b-c1-007":3.69,"b-c1-008":3.29,"b-c1-009":4.81,"b-c1-010":3.21,"b-c1-011":3.37,"b-c1-012":2.33,"b-c1-013":1.77,"b-c1-014":3.53,"b-c1-015":1.93,"b-c1-016":3.29,"b-c1-017":3.77,"b-c1-018":4.41,"b-c1-019":5.13,"b-c1-020":3.61,"b-c1-021":6.57,"b-c1-022":3.05,"b-c1-024":4.49,"b-c1-031":3.37,"b-c1-032":3.69,"b-c1-033":2.81,"b-c1-034":2.33,"b-c1-035":2.57,"b-c1-037":3.85,"b-c1-038":1.93,"b-c1-039":2.97,"b-c1-040":3.85,"b-c1-041":4.01,"b-c1-042-d":4.25,"b-c1-042-s":4.17,"b-c1-043":2.97,"b-c1-044":3.45,"b-c1-045":3.93,"b-c1-050":5.53,"b-c1-051":5.93,"b-c1-052":2.97,"b-c1-053":5.05,"b-c1-054":5.37,"b-c1-055":2.89,"b-c1-056":3.93,"b-c1-057":4.09,"b-c1-058":3.93,"b-c1-059":3.77,"b-c1-060":2.89,"b-c1-061":3.05,"b-c1-062":3.85,"b-c1-063":2.65,"b-c1-064":4.09,"b-c1-065":2.65,"b-c1-066":2.09,"b-c1-067":2.57,"b-c1-068":4.57,"b-c1-069":4.49,"b-c1-070":3.05,"b-c1-071":2.25,"b-c1-073":4.17,"b-c1-074":2.97,"b-c1-075":4.65,"b-c1-076":4.09,"b-c1-077":4.97,"b-c1-078":3.45,"b-c1-079":3.53,"b-c1-080":5.61,"b-c1-081":5.37,"b-c1-082":3.29,"b-c1-083":3.53,"b-c1-084":3.93,"b-c1-085":5.05,"b-c1-086":4.81,"b-c1-087":3.61,"b-c1-088":4.09,"b-c1-089":3.37,"b-c1-090":4.25,"b-c1-091":4.17,"b-c1-092":3.77,"b-c1-093":3.13,"b-c1-094":4.57,"b-c1-095":3.37,"b-c1-096":2.97,"b-gen-001":1.93,"b-gen-002":4.97,"b-gen-003":1.93,"b-gen-004":3.45,"b-gen-005":4.17,"b-gen-006":4.01,"b-gen-007":2.57,"b-gen-008":3.69,"b-gen-009":2.41,"b-gen-010":3.53,"b-gen-011":4.09,"b-gen-011b":4.33,"b-gen-012":3.37,"b-gen-013":4.25,"b-gen-014-d":4.41,"b-gen-014-s":4.57,"b-gen-015":3.85,"b-gen-016":1.93,"b-gen-017":3.21,"b-gen-018":2.49,"b-gen-019":3.77,"b-gen-020":3.69,"b-gen-021":4.33,"b-gen-022":3.61,"b-gen-023-d":4.41,"b-gen-023-s":4.49,"b-gen-024":1.85,"b-gen-025":2.17,"b-gen-026":1.45,"b-gen-027":3.53,"b-gen-028":2.17,"b-gen-029":2.73,"b-gen-030":1.21,"b-gen-031":1.21,"b-gen-033":2.17,"b-gen-034":3.77,"b-gen-035-d":2.01,"b-gen-035-s":1.93,"b-gen-036":2.97,"b-gen-037":2.49,"b-gen-038":3.21,"b-gen-p01":3.85,"b-gen-p02":2.81,"b-gen-p02b":2.73,"b-gen-p03":3.37,"b-gen-p04":4.41,"b-gen-p05":1.69,"b-gen-p06-d":3.53,"b-gen-p06-s":3.45}};
-window.SFX_LISTA = ["arpa-cierre","arpa-seccion","pagina","pluma","sello-pagina","sello"];
-window.PERSONAJES = {"bach":{"id":"bach","ancho":464,"alto":1000,"altoVisible":998,"anchoVisible":462,"pie":[232,999],"cara":[232,146,299],"cuadros":[{"archivo":"de-pie-cerrada.webp","pose":"de-pie","boca":"cerrada","ojos":"abiertos"},{"archivo":"de-pie-abierta.webp","pose":"de-pie","boca":"abierta","ojos":"abiertos"},{"archivo":"de-pie-media-o.webp","pose":"de-pie","boca":"media","ojos":"abiertos"},{"archivo":"de-pie-media-e.webp","pose":"de-pie","boca":"media","ojos":"abiertos"},{"archivo":"de-pie-cerrada-ojoscerrados.webp","pose":"de-pie","boca":"cerrada","ojos":"cerrados"}]},"mozart":{"id":"mozart","ancho":461,"alto":1000,"altoVisible":998,"anchoVisible":459,"pie":[230,999],"cara":[230,146,299],"cuadros":[{"archivo":"de-pie-cerrada.webp","pose":"de-pie","boca":"cerrada","ojos":"abiertos"},{"archivo":"de-pie-abierta.webp","pose":"de-pie","boca":"abierta","ojos":"abiertos"},{"archivo":"de-pie-media-o.webp","pose":"de-pie","boca":"media","ojos":"abiertos"},{"archivo":"de-pie-media-e.webp","pose":"de-pie","boca":"media","ojos":"abiertos"},{"archivo":"de-pie-cerrada-ojoscerrados.webp","pose":"de-pie","boca":"cerrada","ojos":"cerrados"}]},"tic":{"id":"tic","ancho":760,"alto":484,"altoVisible":483,"anchoVisible":669,"pie":[380,484],"cara":[380,214,299],"cuadros":[{"archivo":"posado.webp","pose":"posado","boca":"cerrada","ojos":"abiertos"},{"archivo":"vuela.webp","pose":"vuela","boca":"cerrada","ojos":"abiertos"},{"archivo":"duerme.webp","pose":"duerme","boca":"cerrada","ojos":"cerrados"},{"archivo":"posado-ojoscerrados.webp","pose":"posado","boca":"cerrada","ojos":"cerrados"}]},"sarah":{"id":"sarah","ancho":419,"alto":1000,"altoVisible":998,"anchoVisible":417,"pie":[210,999],"cuadros":[{"archivo":"de-pie-cerrada.webp","pose":"de-pie","boca":"cerrada","ojos":"abiertos"},{"archivo":"de-pie-abierta.webp","pose":"de-pie","boca":"abierta","ojos":"abiertos"},{"archivo":"de-pie-media-o.webp","pose":"de-pie","boca":"media","ojos":"abiertos"},{"archivo":"de-pie-media-e.webp","pose":"de-pie","boca":"media","ojos":"abiertos"},{"archivo":"de-pie-cerrada-ojoscerrados.webp","pose":"de-pie","boca":"cerrada","ojos":"cerrados"}]},"david":{"id":"david","ancho":464,"alto":1000,"altoVisible":998,"anchoVisible":462,"pie":[232,999],"cuadros":[{"archivo":"de-pie-cerrada.webp","pose":"de-pie","boca":"cerrada","ojos":"abiertos"},{"archivo":"de-pie-abierta.webp","pose":"de-pie","boca":"abierta","ojos":"abiertos"},{"archivo":"de-pie-media-o.webp","pose":"de-pie","boca":"media","ojos":"abiertos"},{"archivo":"de-pie-media-e.webp","pose":"de-pie","boca":"media","ojos":"abiertos"},{"archivo":"de-pie-cerrada-ojoscerrados.webp","pose":"de-pie","boca":"cerrada","ojos":"cerrados"}]}};
+<script>window.VOZ = {"txt":{"b-gen-001":"¿Quién viene hoy a clase?","b-gen-002":"David, toca una tecla de este lado. Sarah, de este otro.","b-gen-003":"Toca otra vez para empezar.","b-gen-004":"Hoy ya hiciste tu lección. ¿Quién viene ahora?","b-gen-005":"Hoy ya escribimos tu página. En la próxima lección seguimos.","b-gen-006":"¿Tocamos otra vez con Mozart? Toca la tecla más aguda.","b-gen-007":"Hoy también te espera papá.","b-gen-008":"Estoy preparando tu cuaderno. Muy pronto empezamos.","b-gen-009":"Aquí íbamos. Sigamos.","b-gen-010":"Hoy descansamos. ¿Escuchamos música juntos?","b-gen-011":"Primero, la espalda alta y la mano redonda.","b-gen-011b":"Uy, ya no oigo tu piano. Llama a papá o a mamá.","b-gen-012":"Ya te oigo otra vez. Sigamos desde aquí.","b-gen-013":"Hoy necesito oír tu piano. Llama a papá o a mamá.","b-gen-014-s":"¿Sigues ahí? Cuando estés lista, toca la tecla más aguda.","b-gen-014-d":"¿Sigues ahí? Cuando estés listo, toca la tecla más aguda.","b-gen-015":"Te espero aquí. Toca la tecla más aguda y seguimos.","b-gen-016":"Manos en las rodillas.","b-gen-017":"Ahora sí. Un sonido bonito.","b-gen-018":"Vamos a mover el cuerpo un momento.","b-gen-019":"Qué bonito juegas. Ahora escucha conmigo.","b-gen-020":"Al final de la clase, el piano es todo tuyo.","b-gen-021":"Si me oyes, toca la tecla más aguda del piano.","b-gen-022":"Te oigo. Así empezamos cada día.","b-gen-023-s":"Adiós, Sarah. Toca la tecla más aguda para cerrar tu cuaderno.","b-gen-023-d":"Adiós, David. Toca la tecla más aguda para cerrar tu cuaderno.","b-gen-024":"Mira cómo lo hago yo.","b-gen-025":"Ahora lo tocamos juntos.","b-gen-026":"Hasta mañana.","b-gen-027":"Los dos cuadernos ya duermen. Hasta mañana.","b-gen-028":"¿Y ahora, quién sigue?","b-gen-029":"¿Terminaste? Toca cualquier tecla.","b-gen-030":"¿La oímos?","b-gen-031":"¿Seguimos?","b-gen-033":"Toca la nota DO para empezar.","b-gen-034":"Ese no. DO vive junto a las dos teclas negras.","b-gen-035-s":"¡Buenos días, Sarah!","b-gen-035-d":"¡Buenos días, David!","b-gen-036":"La próxima lección te espera mañana.","b-gen-037":"¡Bravo! Lo lograste.","b-gen-038":"Hoy volvemos a esta lección, con algo nuevo.","b-gen-p01":"Siéntate en la mitad del banco, frente al DO del medio.","b-gen-p02":"Los pies, quietos en el suelo.","b-gen-p02b":"Los pies, quietos en tu cajón.","b-gen-p03":"La espalda, alta como una vela.","b-gen-p04":"La mano, redonda, como si guardara una burbuja.","b-gen-p05":"Respira conmigo.","b-gen-p06-s":"Cuando estés lista, toca la tecla más aguda.","b-gen-p06-d":"Cuando estés listo, toca la tecla más aguda.","b-c1-001":"Hola, Sarah. Soy Johann Sebastian Bach, y voy a ser tu maestro.","b-c1-002":"En 1720 empecé un cuaderno para mi hijo Friedemann. Hoy empiezo el tuyo, Sarah.","b-c1-003":"Antes de enseñarte, quiero oírte.","b-c1-004":"Busca el DO del medio y tócalo cuatro veces con Tic.","b-c1-005":"No importa. Eso lo aprendemos hoy.","b-c1-006":"Ahora toca todos los DO que encuentres, de abajo hacia arriba.","b-c1-007":"Escucha y repite lo que yo toco.","b-c1-008":"Gracias. Ya sé por dónde empezar.","b-c1-009":"Toda la música tiene un corazón que late. Se llama pulso.","b-c1-010":"Este es Tic. Él cuida el pulso.","b-c1-011":"Palmas en las rodillas, con Tic.","b-c1-012":"Ahora más despacio.","b-c1-013":"Ahora más rápido.","b-c1-014":"Cada latido es un tan. Canta conmigo.","b-c1-015":"Mira y escucha.","b-c1-016":"Tu turno. Toca DO cuando brille.","b-c1-017":"Ahora a tu ritmo. Cuatro tan, parejitos.","b-c1-018":"Ahora con Tic. Él cuenta, y tú entras.","b-c1-019":"Eso que tocaste se escribe así. Se llama negra, y dice tan.","b-c1-020":"Toma tu lápiz y la hoja de la mano.","b-c1-021":"En el cuaderno de Friedemann numeré los dedos. El pulgar es el uno; el meñique, el cinco.","b-c1-022":"Cuando termines, toca cualquier tecla.","b-c1-024":"¿Ya? Qué rápido. Si terminaste, toca otra vez.","b-c1-031":"Fuerte, sí; que no grite. Otra vez.","b-c1-032":"Ahora con el pulgar, el dedo uno.","b-c1-033":"Más suave todavía. Otra vez.","b-c1-034":"Tic va a ir más despacito.","b-c1-035":"Tic va a ir un poquito más rápido.","b-c1-037":"Hoy viene un amigo: Wolfgang Amadeus Mozart.","b-c1-038":"Escuchemos su canción.","b-c1-039":"Cantemos el comienzo con la, la, la.","b-c1-040":"Tus notas brillan en dorado: MI, MI, RE, RE, DO.","b-c1-041":"Te toca: MI, MI, RE, RE, DO.","b-c1-042-s":"Hoy aprendiste el pulso, DO, RE y MI, Sarah.","b-c1-042-d":"Hoy aprendiste MI y la negra, que dice tan, David.","b-c1-043":"¿Notaste que tu último DO dura más?","b-c1-044":"Marca en tu hoja la casilla de hoy.","b-c1-045":"Ahora escribe los números en tu mano dibujada.","b-c1-050":"Hola, David. Soy Johann Sebastian Bach, y voy a ser tu maestro.","b-c1-051":"Hace mucho empecé un cuaderno para mi hijo Friedemann. Hoy empiezo el tuyo, David.","b-c1-052":"Ahora las manos duermen en las rodillas.","b-c1-053":"Ahora las palmas van al piano. Cualquier tecla, con Tic.","b-c1-054":"Mira las teclas negras. Algunas van de dos en dos, como Sarah y David.","b-c1-055":"Toca dos negras juntas.","b-c1-056":"Al lado de las dos negras, abajo, vive DO.","b-c1-057":"Toca el DO del medio. Mira cómo brilla.","b-c1-058":"Ahora un DO abajo, donde suena como un oso.","b-c1-059":"Ahora un DO arriba, donde suena como un pajarito.","b-c1-060":"Ese DO de abajo sonó redondo.","b-c1-061":"Tu sonido suave quedó muy bonito.","b-c1-062":"Tus cuatro tan quedaron parejitos, con Tic.","b-c1-063":"Tus palmas y Tic iban juntos.","b-c1-064":"Los brazos se mecen, despacio, con Tic.","b-c1-065":"Ahora busca un DO tú solo.","b-c1-066":"Ya sabes dónde vive DO.","b-c1-067":"Toma tu lápiz y tus estrellas. Son dos hojitas.","b-c1-068":"Primera hojita, tu teclado. Pega una estrella en cada DO, junto a las dos negras.","b-c1-069":"Escucha esta canción y canta conmigo: la, la, la.","b-c1-070":"Cuatro tan en DO, a tu ritmo.","b-c1-071":"Ahora en el DO de abajo.","b-c1-073":"Mozart toca, y tú terminas: RE, RE, DO.","b-c1-074":"Ahora tu RE, RE, DO.","b-c1-075":"Otra vez: RE, RE, DO, más suave todavía.","b-c1-076":"Hoy aprendiste dónde vive DO, y a su vecina RE.","b-c1-077":"En la próxima lección: MI, y una nota que se dice tan.","b-c1-078":"Pinta la estrellita de hoy en tu hoja.","b-c1-079":"DO tiene dos vecinas: RE y MI.","b-c1-080":"Pulgar en DO, dedo dos en RE, dedo tres en MI.","b-c1-081":"Toca DO, RE y MI con tus dedos uno, dos y tres.","b-c1-082":"Ahora RE, con el dedo dos.","b-c1-083":"Ahora MI, con el dedo tres, suave.","b-c1-084":"Ahora DO, RE, MI, RE. A tu ritmo.","b-c1-085":"Esto es un pedacito de Mozart: MI, MI, RE, RE.","b-c1-086":"Ahora MI, MI, RE, RE, arriba, fuerte y bonito.","b-c1-087":"En la próxima lección: la nota larga.","b-c1-088":"Entre las dos negras vive RE, la vecina de DO.","b-c1-089":"Ahora RE, entre las dos negras.","b-c1-090":"Ahora DO, RE, DO, RE, uno por uno.","b-c1-091":"Ahora DO, RE, DO, RE, muy suave.","b-c1-092":"Ahora solo el último DO, largo y suave.","b-c1-093":"Ahora a tu ritmo: sube y baja.","b-c1-094":"¿Te acuerdas de RE, entre las dos negras? Hoy conocerás a MI.","b-c1-095":"Ahora el DO del medio, tú solo.","b-c1-096":"Ahora RE, tú solo.","b-gen-039":"Ahora tú.","b-c1-097":"Esta es Estrellita, completa. Tú tienes tres entradas.","b-c1-098":"Primera entrada: la música te espera.","b-c1-099":"Segunda: yo te sigo.","b-c1-100-s":"Tercera: con Tic.","b-c1-100-d":"Tercera: otra vez a tu ritmo.","b-c1-101":"Tocaste Estrellita completa, con Mozart.","b-c1-102":"Te toca: MI, MI, RE, RE.","b-c1-103":"Toma tu lápiz. Son tres hojitas.","b-c1-104-s":"Primera hojita, tu mano: escribe del uno al cinco en cada dedo.","b-c1-104-d":"Primera hojita, tu mano: colorea el uno, el dos y el tres.","b-c1-105-s":"Segunda hojita, tu teclado. Dibuja una estrella en cada DO. Escribe DO, RE y MI, con sus dedos uno, dos y tres.","b-c1-105-d":"Segunda hojita, tu teclado. Pega una estrella en cada DO. Colorea DO, RE y MI del color de su dedo.","b-c1-106-s":"Tercera hojita, tus figuras. Une la negra con su tan. Dibuja cuatro negras, una bajo cada círculo.","b-c1-106-d":"Tercera hojita, tus figuras. Colorea las cuatro negras. Pega un círculo en cada una.","b-c1-107":"Segunda hojita, tu mano. Colorea el pulgar, el dedo uno."},"dur":{"b-c1-001":5.29,"b-c1-002":7.45,"b-c1-003":2.89,"b-c1-004":4.81,"b-c1-005":2.97,"b-c1-006":4.49,"b-c1-007":3.69,"b-c1-008":3.29,"b-c1-009":4.81,"b-c1-010":3.21,"b-c1-011":3.37,"b-c1-012":2.33,"b-c1-013":1.77,"b-c1-014":3.53,"b-c1-015":1.93,"b-c1-016":3.29,"b-c1-017":3.77,"b-c1-018":4.41,"b-c1-019":5.13,"b-c1-020":3.61,"b-c1-021":6.57,"b-c1-022":3.05,"b-c1-024":4.49,"b-c1-031":3.37,"b-c1-032":3.69,"b-c1-033":2.81,"b-c1-034":2.33,"b-c1-035":2.57,"b-c1-037":3.85,"b-c1-038":1.93,"b-c1-039":2.97,"b-c1-040":3.85,"b-c1-041":4.01,"b-c1-042-d":4.25,"b-c1-042-s":4.17,"b-c1-043":2.97,"b-c1-044":3.45,"b-c1-045":3.93,"b-c1-050":5.53,"b-c1-051":5.93,"b-c1-052":2.97,"b-c1-053":5.05,"b-c1-054":5.37,"b-c1-055":2.89,"b-c1-056":3.93,"b-c1-057":4.09,"b-c1-058":3.93,"b-c1-059":3.77,"b-c1-060":2.89,"b-c1-061":3.05,"b-c1-062":3.85,"b-c1-063":2.65,"b-c1-064":4.09,"b-c1-065":2.65,"b-c1-066":2.09,"b-c1-067":2.57,"b-c1-068":4.57,"b-c1-069":4.49,"b-c1-070":3.05,"b-c1-071":2.25,"b-c1-073":4.17,"b-c1-074":2.97,"b-c1-075":4.65,"b-c1-076":4.09,"b-c1-077":4.97,"b-c1-078":3.45,"b-c1-079":3.53,"b-c1-080":5.61,"b-c1-081":5.37,"b-c1-082":3.29,"b-c1-083":3.53,"b-c1-084":3.93,"b-c1-085":5.05,"b-c1-086":4.81,"b-c1-087":3.61,"b-c1-088":4.09,"b-c1-089":3.37,"b-c1-090":4.25,"b-c1-091":4.17,"b-c1-092":3.77,"b-c1-093":3.13,"b-c1-094":4.57,"b-c1-095":3.37,"b-c1-096":2.97,"b-gen-001":1.93,"b-gen-002":4.97,"b-gen-003":1.93,"b-gen-004":3.45,"b-gen-005":4.17,"b-gen-006":4.01,"b-gen-007":2.57,"b-gen-008":3.69,"b-gen-009":2.41,"b-gen-010":3.53,"b-gen-011":4.09,"b-gen-011b":4.33,"b-gen-012":3.37,"b-gen-013":4.25,"b-gen-014-d":4.41,"b-gen-014-s":4.57,"b-gen-015":3.85,"b-gen-016":1.93,"b-gen-017":3.21,"b-gen-018":2.49,"b-gen-019":3.77,"b-gen-020":3.69,"b-gen-021":4.33,"b-gen-022":3.61,"b-gen-023-d":4.41,"b-gen-023-s":4.49,"b-gen-024":1.85,"b-gen-025":2.17,"b-gen-026":1.45,"b-gen-027":3.53,"b-gen-028":2.17,"b-gen-029":2.73,"b-gen-030":1.21,"b-gen-031":1.21,"b-gen-033":2.17,"b-gen-034":3.77,"b-gen-035-d":2.01,"b-gen-035-s":1.93,"b-gen-036":2.97,"b-gen-037":2.49,"b-gen-038":3.21,"b-gen-p01":3.85,"b-gen-p02":2.81,"b-gen-p02b":2.73,"b-gen-p03":3.37,"b-gen-p04":4.41,"b-gen-p05":1.69,"b-gen-p06-d":3.53,"b-gen-p06-s":3.45,"b-c1-097":4.49,"b-c1-098":3.45,"b-c1-099":2.25,"b-c1-100-d":3.61,"b-c1-100-s":2.81,"b-c1-101":3.53,"b-c1-102":3.53,"b-c1-103":3.45,"b-c1-104-d":5.45,"b-c1-104-s":6.09,"b-c1-105-d":9.05,"b-c1-105-s":10.89,"b-c1-106-d":8.89,"b-c1-106-s":10.17,"b-c1-107":5.93,"b-gen-039":2.09,"m-c1-001-d":3.61,"m-c1-001-s":3.45,"m-c1-002":5.05,"m-c1-003":2.73,"m-c1-004":2.81,"m-gen-001":1.29,"m-gen-002":3.77,"t-gen-001":0.89,"t-gen-002":0.97,"t-gen-003":0.97,"t-gen-004":0.81}};
+window.SFX_LISTA = ["arpa-cierre","arpa-seccion","pagina","pluma","sello-pagina","sello","tic-1","tic-2","tic-3","tic-4"];
+window.PERSONAJES = {"bach":{"id":"bach","ancho":464,"alto":1000,"altoVisible":1000,"anchoVisible":464,"pie":[232,1000],"cuadros":[{"archivo":"de-pie-cerrada.webp","pose":"de-pie","boca":"cerrada","ojos":"abiertos"},{"archivo":"de-pie-abierta.webp","pose":"de-pie","boca":"abierta","ojos":"abiertos"},{"archivo":"de-pie-media-o.webp","pose":"de-pie","boca":"media","ojos":"abiertos"},{"archivo":"de-pie-media-e.webp","pose":"de-pie","boca":"media","ojos":"abiertos"},{"archivo":"de-pie-cerrada-ojoscerrados.webp","pose":"de-pie","boca":"cerrada","ojos":"cerrados"}],"cara":[232,146,299]},"mozart":{"id":"mozart","ancho":461,"alto":1000,"altoVisible":1000,"anchoVisible":461,"pie":[230,1000],"cuadros":[{"archivo":"de-pie-cerrada.webp","pose":"de-pie","boca":"cerrada","ojos":"abiertos"},{"archivo":"de-pie-abierta.webp","pose":"de-pie","boca":"abierta","ojos":"abiertos"},{"archivo":"de-pie-media-o.webp","pose":"de-pie","boca":"media","ojos":"abiertos"},{"archivo":"de-pie-media-e.webp","pose":"de-pie","boca":"media","ojos":"abiertos"},{"archivo":"de-pie-cerrada-ojoscerrados.webp","pose":"de-pie","boca":"cerrada","ojos":"cerrados"}],"cara":[230,146,299]},"tic":{"id":"tic","ancho":580,"alto":484,"altoVisible":483,"anchoVisible":580,"pie":[290,484],"cuadros":[{"archivo":"posado.webp","pose":"posado","boca":"cerrada","ojos":"abiertos"},{"archivo":"posado-ojoscerrados.webp","pose":"posado","boca":"cerrada","ojos":"cerrados"},{"archivo":"vuela.webp","pose":"vuela","boca":"cerrada","ojos":"abiertos"},{"archivo":"duerme.webp","pose":"duerme","boca":"cerrada","ojos":"cerrados"}],"cara":[290,170,250]},"sarah":{"id":"sarah","ancho":463,"alto":1000,"altoVisible":1000,"anchoVisible":463,"pie":[231,1000],"cuadros":[{"archivo":"de-pie-cerrada.webp","pose":"de-pie","boca":"cerrada","ojos":"abiertos"},{"archivo":"de-pie-abierta.webp","pose":"de-pie","boca":"abierta","ojos":"abiertos"},{"archivo":"de-pie-media-o.webp","pose":"de-pie","boca":"media","ojos":"abiertos"},{"archivo":"de-pie-media-e.webp","pose":"de-pie","boca":"media","ojos":"abiertos"},{"archivo":"de-pie-cerrada-ojoscerrados.webp","pose":"de-pie","boca":"cerrada","ojos":"cerrados"}]},"david":{"id":"david","ancho":437,"alto":1000,"altoVisible":1000,"anchoVisible":437,"pie":[218,1000],"cuadros":[{"archivo":"de-pie-cerrada.webp","pose":"de-pie","boca":"cerrada","ojos":"abiertos"},{"archivo":"de-pie-abierta.webp","pose":"de-pie","boca":"abierta","ojos":"abiertos"},{"archivo":"de-pie-media-o.webp","pose":"de-pie","boca":"media","ojos":"abiertos"},{"archivo":"de-pie-media-e.webp","pose":"de-pie","boca":"media","ojos":"abiertos"},{"archivo":"de-pie-cerrada-ojoscerrados.webp","pose":"de-pie","boca":"cerrada","ojos":"cerrados"}]}};
 /* ---- guia/hojas.js ---- */
 'use strict';
 // =====================================================================
@@ -1569,7 +1571,7 @@ window.PERSONAJES = {"bach":{"id":"bach","ancho":464,"alto":1000,"altoVisible":9
 //  Hojas.svg(id, { base }) → <svg>…</svg> (base = carpeta de arte/: 'arte/' en la clase, '../arte/' en la guía).
 // =====================================================================
 const Hojas = (() => {
-  const TINTA = '#1d1d1d', GRIS = '#6b6b6b', SELLO = '#8a1414', SER = 'Cormorant Garamond,Georgia,serif', SAN = 'Andika,Arial,sans-serif';
+  const TINTA = '#1b1626', GRIS = '#6b6270', ORO = '#c9971a', SELLO = '#8a1414', SER = 'Cormorant Garamond,Georgia,serif', SAN = 'Andika,Arial,sans-serif';
   const DEDO = ['#1d3a8a', '#1d3a8a', '#1d3a8a', '#1d3a8a', '#1d3a8a']; // las bolitas de los dedos 1-5 (lo único con relleno, junto al sello)
   const NOM = ['DO', 'RE', 'MI', 'FA', 'SOL', 'LA', 'SI'];
   const TX = (x, y, t, o) => { o = o || {}; return '<text x="' + x + '" y="' + y + '" font-family="' + (o.fam || SAN) + '" font-weight="' + (o.w || 700) + '" font-size="' + (o.s || 5) + '" fill="' + (o.c || TINTA) + '" text-anchor="' + (o.a || 'middle') + '"' + (o.i ? ' font-style="italic"' : '') + '>' + t + '</text>'; };
@@ -1581,7 +1583,7 @@ const Hojas = (() => {
     '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="url(#sg-' + id + ')"/><circle cx="' + cx + '" cy="' + cy + '" r="' + (r * .84) + '" fill="none" stroke="#f3d9a0" stroke-width="' + (r * .05) + '" opacity=".6"/>' + TX(cx, cy + r * .24, 'JSB', { s: r * .78, fam: SER, i: 1, c: '#f3d9a0' });
   // negra: cabeza ovalada inclinada + plica a la derecha. (x, y) = centro de la cabeza; s = el espacio entre líneas del pentagrama. Sin relleno (para colorear); traza = punteada
   const negra = (x, y, s, o) => { o = o || {}; const rx = s * .66, ry = s * .5, px = x + rx * .93, g = Math.max(.4, s * .13);
-    return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" transform="rotate(-20 ' + x + ' ' + y + ')" fill="#fff" stroke="' + TINTA + '" stroke-width="' + g.toFixed(2) + '"' + (o.traza ? ' stroke-dasharray="' + (s * .22).toFixed(2) + ' ' + (s * .2).toFixed(2) + '"' : '') + '/>' +
+    return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" transform="rotate(-20 ' + x + ' ' + y + ')" fill="' + (o.traza ? '#d9d5df' : TINTA) + '" stroke="' + TINTA + '" stroke-width="' + g.toFixed(2) + '"' + (o.traza ? ' stroke-dasharray="' + (s * .22).toFixed(2) + ' ' + (s * .2).toFixed(2) + '"' : '') + '/>' +
       '<path d="M' + px.toFixed(2) + ' ' + (y - ry * .25).toFixed(2) + 'V' + (y - (o.tallo || s * 3.4)).toFixed(2) + '" stroke="' + TINTA + '" stroke-width="' + g.toFixed(2) + '" fill="none" stroke-linecap="round"' + (o.traza ? ' stroke-dasharray="' + (s * .22).toFixed(2) + ' ' + (s * .2).toFixed(2) + '"' : '') + '/>'; };
   // pentagrama con clave de sol. y0 = línea de arriba; s = espacio. y(idx): C4 = 0, D4 = 1, E4 = 2… (E4 en la línea de abajo)
   const pauta = (x0, y0, w, s) => {
@@ -1605,7 +1607,7 @@ const Hojas = (() => {
     (o.estrellas || []).forEach(i => { ext += estrella(x0 + i * kw + kw / 2, y0 + h - 15, Math.min(6.5, kw * .38), { punteado: true }); });
     return g + neg + ext;
   };
-  const encab = (x, y, num, titulo, instr) => '<circle cx="' + (x + 4) + '" cy="' + (y - 2) + '" r="4.2" fill="none" stroke="' + TINTA + '" stroke-width=".5"/>' + TX(x + 4, y - .4, num, { s: 5.2 }) +
+  const encab = (x, y, num, titulo, instr) => '<circle cx="' + (x + 4) + '" cy="' + (y - 2) + '" r="4.2" fill="#fffdf7" stroke="' + ORO + '" stroke-width=".8"/>' + TX(x + 4, y - .4, num, { s: 5.2, fam: SER, c: '#1d3a8a' }) +
     TX(x + 11, y, titulo, { s: 7.4, fam: SER, i: 1, a: 'start' }) + TX(x + 11, y + 5.6, instr, { s: 3.6, c: GRIS, w: 400, a: 'start' });
 
   // ---------- la mano en línea (PNG de línea negra con fondo transparente): bolitas de color puestas sobre las puntas medidas con PIL ----------
@@ -1624,7 +1626,7 @@ const Hojas = (() => {
 
   // ---------- partes de cada ejercicio ----------
   const bloqueManos = (op, y) => { // ejercicio «Mis dos manos»: la izquierda a la izquierda, la derecha a la derecha, rotuladas
-    const h = 48, yh = y + 13; let g = encab(14, y, '1', 'Mis dos manos', 'Escribe el número en cada bolita: el 1 es el pulgar y el 5 es el meñique.');
+    const h = 46, yh = y + 13; let g = encab(14, y, '1', 'Mis dos manos', 'Escribe el número en cada bolita.');
     const a = mano(op, 'izq', 34, yh, h), b = mano(op, 'der', 132, yh, h, { 1: 'DO', 2: 'RE', 3: 'MI' });
     g += a.svg + b.svg + TX(a.x0 + a.w / 2, yh + h + 6, 'mano izquierda', { s: 4.6 }) + TX(b.x0 + b.w / 2, yh + h + 6, 'mano derecha', { s: 4.6 });
     // en medio: qué es cada número
@@ -1632,39 +1634,35 @@ const Hojas = (() => {
     return g;
   };
   const bloqueNegra = y => { // la figura: la negra «tan» + cuatro negras en el pentagrama
-    let g = encab(14, y, '2', 'La negra «tan»', 'Traza la negra grande y las cuatro del pentagrama. Cada una dice «tan».');
+    let g = encab(14, y, '2', 'La negra «tan»', 'La cabeza de la negra va llena. Calca y pinta las cuatro.');
     const by = y + 8;
-    g += negra(40, by + 22, 6, { traza: true, tallo: 18 });
-    g += TX(62, by + 14, 'negra', { s: 13, fam: SER, i: 1, a: 'start' }) + TX(62, by + 22.5, 'se escribe así y dice «tan»', { s: 4.6, a: 'start', w: 400 });
-    g += TX(160, by + 17, 'tan  tan  tan  tan', { s: 4.4, c: GRIS, w: 400 });
-    const P = pauta(16, by + 28, 178, 4); g += P.svg;
-    [78, 108, 138, 168].forEach(xx => { g += adicional(xx, P.y(0), 4) + negra(xx, P.y(0), 4, { traza: true }) + TX(xx, P.y(0) + 8, 'tan', { s: 4 }); });
+    g += negra(40, by + 15, 5, { tallo: 12 });
+    g += TX(62, by + 15, 'negra · tan', { s: 12, fam: SER, i: 1, a: 'start' });
+    const P = pauta(16, by + 24, 178, 4); g += P.svg;
+    [78, 108, 138, 168].forEach(xx => { g += adicional(xx, P.y(0), 4) + negra(xx, P.y(0), 4, { traza: true }) + TX(xx, P.y(0) + 8, 'DO', { s: 3.8 }); });
     return g;
   };
   const bloqueTeclado = y => { // el teclado con DO RE MI y la frase MI MI RE RE DO
-    let g = encab(14, y, '3', 'DO · RE · MI', 'Pinta las teclas DO, RE y MI. Abajo, la frase de Mozart: MI MI RE RE DO.');
-    g += teclado(20, y + 9, 170, 22, 8, { etiquetas: { 0: 'DO', 1: 'RE', 2: 'MI' }, todas: true });
-    g += TX(105, y + 37, 'la frase de Mozart', { s: 5.6, fam: SER, i: 1 });
-    const P = pauta(16, y + 40, 178, 4), notas = [['MI', 2], ['MI', 2], ['RE', 1], ['RE', 1], ['DO', 0]], x = [80, 105, 130, 155, 180]; g += P.svg;
+    let g = encab(14, y, '3', 'DO · RE · MI', 'Pinta DO, RE y MI. Abajo, la frase: MI MI RE RE DO.');
+    g += teclado(20, y + 8, 170, 23, 8, { etiquetas: { 0: 'DO', 1: 'RE', 2: 'MI' }, todas: true });
+    const P = pauta(16, y + 38, 178, 4), notas = [['MI', 2], ['MI', 2], ['RE', 1], ['RE', 1], ['DO', 0]], x = [80, 105, 130, 155, 180]; g += P.svg;
     notas.forEach(([n, idx], i) => { if (idx === 0) g += adicional(x[i], P.y(0), 4); g += negra(x[i], P.y(idx), 4, { traza: true }) + TX(x[i], P.y(0) + 8, n, { s: 4.4 }); });
     return g;
   };
   const bloqueEstrellas = y => { // Preludio 1: teclado con una estrella para pegar en cada DO
-    let g = encab(14, y, '1', 'Una estrella en cada DO', 'DO vive a la izquierda de las dos negras. Pega una estrella en cada DO.');
+    let g = encab(14, y, '1', 'Una estrella en cada DO', 'Pega una estrella en cada DO.');
     g += teclado(20, y + 12, 170, 42, 8, { dosNegras: true, estrellas: [0, 7], etiquetas: { 0: 'DO', 7: 'DO' }, todas: true });
-    g += TX(105, y + 62, 'dos negras · dos negras', { s: 4, c: GRIS, w: 400 });
     return g;
   };
   const bloqueDoRe = y => { // Preludio 2: el DO y el RE junto a las dos negras (rodear)
-    let g = encab(14, y, '2', 'DO y RE', 'Rodea el DO y el RE. RE vive en medio de las dos negras.');
+    let g = encab(14, y, '2', 'DO y RE', 'Rodea el DO y el RE.');
     g += teclado(14, y + 12, 84, 40, 3, { dosNegras: true, etiquetas: { 0: 'DO', 1: 'RE' } });
     const P = pauta(112, y + 20, 84, 4), x = [150, 176]; g += P.svg + adicional(x[0], P.y(0), 4) + negra(x[0], P.y(0), 4, { traza: true }) + negra(x[1], P.y(1), 4, { traza: true });
     g += TX(x[0], P.y(0) + 8, 'DO', { s: 4.4 }) + TX(x[1], P.y(0) + 8, 'RE', { s: 4.4 });
-    g += TX(105, y + 60, 'las dos negras', { s: 4.4, fam: SER, i: 1, c: GRIS });
     return g;
   };
   const bloquePalmas = y => { // Preludio 3: las palmas del pulso (8 círculos)
-    let g = encab(14, y, '3', 'Las palmas con Tic', 'Una palma por cada tan. Pinta un círculo cada vez que Tic haga tic.');
+    let g = encab(14, y, '3', 'Las palmas con Tic', 'Pinta un círculo por cada tic de Tic.');
     for (let f = 0; f < 2; f++) for (let i = 0; i < 4; i++) { const cx = 38 + i * 46, cy = y + 24 + f * 24; g += '<circle cx="' + cx + '" cy="' + cy + '" r="9.5" fill="#fff" stroke="' + TINTA + '" stroke-width=".5"/>' + TX(cx, cy + 2.2, i + 1, { s: 6.5, c: GRIS }); }
     return g;
   };
@@ -1677,7 +1675,7 @@ const Hojas = (() => {
   const ORDEN = ['sarah-l1', 'david-preludio', 'david-l1'];
   const CARAS = { sarah: [634, 653], david: [517, 649] }; // px de clase/arte/cara-<id>-color.png
   const BLOQUES = { manos: (op, y) => bloqueManos(op, y), negra: (op, y) => bloqueNegra(y), teclado: (op, y) => bloqueTeclado(y), estrellas: (op, y) => bloqueEstrellas(y), doRe: (op, y) => bloqueDoRe(y), palmas: (op, y) => bloquePalmas(y) };
-  const MARCOS = [[44, 78], [128, 70], [204, 76]]; // [arriba, alto] de cada bloque (mm); 6 mm entre ellos
+  const MARCOS = [[44, 78], [128, 72], [206, 76]]; // [arriba, alto] de cada bloque (mm); 6 mm entre ellos
   // la hoja entera (210 × 297 mm)
   const hoja = (id, op) => {
     const G = GUIAS[id]; op = Object.assign({ base: 'arte/' }, op || {});
@@ -1685,9 +1683,9 @@ const Hojas = (() => {
     // encabezado: sello a color, nombre grande, su cara en línea
     g += sello(id, 24, 23, 10.5) + TX(40, 22, 'Guía de ' + G.nino, { s: 15, fam: SER, i: 1, a: 'start' }) + TX(40, 32, G.leccion + ' · Mi Piano · El cuaderno de Bach', { s: 4.6, a: 'start', c: GRIS, w: 400 });
     const [cw, ch] = CARAS[G.cara], hh = 34, ww = cw / ch * hh; g += '<image href="' + op.base + 'cara-' + G.cara + '-color.png" x="' + (196 - ww).toFixed(2) + '" y="5" width="' + ww.toFixed(2) + '" height="' + hh + '" preserveAspectRatio="none"/>';
-    g += L(14, 41, 196, 41, .5);
-    G.bloques.forEach((b, i) => { const [t, a] = MARCOS[i]; g += '<rect x="10" y="' + t + '" width="190" height="' + a + '" rx="4" fill="none" stroke="#1b1626" stroke-width=".6"/>' + BLOQUES[b](op, t + 9); });
-    g += TX(14, 289, 'Mi nombre:', { s: 4, a: 'start' }) + L(37, 289, 110, 289, .4) + TX(122, 289, 'Fecha:', { s: 4, a: 'start' }) + L(137, 289, 196, 289, .4);
+    g += L(14, 41, 196, 41, .8, ORO);
+    G.bloques.forEach((b, i) => { const [t, a] = MARCOS[i]; g += '<rect x="10" y="' + t + '" width="190" height="' + a + '" rx="4" fill="none" stroke="' + TINTA + '" stroke-width=".6"/>' + BLOQUES[b](op, t + 9); });
+    g += TX(14, 289.5, 'Para papá y mamá', { s: 4.6, fam: SER, i: 1, a: 'start', c: GRIS }); [0, 1, 2].forEach(i => { g += estrella(64 + i * 11, 287.6, 4.6, { c: ORO, g: .6 }); });
     return g;
   };
   return {
@@ -1762,7 +1760,7 @@ const Hist = {
   // al terminar una lección (completa o «terminar por hoy»): fecha, minutos, lección, ejercicios [{tag, ok, total}], aporreos, ayudas, pausas
   registrar(n, tipo, reg, fin) {
     const k = G.d.ninos[n]; if (!k) return; const c = C.cnt || {};
-    const s = { fecha: reg.fecha, min: +(Math.max(0, T.vt - reg.t0) / 60).toFixed(1), leccion: tipo, fin: fin === 'completa' ? 'completa' : 'terminada',
+    const s = { fecha: reg.fecha, min: +(Math.max(0, T.vt - reg.t0 - (reg.lapiz || 0)) / 60).toFixed(1), leccion: tipo, fin: fin === 'completa' ? 'completa' : 'terminada',
       ejercicios: (reg.medido || []).map(m => ({ tag: m.tag, ok: m.aciertos || 0, total: m.total || 0 })), aporreos: c.aporreos || 0, ayudas: { demos: c.demos || 0, tic: c.tic || 0 }, pausas: (reg.pausas || []).length };
     k.sesiones.push(s); if (k.sesiones.length > Hist.MAX) k.sesiones.splice(0, k.sesiones.length - Hist.MAX); G.guardar(); lg('historial', { n, tipo, min: s.min }); return s;
   },
@@ -1824,7 +1822,7 @@ const A = {
   clave(n, at, dur = .5, v = .8) { if (Mus.aMidi()) { Salida.nota(n, Math.round(v * 110), at, Math.max(.25, dur)); return; } if (!A.listo) return; try { const K = KitSonido; K.instrumentos.arpa(K.bus('efectos'), n, Math.max(at || 0, K.ahora()), dur, v); } catch (e) { } },
   tic(uno, at) { if (!A.listo) return; try { const K = KitSonido, t = Math.max(at || 0, K.ahora()); K.percusion.palitos(K.bus('efectos'), t, uno ? .75 : .5); if (uno) K.instrumentos.celesta(K.bus('efectos'), 91, t, .5, .3); } catch (e) { } },
   // la cuenta de Tic: pitido que sube en el uno
-  cuenta(k, at) { if (!A.listo) return; try { const K = KitSonido; K.instrumentos.flauta(K.bus('efectos'), k === 1 ? 91 : 86, Math.max(at || 0, K.ahora()), .1, .35); } catch (e) { } },
+  cuenta(k, at) { if (!A.listo) return; if (Sfx.hay('tic-' + k)) { try { const ac = KitSonido.contexto(), s = ac.createBufferSource(), g = ac.createGain(); s.buffer = Sfx.buf['tic-' + k]; g.gain.value = .95; s.connect(g); g.connect(KitSonido.bus('efectos').entrada); s.start(Math.max(at || 0, KitSonido.ahora())); lg('tic-voz', { k }); return; } catch (e) { } } try { const K = KitSonido; K.instrumentos.flauta(K.bus('efectos'), k === 1 ? 91 : 86, Math.max(at || 0, K.ahora()), .1, .35); } catch (e) { } },
   pito(notas, at) { if (!A.listo) return; try { const K = KitSonido; let t = Math.max(at || 0, K.ahora()); notas.forEach((n, i) => { K.instrumentos.flauta(K.bus('efectos'), n, t + i * .13, .11, .45); K.instrumentos.celesta(K.bus('efectos'), n, t + i * .13, .2, .2); }); } catch (e) { } },
   hola() { Sfx.suena('campanita-tic', () => A.pito([84, 88, 91])); }, feliz() { A.pito([88, 91, 96, 100]); },
   palma(at, v = .7) { if (!A.listo) return; try { const K = KitSonido, t = Math.max(at || 0, K.ahora()); K.percusion.rim(K.bus('efectos'), t, v); K.percusion.shaker(K.bus('efectos'), t + .01, v * .6); } catch (e) { } },
@@ -1910,15 +1908,15 @@ const Voz = {
   // devuelve una promesa que termina cuando acaba la frase (en tiempo virtual)
   decir(quien, id, op) {
     op = op || {};
-    const texto = (op.texto || (quien === 'bach' ? Voz.txt[id] : Voz.txtOtros[id]) || id), real = quien === 'bach' ? (Voz.dur[id] || Math.max(1.5, texto.length * .07)) : Math.max(2.4, texto.length * .075);
+    const texto = (op.texto || (quien === 'bach' ? Voz.txt[id] : Voz.txtOtros[id]) || id), real = Voz.dur[id] ? Voz.dur[id] : quien === 'bach' ? (Voz.dur[id] || Math.max(1.5, texto.length * .07)) : Math.max(2.4, texto.length * .075);
     const dur = T.vel > 1 ? Math.min(real, .3 * T.vel) : real;
     lg('frase', { id, quien });
     C.frases = C.frases || []; C.frases.push(id);
-    if (quien === 'bach') { V.habla(true); try { Portada.duck(true); } catch (e) { } } else { V.cartela(quien, texto); Pers.texto(quien, texto, dur); } // Mozart y Tic (sin voz): la boca sigue las sílabas del texto
+    if (quien === 'bach') { V.habla(true); try { Portada.duck(true); } catch (e) { } } else { V.cartela(quien, texto); if (!Voz.dur[id]) Pers.texto(quien, texto, dur); } // Mozart y Tic (sin voz): la boca sigue las sílabas del texto
     if (Q.get('subtitulos') === '1' && quien === 'bach') V.subtitulo(texto);
     let a = null;
-    if (quien === 'bach' && Voz.dur[id] && !(window.__sinVoz)) {
-      try { a = new Audio('voces/' + id + '.ogg'); a.volume = 1; Voz.audios.add(a); Pers.voz('bach', a, texto, dur); a.play().catch(() => { }); if (T.vel > 1) T.en(.3 * T.vel, () => { try { a.pause(); } catch (e) { } }); } catch (e) { }
+    if (Voz.dur[id] && !(window.__sinVoz)) {
+      try { a = new Audio('voces/' + id + '.ogg'); a.volume = 1; Voz.audios.add(a); Pers.voz(quien, a, texto, dur); a.play().catch(() => { }); if (T.vel > 1) T.en(.3 * T.vel, () => { try { a.pause(); } catch (e) { } }); } catch (e) { }
     }
     Voz.actual = { a, id };
     return M.espera((fin, p) => {
@@ -2031,7 +2029,7 @@ async function wakeLock(si) { try { if (si && navigator.wakeLock) wl = await nav
 // =====================================================================
 //  VISTAS: fondos, personajes recortados por código, teclado espejo, palabras, cartelas, iconos
 // =====================================================================
-const ARTE = (/*@arte*/'portada-salon-hd estudio-dia sala-dia sala-tarde sala-velas rincon-dia pausa-cuaderno mano-nino retratos-ninos ninos-venia bach-poses tic-posado aplauso logo-m-capital-1k cartela').split(' ');
+const ARTE = (/*@arte*/'libro-1 libro-2 libro-3 libro-4 libro-5 postura-bach-sentarse postura-bach-pies postura-bach-espalda postura-bach-mano postura-sarah-sentada postura-sarah-espalda postura-sarah-pies postura-sarah-mano postura-david-sentado postura-david-pies postura-david-espalda postura-david-mano retrato-sarah retrato-david retrato-bach retrato-mozart retrato-tic portada-fondo portada-ninos portada-bach estudio-dia sala-dia sala-tarde sala-velas rincon-dia pausa-cuaderno mano-nino retratos-ninos ninos-venia bach-poses tic-posado aplauso logo-m-capital-1k cartela').split(' ');
 const IMG = {};
 // rectángulos medidos sobre las láminas de 1376×768
 const REC = {
@@ -2078,8 +2076,7 @@ function prepararSprites() {
   Object.keys(REC.david).forEach(k => SP.david[k] = recorte(N, REC.david[k], true));
   Object.keys(REC.tic).forEach(k => SP.tic[k] = recorte(T_, REC.tic[k], true, REC.ticBorra[k]));
   Object.keys(REC.ap).forEach(k => SP.ap[k] = recorte(P, REC.ap[k], true));
-  SP.ret.sarah = recorte(R, RET.sarah, false); SP.ret.david = recorte(R, RET.david, false);
-  SP.ret.bach = recorte(L, RET.bach, false); SP.ret.mozart = recorte(P, RET.mozart, false); SP.ret.tic = recorte(T_, [160, 195, 400, 380], true);
+  ['sarah', 'david', 'bach', 'mozart', 'tic'].forEach(k => { const im = IMG['retrato-' + k]; SP.ret[k] = im ? { url: im.src, w: im.naturalWidth, h: im.naturalHeight } : null; }); // retratos de los personajes finales (cara de cada hoja)
 }
 
 // ---------- iconos dibujados ----------
@@ -2102,7 +2099,7 @@ const SVG = {
     const P = [[242, 470], [393, 230], [537, 190], [661, 240], [757, 363]]; // centros de los círculos, un poco por dentro de cada punta (px del original)
     let s = '<div class="mano" style="position:relative;height:100%;aspect-ratio:1/1;max-width:100%;margin:0 auto"><img src="arte/mano-nino.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 64% 62% at 50% 52%,#000 66%,transparent 100%);mask-image:radial-gradient(ellipse 64% 62% at 50% 52%,#000 66%,transparent 100%)" draggable="false">';
     P.forEach(([x, y], i) => { const on = !marc || marc.includes(i + 1);
-      s += '<div class="dedo' + (on ? ' on' : '') + '" style="position:absolute;left:' + (x / 10.24).toFixed(2) + '%;top:' + (y / 10.24).toFixed(2) + '%;width:11.5%;height:11.5%;margin:-5.75% 0 0 -5.75%;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 ' + (on ? 1 : .8) + 'em Andika,sans-serif;color:' + (on ? '#fff' : 'rgba(255,246,220,.9)') + ';container-type:size;background:' + (on ? 'radial-gradient(circle at 35% 30%,#ffe48a,#c9971a 70%)' : 'rgba(150,120,70,.45)') + ';border:3px solid ' + (on ? '#8a5a08' : 'rgba(90,60,20,.4)') + ';box-shadow:' + (on ? '0 0 0 4px rgba(255,214,90,.55),0 0 18px 6px rgba(255,200,60,.75)' : 'none') + ';opacity:' + (on ? 1 : .6) + '"><span style="font-size:60cqh;line-height:1;text-shadow:0 1px 2px rgba(80,40,0,.7)">' + (i + 1) + '</span></div>'; });
+      s += '<div class="dedo' + (on ? ' on' : '') + '" style="position:absolute;left:' + (x / 10.24).toFixed(2) + '%;top:' + (y / 10.24).toFixed(2) + '%;width:11.5%;height:11.5%;margin:-5.75% 0 0 -5.75%;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 ' + (on ? 1 : .8) + 'em Andika,sans-serif;color:' + (on ? '#fff' : 'rgba(255,246,220,.9)') + ';container-type:size;background:' + (on ? 'radial-gradient(circle at 35% 30%,#5b82e0,#1d3a8a 70%)' : 'rgba(150,120,70,.45)') + ';border:3px solid ' + (on ? '#fff' : 'rgba(90,60,20,.4)') + ';box-shadow:' + (on ? '0 0 0 4px rgba(70,110,220,.5),0 0 18px 6px rgba(70,110,230,.7)' : 'none') + ';opacity:' + (on ? 1 : .6) + '"><span style="font-size:60cqh;line-height:1;text-shadow:0 1px 2px rgba(80,40,0,.7)">' + (i + 1) + '</span></div>'; });
     return s + '</div>';
   },
 };
@@ -2141,7 +2138,7 @@ V.encajar = function () {
 V.pantalla = (id, on) => { let p = V.pantallas[id]; if (!p) { p = V.pantallas[id] = el('div', 'pant', V.E); p.id = 'p-' + id; } p.classList.toggle('on', !!on); return p; };
 V.fondo = function (nombre, ms) {
   if (V.bgN === nombre) return; V.bgN = nombre; const n = V.bg[1 - V.bgI], v = V.bg[V.bgI];
-  n.style.backgroundImage = nombre ? 'url(arte/' + nombre + '.webp)' : 'none'; if (nombre === 'portada-salon-hd') n.style.backgroundPosition = 'center'; else n.style.backgroundPosition = 'center';
+  n.style.backgroundImage = nombre ? 'url(arte/' + nombre + '.webp)' : 'none'; n.style.backgroundPosition = 'center'; n.style.transition = 'none'; n.style.transform = ''; void n.offsetWidth; n.style.transition = '';
   n.classList.add('on'); v.classList.remove('on'); V.bgI = 1 - V.bgI; V.est.fondo = nombre; if (ms === 0) { n.style.transition = v.style.transition = 'none'; requestAnimationFrame(() => { n.style.transition = v.style.transition = ''; }); }
 };
 // personajes: una capa de sprites por nombre
@@ -2156,7 +2153,7 @@ V.sp = function (id, sp, x, y, w, op) {
 // un personaje con cuadros completos en una pose, apoyado sobre el suelo en x (centro) y a «bottom» px del borde de abajo; null si no tiene hojas (se usa el recorte de siempre)
 V.persona = function (id, pose, x, alto, bottom, z) { if (!Pers.tiene(id)) return null; const P = Pers.crear(id); P.pose(pose); P.el.classList.remove('resp'); return P.colocar({ alto, x, bottom, z: z || 7 }); };
 V.ocultar = id => { const d = V.pj[id]; if (d) d.style.opacity = 0; };
-V.limpiarPj = () => { Object.keys(V.pj).forEach(k => { V.pj[k].style.opacity = 0; }); V.cartelaOculta(); V.palabras(null); V.partitura && V.partitura(null); V.hoja(null); V.chips(null); V.est.bach = null; V.est.tic = null; };
+V.limpiarPj = () => { Object.keys(V.pj).forEach(k => { const s = V.pj[k].style; s.transition = 'none'; s.opacity = 0; void V.pj[k].offsetWidth; s.transition = ''; }); /* sin fundido: nadie se queda a medias sobre la escena que sigue */ V.cartelaOculta(); V.palabras(null); V.partitura && V.partitura(null); V.hoja(null); V.chips(null); V.est.bach = null; V.est.tic = null; };
 const TAM = { g: 470, m: 430, p: 300 }; // alto de Bach (cuerpo entero): ~430 px junto a la acción
 const POSE_HOJA = { libro: 'libro', escribe: 'escribe', escribe2: 'escribe', canta: 'canta', rodillas: 'sentado' };
 V.bach = function (pose, tam, lado, op) {
@@ -2204,7 +2201,7 @@ V.ruta = { v: -1, n: 0, img: false, max: 0, clase: null };
 V.rutaProgreso = function () {
   const c = C.clase; if (!c || c.libre || !LECCIONES[c.tipo]) return -1; const n = LECCIONES[c.tipo].momentos.length;
   if (c.velaApagada || c.fin === 'completa') return 1;
-  const ejs = Math.max(0, ((c.reg && c.reg.medido) ? c.reg.medido.length : 0) - (c.ej0 || 0)), dt = Math.max(0, T.vt - (c.tMom != null ? c.tMom : T.vt)), f = .92 * (1 - Math.exp(-(dt + 14 * ejs) / 110));
+  const ejs = Math.max(0, ((c.reg && c.reg.medido) ? c.reg.medido.length : 0) - (c.ej0 || 0)), dt = Math.max(0, T.vt - (c.tMom != null ? c.tMom : T.vt)), f = Math.min(.85, .12 * ejs); /* solo avanza al terminar un ejercicio o un momento */
   return Math.min(1, ((c.idx || 0) + f) / n);
 };
 V.rutaCuadro = function () {
@@ -2213,11 +2210,12 @@ V.rutaCuadro = function () {
   if (!on) { R.clase = null; R.max = 0; return; }
   const L = LECCIONES[C.clase.tipo]; if (!L) return;
   if (R.n !== L.momentos.length) { R.n = L.momentos.length; E.querySelector('.mojones').innerHTML = new Array(R.n + 1).fill('<i></i>').join(''); [...E.querySelectorAll('.mojones i')].forEach((m, i) => { m.style.left = (i / R.n * 100) + '%'; }); }
-  if (!R.img) { const url = Pers.tiene('tic') ? Pers.datos.tic.cuadros[0].url : (SP.tic.cuerpo && SP.tic.cuerpo.url); if (url) { E.querySelector('.tic').style.backgroundImage = 'url(' + url + ')'; R.img = true; } }
+  if (!R.img) { E.querySelector('.tic').style.backgroundImage = 'url("data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M54 5C36 7 22 21 18 43l-6 13 4 2 6-10C44 45 56 27 54 5z" fill="#e8b93c" stroke="#7a4a0e" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 46C28 34 38 24 50 12" stroke="#7a4a0e" stroke-width="2" fill="none"/></svg>') + '")'; R.img = true; } // la pluma dorada de Bach (distinta de la pluma de las pausas)
+  [...E.querySelectorAll('.mojones i')].forEach((m, i) => m.classList.toggle('ok', i > 0 && i <= (C.clase.idx || 0) + (C.clase.velaApagada ? 1 : 0))); // sello rojo por cada momento terminado
   if (R.clase !== C.clase) { R.clase = C.clase; R.max = 0; E.classList.add('sin'); void E.offsetWidth; requestAnimationFrame(() => E.classList.remove('sin')); } // clase nueva: el Tic vuelve al inicio sin recorrer la barra
   const p = Math.max(R.max, V.rutaProgreso()); R.max = p; const q = Math.round(p * 1000) / 10; if (q !== R.v) { R.v = q; E.querySelector('.hec').style.width = q + '%'; E.querySelector('.tic').style.left = q + '%'; }
 };
-V.palabras = function (txt, hl, peq) { V.pal.classList.toggle('sm', !!peq); if (txt == null) { V.pal.style.opacity = 0; return; } const ws = Array.isArray(txt) ? txt : String(txt).split(' '); V.pal.innerHTML = ws.map((w, i) => '<span class="' + (hl === i || hl === 'todas' ? 'on' : '') + '">' + w + '</span>').join(''); V.pal.style.opacity = 1; };
+V.palabras = function (txt, hl, peq) { V.pal.classList.toggle('sm', !!peq); V.pal.classList.toggle('duo', !!V.est.duo); /* con la partitura grande, las palabras van debajo de ella */ if (txt == null) { V.pal.style.opacity = 0; return; } const ws = Array.isArray(txt) ? txt : String(txt).split(' '); V.pal.innerHTML = ws.map((w, i) => '<span class="' + (hl === i || hl === 'todas' ? 'on' : '') + '">' + w + '</span>').join(''); V.pal.style.opacity = 1; };
 V.tira = function (n) { V.tiraE.style.opacity = 0; /* la tira de 7 puntos se reemplazó por la barra «ruta» (más discreta) */ [...V.tiraE.children].forEach((i, k) => { i.className = n && k + 1 < n ? 'hecho' : n && k + 1 === n ? 'ahora' : ''; }); V.est.tira = n; };
 V.aviso = function (txt, peq) { V.avisoE.style.opacity = txt ? 1 : 0; if (txt) { V.avisoE.textContent = txt; V.avisoE.classList.toggle('peq', !!peq); } };
 V.subtitulo = function (txt) { if (!V.subE) V.subE = el('div', 'sub', V.E); V.subE.style.opacity = txt ? 1 : 0; if (txt) V.subE.textContent = txt; };
@@ -2275,6 +2273,9 @@ V.pausaUI = function (si, op) {
   p.classList.add('on');
 };
 V.vela = function (si, x, y) { let v = V.velaE; if (!v) { v = V.velaE = el('div', 'vela', V.E, '<div class="llama"></div><div class="cuerpo"></div>'); v.style.zIndex = 45; } if (x != null) { v.style.left = x + 'px'; v.style.top = y + 'px'; } v.style.opacity = si ? 1 : 0; v.classList.remove('apaga'); return v; };
+
+// zoom lento del fondo actual (planos de cine del cuaderno): de 100 % a «a» en «seg» segundos
+V.zoomFondo = function (a, seg) { const n = V.bg[V.bgI]; n.style.transition = 'opacity .6s, transform ' + seg + 's ease-out'; n.style.transform = 'scale(' + a + ')'; };
 
 /* ---- personaje.js ---- */
 'use strict';
@@ -2535,6 +2536,9 @@ async function aporreo() {
   Voz.parar(); V.pulso.act = false; A.silencio(); Esc.limpiar(); V.kb.pista([]); const guard = V.est.bach; V.bach('rodillas', 'm', guard ? guard.lado : 'der');
   await bach('b-gen-016'); await dormir(2); await bach('b-gen-017');
   if (k >= 2 && !C.clase.cuerpoHecho) { C.clase.cuerpoHecho = true; await bach('b-gen-018'); V.tic('posado', POS_TIC[0], POS_TIC[1], POS_TIC[2]); await pulso(60, 30); }
+  if (k >= 3 && C.clase && !C.clase.salidaAporreo) { // el 3.er aporreo: sin castigo; Bach lo invita a escuchar a Mozart y cierra con «mañana seguimos»
+    C.clase.salidaAporreo = true; Esc.limpiar(); lg('aporreo-salida', { k }); await bach('b-gen-019'); await escucharMozart(); await bach('b-gen-026'); C.accion = 'terminar'; throw CANCELA;
+  }
   if (guard) V.bach(guard.pose, guard.tam, guard.lado); Esc.limpiar();
 }
 async function otraCosa() {
@@ -2648,13 +2652,39 @@ const Duo = {
   },
   async tocarTodo() { const t = Duo.trecho(0, 24, T.vt + .3, null, c => { Part.set({ comp: c }); if (c % 8 === 0) Part.set({ desde: c }); }); await dormir(t - T.vt + .6); Part.set({ comp: -1 }); },
   // el niño toca desde la entrada (c0 = 5 → Sarah «MI MI RE RE DO»; c0 = 6 → David «RE RE DO»). frase: compases de la A (0 o 16)
+  // ENTRADA 3 de Sarah (c.22–24): a tempo con Tic, sin calderón ni corrección; se mide ±0,22 s (solo el inicio de cada nota; el último DO no se mide).
+  // Si no entra, no es error ni se repite: la app toca el final ella sola para que la obra termine.
+  async entradaTempo(cfg) {
+    const K = MUSICA.k265, b = Duo.b, base = cfg.base || 16, c0 = base + 5, R = { aciertos: 0, intentos: 1, tocadas: 0, entro: false };
+    const esp = [64, 64, 62, 62, 60], T0 = T.vt + .4, t5 = T0 + 2 * b * 5, obj = [0, 1, 2, 3, 4].map(k => t5 + k * b);
+    Part.dor = new Set(['21:0', '21:1', '22:0', '22:1', '23:0']); Part.set({ desde: base, comp: -1 });
+    T.en(T0 - T.vt, () => { C.arr.serial = (C.arr.serial || 0) + 1; });
+    Duo.trecho(base, c0, T0, null, c => Part.set({ comp: c, desde: base }));
+    for (let k = 0; k < 2 * 8; k++) T.enAudio(T0 + k * b, at => A.tic(k % 2 === 0, at)); // Tic cuenta y marca el pulso desde el compás 17
+    for (let c = c0; c < c0 + 3; c++) K.lh[c].forEach(([n, d], i) => { const on = K.lh[c].slice(0, i).reduce((s, x) => s + x[1], 0); T.enAudio(T0 + (c - base) * 2 * b + on * b, at => A.piano(n, 56, at, d * b * 1.05 + .15)); });
+    T.en(t5 - T.vt, () => Part.set({ comp: c0 }));
+    C.arr.esperando = esp; C.arr.paso = 'duo a tempo'; C.arr.modo = 'tempo'; C.arr.pulsos = obj; C.arr.idx = 0; C.arr.diag = false; C.arr.serial = (C.arr.serial || 0) + 1; Esc.cola = []; Esc.armado = true;
+    const fin = t5 + 5 * b + .6; let sonoDespues = false;
+    // la semicorchea MI del c.23: la toca la app tras el 2.º RE
+    T.enAudio(t5 + 3 * b + .75 * b, at => { if (K.rh[c0 + 1][2]) A.piano(K.rh[c0 + 1][2][0], 70, at, .5); });
+    // ¿entró? a media negra del tiempo uno: si no, la app toca el final (menos lo que ya pasó)
+    const decide = T.en(t5 + .55 * b - T.vt, () => { if (!R.entro) { for (let c = c0; c < c0 + 3; c++) { let on = 0; K.rh[c].forEach(([n, d], i) => { const tt = T0 + (c - base) * 2 * b + on * b; if (tt > T.vt + .05 && !(c === c0 + 1 && i === 2)) T.enAudio(tt, at => A.piano(n, 74, at, d * b * 1.05 + .15)); on += d; }); } R.sola = true; } });
+    let j = 0;
+    while (T.vt < fin) {
+      const ev = await Esc.sig(Math.max(.05, fin - T.vt)); if (!ev) break; if (ev.n < 60 || ev.n > 83) continue;
+      if (ev.t > t5 - .6 * b) { R.entro = true; }
+      const ok = j < 4 && ev.n % 12 === esp[j] % 12 && Math.abs(ev.t - obj[j]) <= .22; R.tocadas++; if (ok) R.aciertos++; if (R.entro) { j = Math.min(j + 1, 5); if (j >= 5) break; }
+    }
+    T.cancelar(decide); C.arr.modo = null; C.arr.pulsos = null; await dormir(Math.max(0, fin - T.vt) + .6); Part.set({ comp: -1 });
+    return R;
+  },
   async entrada(cfg) {
-    const K = MUSICA.k265, b = Duo.b, base = cfg.base || 0, c0 = base + cfg.c0, dorados = cfg.notas.map(d => Object.assign({}, d, { c: base + d.c })); // notas relativas a la A: [{c,i,n (octava 5)}]
+    const K = MUSICA.k265, b = Duo.b, base = cfg.base || 0, desde = cfg.desde != null ? cfg.desde : base, c0 = cfg.abs ? cfg.c0 : base + cfg.c0, dorados = cfg.notas.map(d => Object.assign({}, d, { c: cfg.abs ? d.c : base + d.c })); // notas relativas a la A: [{c,i,n (octava 5)}]
     const R = { aciertos: 0, intentos: 0, tocadas: 0 };
     const omitir = new Set(dorados.map(d => d.c + ':' + d.i)); omitir.add((base + 6) + ':2'); // la semicorchea la toca la app
     for (;;) { // se repite desde el comienzo de la frase si aporrea
       Part.dor = new Set(dorados.map(d => d.c + ':' + d.i)); Part.set({ desde: base, comp: -1 });
-      const t = Duo.trecho(base, c0, T.vt + .3, null, c => Part.set({ comp: c, desde: base })); await dormir(t - T.vt + .1);
+      const t = Duo.trecho(desde, c0, T.vt + .3, null, c => Part.set({ comp: c, desde: base })); await dormir(t - T.vt + .1);
       // calderón: espera
       Part.set({ comp: c0 }); let i = 0, ult = null, antes = null;
       const esp = dorados.map(d => d.n - 12); C.arr.esperando = esp; C.arr.paso = 'duo'; C.arr.serial = (C.arr.serial || 0) + 1; C.arr.modo = 'duo'; C.arr.diag = false;
@@ -2700,20 +2730,48 @@ const PART_CHICA = { top: 62, h: 296, w: 620 }; // la partitura estrecha de las 
 const POS_TIC = [690, 270, .6]; // a la derecha de las hojas y la partitura (≤ x 700) y a la izquierda de Bach (≥ x 870)
 
 // ---------- 1 · Bienvenida y postura (los dos) ----------
+// «cuadro al lado»: Bach hace el gesto (su dibujo) y, al lado, el niño de la clase (solo él, nunca el hermano) en la misma pose
+const POSTURA_NINO = { sarah: { banco: 'sentada', pies: 'pies', espalda: 'espalda', mano: 'mano' }, david: { banco: 'sentado', pies: 'pies', espalda: 'espalda', mano: 'mano' } };
+function posturaVista(g, n) {
+  let c = document.getElementById('postura-vista'); if (!c) { c = el('div', '', V.E); c.id = 'postura-vista'; c.style.cssText = 'position:absolute;inset:0;z-index:7;pointer-events:none;transition:opacity .4s'; }
+  const bi = IMG['postura-bach-' + { banco: 'sentarse', pies: 'pies', espalda: 'espalda', mano: 'mano' }[g]], nk = POSTURA_NINO[n][g], ni = nk && IMG['postura-' + n + '-' + nk];
+  const alto = V.H - 150, w = im => im ? im.naturalWidth * Math.min(alto, 470) / im.naturalHeight : 0;
+  c.innerHTML = (bi ? '<img src="' + bi.src + '" style="position:absolute;right:70px;bottom:' + (V.kbVisible ? 20 : 30) + 'px;height:' + Math.min(alto, 470) + 'px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))">' : '')
+    + '<div style="position:absolute;left:70px;top:150px;width:300px;height:360px;border:6px solid #c9971a;border-radius:18px;background:#f8efd6;box-shadow:0 8px 18px rgba(0,0,0,.4);overflow:hidden;text-align:center">'
+    + (ni ? '<img src="' + ni.src + '" style="height:92%;margin-top:14px">' : '<img src="personajes/' + n + '/de-pie-cerrada.webp" style="height:94%;margin-top:10px">') + '</div>';
+  c.style.opacity = 1; return c;
+}
+const quitaPostura = () => { const c = document.getElementById('postura-vista'); if (c) c.style.opacity = 0; };
+// ¿hacemos los 4 gestos completos? las 3 primeras lecciones de cada niño y tras una semana sin clase (si no, solo b-gen-011)
+function posturaCompleta(n, tipo) {
+  const k = G.d.ninos[n], ss = k.sesiones || [], u = ss.length ? ss[ss.length - 1].fecha : null; if (ss.length < 3 || C.clase.repetida) return true;
+  const d = u ? (Date.parse(Dia.hoy()) - Date.parse(u)) / 864e5 : 99; return !(d < 7);
+}
 async function mBienvenida() {
   const n = S_(), tipo = C.clase.tipo, k = G.d.ninos[n], nuevo = !k.conoce.cuaderno, rep = C.clase.repetida;
-  ES({ fondo: 'estudio-dia', tira: 1, kb: false, bach: ['libro', 'g', 'der'] }); ninoPie(430);
+  const libro = !rep && ((tipo === 'preludio') || (n === 'sarah' && nuevo)), idA = tipo === 'preludio' ? 'b-c1-050' : 'b-c1-001', idB = tipo === 'preludio' ? 'b-c1-051' : 'b-c1-002';
+  ES({ fondo: libro ? 'libro-1' : 'estudio-dia', tira: 1, kb: false, bach: libro ? null : ['libro', 'g', 'der'] }); if (!libro) ninoPie(430);
   if (rep) { await bach('b-gen-035-' + sfx()); await bach('b-gen-038'); }
-  else if (tipo === 'preludio') await bach('b-c1-050'); else if (n === 'sarah' && nuevo) await bach('b-c1-001'); else await bach('b-c1-094');
+  else if (libro) { // planos de cine: 1 el estudio (zoom lento) · 2 primer plano del maestro
+    V.zoomFondo(1.15, durVoz(idA) * .9); const p = bach(idA); T.en(durVoz(idA) * .55, () => { V.fondo('libro-2'); V.zoomFondo(1.08, durVoz(idA) * .5); }); await p;
+    ES({ fondo: 'estudio-dia', tira: 1, kb: false, bach: ['libro', 'g', 'der'] }); ninoPie(430);
+  } else await bach('b-c1-094');
   await control({ pre: 'b-gen-021', aviso: '¿Se oye a Bach? Sube el volumen de la tablet.' }); await bach('b-gen-022');
-  // el cuaderno con su nombre a pluma
-  if (!rep && ((tipo === 'preludio') || (n === 'sarah' && nuevo))) {
+  if (libro) { // 3 el recuerdo de 1720 con Friedemann (sepia, vela) · 4 la pluma · 5 el cuaderno nuevo con su nombre a pluma
+    V.bach(null); V.limpiarPj(); V.fondo('libro-3'); V.zoomFondo(1.08, durVoz(idB) * .4); const d = durVoz(idB);
+    T.en(d * .4, () => { V.fondo('libro-4'); V.zoomFondo(1.06, d * .3); Sfx.suena('pluma'); }); T.en(d * .68, () => { V.fondo('libro-5'); });
+    const pb = bach(idB); await dormir(d * .72);
     V.hoja('<div style="text-align:center;padding-top:70px"><div style="font:italic 700 34px \'Cormorant Garamond\',serif;color:#7a4a0e">Cuaderno de</div><div class="lin" id="nomEsc" style="font:700 italic 110px \'Cormorant Garamond\',serif;color:#2c1a0c;min-height:130px"></div></div>', { w: 560, h: 340, top: 120, left: '41%' });
-    const idn = tipo === 'preludio' ? 'b-c1-051' : 'b-c1-002'; plumaEn($('#nomEsc'), NOMBRES[n], durVoz(idn)); await bach(idn); await dormir(1.2); V.hoja(null); k.conoce.cuaderno = true; G.guardar();
+    plumaEn($('#nomEsc'), NOMBRES[n], d * .26); await pb; await dormir(1.2); V.hoja(null); k.conoce.cuaderno = true; G.guardar();
+    ES({ fondo: 'estudio-dia', tira: 1, kb: false, bach: null }); ninoPie(430);
   } else if (tipo === 'l1' && n === 'david') await dormir(.5);
-  // postura: cuatro gestos que Bach hace él mismo; se marca cada parte mientras la dice
+  // postura: cuatro gestos; Bach lo hace y lo dice, al lado el niño de la clase hace lo mismo, «Ahora tú.» y 3 s de silencio
   const parte = [['banco', 'banco', 'b-gen-p01'], ['pies', 'pies', n === 'david' ? 'b-gen-p02b' : 'b-gen-p02'], ['espalda', 'espalda', 'b-gen-p03'], ['mano', 'mano', 'b-gen-p04']];
-  for (let i = 0; i < parte.length; i++) { V.chips(parte.map(p => [p[0], p[1]]), i); V.palabras(parte[i][1], null); await bach(parte[i][2]); await dormir(2); }
+  if (posturaCompleta(n, tipo)) {
+    V.bach(null); V.limpiarPj();
+    for (let i = 0; i < parte.length; i++) { posturaVista(parte[i][0], n); V.chips(parte.map(p => [p[0], p[1]]), i); V.palabras(parte[i][1], null); await bach(parte[i][2]); await dormir(2); await bach('b-gen-039'); await dormir(3); }
+    quitaPostura(); V.bach('libro', 'g', 'der'); ninoPie(430);
+  } else { V.bach('libro', 'g', 'der'); await bach('b-gen-011'); }
   V.palabras(['inhala', 'exhala']); V.chips(null); await bach('b-gen-p05'); await dormir(4); V.palabras(null);
   await control({ pre: 'b-gen-p06-' + sfx() }); V.chips(null);
 }
@@ -2734,7 +2792,7 @@ async function mRepaso() {
     R.doTodos = hallados.size + ' de ' + lista.length; await dormir(.8);
     V.kb.mostrar(true, { grande: true, lo: 48, hi: 84 }); V.kb.limpiar();
     await bach('b-c1-007'); let eco = 0;
-    for (const patron of [[60, 62, 64], [64, 62, 60], [60, 64, 67]]) { await clave(patron, { bpm: 66 }); const r = await ej({ tag: 'eco ' + patron.map(nom).join('-'), notas: patron, diag: true, espMax: 6 }); if (r.aciertos === 3) eco++; await dormir(.6); }
+    for (const patron of [[60, 62, 64], [64, 62, 60], [60, 62, 64]]) { await clave(patron, { bpm: 66 }); const r = await ej({ tag: 'eco ' + patron.map(nom).join('-'), notas: patron, diag: true, espMax: 6 }); if (r.aciertos === 3) eco++; await dormir(.6); }
     R.ecos = eco + ' de 3';
   } else {
     await bach('b-c1-003');
@@ -2802,17 +2860,21 @@ async function esperaHoja() {
   for (;;) { const ev = await Esc.sig(); if (!ev) continue; if (T.vt - t0 < 20 && !antes) { antes = true; await bach('b-c1-024'); continue; } break; }
   T.cancelar(dicho29); Quieto.parar(); C.arr.guiaMin = 0; C.arr.modo = null; lg('hoja-lista', { i: 1 });
 }
+// reloj de piano: el tiempo de clase menos la Hora del lápiz (los 15 min son solo de piano)
+const pianoT = () => T.vt - (reg().t0 != null ? reg().t0 : T.vt) - (reg().lapiz || 0);
 async function mGuia() {
-  const n = S_(), tipo = C.clase.tipo, id = Hojas.idDe(n, tipo);
+  const n = S_(), tipo = C.clase.tipo, id = Hojas.idDe(n, tipo), tLapiz0 = T.vt;
   ES({ fondo: 'rincon-dia', tira: 4, kb: false, bach: ['escribe', 'm', 'der'] });
   if (tipo === 'l1') {
-    await bach('b-c1-020'); hojaGuia(id); // la hoja del niño: las dos manos, la negra, el teclado
-    await bach('b-c1-021'); await bach('b-c1-045'); await bach('b-c1-080'); await bach('b-c1-019'); await esperaHoja();
+    await bach('b-c1-103'); hojaGuia(id); // Hora del lápiz: tres hojitas en una sola hoja (mano, teclado, figuras)
+    await bach('b-c1-104-' + sfx()); await bach('b-c1-105-' + sfx()); await bach('b-c1-106-' + sfx()); await esperaHoja();
+    reg().lapiz = (reg().lapiz || 0) + (T.vt - tLapiz0);
     V.hoja(null);
     V.bach('libro', 'm', 'der'); await bach('b-c1-081'); V.hoja('<div style="width:240px;height:230px;margin:10px auto">' + SVG.manoHoja([1, 2, 3]) + '</div>', { w: 300, h: 270, top: 110, left: '32%' }); V.kb.mostrar(true, { lo: 48, hi: 84 }); V.kb.dedos({ 60: 1, 62: 2, 64: 3 }); await ej({ tag: 'DO RE MI con los dedos 1-2-3', notas: [60, 62, 64], pal: ['DO', 'RE', 'MI'], pista: 'sigue', quieto: [[20, 1], [60, 2], [180, 3]] }); V.hoja(null);
   } else {
     await bach('b-c1-067'); hojaGuia(id); // la hoja de David: estrellas en los DO, DO y RE, las palmas
-    await bach('b-c1-068'); await bach('b-c1-088'); await bach('b-c1-011'); await esperaHoja();
+    await bach('b-c1-068'); await bach('b-c1-107'); await bach('b-c1-011'); await esperaHoja();
+    reg().lapiz = (reg().lapiz || 0) + (T.vt - tLapiz0);
     V.hoja(null);
   }
 }
@@ -2833,7 +2895,7 @@ async function mPractica() {
   ];
   let mejor = null;
   for (let i = 0; i < rondas.length; i++) {
-    const c = rondas[i]; if (i > 0 && T.vt - ini >= 180 && i < 6) { lg('practica-corta', { ronda: i + 1 }); continue; } if (i === 6 && T.vt - ini >= 180) break;
+    const c = rondas[i]; if (i > 0 && i !== 4 && i < 5 && pianoT() >= 9.5 * 60) { lg('practica-corta', { ronda: i + 1 }); continue; } /* la ronda 5 (prepara el dúo) nunca se salta */ if (i === 5 && pianoT() >= 10 * 60) { lg('practica-corta', { ronda: 6 }); continue; } if (i === 6 && pianoT() >= 10.5 * 60) break;
     V.kb.dedos(c.dedos || null); V.kb.limpiar(['piz', 'ten']);
     if (c.part) V.partitura({ medidas: [[[76, 1], [76, 1]], [[74, 1], [74, 1]]], sinCompas: false, cuantos: 2, yIni: 70, titulo: 'Mozart, K. 265 (ejercicio)', desde: 0 }, { top: 150, h: 190, w: 620 }); else V.partitura(null);
     if (c.part) { Part.dor = new Set(['0:0', '0:1', '1:0', '1:1']); Part.dibujar(); }
@@ -2846,6 +2908,12 @@ async function mPractica() {
   V.partitura(null); V.kb.dedos(null); V.kb.mostrar(true, { lo: 48, hi: 84 });
 }
 
+// ---------- escuchar a Mozart: el tema completo con su partitura, sin que el niño toque (salida del aporreo y «¿tocamos otra vez?») ----------
+async function escucharMozart() {
+  const K = MUSICA.k265; V.bach(null); V.tic(null); V.palabras(null); V.est.duo = true; Esc.limpiar(); A.silencio();
+  V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Mozart · 12 variaciones K. 265 · tema', yIni: 46, sep: 118 }, PART_POS);
+  await Duo.tocarTodo(); V.partitura(null); V.est.duo = false;
+}
 // ---------- 6 · Música de verdad: el dúo con Mozart ----------
 function frasaA(c0, c1) { const K = MUSICA.k265, r = []; for (let c = c0; c < c1; c++) K.rh[c].forEach(([n, d]) => r.push([n - 12, d])); return r; }
 async function cantoFraseA(vol) {
@@ -2866,18 +2934,24 @@ async function mMozart() {
   if (!conoce) { await moz('m-c1-001-' + sfx(), { pausa: .3 }); await moz('m-c1-002'); } else await moz('m-gen-002');
   k.conoce.mozart = true; G.guardar();
   const L1 = tipo === 'l1';
-  if (L1) V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Mozart · 12 variaciones K. 265 · tema', yIni: 46, sep: 118 }, PART_POS), Part.dor = new Set(['5:0', '5:1', '6:0', '6:1', '7:0', '21:0', '21:1', '22:0', '22:1', '23:0']), Part.dibujar(); else { V.palabras(['RE', 'RE', 'DO'], 'todas'); }
+  if (L1) V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Mozart · 12 variaciones K. 265 · tema', yIni: 46, sep: 118 }, PART_POS), Part.dor = new Set(['5:0', '5:1', '6:0', '6:1', '7:0', '10:0', '10:1', '11:0', '11:1', '21:0', '21:1', '22:0', '22:1', '23:0']), Part.dibujar(); else { V.palabras(['RE', 'RE', 'DO'], 'todas'); }
   await bach('b-c1-038'); await Duo.tocarTodo(); // el tema completo
   const notasL1 = [{ c: 5, i: 0, n: 76 }, { c: 5, i: 1, n: 76 }, { c: 6, i: 0, n: 74 }, { c: 6, i: 1, n: 74 }, { c: 7, i: 0, n: 72 }];
   const notasD = [{ c: 6, i: 0, n: 74 }, { c: 6, i: 1, n: 74 }, { c: 7, i: 0, n: 72 }];
   let res = [];
   if (L1) {
     await bach('b-c1-039'); await cantoFraseA(.8);
-    await bach('b-c1-040'); V.bach(null);
-    res.push(await Duo.entrada({ base: 0, c0: 5, notas: notasL1, id4: 'b-c1-041' }));
-    const t = Duo.trecho(8, 16, T.vt + .2, null, c => Part.set({ comp: c, desde: 8 })); await dormir(t - T.vt + .2);
-    Part.set({ desde: 16 }); res.push(await Duo.entrada({ base: 16, c0: 5, notas: notasL1, id4: 'b-c1-041' }));
-    await moz('m-c1-003');
+    await bach('b-c1-040'); await bach('b-c1-097'); await bach('b-c1-098'); await bach('b-c1-099'); await bach('b-c1-100-' + sfx()); V.bach(null);
+    res.push(await Duo.entrada({ base: 0, c0: 5, notas: notasL1, id4: 'b-c1-041' })); // entrada 1 · c.6–8 · la música te espera
+    // entrada 2 · c.11–12 «MI MI RE RE» · la app te sigue; los c.13–16 los toca ella
+    res.push(await Duo.entrada({ base: 0, desde: 8, abs: true, c0: 10, notas: [{ c: 10, i: 0, n: 76 }, { c: 10, i: 1, n: 76 }, { c: 11, i: 0, n: 74 }, { c: 11, i: 1, n: 74 }], id4: 'b-c1-102' }));
+    { const t = Duo.trecho(12, 16, T.vt + .3, null, c => Part.set({ comp: c, desde: 8 })); await dormir(t - T.vt + .2); }
+    Part.set({ desde: 16 });
+    let tercera;
+    if (n === 'sarah') tercera = await Duo.entradaTempo({ base: 16 }); // entrada 3 · c.22–24 · a tempo con Tic (si no entra, la app toca el final)
+    else tercera = await Duo.entrada({ base: 16, c0: 5, notas: notasL1, id4: 'b-c1-041' }); // David: otra vez a su ritmo
+    res.push(tercera);
+    await moz('m-c1-003'); if (n === 'david' || tercera.entro) await bach('b-c1-101'); // si Sarah no entró a la tercera, Bach omite b-c1-101
     if (C.clase.atajo) { V.palabras(['un', 'dos', '·', 'un', 'dos']); await dormir(1.5); V.palabras(null); res.push(await Duo.entrada({ base: 0, c0: 5, notas: notasL1, id4: 'b-c1-041' })); await moz('m-c1-004'); }
   } else {
     await bach('b-c1-073'); V.kb.pista([62, 62, 60], false); await dormir(1.5); V.kb.pista([]);
@@ -2913,12 +2987,14 @@ async function mCierre() {
   const ev = await Esc.sig(l1 ? 30 : 60); C.arr.modo = null; if (ev) { $('#cas').classList.add('ok'); A.selloPagina(); } await dormir(.8);
   // el aplauso: Bach, Tic y Mozart
   V.pj.bach.style.opacity = 0;
+  { const pg = $('.pagina'); pc.style.transition = 'background .5s'; pc.style.background = 'transparent'; pg.style.transition = 'transform .6s'; pg.style.transform = 'translate(-50%,-66%) scale(.62)'; await dormir(.7); } // la página sube y se achica: se ven los tres enteros a los lados
   // Bach, Tic y Mozart aplauden: cuadros completos (pose «aplaude») si hay hojas; si no, los recortes de siempre
   const AP = { bach: [190, 430, 10], tic: [640, 230, 24], mozart: [1090, 430, 10] }; // [centro x, alto, pie] con cuadros completos
   [['apB', 'bach', SP.ap.bach, 6, 300, 10, 12], ['apT', 'tic', SP.ap.tic, 560, 150, 24, 0], ['apM', 'mozart', SP.ap.mozart, 970, 300, 10, 12]].forEach(([k, id, sp, x, w, bot, fade]) => { const h = AP[id], e = V.persona(id, 'aplaude', h[0], h[1], h[2], 30); if (e) V.pj[k] = e; else V.sp(k, sp, x, 0, w, { bottom: bot, z: 30, resp: false, fade }); });
   ['apB', 'apT', 'apM'].forEach(k => V.pj[k].classList.add('habla')); A.aplauso(); A.feliz();
   V.est.cartelaArriba = true; const pm = moz('m-gen-001', { quedar: false }); await bach('b-gen-037'); await pm; await dormir(1.4);
   ['apB', 'apT', 'apM'].forEach(k => { V.pj[k].classList.remove('habla'); V.pj[k].style.opacity = 0; });
+  { const pg = $('.pagina'); pg.style.transform = ''; pc.style.background = 'rgba(14,8,2,.45)'; }
   // la próxima página asoma con su cinta roja
   V.bach('escribe', 'p', 'izq'); $('.pagina').classList.add('sigue'); $('.prox').classList.add('ver'); A.pagina(); await dormir(3);
   // adiós: tecla aguda cierra el cuaderno con el acorde final (DO mayor)
@@ -2942,7 +3018,7 @@ async function mP_LoNuevo() { // 3.3
   await ej({ tag: 'dos negras vecinas', notas: [p1, p2], pista: 'sigue', pistaFn: () => [61, 63], pal: ['tan', 'tan'] });
   V.bach('libro', 'm', 'der'); V.kb.pista([60], true); await bach('b-c1-056'); V.kb.dorar(60); A.clave(60, 0); await dormir(.6); V.kb.pista([]);
   V.bach('rodillas', 'm', 'der'); await bach('b-c1-057'); await ej({ tag: 'DO del medio', notas: [60], pal: 'DO', pista: 'sigue' });
-  V.bach('canta', 'm', 'der'); await bach('b-c1-058'); V.kb.pista([48], true); T.enAudio(T.vt + .2, at => A.clave(36, at, 1, .9)); await dormir(1.2); await ej({ tag: 'DO grave', notas: [{ pc: 0, lo: 24, hi: 59, hint: 48 }], pista: 'sigue', pistaFn: () => [48], pal: 'DO grave' });
+  V.bach('canta', 'm', 'der'); await bach('b-c1-058'); V.kb.pista([48], true); T.enAudio(T.vt + .2, at => A.clave(36, at, 1, .9)); await dormir(1.2); { const rg = await ej({ tag: 'DO grave', notas: [{ pc: 0, lo: 24, hi: 59, hint: 48 }], pista: 'sigue', pistaFn: () => [48], pal: 'DO grave' }); if (rg.ok) await bach('b-c1-060'); }
   await bach('b-c1-059'); V.kb.pista([72], true); T.enAudio(T.vt + .2, at => A.clave(84, at, 1, .9)); await dormir(1.2); await ej({ tag: 'DO agudo', notas: [{ pc: 0, lo: 61, hi: 108, hint: 72 }], pista: 'sigue', pistaFn: () => [72], pal: 'DO agudo' });
   V.bach('rodillas', 'm', 'der'); await bach('b-c1-064'); await pulso(60, 16);
   await bach('b-c1-065'); V.kb.pista([]);
@@ -2957,11 +3033,11 @@ async function mP_Practica() { // 3.6 + 3.5 cuerpo y canto
   await bach('b-c1-064'); await pulso(60, 16);
   V.bach('canta', 'm', 'der'); await bach('b-c1-069'); await cantoFraseA(.8); await cantoFraseA(.45);
   ES({ fondo: 'sala-tarde', tira: 5, kb: { lo: 36, hi: 84 }, bach: null, tic: ['posado', POS_TIC[0], POS_TIC[1], POS_TIC[2]] });
-  const rondas = [['b-c1-070', 'r1 DO ×4', [60, 60, 60, 60], 'DO'], ['b-c1-071', 'r2 DO grave', [0, 1, 2, 3].map(() => ({ pc: 0, lo: 24, hi: 59, hint: 48 })), 'DO grave'], ['b-c1-089', 'r3 RE', [62, 62, 62, 62], 'RE'], ['b-c1-091', 'r4 DO RE DO RE suave', [60, 62, 60, 62], ['DO', 'RE', 'DO', 'RE']]];
+  const rondas = [['b-c1-070', 'r1 DO ×4', [60, 60, 60, 60], 'DO'], ['b-c1-071', 'r2 DO grave', [0, 1, 2, 3].map(() => ({ pc: 0, lo: 24, hi: 59, hint: 48 })), 'DO grave'], ['b-c1-089', 'r3 RE', [62, 62, 62, 62], 'RE'], ['b-c1-091', 'r4 DO RE DO RE suave', [60, 62, 60, 62], ['DO', 'RE', 'DO', 'RE']], ['b-c1-089', 'r5 RE (vuelta)', [62, 62, 62, 62], 'RE'], ['b-c1-091', 'r6 DO RE DO RE suave (vuelta)', [60, 62, 60, 62], ['DO', 'RE', 'DO', 'RE']]];
   let dijo = false;
   for (let i = 0; i < rondas.length; i++) {
     const [id, tag, notas, pal] = rondas[i]; await bach(id); const c = { tag, notas, modo: 'ritmo', pista: 'sigue', pal, parejo: .25, pistaFn: i === 1 ? () => [48] : null };
-    if (i === 3) c.fuerza = { max: 60 }; let r = await ej(c);
+    if (i === 3 || i === 5) c.fuerza = { max: 60 }; let r = await ej(c);
     if (!r.ok && !r.noEntra) { await bach('b-c1-052'); await pulso(60, 12); } else if (r.ok && !dijo && i >= 1) { dijo = true; }
   }
 }
@@ -3021,7 +3097,7 @@ async function mostrarLogo() {
 const dormirG = seg => new Promise(res => { T.en(seg, res, true); });
 async function mostrarPortada() {
   C.pantalla = 'portada'; V.sello.style.opacity = .9; V.btnPausa.style.display = 'none'; const flujo = ++Flujo.activo;
-  V.fondo('portada-salon-hd'); V.bach(null); V.tic(null); V.limpiarPj(); V.tira(0); V.palabras(null);
+  V.fondo('portada-fondo'); V.bach(null); V.tic(null); V.limpiarPj(); V.tira(0); V.palabras(null);
   const p = V.pantalla('portada', true); p.innerHTML = '<div class="velo"></div><div class="logo ver" style="--s:1"><img class="m" src="arte/logo-m-capital-1k.webp" alt=""><div class="tx"><span class="ip">i&nbsp;Piano</span><span class="sb">El cuaderno de Bach</span></div></div><div class="letrero" style="opacity:0">Toca la nota DO</div>';
   p.style.background = 'transparent'; p.style.zIndex = 5; p.style.opacity = ''; p.style.transition = ''; $('.logo', p).style.transform = 'translateX(-50%) scale(.6)';
   respiran(p);
@@ -3031,7 +3107,7 @@ async function mostrarPortada() {
   A.iniciar(); Portada.arranca(); setTimeout(() => { if (C.pantalla === 'portada' && (ritmoAudioBloqueado() || !A772.ok)) V.toque.style.display = 'block'; }, 900); // sigue sin cortes: la música ya sonaba desde el logo
   // esperar el DO: tecla que no es DO → el DO más cercano brilla + b-gen-034; a la 2.ª equivocada, cualquier tecla abre
   let malas = 0, hecho = false, ult = T.vt;
-  const dicho = T.en(6, function rep() { if (hecho || C.pantalla !== 'portada') return; fondo(Voz.decir('bach', 'b-gen-033')); T.en(15, rep, true); }, true);
+  const dicho = T.en(6, function rep() { if (hecho || C.pantalla !== 'portada') return; if (Entrada.dispositivos.length === 0 && !C.arr.huboPiano) { V.aviso('No encuentro el piano. Revisa que esté encendido y conectado.', true); fondo(Voz.decir('bach', 'b-gen-013')); } else { V.aviso(null); fondo(Voz.decir('bach', 'b-gen-033')); } T.en(15, rep, true); }, true);
   const r = await new Promise(res => { Esc.libre = e => { if (hecho) return; ult = T.vt; if (e.n % 12 === 0 && !Ctl.esControl(e.n)) { hecho = true; res('do'); } else if (malas >= 1) { hecho = true; res('otra'); } else { malas++; let c = Math.round((e.n - 0) / 12) * 12; c = Math.max(36, Math.min(96, c)); V.kb.pista([V.kb.plegar(c) % 12 === 0 ? c : 60], true); fondo(Voz.decir('bach', 'b-gen-034')); lg('portada-mala', { n: e.n }); } }; });
   Esc.libre = null; T.cancelar(dicho); Portada.parar(); V.toque.style.display = 'none'; { const lt = $('.letrero', p); lt.style.animation = 'none'; lt.style.opacity = 0; } V.kb.pista([]); A.glissando(); lg('portada-do', { r });
   await dormirG(1.4); p.classList.remove('on'); V.kb.limpiar();
@@ -3039,8 +3115,15 @@ async function mostrarPortada() {
 // los niños «respiran»: una copia de la zona del piano en la portada, con bordes difuminados, que se escala apenas
 function respiran(p) {
   p.querySelectorAll('.resp').forEach(x => x.remove()); if (!respiran.enganche) { respiran.enganche = true; addEventListener('resize', () => setTimeout(() => { const pp = V.pantallas.portada; if (pp && C.pantalla === 'portada') respiran(pp); }, 60)); }
-  const H = V.H, s = Math.max(1280 / 2752, H / 1536), ox = (1280 - 2752 * s) / 2, oy = (H - 1536 * s) / 2, R = [60, 660, 620, 1450];
-  const d = el('div', 'resp', p); d.style.cssText = 'position:absolute;left:' + (R[0] * s + ox) + 'px;top:' + (R[1] * s + oy) + 'px;width:' + ((R[2] - R[0]) * s) + 'px;height:' + ((R[3] - R[1]) * s) + 'px;background:url(arte/portada-salon-hd.webp) -' + (R[0] * s) + 'px -' + (R[1] * s) + 'px/' + (2752 * s) + 'px ' + (1536 * s) + 'px no-repeat;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 52%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 52%,#000 58%,transparent 100%);transform-origin:40% 90%;animation:resp 4.2s ease-in-out infinite;pointer-events:none';
+  // portada por capas (2400×1350): el salón vacío de fondo (V.fondo), Sarah y David al clave (respiran) y Bach que invita (apenas se mece); posiciones medidas sobre la portada final aprobada
+  const H = V.H, s = Math.max(1280 / 2400, H / 1350), ox = (1280 - 2400 * s) / 2, oy = (H - 1350 * s) / 2;
+  const kbTop = H - 168; // el teclado espejo grande tapa abajo: los pies de cada uno quedan justo sobre las teclas
+  const capa = (nombre, w, h, k, x, y, anim, origen) => {
+    const w0 = w * k * s, h0 = h * k * s, y0 = y * s + oy, f = Math.min(1, (kbTop + 10 - y0) / h0), ww = w0 * f, hh = h0 * f, cx = x * s + ox + w0 / 2;
+    const d = el('div', 'resp', p); d.style.cssText = 'position:absolute;left:' + Math.max(8, Math.min(1280 - ww - 8, cx - ww / 2)) + 'px;top:' + (kbTop + 10 - hh) + 'px;width:' + ww + 'px;height:' + hh + 'px;background:url(arte/' + nombre + '.webp) 0 0/100% 100% no-repeat;transform-origin:' + origen + ';animation:' + anim + ';pointer-events:none;z-index:1'; return d;
+  };
+  capa('portada-ninos', 1712, 1474, .52, 70, 514, 'resp 4.2s ease-in-out infinite', '40% 92%');
+  capa('portada-bach', 1323, 1900, .5, 1640, 340, 'resp 5.6s ease-in-out infinite .8s', '50% 96%');
 }
 
 // ---------- ¿Quién toca hoy? ----------
@@ -3051,7 +3134,7 @@ function lecciónSiguiente(n) {
   const s = seq.find(x => !hechas.includes(x)); return s ? { id: s } : { ninguna: true };
 }
 async function quienToca(post) {
-  const flujo = ++Flujo.activo; C.pantalla = 'quien'; C.quien = null; V.fondo('estudio-dia'); V.limpiarPj(); V.tira(0); V.btnPausa.style.display = 'none'; V.palabras(null);
+  const flujo = ++Flujo.activo; C.pantalla = 'quien'; C.quien = null; V.fondo('rincon-dia'); V.limpiarPj(); V.tira(0); V.btnPausa.style.display = 'none'; V.palabras(null);
   { const pp = V.pantallas.portada; if (pp) { pp.style.transition = 'none'; pp.style.opacity = 0; pp.classList.remove('on'); } const pc0 = V.pantallas.cuaderno; if (pc0) { pc0.classList.remove('on'); pc0.style.transition = 'opacity .8s'; pc0.style.opacity = 0; setTimeout(() => { if (C.pantalla === 'quien') pc0.innerHTML = ''; }, 900); } }
   const p = V.pantalla('quien', true); p.style.background = 'rgba(30,18,6,.28)'; const hoy = Dia.hoy();
   const sell = n => G.d.ninos[n].ultima === hoy;
@@ -3078,16 +3161,16 @@ async function bach_(r) { await Voz.decir('bach', 'b-gen-035-' + (r === 'david' 
 
 // ---------- ya hizo su lección hoy (§1.5): página, oír mi página, dúo libre ----------
 async function yaHizo(n) {
-  C.pantalla = 'ya-hizo'; V.fondo('sala-tarde'); V.limpiarPj(); V.kb.mostrar(false); V.bach('libro', 'p', 'izq'); const k = G.d.ninos[n], h = k.hechas[k.hechas.length - 1] || { id: 'l1' };
+  C.pantalla = 'ya-hizo'; V.pantalla('quien', false); V.fondo('sala-tarde'); V.limpiarPj(); V.kb.mostrar(false); V.bach('libro', 'm', 'izq'); const k = G.d.ninos[n], h = k.hechas[k.hechas.length - 1] || { id: 'l1' };
   const P = paginaHTML(h.id, n), pc = V.pantalla('cuaderno', true); pc.style.opacity = ''; pc.style.transition = ''; pc.style.background = 'rgba(14,8,2,.35)'; pc.innerHTML = '<div class="pagina">' + P.html + '</div>'; plumaEn($('#l-hoy'), P.hoy, .1); plumaEn($('#l-prox'), P.prox, .1);
-  await Voz.decir('bach', 'b-gen-005'); await Voz.decir('bach', 'b-gen-036'); await Voz.decir('bach', 'b-gen-030'); await Voz.decir('bach', 'b-gen-006');
+  await Voz.decir('bach', 'b-gen-005'); await Voz.decir('bach', 'b-gen-036'); await Voz.decir('bach', 'b-gen-030'); // solo oír su página o escuchar a Mozart (sin dúo libre, decisión de Daniel)
   Esc.control = null; let res = null; const quieto = T.en(120, () => { res = 'dormir'; Esc.libre && Esc.libre({ n: -1 }); }, true);
   C.arr.idx = 0; C.arr.esperando = [60]; C.arr.modo = 'ya-hizo'; C.arr.serial = (C.arr.serial || 0) + 1;
   for (;;) {
     const e = await new Promise(rs => { Esc.libre = ev => rs(ev); }); Esc.libre = null;
     if (e.n === -1) { pc.classList.remove('on'); V.oscuro(true); V.vela(true, 590, 300); lg('vela', {}); return 'dormir'; }
     if (Ctl.esGrave(e.n)) break;
-    if (Ctl.esAguda(e.n)) { pc.classList.remove('on'); await duoLibre(h.id, n); pc.classList.add('on'); continue; }
+    if (Ctl.esAguda(e.n)) { pc.classList.remove('on'); await escucharMozart(); pc.classList.add('on'); continue; }
     const g = (k.grab || []); if (g.length) { const t0 = T.vt + .3; g.forEach(([nn, tt, v]) => T.enAudio(t0 + tt, at => A.piano(nn, v || 80, at, .9))); await dormirG((g[g.length - 1][1]) + 1.2); }
   }
   T.cancelar(quieto); pc.classList.remove('on'); return 'volver';
@@ -3156,6 +3239,7 @@ async function sesion() {
     else {
       for (;;) {
         n = await quienToca(post); post = null; const s = lecciónSiguiente(n);
+        try { if (new Date(Dia.hoy() + 'T12:00:00').getDay() === 5 && !s.ya) await Voz.decir('bach', 'b-gen-007'); } catch (e) { } // viernes: «Hoy también te espera papá»
         if (s.ya) { await Voz.decir('bach', 'b-gen-004'); const r = await yaHizo(n); if (r === 'dormir') return; continue; }
         if (s.ninguna) { await Voz.decir('bach', 'b-gen-010'); const r = await yaHizo(n); if (r === 'dormir') return; continue; }
         tipo = s.id; break;

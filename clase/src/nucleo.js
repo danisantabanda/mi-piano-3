@@ -60,7 +60,7 @@ const Hist = {
   // al terminar una lección (completa o «terminar por hoy»): fecha, minutos, lección, ejercicios [{tag, ok, total}], aporreos, ayudas, pausas
   registrar(n, tipo, reg, fin) {
     const k = G.d.ninos[n]; if (!k) return; const c = C.cnt || {};
-    const s = { fecha: reg.fecha, min: +(Math.max(0, T.vt - reg.t0) / 60).toFixed(1), leccion: tipo, fin: fin === 'completa' ? 'completa' : 'terminada',
+    const s = { fecha: reg.fecha, min: +(Math.max(0, T.vt - reg.t0 - (reg.lapiz || 0)) / 60).toFixed(1), leccion: tipo, fin: fin === 'completa' ? 'completa' : 'terminada',
       ejercicios: (reg.medido || []).map(m => ({ tag: m.tag, ok: m.aciertos || 0, total: m.total || 0 })), aporreos: c.aporreos || 0, ayudas: { demos: c.demos || 0, tic: c.tic || 0 }, pausas: (reg.pausas || []).length };
     k.sesiones.push(s); if (k.sesiones.length > Hist.MAX) k.sesiones.splice(0, k.sesiones.length - Hist.MAX); G.guardar(); lg('historial', { n, tipo, min: s.min }); return s;
   },
@@ -122,7 +122,7 @@ const A = {
   clave(n, at, dur = .5, v = .8) { if (Mus.aMidi()) { Salida.nota(n, Math.round(v * 110), at, Math.max(.25, dur)); return; } if (!A.listo) return; try { const K = KitSonido; K.instrumentos.arpa(K.bus('efectos'), n, Math.max(at || 0, K.ahora()), dur, v); } catch (e) { } },
   tic(uno, at) { if (!A.listo) return; try { const K = KitSonido, t = Math.max(at || 0, K.ahora()); K.percusion.palitos(K.bus('efectos'), t, uno ? .75 : .5); if (uno) K.instrumentos.celesta(K.bus('efectos'), 91, t, .5, .3); } catch (e) { } },
   // la cuenta de Tic: pitido que sube en el uno
-  cuenta(k, at) { if (!A.listo) return; try { const K = KitSonido; K.instrumentos.flauta(K.bus('efectos'), k === 1 ? 91 : 86, Math.max(at || 0, K.ahora()), .1, .35); } catch (e) { } },
+  cuenta(k, at) { if (!A.listo) return; if (Sfx.hay('tic-' + k)) { try { const ac = KitSonido.contexto(), s = ac.createBufferSource(), g = ac.createGain(); s.buffer = Sfx.buf['tic-' + k]; g.gain.value = .95; s.connect(g); g.connect(KitSonido.bus('efectos').entrada); s.start(Math.max(at || 0, KitSonido.ahora())); lg('tic-voz', { k }); return; } catch (e) { } } try { const K = KitSonido; K.instrumentos.flauta(K.bus('efectos'), k === 1 ? 91 : 86, Math.max(at || 0, K.ahora()), .1, .35); } catch (e) { } },
   pito(notas, at) { if (!A.listo) return; try { const K = KitSonido; let t = Math.max(at || 0, K.ahora()); notas.forEach((n, i) => { K.instrumentos.flauta(K.bus('efectos'), n, t + i * .13, .11, .45); K.instrumentos.celesta(K.bus('efectos'), n, t + i * .13, .2, .2); }); } catch (e) { } },
   hola() { Sfx.suena('campanita-tic', () => A.pito([84, 88, 91])); }, feliz() { A.pito([88, 91, 96, 100]); },
   palma(at, v = .7) { if (!A.listo) return; try { const K = KitSonido, t = Math.max(at || 0, K.ahora()); K.percusion.rim(K.bus('efectos'), t, v); K.percusion.shaker(K.bus('efectos'), t + .01, v * .6); } catch (e) { } },
@@ -208,15 +208,15 @@ const Voz = {
   // devuelve una promesa que termina cuando acaba la frase (en tiempo virtual)
   decir(quien, id, op) {
     op = op || {};
-    const texto = (op.texto || (quien === 'bach' ? Voz.txt[id] : Voz.txtOtros[id]) || id), real = quien === 'bach' ? (Voz.dur[id] || Math.max(1.5, texto.length * .07)) : Math.max(2.4, texto.length * .075);
+    const texto = (op.texto || (quien === 'bach' ? Voz.txt[id] : Voz.txtOtros[id]) || id), real = Voz.dur[id] ? Voz.dur[id] : quien === 'bach' ? (Voz.dur[id] || Math.max(1.5, texto.length * .07)) : Math.max(2.4, texto.length * .075);
     const dur = T.vel > 1 ? Math.min(real, .3 * T.vel) : real;
     lg('frase', { id, quien });
     C.frases = C.frases || []; C.frases.push(id);
-    if (quien === 'bach') { V.habla(true); try { Portada.duck(true); } catch (e) { } } else { V.cartela(quien, texto); Pers.texto(quien, texto, dur); } // Mozart y Tic (sin voz): la boca sigue las sílabas del texto
+    if (quien === 'bach') { V.habla(true); try { Portada.duck(true); } catch (e) { } } else { V.cartela(quien, texto); if (!Voz.dur[id]) Pers.texto(quien, texto, dur); } // Mozart y Tic (sin voz): la boca sigue las sílabas del texto
     if (Q.get('subtitulos') === '1' && quien === 'bach') V.subtitulo(texto);
     let a = null;
-    if (quien === 'bach' && Voz.dur[id] && !(window.__sinVoz)) {
-      try { a = new Audio('voces/' + id + '.ogg'); a.volume = 1; Voz.audios.add(a); Pers.voz('bach', a, texto, dur); a.play().catch(() => { }); if (T.vel > 1) T.en(.3 * T.vel, () => { try { a.pause(); } catch (e) { } }); } catch (e) { }
+    if (Voz.dur[id] && !(window.__sinVoz)) {
+      try { a = new Audio('voces/' + id + '.ogg'); a.volume = 1; Voz.audios.add(a); Pers.voz(quien, a, texto, dur); a.play().catch(() => { }); if (T.vel > 1) T.en(.3 * T.vel, () => { try { a.pause(); } catch (e) { } }); } catch (e) { }
     }
     Voz.actual = { a, id };
     return M.espera((fin, p) => {

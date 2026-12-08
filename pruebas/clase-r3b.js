@@ -28,25 +28,17 @@ const R = {}; let fallos = 0; const ok = (n, c, d) => { R[n] = c ? 'ok' : 'FALLA
     await pg.evaluate(() => { for (let i = 0; i < 130; i++) Hist.registrar('david', 'preludio', { fecha: Dia.hoy(), t0: T.vt, medido: [], pausas: [] }, 'completa'); });
     const n = await pg.evaluate(() => JSON.parse(localStorage.getItem(G.k)).ninos.david.sesiones.length); ok('historial: máximo 120 entradas', n === 120, n);
     ok('historial: sin errores de consola', errs.length === 0, errs.join(' | ')); await cx.close(); }
-  // ---- 3 · guía imprimible: UNA hoja A4 por guía, una guía por lección ----
-  { const { cx, pg, errs } = await abrir(BASE + 'guia/?g=todas', { width: 1000, height: 1100 }); await pg.waitForTimeout(1200);
-    const q = await pg.evaluate(() => ({ pags: document.querySelectorAll('.pag').length, tabs: [...document.querySelectorAll('.barra button:not(.imp)')].map(x => x.textContent), titulos: [...document.querySelectorAll('.pag')].map(p => p.getAttribute('aria-label')), imgs: [...document.querySelectorAll('.pag image')].map(i => i.getAttribute('href')), imprimir: !!document.getElementById('imprimir'), volver: document.getElementById('volver').getAttribute('href'), textos: [...document.querySelectorAll('.pag')].map(p => p.textContent) }));
-    ok('guía: pestañas «Sarah · Lección 1», «David · Preludio», «David · Lección 1» y «Todas»', JSON.stringify(q.tabs) === JSON.stringify(['Sarah · Lección 1', 'David · Preludio', 'David · Lección 1', 'Todas']), JSON.stringify(q.tabs));
-    ok('guía: tres hojas, una por guía, con el nombre del niño', q.pags === 3 && q.titulos.join('|') === 'Guía de Sarah · Lección 1|Guía de David · Preludio|Guía de David · Lección 1', JSON.stringify(q.titulos));
-    ok('guía: Sarah solo en la de Sarah y David solo en las de David', /Guía de Sarah/.test(q.textos[0]) && !/David/.test(q.textos[0]) && !/Sarah/.test(q.textos[1]) && !/Sarah/.test(q.textos[2]));
-    ok('guía: las dos manos en línea, rotuladas, y la cara del niño', ['mano-izq-linea', 'mano-der-linea', 'cara-sarah-linea', 'cara-david-linea'].every(n => q.imgs.some(h => h.includes(n))) && /mano izquierda/.test(q.textos[0]) && /mano derecha/.test(q.textos[0]), JSON.stringify(q.imgs));
-    ok('guía: hay botón Imprimir', q.imprimir, JSON.stringify(q));
-    for (const f of ['mano-izq-linea.png', 'mano-der-linea.png', 'cara-sarah-linea.png', 'cara-david-linea.png']) { const st = await pg.evaluate(async f => (await fetch('../arte/' + f)).status, f); ok('guía: ' + f + ' existe en web/clase/arte', st === 200, st); }
+  // ---- 3 · guía imprimible ----
+  { const { cx, pg, errs } = await abrir(BASE + 'guia/?g=todo', { width: 1000, height: 1100 }); await pg.waitForTimeout(1200);
+    const q = await pg.evaluate(() => ({ pags: document.querySelectorAll('.pag').length, l1: document.querySelectorAll('#g-l1 .pag').length, pre: document.querySelectorAll('#g-preludio .pag').length, titulos: [...document.querySelectorAll('.cab .gt')].map(x => x.textContent).filter((x, i, a) => a.indexOf(x) === i), mano: (() => { const i = document.querySelector('image'); return i ? i.getAttribute('href') : null; })(), imprimir: !!document.getElementById('imprimir'), volver: document.getElementById('volver').getAttribute('href') }));
+    ok('guía: 3 hojas de la Lección 1 y 3 del Preludio, con sus títulos', q.l1 === 3 && q.pre === 3 && q.titulos.includes('Guía de la Lección 1 · Sarah y David') && q.titulos.includes('Guía del Preludio · David'), JSON.stringify(q));
+    ok('guía: la mano usa arte/mano-nino.webp y hay botón Imprimir', q.mano === '../arte/mano-nino.webp' && q.imprimir, JSON.stringify(q));
+    const img = await pg.evaluate(async () => { const r = await fetch('../arte/mano-nino.webp'); return r.status; }); ok('guía: la imagen de la mano existe en web/clase/arte', img === 200, img);
     const dims = await pg.evaluate(() => { const p = document.querySelector('.pag'); const r = p.getBoundingClientRect(); return { w: r.width, h: r.height }; }); ok('guía: hoja A4 vertical', Math.abs(dims.h / dims.w - 297 / 210) < .02, JSON.stringify(dims));
-    const blanco = await pg.evaluate(() => { const c = getComputedStyle(document.querySelector('.pag')); return c.backgroundColor + '|' + c.backgroundImage; }); ok('guía: papel blanco (sin pergamino)', blanco === 'rgb(255, 255, 255)|none', blanco);
-    await pg.emulateMedia({ media: 'print' });
-    for (const [g, nombre] of [['sarah-l1', 'guia-sarah-leccion-1'], ['david-preludio', 'guia-david-preludio'], ['david-l1', 'guia-david-leccion-1']]) {
-      await pg.evaluate(g => document.getElementById('b-' + g).click(), g); await pg.pdf({ path: OUT + '/' + nombre + '.pdf', preferCSSPageSize: true, printBackground: true });
-      const pags = (fs.readFileSync(OUT + '/' + nombre + '.pdf', 'latin1').match(/\/Type\s*\/Page[^s]/g) || []).length; ok('guía: ' + nombre + '.pdf = exactamente 1 página A4', pags === 1, pags); }
-    await pg.evaluate(() => document.getElementById('b-todas').click()); await pg.pdf({ path: OUT + '/guia-todas.pdf', preferCSSPageSize: true, printBackground: true });
-    { const pags = (fs.readFileSync(OUT + '/guia-todas.pdf', 'latin1').match(/\/Type\s*\/Page[^s]/g) || []).length; ok('guía: «Todas» = 3 páginas', pags === 3, pags); }
+    await pg.emulateMedia({ media: 'print' }); await pg.pdf({ path: OUT + '/guia-todo.pdf', preferCSSPageSize: true, printBackground: true }); await pg.evaluate(() => document.getElementById('b-l1').click()); await pg.pdf({ path: OUT + '/guia-leccion1.pdf', preferCSSPageSize: true, printBackground: true });
+    ok('guía: PDF generado', fs.statSync(OUT + '/guia-todo.pdf').size > 50000);
     ok('guía: sin errores de consola', errs.length === 0, errs.join(' | ')); await cx.close(); }
   // ---- 4 · el service worker lista la guía y la mano ----
-  { const sw = fs.readFileSync(__dirname + '/../web/clase/sw.js', 'utf8'); ok('sw de la clase: guía y manos en línea en la lista', /guia\/index\.html/.test(sw) && /arte\/mano-izq-linea\.png/.test(sw) && /arte\/mano-der-linea\.png/.test(sw)); }
+  { const sw = fs.readFileSync(__dirname + '/../web/clase/sw.js', 'utf8'); ok('sw de la clase: guía y mano en la lista', /guia\/index\.html/.test(sw) && /arte\/mano-nino\.webp/.test(sw)); }
   await b.close(); fs.writeFileSync(OUT + '/resumen-r3b.json', JSON.stringify(R, null, 1)); console.log('RESUMEN ' + JSON.stringify({ ok: Object.values(R).filter(x => x === 'ok').length, fallas: fallos })); process.exit(fallos ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

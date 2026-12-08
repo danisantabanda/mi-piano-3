@@ -65,6 +65,9 @@ async function aporreo() {
   Voz.parar(); V.pulso.act = false; A.silencio(); Esc.limpiar(); V.kb.pista([]); const guard = V.est.bach; V.bach('rodillas', 'm', guard ? guard.lado : 'der');
   await bach('b-gen-016'); await dormir(2); await bach('b-gen-017');
   if (k >= 2 && !C.clase.cuerpoHecho) { C.clase.cuerpoHecho = true; await bach('b-gen-018'); V.tic('posado', POS_TIC[0], POS_TIC[1], POS_TIC[2]); await pulso(60, 30); }
+  if (k >= 3 && C.clase && !C.clase.salidaAporreo) { // el 3.er aporreo: sin castigo; Bach lo invita a escuchar a Mozart y cierra con «mañana seguimos»
+    C.clase.salidaAporreo = true; Esc.limpiar(); lg('aporreo-salida', { k }); await bach('b-gen-019'); await escucharMozart(); await bach('b-gen-026'); C.accion = 'terminar'; throw CANCELA;
+  }
   if (guard) V.bach(guard.pose, guard.tam, guard.lado); Esc.limpiar();
 }
 async function otraCosa() {
@@ -178,13 +181,39 @@ const Duo = {
   },
   async tocarTodo() { const t = Duo.trecho(0, 24, T.vt + .3, null, c => { Part.set({ comp: c }); if (c % 8 === 0) Part.set({ desde: c }); }); await dormir(t - T.vt + .6); Part.set({ comp: -1 }); },
   // el niño toca desde la entrada (c0 = 5 → Sarah «MI MI RE RE DO»; c0 = 6 → David «RE RE DO»). frase: compases de la A (0 o 16)
+  // ENTRADA 3 de Sarah (c.22–24): a tempo con Tic, sin calderón ni corrección; se mide ±0,22 s (solo el inicio de cada nota; el último DO no se mide).
+  // Si no entra, no es error ni se repite: la app toca el final ella sola para que la obra termine.
+  async entradaTempo(cfg) {
+    const K = MUSICA.k265, b = Duo.b, base = cfg.base || 16, c0 = base + 5, R = { aciertos: 0, intentos: 1, tocadas: 0, entro: false };
+    const esp = [64, 64, 62, 62, 60], T0 = T.vt + .4, t5 = T0 + 2 * b * 5, obj = [0, 1, 2, 3, 4].map(k => t5 + k * b);
+    Part.dor = new Set(['21:0', '21:1', '22:0', '22:1', '23:0']); Part.set({ desde: base, comp: -1 });
+    T.en(T0 - T.vt, () => { C.arr.serial = (C.arr.serial || 0) + 1; });
+    Duo.trecho(base, c0, T0, null, c => Part.set({ comp: c, desde: base }));
+    for (let k = 0; k < 2 * 8; k++) T.enAudio(T0 + k * b, at => A.tic(k % 2 === 0, at)); // Tic cuenta y marca el pulso desde el compás 17
+    for (let c = c0; c < c0 + 3; c++) K.lh[c].forEach(([n, d], i) => { const on = K.lh[c].slice(0, i).reduce((s, x) => s + x[1], 0); T.enAudio(T0 + (c - base) * 2 * b + on * b, at => A.piano(n, 56, at, d * b * 1.05 + .15)); });
+    T.en(t5 - T.vt, () => Part.set({ comp: c0 }));
+    C.arr.esperando = esp; C.arr.paso = 'duo a tempo'; C.arr.modo = 'tempo'; C.arr.pulsos = obj; C.arr.idx = 0; C.arr.diag = false; C.arr.serial = (C.arr.serial || 0) + 1; Esc.cola = []; Esc.armado = true;
+    const fin = t5 + 5 * b + .6; let sonoDespues = false;
+    // la semicorchea MI del c.23: la toca la app tras el 2.º RE
+    T.enAudio(t5 + 3 * b + .75 * b, at => { if (K.rh[c0 + 1][2]) A.piano(K.rh[c0 + 1][2][0], 70, at, .5); });
+    // ¿entró? a media negra del tiempo uno: si no, la app toca el final (menos lo que ya pasó)
+    const decide = T.en(t5 + .55 * b - T.vt, () => { if (!R.entro) { for (let c = c0; c < c0 + 3; c++) { let on = 0; K.rh[c].forEach(([n, d], i) => { const tt = T0 + (c - base) * 2 * b + on * b; if (tt > T.vt + .05 && !(c === c0 + 1 && i === 2)) T.enAudio(tt, at => A.piano(n, 74, at, d * b * 1.05 + .15)); on += d; }); } R.sola = true; } });
+    let j = 0;
+    while (T.vt < fin) {
+      const ev = await Esc.sig(Math.max(.05, fin - T.vt)); if (!ev) break; if (ev.n < 60 || ev.n > 83) continue;
+      if (ev.t > t5 - .6 * b) { R.entro = true; }
+      const ok = j < 4 && ev.n % 12 === esp[j] % 12 && Math.abs(ev.t - obj[j]) <= .22; R.tocadas++; if (ok) R.aciertos++; if (R.entro) { j = Math.min(j + 1, 5); if (j >= 5) break; }
+    }
+    T.cancelar(decide); C.arr.modo = null; C.arr.pulsos = null; await dormir(Math.max(0, fin - T.vt) + .6); Part.set({ comp: -1 });
+    return R;
+  },
   async entrada(cfg) {
-    const K = MUSICA.k265, b = Duo.b, base = cfg.base || 0, c0 = base + cfg.c0, dorados = cfg.notas.map(d => Object.assign({}, d, { c: base + d.c })); // notas relativas a la A: [{c,i,n (octava 5)}]
+    const K = MUSICA.k265, b = Duo.b, base = cfg.base || 0, desde = cfg.desde != null ? cfg.desde : base, c0 = cfg.abs ? cfg.c0 : base + cfg.c0, dorados = cfg.notas.map(d => Object.assign({}, d, { c: cfg.abs ? d.c : base + d.c })); // notas relativas a la A: [{c,i,n (octava 5)}]
     const R = { aciertos: 0, intentos: 0, tocadas: 0 };
     const omitir = new Set(dorados.map(d => d.c + ':' + d.i)); omitir.add((base + 6) + ':2'); // la semicorchea la toca la app
     for (;;) { // se repite desde el comienzo de la frase si aporrea
       Part.dor = new Set(dorados.map(d => d.c + ':' + d.i)); Part.set({ desde: base, comp: -1 });
-      const t = Duo.trecho(base, c0, T.vt + .3, null, c => Part.set({ comp: c, desde: base })); await dormir(t - T.vt + .1);
+      const t = Duo.trecho(desde, c0, T.vt + .3, null, c => Part.set({ comp: c, desde: base })); await dormir(t - T.vt + .1);
       // calderón: espera
       Part.set({ comp: c0 }); let i = 0, ult = null, antes = null;
       const esp = dorados.map(d => d.n - 12); C.arr.esperando = esp; C.arr.paso = 'duo'; C.arr.serial = (C.arr.serial || 0) + 1; C.arr.modo = 'duo'; C.arr.diag = false;

@@ -1,12 +1,12 @@
 {
  "id": "david",
- "ancho": 464,
+ "ancho": 437,
  "alto": 1000,
- "altoVisible": 998,
- "anchoVisible": 462,
+ "altoVisible": 1000,
+ "anchoVisible": 437,
  "pie": [
-  232,
-  999
+  218,
+  1000
  ],
  "cuadros": [
   {

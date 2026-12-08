@@ -16,6 +16,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1a1008;font-family:
 #palabras span{padding:0 12px;border-radius:10px;transition:background .2s,color .2s}
 #palabras span.on{background:var(--oro2);color:#fff;text-shadow:0 1px 2px rgba(90,50,0,.6)}
 #palabras.sm{font-size:36px}
+#palabras.duo{top:466px}
 #tira{z-index:41;position:absolute;left:50%;top:14px;transform:translateX(-50%);display:flex;gap:14px;padding:8px 22px;border-radius:30px;background:rgba(243,230,196,.82);border:2px solid var(--oro);transition:opacity .6s}
 #tira i{display:block;width:16px;height:16px;border-radius:50%;border:2px solid var(--tinta);background:transparent;transition:all .5s}
 #tira i.hecho{background:var(--sello);border-color:#6a1010}
@@ -57,7 +58,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1a1008;font-family:
 .ng.neg{display:block}
 .bl.mal,.ng.mal{background:linear-gradient(#e3dcec,#b8aac8)}
 @keyframes piz{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
-.kdedo{position:absolute;bottom:12px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:#fbf1d8;border:3px solid var(--oro);text-align:center;font:700 19px/24px Andika,sans-serif;z-index:3;color:var(--tinta)}
+.kdedo{position:absolute;bottom:12px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:#1d3a8a;border:3px solid #fff;text-align:center;font:700 19px/24px Andika,sans-serif;z-index:3;color:#fff}
 .pant{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .8s ease}
 .pant.on{opacity:1;pointer-events:auto}
 #p-logo{background:radial-gradient(ellipse at center,#f6ebcc,#e2c88e 70%,#c9a460);display:flex;align-items:center;justify-content:center;z-index:50}
@@ -161,6 +162,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1a1008;font-family:
 #ruta .lin{position:absolute;left:0;right:0;top:13px;height:2px;border-radius:2px;background:rgba(201,151,26,.4);box-shadow:0 0 6px rgba(232,185,60,.25)}
 #ruta .hec{position:absolute;left:0;top:12px;height:4px;border-radius:3px;width:0;background:linear-gradient(90deg,rgba(232,185,60,.25),#e8b93c);box-shadow:0 0 8px rgba(232,185,60,.7);transition:width 1.4s ease}
 #ruta .mojones i{position:absolute;top:10px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:rgba(243,230,196,.9);border:1.5px solid var(--oro)}
+#ruta .mojones i.ok{background:radial-gradient(circle at 35% 30%,#d94a4a,#8a1414);border-color:#6a0f0f;box-shadow:0 0 5px rgba(160,30,30,.6)}
 #ruta .tic{position:absolute;top:-1px;width:40px;height:30px;margin-left:-20px;left:0;background:center/contain no-repeat;transition:left 1.4s ease;filter:drop-shadow(0 2px 3px rgba(40,20,0,.55))}
 #ruta.sin .hec,#ruta.sin .tic{transition:none}
 .chip img.manoic{width:78px;height:78px;object-fit:cover;border-radius:12px}

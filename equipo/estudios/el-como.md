@@ -31,7 +31,7 @@ Guardián de la pedagogía (con el sombrero del Guardián de la clase), 7-dic-20
 - **Aporreo** (dos notas a menos de 0,1 s, o muchas sin pulso): la música para. Bach muestra el gesto de silencio (manos en las rodillas) y retoma desde la frase. No avanza ni cuenta. Si vuelve a pasar, la clase salta a un bloque de cuerpo y canto.
 - **Teclas de control:** cualquier tecla sigue; la más grave = otra vez; la más aguda = sigamos.
 
-**Clase 1, martes 26 de enero, 15 minutos cada uno** (Mozart, tema de las Variaciones K. 265: el niño toca un trozo literal y la app toca el resto, copiado de la partitura):
+**Clase 1, martes 26 de enero, 15 minutos de piano cada uno (más las guías; ver DECISIONES, 8-dic)** (Mozart, tema de las Variaciones K. 265: el niño toca un trozo literal y la app toca el resto, copiado de la partitura):
 
 | min | Sarah | David |
 |---|---|---|

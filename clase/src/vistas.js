@@ -2,7 +2,7 @@
 // =====================================================================
 //  VISTAS: fondos, personajes recortados por código, teclado espejo, palabras, cartelas, iconos
 // =====================================================================
-const ARTE = (/*@arte*/'portada-salon-hd estudio-dia sala-dia sala-tarde sala-velas rincon-dia pausa-cuaderno mano-nino retratos-ninos ninos-venia bach-poses tic-posado aplauso logo-m-capital-1k cartela').split(' ');
+const ARTE = (/*@arte*/'libro-1 libro-2 libro-3 libro-4 libro-5 postura-bach-sentarse postura-bach-pies postura-bach-espalda postura-bach-mano postura-sarah-sentada postura-sarah-espalda postura-sarah-pies postura-sarah-mano postura-david-sentado postura-david-pies postura-david-espalda postura-david-mano retrato-sarah retrato-david retrato-bach retrato-mozart retrato-tic portada-fondo portada-ninos portada-bach estudio-dia sala-dia sala-tarde sala-velas rincon-dia pausa-cuaderno mano-nino retratos-ninos ninos-venia bach-poses tic-posado aplauso logo-m-capital-1k cartela').split(' ');
 const IMG = {};
 // rectángulos medidos sobre las láminas de 1376×768
 const REC = {
@@ -49,8 +49,7 @@ function prepararSprites() {
   Object.keys(REC.david).forEach(k => SP.david[k] = recorte(N, REC.david[k], true));
   Object.keys(REC.tic).forEach(k => SP.tic[k] = recorte(T_, REC.tic[k], true, REC.ticBorra[k]));
   Object.keys(REC.ap).forEach(k => SP.ap[k] = recorte(P, REC.ap[k], true));
-  SP.ret.sarah = recorte(R, RET.sarah, false); SP.ret.david = recorte(R, RET.david, false);
-  SP.ret.bach = recorte(L, RET.bach, false); SP.ret.mozart = recorte(P, RET.mozart, false); SP.ret.tic = recorte(T_, [160, 195, 400, 380], true);
+  ['sarah', 'david', 'bach', 'mozart', 'tic'].forEach(k => { const im = IMG['retrato-' + k]; SP.ret[k] = im ? { url: im.src, w: im.naturalWidth, h: im.naturalHeight } : null; }); // retratos de los personajes finales (cara de cada hoja)
 }
 
 // ---------- iconos dibujados ----------
@@ -73,7 +72,7 @@ const SVG = {
     const P = [[242, 470], [393, 230], [537, 190], [661, 240], [757, 363]]; // centros de los círculos, un poco por dentro de cada punta (px del original)
     let s = '<div class="mano" style="position:relative;height:100%;aspect-ratio:1/1;max-width:100%;margin:0 auto"><img src="arte/mano-nino.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 64% 62% at 50% 52%,#000 66%,transparent 100%);mask-image:radial-gradient(ellipse 64% 62% at 50% 52%,#000 66%,transparent 100%)" draggable="false">';
     P.forEach(([x, y], i) => { const on = !marc || marc.includes(i + 1);
-      s += '<div class="dedo' + (on ? ' on' : '') + '" style="position:absolute;left:' + (x / 10.24).toFixed(2) + '%;top:' + (y / 10.24).toFixed(2) + '%;width:11.5%;height:11.5%;margin:-5.75% 0 0 -5.75%;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 ' + (on ? 1 : .8) + 'em Andika,sans-serif;color:' + (on ? '#fff' : 'rgba(255,246,220,.9)') + ';container-type:size;background:' + (on ? 'radial-gradient(circle at 35% 30%,#ffe48a,#c9971a 70%)' : 'rgba(150,120,70,.45)') + ';border:3px solid ' + (on ? '#8a5a08' : 'rgba(90,60,20,.4)') + ';box-shadow:' + (on ? '0 0 0 4px rgba(255,214,90,.55),0 0 18px 6px rgba(255,200,60,.75)' : 'none') + ';opacity:' + (on ? 1 : .6) + '"><span style="font-size:60cqh;line-height:1;text-shadow:0 1px 2px rgba(80,40,0,.7)">' + (i + 1) + '</span></div>'; });
+      s += '<div class="dedo' + (on ? ' on' : '') + '" style="position:absolute;left:' + (x / 10.24).toFixed(2) + '%;top:' + (y / 10.24).toFixed(2) + '%;width:11.5%;height:11.5%;margin:-5.75% 0 0 -5.75%;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 ' + (on ? 1 : .8) + 'em Andika,sans-serif;color:' + (on ? '#fff' : 'rgba(255,246,220,.9)') + ';container-type:size;background:' + (on ? 'radial-gradient(circle at 35% 30%,#5b82e0,#1d3a8a 70%)' : 'rgba(150,120,70,.45)') + ';border:3px solid ' + (on ? '#fff' : 'rgba(90,60,20,.4)') + ';box-shadow:' + (on ? '0 0 0 4px rgba(70,110,220,.5),0 0 18px 6px rgba(70,110,230,.7)' : 'none') + ';opacity:' + (on ? 1 : .6) + '"><span style="font-size:60cqh;line-height:1;text-shadow:0 1px 2px rgba(80,40,0,.7)">' + (i + 1) + '</span></div>'; });
     return s + '</div>';
   },
 };
@@ -112,7 +111,7 @@ V.encajar = function () {
 V.pantalla = (id, on) => { let p = V.pantallas[id]; if (!p) { p = V.pantallas[id] = el('div', 'pant', V.E); p.id = 'p-' + id; } p.classList.toggle('on', !!on); return p; };
 V.fondo = function (nombre, ms) {
   if (V.bgN === nombre) return; V.bgN = nombre; const n = V.bg[1 - V.bgI], v = V.bg[V.bgI];
-  n.style.backgroundImage = nombre ? 'url(arte/' + nombre + '.webp)' : 'none'; if (nombre === 'portada-salon-hd') n.style.backgroundPosition = 'center'; else n.style.backgroundPosition = 'center';
+  n.style.backgroundImage = nombre ? 'url(arte/' + nombre + '.webp)' : 'none'; n.style.backgroundPosition = 'center'; n.style.transition = 'none'; n.style.transform = ''; void n.offsetWidth; n.style.transition = '';
   n.classList.add('on'); v.classList.remove('on'); V.bgI = 1 - V.bgI; V.est.fondo = nombre; if (ms === 0) { n.style.transition = v.style.transition = 'none'; requestAnimationFrame(() => { n.style.transition = v.style.transition = ''; }); }
 };
 // personajes: una capa de sprites por nombre
@@ -127,7 +126,7 @@ V.sp = function (id, sp, x, y, w, op) {
 // un personaje con cuadros completos en una pose, apoyado sobre el suelo en x (centro) y a «bottom» px del borde de abajo; null si no tiene hojas (se usa el recorte de siempre)
 V.persona = function (id, pose, x, alto, bottom, z) { if (!Pers.tiene(id)) return null; const P = Pers.crear(id); P.pose(pose); P.el.classList.remove('resp'); return P.colocar({ alto, x, bottom, z: z || 7 }); };
 V.ocultar = id => { const d = V.pj[id]; if (d) d.style.opacity = 0; };
-V.limpiarPj = () => { Object.keys(V.pj).forEach(k => { V.pj[k].style.opacity = 0; }); V.cartelaOculta(); V.palabras(null); V.partitura && V.partitura(null); V.hoja(null); V.chips(null); V.est.bach = null; V.est.tic = null; };
+V.limpiarPj = () => { Object.keys(V.pj).forEach(k => { const s = V.pj[k].style; s.transition = 'none'; s.opacity = 0; void V.pj[k].offsetWidth; s.transition = ''; }); /* sin fundido: nadie se queda a medias sobre la escena que sigue */ V.cartelaOculta(); V.palabras(null); V.partitura && V.partitura(null); V.hoja(null); V.chips(null); V.est.bach = null; V.est.tic = null; };
 const TAM = { g: 470, m: 430, p: 300 }; // alto de Bach (cuerpo entero): ~430 px junto a la acción
 const POSE_HOJA = { libro: 'libro', escribe: 'escribe', escribe2: 'escribe', canta: 'canta', rodillas: 'sentado' };
 V.bach = function (pose, tam, lado, op) {
@@ -175,7 +174,7 @@ V.ruta = { v: -1, n: 0, img: false, max: 0, clase: null };
 V.rutaProgreso = function () {
   const c = C.clase; if (!c || c.libre || !LECCIONES[c.tipo]) return -1; const n = LECCIONES[c.tipo].momentos.length;
   if (c.velaApagada || c.fin === 'completa') return 1;
-  const ejs = Math.max(0, ((c.reg && c.reg.medido) ? c.reg.medido.length : 0) - (c.ej0 || 0)), dt = Math.max(0, T.vt - (c.tMom != null ? c.tMom : T.vt)), f = .92 * (1 - Math.exp(-(dt + 14 * ejs) / 110));
+  const ejs = Math.max(0, ((c.reg && c.reg.medido) ? c.reg.medido.length : 0) - (c.ej0 || 0)), dt = Math.max(0, T.vt - (c.tMom != null ? c.tMom : T.vt)), f = Math.min(.85, .12 * ejs); /* solo avanza al terminar un ejercicio o un momento */
   return Math.min(1, ((c.idx || 0) + f) / n);
 };
 V.rutaCuadro = function () {
@@ -184,11 +183,12 @@ V.rutaCuadro = function () {
   if (!on) { R.clase = null; R.max = 0; return; }
   const L = LECCIONES[C.clase.tipo]; if (!L) return;
   if (R.n !== L.momentos.length) { R.n = L.momentos.length; E.querySelector('.mojones').innerHTML = new Array(R.n + 1).fill('<i></i>').join(''); [...E.querySelectorAll('.mojones i')].forEach((m, i) => { m.style.left = (i / R.n * 100) + '%'; }); }
-  if (!R.img) { const url = Pers.tiene('tic') ? Pers.datos.tic.cuadros[0].url : (SP.tic.cuerpo && SP.tic.cuerpo.url); if (url) { E.querySelector('.tic').style.backgroundImage = 'url(' + url + ')'; R.img = true; } }
+  if (!R.img) { E.querySelector('.tic').style.backgroundImage = 'url("data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M54 5C36 7 22 21 18 43l-6 13 4 2 6-10C44 45 56 27 54 5z" fill="#e8b93c" stroke="#7a4a0e" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 46C28 34 38 24 50 12" stroke="#7a4a0e" stroke-width="2" fill="none"/></svg>') + '")'; R.img = true; } // la pluma dorada de Bach (distinta de la pluma de las pausas)
+  [...E.querySelectorAll('.mojones i')].forEach((m, i) => m.classList.toggle('ok', i > 0 && i <= (C.clase.idx || 0) + (C.clase.velaApagada ? 1 : 0))); // sello rojo por cada momento terminado
   if (R.clase !== C.clase) { R.clase = C.clase; R.max = 0; E.classList.add('sin'); void E.offsetWidth; requestAnimationFrame(() => E.classList.remove('sin')); } // clase nueva: el Tic vuelve al inicio sin recorrer la barra
   const p = Math.max(R.max, V.rutaProgreso()); R.max = p; const q = Math.round(p * 1000) / 10; if (q !== R.v) { R.v = q; E.querySelector('.hec').style.width = q + '%'; E.querySelector('.tic').style.left = q + '%'; }
 };
-V.palabras = function (txt, hl, peq) { V.pal.classList.toggle('sm', !!peq); if (txt == null) { V.pal.style.opacity = 0; return; } const ws = Array.isArray(txt) ? txt : String(txt).split(' '); V.pal.innerHTML = ws.map((w, i) => '<span class="' + (hl === i || hl === 'todas' ? 'on' : '') + '">' + w + '</span>').join(''); V.pal.style.opacity = 1; };
+V.palabras = function (txt, hl, peq) { V.pal.classList.toggle('sm', !!peq); V.pal.classList.toggle('duo', !!V.est.duo); /* con la partitura grande, las palabras van debajo de ella */ if (txt == null) { V.pal.style.opacity = 0; return; } const ws = Array.isArray(txt) ? txt : String(txt).split(' '); V.pal.innerHTML = ws.map((w, i) => '<span class="' + (hl === i || hl === 'todas' ? 'on' : '') + '">' + w + '</span>').join(''); V.pal.style.opacity = 1; };
 V.tira = function (n) { V.tiraE.style.opacity = 0; /* la tira de 7 puntos se reemplazó por la barra «ruta» (más discreta) */ [...V.tiraE.children].forEach((i, k) => { i.className = n && k + 1 < n ? 'hecho' : n && k + 1 === n ? 'ahora' : ''; }); V.est.tira = n; };
 V.aviso = function (txt, peq) { V.avisoE.style.opacity = txt ? 1 : 0; if (txt) { V.avisoE.textContent = txt; V.avisoE.classList.toggle('peq', !!peq); } };
 V.subtitulo = function (txt) { if (!V.subE) V.subE = el('div', 'sub', V.E); V.subE.style.opacity = txt ? 1 : 0; if (txt) V.subE.textContent = txt; };
@@ -246,3 +246,6 @@ V.pausaUI = function (si, op) {
   p.classList.add('on');
 };
 V.vela = function (si, x, y) { let v = V.velaE; if (!v) { v = V.velaE = el('div', 'vela', V.E, '<div class="llama"></div><div class="cuerpo"></div>'); v.style.zIndex = 45; } if (x != null) { v.style.left = x + 'px'; v.style.top = y + 'px'; } v.style.opacity = si ? 1 : 0; v.classList.remove('apaga'); return v; };
+
+// zoom lento del fondo actual (planos de cine del cuaderno): de 100 % a «a» en «seg» segundos
+V.zoomFondo = function (a, seg) { const n = V.bg[V.bgI]; n.style.transition = 'opacity .6s, transform ' + seg + 's ease-out'; n.style.transform = 'scale(' + a + ')'; };

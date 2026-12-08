@@ -9,7 +9,7 @@ Detalle de cada decisión: `../PROYECTO.md`. Lo que se va decidiendo ahora: `DEC
 
 ## 1. Para qué existe
 Que Sarah (6) y David (4) sean **pequeños músicos completos**: tocar, cantar, leer, acompañar e inventar. Meta visible: Sarah en el equipo de alabanza de la iglesia a los 9. David va por el mismo camino, a su paso, sin techo.
-La app enseña y hace practicar de martes a jueves (≈15 min de currículo Sarah, ≈9 min David; luego juego libre). El viernes Daniel da la clase. Hay guías impresas.
+La app enseña y hace practicar de martes a jueves (15 min de piano puro para los dos, más una pizca extra para las guías; el reloj de la lección cuenta el piano y no corre mientras escriben en la hoja; luego juego libre). El viernes Daniel da la clase. Hay guías impresas.
 
 ## 2. Principios de Daniel (no se negocian sin él)
 1. **Aprendizaje sólido primero.** Daniel cede gráficos o juego antes que pedagogía. Disciplina + juego: aporrear no avanza, pero el error es amable.

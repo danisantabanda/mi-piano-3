@@ -23,7 +23,7 @@ async function vigilar(pg) {
 }
 // corre hasta que se cumpla `fin(estado)` o pase el tiempo real; guarda una captura por cada momento nuevo
 async function correr(pg, tag, fin, maxSeg, extra) {
-  const t0 = Date.now(); const momentos = [], pantallas = [], choques = []; let ap = false, ultM = null, ultP = null, ultPaso = null, ncap = 0, st = null, ultCap = 0;
+  const t0 = Date.now(); const momentos = [], pantallas = [], choques = []; let ap = false, ultEsp = '', nPost = 0, ultM = null, ultP = null, ultPaso = null, ncap = 0, st = null, ultCap = 0;
   let previas = new Set();
   // un choque cuenta solo si se ve en dos medidas seguidas (descarta el vuelo de entrada y los fundidos)
   const mide = async (st, donde) => { const c = await pg.evaluate(() => __clase.choques()).catch(() => []); const claves = new Set(c.map(x => (st.leccion || st.pantalla) + (st.momento || '') + x.quien + x.tipo + (x.por || '').replace(/\d+/g, ''))); const f = c.filter(x => previas.has((st.leccion || st.pantalla) + (st.momento || '') + x.quien + x.tipo + (x.por || '').replace(/\d+/g, ''))); previas = claves; if (f.length) f.forEach(x => choques.push(Object.assign({ momento: (st.leccion || st.pantalla) + '/' + (st.momento || '-'), paso: st.paso || null, cuando: donde }, x))); };
@@ -33,6 +33,7 @@ async function correr(pg, tag, fin, maxSeg, extra) {
     if (st.pantalla !== ultP) { ultP = st.pantalla; pantallas.push(st.pantalla); }
     if (m !== ultM) { ultM = m; if (st.momento) momentos.push(st.momento); await espera(900); ultPaso = st.paso; await pg.screenshot({ path: `${OUT}/${tag}-${String(ncap++).padStart(2, '0')}-${(st.momento || st.pantalla).replace(/[^\wáéíóúñ]+/gi, '_')}.png` }); ultCap = Date.now(); }
     else if (st.paso !== ultPaso) { ultPaso = st.paso; if (/^guia hoja/.test(st.paso || '')) { await espera(700); await pg.screenshot({ path: `${OUT}/${tag}-hoja.png` }); } } // la hoja de «La guía en papel»
+    else if (await (async () => { const f = await pg.evaluate(() => (document.getElementById('postura-vista') && document.getElementById('postura-vista').style.opacity === '1' ? 'postura' : '') || (/^libro-/.test(V.est.fondo || '') ? V.est.fondo : '')).catch(() => ''); if (f && f !== ultEsp && !(f === 'postura' && ++nPost > 4)) { ultEsp = f; await espera(500); await pg.screenshot({ path: `${OUT}/${tag}-esp-${f}${f === 'postura' ? nPost : ''}.png` }); return true; } if (!f) ultEsp = ''; return false; })()) { } // escenas especiales: planos del libro y cuadros de postura
     else if (Date.now() - ultCap > 25000) { ultCap = Date.now(); await pg.screenshot({ path: `${OUT}/${tag}-${String(ncap++).padStart(2, '0')}-${(st.momento || st.pantalla).replace(/[^\wáéíóúñ]+/gi, '_')}-b.png` }); }
     
     if (!ap && await pg.evaluate(() => !!(V.pj.apB && V.pj.apB.style.opacity === '1' && getComputedStyle(V.pj.apB).opacity > .95)).catch(() => false)) { ap = true; await espera(500); await pg.screenshot({ path: `${OUT}/${tag}-aplauso.png` }); }
