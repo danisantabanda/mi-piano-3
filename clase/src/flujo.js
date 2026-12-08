@@ -4,13 +4,13 @@
 // =====================================================================
 const Flujo = { activo: 0 };
 const A772 = { x: [], vivo: false };
-// ---------- música de la portada: la grabación real de la Invención 1 de Bach (BWV 772) con piano real (clase/musica/portada-bwv772.mp3) ----------
+// ---------- música de la portada: la grabación real de la Invención 1 de Bach (BWV 772) con piano real (clase/musica/portada-bwv772-interpretada.mp3) ----------
 // Se oye igual con «Mi piano» o «Salamander» (es una grabación, no pasa por el selector). Empieza en el logo y sigue en la portada: ~0,35 de volumen,
 // baja a ~0,15 mientras habla Bach, en bucle con 3 s de silencio, y se apaga suave al tocar DO o al salir de la app.
 const Portada = {
   a: null, base: .35, obj: 0, tim: null, alFin: null,
   audio() {
-    if (Portada.a) return Portada.a; const a = Portada.a = new Audio('musica/portada-bwv772.mp3'); a.preload = 'auto'; a.volume = 0;
+    if (Portada.a) return Portada.a; const a = Portada.a = new Audio('musica/portada-bwv772-interpretada.mp3'); a.preload = 'auto'; a.volume = 0;
     a.addEventListener('ended', () => { if (A772.vivo) { A772.x.push(T.en(3, () => { if (A772.vivo) Portada.empieza(); }, true)); lg('portada-bucle', {}); } });
     return a;
   },

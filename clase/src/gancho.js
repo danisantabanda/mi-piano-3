@@ -101,6 +101,6 @@ window.__clase = {
   const alCamb = Entrada.alCambiar; Entrada.alCambiar = () => { alCamb && alCamb(); try { Salida.buscar(); } catch (e) { } };
   try { Entrada.iniciarMidi(); } catch (e) { } try { Salida.iniciar(); } catch (e) { }
   window.__clase.listo = true; C.listo = true; lg('listo', {});
-  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => { });
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => { }); const hubo = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener('controllerchange', () => { if (hubo && !window.__recargo && (C.pantalla === 'logo' || C.pantalla === 'portada')) { window.__recargo = 1; location.reload(); } }); // versión nueva: si aún está en la portada, se recarga sola
   sesion().catch(e => { if (e !== CANCELA) console.error(e); });
 })();
