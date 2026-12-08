@@ -69,7 +69,11 @@ function respiran(p) {
   p.querySelectorAll('.resp').forEach(x => x.remove()); if (!respiran.enganche) { respiran.enganche = true; addEventListener('resize', () => setTimeout(() => { const pp = V.pantallas.portada; if (pp && C.pantalla === 'portada') respiran(pp); }, 60)); }
   // portada por capas (2400×1350): el salón vacío de fondo (V.fondo), Sarah y David al clave (respiran) y Bach que invita (apenas se mece); posiciones medidas sobre la portada final aprobada
   const H = V.H, s = Math.max(1280 / 2400, H / 1350), ox = (1280 - 2400 * s) / 2, oy = (H - 1350 * s) / 2;
-  const capa = (nombre, w, h, k, x, y, anim, origen) => { const d = el('div', 'resp', p); d.style.cssText = 'position:absolute;left:' + (x * s + ox) + 'px;top:' + (y * s + oy) + 'px;width:' + (w * k * s) + 'px;height:' + (h * k * s) + 'px;background:url(arte/' + nombre + '.webp) 0 0/100% 100% no-repeat;transform-origin:' + origen + ';animation:' + anim + ';pointer-events:none;z-index:1'; return d; };
+  const kbTop = H - 168; // el teclado espejo grande tapa abajo: los pies de cada uno quedan justo sobre las teclas
+  const capa = (nombre, w, h, k, x, y, anim, origen) => {
+    const w0 = w * k * s, h0 = h * k * s, y0 = y * s + oy, f = Math.min(1, (kbTop + 10 - y0) / h0), ww = w0 * f, hh = h0 * f, cx = x * s + ox + w0 / 2;
+    const d = el('div', 'resp', p); d.style.cssText = 'position:absolute;left:' + Math.max(8, Math.min(1280 - ww - 8, cx - ww / 2)) + 'px;top:' + (kbTop + 10 - hh) + 'px;width:' + ww + 'px;height:' + hh + 'px;background:url(arte/' + nombre + '.webp) 0 0/100% 100% no-repeat;transform-origin:' + origen + ';animation:' + anim + ';pointer-events:none;z-index:1'; return d;
+  };
   capa('portada-ninos', 1712, 1474, .52, 70, 514, 'resp 4.2s ease-in-out infinite', '40% 92%');
   capa('portada-bach', 1323, 1900, .5, 1640, 340, 'resp 5.6s ease-in-out infinite .8s', '50% 96%');
 }
@@ -82,7 +86,7 @@ function lecciónSiguiente(n) {
   const s = seq.find(x => !hechas.includes(x)); return s ? { id: s } : { ninguna: true };
 }
 async function quienToca(post) {
-  const flujo = ++Flujo.activo; C.pantalla = 'quien'; C.quien = null; V.fondo('estudio-dia'); V.limpiarPj(); V.tira(0); V.btnPausa.style.display = 'none'; V.palabras(null);
+  const flujo = ++Flujo.activo; C.pantalla = 'quien'; C.quien = null; V.fondo('rincon-dia'); V.limpiarPj(); V.tira(0); V.btnPausa.style.display = 'none'; V.palabras(null);
   { const pp = V.pantallas.portada; if (pp) { pp.style.transition = 'none'; pp.style.opacity = 0; pp.classList.remove('on'); } const pc0 = V.pantallas.cuaderno; if (pc0) { pc0.classList.remove('on'); pc0.style.transition = 'opacity .8s'; pc0.style.opacity = 0; setTimeout(() => { if (C.pantalla === 'quien') pc0.innerHTML = ''; }, 900); } }
   const p = V.pantalla('quien', true); p.style.background = 'rgba(30,18,6,.28)'; const hoy = Dia.hoy();
   const sell = n => G.d.ninos[n].ultima === hoy;
@@ -109,7 +113,7 @@ async function bach_(r) { await Voz.decir('bach', 'b-gen-035-' + (r === 'david' 
 
 // ---------- ya hizo su lección hoy (§1.5): página, oír mi página, dúo libre ----------
 async function yaHizo(n) {
-  C.pantalla = 'ya-hizo'; V.fondo('sala-tarde'); V.limpiarPj(); V.kb.mostrar(false); V.bach('libro', 'p', 'izq'); const k = G.d.ninos[n], h = k.hechas[k.hechas.length - 1] || { id: 'l1' };
+  C.pantalla = 'ya-hizo'; V.pantalla('quien', false); V.fondo('sala-tarde'); V.limpiarPj(); V.kb.mostrar(false); V.bach('libro', 'm', 'izq'); const k = G.d.ninos[n], h = k.hechas[k.hechas.length - 1] || { id: 'l1' };
   const P = paginaHTML(h.id, n), pc = V.pantalla('cuaderno', true); pc.style.opacity = ''; pc.style.transition = ''; pc.style.background = 'rgba(14,8,2,.35)'; pc.innerHTML = '<div class="pagina">' + P.html + '</div>'; plumaEn($('#l-hoy'), P.hoy, .1); plumaEn($('#l-prox'), P.prox, .1);
   await Voz.decir('bach', 'b-gen-005'); await Voz.decir('bach', 'b-gen-036'); await Voz.decir('bach', 'b-gen-030'); await Voz.decir('bach', 'b-gen-006');
   Esc.control = null; let res = null; const quieto = T.en(120, () => { res = 'dormir'; Esc.libre && Esc.libre({ n: -1 }); }, true);

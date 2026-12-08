@@ -16,7 +16,7 @@ const POS_TIC = [690, 270, .6]; // a la derecha de las hojas y la partitura (≤
 
 // ---------- 1 · Bienvenida y postura (los dos) ----------
 // «cuadro al lado»: Bach hace el gesto (su dibujo) y, al lado, el niño de la clase (solo él, nunca el hermano) en la misma pose
-const POSTURA_NINO = { sarah: { banco: 'sentada', espalda: 'espalda' }, david: { pies: 'pies', espalda: 'espalda', mano: 'mano' } };
+const POSTURA_NINO = { sarah: { banco: 'sentada', pies: 'pies', espalda: 'espalda', mano: 'mano' }, david: { banco: 'sentado', pies: 'pies', espalda: 'espalda', mano: 'mano' } };
 function posturaVista(g, n) {
   let c = document.getElementById('postura-vista'); if (!c) { c = el('div', '', V.E); c.id = 'postura-vista'; c.style.cssText = 'position:absolute;inset:0;z-index:7;pointer-events:none;transition:opacity .4s'; }
   const bi = IMG['postura-bach-' + { banco: 'sentarse', pies: 'pies', espalda: 'espalda', mano: 'mano' }[g]], nk = POSTURA_NINO[n][g], ni = nk && IMG['postura-' + n + '-' + nk];
@@ -256,12 +256,14 @@ async function mCierre() {
   const ev = await Esc.sig(l1 ? 30 : 60); C.arr.modo = null; if (ev) { $('#cas').classList.add('ok'); A.selloPagina(); } await dormir(.8);
   // el aplauso: Bach, Tic y Mozart
   V.pj.bach.style.opacity = 0;
+  { const pg = $('.pagina'); pc.style.transition = 'background .5s'; pc.style.background = 'transparent'; pg.style.transition = 'transform .6s'; pg.style.transform = 'translate(-50%,-66%) scale(.62)'; await dormir(.7); } // la página sube y se achica: se ven los tres enteros a los lados
   // Bach, Tic y Mozart aplauden: cuadros completos (pose «aplaude») si hay hojas; si no, los recortes de siempre
   const AP = { bach: [190, 430, 10], tic: [640, 230, 24], mozart: [1090, 430, 10] }; // [centro x, alto, pie] con cuadros completos
   [['apB', 'bach', SP.ap.bach, 6, 300, 10, 12], ['apT', 'tic', SP.ap.tic, 560, 150, 24, 0], ['apM', 'mozart', SP.ap.mozart, 970, 300, 10, 12]].forEach(([k, id, sp, x, w, bot, fade]) => { const h = AP[id], e = V.persona(id, 'aplaude', h[0], h[1], h[2], 30); if (e) V.pj[k] = e; else V.sp(k, sp, x, 0, w, { bottom: bot, z: 30, resp: false, fade }); });
   ['apB', 'apT', 'apM'].forEach(k => V.pj[k].classList.add('habla')); A.aplauso(); A.feliz();
   V.est.cartelaArriba = true; const pm = moz('m-gen-001', { quedar: false }); await bach('b-gen-037'); await pm; await dormir(1.4);
   ['apB', 'apT', 'apM'].forEach(k => { V.pj[k].classList.remove('habla'); V.pj[k].style.opacity = 0; });
+  { const pg = $('.pagina'); pg.style.transform = ''; pc.style.background = 'rgba(14,8,2,.45)'; }
   // la próxima página asoma con su cinta roja
   V.bach('escribe', 'p', 'izq'); $('.pagina').classList.add('sigue'); $('.prox').classList.add('ver'); A.pagina(); await dormir(3);
   // adiós: tecla aguda cierra el cuaderno con el acorde final (DO mayor)

@@ -32,18 +32,6 @@
    "pose": "duerme",
    "boca": "cerrada",
    "ojos": "cerrados"
-  },
-  {
-   "archivo": "clic-izq.webp",
-   "pose": "clic-izq",
-   "boca": "cerrada",
-   "ojos": "abiertos"
-  },
-  {
-   "archivo": "clic-der.webp",
-   "pose": "clic-der",
-   "boca": "cerrada",
-   "ojos": "abiertos"
   }
  ],
  "cara": [
