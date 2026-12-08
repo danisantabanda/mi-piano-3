@@ -216,12 +216,12 @@ function escenaDuo(n, conPartitura) {
 }
 async function mMozart() {
   const n = S_(), tipo = C.clase.tipo, k = G.d.ninos[n], conoce = k.conoce.mozart, K = MUSICA.k265, rep = C.clase.repetida;
-  Grab.inicio(); escenaDuo(n, tipo === 'l1');
+  Grab.inicio(); escenaDuo(n, true);
   if (!conoce) await bach('b-c1-037');
   if (!conoce) { await moz('m-c1-001-' + sfx(), { pausa: .3 }); await moz('m-c1-002'); } else await moz('m-gen-002');
   k.conoce.mozart = true; G.guardar();
   const L1 = tipo === 'l1';
-  if (L1) V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Mozart · 12 variaciones K. 265 · tema', yIni: 46, sep: 118 }, PART_POS), Part.dor = new Set(['5:0', '5:1', '6:0', '6:1', '7:0', '10:0', '10:1', '11:0', '11:1', '21:0', '21:1', '22:0', '22:1', '23:0']), Part.dibujar(); else { V.palabras(['RE', 'RE', 'DO'], 'todas'); }
+  if (L1) V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Mozart · 12 variaciones K. 265 · tema', yIni: 46, sep: 118 }, PART_POS), Part.dor = new Set(['5:0', '5:1', '6:0', '6:1', '7:0', '10:0', '10:1', '11:0', '11:1', '21:0', '21:1', '22:0', '22:1', '23:0']), Part.dibujar(); else { V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Mozart · 12 variaciones K. 265 · tema', yIni: 46, sep: 118 }, PART_POS); Part.dor = new Set(['21:0', '21:1', '22:0']); Part.dibujar(); } // David también ve la partitura: en oro, su «RE RE DO» del final
   await bach('b-c1-038'); await Duo.tocarTodo(); // el tema completo
   const notasL1 = [{ c: 5, i: 0, n: 76 }, { c: 5, i: 1, n: 76 }, { c: 6, i: 0, n: 74 }, { c: 6, i: 1, n: 74 }, { c: 7, i: 0, n: 72 }];
   const notasD = [{ c: 6, i: 0, n: 74 }, { c: 6, i: 1, n: 74 }, { c: 7, i: 0, n: 72 }];
@@ -242,7 +242,7 @@ async function mMozart() {
     if (C.clase.atajo) { V.palabras(['un', 'dos', '·', 'un', 'dos']); await dormir(1.5); V.palabras(null); res.push(await Duo.entrada({ base: 0, c0: 5, notas: notasL1, id4: 'b-c1-041' })); await moz('m-c1-004'); }
   } else {
     await bach('b-c1-073'); V.kb.pista([62, 62, 60], false); await dormir(1.5); V.kb.pista([]);
-    const t = Duo.trecho(0, 16, T.vt + .3, null, null); await dormir(t - T.vt + .1);
+    const t = Duo.trecho(0, 16, T.vt + .3, null, c => { Part.set({ comp: c }); if (c % 8 === 0) Part.set({ desde: c }); }); await dormir(t - T.vt + .1);
     const r1 = await Duo.entrada({ base: 16, c0: 6, notas: notasD, id4: 'b-c1-074' }); res.push(r1);
     await moz('m-c1-003'); await bach('b-c1-075');
     const r2 = await Duo.entrada({ base: 0, c0: 6, notas: notasD, id4: 'b-c1-074' }); res.push(r2);

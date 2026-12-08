@@ -223,10 +223,11 @@ const Duo = {
       const marcar = () => { C.arr.idx = i; V.kb.pista(i < dorados.length ? [dorados[i].n - 12] : [], true); Part.dor = new Set(dorados.slice(0, 0).map(d => d.c + ':' + d.i)); dorados.forEach(d => Part.dor.add(d.c + ':' + d.i)); Part.dibujar(); };
       marcar(); let falla = 0, aporr = false, espT = 0, error1 = new Array(dorados.length).fill(false);
       Quieto.poner([[20, 1], [60, 2], [180, 3]]);
+      V.palabras('¡Te toca!'); if (cfg.id4) await bach(cfg.id4); // la señal de entrada: en cuanto la música se detiene, la tecla brilla y Bach dice qué tocar
       while (i < dorados.length) {
         const ev = await Esc.sig(4);
-        if (!ev) { espT += 4; if (espT === 4 && i === 0) await bach(cfg.id4); else if (espT >= 8) V.kb.pista([dorados[i].n - 12], true); continue; }
-        espT = 0;
+        if (!ev) { espT += 4; if (espT === 12 && i === 0 && cfg.id4) await bach(cfg.id4); else if (espT >= 8) V.kb.pista([dorados[i].n - 12], true); continue; }
+        espT = 0; V.palabras(null);
         if (aporreando(ev)) { await aporreo(); aporr = true; break; }
         const d = dorados[i]; R.tocadas++;
         if (ev.n % 12 === d.n % 12 && ev.n >= 60 && ev.n <= 83) {
@@ -237,7 +238,7 @@ const Duo = {
           Part.set({ comp: d.c }); i++; marcar();
         } else { error1[i] = true; V.kb.mal(ev.n); V.kb.pista([d.n - 12], true); lg('error', { paso: 'duo', nota: ev.n, esperada: d.n - 12 }); }
       }
-      Quieto.parar(); if (aporr) { V.kb.pista([]); continue; }
+      Quieto.parar(); V.palabras(null); if (aporr) { V.kb.pista([]); continue; }
       V.kb.pista([]); await dormir(.9 * (cfg.gap ? Math.min(1.4, cfg.gap) : 1.2)); break;
     }
     return R;
