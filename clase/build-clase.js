@@ -47,7 +47,8 @@ const PERS = {}, persArchivos = [], persDir = path.join(__dirname, 'personajes')
 });
 
 // ---- la guía imprimible (guia/) y las hojas de la clase: la mano de niño y el dibujo por código ----
-fs.copyFileSync(path.join(__dirname, 'arte', 'mano-nino.webp'), path.join(WEB, 'arte', 'mano-nino.webp'));
+const ARTE_GUIA = ['mano-nino.webp', 'mano-izq-linea.png', 'mano-der-linea.png', 'cara-sarah-linea.png', 'cara-david-linea.png']; // la mano de niño (postura) y los dibujos de línea de la guía
+ARTE_GUIA.forEach(f => fs.copyFileSync(path.join(__dirname, 'arte', f), path.join(WEB, 'arte', f)));
 const hojasJs = rd(__dirname, 'guia', 'hojas.js');
 
 // ---- el código ----
@@ -61,7 +62,7 @@ fs.writeFileSync(path.join(WEB, 'guia', 'index.html'), rd(__dirname, 'guia', 'in
 fs.writeFileSync(path.join(WEB, 'manifest.webmanifest'), JSON.stringify({ name: 'Mi Piano · El cuaderno de Bach', short_name: 'Mi Piano', lang: 'es-CO', start_url: './', scope: './', id: './clase', display: 'fullscreen', orientation: 'landscape', background_color: '#2a1b0c', theme_color: '#2a1b0c',
   icons: [{ src: 'icono-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icono-512.png', sizes: '512x512', type: 'image/png' }, { src: 'icono-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] }, null, 2));
 ['icono-192.png', 'icono-512.png', 'icono-maskable-512.png', 'apple-touch-icon.png'].forEach(f => fs.copyFileSync(path.join(ROOT, 'clase/iconos', f), path.join(WEB, f)));
-const archivos = ['./', 'index.html', 'guia/', 'guia/index.html', 'arte/mano-nino.webp', 'musica.js', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'apple-touch-icon.png'].concat(arte.map(a => 'arte/' + a + '.webp'), fs.readdirSync(path.join(WEB, 'voces')).map(f => 'voces/' + f), sfx.map(id => 'sfx/' + id + '.mp3'), MUSICA_ARCH.map(f => 'musica/' + f), persArchivos);
+const archivos = ['./', 'index.html', 'guia/', 'guia/index.html', 'musica.js', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'apple-touch-icon.png'].concat(ARTE_GUIA.map(f => 'arte/' + f), arte.map(a => 'arte/' + a + '.webp'), fs.readdirSync(path.join(WEB, 'voces')).map(f => 'voces/' + f), sfx.map(id => 'sfx/' + id + '.mp3'), MUSICA_ARCH.map(f => 'musica/' + f), persArchivos);
 const version = crypto.createHash('sha1').update(html).update(fs.readFileSync(path.join(WEB, 'musica.js'))).update(fs.readFileSync(path.join(WEB, 'guia', 'index.html'))).digest('hex').slice(0, 10);
 fs.writeFileSync(path.join(WEB, 'sw.js'), `// Service worker de «El cuaderno de Bach» (scope clase/): cache-first, para usar sin internet. Versión ${version}
 const V = 'clase-${version}', LISTA = ${JSON.stringify(archivos)};
