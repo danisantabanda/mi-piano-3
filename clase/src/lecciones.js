@@ -160,7 +160,7 @@ async function mGuia() {
     V.bach('libro', 'm', 'der'); await bach('b-c1-081'); V.hoja('<div style="width:240px;height:230px;margin:10px auto">' + SVG.manoHoja([1, 2, 3]) + '</div>', { w: 300, h: 270, top: 110, left: '32%' }); V.kb.mostrar(true, { lo: 48, hi: 84 }); V.kb.dedos({ 60: 1, 62: 2, 64: 3 }); await ej({ tag: 'DO RE MI con los dedos 1-2-3', notas: [60, 62, 64], pal: ['DO', 'RE', 'MI'], pista: 'sigue', quieto: [[20, 1], [60, 2], [180, 3]] }); V.hoja(null);
   } else {
     await bach('b-c1-067'); hojaGuia(id); // la hoja de David: estrellas en los DO, DO y RE, las palmas
-    await bach('b-c1-068'); await bach('b-c1-107'); await bach('b-c1-011'); await esperaHoja();
+    await bach('b-c1-068'); await bach(Voz.dur['b-c1-108'] ? 'b-c1-108' : 'b-c1-107'); await bach(Voz.dur['b-c1-109'] ? 'b-c1-109' : 'b-c1-011'); await esperaHoja(); // 108/109 = lo que pide la hoja (rodear DO y RE; pintar las palmas); mientras no estén sus audios suenan 107/011
     reg().lapiz = (reg().lapiz || 0) + (T.vt - tLapiz0);
     V.hoja(null);
   }
