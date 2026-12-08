@@ -62,3 +62,8 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - Aprobados: portada final por capas (img/portada-final.webp y portada/), las 25 hojas de personaje, la escena del libro en 5 planos.
 - Regla: las bolitas de los dedos van en AZUL; el arcoíris es solo para las notas.
 - Tic: sin piernas (flota con cohetes); su péndulo lo dibuja el código para oscilar exacto al tempo.
+
+## 8-dic-2026 · Duración de la lección
+- Daniel: «15 minutos de piano puro y una pizca más con las guías». Piano nominal 13:15 con tope de 15:00; la Hora del lápiz va aparte (2:45 en la lección 1). La lección dura unos 16 min y, con un niño real, de 16 a 18. El Preludio de David igual: 15 min de piano y 1:15 de guías.
+- El reloj de la lección cuenta piano; mientras escriben en la hoja no corre.
+- Vuelven al recorrido normal las frases b-c1-012, 031, 035 y 086 (ya generadas).
