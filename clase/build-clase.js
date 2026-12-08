@@ -47,7 +47,7 @@ const PERS = {}, persArchivos = [], persDir = path.join(__dirname, 'personajes')
 });
 
 // ---- la guía imprimible (guia/) y las hojas de la clase: la mano de niño y el dibujo por código ----
-const ARTE_GUIA = ['mano-nino.webp', 'mano-izq-linea.png', 'mano-der-linea.png', 'cara-sarah-linea.png', 'cara-david-linea.png']; // la mano de niño (postura) y los dibujos de línea de la guía
+const ARTE_GUIA = ['mano-nino.webp', 'mano-izq-linea.png', 'mano-der-linea.png', 'cara-sarah-linea.png', 'cara-david-linea.png', 'cara-sarah-color.png', 'cara-david-color.png']; // la mano de niño (postura) y los dibujos de línea de la guía
 ARTE_GUIA.forEach(f => fs.copyFileSync(path.join(__dirname, 'arte', f), path.join(WEB, 'arte', f)));
 const hojasJs = rd(__dirname, 'guia', 'hojas.js');
 
