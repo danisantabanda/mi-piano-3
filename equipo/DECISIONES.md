@@ -71,3 +71,8 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 ## 8-dic-2026 · Gesto de silencio
 - Silencio = **puño cerrado** (no manos abiertas). Aparece desde las lecciones 3 y 4; la clase 1 no lo usa. Aplicar al escribir esas lecciones (guion, guías y código).
 - Calentamientos (propuesta de Pedagogía, sin confirmar): uno de 1 min por clase, rotando; son ejercicio, no repertorio. El tipo Hanon sale de Hanon/Schmitt/Czerny en IMSLP, nunca inventado.
+
+## 8-dic-2026 · Escaleta de 30 clases
+- Daniel APROBÓ la escaleta 1–30 (https://claude.ai/artifact/ULDq7s5auRnCdVJkmSxrVt): sin fechas, uso 6 días a la semana, se avanza por dominio (~5 semanas); conciertos cada ~12 clases (12 y 24).
+- Excepción a «nada externo»: el Kyrie de la Misa en si menor BWV 232 se escucha con un video de YouTube incrustado, guiado por Bach; hay que elegir una grabación limpia.
+- Por confirmar: Preludio de David de ~8 clases.
