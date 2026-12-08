@@ -2499,7 +2499,8 @@ const necesita = (total, u) => Math.max(1, Math.round((u == null ? .8 : u) * tot
 // ---------- sonidos de Bach (clave) y de Tic ----------
 async function clave(notas, op) {
   op = op || {}; const b = 60 / (op.bpm || 60); let t = T.vt + .15;
-  notas.forEach((n, i) => { const tt = t + i * b * (op.paso || 1); T.enAudio(tt, at => A.clave(n, at, b * .9, .85)); T.en(tt - T.vt, () => { if (op.brillo !== false) V.kb.pista([n], true); V.palabras && op.pal && V.palabras(op.pal, i); }); });
+  if (op.tic) { for (let k = 0; k < 2; k++) T.enAudio(t + k * b, at => A.tic(k === 0, at)); t += 2 * b; } // la demostración va a tempo: dos clics de Tic y luego las notas, un clic por nota
+  notas.forEach((n, i) => { const tt = t + i * b * (op.paso || 1); T.enAudio(tt, at => A.clave(n, at, b * .9, .85)); if (op.tic) T.enAudio(tt, at => A.tic(false, at)); T.en(tt - T.vt, () => { if (op.brillo !== false) V.kb.pista([n], true); V.palabras && op.pal && V.palabras(op.pal, i); }); });
   await dormir(t + notas.length * b * (op.paso || 1) - T.vt);
   if (op.brillo !== false && !op.dejar) V.kb.pista([]);
 }
@@ -2535,7 +2536,7 @@ async function aporreo() {
   C.cnt.aporreos = (C.cnt.aporreos || 0) + 1; const k = C.cnt.aporreos; lg('aporreo', { n: k }); (reg().aporreos = reg().aporreos || []).push({ k, momento: C.clase && C.clase.idx, paso: C.arr.paso });
   Voz.parar(); V.pulso.act = false; A.silencio(); Esc.limpiar(); V.kb.pista([]); const guard = V.est.bach; V.bach('rodillas', 'm', guard ? guard.lado : 'der');
   await bach('b-gen-016'); await dormir(2); await bach('b-gen-017');
-  if (k >= 2 && !C.clase.cuerpoHecho) { C.clase.cuerpoHecho = true; await bach('b-gen-018'); V.tic('posado', POS_TIC[0], POS_TIC[1], POS_TIC[2]); await pulso(60, 30); }
+  if (k >= 2 && !C.clase.cuerpoHecho) { C.clase.cuerpoHecho = true; await bach('b-gen-018'); V.tic('posado', POS_TIC[0], POS_TIC[1], POS_TIC[2]); V.palabras('palmas con Tic'); await bach('b-c1-011'); await pulso(60, 30); V.palabras(null); V.tic(null); await bach('b-gen-009'); } // «mover el cuerpo» dice qué hacer (palmas con Tic) y, al volver, «Aquí íbamos. Sigamos.»
   if (k >= 3 && C.clase && !C.clase.salidaAporreo) { // el 3.er aporreo: sin castigo; Bach lo invita a escuchar a Mozart y cierra con «mañana seguimos»
     C.clase.salidaAporreo = true; Esc.limpiar(); lg('aporreo-salida', { k }); await bach('b-gen-019'); await escucharMozart(); await bach('b-gen-026'); { const kk = G.d.ninos[C.clase.nino]; if (kk) { kk.cierreAmable = Dia.hoy(); G.guardar(); } } try { Grab.fin(); } catch (e) { } C.accion = 'terminar'; throw CANCELA;
   }
@@ -2569,6 +2570,8 @@ async function ej(c) {
     if (k < max) { if (modo === 'tempo') { bpm = Math.round(bpm * .8); await bach('b-c1-034'); } else pista = 'sigue'; if (c.fuerza && r.fuerzaMala) await bach(c.fuerza.max && c.fuerza.max <= 60 ? 'b-c1-033' : 'b-c1-031'); }
   }
   V.kb.pista([]); C.arr.esperando = []; C.arr.fuerza = null; Quieto.parar();
+  // refuerzo: cada ejercicio logrado se celebra (campanita + «¡Muy bien!»); cada 4.º, además, la voz de Bach: «¡Bravo! Lo lograste.»
+  if (R.ok && !c.diag && !c.sinFiesta) { C.cnt.logros = (C.cnt.logros || 0) + 1; A.pito([88, 95]); V.palabras('¡Muy bien!'); if (C.cnt.logros % 4 === 3) await bach('b-gen-037'); else await dormir(.9); V.palabras(null); }
   (reg().medido = reg().medido || []).push({ tag: R.tag, modo: R.modo, ok: R.ok, aciertos: R.aciertos, total: R.total, intentos: R.intentos, fallos: R.fallos, demos: R.demos });
   lg('ej', R); C.cnt.demos = (C.cnt.demos || 0) + R.demos; C.cnt.tic = (C.cnt.tic || 0) + R.tic;
   return R;
@@ -2602,7 +2605,7 @@ async function rondaEspera(c, ritmo, pista, intento, R0) {
       fallosPaso++; falloNota[i]++; R.fallos++; C.cnt.fallos = (C.cnt.fallos || 0) + 1; lg('error', { paso: c.tag, nota: ev.n, esperada: primera(c.notas[i]) });
       V.kb.mal(ev.n); const correcta = primera(c.notas[i]); if (c.ayuda4 && pista === 'ninguna') { await dormir(.1); } V.kb.pista(c.ayuda4 && pista === 'ninguna' ? c.ayuda4(i) : [correcta], true);
       await dormir(.3); T.enAudio(T.vt + .02, at => A.suave(correcta, at));
-      if (fallosPaso === 3) { R.demos++; await bach('b-gen-024'); V.habla(true); await clave(c.notas.map(primera).slice(0, 6), { bpm: 60, dejar: false }); V.habla(false); mostrar(); }
+      if (fallosPaso === 3) { R.demos++; await bach('b-gen-024'); V.habla(true); await clave(c.notas.map(primera).slice(0, 6), { bpm: c.bpm || 60, dejar: false, tic: true }); V.habla(false); mostrar(); }
       else if (fallosPaso === 5) { R.tic++; await bach('b-gen-025'); V.tic('vuela'); await pulso(60, 2, { palmas: false }); A.pito([primera(c.notas[i]) + 24, primera(c.notas[i]) + 24]); await dormir(.5); V.tic('posado'); mostrar(); }
       else if (fallosPaso >= 8) { i++; fallosPaso = 0; mostrar(); }
     }
