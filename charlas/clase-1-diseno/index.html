@@ -13,7 +13,9 @@ h1,h2,h3{font-family:Alegreya,Georgia,serif;margin:0}
 header.top{background:#2a1d10;color:#fff6dc;padding:22px 0 0}
 header.top .kicker{font:700 14px/1 "Alegreya SC",serif;letter-spacing:.12em;color:var(--oro2);text-transform:uppercase}
 header.top h1{font-size:clamp(28px,4vw,44px);font-weight:800;margin:6px 0 14px}
-nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end}
+nav.tabs .grp{flex-basis:100%;font:600 italic 15px "Cormorant Garamond",serif;color:#e8b33c;letter-spacing:.04em;margin:8px 0 -2px 4px}
+nav.tabs button.old{background:#3a2818;color:#cdb98f;font-size:15px;padding:9px 14px}
 nav.tabs button{font:700 17px/1 Alegreya,serif;padding:12px 18px;border:0;border-radius:12px 12px 0 0;background:#4a3420;color:#f3e3bf;cursor:pointer}
 nav.tabs button[aria-selected=true]{background:var(--perg);color:var(--tinta)}
 nav.tabs button .pt{display:inline-block;margin-left:6px;background:var(--berm);color:#fff;border-radius:999px;font:700 13px/1 Andika,sans-serif;padding:3px 7px}
@@ -78,20 +80,23 @@ h2.sec{font-size:28px;font-weight:800;margin:30px 0 12px}
 <div class="kicker">Mi Piano · El cuaderno de Bach · Guardián del diseño</div>
 <h1>Galería de arte y manual de marca</h1>
 <nav class="tabs" role="tablist">
-<button role="tab" data-t="portada">Portada y logo</button>
+<span class="grp">Lo nuevo</span>
+<button role="tab" data-t="portadanueva">Portada</button>
 <button role="tab" data-t="animar">Personajes animados</button>
-<button role="tab" data-t="portadanueva">Portada nueva</button>
-<button role="tab" data-t="libro">Escena del libro</button>
 <button role="tab" data-t="hojas">Hojas de personaje</button>
-<button role="tab" data-t="posturas">Posturas</button>
+<button role="tab" data-t="posturas">Posturas y manos</button>
+<button role="tab" data-t="libro">Escena del libro</button>
+<span class="grp">Para consultar</span>
 <button role="tab" data-t="manual">Manual de marca</button>
-<button role="tab" data-t="capital">Capital iluminada</button>
-<button role="tab" data-t="logos">10 logos</button>
-<button role="tab" data-t="preguntas">Preguntas <span class="pt">4</span></button>
-<button role="tab" data-t="escenarios">Escenarios</button>
-<button role="tab" data-t="personajes">Personajes</button>
 <button role="tab" data-t="voz">Voces</button>
-<button role="tab" data-t="historial">Rondas anteriores</button>
+<button role="tab" data-t="preguntas">Respuestas</button>
+<span class="grp">Pruebas y rondas anteriores</span>
+<button role="tab" data-t="portada" class="old">Logo final y portada vieja</button>
+<button role="tab" data-t="capital" class="old">Capital iluminada</button>
+<button role="tab" data-t="logos" class="old">10 logos</button>
+<button role="tab" data-t="escenarios" class="old">Escenarios</button>
+<button role="tab" data-t="personajes" class="old">Poses viejas</button>
+<button role="tab" data-t="historial" class="old">Rondas anteriores</button>
 </nav></div></header>
 <main><div class="env">
 
@@ -236,6 +241,7 @@ h2.sec{font-size:28px;font-weight:800;margin:30px 0 12px}
 </section>
 
 <section class="tab" id="preguntas">
+<p class="intro">Todas contestadas. Lo que elegiste: logo final «Así, perfecto»; las 133 frases de Bach «Bien, así queda»; voz de Mozart = Charlee; voz de Tic = Winki. Pediste además elegir la voz de Beethoven. Si cambias algo aquí, se guarda solo.</p>
 <p class="intro">La recomendada va primero, en dorado. Nada está marcado. Los comentarios se guardan solos.</p>
 <div class="hecho">Ya elegiste: capital A con «El cuaderno de Bach» debajo. Está armada en «Portada y logo».</div>
 <div class="p"><h3>¿Así queda el logo?</h3><div class="op"><label class=r><input type="radio" name="c1d-15" value="0">Así, perfecto <span class=rk>Recomendada</span></label><label><input type="radio" name="c1d-15" value="1">Más grande en la portada</label><label><input type="radio" name="c1d-15" value="2">Otra letra para «i Piano»</label><label><input type="radio" name="c1d-15" value="9">Otra: la escribo abajo</label></div><textarea class="com" id="c1d-15-c" rows="3" placeholder="Tus comentarios (se guardan solos)"></textarea><div class="st" id="c1d-15-s"></div></div>
@@ -322,8 +328,8 @@ document.addEventListener("input",e=>{const t=e.target;if(!t.classList||!t.class
 const tabs=[...document.querySelectorAll("nav.tabs button")];
 function abre(t){tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));document.querySelectorAll("section.tab").forEach(s=>s.classList.toggle("on",s.id===t));history.replaceState(null,"","#"+t)}
 tabs.forEach(b=>b.addEventListener("click",()=>abre(b.dataset.t)));
-abre((location.hash||"#portada").slice(1).replace(/[^a-z]/g,"")||"portada");
-if(!document.querySelector("section.tab.on"))abre("portada");
+abre((location.hash||"#portadanueva").slice(1).replace(/[^a-z]/g,"")||"portadanueva");
+if(!document.querySelector("section.tab.on"))abre("portadanueva");
 document.querySelectorAll(".ver:not(.pick .ver)").forEach(b=>b.addEventListener("click",()=>{const p=b.previousElementSibling;p.classList.remove("anim");void p.offsetWidth;p.classList.add("anim")}));
 </script>
 <script>
