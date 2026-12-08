@@ -84,7 +84,7 @@ const A = {
   listo: false, ctxOk: false, pianoOk: false,
   iniciar() {
     if (A.listo) { try { KitSonido.reanudar(); } catch (e) { } return; }
-    try { KitSonido.iniciar({ perfil: 'tablet' }); A.listo = true; } catch (e) { A.listo = false; console.warn('sonido', e); return; }
+    try { KitSonido.iniciar({ perfil: 'tablet' }); KitSonido.nivel('efectos', -4); /* Daniel: Tic y piano se perdían junto a la voz (+6 y +3 dB) */ KitSonido.nivel('piano', 0); A.listo = true; } catch (e) { A.listo = false; console.warn('sonido', e); return; }
     try { KitSonido.nivel('voz', 0); } catch (e) { }
     Sfx.precargar();
     const s = document.createElement('script'); s.src = '../piano-datos.js'; s.async = true;

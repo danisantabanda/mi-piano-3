@@ -35,10 +35,12 @@ function posturaCompleta(n, tipo) {
 async function mBienvenida() {
   const n = S_(), tipo = C.clase.tipo, k = G.d.ninos[n], nuevo = !k.conoce.cuaderno, rep = C.clase.repetida;
   const libro = !rep && ((tipo === 'preludio') || (n === 'sarah' && nuevo)), idA = tipo === 'preludio' ? 'b-c1-050' : 'b-c1-001', idB = tipo === 'preludio' ? 'b-c1-051' : 'b-c1-002';
-  ES({ fondo: libro ? 'libro-1' : 'estudio-dia', tira: 1, kb: false, bach: libro ? null : ['libro', 'g', 'der'] }); if (!libro) ninoPie(430);
+  // en los planos de cine Bach es el personaje animado (boca con la voz) sobre el estudio, no un dibujo fijo
+  ES({ fondo: 'estudio-dia', tira: 1, kb: false, bach: ['libro', 'g', 'der'] }); if (!libro) ninoPie(430);
   if (rep) { await bach('b-gen-035-' + sfx()); await bach('b-gen-038'); }
   else if (libro) { // planos de cine: 1 el estudio (zoom lento) · 2 primer plano del maestro
-    V.zoomFondo(1.15, durVoz(idA) * .9); const p = bach(idA); T.en(durVoz(idA) * .55, () => { V.fondo('libro-2'); V.zoomFondo(1.08, durVoz(idA) * .5); }); await p;
+    V.zoomFondo(1.08, durVoz(idA) * .5); const p = bach(idA);
+    T.en(durVoz(idA) * .55, () => { V.limpiarPj(); V.fondo('estudio-dia'); V.zoomFondo(1.12, durVoz(idA) * .5); V.persona('bach', 'de-pie', 640, 1900, -1153, 7); }); await p; // plano 2: primer plano del maestro (el mismo Bach, grande)
     ES({ fondo: 'estudio-dia', tira: 1, kb: false, bach: ['libro', 'g', 'der'] }); ninoPie(430);
   } else await bach('b-c1-094');
   await control({ pre: 'b-gen-021', aviso: '¿Se oye a Bach? Sube el volumen de la tablet.' }); await bach('b-gen-022');
@@ -54,7 +56,7 @@ async function mBienvenida() {
   const parte = [['banco', 'banco', 'b-gen-p01'], ['pies', 'pies', n === 'david' ? 'b-gen-p02b' : 'b-gen-p02'], ['espalda', 'espalda', 'b-gen-p03'], ['mano', 'mano', 'b-gen-p04']];
   if (posturaCompleta(n, tipo)) {
     V.bach(null); V.limpiarPj();
-    for (let i = 0; i < parte.length; i++) { posturaVista(parte[i][0], n); V.chips(parte.map(p => [p[0], p[1]]), i); V.palabras(parte[i][1], null); await bach(parte[i][2]); await dormir(2); await bach('b-gen-039'); await dormir(3); }
+    for (let i = 0; i < parte.length; i++) { posturaVista(parte[i][0], n); V.chips(parte.map(p => [p[0], p[1]]), i); V.palabras(parte[i][1], null); await bach(parte[i][2]); await dormir(2); if (i === 0) await bach('b-gen-039'); await dormir(3); } // «Ahora tú.» solo en el primer gesto; en los demás basta la instrucción
     quitaPostura(); V.bach('libro', 'g', 'der'); ninoPie(430);
   } else { V.bach('libro', 'g', 'der'); await bach('b-gen-011'); }
   V.palabras(['inhala', 'exhala']); V.chips(null); await bach('b-gen-p05'); await dormir(4); V.palabras(null);
@@ -67,7 +69,7 @@ async function mRepaso() {
   ES({ fondo: 'sala-dia', tira: 2, kb: { grande: true, lo: 48, hi: 84 }, bach: ['rodillas', 'm', 'der'] });
   if (n === 'sarah') {
     await bach('b-c1-003'); await bach('b-c1-004'); V.tic('posado', POS_TIC[0], POS_TIC[1], POS_TIC[2]);
-    const r1 = await ej({ tag: 'reto DO×4 a tempo', notas: [60, 60, 60, 60], modo: 'tempo', bpm: 60, diag: true, pal: 'DO' }); C.clase.atajo = r1.ok; R.do4 = r1.aciertos + ' de 4 a tiempo';
+    const r1 = await ej({ tag: 'reto DO×4 a tempo', notas: [60, 60, 60, 60], modo: 'tempo', bpm: 66, diag: true, pal: 'DO' }); C.clase.atajo = r1.ok; R.do4 = r1.aciertos + ' de 4 a tiempo';
     V.tic(null); V.palabras(null);
     // todos los DO del piano, de grave a agudo
     V.kb.mostrar(true, { grande: true, lo: G.d.calib.lo, hi: G.d.calib.hi }); await bach('b-c1-006'); V.kb.marcaDO(false);
@@ -77,7 +79,7 @@ async function mRepaso() {
     R.doTodos = hallados.size + ' de ' + lista.length; await dormir(.8);
     V.kb.mostrar(true, { grande: true, lo: 48, hi: 84 }); V.kb.limpiar();
     await bach('b-c1-007'); let eco = 0;
-    for (const patron of [[60, 62, 64], [64, 62, 60], [60, 62, 64]]) { await clave(patron, { bpm: 66 }); const r = await ej({ tag: 'eco ' + patron.map(nom).join('-'), notas: patron, diag: true, espMax: 6 }); if (r.aciertos === 3) eco++; await dormir(.6); }
+    for (const patron of [[60, 62, 64], [64, 62, 60], [60, 62, 64]]) { await clave(patron, { bpm: 72 }); const r = await ej({ tag: 'eco ' + patron.map(nom).join('-'), notas: patron, diag: true, espMax: 6 }); if (r.aciertos === 3) eco++; await dormir(.6); }
     R.ecos = eco + ' de 3';
   } else {
     await bach('b-c1-003');
@@ -99,15 +101,15 @@ async function mLoNuevo() {
   ES({ fondo: 'sala-dia', tira: 3, kb: { grande: false, lo: 48, hi: 84 }, bach: ['libro', 'g', 'der'] });
   if (tipo === 'l1') {
     if (pres) { await bach('b-c1-009'); V.bach('canta', 'g', 'der'); const p = bach('b-c1-010'); await ticEntra(true); await p; } else { fondo(ticEntra(false)); await dormir(.3); }
-    V.bach('rodillas', 'm', 'der'); await bach('b-c1-011'); await pulso(60, 8);
+    V.bach('rodillas', 'm', 'der'); await bach('b-c1-011'); await pulso(66, 8);
     await bach('b-c1-012'); await pulso(48, 6); await bach('b-c1-013'); await pulso(76, 8);
     await bach('b-c1-014'); V.bach('canta', 'm', 'der'); for (let v = 0; v < 2; v++) await canto('c-01', [[48, 1], [48, 1], [48, 1], [48, 1]], { tic: true, alNota: i => V.palabras(['tan', 'tan', 'tan', 'tan'], i), pos: [300, 250] });
-    V.palabras(null); V.bach('libro', 'm', 'der'); await bach('b-c1-015'); V.kb.pista([60], true); await clave([60, 60, 60, 60], { bpm: 60, dejar: false, brillo: true }); V.kb.pista([]);
+    V.palabras(null); V.bach('libro', 'm', 'der'); await bach('b-c1-015'); V.kb.pista([60], true); await clave([60, 60, 60, 60], { bpm: 66, dejar: false, brillo: true }); V.kb.pista([]);
     V.bach('rodillas', 'm', 'der');
     let r;
     if (!C.clase.atajo) { await bach('b-c1-016'); r = await ej({ tag: 'DO×4 espera', notas: [60, 60, 60, 60], modo: 'espera', pista: 'sigue', pal: 'DO' }); }
     await bach('b-c1-017'); r = await ej({ tag: 'DO×4 a tu ritmo', notas: [60, 60, 60, 60], modo: 'ritmo', pista: 'tenue', pal: 'DO', parejo: .2 });
-    await bach('b-c1-018'); r = await ej({ tag: 'DO×4 a tempo', notas: [60, 60, 60, 60], modo: 'tempo', bpm: 60, pal: 'DO' });
+    await bach('b-c1-018'); r = await ej({ tag: 'DO×4 a tempo', notas: [60, 60, 60, 60], modo: 'tempo', bpm: 66, pal: 'DO' });
     // sobre cada DO que tocó aparece una negra, en el ritmo en que la tocó
     V.bach('libro', 'm', 'der'); const ts = (r.tiempos && r.tiempos.length ? r.tiempos : [0, 1, 2, 3]); const t0 = ts[0], esc = ts.length > 1 ? 440 / Math.max(.5, ts[ts.length - 1] - t0) : 140;
     V.hoja('<div id="negras" style="position:relative;height:100%"></div>', { w: 560, h: 220, top: 150, left: '32%' }); V.palabras('tan', null);
@@ -116,7 +118,7 @@ async function mLoNuevo() {
   } else { // Preludio: cuerpo (§3.2)
     ES({ fondo: 'sala-dia', tira: 2, kb: { lo: 48, hi: 84 }, bach: ['libro', 'g', 'der'] });
     await bach('b-c1-009'); V.bach('canta', 'g', 'der'); const p = bach('b-c1-010'); await ticEntra(true); await p; V.bach('rodillas', 'm', 'der');
-    await bach('b-c1-011'); await pulso(60, 12); await bach('b-c1-012'); await pulso(48, 8); await bach('b-c1-013'); await pulso(76, 12);
+    await bach('b-c1-011'); await pulso(66, 12); await bach('b-c1-012'); await pulso(48, 8); await bach('b-c1-013'); await pulso(76, 12);
     V.bach('rodillas', 'm', 'der'); await bach('b-c1-052'); await dormir(4); await bach('b-c1-053');
     await ej({ tag: 'cualquier tecla ×8 con Tic', notas: new Array(8).fill(Object.assign(() => true, { hint: 60 })), modo: 'ritmo', pista: 'ninguna', parejo: .25, pistaFn: () => [] });
     await bach('b-c1-063'); await dormir(.5);
