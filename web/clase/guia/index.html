@@ -4,7 +4,7 @@
 <link rel="icon" href="../icono-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
 <style>
-:root{--perg:#f3e6c4;--tinta:#3b2412;--oro:#c9971a;--sello:#8a1414;--azul:#1d3a8a;--z:1}
+:root{--tinta:#3b2412;--oro:#c9971a;--sello:#8a1414;--z:1}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#2a1b0c;color:var(--tinta);font-family:Andika,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .barra{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 20px;background:#3b2412;border-bottom:3px solid var(--oro);color:#fff6dc}
@@ -13,185 +13,172 @@ html,body{background:#2a1b0c;color:var(--tinta);font-family:Andika,sans-serif;-w
 .barra button.sel{background:var(--oro);color:#fff}
 .barra button.imp{background:var(--sello);color:#fff;border-color:#fff6dc}
 .hojas{padding:22px 0 60px;display:flex;flex-direction:column;align-items:center;gap:22px}
-.guia{display:none;flex-direction:column;align-items:center;gap:22px}
-body[data-g="l1"] #g-l1,body[data-g="preludio"] #g-preludio,body[data-g="todo"] .guia{display:flex}
-.pag{width:210mm;height:297mm;padding:11mm;position:relative;zoom:var(--z);background:radial-gradient(ellipse at 50% 38%,#fbf1d4,#f1e2b6);box-shadow:0 10px 30px rgba(0,0,0,.55);break-after:page;page-break-after:always;overflow:hidden}
-.pag::before{content:"";position:absolute;inset:6mm;border:1.6mm double var(--oro);border-radius:6mm;pointer-events:none}
-.pag::after{content:"";position:absolute;inset:9.4mm;border:.3mm solid rgba(59,36,18,.4);border-radius:4mm;pointer-events:none}
-.cab{position:relative;display:flex;align-items:center;gap:6mm;padding:3mm 5mm 0;height:22mm}
-.sello{width:15mm;height:15mm;flex:none;border-radius:50%;background:radial-gradient(circle at 36% 32%,#b02a2a,var(--sello) 62%,#5e0c0c);color:#f3d9a0;display:flex;align-items:center;justify-content:center;font:700 italic 10pt "Cormorant Garamond",serif;box-shadow:0 .6mm 1.4mm rgba(0,0,0,.45),inset 0 0 0 .5mm rgba(243,217,160,.55)}
-.cab .gt{font:700 italic 21pt/1.05 "Cormorant Garamond",serif;color:var(--azul)}
-.cab .sg{font:600 italic 11pt "Cormorant Garamond",serif;color:#7a4a0e}
-.cab .num{margin-left:auto;font:700 13pt Andika,sans-serif;color:#7a4a0e;border:.5mm solid var(--oro);border-radius:3mm;padding:1mm 4mm;background:rgba(255,250,232,.7)}
-.pag h2{position:relative;text-align:center;font:700 italic 30pt/1.1 "Cormorant Garamond",serif;color:#7a4a0e;margin:3mm 0 2mm}
-.dib{position:relative;width:170mm;height:181.3mm;margin:0 auto}
-.dib svg{width:100%;height:100%}
-.hj-mano{width:100%;height:100%}
-.pie{position:relative;text-align:center;font:700 16.5pt/1.3 Andika,sans-serif;color:var(--tinta);margin:4mm 8mm 0}
-.nom{position:absolute;left:19mm;right:19mm;bottom:19mm;display:flex;justify-content:space-between;font:700 13pt Andika,sans-serif;color:#7a4a0e}
-.nom span{border-bottom:.4mm solid var(--tinta);flex:1;margin-left:3mm}
-.nom span+b{margin-left:8mm}
-.nom b{font-weight:700}
-.pie-pag{position:absolute;left:0;right:0;bottom:12.5mm;text-align:center;font:italic 600 10.5pt "Cormorant Garamond",serif;color:#7a4a0e}
+.pag{display:none;width:210mm;height:297mm;position:relative;zoom:var(--z);background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.55);overflow:hidden;break-after:page;page-break-after:always}
+.pag svg{position:absolute;inset:0;width:100%;height:100%}
+body[data-g="sarah-l1"] #p-sarah-l1,body[data-g="david-preludio"] #p-david-preludio,body[data-g="david-l1"] #p-david-l1,body[data-g="todas"] .pag{display:block}
 @page{size:A4 portrait;margin:0}
 @media print{
-  html,body{background:none}
+  html,body{background:#fff}
   .barra{display:none}
   .hojas{padding:0;display:block}
-  .guia{display:none!important}
-  body[data-g="l1"] #g-l1,body[data-g="preludio"] #g-preludio,body[data-g="todo"] .guia{display:block!important}
-  .pag{zoom:1!important;box-shadow:none;margin:0;width:210mm;height:297mm}
+  .pag{display:none!important}
+  body[data-g="sarah-l1"] #p-sarah-l1,body[data-g="david-preludio"] #p-david-preludio,body[data-g="david-l1"] #p-david-l1,body[data-g="todas"] .pag{display:block!important}
+  .pag{zoom:1!important;box-shadow:none;margin:0;width:210mm;height:297mm;background:#fff;break-after:page;page-break-after:always}
+  .pag:last-of-type{break-after:auto;page-break-after:auto}
 }
 </style></head>
-<body data-g="l1">
-<div class="barra"><h1>Guía imprimible</h1>
-  <button id="b-l1" class="sel">Lección 1 · Sarah y David</button><button id="b-preludio">Preludio · David</button><button id="b-todo">Las dos</button>
+<body data-g="sarah-l1">
+<div class="barra"><h1>Guía imprimible · una hoja por guía</h1>
+  <span id="tabs" style="display:contents"></span>
   <button class="imp" id="imprimir">Imprimir</button><a href="../" id="volver">Volver a la clase</a></div>
-<div class="hojas"><div class="guia" id="g-l1"></div><div class="guia" id="g-preludio"></div></div>
+<div class="hojas" id="hojas"></div>
 <script>
 'use strict';
 // =====================================================================
-//  LAS HOJAS DE LA GUÍA: dibujadas por código (SVG). Las usan la clase («La guía en papel») y la guía imprimible (guia/index.html).
-//  Hojas.html(id, {papel, mano}) → <svg>…</svg>.  papel = true: contornos para trazar y pintar; false: ya dibujadas, para la pantalla.
+//  LAS HOJAS DE LA GUÍA: UNA hoja A4 por niño y por lección, dibujada por código (SVG, 1 unidad = 1 mm).
+//  Sarah · Lección 1, David · Preludio, David · Lección 1. La usan la clase («La guía en papel») y la guía imprimible (guia/index.html).
+//  Impresión a color: papel blanco, línea negra fina, y color SOLO en el sello JSB y en las bolitas numeradas de los dedos.
+//  Hojas.svg(id, { base }) → <svg>…</svg> (base = carpeta de arte/: 'arte/' en la clase, '../arte/' en la guía).
 // =====================================================================
 const Hojas = (() => {
-  const NC = { DO: '#ff5a5a', RE: '#ff9a3c', MI: '#ffd046', FA: '#5fd36a', SOL: '#3fc7f0', LA: '#5a7dff', SI: '#b86bff' }; // los colores de las notas de la app
-  const NO = { DO: '#c23345', RE: '#c8641c', MI: '#c99412', FA: '#2f9a4a', SOL: '#1e8bbd', LA: '#3450c4', SI: '#7f3fc8' };
-  const TINTA = '#3b2412', ORO = '#c9971a', AZUL = '#1d3a8a', SELLO = '#8a1414', PAPEL = '#fffdf3';
-  const TX = (x, y, t, o) => { o = o || {}; return '<text x="' + x + '" y="' + y + '" font-family="' + (o.fam || 'Andika,sans-serif') + '" font-weight="' + (o.w || 700) + '" font-size="' + (o.s || 28) + '" fill="' + (o.c || TINTA) + '" text-anchor="' + (o.a || 'middle') + '"' + (o.i ? ' font-style="italic"' : '') + '>' + t + '</text>'; };
-  const SER = 'Cormorant Garamond,serif';
-  const estrella = (cx, cy, r, o) => { o = o || {}; let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .42 : r; d += (i ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(1) + ' ' + (cy + rr * Math.sin(a)).toFixed(1); }
-    return '<path d="' + d + 'z" fill="' + (o.relleno || 'none') + '" stroke="' + (o.trazo || '#9a6e10') + '" stroke-width="' + (o.g || 3) + '" stroke-linejoin="round"' + (o.punteado ? ' stroke-dasharray="7 6"' : '') + '/>'; };
-  const corazon = (cx, cy, s, c) => '<path transform="translate(' + cx + ' ' + cy + ') scale(' + s + ')" d="M0 28C-34 4 -30 -26 -14 -26 -6 -26 0 -20 0 -14 0 -20 6 -26 14 -26 30 -26 34 4 0 28z" fill="' + c + '" stroke="' + TINTA + '" stroke-width="' + (3 / s).toFixed(2) + '" stroke-linejoin="round"/>';
-  // negra: cabeza ovalada inclinada + plica a la derecha. (x, y) = centro de la cabeza; s = el espacio entre líneas del pentagrama
-  const negra = (x, y, s, o) => { o = o || {}; const rx = s * .66, ry = s * .5, tr = o.punteado ? ' stroke="' + TINTA + '" stroke-width="2.4" stroke-dasharray="5 4" fill="' + (o.relleno || 'none') + '"' : ' fill="' + (o.relleno || TINTA) + '"'; const px = x + rx * .93;
-    return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" transform="rotate(-20 ' + x + ' ' + y + ')"' + tr + '/><path d="M' + px + ' ' + (y - ry * .25) + 'V' + (y - (o.tallo || s * 3.4)) + '" stroke="' + TINTA + '" stroke-width="' + Math.max(2.4, s * .13).toFixed(1) + '" fill="none"' + (o.punteado ? ' stroke-dasharray="5 4"' : '') + ' stroke-linecap="round"/>'; };
-  // pentagrama con clave de sol (la misma de la partitura). y0 = línea de arriba; s = espacio. Devuelve {svg, y(nota)}: C4 = 0, D4 = 1, E4 = 2…
+  const TINTA = '#1d1d1d', GRIS = '#6b6b6b', SELLO = '#8a1414', SER = 'Cormorant Garamond,Georgia,serif', SAN = 'Andika,Arial,sans-serif';
+  const DEDO = ['#d63a3a', '#e8892b', '#d9a81c', '#3f9a4d', '#2f66c0']; // las bolitas de los dedos 1-5 (lo único con relleno, junto al sello)
+  const NOM = ['DO', 'RE', 'MI', 'FA', 'SOL', 'LA', 'SI'];
+  const TX = (x, y, t, o) => { o = o || {}; return '<text x="' + x + '" y="' + y + '" font-family="' + (o.fam || SAN) + '" font-weight="' + (o.w || 700) + '" font-size="' + (o.s || 5) + '" fill="' + (o.c || TINTA) + '" text-anchor="' + (o.a || 'middle') + '"' + (o.i ? ' font-style="italic"' : '') + '>' + t + '</text>'; };
+  const L = (x1, y1, x2, y2, w, c, d) => '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" stroke="' + (c || TINTA) + '" stroke-width="' + (w || .4) + '" fill="none"' + (d ? ' stroke-dasharray="' + d + '"' : '') + ' stroke-linecap="round"/>';
+  const estrella = (cx, cy, r, o) => { o = o || {}; let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .42 : r; d += (i ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(2) + ' ' + (cy + rr * Math.sin(a)).toFixed(2); }
+    return '<path d="' + d + 'z" fill="none" stroke="' + (o.c || GRIS) + '" stroke-width="' + (o.g || .45) + '" stroke-linejoin="round"' + (o.punteado ? ' stroke-dasharray="1.6 1.4"' : '') + '/>'; };
+  // sello JSB a color (rojo lacre)
+  const sello = (id, cx, cy, r) => '<defs><radialGradient id="sg-' + id + '" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#b02a2a"/><stop offset=".62" stop-color="' + SELLO + '"/><stop offset="1" stop-color="#5e0c0c"/></radialGradient></defs>' +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="url(#sg-' + id + ')"/><circle cx="' + cx + '" cy="' + cy + '" r="' + (r * .84) + '" fill="none" stroke="#f3d9a0" stroke-width="' + (r * .05) + '" opacity=".6"/>' + TX(cx, cy + r * .24, 'JSB', { s: r * .78, fam: SER, i: 1, c: '#f3d9a0' });
+  // negra: cabeza ovalada inclinada + plica a la derecha. (x, y) = centro de la cabeza; s = el espacio entre líneas del pentagrama. Sin relleno (para colorear); traza = punteada
+  const negra = (x, y, s, o) => { o = o || {}; const rx = s * .66, ry = s * .5, px = x + rx * .93, g = Math.max(.4, s * .13);
+    return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" transform="rotate(-20 ' + x + ' ' + y + ')" fill="#fff" stroke="' + TINTA + '" stroke-width="' + g.toFixed(2) + '"' + (o.traza ? ' stroke-dasharray="' + (s * .22).toFixed(2) + ' ' + (s * .2).toFixed(2) + '"' : '') + '/>' +
+      '<path d="M' + px.toFixed(2) + ' ' + (y - ry * .25).toFixed(2) + 'V' + (y - (o.tallo || s * 3.4)).toFixed(2) + '" stroke="' + TINTA + '" stroke-width="' + g.toFixed(2) + '" fill="none" stroke-linecap="round"' + (o.traza ? ' stroke-dasharray="' + (s * .22).toFixed(2) + ' ' + (s * .2).toFixed(2) + '"' : '') + '/>'; };
+  // pentagrama con clave de sol. y0 = línea de arriba; s = espacio. y(idx): C4 = 0, D4 = 1, E4 = 2… (E4 en la línea de abajo)
   const pauta = (x0, y0, w, s) => {
-    let g = ''; for (let i = 0; i < 5; i++) g += '<path d="M' + x0 + ' ' + (y0 + i * s) + 'H' + (x0 + w) + '" stroke="' + TINTA + '" stroke-width="2.2"/>';
-    const yG = y0 + 3 * s, k = s, cx = x0 + 3.4 * s;
-    g += '<g transform="translate(' + cx + ' ' + yG + ')" fill="none" stroke="' + TINTA + '" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M' + .1 * k + ' ' + 3.2 * k + 'L' + .1 * k + ' ' + -3.4 * k + 'C' + .1 * k + ' ' + -5.6 * k + ' ' + 1.9 * k + ' ' + -5.6 * k + ' ' + 1.7 * k + ' ' + -3.6 * k + 'C' + 1.5 * k + ' ' + -1.9 * k + ' ' + -1.9 * k + ' ' + -1.4 * k + ' ' + -1.7 * k + ' ' + .8 * k + 'C' + -1.5 * k + ' ' + 2.3 * k + ' ' + .9 * k + ' ' + 2.4 * k + ' ' + 1.2 * k + ' ' + .6 * k + 'C' + 1.5 * k + ' ' + -1.2 * k + ' ' + -.6 * k + ' ' + -1.6 * k + ' ' + -.7 * k + ' ' + .2 * k + 'M' + .1 * k + ' ' + 3.2 * k + 'C' + .1 * k + ' ' + 4.4 * k + ' ' + -1.2 * k + ' ' + 4.6 * k + ' ' + -1.2 * k + ' ' + 3.5 * k + '"/></g>';
-    const y = idx => y0 + 4 * s + (2 - idx) * s / 2; // E4 en la línea de abajo
-    return { svg: g, y, ancho: w };
+    let g = ''; for (let i = 0; i < 5; i++) g += L(x0, y0 + i * s, x0 + w, y0 + i * s, .35);
+    const k = s * .7, cx = x0 + 3 * s, yG = y0 + 2.9 * s;
+    g += '<g transform="translate(' + cx + ' ' + yG + ')" fill="none" stroke="' + TINTA + '" stroke-width="' + (s * .13).toFixed(2) + '" stroke-linecap="round" stroke-linejoin="round"><path d="M' + .1 * k + ' ' + 3.2 * k + 'L' + .1 * k + ' ' + -3.4 * k + 'C' + .1 * k + ' ' + -5.6 * k + ' ' + 1.9 * k + ' ' + -5.6 * k + ' ' + 1.7 * k + ' ' + -3.6 * k + 'C' + 1.5 * k + ' ' + -1.9 * k + ' ' + -1.9 * k + ' ' + -1.4 * k + ' ' + -1.7 * k + ' ' + .8 * k + 'C' + -1.5 * k + ' ' + 2.3 * k + ' ' + .9 * k + ' ' + 2.4 * k + ' ' + 1.2 * k + ' ' + .6 * k + 'C' + 1.5 * k + ' ' + -1.2 * k + ' ' + -.6 * k + ' ' + -1.6 * k + ' ' + -.7 * k + ' ' + .2 * k + 'M' + .1 * k + ' ' + 3.2 * k + 'C' + .1 * k + ' ' + 4.4 * k + ' ' + -1.2 * k + ' ' + 4.6 * k + ' ' + -1.2 * k + ' ' + 3.5 * k + '"/></g>';
+    return { svg: g, y: idx => y0 + 4 * s + (2 - idx) * s / 2 };
   };
-  const linea = (xc, y, s) => '<path d="M' + (xc - s * 1.1) + ' ' + y + 'H' + (xc + s * 1.1) + '" stroke="' + TINTA + '" stroke-width="2.2"/>'; // línea adicional (DO central)
-  // teclado: n blancas desde DO (índice 0 = DO). marcas {i: {c: color, t: etiqueta, lleno: bool}}, estrellas [i], dosNegras: pinta el grupo de dos negras con borde dorado
+  const adicional = (xc, y, s) => L(xc - s * 1.1, y, xc + s * 1.1, y, .4); // línea adicional (DO central)
+  // teclado: n blancas desde DO, todo en línea (sin relleno). etiquetas: {i: 'DO'}; estrellas: [i] (círculo punteado donde se pega); dosNegras: corchete en cada grupo de dos
   const teclado = (x0, y0, w, h, n, o) => {
-    o = o || {}; const kw = w / n, bw = kw * .58, bh = h * .62; let g = '', neg = '';
-    const NOM = ['DO', 'RE', 'MI', 'FA', 'SOL', 'LA', 'SI'];
+    o = o || {}; const kw = w / n, bw = kw * .58, bh = h * .62; let g = '', neg = '', ext = '';
     for (let i = 0; i < n; i++) {
-      const m = (o.marcas || {})[i], x = x0 + i * kw;
-      g += '<rect x="' + x + '" y="' + y0 + '" width="' + kw + '" height="' + h + '" rx="5" fill="' + (m && m.lleno ? m.c : PAPEL) + '" stroke="' + TINTA + '" stroke-width="2.6"/>';
-      if (m && m.lleno) g += '<rect x="' + (x + 3) + '" y="' + (y0 + 3) + '" width="' + (kw - 6) + '" height="' + (h - 6) + '" rx="3" fill="#fff" opacity=".22"/>';
-      if (m) { g += TX(x + kw / 2, y0 + h - 18, m.t, { s: Math.min(34, kw * .46), c: m.lleno ? TINTA : NO[m.t] || AZUL }); if (!m.lleno && o.papel) g += '<circle cx="' + (x + kw / 2) + '" cy="' + (y0 + h - 60) + '" r="' + Math.min(20, kw * .26) + '" fill="none" stroke="' + (NO[m.t] || ORO) + '" stroke-width="3" stroke-dasharray="6 5"/>'; }
-      else if (o.todas) g += TX(x + kw / 2, y0 + h - 14, NOM[i % 7], { s: Math.min(22, kw * .36), c: '#9a8a6a', w: 600 });
+      const x = x0 + i * kw; g += '<rect x="' + x.toFixed(2) + '" y="' + y0 + '" width="' + kw.toFixed(2) + '" height="' + h + '" rx="1.2" fill="#fff" stroke="' + TINTA + '" stroke-width=".5"/>';
+      const t = (o.etiquetas || {})[i];
+      if (t) g += TX(x + kw / 2, y0 + h - 3.5, t, { s: Math.min(7, kw * .42) });
+      else if (o.todas) g += TX(x + kw / 2, y0 + h - 3, NOM[i % 7], { s: Math.min(4, kw * .3), c: GRIS, w: 600 });
     }
-    for (let i = 0; i < n - 1; i++) { const k = i % 7; if (k === 2 || k === 6) continue; neg += '<rect x="' + (x0 + (i + 1) * kw - bw / 2) + '" y="' + y0 + '" width="' + bw + '" height="' + bh + '" rx="4" fill="#2a1a0a" stroke="' + ((o.dosNegras && (k === 0 || k === 1)) ? ORO : '#000') + '" stroke-width="' + ((o.dosNegras && (k === 0 || k === 1)) ? 4 : 1.5) + '"/>'; }
-    let ext = '';
-    if (o.dosNegras) for (let i = 0; i < n - 1; i++) if (i % 7 === 0) { const xa = x0 + (i + 1) * kw - bw / 2, xb = x0 + (i + 2) * kw + bw / 2; ext += '<path d="M' + xa + ' ' + (y0 + bh + 10) + 'v10H' + xb + 'v-10" fill="none" stroke="' + ORO + '" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>'; }
-    (o.estrellas || []).forEach(i => { ext += estrella(x0 + i * kw + kw / 2, y0 + h - 78, Math.min(28, kw * .4), { relleno: o.papel ? 'none' : '#e8b93c', punteado: o.papel, trazo: o.papel ? '#9a6e10' : '#9a6e10' }); });
+    for (let i = 0; i < n - 1; i++) { const k = i % 7; if (k === 2 || k === 6) continue; neg += '<rect x="' + (x0 + (i + 1) * kw - bw / 2).toFixed(2) + '" y="' + y0 + '" width="' + bw.toFixed(2) + '" height="' + bh.toFixed(2) + '" rx=".9" fill="#fff" stroke="' + TINTA + '" stroke-width=".7"/>'; }
+    if (o.dosNegras) for (let i = 0; i < n - 1; i++) if (i % 7 === 0) { const xa = x0 + (i + 1) * kw - bw / 2, xb = x0 + (i + 2) * kw + bw / 2; ext += '<path d="M' + xa.toFixed(2) + ' ' + (y0 + bh + 2.2).toFixed(2) + 'v2.4H' + xb.toFixed(2) + 'v-2.4" fill="none" stroke="' + TINTA + '" stroke-width=".5" stroke-linejoin="round" stroke-linecap="round"/>'; }
+    (o.estrellas || []).forEach(i => { ext += estrella(x0 + i * kw + kw / 2, y0 + h - 15, Math.min(6.5, kw * .38), { punteado: true }); });
     return g + neg + ext;
   };
-  const R = {};
-  // ---------- Lección 1 ----------
-  // hoja 1 · la mano: los dedos 1-2-3 llevan DO RE MI. En la clase la mano la dibuja SVG.manoHoja (op.mano); en papel va la acuarela de mano-nino.webp con los números.
-  R.mano = {
-    titulo: 'Hoja 1 · la mano', pie: 'Escribe el número en cada dedo. El uno, DO. El dos, RE. El tres, MI.',
-    svg(op) {
-      const k = .78, ox = -88, oy = -84, tip = [[230, 455], [390, 200], [535, 160], [660, 210], [760, 345]], off = [[34, 18], [0, 58], [0, 58], [0, 56], [-8, 54]], col = ['#c23030', '#d97a1a', '#c9971a', '#4a8a3a', '#2a5ab0'], etq = ['DO', 'RE', 'MI', '', ''];
-      let g = '<defs><clipPath id="hc"><rect x="0" y="0" width="600" height="640" rx="16"/></clipPath></defs>';
-      if (op && !op.papel && op.mano) return '<div class="hj-mano">' + op.mano + '</div>';
-      g += '<g clip-path="url(#hc)"><image href="' + ((op && op.base) || 'arte/') + 'mano-nino.webp" x="' + ox + '" y="' + oy + '" width="' + 1024 * k + '" height="' + 1024 * k + '" preserveAspectRatio="none"/></g><rect x="1.5" y="1.5" width="597" height="637" rx="16" fill="none" stroke="' + ORO + '" stroke-width="3"/>';
-      tip.forEach(([tx, ty], i) => { const cx = tx * k + ox + off[i][0], cy = ty * k + oy + off[i][1], on = i < 3; g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (on ? 27 : 22) + '" fill="' + (on ? col[i] : '#d9c9a0') + '" stroke="' + TINTA + '" stroke-width="3"/>' + TX(cx, cy + 10, i + 1, { s: on ? 30 : 25, c: '#fff' }); if (etq[i]) g += TX(cx, cy - 36, etq[i], { s: 28, c: NO[etq[i]] }); });
-      return g;
-    },
+  const encab = (x, y, num, titulo, instr) => '<circle cx="' + (x + 4) + '" cy="' + (y - 2) + '" r="4.2" fill="none" stroke="' + TINTA + '" stroke-width=".5"/>' + TX(x + 4, y - .4, num, { s: 5.2 }) +
+    TX(x + 11, y, titulo, { s: 7.4, fam: SER, i: 1, a: 'start' }) + TX(x + 11, y + 5.6, instr, { s: 3.6, c: GRIS, w: 400, a: 'start' });
+
+  // ---------- la mano en línea (PNG de línea negra con fondo transparente): bolitas de color puestas sobre las puntas medidas con PIL ----------
+  const IMG_W = 590, IMG_H = 679;
+  const PUNTAS = { izq: [[38, 332], [191, 82], [337, 38], [461, 90], [555, 217]], der: [[552, 332], [396, 82], [249, 38], [126, 90], [30, 217]] }; // px de la imagen: dedo 1 (pulgar) … 5 (meñique)
+  // x, y = esquina de arriba a la izquierda; h = alto en mm. lado: 'izq' (pulgar a la izquierda) | 'der'. notas: {dedo: 'DO'} solo en la derecha
+  const mano = (op, lado, x, y, h, notas) => {
+    // vista desde arriba, como sobre el teclado: la mano izquierda lleva el pulgar a la DERECHA del dibujo y la derecha a la IZQUIERDA (así DO RE MI = dedos 1-2-3 van en el orden del teclado)
+    const arch = lado === 'izq' ? 'der' : 'izq';
+    const k = h / IMG_H, w = IMG_W * k; let g = '<image href="' + op.base + 'mano-' + arch + '-linea.png" x="' + x + '" y="' + y + '" width="' + w.toFixed(2) + '" height="' + h + '" preserveAspectRatio="none"/>';
+    PUNTAS[arch].forEach(([px, py], i) => { const cx = x + px * k, cy = y + py * k, r = i === 0 ? 4.4 : 4.4;
+      g += '<circle cx="' + cx.toFixed(2) + '" cy="' + cy.toFixed(2) + '" r="' + r + '" fill="' + DEDO[i] + '" stroke="#fff" stroke-width=".7"/><circle cx="' + cx.toFixed(2) + '" cy="' + cy.toFixed(2) + '" r="' + r + '" fill="none" stroke="' + TINTA + '" stroke-width=".35"/>' ; // bolita vacía: el niño escribe el número
+      const nt = notas && notas[i + 1]; if (nt) g += TX(cx, cy - 6.4, nt, { s: 5.2 }); });
+    return { svg: g, w, x0: x, x1: x + w };
   };
-  // hoja 2 · las figuras: el pulso y la negra «tan»
-  R.figuras = {
-    titulo: 'Hoja 2 · el pulso y la negra', pie: 'Traza la negra grande y las cuatro del pentagrama. Cada una dice «tan».',
-    svg(op) {
-      const p = op && op.papel; let g = '';
-      // el pulso: un corazón que late y cuatro latidos
-      g += corazon(76, 78, 1.25, '#e86a6a') + TX(212, 56, 'el pulso', { s: 40, fam: SER, i: 1, c: SELLO, a: 'start' });
-      for (let i = 0; i < 4; i++) { const cx = 222 + i * 108; g += '<circle cx="' + cx + '" cy="112" r="28" fill="' + (p ? 'none' : '#f5c9b8') + '" stroke="' + SELLO + '" stroke-width="3.4"' + (p ? ' stroke-dasharray="7 5"' : '') + '/>' + TX(cx, 123, i + 1, { s: 30, c: SELLO }); }
-      g += '<path d="M24 196H576" stroke="' + ORO + '" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>';
-      // la negra grande
-      g += negra(124, 364, 92, { punteado: p, relleno: p ? 'none' : TINTA, tallo: 150 });
-      g += TX(300, 296, 'negra', { s: 74, fam: SER, i: 1, c: AZUL, a: 'start' }) + TX(300, 358, 'dice «tan»', { s: 44, c: '#7a4a0e', a: 'start' });
-      g += '<path d="M24 422H576" stroke="' + ORO + '" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>';
-      // cuatro negras en un pentagrama sencillo
-      const P = pauta(30, 494, 540, 22), x = [190, 295, 400, 505]; g += P.svg; x.forEach(xx => { g += linea(xx, P.y(0), 22) + negra(xx, P.y(0), 22, { punteado: p, relleno: p ? 'none' : TINTA }); });
-      x.forEach(xx => { g += TX(xx, 634, 'tan', { s: 30, c: AZUL }); });
-      return g;
-    },
+
+  // ---------- partes de cada ejercicio ----------
+  const bloqueManos = (op, y) => { // ejercicio «Mis dos manos»: la izquierda a la izquierda, la derecha a la derecha, rotuladas
+    const h = 44, yh = y + 17; let g = encab(14, y, '1', 'Mis dos manos', 'Escribe el número en cada bolita: el 1 es el pulgar y el 5 es el meñique.');
+    const a = mano(op, 'izq', 34, yh, h), b = mano(op, 'der', 132, yh, h, { 1: 'DO', 2: 'RE', 3: 'MI' });
+    g += a.svg + b.svg + TX(a.x0 + a.w / 2, yh + h + 6, 'mano izquierda', { s: 4.6 }) + TX(b.x0 + b.w / 2, yh + h + 6, 'mano derecha', { s: 4.6 });
+    // en medio: qué es cada número
+    ['pulgar', 'índice', 'medio', 'anular', 'meñique'].forEach((t, i) => { const yy = yh + 9 + i * 8; g += '<circle cx="93" cy="' + (yy - 1.4) + '" r="3" fill="' + DEDO[i] + '" stroke="' + TINTA + '" stroke-width=".3"/>' + TX(93, yy - .2, i + 1, { s: 3.8, c: '#fff' }) + TX(98, yy, t, { s: 3.8, a: 'start', w: 600 }); });
+    return g;
   };
-  // hoja 3 · el teclado con DO RE MI y la frase MI MI RE RE DO
-  R.teclado = {
-    titulo: 'Hoja 3 · DO RE MI', pie: 'Pinta DO, RE y MI del color de la nota. Abajo, la frase de Mozart: MI MI RE RE DO.',
-    svg(op) {
-      const p = op && op.papel, ll = !p; let g = '';
-      g += teclado(20, 20, 560, 250, 8, { papel: p, marcas: { 0: { c: NC.DO, t: 'DO', lleno: ll }, 1: { c: NC.RE, t: 'RE', lleno: ll }, 2: { c: NC.MI, t: 'MI', lleno: ll } }, todas: true });
-      g += '<path d="M24 322H576" stroke="' + ORO + '" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>' + TX(300, 362, 'la frase de Mozart', { s: 36, fam: SER, i: 1, c: '#7a4a0e' });
-      const P = pauta(30, 398, 540, 24), notas = [['MI', 2], ['MI', 2], ['RE', 1], ['RE', 1], ['DO', 0]], x = [190, 270, 350, 430, 510]; g += P.svg;
-      notas.forEach(([n, idx], i) => { if (idx === 0) g += linea(x[i], P.y(0), 24); g += negra(x[i], P.y(idx), 24, { punteado: p, relleno: p ? 'none' : TINTA }) + TX(x[i], 556, n, { s: 34, c: NO[n] }); });
-      g += TX(300, 612, 'tan · tan · tan · tan · tan', { s: 24, c: '#8a6a40', w: 600 });
-      return g;
-    },
+  const bloqueNegra = y => { // la figura: la negra «tan» + cuatro negras en el pentagrama
+    let g = encab(14, y, '2', 'La negra «tan»', 'Traza la negra grande y las cuatro del pentagrama. Cada una dice «tan».');
+    const by = y + 10;
+    g += '<rect x="14" y="' + by + '" width="182" height="27" rx="3" fill="none" stroke="' + TINTA + '" stroke-width=".45"/>' + negra(44, by + 21, 6, { traza: true, tallo: 18 });
+    g += TX(66, by + 13, 'negra', { s: 13, fam: SER, i: 1, a: 'start' }) + TX(66, by + 21.5, 'se escribe así y dice «tan»', { s: 4.6, a: 'start', w: 400 });
+    g += TX(163, by + 15.5, 'tan  tan  tan  tan', { s: 4.4, c: GRIS, w: 400 });
+    const P = pauta(16, by + 36, 178, 4); g += P.svg;
+    [78, 108, 138, 168].forEach(xx => { g += adicional(xx, P.y(0), 4) + negra(xx, P.y(0), 4, { traza: true }) + TX(xx, P.y(0) + 8, 'tan', { s: 4 }); });
+    return g;
   };
-  // ---------- Preludio (David) ----------
-  R.estrellas = {
-    titulo: 'La hoja de David · una estrella en cada DO', pie: 'Pega o dibuja una estrella en cada DO, junto a las dos negras.',
-    svg(op) {
-      const p = op && op.papel; let g = '';
-      g += teclado(20, 50, 560, 330, 8, { papel: p, estrellas: [0, 7], dosNegras: true });
-      g += TX(300, 450, 'DO vive a la izquierda de las dos negras', { s: 28, c: AZUL });
-      g += '<g transform="translate(300 540)">' + estrella(0, 0, 60, { relleno: p ? 'none' : '#e8b93c', punteado: p }) + '</g>' + TX(300, 636, p ? 'tu estrella' : 'la estrella del DO', { s: 26, c: '#8a6a40', w: 600 });
-      return g;
-    },
+  const bloqueTeclado = y => { // el teclado con DO RE MI y la frase MI MI RE RE DO
+    let g = encab(14, y, '3', 'DO · RE · MI', 'Pinta las teclas DO, RE y MI. Abajo, la frase de Mozart: MI MI RE RE DO.');
+    g += teclado(20, y + 10, 170, 25, 8, { etiquetas: { 0: 'DO', 1: 'RE', 2: 'MI' }, todas: true });
+    g += TX(105, y + 42, 'la frase de Mozart', { s: 5.6, fam: SER, i: 1 });
+    const P = pauta(16, y + 46, 178, 4), notas = [['MI', 2], ['MI', 2], ['RE', 1], ['RE', 1], ['DO', 0]], x = [80, 105, 130, 155, 180]; g += P.svg;
+    notas.forEach(([n, idx], i) => { if (idx === 0) g += adicional(x[i], P.y(0), 4); g += negra(x[i], P.y(idx), 4, { traza: true }) + TX(x[i], P.y(0) + 8, n, { s: 4.4 }); });
+    return g;
   };
-  R['do-re'] = {
-    titulo: 'La hoja de David · DO y RE', pie: 'DO está a la izquierda de las dos negras. RE, en medio de ellas.',
-    svg(op) {
-      const p = op && op.papel, ll = !p; let g = '';
-      g += teclado(60, 40, 480, 300, 3, { papel: p, dosNegras: true, marcas: { 0: { c: NC.DO, t: 'DO', lleno: ll }, 1: { c: NC.RE, t: 'RE', lleno: ll } } });
-      g += estrella(60 + 80, 40 + 300 - 140, 30, { relleno: p ? 'none' : '#e8b93c', punteado: p });
-      g += TX(300, 396, 'las dos negras', { s: 30, c: '#7a4a0e', i: 1, fam: SER });
-      const P = pauta(30, 470, 540, 22), x = [240, 360]; g += P.svg; g += linea(x[0], P.y(0), 22) + negra(x[0], P.y(0), 22, { punteado: p, relleno: p ? 'none' : TINTA }) + negra(x[1], P.y(1), 22, { punteado: p, relleno: p ? 'none' : TINTA });
-      g += TX(x[0], 630, 'DO', { s: 34, c: NO.DO }) + TX(x[1], 622, 'RE', { s: 34, c: NO.RE });
-      return g;
-    },
+  const bloqueEstrellas = y => { // Preludio 1: teclado con una estrella para pegar en cada DO
+    let g = encab(14, y, '1', 'Una estrella en cada DO', 'DO vive a la izquierda de las dos negras. Pega una estrella en cada DO.');
+    g += teclado(20, y + 12, 170, 46, 8, { dosNegras: true, estrellas: [0, 7], etiquetas: { 0: 'DO', 7: 'DO' }, todas: true });
+    g += TX(105, y + 66, 'dos negras · dos negras', { s: 4, c: GRIS, w: 400 });
+    return g;
   };
-  R.palmas = {
-    titulo: 'La hoja de David · las palmas con Tic', pie: 'Una palma por cada tan. Pinta una palma cada vez que Tic haga tic.',
-    svg(op) {
-      const p = op && op.papel; let g = '';
-      g += corazon(70, 70, 1.1, '#e86a6a') + TX(190, 84, 'tic · tic · tic · tic', { s: 38, fam: SER, i: 1, c: SELLO, a: 'start' });
-      for (let f = 0; f < 2; f++) for (let i = 0; i < 4; i++) { const cx = 90 + i * 140, cy = 250 + f * 170; g += '<circle cx="' + cx + '" cy="' + cy + '" r="56" fill="' + (p ? 'none' : (f ? '#f5e1a0' : '#f5c9b8')) + '" stroke="' + TINTA + '" stroke-width="3.4"' + (p ? ' stroke-dasharray="8 6"' : '') + '/>' + TX(cx, cy + 12, i + 1, { s: 38, c: f ? '#7a4a0e' : SELLO }); }
-      g += TX(300, 596, 'palma · palma · palma · palma', { s: 26, c: '#8a6a40', w: 600 });
-      return g;
-    },
+  const bloqueDoRe = y => { // Preludio 2: el DO y el RE junto a las dos negras (rodear)
+    let g = encab(14, y, '2', 'DO y RE', 'Rodea el DO y el RE. RE vive en medio de las dos negras.');
+    g += teclado(14, y + 12, 84, 42, 3, { dosNegras: true, etiquetas: { 0: 'DO', 1: 'RE' } });
+    const P = pauta(112, y + 20, 84, 4), x = [150, 176]; g += P.svg + adicional(x[0], P.y(0), 4) + negra(x[0], P.y(0), 4, { traza: true }) + negra(x[1], P.y(1), 4, { traza: true });
+    g += TX(x[0], P.y(0) + 8, 'DO', { s: 4.4 }) + TX(x[1], P.y(0) + 8, 'RE', { s: 4.4 });
+    g += TX(105, y + 62, 'las dos negras', { s: 4.4, fam: SER, i: 1, c: GRIS });
+    return g;
   };
-  const orden = { l1: ['mano', 'figuras', 'teclado'], preludio: ['estrellas', 'do-re', 'palmas'] };
+  const bloquePalmas = y => { // Preludio 3: las palmas del pulso (8 círculos)
+    let g = encab(14, y, '3', 'Las palmas con Tic', 'Una palma por cada tan. Pinta un círculo cada vez que Tic haga tic.');
+    for (let f = 0; f < 2; f++) for (let i = 0; i < 4; i++) { const cx = 38 + i * 46, cy = y + 24 + f * 24; g += '<circle cx="' + cx + '" cy="' + cy + '" r="9.5" fill="#fff" stroke="' + TINTA + '" stroke-width=".5"/>' + TX(cx, cy + 2.2, i + 1, { s: 6.5, c: GRIS }); }
+    return g;
+  };
+
+  const GUIAS = {
+    'sarah-l1': { nino: 'Sarah', leccion: 'Lección 1', tab: 'Sarah · Lección 1', cara: 'sarah', bloques: ['manos', 'negra', 'teclado'] },
+    'david-preludio': { nino: 'David', leccion: 'Preludio', tab: 'David · Preludio', cara: 'david', bloques: ['estrellas', 'doRe', 'palmas'] },
+    'david-l1': { nino: 'David', leccion: 'Lección 1', tab: 'David · Lección 1', cara: 'david', bloques: ['manos', 'negra', 'teclado'] },
+  };
+  const ORDEN = ['sarah-l1', 'david-preludio', 'david-l1'];
+  const CARAS = { sarah: [465, 350], david: [384, 365] }; // px de clase/arte/cara-<id>-linea.png
+  const BLOQUES = { manos: (op, y) => bloqueManos(op, y), negra: (op, y) => bloqueNegra(y), teclado: (op, y) => bloqueTeclado(y), estrellas: (op, y) => bloqueEstrellas(y), doRe: (op, y) => bloqueDoRe(y), palmas: (op, y) => bloquePalmas(y) };
+  const YS = { manos: [48, 126, 206], preludio: [48, 130, 210] };
+  // la hoja entera (210 × 297 mm)
+  const hoja = (id, op) => {
+    const G = GUIAS[id], pre = id === 'david-preludio', ys = pre ? YS.preludio : YS.manos; op = Object.assign({ base: 'arte/' }, op || {});
+    let g = '<rect x="0" y="0" width="210" height="297" fill="#fff"/>';
+    // encabezado: sello a color, nombre grande, su cara en línea
+    g += sello(id, 24, 23, 10.5) + TX(40, 22, 'Guía de ' + G.nino, { s: 15, fam: SER, i: 1, a: 'start' }) + TX(40, 32, G.leccion + ' · Mi Piano · El cuaderno de Bach', { s: 4.6, a: 'start', c: GRIS, w: 400 });
+    const [cw, ch] = CARAS[G.cara], hh = 27, ww = cw / ch * hh; g += '<image href="' + op.base + 'cara-' + G.cara + '-linea.png" x="' + (196 - ww).toFixed(2) + '" y="7" width="' + ww.toFixed(2) + '" height="' + hh + '" preserveAspectRatio="none"/>';
+    g += L(14, 39.5, 196, 39.5, .5);
+    G.bloques.forEach((b, i) => { g += BLOQUES[b](op, ys[i]); });
+    g += TX(14, 289, 'Mi nombre:', { s: 4, a: 'start' }) + L(37, 289, 110, 289, .4) + TX(122, 289, 'Fecha:', { s: 4, a: 'start' }) + L(137, 289, 196, 289, .4);
+    return g;
+  };
   return {
-    NC, NO, R, orden,
-    titulo: id => R[id].titulo, pie: id => R[id].pie,
-    // el dibujo de la hoja (600 × 640)
-    svg(id, op) { const s = R[id].svg(op || {}); return s.charAt(0) === '<' && s.indexOf('<div') === 0 ? s : '<svg viewBox="0 0 600 640" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:100%">' + s + '</svg>'; },
+    GUIAS, ORDEN, NOM,
+    titulo: id => 'Guía de ' + GUIAS[id].nino + ' · ' + GUIAS[id].leccion,
+    // la hoja de la guía de este niño y esta lección: 'sarah-l1' | 'david-preludio' | 'david-l1'
+    idDe: (nino, tipo) => nino + '-' + (tipo === 'preludio' ? 'preludio' : 'l1'),
+    svg(id, op) { return '<svg viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:100%">' + hoja(id, op) + '</svg>'; },
   };
 })();
 
 (function () {
-  const GUIAS = { l1: { titulo: 'Guía de la Lección 1 · Sarah y David', sub: 'Mi Piano · El cuaderno de Bach' }, preludio: { titulo: 'Guía del Preludio · David', sub: 'Mi Piano · El cuaderno de Bach' } };
-  Object.keys(GUIAS).forEach(g => {
-    const cont = document.getElementById('g-' + g), ids = Hojas.orden[g];
-    cont.innerHTML = ids.map((id, i) => '<article class="pag"><div class="cab"><div class="sello">JSB</div><div><div class="gt">' + GUIAS[g].titulo + '</div><div class="sg">' + GUIAS[g].sub + '</div></div><div class="num">hoja ' + (i + 1) + ' de ' + ids.length + '</div></div>' +
-      '<h2>' + Hojas.titulo(id) + '</h2><div class="dib">' + Hojas.svg(id, { papel: true, base: '../arte/' }) + '</div><div class="pie">' + Hojas.pie(id) + '</div>' +
-      '<div class="nom"><b>Mi nombre:</b><span></span><b>Fecha:</b><span></span></div><div class="pie-pag">pinta, traza y pega con calma</div></article>').join('');
-  });
-  const poner = g => { document.body.dataset.g = g; ['l1', 'preludio', 'todo'].forEach(x => document.getElementById('b-' + x).classList.toggle('sel', x === g)); };
-  ['l1', 'preludio', 'todo'].forEach(g => { document.getElementById('b-' + g).onclick = () => poner(g); });
+  const IDS = Hojas.ORDEN, TABS = IDS.concat(['todas']);
+  document.getElementById('hojas').innerHTML = IDS.map(id => '<article class="pag" id="p-' + id + '" aria-label="' + Hojas.titulo(id) + '">' + Hojas.svg(id, { base: '../arte/' }) + '</article>').join('');
+  document.getElementById('tabs').innerHTML = TABS.map(t => '<button id="b-' + t + '">' + (t === 'todas' ? 'Todas' : Hojas.GUIAS[t].tab) + '</button>').join('');
+  const poner = g => { document.body.dataset.g = g; TABS.forEach(x => document.getElementById('b-' + x).classList.toggle('sel', x === g)); };
+  TABS.forEach(g => { document.getElementById('b-' + g).onclick = () => poner(g); });
   document.getElementById('imprimir').onclick = () => window.print();
-  const q = new URLSearchParams(location.search).get('g'); if (q && ['l1', 'preludio', 'todo'].includes(q)) poner(q);
+  const q = new URLSearchParams(location.search).get('g'); poner(TABS.includes(q) ? q : q === 'todo' ? 'todas' : IDS[0]);
   // en pantalla, las hojas A4 se encogen para caber (a lo ancho)
   const ajusta = () => { const w = 210 * 96 / 25.4 + 24; document.documentElement.style.setProperty('--z', Math.min(1, innerWidth / w).toFixed(3)); };
   ajusta(); addEventListener('resize', ajusta);

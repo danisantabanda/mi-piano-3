@@ -32,7 +32,7 @@ async function correr(pg, tag, fin, maxSeg, extra) {
     const m = st.pantalla + '|' + (st.leccion || '') + '|' + (st.momento || '');
     if (st.pantalla !== ultP) { ultP = st.pantalla; pantallas.push(st.pantalla); }
     if (m !== ultM) { ultM = m; if (st.momento) momentos.push(st.momento); await espera(900); ultPaso = st.paso; await pg.screenshot({ path: `${OUT}/${tag}-${String(ncap++).padStart(2, '0')}-${(st.momento || st.pantalla).replace(/[^\wáéíóúñ]+/gi, '_')}.png` }); ultCap = Date.now(); }
-    else if (st.paso !== ultPaso) { ultPaso = st.paso; if (/^guia hoja/.test(st.paso || '')) { await espera(700); await pg.screenshot({ path: `${OUT}/${tag}-hoja-${st.paso.replace(/\D/g, '')}.png` }); } } // cada hoja de «La guía en papel»
+    else if (st.paso !== ultPaso) { ultPaso = st.paso; if (/^guia hoja/.test(st.paso || '')) { await espera(700); await pg.screenshot({ path: `${OUT}/${tag}-hoja.png` }); } } // la hoja de «La guía en papel»
     else if (Date.now() - ultCap > 25000) { ultCap = Date.now(); await pg.screenshot({ path: `${OUT}/${tag}-${String(ncap++).padStart(2, '0')}-${(st.momento || st.pantalla).replace(/[^\wáéíóúñ]+/gi, '_')}-b.png` }); }
     
     if (!ap && await pg.evaluate(() => !!(V.pj.apB && V.pj.apB.style.opacity === '1' && getComputedStyle(V.pj.apB).opacity > .95)).catch(() => false)) { ap = true; await espera(500); await pg.screenshot({ path: `${OUT}/${tag}-aplauso.png` }); }

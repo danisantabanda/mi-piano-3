@@ -104,47 +104,30 @@ async function mVecinas() { // 2.3b
   await bach('b-c1-093'); await ej({ tag: 'DO RE MI RE DO a tu ritmo', notas: [60, 62, 64, 62, 60], modo: 'ritmo', pista: 'tenue', pal: ['DO', 'RE', 'MI', 'RE', 'DO'], parejo: .2 });
 }
 
-// ---------- 4 · La guía en papel: de 2 a 3 hojas seguidas, todas en el mismo momento (rincón del escritorio) ----------
-// Las hojas se dibujan por código (guia/hojas.js, las mismas de la guía imprimible). Cada hoja se ve grande; Bach habla con sus voces
-// (si no hay voz para algo, va como texto en la hoja); al terminar una, cualquier tecla pasa a la siguiente; tras la última, la clase sigue.
-const HOJA_POS = { w: 620, h: 560, top: 146, left: '34%' };
-function hojaGuia(titulo, dib, pie, num) {
-  V.hoja('<div class="hj"><div class="hj-t">' + titulo + '</div>' + (num ? '<div class="hj-n">' + num + '</div>' : '') + '<div class="hj-d">' + dib + '</div><div class="hj-p">' + pie + '</div><a class="hj-ver" href="guia/" target="_blank" rel="noopener">papá: ver<br>la guía ↗</a></div>', HOJA_POS);
-}
-function hojaDe(id, num, marc) { // la hoja del catálogo (Hojas) con su título y su pie
-  const mano = id === 'mano' ? SVG.manoHoja(marc || [1, 2, 3]) : null;
-  const pie = id === 'mano' ? '<span class="dd" style="background:' + Hojas.NC.DO + '">1</span> DO &nbsp; <span class="dd" style="background:' + Hojas.NC.RE + '">2</span> RE &nbsp; <span class="dd" style="background:' + Hojas.NC.MI + '">3</span> MI' : Hojas.pie(id);
-  hojaGuia(Hojas.titulo(id), Hojas.svg(id, { papel: false, mano }), pie, num); A.pagina();
-}
-// la espera de cada hoja: cualquier tecla = «terminé». Antes de 20 s: b-c1-024. Sin tecla: 3 min b-gen-029 (pregunta suave); 4 min: «quieto».
-async function esperaHoja(i) {
-  C.arr.idx = 0; C.arr.esperando = [60]; C.arr.modo = 'guia'; C.arr.paso = 'guia hoja ' + (i + 1); C.arr.guiaMin = 22; C.arr.diag = false; C.arr.serial = (C.arr.serial || 0) + 1; const t0 = T.vt; Quieto.poner([[240, 3]]);
+// ---------- 4 · La guía en papel: UNA hoja por niño y por lección (la misma de la guía imprimible), sobre el escritorio ----------
+// La hoja se dibuja por código (guia/hojas.js): nombre del niño, las dos manos en línea con bolitas, figuras, teclado. Bach habla con sus voces;
+// cualquier tecla = «terminé» (aviso suave a los 3 min, pausa a los 4); tras la espera, la clase sigue.
+const HOJA_POS = { w: 452, h: 640, top: 146, left: '50%', clase: 'a4' };
+function hojaGuia(id) { V.hoja('<div class="hj">' + Hojas.svg(id, { base: 'arte/' }) + '</div>', HOJA_POS); A.pagina(); }
+// la espera de la hoja: cualquier tecla = «terminé». Antes de 20 s: b-c1-024. Sin tecla: 3 min b-gen-029 (pregunta suave); 4 min: «quieto».
+async function esperaHoja() {
+  C.arr.idx = 0; C.arr.esperando = [60]; C.arr.modo = 'guia'; C.arr.paso = 'guia hoja'; C.arr.guiaMin = 22; C.arr.diag = false; C.arr.serial = (C.arr.serial || 0) + 1; const t0 = T.vt; Quieto.poner([[240, 3]]);
   const dicho29 = T.en(180, () => fondo(bach('b-gen-029'))); let antes = false;
   Esc.armado = true; await bach('b-c1-022');
   for (;;) { const ev = await Esc.sig(); if (!ev) continue; if (T.vt - t0 < 20 && !antes) { antes = true; await bach('b-c1-024'); continue; } break; }
-  T.cancelar(dicho29); Quieto.parar(); C.arr.guiaMin = 0; C.arr.modo = null; lg('hoja-lista', { i: i + 1 });
+  T.cancelar(dicho29); Quieto.parar(); C.arr.guiaMin = 0; C.arr.modo = null; lg('hoja-lista', { i: 1 });
 }
 async function mGuia() {
-  const n = S_(), tipo = C.clase.tipo, tot = tipo === 'l1' ? 3 : 3, nu = i => (i + 1) + ' / ' + tot;
+  const n = S_(), tipo = C.clase.tipo, id = Hojas.idDe(n, tipo);
   ES({ fondo: 'rincon-dia', tira: 4, kb: false, bach: ['escribe', 'm', 'der'] });
   if (tipo === 'l1') {
-    // hoja 1 · la mano con los dedos 1-2-3 (DO RE MI)
-    await bach('b-c1-020'); hojaDe('mano', nu(0), [1, 2, 3]);
-    await bach('b-c1-021'); hojaGuia('«Applicatio», cuaderno de Friedemann', Hojas.svg('mano', { mano: SVG.manoHoja([1, 5]) }), 'el pulgar es el uno · el meñique, el cinco', nu(0));
-    await bach('b-c1-045'); hojaDe('mano', nu(0), [1, 2, 3]); await esperaHoja(0);
-    // hoja 2 · las figuras: el pulso y la negra «tan»
-    V.hoja(null); await dormir(.4); hojaDe('figuras', nu(1)); await bach('b-c1-019'); await esperaHoja(1);
-    // hoja 3 · el teclado DO RE MI para colorear y la frase MI MI RE RE DO
-    V.hoja(null); await dormir(.4); hojaDe('teclado', nu(2)); await bach('b-c1-080'); await esperaHoja(2);
+    await bach('b-c1-020'); hojaGuia(id); // la hoja del niño: las dos manos, la negra, el teclado
+    await bach('b-c1-021'); await bach('b-c1-045'); await bach('b-c1-080'); await bach('b-c1-019'); await esperaHoja();
     V.hoja(null);
     V.bach('libro', 'm', 'der'); await bach('b-c1-081'); V.hoja('<div style="width:240px;height:230px;margin:10px auto">' + SVG.manoHoja([1, 2, 3]) + '</div>', { w: 300, h: 270, top: 110, left: '32%' }); V.kb.mostrar(true, { lo: 48, hi: 84 }); V.kb.dedos({ 60: 1, 62: 2, 64: 3 }); await ej({ tag: 'DO RE MI con los dedos 1-2-3', notas: [60, 62, 64], pal: ['DO', 'RE', 'MI'], pista: 'sigue', quieto: [[20, 1], [60, 2], [180, 3]] }); V.hoja(null);
   } else {
-    // hoja 1 · el teclado con una estrella en cada DO
-    await bach('b-c1-067'); hojaDe('estrellas', nu(0)); await bach('b-c1-068'); await esperaHoja(0);
-    // hoja 2 · el DO y el RE junto a las dos negras
-    V.hoja(null); await dormir(.4); hojaDe('do-re', nu(1)); await bach('b-c1-088'); await esperaHoja(1);
-    // hoja 3 · las palmas con Tic (el pulso)
-    V.hoja(null); await dormir(.4); hojaDe('palmas', nu(2)); await bach('b-c1-011'); await esperaHoja(2);
+    await bach('b-c1-067'); hojaGuia(id); // la hoja de David: estrellas en los DO, DO y RE, las palmas
+    await bach('b-c1-068'); await bach('b-c1-088'); await bach('b-c1-011'); await esperaHoja();
     V.hoja(null);
   }
 }
