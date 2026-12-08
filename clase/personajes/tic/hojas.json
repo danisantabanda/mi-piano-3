@@ -1,17 +1,12 @@
 {
  "id": "tic",
- "ancho": 760,
+ "ancho": 580,
  "alto": 484,
  "altoVisible": 483,
- "anchoVisible": 669,
+ "anchoVisible": 580,
  "pie": [
-  380,
+  290,
   484
- ],
- "cara": [
-  380,
-  214,
-  299
  ],
  "cuadros": [
   {
@@ -19,6 +14,12 @@
    "pose": "posado",
    "boca": "cerrada",
    "ojos": "abiertos"
+  },
+  {
+   "archivo": "posado-ojoscerrados.webp",
+   "pose": "posado",
+   "boca": "cerrada",
+   "ojos": "cerrados"
   },
   {
    "archivo": "vuela.webp",
@@ -33,10 +34,21 @@
    "ojos": "cerrados"
   },
   {
-   "archivo": "posado-ojoscerrados.webp",
-   "pose": "posado",
+   "archivo": "clic-izq.webp",
+   "pose": "clic-izq",
    "boca": "cerrada",
-   "ojos": "cerrados"
+   "ojos": "abiertos"
+  },
+  {
+   "archivo": "clic-der.webp",
+   "pose": "clic-der",
+   "boca": "cerrada",
+   "ojos": "abiertos"
   }
+ ],
+ "cara": [
+  290,
+  170,
+  250
  ]
 }

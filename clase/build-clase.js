@@ -18,9 +18,9 @@ if (k265.rh.length !== 24 || k265.lh.length !== 24) throw new Error('K. 265: se 
 fs.writeFileSync(path.join(WEB, 'musica.js'), '// generado por clase/build-clase.js · ' + 'datos de partituras reales (no compuestas por la IA)\nwindow.MUSICA = ' + JSON.stringify({ bwv772, k265 }) + ';\n');
 
 // ---- voces de Bach ----
-const lin = JSON.parse(rd(ROOT, 'voces/clase-1/bach-lineas.json')), dur = JSON.parse(rd(SRC, 'duraciones.json')), txt = {};
+const lin = JSON.parse(rd(ROOT, 'voces/clase-1/bach-lineas.json')).concat(JSON.parse(rd(ROOT, 'voces/clase-1/bach-lineas-v2.json'))), dur = JSON.parse(rd(SRC, 'duraciones.json')), txt = {};
 lin.forEach(l => { txt[l.id] = l.texto; });
-let nv = 0; fs.readdirSync(path.join(ROOT, 'voces/clase-1/bach')).filter(f => f.endsWith('.ogg')).forEach(f => { fs.copyFileSync(path.join(ROOT, 'voces/clase-1/bach', f), path.join(WEB, 'voces', f)); nv++; });
+let nv = 0; ['bach', 'mozart', 'tic'].forEach(carp => fs.readdirSync(path.join(ROOT, 'voces/clase-1', carp)).filter(f => f.endsWith('.ogg')).forEach(f => { fs.copyFileSync(path.join(ROOT, 'voces/clase-1', carp, f), path.join(WEB, 'voces', f)); nv++; })); // Bach (Oslo), Mozart (Charlee) y Tic (Winki): todos planos en voces/
 
 // ---- arte (solo lo que se usa) ----
 const vistas = rd(SRC, 'vistas.js'), arte = /\/\*@arte\*\/'([^']+)'/.exec(vistas)[1].split(' ');
@@ -28,9 +28,11 @@ arte.forEach(a => { const propio = path.join(__dirname, 'arte', a + '.webp'); fs
 
 // ---- sonidos opcionales de ElevenLabs: clase/sfx/<id>.mp3 → web/clase/sfx/ (si no hay archivo, la app usa su respaldo) ----
 fs.mkdirSync(path.join(WEB, 'sfx'), { recursive: true });
-const SFX_IDS = ['sello', 'arpa-seccion', 'arpa-cierre', 'pluma', 'pagina', 'sello-pagina', 'vela-soplo', 'aplauso-sala', 'campanita-tic'];
+const SFX_IDS = ['sello', 'arpa-seccion', 'arpa-cierre', 'pluma', 'pagina', 'sello-pagina', 'vela-soplo', 'aplauso-sala', 'campanita-tic', 'tic-1', 'tic-2', 'tic-3', 'tic-4'];
 const sfxDir = path.join(__dirname, 'sfx'), sfx = fs.existsSync(sfxDir) ? fs.readdirSync(sfxDir).filter(f => /\.mp3$/i.test(f) && SFX_IDS.includes(f.replace(/\.mp3$/i, ''))).map(f => f.replace(/\.mp3$/i, '')) : [];
 sfx.forEach(id => fs.copyFileSync(path.join(sfxDir, id + '.mp3'), path.join(WEB, 'sfx', id + '.mp3')));
+// la cuenta de Tic con su voz (Winki): t-gen-001..004 (un, dos, tres, cuá) se cargan como sonidos para que caigan exactos en el pulso
+[1, 2, 3, 4].forEach(k => { const o = path.join(ROOT, 'voces/clase-1/tic', 't-gen-00' + k + '.mp3'); if (fs.existsSync(o)) { fs.copyFileSync(o, path.join(WEB, 'sfx', 'tic-' + k + '.mp3')); if (!sfx.includes('tic-' + k)) sfx.push('tic-' + k); } });
 
 // ---- música de la portada: grabación real de la Invención 1 (clase/musica/portada-bwv772.mp3, ≈1,6 MB; se carga sin bloquear) ----
 const MUSICA_ARCH = fs.readdirSync(path.join(__dirname, 'musica')).filter(f => /\.mp3$/i.test(f));
