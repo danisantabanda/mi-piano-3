@@ -71,8 +71,8 @@ const Hojas = (() => {
   const bloqueNegra = y => { // la figura: la negra «tan» + cuatro negras en el pentagrama
     let g = encab(14, y, '2', 'La negra «tan»', 'Mira la negra: la cabeza va llena. Traza y rellena las cuatro.');
     const by = y + 8;
-    g += negra(40, by + 22, 6, { tallo: 18 });
-    g += TX(62, by + 18, 'negra · tan', { s: 12, fam: SER, i: 1, a: 'start' });
+    g += negra(40, by + 15, 5, { tallo: 12 });
+    g += TX(62, by + 15, 'negra · tan', { s: 12, fam: SER, i: 1, a: 'start' });
     const P = pauta(16, by + 24, 178, 4); g += P.svg;
     [78, 108, 138, 168].forEach(xx => { g += adicional(xx, P.y(0), 4) + negra(xx, P.y(0), 4, { traza: true }) + TX(xx, P.y(0) + 8, 'DO', { s: 3.8 }); });
     return g;
