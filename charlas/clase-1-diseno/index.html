@@ -304,4 +304,21 @@ if(b!==ult&&t%2==0){ult=b;boca=b;if(!ojos)pinta()}
 if(!au.ended)requestAnimationFrame(paso);else{hab=false;boca="base";pinta()}}
 au.play().then(()=>requestAnimationFrame(paso))};
 cargar("bach")})();</script>
+<div id="lb" hidden><button id="lbx" aria-label="Cerrar">×</button><div id="lbw"><img id="lbi" alt=""></div><p id="lbt">Toca la imagen para acercar o alejar · Esc o × para cerrar</p></div>
+<style>
+main img{cursor:zoom-in}
+#lb{position:fixed;inset:0;z-index:999;background:rgba(27,22,38,.92);display:flex;flex-direction:column}
+#lb[hidden]{display:none}
+#lbw{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center}
+#lbi{max-width:96vw;max-height:88vh;background:#f6ecd6;border-radius:6px;cursor:zoom-in}
+#lb.z #lbw{display:block}
+#lb.z #lbi{max-width:none;max-height:none;width:250%;cursor:zoom-out}
+#lbx{position:absolute;top:10px;right:16px;font:700 34px/1 Alegreya,serif;color:#f6ecd6;background:#8e2230;border:0;border-radius:50%;width:48px;height:48px;cursor:pointer;z-index:2}
+#lbt{color:#f6ecd6;text-align:center;font:15px Andika,sans-serif;margin:6px}
+</style>
+<script>(()=>{const lb=document.getElementById("lb"),i=document.getElementById("lbi"),w=document.getElementById("lbw");
+document.addEventListener("click",e=>{const t=e.target;if(t.tagName==="IMG"&&t.closest("main")&&!t.closest("#lb")&&!t.closest("#caras")){i.src=t.currentSrc||t.src;i.alt=t.alt;lb.classList.remove("z");lb.hidden=false}});
+i.addEventListener("click",e=>{const r=i.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;lb.classList.toggle("z");if(lb.classList.contains("z")){requestAnimationFrame(()=>{w.scrollLeft=i.offsetWidth*fx-w.clientWidth/2;w.scrollTop=i.offsetHeight*fy-w.clientHeight/2})}});
+const c=()=>{lb.hidden=true;i.removeAttribute("src")};document.getElementById("lbx").onclick=c;w.addEventListener("click",e=>{if(e.target===w)c()});
+addEventListener("keydown",e=>{if(e.key==="Escape")c()})})();</script>
 </body></html>
