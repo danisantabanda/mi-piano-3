@@ -62,3 +62,23 @@ m1 Bodoni 2026-12-07-logo-m1-bodoni-b68db153 · m2 Garamond sepia -m2-garamond-7
 - Daniel (c1d-13/14): capital A, con «El cuaderno de Bach», «bien limpio, sin mal recorte».
 - M repintada sola en 2K sobre croma verde: 2026-12-07-logo-m-capital-verde-8f17d792 → img/logo-m-capital.webp (1619×1831, alfa limpia) y logo-m-capital-1k.webp.
 - «i Piano» y subtítulo por código: Cormorant Garamond 700 (azul #1d3a8a, trazo oro #c9971a, halo crema) y 700 cursiva (#7a4a0e). Pregunta c1d-15.
+
+## Posturas (8-dic, personajes nuevos)
+Recortes en charlas/clase-1-diseno/posturas/ (bach-sentarse, bach-pies, bach-espalda, bach-mano, sarah-sentada, sarah-espalda, david-pies, david-espalda, david-mano). Ids Gemini: sarah-sentada 2026-12-08-Misma-Sarah-de-la-referencia-10936e48; sarah-espalda …-6a385919; david-pies 2026-12-08-Mismo-David-de-la-referencia-5d4fb87d; david-espalda …-e26f29a6; david-mano …-88d43e41; bach-sentarse 2026-12-08-Mismo-Johann-Sebastian-Bach-de-43f3aab9; bach-espalda …-57aaf38d; bach-mano …-3c84e468; bach-pies …-007955a7.
+
+## Hojas de personaje
+Bach 1-giro 2026-12-08-Hoja-de-personaje-turnaround-de-4418ac21; 2-brazos 2026-12-08-Hoja-de-personaje-de-Johann-f0295320
+Bach 1-giro v2 2026-12-08-Hoja-de-giro-turnaround-del-341a41cb (figura 4 espejada); 3-cara 2026-12-08-Hoja-de-expresiones-del-mismo-18011c5c (6 de 9 celdas). Regla de Daniel: máximo 6 cuadros por hoja.
+Bach 2-brazos v2 2K 2026-12-08-Hoja-de-personaje-del-mismo-44584181 + contorno exterior por código (MaxFilter 9, tinta #1b1626).
+Bach 1-giro v3 2K 2026-12-08-Hoja-de-giro-del-mismo-071b98c7 (figura 4 espejada); 4-oficio 2026-12-08-Hoja-de-acciones-del-mismo-926d87cc; 5-piezas 2026-12-08-Hoja-de-piezas-para-animacion-de2d1d90. Todas 2K 3:2 con contorno por código (/tmp/hoja.py: MaxFilter 9 tinta #1b1626).
+Sarah: 1-giro de 2026-12-08-Edita-esta-hoja-de-giro-c2345b11 (6 vistas elegidas, perfil izq. espejado); 2-brazos 2026-12-08-Hoja-de-brazos-de-Sarah-c263fafc (se quitó la 7.ª repetida); 3-cara 2026-12-08-Hoja-de-expresiones-de-Sarah-8a91341a; 4-oficio 2026-12-08-Hoja-de-acciones-de-Sarah-4cabf26e (se quitó la 7.ª); 5-piezas 2026-12-08-Hoja-de-piezas-para-animacion-ed6f5311. Ojo: las imágenes 2K miden 2528x1696.
+David: 1-giro 2026-12-08-Hoja-de-giro-de-David-0207eb6c (mano suelta borrada); 2-brazos 2026-12-08-Hoja-de-brazos-de-David-22b90148; 3-cara 2026-12-08-Hoja-de-expresiones-de-David-8d987268; 4-oficio 2026-12-08-Hoja-de-acciones-de-David-8f3ab73a (burbuja verde repintada a azul pálido por código); 5-piezas 2026-12-08-Hoja-de-piezas-para-animacion-f8be0442.
+Mozart: 1-giro 2026-12-08-Hoja-de-giro-de-Wolfgang-42ba1de1 (mano suelta borrada); 2-brazos 2026-12-08-Hoja-de-brazos-de-Wolfgang-0f2e6fc2; 3-cara 2026-12-08-Hoja-de-expresiones-de-Wolfgang-44c97806; 4-oficio 2026-12-08-Hoja-de-acciones-de-Wolfgang-4787b298; 5-piezas 2026-12-08-Hoja-de-piezas-para-animacion-ab6774cc.
+Tic: 1-giro de 2026-12-08-Hoja-de-giro-de-Tic-b4ae4d7b (6 de 8, perfil espejado, recorte por relleno); 2-pendulo 2026-12-08-Hoja-de-pendulo-de-Tic-ea60d174; 3-cara = cabezas recortadas de la hoja de péndulo (la hoja de caras de Tic da PROHIBITED_CONTENT en Gemini, 2 intentos); 4-oficio 2026-12-08-Hoja-de-acciones-de-Tic-bb489954; 5-piezas = 3 cuerpos de 2026-12-08-Hoja-de-piezas-para-animacion-fadd97b3 (Gemini no hizo piezas sueltas; el péndulo lo dibuja el código). Ojo: Tic NO tiene piernas (cohetes); las primeras hojas con piernas se descartaron.
+
+## Escena del libro (8-dic)
+libro/1-estudio 2026-12-08-Escena-de-cine-plano-general-3b6f86c3; 2-primer-plano …-primer-plano-3d28b7f0; 3-friedemann …-recuerdo-del-e2da65f1; 4-pluma …-primerisimo-plano-3e13e1a6 (la 1.ª versión, 6e2f29d1, dibujó una estrella en la página: descartada); 5-cuaderno-nuevo …-de-vuelta-122ba2b2.
+
+## Portada nueva (8-dic)
+img/portada-final.webp = 2026-12-08-Portada-de-app-panoramica-16-9-3b134852 (salón HD + personajes finales). Logo y «Toca la nota DO» por código.
+Portada v2 por capas: fondo 2026-12-08-El-mismo-gran-salon-barroco-dd091305, niños 2026-12-08-Sarah-y-David-exactamente-como-761e5135, Bach 2026-12-08-Johann-Sebastian-Bach-exactamente-el-274a4127; capas en portada/, unida en img/portada-final.webp (niños h770 x70 base 1280, Bach h960 x1640 base 1300, sombras de contacto por pata y pie).

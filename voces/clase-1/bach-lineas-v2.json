@@ -1,0 +1,116 @@
+[
+ {
+  "id": "b-gen-039",
+  "texto": "Ahora tú.",
+  "prompt": "[warm] [clear] Ahora tú.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-040",
+  "texto": "Tus notas brillan en dorado: MI, MI, RE, RE, DO.",
+  "prompt": "[excited] [encouraging] Tus notas brillan en dorado: mi, mi, re, re, do.",
+  "motivo": "cambió"
+ },
+ {
+  "id": "b-c1-067",
+  "texto": "Toma tu lápiz y tus estrellas. Son dos hojitas.",
+  "prompt": "[cheerful] [warm] Toma tu lápiz y tus estrellas. Son dos hojitas.",
+  "motivo": "cambió"
+ },
+ {
+  "id": "b-c1-068",
+  "texto": "Primera hojita, tu teclado. Pega una estrella en cada DO, junto a las dos negras.",
+  "prompt": "[clear] [warm] Primera hojita, tu teclado. Pega una estrella en cada do, junto a las dos negras.",
+  "motivo": "cambió"
+ },
+ {
+  "id": "b-c1-097",
+  "texto": "Esta es Estrellita, completa. Tú tienes tres entradas.",
+  "prompt": "[excited] [warm] Esta es Estrellita, completa. Tú tienes tres entradas.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-098",
+  "texto": "Primera entrada: la música te espera.",
+  "prompt": "[calm] [clear] Primera entrada: la música te espera.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-099",
+  "texto": "Segunda: yo te sigo.",
+  "prompt": "[warm] [playful] Segunda: yo te sigo.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-100-s",
+  "texto": "Tercera: con Tic.",
+  "prompt": "[clear] [encouraging] Tercera: con Tic.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-100-d",
+  "texto": "Tercera: otra vez a tu ritmo.",
+  "prompt": "[clear] [warm] Tercera: otra vez a tu ritmo.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-101",
+  "texto": "Tocaste Estrellita completa, con Mozart.",
+  "prompt": "[proud] [warm] Tocaste Estrellita completa, con Mótsart.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-102",
+  "texto": "Te toca: MI, MI, RE, RE.",
+  "prompt": "[softly] [encouraging] Te toca: mi, mi, re, re.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-103",
+  "texto": "Toma tu lápiz. Son tres hojitas.",
+  "prompt": "[warm] [clear] Toma tu lápiz. Son tres hojitas.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-104-s",
+  "texto": "Primera hojita, tu mano: escribe del uno al cinco en cada dedo.",
+  "prompt": "[clear] [warm] Primera hojita, tu mano: escribe del uno al cinco en cada dedo.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-104-d",
+  "texto": "Primera hojita, tu mano: colorea el uno, el dos y el tres.",
+  "prompt": "[cheerful] [clear] Primera hojita, tu mano: colorea el uno, el dos y el tres.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-105-s",
+  "texto": "Segunda hojita, tu teclado. Dibuja una estrella en cada DO. Escribe DO, RE y MI, con sus dedos uno, dos y tres.",
+  "prompt": "[clear] [warm] Segunda hojita, tu teclado. Dibuja una estrella en cada do. Escribe do, re y mi, con sus dedos uno, dos y tres.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-105-d",
+  "texto": "Segunda hojita, tu teclado. Pega una estrella en cada DO. Colorea DO, RE y MI del color de su dedo.",
+  "prompt": "[cheerful] [clear] Segunda hojita, tu teclado. Pega una estrella en cada do. Colorea do, re y mi del color de su dedo.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-106-s",
+  "texto": "Tercera hojita, tus figuras. Une la negra con su tan. Dibuja cuatro negras, una bajo cada círculo.",
+  "prompt": "[clear] [warm] Tercera hojita, tus figuras. Une la negra con su tan. Dibuja cuatro negras, una bajo cada círculo.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-106-d",
+  "texto": "Tercera hojita, tus figuras. Colorea las cuatro negras. Pega un círculo en cada una.",
+  "prompt": "[cheerful] [clear] Tercera hojita, tus figuras. Colorea las cuatro negras. Pega un círculo en cada una.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-107",
+  "texto": "Segunda hojita, tu mano. Colorea el pulgar, el dedo uno.",
+  "prompt": "[clear] [warm] Segunda hojita, tu mano. Colorea el pulgar, el dedo uno.",
+  "motivo": "nueva"
+ }
+]
