@@ -61,7 +61,7 @@ const Hojas = (() => {
 
   // ---------- partes de cada ejercicio ----------
   const bloqueManos = (op, y) => { // ejercicio «Mis dos manos»: la izquierda a la izquierda, la derecha a la derecha, rotuladas
-    const h = 48, yh = y + 13; let g = encab(14, y, '1', 'Mis dos manos', 'Escribe el número en cada bolita.');
+    const h = 46, yh = y + 13; let g = encab(14, y, '1', 'Mis dos manos', 'Escribe el número en cada bolita.');
     const a = mano(op, 'izq', 34, yh, h), b = mano(op, 'der', 132, yh, h, { 1: 'DO', 2: 'RE', 3: 'MI' });
     g += a.svg + b.svg + TX(a.x0 + a.w / 2, yh + h + 6, 'mano izquierda', { s: 4.6 }) + TX(b.x0 + b.w / 2, yh + h + 6, 'mano derecha', { s: 4.6 });
     // en medio: qué es cada número
@@ -73,15 +73,15 @@ const Hojas = (() => {
     const by = y + 8;
     g += negra(40, by + 22, 6, { traza: true, tallo: 18 });
     g += TX(62, by + 18, 'negra · tan', { s: 12, fam: SER, i: 1, a: 'start' });
-    const P = pauta(16, by + 28, 178, 4); g += P.svg;
+    const P = pauta(16, by + 24, 178, 4); g += P.svg;
     [78, 108, 138, 168].forEach(xx => { g += adicional(xx, P.y(0), 4) + negra(xx, P.y(0), 4, { traza: true }) + TX(xx, P.y(0) + 8, 'DO · tan', { s: 3.8 }); });
     return g;
   };
   const bloqueTeclado = y => { // el teclado con DO RE MI y la frase MI MI RE RE DO
     let g = encab(14, y, '3', 'DO · RE · MI', 'Pinta DO, RE y MI. Abajo, la frase de Mozart.');
     g += teclado(20, y + 9, 170, 22, 8, { etiquetas: { 0: 'DO', 1: 'RE', 2: 'MI' }, todas: true });
-    g += TX(105, y + 37, 'MI MI RE RE DO', { s: 5.6, fam: SER, i: 1 });
-    const P = pauta(16, y + 40, 178, 4), notas = [['MI', 2], ['MI', 2], ['RE', 1], ['RE', 1], ['DO', 0]], x = [80, 105, 130, 155, 180]; g += P.svg;
+    g += TX(105, y + 38, 'MI MI RE RE DO', { s: 5.6, fam: SER, i: 1 });
+    const P = pauta(16, y + 42, 178, 4), notas = [['MI', 2], ['MI', 2], ['RE', 1], ['RE', 1], ['DO', 0]], x = [80, 105, 130, 155, 180]; g += P.svg;
     notas.forEach(([n, idx], i) => { if (idx === 0) g += adicional(x[i], P.y(0), 4); g += negra(x[i], P.y(idx), 4, { traza: true }) + TX(x[i], P.y(0) + 8, n, { s: 4.4 }); });
     return g;
   };
@@ -111,7 +111,7 @@ const Hojas = (() => {
   const ORDEN = ['sarah-l1', 'david-preludio', 'david-l1'];
   const CARAS = { sarah: [634, 653], david: [517, 649] }; // px de clase/arte/cara-<id>-color.png
   const BLOQUES = { manos: (op, y) => bloqueManos(op, y), negra: (op, y) => bloqueNegra(y), teclado: (op, y) => bloqueTeclado(y), estrellas: (op, y) => bloqueEstrellas(y), doRe: (op, y) => bloqueDoRe(y), palmas: (op, y) => bloquePalmas(y) };
-  const MARCOS = [[44, 78], [128, 70], [204, 76]]; // [arriba, alto] de cada bloque (mm); 6 mm entre ellos
+  const MARCOS = [[44, 78], [128, 72], [206, 76]]; // [arriba, alto] de cada bloque (mm); 6 mm entre ellos
   // la hoja entera (210 × 297 mm)
   const hoja = (id, op) => {
     const G = GUIAS[id]; op = Object.assign({ base: 'arte/' }, op || {});
