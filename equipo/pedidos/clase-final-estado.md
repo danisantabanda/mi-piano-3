@@ -31,3 +31,8 @@ Rama `claude/clase-final` (partida de `main`). PR en borrador; **nada publicado*
 - «Ya hizo»: la tecla aguda ya no abre el dúo libre; escucha a Mozart (se quitó b-gen-006, que invitaba a tocar).
 - Retomar otro día: ya empieza por bienvenida y repaso y sigue desde «Lo nuevo» (la clase siempre arranca de cero un día nuevo; solo el mismo día retoma el momento).
 - Pendiente anotado (no bloquea): panel de papá «Esta semana».
+
+## Ronda 4 (8-dic): hecho
+- Voces conectadas: b-gen-007 (viernes, al elegir niño), b-gen-013 (sin piano en la portada, con aviso para el adulto), b-c1-060 (DO grave del Preludio). Preludio con 6 rondas (vueltas de 3 y 4); repaso de Sarah con ecos DO-RE-MI y MI-RE-DO.
+- **b-gen-008** («estoy preparando tu cuaderno») NO se conectó a propósito: es la pantalla de antes del 26-ene-2027 y bloquearía las pruebas de Daniel hoy. Se activa al publicar la versión de enero.
+- **13:15 de piano:** el niño simulado perfecto marca ~9 min porque contesta al instante; un niño real de 4 y 6 años tarda más (esperas, ayudas, repeticiones). Hay que medirlo con Daniel y sus hijos antes de estirar más contenido.
