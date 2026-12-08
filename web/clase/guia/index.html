@@ -113,10 +113,9 @@ const Hojas = (() => {
     return g;
   };
   const bloqueTeclado = y => { // el teclado con DO RE MI y la frase MI MI RE RE DO
-    let g = encab(14, y, '3', 'DO · RE · MI', 'Pinta DO, RE y MI. Abajo, la frase de Mozart.');
-    g += teclado(20, y + 9, 170, 22, 8, { etiquetas: { 0: 'DO', 1: 'RE', 2: 'MI' }, todas: true });
-    g += TX(105, y + 38, 'MI MI RE RE DO', { s: 5.6, fam: SER, i: 1 });
-    const P = pauta(16, y + 42, 178, 4), notas = [['MI', 2], ['MI', 2], ['RE', 1], ['RE', 1], ['DO', 0]], x = [80, 105, 130, 155, 180]; g += P.svg;
+    let g = encab(14, y, '3', 'DO · RE · MI', 'Pinta DO, RE y MI. Abajo, la frase: MI MI RE RE DO.');
+    g += teclado(20, y + 8, 170, 23, 8, { etiquetas: { 0: 'DO', 1: 'RE', 2: 'MI' }, todas: true });
+    const P = pauta(16, y + 38, 178, 4), notas = [['MI', 2], ['MI', 2], ['RE', 1], ['RE', 1], ['DO', 0]], x = [80, 105, 130, 155, 180]; g += P.svg;
     notas.forEach(([n, idx], i) => { if (idx === 0) g += adicional(x[i], P.y(0), 4); g += negra(x[i], P.y(idx), 4, { traza: true }) + TX(x[i], P.y(0) + 8, n, { s: 4.4 }); });
     return g;
   };
