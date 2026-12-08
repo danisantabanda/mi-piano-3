@@ -10,8 +10,10 @@ html,body{background:#2a1b0c;color:var(--tinta);font-family:Andika,sans-serif;-w
 .barra{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 20px;background:#3b2412;border-bottom:3px solid var(--oro);color:#fff6dc}
 .barra h1{font:700 italic 28px "Cormorant Garamond",serif;margin-right:auto}
 .barra button,.barra a{font:700 17px Andika,sans-serif;color:var(--tinta);background:#fff6dc;border:2px solid var(--oro);border-radius:12px;padding:8px 16px;cursor:pointer;text-decoration:none}
-.barra #tabs button{font-size:13px;padding:4px 9px;border-radius:9px}
-.barra #tabs{display:flex!important;flex-wrap:wrap;gap:6px;flex:1 1 100%}
+.barra #tabs button{font-size:13px;padding:4px 8px;border-radius:9px}
+.barra #tabs{display:flex!important;flex-direction:column;gap:6px;flex:1 1 100%}
+.barra .fila{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.barra .fila b{font:700 14px Andika,sans-serif;min-width:64px;color:#fff6dc}
 .barra button.sel{background:var(--oro);color:#fff}
 .barra button.imp{background:var(--sello);color:#fff;border-color:#fff6dc}
 .hojas{padding:22px 0 60px;display:flex;flex-direction:column;align-items:center;gap:22px}
@@ -39,7 +41,8 @@ html,body{background:#2a1b0c;color:var(--tinta);font-family:Andika,sans-serif;-w
 (function () {
   const IDS = Hojas.ORDEN, TABS = IDS.concat(['todas']);
   document.getElementById('hojas').innerHTML = IDS.map(id => '<article class="pag" id="p-' + id + '" aria-label="' + Hojas.titulo(id) + '">' + Hojas.svg(id, { base: '../arte/' }) + '</article>').join('');
-  document.getElementById('tabs').innerHTML = TABS.map(t => '<button id="b-' + t + '">' + (t === 'todas' ? 'Todas' : Hojas.GUIAS[t].tab) + '</button>').join('');
+  const bot = t => '<button id="b-' + t + '">' + (t === 'todas' ? 'Todas' : Hojas.GUIAS[t].tab) + '</button>';
+  document.getElementById('tabs').innerHTML = '<div class="fila"><b>Sarah</b>' + IDS.filter(t => t.startsWith('sarah')).map(bot).join('') + '</div><div class="fila"><b>David</b>' + IDS.filter(t => t.startsWith('david')).map(bot).join('') + bot('todas') + '</div>';
   const poner = g => { document.body.dataset.g = g; IDS.forEach(x => document.getElementById('p-' + x).classList.toggle('on', x === g)); TABS.forEach(x => document.getElementById('b-' + x).classList.toggle('sel', x === g)); };
   TABS.forEach(g => { document.getElementById('b-' + g).onclick = () => poner(g); });
   document.getElementById('imprimir').onclick = () => window.print();
