@@ -1,4 +1,4 @@
-> **7-dic, decisiones de Daniel:** la clase dura 15 min para Sarah y para David (no 10). El silencio se hace solo con el gesto, sin «sh». El repertorio pasa a obras reales: ver `repertorio-maestros.md`.
+> **7-dic, decisiones de Daniel:** la clase dura 15 min de piano puro para Sarah y para David (no 10), y las guías de papel (Hora del lápiz) van aparte, una pizca más (≈3 min): total ≈ 16–18 min. El silencio se hace solo con el gesto, sin «sh». El repertorio pasa a obras reales: ver `repertorio-maestros.md`.
 
 # Plan de estudios · año 1 (26-ene → nov 2027)
 Guardián de la pedagogía, 7-dic-2026. Sale del currículo de Daniel (claude.ai/artifact/KZM6qJK3ehJaYkXsvuXaBF) y de `pedagogia-base.md`, sin ciudad, mundo ni premios. **E** = evidencia, **J** = juicio mío.
@@ -15,7 +15,7 @@ Guardián de la pedagogía, 7-dic-2026. Sale del currículo de Daniel (claude.ai
 | Inventar | Pieza de 8 compases pregunta-respuesta, escrita en su cuaderno | Inventa en teclas negras sobre un ritmo dado |
 | Entender | Explica con palabras: pulso, compás, paso/salto, acorde, forma AB; 10 compositores y qué hicieron | Grave/agudo, largo/corto, fuerte/suave; 5 compositores |
 
-J: el mapa de Daniel pedía para Sarah semicorcheas, posición de FA y I-IV-V en 3 tonalidades. Lo bajé a **piso seguro** para 15 min × 3 días + 1 clase; si va sobrada, se abre lo de Daniel. David sin techo.
+J: el mapa de Daniel pedía para Sarah semicorcheas, posición de FA y I-IV-V en 3 tonalidades. Lo bajé a **piso seguro** para 15 min de piano × 3 días + 1 clase (las guías aparte); si va sobrada, se abre lo de Daniel. David sin techo.
 
 ## 2. Las unidades (4 semanas = 12 clases + 4 viernes)
 Cada unidad cruza las 8 ramas. David: misma unidad, versión corta, cada idea le dura 2 clases.
