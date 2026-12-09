@@ -1,12 +1,12 @@
 {
  "id": "mozart",
- "ancho": 461,
- "alto": 1000,
- "altoVisible": 1000,
- "anchoVisible": 461,
+ "ancho": 1067,
+ "alto": 2317,
+ "altoVisible": 2317,
+ "anchoVisible": 1067,
  "pie": [
-  230,
-  1000
+  533,
+  2317
  ],
  "cuadros": [
   {
@@ -41,8 +41,8 @@
   }
  ],
  "cara": [
-  230,
-  146,
-  299
+  533,
+  338,
+  693
  ]
 }

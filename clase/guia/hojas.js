@@ -69,7 +69,7 @@ const Hojas = (() => {
     return g;
   };
   const bloqueNegra = y => { // la figura: la negra «tan» + cuatro negras en el pentagrama
-    let g = encab(14, y, '3', 'La negra «tan»', 'La cabeza de la negra va llena. Calca y pinta las cuatro.');
+    let g = encab(14, y, '3', 'La negra «tan»', '1 Repasa la línea punteada del palito.  2 Rellena la cabeza.  3 Toca y di «tan» en cada una.');
     const by = y + 8;
     g += negra(40, by + 15, 5, { tallo: 12 });
     g += TX(62, by + 15, 'negra · tan', { s: 12, fam: SER, i: 1, a: 'start' });
@@ -77,11 +77,13 @@ const Hojas = (() => {
     [78, 108, 138, 168].forEach(xx => { g += adicional(xx, P.y(0), 4) + negra(xx, P.y(0), 4, { traza: true }) + TX(xx, P.y(0) + 8, 'DO', { s: 3.8 }); });
     return g;
   };
-  const bloqueTeclado = y => { // el teclado con DO RE MI y la frase MI MI RE RE DO
-    let g = encab(14, y, '2', 'DO · RE · MI', 'Pinta DO, RE y MI. Abajo, la frase: MI MI RE RE DO.');
-    g += teclado(20, y + 8, 170, 23, 8, { etiquetas: { 0: 'DO', 1: 'RE', 2: 'MI' }, todas: true });
-    const P = pauta(16, y + 38, 178, 4), notas = [['MI', 2], ['MI', 2], ['RE', 1], ['RE', 1], ['DO', 0]], x = [80, 105, 130, 155, 180]; g += P.svg;
-    notas.forEach(([n, idx], i) => { if (idx === 0) g += adicional(x[i], P.y(0), 4); g += negra(x[i], P.y(idx), 4, { traza: true }) + TX(x[i], P.y(0) + 8, n, { s: 4.4 }); });
+  const bola = (x, y) => '<circle cx="' + x.toFixed(2) + '" cy="' + y.toFixed(2) + '" r="2.9" fill="#fff" stroke="#1d3a8a" stroke-width=".9"/>';
+  const bloqueTeclado = (y, nino) => { // el teclado con DO RE MI y la frase MI MI RE RE DO: paso 1 pinta, paso 2 el dedo bajo cada tecla, paso 3 el dedo bajo cada nota
+    let g = encab(14, y, '2', 'DO · RE · MI', nino === 'David' ? '1 Pinta DO, RE y MI.  2 Pinta cada bolita de abajo del color de su dedo.  3 Pinta la bolita sobre cada nota.' : '1 Pinta DO, RE y MI.  2 Escribe el dedo en cada bolita de abajo: 1, 2, 3.  3 Escribe el dedo sobre cada nota.');
+    g += teclado(20, y + 8, 170, 20, 8, { etiquetas: { 0: 'DO', 1: 'RE', 2: 'MI' }, todas: true });
+    [0, 1, 2].forEach(i => { g += bola(20 + i * 21.25 + 10.6, y + 32); });
+    const P = pauta(16, y + 38, 178, 4), notas = [['MI', 2], ['MI', 2], ['RE', 1], ['RE', 1], ['DO', 0]], x = [96, 119, 142, 165, 188]; g += P.svg;
+    notas.forEach(([n, idx], i) => { if (idx === 0) g += adicional(x[i], P.y(0), 4); g += negra(x[i], P.y(idx), 4, { traza: true }) + TX(x[i], P.y(0) + 8, n, { s: 4.4 }) + bola(x[i], P.y(8) - 5.5); });
     return g;
   };
   const bloqueEstrellas = y => { // Preludio 1: teclado con una estrella para pegar en cada DO
@@ -109,11 +111,11 @@ const Hojas = (() => {
   };
   const ORDEN = ['sarah-l1', 'david-preludio', 'david-l1'];
   const CARAS = { sarah: [634, 653], david: [517, 649] }; // px de clase/arte/cara-<id>-color.png
-  const BLOQUES = { manos: (op, y) => bloqueManos(op, y), negra: (op, y) => bloqueNegra(y), teclado: (op, y) => bloqueTeclado(y), estrellas: (op, y) => bloqueEstrellas(y), doRe: (op, y) => bloqueDoRe(y), palmas: (op, y) => bloquePalmas(y) };
+  const BLOQUES = { manos: (op, y) => bloqueManos(op, y), negra: (op, y) => bloqueNegra(y), teclado: (op, y) => bloqueTeclado(y, op.nino), estrellas: (op, y) => bloqueEstrellas(y), doRe: (op, y) => bloqueDoRe(y), palmas: (op, y) => bloquePalmas(y) };
   const MARCOS = [[44, 78], [128, 76], [210, 72]]; // [arriba, alto] de cada bloque (mm); 6 mm entre ellos
   // la hoja entera (210 × 297 mm)
   const hoja = (id, op) => {
-    const G = GUIAS[id]; op = Object.assign({ base: 'arte/' }, op || {});
+    const G = GUIAS[id]; op = Object.assign({ base: 'arte/', nino: G.nino }, op || {});
     let g = '<rect x="0" y="0" width="210" height="297" fill="#fff"/>';
     // encabezado: sello a color, nombre grande, su cara en línea
     g += sello(id, 24, 23, 10.5) + TX(40, 22, 'Guía de ' + G.nino, { s: 15, fam: SER, i: 1, a: 'start' }) + TX(40, 32, G.leccion + ' · Mi Piano · El cuaderno de Bach', { s: 4.6, a: 'start', c: GRIS, w: 400 });

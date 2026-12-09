@@ -256,5 +256,23 @@
   "texto": "Mira las teclas negras. Algunas van de dos en dos, como hermanos.",
   "prompt": "[warm] [playful] Mira las teclas negras. Algunas van de dos en dos, como hermanos.",
   "motivo": "nueva"
+ },
+ {
+  "id": "b-gui-003",
+  "texto": "Segunda hojita, tu teclado. Uno: pinta las teclas DO, RE y MI. Dos: debajo de cada tecla hay una bolita; escribe su dedo, uno en DO, dos en RE y tres en MI. Tres: sobre cada nota, escribe su dedo: tres, tres, dos, dos, uno.",
+  "prompt": "[clear] [warm] Segunda hojita, tu teclado. Uno: pinta las teclas do, re y mi. Dos: debajo de cada tecla hay una bolita; escribe su dedo, uno en do, dos en re y tres en mi. Tres: sobre cada nota, escribe su dedo: tres, tres, dos, dos, uno.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-gui-004",
+  "texto": "Segunda hojita, tu teclado. Uno: pinta las teclas DO, RE y MI. Dos: pinta cada bolita de abajo del color de su dedo. Tres: pinta la bolita que está sobre cada nota.",
+  "prompt": "[clear] [warm] Segunda hojita, tu teclado. Uno: pinta las teclas do, re y mi. Dos: pinta cada bolita de abajo del color de su dedo. Tres: pinta la bolita que está sobre cada nota.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-gui-005",
+  "texto": "Tercera hojita, la negra. Uno: repasa con tu lápiz la línea punteada de cada palito. Dos: rellena la cabeza de cada negra. Tres: toca tu piano y di tan, una vez por cada negra.",
+  "prompt": "[clear] [warm] Tercera hojita, la negra. Uno: repasa con tu lápiz la línea punteada de cada palito. Dos: rellena la cabeza de cada negra. Tres: toca tu piano y di tan, una vez por cada negra.",
+  "motivo": "nueva"
  }
 ]

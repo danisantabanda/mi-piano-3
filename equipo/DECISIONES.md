@@ -67,3 +67,7 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - Daniel: «15 minutos de piano puro y una pizca más con las guías». Piano nominal 13:15 con tope de 15:00; la Hora del lápiz va aparte (2:45 en la lección 1). La lección dura unos 16 min y, con un niño real, de 16 a 18. El Preludio de David igual: 15 min de piano y 1:15 de guías.
 - El reloj de la lección cuenta piano; mientras escriben en la hoja no corre.
 - Vuelven al recorrido normal las frases b-c1-012, 031, 035 y 086 (ya generadas).
+
+## 9-dic-2026 · El acompañamiento sigue al niño (Daniel)
+- Daniel probó Estrellita en capas: «¡AMÉ ESTO! Que el acompañamiento los siga» (la mano izquierda de Mozart suena con cada nota que el niño toca, y espera si se demora). **Úsese a cada rato** en todas las lecciones y obras: el acompañamiento sigue al niño, no al revés.
+- En Estrellita el niño toca TODAS las notas de la melodía, incluida la semicorchea de los compases 7, 15 y 23 (aunque aún no la haga a ritmo); la app ya no la toca por él.

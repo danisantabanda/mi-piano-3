@@ -26,16 +26,19 @@ const Part = {
       c.strokeStyle = '#4a3220'; c.lineWidth = 1.4; for (let l = 0; l < 5; l++) { c.beginPath(); c.moveTo(x0, yb - l * s); c.lineTo(xFin, yb - l * s); c.stroke(); }
       c.beginPath(); c.moveTo(x0, yb); c.lineTo(x0, yb - 4 * s); c.lineWidth = 2.4; c.stroke();
       Part.clave(c, xCl, yG);
-      if (f === 0 && !op.sinCompas) { c.fillStyle = '#2c1a0c'; c.font = '700 ' + (2 * s + 4) + 'px "Cormorant Garamond",serif'; c.textAlign = 'center'; c.fillText('2', 118, yb - 2 * s - 4); c.fillText('4', 118, yb - 4); }
-      const mw = (xFin - xIni) / 4;
-      for (let k = 0; k < 4; k++) {
+      if (f === 0 && !op.sinCompas) { // cifra de compás de grabado: dos cifras gruesas apiladas, cada una ocupa exactamente dos espacios (la de arriba entre las líneas 3 y 5, la de abajo entre 1 y 3), centradas justo después de la clave
+        c.fillStyle = '#1b1626'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.font = '800 40px "Cormorant Garamond",serif'; const m = c.measureText('4'), k = 2 * s / (m.actualBoundingBoxAscent || 26), fs = Math.round(40 * k);
+        c.font = '800 ' + fs + 'px "Cormorant Garamond",serif'; const xt = xCl + 2.4 * s + 10; c.fillText('2', xt, yb - 2 * s); c.fillText('4', xt, yb); c.lineWidth = 1.2; c.strokeStyle = '#1b1626'; c.strokeText('2', xt, yb - 2 * s); c.strokeText('4', xt, yb);
+      }
+      const nk = Math.min(4, hasta - desde - f * 4), mw = (xFin - xIni) / nk, pad = Math.min(28, mw * .16); // los compases de la fila se reparten por todo el ancho (sin hueco al final) y las notas, en proporción a su duración
+      for (let k = 0; k < nk; k++) {
         const mi = desde + f * 4 + k; if (mi >= hasta) break; const mx = xIni + k * mw, notas = ms[mi];
         if (Part.comp === mi) { c.fillStyle = 'rgba(232,185,60,.28)'; c.fillRect(mx, yb - 4 * s - 34, mw, 4 * s + 80); }
         c.strokeStyle = '#4a3220'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(mx + mw, yb); c.lineTo(mx + mw, yb - 4 * s); c.stroke();
         if (mi === ms.length - 1) { c.lineWidth = 4; c.beginPath(); c.moveTo(mx + mw + 5, yb); c.lineTo(mx + mw + 5, yb - 4 * s); c.stroke(); }
         c.fillStyle = 'rgba(60,40,20,.5)'; c.font = '600 14px Alegreya,serif'; c.textAlign = 'left'; c.fillText(String((op.numero0 || 1) + mi), mx + 5, yb - 4 * s - 38);
         let on = 0; const xs = [];
-        notas.forEach(([n, d], i) => { const x = mx + 28 + (on / 2) * (mw - 56), dia = Part.diat(n), y = yb - (dia - 30) * s / 2, dor = Part.dor.has(mi + ':' + i) || (op.todoDorado && op.todoDorado.has(mi + ':' + i)); xs.push({ x, y, d, n, dor, dia, st: Part.est && Part.est[mi + ':' + i] }); on += d; });
+        notas.forEach(([n, d], i) => { const x = mx + pad + (on / 2) * (mw - 2 * pad), dia = Part.diat(n), y = yb - (dia - 30) * s / 2, dor = Part.dor.has(mi + ':' + i) || (op.todoDorado && op.todoDorado.has(mi + ':' + i)); xs.push({ x, y, d, n, dor, dia, st: Part.est && Part.est[mi + ':' + i] }); on += d; });
         xs.forEach((p, i) => { // adornos: rayitas adicionales
           c.strokeStyle = '#2c1a0c'; c.lineWidth = 1.5; for (let l = 40; l >= 40 && p.dia >= 40; l -= 2) { if (p.dia >= l) { const yy = yb - (l - 30) * s / 2; c.beginPath(); c.moveTo(p.x - 13, yy); c.lineTo(p.x + 13, yy); c.stroke(); } }
           if (p.dia <= 28) for (let l = 28; l >= p.dia; l -= 2) { const yy = yb - (l - 30) * s / 2; c.beginPath(); c.moveTo(p.x - 13, yy); c.lineTo(p.x + 13, yy); c.stroke(); }
@@ -58,10 +61,10 @@ const Part = {
     }
     if (Part.ph != null) { // la línea que avanza a tempo sobre las notas (Part.ph = posición en negras desde la primera nota)
       const n = hasta - desde, beat = Math.min(Part.ph, 2 * n), mi = Math.max(0, Math.min(n - 1, Math.floor(beat / 2))), off = beat - 2 * mi, f = Math.floor(mi / 4), k = mi % 4;
-      const yb = yIni + f * sep + 4 * s, xIni = f === 0 && !op.sinCompas ? 150 : 112, mw = (W - 30 - xIni) / 4, x = xIni + k * mw + 28 + (off / 2) * (mw - 56);
+      const yb = yIni + f * sep + 4 * s, xIni = f === 0 && !op.sinCompas ? 150 : 112, nk = Math.min(4, n - f * 4), mw = (W - 30 - xIni) / nk, pad = Math.min(28, mw * .16), x = xIni + k * mw + pad + (off / 2) * (mw - 2 * pad);
       c.save(); c.shadowColor = '#ffcf3a'; c.shadowBlur = 14; c.strokeStyle = '#e0a21a'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, yb - 4 * s - 24); c.lineTo(x, yb + 22); c.stroke(); c.restore();
     }
-    if (op.titulo) { c.fillStyle = '#7a4a0e'; c.font = 'italic 700 22px "Cormorant Garamond",serif'; c.textAlign = 'right'; c.fillText(op.titulo, W - 24, H - (esc > 1 ? 5 : 10)); }
+    if (op.titulo) { c.fillStyle = '#7a4a0e'; c.font = 'italic 700 22px "Cormorant Garamond",serif'; c.textAlign = 'right'; c.fillText(op.titulo, W - 24, esc > 1 ? H - 5 : 24); /* en la partitura chica el título va arriba, para no tapar los nombres de las notas */ }
   },
   // la línea que avanza: ph = (compás absoluto · 2) + negras transcurridas − (compás de la primera fila · 2); sigue mientras suena y se queda en el último punto
   sigue(t0, beat0, b, fin) {

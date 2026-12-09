@@ -170,3 +170,13 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1a1008;font-family:
 .chip img.manoic{width:78px;height:78px;object-fit:cover;border-radius:12px}
 .cartela.duo{left:auto;right:36px;bottom:158px;top:auto;max-width:480px}
 .musica-cv{background:rgba(250,240,208,.975)}
+
+.pagina .opc{pointer-events:auto;position:absolute;right:44px;bottom:26px;display:flex;gap:16px;align-items:center}
+.btn-opc{font:700 26px Andika,sans-serif;color:#2c1a0c;background:#fffdf3;border:4px solid #c9971a;border-radius:16px;padding:12px 22px;box-shadow:0 5px 12px rgba(0,0,0,.3);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn-opc b{font-size:30px;color:#1d3a8a}
+.btn-opc.oro{background:linear-gradient(#f6d77a,#e0aa2c);border-color:#7a4a0e}
+.btn-opc:active{transform:scale(.96)}
+.btn-opc.puesto{box-shadow:0 0 0 5px rgba(201,151,26,.45)}
+.btn-opc:disabled:not(.puesto){opacity:.45}
+.btn-opc.off{opacity:.6;font-size:20px;cursor:default;border-style:dashed;box-shadow:none}
+.pagina .selloesp.ok{background:radial-gradient(circle,#c83a3a,#8a1414);border:3px solid #6a0f0f;color:transparent}
