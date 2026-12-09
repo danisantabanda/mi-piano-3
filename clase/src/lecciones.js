@@ -38,8 +38,13 @@ async function respira(ciclos) {
   const c = document.createElement('div'); c.id = 'respira';
   c.style.cssText = 'position:absolute;left:250px;top:190px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,#fff6d6 0%,#f3d77a 62%,#c9971a 100%);box-shadow:0 0 44px rgba(201,151,26,.65);opacity:0;transform:scale(.5);transition:transform 3.5s ease-in-out,opacity .6s;z-index:30;pointer-events:none;display:flex;align-items:center;justify-content:center;font:700 38px Andika,sans-serif;color:#5a3a0a';
   V.E.appendChild(c); void c.offsetWidth; c.style.opacity = 1; await dormir(.6);
-  for (let i = 0; i < ciclos; i++) { c.textContent = 'inhala'; c.style.transform = 'scale(1)'; await dormir(3.5); c.textContent = 'exhala'; c.style.transform = 'scale(.5)'; await dormir(3.5); }
+  for (let i = 0; i < ciclos; i++) { c.textContent = 'inhala'; c.style.transform = 'scale(1)'; A.soplo('in', 3.4); await dormir(3.5); c.textContent = 'exhala'; c.style.transform = 'scale(.5)'; A.soplo('out', 3.4); await dormir(3.5); }
   c.style.opacity = 0; await dormir(.6); c.remove();
+}
+// el recuerdo de Friedemann entra desde negro, con una musiquita misteriosa corta (solo ambiente: notas largas, suaves)
+function entraDesdeNegro(seg) {
+  const x = document.createElement('div'); x.id = 'negro'; x.style.cssText = 'position:absolute;inset:0;background:#000;z-index:60;pointer-events:none;opacity:1;transition:opacity ' + seg + 's ease-in'; V.E.appendChild(x); void x.offsetWidth; x.style.opacity = 0; setTimeout(() => x.remove(), seg * 1000 + 300);
+  [[38, 0, 7], [45, .9, 6.5], [53, 2, 5.5], [52, 3.2, 4.5], [81, 1.6, 3], [76, 4, 3]].forEach(([n, t, d]) => T.enAudio(T.vt + .1 + t, at => A.piano(n, n > 70 ? 22 : 30, at, d)));
 }
 async function mBienvenida() {
   const n = S_(), tipo = C.clase.tipo, k = G.d.ninos[n], nuevo = !k.conoce.cuaderno, rep = C.clase.repetida;
@@ -54,13 +59,14 @@ async function mBienvenida() {
   } else await bach('b-c1-094');
   await control({ pre: 'b-gen-021', aviso: '¿Se oye a Bach? Sube el volumen de la tablet.' }); await bach('b-gen-022');
   if (libro) { // 3 el recuerdo de 1720 con Friedemann (sepia, vela) · 4 la pluma · 5 el cuaderno nuevo con su nombre a pluma
-    V.bach(null); V.limpiarPj(); V.fondo('libro-3'); V.zoomFondo(1.08, durVoz(idB) * .4); const d = durVoz(idB);
+    V.bach(null); V.limpiarPj(); V.fondo('libro-3'); entraDesdeNegro(2.6); await dormir(1.8); V.zoomFondo(1.08, durVoz(idB) * .4); const d = durVoz(idB);
     T.en(d * .4, () => { V.fondo('libro-4'); V.zoomFondo(1.06, d * .3); Sfx.suena('pluma'); }); T.en(d * .68, () => { V.fondo('libro-5'); });
     const pb = bach(idB); await dormir(d * .72);
     V.hoja('<div style="text-align:center;padding-top:70px"><div style="font:italic 700 34px \'Cormorant Garamond\',serif;color:#7a4a0e">Cuaderno de</div><div class="lin" id="nomEsc" style="font:700 italic 110px \'Cormorant Garamond\',serif;color:#2c1a0c;min-height:130px"></div></div>', { w: 560, h: 340, top: 120, left: '41%' });
-    plumaEn($('#nomEsc'), NOMBRES[n], d * .26); await pb; await dormir(1.2); V.hoja(null); k.conoce.cuaderno = true; G.guardar();
+    plumaEn($('#nomEsc'), NOMBRES[n], d * .26); await pb; A.selloPagina(); await dormir(1.4); V.hoja(null); k.conoce.cuaderno = true; G.guardar();
     ES({ fondo: 'estudio-dia', tira: 1, kb: false, bach: null }); ninoPie(430);
   } else if (tipo === 'l1' && n === 'david') await dormir(.5);
+  A.padOn(3.5); // un pad muy suave apoya la preparación y la respiración
   // postura: cuatro gestos; Bach lo hace y lo dice, al lado el niño de la clase hace lo mismo, «Ahora tú.» y 3 s de silencio
   const parte = [['banco', 'banco', 'b-gen-p01'], ['pies', 'pies', n === 'david' ? 'b-gen-p02b' : 'b-gen-p02'], ['espalda', 'espalda', 'b-gen-p03'], ['mano', 'mano', 'b-gen-p04']];
   if (posturaCompleta(n, tipo)) {
@@ -69,7 +75,7 @@ async function mBienvenida() {
     quitaPostura(); V.bach('libro', 'g', 'der'); ninoPie(430);
   } else { V.bach('libro', 'g', 'der'); await bach('b-gen-011'); }
   V.chips(null); const pb5 = bach('b-gen-p05'); await respira(2); await pb5;
-  await control({ pre: 'b-gen-p06-' + sfx() }); V.chips(null);
+  await control({ pre: 'b-gen-p06-' + sfx() }); V.chips(null); A.padOff(3);
 }
 
 // ---------- 2 · Repaso ----------
@@ -175,7 +181,7 @@ async function mGuia() {
   ES({ fondo: 'rincon-dia', tira: 4, kb: false, bach: ['escribe', 'm', 'der'] });
   if (tipo === 'l1') {
     await bach('b-c1-103'); // Hora del lápiz: tres hojitas, una por una: Bach explica, el niño lo hace y toca una tecla
-    for (let i = 0; i < 3; i++) { guiaVista(id, i); await bach(['b-c1-104-', 'b-c1-105-', 'b-c1-106-'][i] + sfx()); await esperaHoja(); }
+    for (let i = 0; i < 3; i++) { guiaVista(id, i); if (i === 0) await bach('b-c1-104-' + sfx()); else await decirBloque(i === 1 ? (n === 'david' ? 'b-gui-004' : 'b-gui-003') : 'b-gui-005'); await esperaHoja(); }
     reg().lapiz = (reg().lapiz || 0) + (T.vt - tLapiz0);
     guiaQuita(); V.hoja(null);
     V.bach('libro', 'm', 'der'); await bach('b-c1-081'); V.hoja('<div style="width:240px;height:230px;margin:10px auto">' + SVG.manoHoja([1, 2, 3]) + '</div>', { w: 300, h: 270, top: 110, left: '32%' }); V.kb.mostrar(true, { lo: 48, hi: 84 }); V.kb.dedos({ 60: 1, 62: 2, 64: 3 }); await ej({ tag: 'DO RE MI con los dedos 1-2-3', notas: [60, 62, 64], pal: ['DO', 'RE', 'MI'], pista: 'sigue', quieto: [[20, 1], [60, 2], [180, 3]] }); V.hoja(null);
@@ -238,16 +244,16 @@ function escenaDuo(n, conPartitura) {
   const e = V.persona(n, 'de-pie', 118, conPartitura ? 190 : 340, V.H - V.kbTop() - 6, conPartitura ? 12 : 7); if (e) e.classList.add('resp'); else V.sp('nino', SP[n].pie, 40, 0, conPartitura ? 100 : 160, { bottom: V.H - V.kbTop() - 2, z: 7 });
 }
 // Estrellita completa, guiada: la tecla que brilla es la que sigue; el niño toca la melodía entera (3 partes) aunque la perfeccione después y Mozart le va acompañando
-async function guiadaCompleta() { return [await rondaCapa(C.clase.tipo === 'l1' ? 3 : 2, C.clase.tipo === 'l1' ? 'b-c1-120' : 'b-c1-123')]; }
+async function guiadaCompleta() { const l1 = C.clase.tipo === 'l1', r1 = await rondaCapa(l1 ? 3 : 2, l1 ? 'b-c1-120' : 'b-c1-123'); await bach('b-gen-040'); return [r1, await rondaCapa(3, null)]; } // Daniel: Estrellita una vez más al final, «otra vez, con calma»
 // ---------- 2.2 · Estrellita completa en tres capas (guion 8-dic): luz → una luz por frase → de memoria ----------
 const PRIMERAS = [0, 4, 8, 12, 16, 20];
 async function rondaCapa(capa, id, hasta) {
-  const K = MUSICA.k265, notas = []; for (let c = 0; c < (hasta || 24); c++) K.rh[c].forEach(([n, d], i) => { if (d !== .25) notas.push({ c, i, n, ini: PRIMERAS.includes(c) && i === 0 }); });
+  const K = MUSICA.k265, notas = []; for (let c = 0; c < (hasta || 24); c++) K.rh[c].forEach(([n, d], i) => { notas.push({ c, i, n, ini: PRIMERAS.includes(c) && i === 0 }); });
   const R = { aciertos: 0, ayuda: 0, tocadas: 0, total: notas.length }; Part.est = {};
   V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Estrellita · Mozart, K. 265', yIni: 46, sep: 118 }, PART_POS); Part.dor = new Set(); Part.dibujar();
   if (id) await bachOTexto(id);
   C.arr.esperando = notas.map(d => d.n - 12); C.arr.paso = 'capa ' + capa; C.arr.modo = 'duo'; C.arr.diag = false; C.arr.serial = (C.arr.serial || 0) + 1;
-  Quieto.poner([[20, 1], [60, 2], [180, 3]]); let i = 0, esp = 0; const fallo = new Set(); Esc.cola.length = 0; V.aviso('Toca la tecla que brilla, una tras otra');
+  Quieto.poner([[20, 1], [60, 2], [180, 3]]); let i = 0, esp = 0; const fallo = new Set(); Esc.cola.length = 0; if (!id) V.aviso('Toca la tecla que brilla, una tras otra');
   const luz = () => { C.arr.idx = i; const d = notas[i]; const ver = capa === 1 || (capa === 2 && d && d.ini) || esp >= 4; V.kb.pista(d && ver ? [d.n - 12] : [], true); if (d) { const dd = d.c - (d.c % 8); Part.set({ desde: dd, comp: d.c }); } };
   luz();
   while (i < notas.length) {
@@ -257,7 +263,6 @@ async function rondaCapa(capa, id, hasta) {
     const d = notas[i]; R.tocadas++;
     if (ev.n >= 60 && ev.n <= 83 && ev.n % 12 === (d.n - 12) % 12) {
       if (!fallo.has(i)) R.aciertos++; Part.marca(d.c, d.i, fallo.has(i) ? 'mal' : 'ok'); const lh = K.lh[d.c][d.i]; if (lh) T.enAudio(T.vt + .02, at => A.piano(lh[0], 46, at, 1.2));
-      if (d.i === 1 && K.rh[d.c][2] && K.rh[d.c][2][1] === .25) T.enAudio(T.vt + .3, at => A.piano(K.rh[d.c][2][0], 66, at, .5));
       i++; luz();
     } else { if (!fallo.has(i)) { fallo.add(i); if (capa > 1) R.ayuda++; } V.kb.mal(ev.n); await dormir(.5); V.kb.pista([d.n - 12], true); }
   }
@@ -283,7 +288,10 @@ async function mMozart() {
   const n = S_(), tipo = C.clase.tipo, k = G.d.ninos[n], conoce = k.conoce.mozart, K = MUSICA.k265, rep = C.clase.repetida;
   Grab.inicio(); escenaDuo(n, true);
   if (!conoce) await bach('b-c1-037');
+  // Mozart entra GRANDE, como un invitado importante (cuerpo entero, a la derecha, con la boca animada) y se retira cuando sale la partitura
+  const gm = V.persona('mozart', 'de-pie', 1000, 600, V.H - V.kbTop() + 6, 14); if (gm) { gm.style.opacity = 0; gm.style.transition = 'opacity .7s'; void gm.offsetWidth; gm.style.opacity = 1; }
   if (!conoce) { await moz('m-c1-001-' + sfx(), { pausa: .3 }); await moz('m-c1-002'); } else await moz('m-gen-002');
+  if (gm) { gm.style.opacity = 0; setTimeout(() => gm.remove(), 800); }
   k.conoce.mozart = true; G.guardar();
   const L1 = tipo === 'l1';
   if (L1) V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Mozart · 12 variaciones K. 265 · tema', yIni: 46, sep: 118 }, PART_POS), Part.dor = new Set(['5:0', '5:1', '6:0', '6:1', '7:0', '10:0', '10:1', '11:0', '11:1', '21:0', '21:1', '22:0', '22:1', '23:0']), Part.dibujar(); else { V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Mozart · 12 variaciones K. 265 · tema', yIni: 46, sep: 118 }, PART_POS); Part.dor = new Set(['21:0', '21:1', '22:0']); Part.dibujar(); } // David también ve la partitura: en oro, su «RE RE DO» del final
@@ -293,12 +301,11 @@ async function mMozart() {
   let res = [];
   if (L1) {
     await bach('b-c1-039'); await cantoFraseA(.8);
-    await bach('b-c1-040'); await bach('b-c1-097'); await bach('b-c1-098'); await bach('b-c1-099'); await bach('b-c1-100-' + sfx()); V.bach(null);
+    V.bach(null); // una sola indicación para la última vuelta (b-c1-120): lo demás ya se explicó en las capas
     res.push(...await guiadaCompleta()); const tercera = { entro: true };
     await moz('m-c1-003'); if (n === 'david' || tercera.entro) await bach('b-c1-101'); // si Sarah no entró a la tercera, Bach omite b-c1-101
     if (C.clase.atajo) { V.palabras(['un', 'dos', '·', 'un', 'dos']); await dormir(1.5); V.palabras(null); res.push(await Duo.entrada({ base: 0, c0: 5, notas: notasL1, id4: 'b-c1-041' })); await moz('m-c1-004'); }
   } else {
-    await bach('b-c1-073'); V.kb.pista([62, 62, 60], false); await dormir(1.2); V.kb.pista([]); // «Mozart toca, y tú terminas…»: ahora David toca la canción completa con la tecla que brilla
     res.push(...await guiadaCompleta()); await moz('m-c1-003'); await bach('b-c1-101');
   }
   k.grab = Grab.fin(); G.d.ninos[n].grab = k.grab.slice(0, 400); (reg().duo = res.map(r => r.aciertos + '/' + (r.tocadas || 0)));
@@ -306,16 +313,16 @@ async function mMozart() {
 }
 
 // ---------- 7 · Cierre ----------
-function paginaHTML(tipo, n) {
+function paginaHTML(tipo, n, conBotones, siguiente) {
   const l1 = tipo === 'l1', titulo = l1 ? 'Lección 1' : 'Preludio';
   const hoy = l1 ? (n === 'david' ? 'Hoy: MI y la negra, que dice tan.' : 'Hoy: el pulso, DO, RE y MI.') : 'Hoy: dónde vive DO y su vecina RE.';
   const prox = l1 ? 'Próxima lección: la nota larga.' : 'Próxima lección: MI, y una nota que se dice tan.';
   const dib = l1 ? '<div class="dib" style="display:flex;gap:26px;align-items:center"><div style="height:70px;width:30px">' + SVG.negra + '</div>' + ['DO', 'RE', 'MI'].map(x => '<div style="font:700 34px Andika,sans-serif;color:#1d3a8a;border:3px solid #c9971a;border-radius:10px;padding:2px 12px">' + x + '</div>').join('') + '</div>' :
     '<div class="dib"><svg viewBox="0 0 300 80" style="height:76px"><rect x="10" y="6" width="50" height="68" fill="#fffdf3" stroke="#3b2412" stroke-width="2"/><rect x="60" y="6" width="50" height="68" fill="#ffe48a" stroke="#3b2412" stroke-width="2"/><rect x="110" y="6" width="50" height="68" fill="#fffdf3" stroke="#3b2412" stroke-width="2"/><rect x="46" y="6" width="28" height="42" fill="#2a1a0a"/><rect x="96" y="6" width="28" height="42" fill="#2a1a0a"/><text x="35" y="66" font-family="Andika" font-weight="700" font-size="20" fill="#1d3a8a" text-anchor="middle">DO</text><text x="85" y="66" font-family="Andika" font-weight="700" font-size="20" fill="#1d3a8a" text-anchor="middle">RE</text></svg></div>';
-  return { titulo, hoy, prox, html: '<h2>' + titulo + '</h2><div class="lin" id="l-hoy"></div>' + dib + '<div class="lin" id="l-prox"></div><div class="selloesp">aquí, el sello<br>del viernes</div><div class="cas" id="cas"></div>' };
+  return { titulo, hoy, prox, html: '<h2>' + titulo + '</h2><div class="lin" id="l-hoy"></div>' + dib + '<div class="lin" id="l-prox"></div><div class="selloesp">aquí, el sello<br>del viernes</div>' + (conBotones ? '<div class="opc" id="opc"><button class="btn-opc" id="op-rep" type="button"><b>↻</b> Repetir esta lección</button>' + (siguiente ? '<button class="btn-opc oro" id="op-sig" type="button">Siguiente lección <b>▶</b></button>' : '<div class="btn-opc off">La lección 2 llega pronto</div>') + '</div>' : '') };
 }
 async function mCierre() {
-  const n = S_(), tipo = C.clase.tipo, l1 = tipo === 'l1', P = paginaHTML(tipo, n);
+  const n = S_(), tipo = C.clase.tipo, l1 = tipo === 'l1', P = paginaHTML(tipo, n, true, tipo === 'preludio');
   ES({ fondo: 'sala-velas', tira: 7, kb: false, bach: ['escribe', 'p', 'izq'] }); V.vela(true, 1160, 340).classList.add('ll');
   const pc = V.pantalla('cuaderno', false); pc.style.opacity = ''; pc.style.transition = ''; pc.style.background = 'rgba(14,8,2,.45)'; pc.innerHTML = '<div class="pagina">' + P.html + '</div><div class="prox"></div>'; pc.classList.add('on'); A.pagina();
   await dormir(1.2);
@@ -324,7 +331,8 @@ async function mCierre() {
   const idc = l1 ? 'b-c1-044' : 'b-c1-078'; await bach(idc);
   // espera: cualquier tecla = la marqué (30 s lección 1; 1 min Preludio; si no toca, sigue solo)
   C.arr.idx = 0; C.arr.esperando = [60]; C.arr.modo = 'casilla'; C.arr.paso = 'casilla'; C.arr.diag = false; C.arr.serial = (C.arr.serial || 0) + 1; Quieto.parar();
-  const ev = await Esc.sig(l1 ? 30 : 60); C.arr.modo = null; if (ev) { $('#cas').classList.add('ok'); A.selloPagina(); } await dormir(.8);
+  const elegida = new Promise(rs => { [['op-rep', 'repetir'], ['op-sig', 'siguiente']].forEach(([id, v]) => { const b = document.getElementById(id); if (b) b.onclick = () => { C.clase.despues = v; $('#opc').querySelectorAll('button').forEach(x => x.disabled = true); b.classList.add('puesto'); rs({ n: -2 }); }; }); });
+  const ev = await Promise.race([Esc.sig(l1 ? 30 : 60), elegida]); C.arr.modo = null; if (ev) { $('.selloesp').classList.add('ok'); A.selloPagina(); } await dormir(.8);
   // el aplauso: Bach, Tic y Mozart
   V.pj.bach.style.opacity = 0;
   { const pg = $('.pagina'); pc.style.transition = 'background .5s'; pc.style.background = 'transparent'; pg.style.transition = 'transform .6s'; pg.style.transform = 'translate(-50%,-66%) scale(.62)'; await dormir(.7); } // la página sube y se achica: se ven los tres enteros a los lados
@@ -337,6 +345,7 @@ async function mCierre() {
   { const pg = $('.pagina'); pg.style.transform = ''; pc.style.background = 'rgba(14,8,2,.45)'; }
   // la próxima página asoma con su cinta roja
   V.bach('escribe', 'p', 'izq'); $('.pagina').classList.add('sigue'); $('.prox').classList.add('ver'); A.pagina(); await dormir(3);
+  if (C.clase.despues) { pc.classList.remove('on'); V.oscuro(false); V.vela(false); lg('despues', { v: C.clase.despues }); return; } // eligió repetir o seguir: no hay adiós ni vela
   // adiós: tecla aguda cierra el cuaderno con el acorde final (DO mayor)
   const r = await control({ pre: 'b-gen-023-' + sfx(), quieto: [[180, 3]] });
   pc.classList.remove('on'); if (!Sfx.juega('arpa-cierre', .9)) [36, 48, 55, 60, 64, 67, 72].forEach((x, i) => T.enAudio(T.vt + .05 + i * .02, at => A.piano(x, 66, at, 3))); await dormir(1.2); // arpa real de cierre; sin archivo, el acorde de DO mayor

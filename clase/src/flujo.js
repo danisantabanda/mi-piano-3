@@ -176,7 +176,7 @@ const Clase = {
       }
       C.clase.enMomento = false; if (fin !== 'completa') break;
     }
-    C.clase.enMomento = false; wakeLock(false); V.btnPausa.style.display = 'none'; Quieto.parar(); Quieto.alQuieto = null;
+    A.padOff(1); C.clase.enMomento = false; wakeLock(false); V.btnPausa.style.display = 'none'; Quieto.parar(); Quieto.alQuieto = null;
     if (fin === 'completa' && !op.prueba) {
       reg.dur = +(T.vt - reg.t0).toFixed(1); { const pt = Math.max(1, reg.dur - (reg.lapiz || 0)); reg.manosPct = Math.round(100 * Math.min(1, ((C.manos && C.manos.seg) || 0) / pt)); } reg.frases = (C.frases || []).length; reg.cnt = Object.assign({}, C.cnt);
       k.hechas.push({ id: tipo, fecha: hoy }); k.ultima = hoy; k.parcial = null; k.reg[tipo] = reg; G.guardar();
@@ -192,10 +192,11 @@ const Clase = {
 async function sesion() {
   let prueba = null; try { prueba = sessionStorage.getItem('mp-prueba'); sessionStorage.removeItem('mp-prueba'); } catch (e) { }
   if (!prueba) { await mostrarLogo(); await mostrarPortada(); }
-  let post = null;
+  let post = null, encadena = null;
   for (;;) {
     let n, tipo, esPrueba = false, repite = false;
-    if (prueba) { [n, tipo] = prueba.split(':'); esPrueba = true; prueba = null; }
+    if (encadena) { ({ n, tipo, repite } = encadena); encadena = null; }
+    else if (prueba) { [n, tipo] = prueba.split(':'); esPrueba = true; prueba = null; }
     else {
       for (;;) {
         n = await quienToca(post); post = null; const s = lecciónSiguiente(n);
@@ -213,6 +214,7 @@ async function sesion() {
     if (rr.fin === 'completa' && G.d.ninos[otro].ultima === hoy) { // los dos ya hicieron su lección: el estudio de noche con una vela
       C.pantalla = 'reposo'; V.fondo('sala-velas'); V.limpiarPj(); V.kb.mostrar(false); V.bach(null); V.vela(true, 1160, 340).classList.add('ll'); await Voz.decir('bach', 'b-gen-027'); lg('reposo', {}); C.reposo = true; await dormirG(120); wakeLock(false); return;
     }
+    if (rr.fin === 'completa' && rr.despues) { const p = rr.despues === 'repetir' ? tipo : lecciónProxima(n); if (p) { encadena = { n, tipo: p, repite: rr.despues === 'repetir' }; continue; } }
     post = { n, hermanoPendiente: G.d.ninos[otro].ultima !== hoy, otro };
   }
 }
