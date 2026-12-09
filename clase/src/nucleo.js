@@ -61,7 +61,7 @@ const Hist = {
   registrar(n, tipo, reg, fin) {
     const k = G.d.ninos[n]; if (!k) return; const c = C.cnt || {};
     const s = { fecha: reg.fecha, min: +(Math.max(0, T.vt - reg.t0 - (reg.lapiz || 0)) / 60).toFixed(1), leccion: tipo, fin: fin === 'completa' ? 'completa' : 'terminada',
-      ejercicios: (reg.medido || []).map(m => ({ tag: m.tag, ok: m.aciertos || 0, total: m.total || 0 })), aporreos: c.aporreos || 0, ayudas: { demos: c.demos || 0, tic: c.tic || 0 }, pausas: (reg.pausas || []).length };
+      ejercicios: (reg.medido || []).map(m => ({ tag: m.tag, ok: m.aciertos || 0, total: m.total || 0 })), aporreos: c.aporreos || 0, ayudas: { demos: c.demos || 0, tic: c.tic || 0 }, pausas: (reg.pausas || []).length, manos: reg.manosPct };
     k.sesiones.push(s); if (k.sesiones.length > Hist.MAX) k.sesiones.splice(0, k.sesiones.length - Hist.MAX); G.guardar(); lg('historial', { n, tipo, min: s.min }); return s;
   },
   // ?demo=1: 14 días ficticios, solo en memoria (G.demo impide guardarlos)

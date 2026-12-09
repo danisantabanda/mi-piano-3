@@ -18,7 +18,7 @@ function simPoll() {
     if (Sim.qn === 0 && dt >= 1.5) { Sim.qn = 1; Sim.tq = T.vt; simTocar(nota); } else if (Sim.qn === 1 && T.vt - Sim.tq >= 2.8) { Sim.qn = 2; simTocar(nota + 2); } return;
   } else Sim.qn = 0;
   if (!C.clase || tipo === 'quieto') return;
-  if (tipo === 'aporrea' && !a.control) { if (T.vt - Sim.lastAp >= 1.6) { Sim.lastAp = T.vt; const x = 50 + Math.floor(rnd1() * 30); simTocar(x); T.en(.05, () => simTocar(x + 2 + Math.floor(rnd1() * 5)), true); } return; }
+  if (tipo === 'aporrea' && !a.control) { if (T.vt - Sim.lastAp >= 1.6) { Sim.lastAp = T.vt; const x = 50 + Math.floor(rnd1() * 30); simTocar(x); T.en(.05, () => simTocar(x + 2 + Math.floor(rnd1() * 5)), true); T.en(.1, () => simTocar(x + 7), true); } return; }
   if (a.control) { if (!Sim.ok && dt >= (tipo === 'duda' ? 6 : 1.5)) { Sim.ok = 1; simTocar(G.d.calib.hi); } else if (Sim.ok && dt > 12 && !(dt % 1 > .5)) { /* por si se perdió */ if (dt > 30) { Sim.ok = 0; Sim.desde = T.vt - 3; } } return; }
   const esp = a.esperando || []; if (!esp.length) return;
   const idx = a.idx || 0, fz = simFuerza();

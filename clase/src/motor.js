@@ -17,7 +17,7 @@ function ES(o) {
   V.palabras(o.pal != null ? o.pal : null);
   V.partitura(o.part || null, o.partPos);
   V.est.cartelaArriba = false; V.hoja(null); V.chips(null); V.cartelaOculta(); V.aviso(null); V.controles(null); V.sentarse(false); V.est.bachGuard = null;
-  V.pulso.act = false; V.subtitulo(null); V.est.duo = false;
+  V.pulso.act = false; V.subtitulo(null); V.est.duo = false; ['respira', 'guia-vista', 'postura-vista'].forEach(i => { const x = document.getElementById(i); if (x) x.remove(); });
 }
 // ---------- notas esperadas ----------
 const DO_ = { pc: 0 };
@@ -64,6 +64,7 @@ async function control(o) {
 async function aporreo() {
   C.cnt.aporreos = (C.cnt.aporreos || 0) + 1; const k = C.cnt.aporreos; lg('aporreo', { n: k }); (reg().aporreos = reg().aporreos || []).push({ k, momento: C.clase && C.clase.idx, paso: C.arr.paso });
   Voz.parar(); V.pulso.act = false; A.silencio(); Esc.limpiar(); V.kb.pista([]); const guard = V.est.bach; V.bach('rodillas', 'm', guard ? guard.lado : 'der');
+  for (let w = 0; w < 15 && C.manos && C.manos.ult != null && T.vt - C.manos.ult < 1.2; w++) await dormir(.2); // deja que termine de golpear antes de hablar
   await bach('b-gen-016'); await dormir(2); await bach('b-gen-017');
   if (k >= 2 && !C.clase.cuerpoHecho) { C.clase.cuerpoHecho = true; await bach('b-gen-018'); V.tic('posado', POS_TIC[0], POS_TIC[1], POS_TIC[2]); V.palabras('palmas con Tic'); await bach('b-c1-011'); await pulso(60, 30); V.palabras(null); V.tic(null); await bach('b-gen-009'); } // «mover el cuerpo» dice qué hacer (palmas con Tic) y, al volver, «Aquí íbamos. Sigamos.»
   if (k >= 3 && C.clase && !C.clase.salidaAporreo) { // el 3.er aporreo: sin castigo; Bach lo invita a escuchar a Mozart y cierra con «mañana seguimos»
@@ -77,7 +78,7 @@ async function otraCosa() {
 // detecta aporreo: dos notas a menos de 0,1 s, o muchas sin pulso
 function aporreando(ev) {
   const r = Esc.recientes; r.push(ev.tv); while (r.length && ev.tv - r[0] > 1.5) r.shift();
-  return (r.length >= 2 && r[r.length - 1] - r[r.length - 2] < .1) || r.length >= 8;
+  return (r.length >= 3 && r[r.length - 1] - r[r.length - 3] < .25) || r.length >= 8;
 }
 // ---------- un ejercicio ----------
 function palabrasDe(c, i) { if (!c.pal) return; if (Array.isArray(c.pal)) V.palabras(c.pal, i); else V.palabras(c.pal); }
@@ -102,7 +103,7 @@ async function ej(c) {
   C.arr.paso = c.tag; let modo = c.modo, bpm = c.bpm, pista = c.pista || 'sigue', max = c.diag ? 1 : 4; /* hasta 4 intentos con ayuda amable; si aún no sale, salida amable y se sigue */
   C.arr.fuerza = c.fuerza || null; C.arr.esperando = c.notas.map(primera); C.arr.serial = (C.arr.serial || 0) + 1; C.arr.modo = modo; C.arr.diag = !!c.diag;
   for (let k = 1; k <= max; k++) {
-    R.intentos = k; let r; if (!c.diag && !c.sinInstr) V.aviso(instruccion(c, modo));
+    R.intentos = k; let r; if (!c.diag && !c.sinInstr) V.aviso(instruccion(c, modo)); Esc.cola.length = 0; // lo tocado mientras Bach hablaba no cuenta
     for (;;) { r = modo === 'tempo' ? await rondaTempo(c, bpm, k, R) : await rondaEspera(c, modo === 'ritmo', pista, k, R); if (!r.reinicia) break; }
     R.aciertos = r.aciertos; R.ok = r.ok; R.tiempos = r.tiempos; R.fallos += r.fallos; R.fuerzaMala = r.fuerzaMala;
     if (!r.noEntra && !c.diag) { if (Array.isArray(c.pal) && c.pal.length === N) V.palabras(c.pal); await dormir(1.3); } // deja sonar la última nota y que el niño reaccione (con el resultado nota por nota a la vista) antes de que Bach hable
@@ -111,9 +112,9 @@ async function ej(c) {
     if (k === max) { await bachOTexto('b-gen-041'); break; }
     if (k < max) { if (modo === 'tempo') { bpm = Math.max(48, Math.round(bpm * .85)); if (k === 1) await bach('b-c1-034'); else await bachOTexto('b-gen-040'); } else { pista = 'sigue'; if (k >= 2 || c.pal) await bachOTexto('b-gen-040'); } if (c.fuerza && r.fuerzaMala) await bach(c.fuerza.max && c.fuerza.max <= 60 ? 'b-c1-033' : 'b-c1-031'); }
   }
-  V.kb.pista([]); C.arr.esperando = []; C.arr.fuerza = null; Quieto.parar(); V.aviso(null);
+  V.kb.pista([]); C.arr.esperando = []; C.arr.fuerza = null; Quieto.parar(); V.aviso(null); if (c.diag) await dormir(1.3); // el niño reacciona antes de que Bach hable
   // refuerzo: cada ejercicio logrado se celebra (campanita + «¡Muy bien!»); cada 4.º, además, la voz de Bach: «¡Bravo! Lo lograste.»
-  if (R.ok && !c.diag && !c.sinFiesta) { C.cnt.logros = (C.cnt.logros || 0) + 1; A.pito([88, 95]); V.palabras('¡Muy bien!'); if (C.cnt.logros % 4 === 3) await bach('b-gen-037'); else await dormir(.9); V.palabras(null); }
+  if (R.ok && !c.diag && !c.sinFiesta) { C.cnt.logros = (C.cnt.logros || 0) + 1; A.pito([88, 95]); V.palabras('¡Muy bien!'); if (C.cnt.logros % 4 === 3) await bach('b-gen-037'); else await dormir(1.5); V.palabras(null); await dormir(.8); }
   (reg().medido = reg().medido || []).push({ tag: R.tag, modo: R.modo, ok: R.ok, aciertos: R.aciertos, total: R.total, intentos: R.intentos, fallos: R.fallos, demos: R.demos });
   lg('ej', R); C.cnt.demos = (C.cnt.demos || 0) + R.demos; C.cnt.tic = (C.cnt.tic || 0) + R.tic;
   return R;

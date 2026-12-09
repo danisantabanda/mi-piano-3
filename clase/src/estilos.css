@@ -37,7 +37,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1a1008;font-family:
 .aviso{position:absolute;left:50%;transform:translateX(-50%);bottom:166px;max-width:760px;text-align:center;font:700 22px/1.2 Andika,sans-serif;color:#fff6dc;background:rgba(42,26,12,.78);border:2px solid var(--oro);border-radius:16px;padding:8px 20px;transition:opacity .5s;z-index:30}
 .aviso.peq{font-size:16px;bottom:166px;padding:5px 14px}
 .sub{position:absolute;left:50%;transform:translateX(-50%);bottom:166px;max-width:900px;text-align:center;font:italic 600 22px/1.2 Alegreya,serif;color:#fff;background:rgba(0,0,0,.55);border-radius:10px;padding:5px 14px;z-index:35}
-.ctl{position:absolute;bottom:162px;width:84px;height:84px;border-radius:50%;background:rgba(243,230,196,.9);border:3px solid var(--oro);display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px 4px rgba(232,185,60,.65);z-index:30;transition:opacity .5s}
+.ctl{position:absolute;bottom:206px;width:84px;height:84px;border-radius:50%;background:rgba(243,230,196,.9);border:3px solid var(--oro);display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px 4px rgba(232,185,60,.65);z-index:30;transition:opacity .5s}
 .ctl svg{width:54px;height:54px}
 #teclado{position:absolute;left:30px;right:30px;bottom:12px;height:138px;transition:opacity .6s,transform .6s;z-index:20;border-radius:6px;background:#3b2412;padding:5px 5px 0;box-shadow:0 0 0 3px var(--oro),0 6px 16px rgba(0,0,0,.55)}
 #teclado.grande{height:156px}
@@ -92,13 +92,13 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1a1008;font-family:
 .retr.venia{transform:scale(1.07)}
 .retr.atras{opacity:.6;transform:scale(.95)}
 #p-cuaderno{z-index:7;background:#2a1b0c}
-.pagina{position:absolute;left:50%;top:50%;width:760px;height:560px;transform:translate(-50%,-50%);background:radial-gradient(ellipse at 50% 40%,#f8eccb,#eadba7);border-radius:6px 14px 14px 6px;box-shadow:0 14px 40px rgba(0,0,0,.6),inset 0 0 50px rgba(150,100,30,.28),inset 14px 0 18px -10px rgba(90,50,10,.5);padding:36px 52px 24px 64px;font-family:"Cormorant Garamond",Alegreya,serif;color:#2c1a0c}
+.pagina{position:absolute;left:50%;top:45%;width:760px;height:500px;transform:translate(-50%,-50%);background:radial-gradient(ellipse at 50% 40%,#f8eccb,#eadba7);border-radius:6px 14px 14px 6px;box-shadow:0 14px 40px rgba(0,0,0,.6),inset 0 0 50px rgba(150,100,30,.28),inset 14px 0 18px -10px rgba(90,50,10,.5);padding:36px 52px 24px 64px;font-family:"Cormorant Garamond",Alegreya,serif;color:#2c1a0c}
 .pagina h2{font:700 italic 60px/1 "Cormorant Garamond",serif;color:#3b2412;margin-bottom:12px}
 .pagina .lin{font:600 36px/1.25 "Cormorant Garamond",serif;min-height:46px;margin:8px 0;clip-path:inset(0 100% 0 0)}
 .pagina .lin.esc{clip-path:inset(-4px -4px -4px 0);transition:clip-path var(--dur,2s) linear}
 .pagina .dib{height:76px;margin:6px 0}
-.pagina .selloesp{position:absolute;left:64px;bottom:20px;width:96px;height:96px;border:3px dashed rgba(122,74,14,.5);border-radius:50%;display:flex;align-items:center;justify-content:center;font:italic 15px "Cormorant Garamond",serif;color:rgba(122,74,14,.65);text-align:center}
-.pagina .cas{position:absolute;right:64px;bottom:34px;width:64px;height:64px;border:4px solid #7a4a0e;border-radius:10px;transition:all .5s}
+.pagina .selloesp{position:absolute;left:64px;bottom:14px;width:84px;height:84px;border:3px dashed rgba(122,74,14,.5);border-radius:50%;display:flex;align-items:center;justify-content:center;font:italic 15px "Cormorant Garamond",serif;color:rgba(122,74,14,.65);text-align:center}
+.pagina .cas{position:absolute;right:64px;bottom:24px;width:64px;height:64px;border:4px solid #7a4a0e;border-radius:10px;transition:all .5s}
 .pagina .cas.ok{background:radial-gradient(circle,#c83a3a,#8a1414);border-color:#6a0f0f}
 .pagina.sigue{transform:translate(-50%,-50%) translateY(18px)}
 .prox{position:absolute;left:50%;top:50%;width:760px;height:560px;transform:translate(-46%,-48%) rotate(2deg);background:linear-gradient(120deg,#e8d49c,#d6bd7c);border-radius:6px 14px 14px 6px;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;transition:opacity .9s,transform .9s}
