@@ -117,9 +117,9 @@ async function mLoNuevo() {
   ES({ fondo: 'sala-dia', tira: 3, kb: { grande: false, lo: 48, hi: 84 }, bach: ['libro', 'g', 'der'] });
   if (tipo === 'l1') {
     if (pres) { await bach('b-c1-009'); V.bach('canta', 'g', 'der'); const p = bach('b-c1-010'); await ticEntra(true); await p; } else { fondo(ticEntra(false)); await dormir(.3); }
-    V.bach('rodillas', 'm', 'der'); await bach('b-c1-011'); await pulso(66, 8);
-    await bach('b-c1-012'); await pulso(48, 6); await bach('b-c1-013'); await pulso(76, 8);
-    await bach('b-c1-014'); V.bach('canta', 'm', 'der'); for (let v = 0; v < 2; v++) await canto('c-01', [[48, 1], [48, 1], [48, 1], [48, 1]], { tic: true, alNota: i => V.palabras(['tan', 'tan', 'tan', 'tan'], i), pos: [300, 250] });
+    V.bach('rodillas', 'm', 'der'); await bach('b-c1-011'); await dormir(.6); await pulso(66, 12); await dormir(.8);
+    await bach('b-c1-012'); await dormir(.4); await pulso(48, 8); await dormir(.6); await bach('b-c1-013'); await dormir(.4); await pulso(76, 10); await dormir(.8); /* Daniel: el momento de las negras, una pizca más largo */
+    await bach('b-c1-014'); V.bach('canta', 'm', 'der'); for (let v = 0; v < 3; v++) await canto('c-01', [[48, 1], [48, 1], [48, 1], [48, 1]], { tic: true, alNota: i => V.palabras(['tan', 'tan', 'tan', 'tan'], i), pos: [300, 250] });
     V.palabras(null); V.bach('libro', 'm', 'der'); await bach('b-c1-015'); V.kb.pista([60], true); await clave([60, 60, 60, 60], { bpm: 66, dejar: false, brillo: true, tic: true }); V.kb.pista([]);
     V.bach('rodillas', 'm', 'der');
     let r;
@@ -247,7 +247,7 @@ function escenaDuo(n, conPartitura) {
   const e = V.persona(n, 'de-pie', conPartitura ? 118 : 118, alto, bot, 12); if (!e) V.sp('nino', SP[n].pie, 40, 0, conPartitura ? 190 : 160, { bottom: V.H - V.kbTop() - 2, z: 7 });
 }
 // Estrellita completa, guiada: la tecla que brilla es la que sigue; el niño toca la melodía entera (3 partes) aunque la perfeccione después y Mozart le va acompañando
-async function guiadaCompleta() { const l1 = C.clase.tipo === 'l1', r1 = await rondaCapa(l1 ? 3 : 2, l1 ? 'b-c1-120' : 'b-c1-123'); await bach('b-gen-040'); return [r1, await rondaCapa(3, null)]; } // Daniel: Estrellita una vez más al final, «otra vez, con calma»
+async function guiadaCompleta() { const l1 = C.clase.tipo === 'l1'; try { V.tic('vuela', 585, 470, .28); if (V.est.tic) V.est.tic.cuenta = true; } catch (e) { } /* Bach dice «Tic cuenta»: Tic se ve en pantalla contando */ const r1 = await rondaCapa(l1 ? 3 : 2, l1 ? 'b-c1-120' : 'b-c1-123'); await bach('b-gen-040'); const r2 = await rondaCapa(3, null); try { V.tic(null); } catch (e) { } return [r1, r2]; } // Daniel: Estrellita una vez más al final, «otra vez, con calma»
 // ---------- 2.2 · Estrellita completa en tres capas (guion 8-dic): luz → una luz por frase → de memoria ----------
 const PRIMERAS = [0, 4, 8, 12, 16, 20];
 async function rondaCapa(capa, id, hasta) {

@@ -224,7 +224,7 @@ async function sesion() {
         tipo = s.id; break;
       }
     }
-    V.pantalla('quien', false); V.pantalla('portada', false); V.pantalla('logo', false); V.pantalla('cuaderno', false); V.oscuro(false); V.vela(false);
+    V.pantalla('quien', false); V.pantalla('portada', false); V.pantalla('logo', false); V.pantalla('cuaderno', false); V.oscuro(false); V.vela(false); { const pr = document.getElementById('premio'); if (pr) pr.remove(); }
     const rr = await Clase.correr(n, tipo, { prueba: esPrueba, repetida: repite });
     V.pantalla('cuaderno', false);
     if (esPrueba) { lg('prueba-fin', {}); try { location.href = location.pathname + location.search; } catch (e) { } return; }
