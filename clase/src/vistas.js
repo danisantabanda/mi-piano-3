@@ -105,7 +105,7 @@ V.iniciar = function () {
   V.btnPausa.addEventListener('pointerdown', () => { if (C.clase && !C.pausa) Pausa.abrir('boton', { tecla: false }); });
 };
 V.encajar = function () {
-  const vw = innerWidth, vh = innerHeight, H = Math.max(720, Math.min(800, 1280 * vh / vw)); V.H = Math.round(H);
+  const vw = innerWidth, vh = innerHeight, H = Math.max(720, Math.min(vh > vw ? 1000 : 800, 1280 * vh / vw)); V.H = Math.round(H);
   const e = $('#esc'); e.style.height = V.H + 'px'; e.style.transform = 'scale(' + Math.min(vw / 1280, vh / V.H) + ')';
   e.style.marginTop = '0'; document.documentElement.style.setProperty('--H', V.H + 'px');
 };
