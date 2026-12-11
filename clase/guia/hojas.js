@@ -69,7 +69,7 @@ const Hojas = (() => {
     return g;
   };
   const bloqueNegra = y => { // la figura: la negra «tan» + cuatro negras en el pentagrama
-    let g = encab(14, y, '3', 'La negra «tan»', '1 Repasa la línea punteada del palito.  2 Rellena la cabeza.  3 Toca y di «tan» en cada una.');
+    let g = encab(14, y, '3', 'La negra «tan»', '1 Repasa la línea punteada del palito.  2 Rellena la cabeza.  3 Señala cada una y di «tan».');
     const by = y + 8;
     g += negra(40, by + 15, 5, { tallo: 12 });
     g += TX(62, by + 15, 'negra · tan', { s: 12, fam: SER, i: 1, a: 'start' });
@@ -79,7 +79,7 @@ const Hojas = (() => {
   };
   const bola = (x, y) => '<circle cx="' + x.toFixed(2) + '" cy="' + y.toFixed(2) + '" r="2.9" fill="#fff" stroke="#1d3a8a" stroke-width=".9"/>';
   const bloqueTeclado = (y, nino) => { // el teclado con DO RE MI y la frase MI MI RE RE DO: paso 1 pinta, paso 2 el dedo bajo cada tecla, paso 3 el dedo bajo cada nota
-    let g = encab(14, y, '2', 'DO · RE · MI', nino === 'David' ? '1 Pinta DO, RE y MI.  2 Pinta cada bolita de abajo del color de su dedo.  3 Pinta la bolita sobre cada nota.' : '1 Pinta DO, RE y MI.  2 Escribe el dedo en cada bolita de abajo: 1, 2, 3.  3 Escribe el dedo sobre cada nota.');
+    let g = encab(14, y, '2', 'DO · RE · MI', nino === 'David' ? '1 Colorea DO, RE y MI.  2 Colorea cada bolita de abajo del color de su dedo.  3 Colorea la bolita sobre cada nota.' : '1 Colorea DO, RE y MI.  2 Escribe el dedo en cada bolita de abajo: 1, 2, 3.  3 Escribe el dedo sobre cada nota.');
     g += teclado(20, y + 8, 170, 20, 8, { etiquetas: { 0: 'DO', 1: 'RE', 2: 'MI' }, todas: true });
     [0, 1, 2].forEach(i => { g += bola(20 + i * 21.25 + 10.6, y + 32); });
     const P = pauta(16, y + 38, 178, 4), notas = [['MI', 2], ['MI', 2], ['RE', 1], ['RE', 1], ['DO', 0]], x = [96, 119, 142, 165, 188]; g += P.svg;
@@ -99,7 +99,7 @@ const Hojas = (() => {
     return g;
   };
   const bloquePalmas = y => { // Preludio 3: las palmas del pulso (8 círculos)
-    let g = encab(14, y, '3', 'Las palmas con Tic', 'Pinta un círculo por cada tic de Tic.');
+    let g = encab(14, y, '3', 'Las palmas con Tic', 'Colorea un círculo por cada tic de Tic.');
     for (let f = 0; f < 2; f++) for (let i = 0; i < 4; i++) { const cx = 38 + i * 46, cy = y + 24 + f * 24; g += '<circle cx="' + cx + '" cy="' + cy + '" r="9.5" fill="#fff" stroke="' + TINTA + '" stroke-width=".5"/>' + TX(cx, cy + 2.2, i + 1, { s: 6.5, c: GRIS }); }
     return g;
   };
