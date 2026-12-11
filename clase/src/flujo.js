@@ -51,7 +51,7 @@ async function mostrarPortada() {
   C.pantalla = 'portada'; V.sello.style.opacity = .9; V.btnPausa.style.display = 'none'; const flujo = ++Flujo.activo;
   V.fondo('portada-fondo'); V.bach(null); V.tic(null); V.limpiarPj(); V.tira(0); V.palabras(null);
   const p = V.pantalla('portada', true); p.innerHTML = '<div class="velo"></div><div class="logo ver" style="--s:1"><img class="m" src="arte/logo-m-capital-1k.webp" alt=""><div class="tx"><span class="ip">i&nbsp;Piano</span><span class="sb">El cuaderno de Bach</span></div></div><div class="letrero" style="opacity:0">Toca la nota DO</div>';
-  p.style.background = 'transparent'; p.style.zIndex = 5; p.style.opacity = ''; p.style.transition = ''; $('.logo', p).style.transform = 'translateX(-50%) scale(.6)';
+  p.style.background = 'transparent'; p.style.zIndex = 5; p.style.opacity = ''; p.style.transition = ''; 
   respiran(p);
   V.kb.mostrar(true, { grande: true, lo: 36, hi: 96 }); V.kb.limpiar(); const dos = []; for (let n = 36; n <= 96; n++) if (n % 12 === 0) dos.push(n); V.kb.poner(dos, 'ten'); V.kb.marcaDO(true);
   V.pantalla('logo', false); await dormirG(.9); if (flujo !== Flujo.activo) return;
@@ -67,15 +67,16 @@ async function mostrarPortada() {
 // los niños «respiran»: una copia de la zona del piano en la portada, con bordes difuminados, que se escala apenas
 function respiran(p) {
   p.querySelectorAll('.resp').forEach(x => x.remove()); if (!respiran.enganche) { respiran.enganche = true; addEventListener('resize', () => setTimeout(() => { const pp = V.pantallas.portada; if (pp && C.pantalla === 'portada') respiran(pp); }, 60)); }
-  // portada por capas (2400×1350): el salón vacío de fondo (V.fondo), Sarah y David al clave (respiran) y Bach que invita (apenas se mece); posiciones medidas sobre la portada final aprobada
-  const H = V.H, s = Math.max(1280 / 2400, H / 1350), ox = (1280 - 2400 * s) / 2, oy = (H - 1350 * s) / 2;
-  const kbTop = H - 168; // el teclado espejo grande tapa abajo: los pies de cada uno quedan justo sobre las teclas
-  const capa = (nombre, w, h, k, x, y, anim, origen) => {
-    const w0 = w * k * s, h0 = h * k * s, y0 = y * s + oy, f = Math.min(1, (kbTop + 4 - y0) / h0), ww = w0 * f, hh = h0 * f, cx = x * s + ox + w0 / 2;
-    const d = el('div', 'resp', p); d.style.cssText = 'position:absolute;left:' + Math.max(8, Math.min(1280 - ww - 8, cx - ww / 2)) + 'px;top:' + (kbTop + 4 - hh) + 'px;width:' + ww + 'px;height:' + hh + 'px;background:url(arte/' + nombre + '.webp) 0 0/100% 100% no-repeat;transform-origin:' + origen + ';animation:' + anim + ';pointer-events:none;z-index:1'; return d;
+  // portada por capas (2400×1350): el salón de fondo (V.fondo), Sarah y David al clave y Bach que invita. Los pies de todos quedan ~8 px POR ENCIMA del borde del teclado ;
+  // Bach a ~72 % del alto libre. En vertical: logo al 80 % del ancho, niños y Bach juntos en el centro y el teclado abajo.
+  const H = V.H, vert = innerHeight > innerWidth, kbTop = H - 168 /* borde superior del teclado grande (156 de alto + 12 de margen) */, pie = kbTop - 8, libre = kbTop;
+  const capa = (nombre, w, h, alto, cx, anim, origen) => {
+    const ww = alto * w / h, d = el('div', 'resp', p); d.style.cssText = 'position:absolute;left:' + Math.max(8, Math.min(1280 - ww - 8, cx - ww / 2)) + 'px;top:' + (pie - alto) + 'px;width:' + ww + 'px;height:' + alto + 'px;background:url(arte/' + nombre + '.webp) 0 0/100% 100% no-repeat;transform-origin:' + origen + ';animation:' + anim + ';pointer-events:none;z-index:1'; return d;
   };
-  capa('portada-ninos', 1712, 1474, .52, 70, 514, 'resp 4.2s ease-in-out infinite', '40% 92%');
-  capa('portada-bach', 1323, 1900, .5, 1640, 340, 'resp 5.6s ease-in-out infinite .8s', '50% 96%');
+  const ab = Math.round(libre * (vert ? .5 : .72)), an = Math.round(ab * (vert ? .78 : .72));
+  capa('portada-ninos', 1712, 1474, an, vert ? 360 : 70 + an * 1712 / 1474 / 2, 'resp 3.6s ease-in-out infinite alternate -2.3s', '40% 100%');
+  capa('portada-bach', 1323, 1900, ab, vert ? 880 : 1280 - 36 - ab * 1323 / 1900 / 2, 'resp 3.6s ease-in-out infinite alternate', '50% 100%');
+  const lg_ = $('.logo', p); if (lg_) { const ww = lg_.offsetWidth || 1000, sc = vert ? Math.min(1.1, 1024 / ww) : .6; lg_.style.transform = 'translateX(-50%) scale(' + sc.toFixed(3) + ')'; lg_.style.top = (vert ? 40 : 22) + 'px'; const lt = $('.letrero', p); if (lt) lt.style.top = (vert ? Math.round(lg_.offsetHeight * sc + 56) : 300) + 'px'; }
 }
 
 // ---------- ¿Quién toca hoy? ----------
@@ -90,16 +91,16 @@ function lecciónProxima(n) { const seq = n === 'david' ? ['preludio', 'l1'] : [
 async function quienToca(post) {
   const flujo = ++Flujo.activo; C.pantalla = 'quien'; C.quien = null; V.fondo('rincon-dia'); V.limpiarPj(); V.tira(0); V.btnPausa.style.display = 'none'; V.palabras(null);
   { const pp = V.pantallas.portada; if (pp) { pp.style.transition = 'none'; pp.style.opacity = 0; pp.classList.remove('on'); } const pc0 = V.pantallas.cuaderno; if (pc0) { pc0.classList.remove('on'); pc0.style.transition = 'opacity .8s'; pc0.style.opacity = 0; setTimeout(() => { if (C.pantalla === 'quien') pc0.innerHTML = ''; }, 900); } }
-  const p = V.pantalla('quien', true); p.style.background = 'rgba(30,18,6,.28)'; const hoy = Dia.hoy();
+  const p = V.pantalla('quien', false); p.style.background = 'rgba(30,18,6,.28)'; const hoy = Dia.hoy(); /* fundido en dos tiempos: sale lo anterior y LUEGO entran los retratos */
   const sell = n => G.d.ninos[n].ultima === hoy;
   p.innerHTML = ['david', 'sarah'].map((n, i) => '<div class="retr ' + (sell(n) ? 'sell' : '') + '" data-n="' + n + '" style="left:' + (i ? 910 : 70) + 'px"><div class="ov" style="background-image:url(' + SP.ret[n].url + ')"><i></i></div><div class="nom">' + NOMBRES[n] + '</div><div class="cuadcerr"></div><div class="jsb sellado">JSB</div></div>').join('');
   V.kb.mostrar(true, { grande: true, lo: 36, hi: 84 }); V.kb.limpiar(); V.kb.poner([60], 'ten');
   V.bach(null);
   const retr = n => $('.retr[data-n=' + n + ']', p); let elegido = null, ult = T.vt, hecho = false; const venia = n => { const r = retr(n); r.classList.add('venia'); const vw = n === 'david' ? 170 : 200, vx = n === 'david' ? 382 : 710; let sp = V.persona(n, 'saluda', vx + vw / 2, 360, 176, 30); // cuerpo entero: da un paso al centro y hace una venía (se inclina) 
-    if (sp) { sp.style.transition = 'opacity .5s, transform .6s ease'; sp.style.transformOrigin = '50% 100%'; sp.style.opacity = 0; void sp.offsetWidth; sp.style.opacity = 1; setTimeout(() => { sp.style.transform = 'rotate(' + (n === 'david' ? 7 : -7) + 'deg) translateY(8px)'; }, 650 / T.vel + 200); setTimeout(() => { sp.style.transform = ''; }, 1500 / T.vel + 300); }
+    if (sp) { sp.style.transition = 'opacity .3s, transform .6s ease'; sp.style.transformOrigin = '50% 100%'; { const P0 = Pers.inst[n]; if (P0) { P0.sinResp = true; sp.classList.remove('respv'); setTimeout(() => { P0.sinResp = false; }, 2300 / T.vel + 300); } } sp.style.opacity = 0; void sp.offsetWidth; sp.style.opacity = 1; setTimeout(() => { sp.style.transform = 'rotate(' + (n === 'david' ? 7 : -7) + 'deg) translateY(8px)'; }, 650 / T.vel + 200); setTimeout(() => { sp.style.transform = ''; }, 1500 / T.vel + 300); }
     else { sp = V.sp('venia', SP[n].venia, vx, 0, vw, { bottom: 176, z: 30, resp: false }); sp.style.transition = 'opacity .5s'; }
     setTimeout(() => { r.classList.remove('venia'); sp.style.opacity = 0; if (sp.style.transform) sp.style.transform = ''; }, 1900 / T.vel + 300); };
-  await dormirG(.5); if (flujo !== Flujo.activo) return;
+  await dormirG(.45); if (flujo !== Flujo.activo) return; p.classList.add('on');
   let ocupado = true; const intro = (async () => { if (post) { await Voz.decir('bach', 'b-gen-004'); if (post.hermanoPendiente) { retr(post.otro).classList.add('brilla'); await Voz.decir('bach', 'b-gen-028'); } } else { await Voz.decir('bach', 'b-gen-001'); await Voz.decir('bach', 'b-gen-002'); } ocupado = false; ult = T.vt; })(); fondo(intro);
   C.arr.quienListo = true;
   const rep = T.en(20, function r() { if (hecho || C.pantalla !== 'quien') return; if (T.vt - ult >= 19.9 && !ocupado) { fondo(Voz.decir('bach', 'b-gen-002')); ult = T.vt; } T.en(5, r, true); }, true);
@@ -115,11 +116,11 @@ async function bach_(r) { await Voz.decir('bach', 'b-gen-035-' + (r === 'david' 
 
 // ---------- ya hizo su lección hoy (§1.5): página, oír mi página, dúo libre ----------
 async function yaHizo(n) {
-  C.pantalla = 'ya-hizo'; V.pantalla('quien', false); V.fondo('sala-tarde'); V.limpiarPj(); V.kb.mostrar(false); V.bach('libro', 'm', 'izq'); const k = G.d.ninos[n], h = k.hechas[k.hechas.length - 1] || { id: 'l1' };
-  const P = paginaHTML(h.id, n), pc = V.pantalla('cuaderno', true); pc.style.opacity = ''; pc.style.transition = ''; pc.style.background = 'rgba(14,8,2,.35)'; pc.innerHTML = '<div class="pagina">' + P.html + '</div>'; plumaEn($('#l-hoy'), P.hoy, .1); plumaEn($('#l-prox'), P.prox, .1);
+  C.pantalla = 'ya-hizo'; V.pantalla('quien', false); V.fondo('sala-tarde'); V.limpiarPj(); V.kb.mostrar(false); V.bach('libro', 'g', 'izq'); const k = G.d.ninos[n], h = k.hechas[k.hechas.length - 1] || { id: 'l1' };
+  const P = paginaHTML(h.id, n), pc = V.pantalla('cuaderno', true); pc.style.opacity = ''; pc.style.transition = ''; pc.style.background = 'rgba(14,8,2,.35)'; pc.innerHTML = '<div class="pagina der">' + P.html + '<div class="sello-hoy">JSB</div></div>'; /* tarjeta al 46 % a la derecha, con el sello JSB de hoy */ plumaEn($('#l-hoy'), P.hoy, .1); plumaEn($('#l-prox'), P.prox, .1);
   // volver a entrar el mismo día: nunca se queda fuera → puede repetir la lección de hoy (DO del medio) o adelantar la de mañana (RE)
-  const hoyOk = k.ultima === Dia.hoy(), prox0 = lecciónProxima(n), rid = hoyOk ? h.id : (prox0 || h.id), prox = hoyOk ? prox0 : null, tarj = (tecla, txt) => '<div style="background:#fffdf3;border:4px solid #c9971a;border-radius:16px;padding:10px 18px;font:700 26px Andika,sans-serif;color:#2c1a0c;text-align:center;box-shadow:0 6px 14px rgba(0,0,0,.35)"><div style="font-size:20px;color:#1d3a8a">' + tecla + '</div>' + txt + '</div>';
-  const op = document.createElement('div'); op.id = 'ya-opciones'; op.style.cssText = 'position:absolute;left:0;right:0;bottom:26px;display:flex;gap:22px;justify-content:center;z-index:40;pointer-events:none';
+  const hoyOk = k.ultima === Dia.hoy(), prox0 = lecciónProxima(n), rid = hoyOk ? h.id : (prox0 || h.id), prox = hoyOk ? prox0 : null, tarj = (tecla, txt) => '<div style="background:#fffdf3;border:4px solid #c9971a;border-radius:16px;padding:8px 16px;font:700 21px Andika,sans-serif;color:#2c1a0c;text-align:center;box-shadow:0 6px 14px rgba(0,0,0,.35)"><div style="font-size:17px;color:#1d3a8a">' + tecla + '</div>' + txt + '</div>';
+  const op = document.createElement('div'); op.id = 'ya-opciones'; op.style.cssText = 'position:absolute;left:0;right:0;bottom:176px;display:flex;gap:22px;justify-content:center;z-index:40;pointer-events:none';
   op.innerHTML = tarj('Toca DO del medio', 'Hacer otra vez la lección de hoy') + (prox ? tarj('Toca RE', 'Hacer la lección de mañana') : '') + tarj('Tecla más aguda', 'Escuchar a Mozart') + tarj('Tecla más grave', 'Otro niño'); pc.appendChild(op); V.kb.mostrar(true, { lo: 48, hi: 72 }); V.kb.pista(prox ? [60, 62] : [60], true);
   await Voz.decir('bach', 'b-gen-005'); await Voz.decir('bach', 'b-gen-036'); await Voz.decir('bach', 'b-gen-030'); // solo oír su página o escuchar a Mozart (sin dúo libre, decisión de Daniel)
   Esc.control = null; let res = null; const quieto = T.en(120, () => { res = 'dormir'; Esc.libre && Esc.libre({ n: -1 }); }, true);
@@ -137,7 +138,7 @@ async function yaHizo(n) {
 }
 async function duoLibre(tipo, n) {
   C.clase = { nino: n, tipo, reg: {}, idx: 0, libre: true, enMomento: false }; escenaDuo(n, tipo === 'l1'); const K = MUSICA.k265;
-  if (tipo === 'l1') { V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, yIni: 46, sep: 118 }, PART_POS); await Duo.entrada({ base: 0, c0: 5, id4: 'b-c1-041', notas: [{ c: 5, i: 0, n: 76 }, { c: 5, i: 1, n: 76 }, { c: 6, i: 0, n: 74 }, { c: 6, i: 1, n: 74 }, { c: 7, i: 0, n: 72 }] }); }
+  if (tipo === 'l1') { V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, yIni: 46, sep: 118 }, PART_DUO); await Duo.entrada({ base: 0, c0: 5, id4: 'b-c1-041', notas: [{ c: 5, i: 0, n: 76 }, { c: 5, i: 1, n: 76 }, { c: 6, i: 0, n: 74 }, { c: 6, i: 1, n: 74 }, { c: 7, i: 0, n: 72 }] }); }
   else { V.palabras(['RE', 'RE', 'DO'], 'todas'); await Duo.entrada({ base: 0, c0: 6, id4: 'b-c1-074', notas: [{ c: 6, i: 0, n: 74 }, { c: 6, i: 1, n: 74 }, { c: 7, i: 0, n: 72 }] }); }
   V.partitura(null); V.palabras(null); C.clase = null; await dormirG(.5);
 }
