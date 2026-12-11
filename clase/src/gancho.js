@@ -75,7 +75,7 @@ window.__clase = {
     });
     // escena del dúo: se ve al niño que toca (izquierda) y a Mozart (derecha); la partitura grande no la tapa ninguna cartela ni personaje
     if (V.est.duo) {
-      ['bach', 'tic'].forEach(q => { const e = V.pj[q], apaga = x => !x || x.getAnimations().some(an => an.transitionProperty === 'opacity' && an.playState === 'running'); /* aún desvaneciéndose de la escena anterior: no cuenta */ if ((vis(e) && !apaga(e)) || (q === 'tic' && vis(V.pj.ticp) && !apaga(V.pj.ticp))) out.push({ quien: q, tipo: 'no-debe-verse-en-el-duo' }); });
+      ['bach', 'tic'].forEach(q => { if (q === 'tic' && V.est.tic && V.est.tic.cuenta) return; /* Tic cuenta a propósito en la última vuelta */ const e = V.pj[q], apaga = x => !x || x.getAnimations().some(an => an.transitionProperty === 'opacity' && an.playState === 'running'); /* aún desvaneciéndose de la escena anterior: no cuenta */ if ((vis(e) && !apaga(e)) || (q === 'tic' && vis(V.pj.ticp) && !apaga(V.pj.ticp))) out.push({ quien: q, tipo: 'no-debe-verse-en-el-duo' }); });
       if (Part.visible && Part.cv && vis(Part.cv)) { const pb = caja(Part.cv), area = (pb.x1 - pb.x0) * (pb.y1 - pb.y0); const choca = (nombre, b) => { const w = Math.min(pb.x1, b.x1) - Math.max(pb.x0, b.x0), h = Math.min(pb.y1, b.y1) - Math.max(pb.y0, b.y0); if (w > 0 && h > 0 && w * h / area > .015) out.push({ quien: nombre, tipo: 'sobre-partitura', pct: Math.round(w * h / area * 100) }); };
         if (V.cartelaE && vis(V.cartelaE)) choca('cartela', caja(V.cartelaE)); if (vis(V.pal)) choca('palabras', caja(V.pal)); const nn = C.clase && V.pj[C.clase.nino]; if (nn && vis(nn)) choca('nino', caja(nn)); }
     }

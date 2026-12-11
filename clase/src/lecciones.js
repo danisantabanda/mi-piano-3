@@ -247,7 +247,7 @@ function escenaDuo(n, conPartitura) {
   const e = V.persona(n, 'de-pie', conPartitura ? 118 : 118, alto, bot, 12); if (!e) V.sp('nino', SP[n].pie, 40, 0, conPartitura ? 190 : 160, { bottom: V.H - V.kbTop() - 2, z: 7 });
 }
 // Estrellita completa, guiada: la tecla que brilla es la que sigue; el niño toca la melodía entera (3 partes) aunque la perfeccione después y Mozart le va acompañando
-async function guiadaCompleta() { const l1 = C.clase.tipo === 'l1', r1 = await rondaCapa(l1 ? 3 : 2, l1 ? 'b-c1-120' : 'b-c1-123'); await bach('b-gen-040'); return [r1, await rondaCapa(3, null)]; } // Daniel: Estrellita una vez más al final, «otra vez, con calma»
+async function guiadaCompleta() { const l1 = C.clase.tipo === 'l1'; try { V.tic('vuela', 585, 470, .28); if (V.est.tic) V.est.tic.cuenta = true; } catch (e) { } /* Bach dice «Tic cuenta»: Tic se ve en pantalla contando */ const r1 = await rondaCapa(l1 ? 3 : 2, l1 ? 'b-c1-120' : 'b-c1-123'); await bach('b-gen-040'); const r2 = await rondaCapa(3, null); try { V.tic(null); } catch (e) { } return [r1, r2]; } // Daniel: Estrellita una vez más al final, «otra vez, con calma»
 // ---------- 2.2 · Estrellita completa en tres capas (guion 8-dic): luz → una luz por frase → de memoria ----------
 const PRIMERAS = [0, 4, 8, 12, 16, 20];
 async function rondaCapa(capa, id, hasta) {
