@@ -100,20 +100,25 @@ V.iniciar = function () {
   const bucle = () => { V.cuadro(); requestAnimationFrame(bucle); }; requestAnimationFrame(bucle);
   V.encajar(); addEventListener('resize', V.encajar);
   V.sello.addEventListener('contextmenu', e => e.preventDefault()); /* la pulsación larga no debe abrir menús ni cancelar el gesto */
-  V.sello.addEventListener('pointerdown', e => { try { V.sello.setPointerCapture(e.pointerId); } catch (x) { } clearTimeout(V.selloT); V.sello.classList.add('cargando'); V.selloT = setTimeout(() => { V.sello.classList.remove('cargando'); Panel.abrir(); }, 3000); });
+  V.sello.addEventListener('pointerdown', e => { try { V.sello.setPointerCapture(e.pointerId); } catch (x) { } clearTimeout(V.selloT); V.sello.classList.add('cargando'); V.selloT = setTimeout(() => { V.sello.classList.remove('cargando'); if (Padres.enClase()) Padres.abrir(); else Panel.abrir(); }, 3000); });
   ['pointerup', 'pointercancel'].forEach(n => V.sello.addEventListener(n, () => { clearTimeout(V.selloT); V.sello.classList.remove('cargando'); }));
   V.btnPausa.addEventListener('pointerdown', () => { if (C.clase && !C.pausa) Pausa.abrir('boton', { tecla: false }); });
 };
 V.encajar = function () {
-  const vw = innerWidth, vh = innerHeight, H = Math.max(720, Math.min(vh > vw ? 1000 : 800, 1280 * vh / vw)); V.H = Math.round(H);
+  const vw = innerWidth, vh = innerHeight, H = Math.max(720, Math.min(vh > vw ? 1100 : 800, 1280 * vh / vw)); V.H = Math.round(H);
   const e = $('#esc'); e.style.height = V.H + 'px'; e.style.transform = 'scale(' + Math.min(vw / 1280, vh / V.H) + ')';
-  e.style.marginTop = '0'; document.documentElement.style.setProperty('--H', V.H + 'px');
+  e.style.marginTop = '0'; document.documentElement.style.setProperty('--H', V.H + 'px'); document.body.classList.toggle('vert', vh > vw);
 };
 V.pantalla = (id, on) => { let p = V.pantallas[id]; if (!p) { p = V.pantallas[id] = el('div', 'pant', V.E); p.id = 'p-' + id; } p.classList.toggle('on', !!on); return p; };
+// en vertical el escenario no llena la pantalla: el mismo fondo, a pantalla completa (cover), se pinta detrás del escenario
+V.fondoMarco = function (nombre) {
+  const m = V.mf || (V.mf = [document.getElementById('mf0'), document.getElementById('mf1')]); if (!m[0]) return; V.mfI = 1 - (V.mfI || 0); const n = m[V.mfI], v = m[1 - V.mfI];
+  n.style.backgroundImage = nombre ? 'url(arte/' + nombre + '.webp)' : 'none'; n.classList.add('on'); v.classList.remove('on');
+};
 V.fondo = function (nombre, ms) {
   if (V.bgN === nombre) return; V.bgN = nombre; const n = V.bg[1 - V.bgI], v = V.bg[V.bgI];
   n.style.backgroundImage = nombre ? 'url(arte/' + nombre + '.webp)' : 'none'; n.style.backgroundPosition = 'center'; n.style.transition = 'none'; n.style.transform = ''; void n.offsetWidth; n.style.transition = '';
-  n.classList.add('on'); v.classList.remove('on'); V.bgI = 1 - V.bgI; V.est.fondo = nombre; if (ms === 0) { n.style.transition = v.style.transition = 'none'; requestAnimationFrame(() => { n.style.transition = v.style.transition = ''; }); }
+  n.classList.add('on'); v.classList.remove('on'); V.bgI = 1 - V.bgI; V.fondoMarco(nombre); V.est.fondo = nombre; if (ms === 0) { n.style.transition = v.style.transition = 'none'; requestAnimationFrame(() => { n.style.transition = v.style.transition = ''; }); }
 };
 // personajes: una capa de sprites por nombre
 V.sp = function (id, sp, x, y, w, op) {
@@ -126,6 +131,8 @@ V.sp = function (id, sp, x, y, w, op) {
 };
 // un personaje con cuadros completos en una pose, apoyado sobre el suelo en x (centro) y a «bottom» px del borde de abajo; null si no tiene hojas (se usa el recorte de siempre)
 V.persona = function (id, pose, x, alto, bottom, z) { if (!Pers.tiene(id)) return null; const P = Pers.crear(id); P.pose(pose); P.el.classList.remove('resp'); return P.colocar({ alto, x, bottom, z: z || 7 }); };
+// la venia: el personaje se inclina hacia adelante y vuelve (la respiración se pausa mientras tanto)
+V.venia = function (id, grados) { const P = Pers.inst[id]; if (!P) return; const e = P.el; P.sinResp = true; e.classList.remove('respv'); e.style.transformOrigin = '50% 100%'; const ant = e.style.transition; e.style.transition = 'opacity .3s, transform .5s ease-in-out'; setTimeout(() => { e.style.transform = 'rotate(' + (grados || -7) + 'deg) translateY(6px)'; }, 450); setTimeout(() => { e.style.transform = ''; }, 1250); setTimeout(() => { P.sinResp = false; e.style.transition = ant; }, 1800); };
 V.ocultar = id => { const d = V.pj[id]; if (d) d.style.opacity = 0; };
 V.limpiarPj = () => { Object.keys(V.pj).forEach(k => { const s = V.pj[k].style; s.transition = 'none'; s.opacity = 0; void V.pj[k].offsetWidth; s.transition = ''; }); /* sin fundido: nadie se queda a medias sobre la escena que sigue */ V.cartelaOculta(); V.palabras(null); V.partitura && V.partitura(null); V.hoja(null); V.chips(null); V.est.bach = null; V.est.tic = null; V.est.cartelaArriba = false; };
 const TAM = { g: 470, m: 430, p: 300 }; // alto de Bach (cuerpo entero): ~430 px junto a la acción
@@ -159,7 +166,7 @@ V.tic = function (estado, x, y, esc) {
   if (hojas) { const P = Pers.crear('tic'); P.pose(estado === 'vuela' ? 'vuela' : estado === 'duerme' ? 'duerme' : 'posado'); d = P.colocar({ alto: h, x: st.x + w / 2, bottom: V.H - (st.y + h), z: Z_TIC }); }
   else d = V.sp('tic', sp, st.x, st.y, w, { z: Z_TIC, resp: false });
   d.dataset.estado = estado;
-  let p = V.pj.ticp; if (!p) { p = V.pj.ticp = el('div', 'sp', V.capaPj); p.style.cssText += ';width:0;height:0;filter:none;transition:opacity .7s'; p.innerHTML = '<div class="rod" style="position:absolute;left:-2px;top:0;width:5px;height:' + R_PEND + 'px;background:linear-gradient(#e8b93c,#a97a14);border-radius:3px;transform-origin:50% 0"><div class="bola" style="position:absolute;left:-11px;bottom:-14px;width:27px;height:27px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a0,#c9971a 60%,#7a5410)"></div></div>'; }
+  let p = V.pj.ticp; if (!p) { p = V.pj.ticp = el('div', 'sp', V.capaPj); p.style.cssText += ';width:0;height:0;filter:none;transition:opacity .3s'; p.classList.add('flota'); p.style.animationDelay = Pers.fase(); p.innerHTML = '<div class="rod" style="position:absolute;left:-2px;top:0;width:5px;height:' + R_PEND + 'px;background:linear-gradient(#e8b93c,#a97a14);border-radius:3px;transform-origin:50% 0"><div class="bola" style="position:absolute;left:-11px;bottom:-14px;width:27px;height:27px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a0,#c9971a 60%,#7a5410)"></div></div>'; }
   p.style.left = (st.x + w * (hojas ? .5 : .43)) + 'px'; p.style.top = (st.y + bajo) + 'px'; p.style.zIndex = Z_PEND; p.style.opacity = estado === 'vuela' ? 0 : 1; V.rod = p.firstChild; V.rod.style.height = R + 'px';
 };
 // el péndulo sigue al pulso (tiempo virtual); sin pulso, cuelga quieto
@@ -197,7 +204,7 @@ V.tira = function (n) { V.tiraE.style.opacity = 0; /* la tira de 7 puntos se ree
 V.aviso = function (txt, peq) { V.avisoE.style.opacity = txt ? 1 : 0; if (txt) { V.avisoE.textContent = txt; V.avisoE.classList.toggle('peq', !!peq); } };
 V.subtitulo = function (txt) { if (!V.subE) V.subE = el('div', 'sub', V.E); V.subE.style.opacity = txt ? 1 : 0; if (txt) V.subE.textContent = txt; };
 V.controles = function (o) { V.ctlD.style.opacity = o && o.pluma ? 1 : 0; V.ctlI.style.opacity = o && o.flecha ? 1 : 0; };
-V.oscuro = si => V.osc.classList.toggle('on', !!si);
+V.oscuro = si => { V.osc.classList.toggle('on', !!si); const m = document.getElementById('mfoscuro'); if (m) m.classList.toggle('on', !!si); };
 // cartela de pergamino con borde dorado (Mozart, Tic y los cantos de Bach)
 V.cartela = function (quien, texto, op) {
   op = op || {}; let c = V.cartelaE; if (!c) { c = V.cartelaE = el('div', 'cartela', V.E); c.style.zIndex = 26; c.innerHTML = '<div class="retrato"></div><div class="quien"></div><div class="tx"></div>'; }
@@ -243,6 +250,7 @@ V.chips = function (lista, on) { let c = V.chipsE; if (!c) { c = V.chipsE = el('
 V.pausaUI = function (si, op) {
   op = op || {}; const p = V.pantalla('pausa', false);
   if (!si) { p.classList.remove('on'); return; }
+  if (op.padres) return; // el modo padres tiene su propia barra (V.padres)
   if (op.sola) { V.oscuro(true); V.vela(true, 590, 300); return; }
   p.innerHTML = '<div class="vel"></div><div class="tit">' + (op.cable ? 'Uy, ya no oigo tu piano' : 'Pausa') + '</div>' + (op.cable ? '<div class="cable">' + SVG.cable.replace('<svg', '<svg width="220"') + '<br>Se desconectó el piano. Revisa el cable.</div>' : '') +
     '<div class="op3" style="' + (op.cable ? 'display:none' : '') + '"><button data-a="seguir">' + SVG.seguir + 'Seguir</button><button data-a="otra">' + SVG.otra + 'Empezar este momento otra vez</button><button data-a="fin">' + SVG.fin + 'Terminar por hoy</button></div>';
@@ -253,3 +261,54 @@ V.vela = function (si, x, y) { let v = V.velaE; if (!v) { v = V.velaE = el('div'
 
 // zoom lento del fondo actual (planos de cine del cuaderno): de 100 % a «a» en «seg» segundos
 V.zoomFondo = function (a, seg) { const n = V.bg[V.bgI]; n.style.transition = 'opacity .6s, transform ' + seg + 's ease-out'; n.style.transform = 'scale(' + a + ')'; };
+
+// ---------- barra de padres (modo padres): franja baja de pergamino con botones grandes; se esconde sola a los 20 s y la clase sigue en pausa ----------
+V.padres = {
+  ico: {
+    seguir: '<svg viewBox="0 0 32 32"><path d="M9 5l17 11L9 27z" fill="currentColor"/></svg>',
+    frase: '<svg viewBox="0 0 32 32"><path d="M5 7l11 9L5 25zM17 7l11 9-11 9z" fill="currentColor"/></svg>',
+    saltar: '<svg viewBox="0 0 32 32"><path d="M4 7l10 9L4 25zM15 7l10 9-10 9z" fill="currentColor"/><rect x="26" y="7" width="3.5" height="18" rx="1" fill="currentColor"/></svg>',
+    anterior: '<svg viewBox="0 0 32 32"><rect x="2.5" y="7" width="3.5" height="18" rx="1" fill="currentColor"/><path d="M28 7L18 16l10 9zM17 7L7 16l10 9z" fill="currentColor"/></svg>',
+    ir: '<svg viewBox="0 0 32 32"><path d="M5 8h22M5 16h22M5 24h22" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>',
+    panel: '<svg viewBox="0 0 32 32"><rect x="5" y="19" width="5" height="8" fill="currentColor"/><rect x="13.5" y="12" width="5" height="15" fill="currentColor"/><rect x="22" y="5" width="5" height="22" fill="currentColor"/></svg>',
+    pausa: '<svg viewBox="0 0 32 32"><rect x="7" y="5" width="6" height="22" rx="1.5" fill="currentColor"/><rect x="19" y="5" width="6" height="22" rx="1.5" fill="currentColor"/></svg>',
+    fin: '<svg viewBox="0 0 32 32"><path d="M6 4v24" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M9 6h17l-4 6 4 6H9z" fill="currentColor"/></svg>',
+  },
+  montar() {
+    if (V.padres.e) return; const I = V.padres.ico, E = V.E;
+    const b = (a, ic, tx, cl) => '<button class="pd-b ' + (cl || '') + '" data-a="' + a + '"><i>' + I[ic] + '</i><span>' + tx + '</span></button>';
+    V.padres.e = el('div', '', E, '<div class="pd-cab"><div class="pd-sel">JSB</div><div class="pd-tit"><span class="pd-ic">' + I.pausa + '</span><b>Pausa de apuntes</b><em>la clase espera: no arranca sola</em></div><div class="pd-mom"></div></div>' +
+      '<div class="pd-fila">' + b('seguir', 'seguir', 'Seguir', 'pd-seguir') + b('frase', 'frase', 'Saltar frase') + b('anterior', 'anterior', 'Momento anterior') + b('saltar', 'saltar', 'Saltar momento') + b('ir', 'ir', 'Ir a…') + b('panel', 'panel', 'Panel') + '<button class="pd-b pd-fin" data-a="terminar"><u></u><i>' + I.fin + '</i><span>Terminar por hoy</span><small>mantén 1,5 s</small></button></div>');
+    V.padres.e.id = 'padres'; V.padres.menu = el('div', '', E); V.padres.menu.id = 'padres-ir'; V.padres.cintaE = el('div', '', E, 'Pausa de padres · mantén el sello 3 s'); V.padres.cintaE.id = 'padres-cinta';
+    const reinicia = () => { clearTimeout(V.padres.t); V.padres.t = setTimeout(() => { if (Padres.activa() && !V.padres.menuAbierto) V.padres.mostrar(false); }, 20000); };
+    V.padres.reinicia = reinicia;
+    const acc = { seguir: () => Padres.seguir(), frase: () => Padres.frase(), anterior: () => Padres.anterior(), saltar: () => Padres.saltar(), panel: () => Padres.panel(), ir: () => V.padres.ir(!V.padres.menuAbierto) };
+    V.padres.e.querySelectorAll('button').forEach(bt => {
+      const a = bt.dataset.a; bt.addEventListener('contextmenu', e => e.preventDefault());
+      if (a === 'terminar') { // botón destructivo: pide mantener 1,5 s (anillo que se llena)
+        let tm = null; const par = () => { clearTimeout(tm); tm = null; bt.classList.remove('cargando'); };
+        bt.addEventListener('pointerdown', e => { e.stopPropagation(); reinicia(); par(); void bt.offsetWidth; bt.classList.add('cargando'); tm = setTimeout(() => { par(); Padres.terminar(); }, 1500); });
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => bt.addEventListener(n, par)); return;
+      }
+      bt.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); reinicia(); if (a !== 'ir') V.padres.ir(false); acc[a](); V.padres.refrescar(); });
+    });
+    [V.padres.e, V.padres.menu].forEach(x => x.addEventListener('pointerdown', e => { e.stopPropagation(); reinicia(); }));
+  },
+  mostrar(si) {
+    V.padres.montar(); const e = V.padres.e; if (!si) { clearTimeout(V.padres.t); V.padres.ir(false); e.classList.remove('on'); if (Padres.activa()) V.padres.cinta(!C.panel); return; }
+    V.padres.cinta(false); V.padres.refrescar(); e.classList.add('on'); V.padres.reinicia();
+  },
+  cinta(si) { V.padres.montar(); V.padres.cintaE.classList.toggle('on', !!si); },
+  refrescar() {
+    if (!V.padres.e || !C.clase) return; const L = LECCIONES[C.clase.tipo], N = L.momentos.length, i = C.clase.idx || 0;
+    V.padres.e.querySelector('.pd-mom').innerHTML = 'Momento <b>' + (i + 1) + '</b> de ' + N + ' · ' + L.momentos[i][0];
+    V.padres.e.querySelector('[data-a=saltar]').disabled = i >= N - 1;
+    if (V.padres.menuAbierto) V.padres.ir(true);
+  },
+  ir(si) {
+    const m = V.padres.menu; V.padres.menuAbierto = !!si; if (!si) { m.classList.remove('on'); return; } const L = LECCIONES[C.clase.tipo], i = C.clase.idx || 0, sal = new Set(((C.clase.reg && C.clase.reg.saltados) || []).map(x => x.idx));
+    m.innerHTML = '<h4>Ir a…</h4><div class="pd-lista">' + L.momentos.map((x, k) => '<button data-k="' + k + '" class="' + (k === i ? 'ahora' : '') + (sal.has(k) ? ' salt' : '') + '"><b>' + (k + 1) + '</b><span>' + x[0] + '</span>' + (sal.has(k) ? '<small>saltado</small>' : '') + '</button>').join('') + '</div>';
+    m.querySelectorAll('button').forEach(bt => bt.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); V.padres.reinicia(); V.padres.ir(false); Padres.ir(+bt.dataset.k); V.padres.refrescar(); }));
+    m.classList.add('on');
+  },
+};

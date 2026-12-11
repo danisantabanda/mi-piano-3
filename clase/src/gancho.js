@@ -12,7 +12,7 @@ function simPoll() {
   const sig = [C.pantalla, a.control ? 1 : 0, a.serial, a.idx, a.modo, (a.esperando || []).length, a.quienListo ? 1 : 0, C.clase ? C.clase.idx : -1].join('|');
   if (sig !== Sim.sig) { Sim.sig = sig; Sim.desde = T.vt; Sim.ok = 0; Sim.d = tipo === 'duda' ? 5 + rnd1() * 4 : 1.3; if (a.guiaMin) Sim.d = Math.max(Sim.d, a.guiaMin); }
   const dt = T.vt - Sim.desde;
-  if (C.pantalla === 'portada') { if (!Sim.pn && dt >= 2.2) { Sim.pn = 1; simTocar(60); } return; } else Sim.pn = 0;
+  if (C.pantalla === 'portada') { if (!Sim.pn && dt >= 2.2 && Esc.libre) { Sim.pn = 1; simTocar(60); } return; } else Sim.pn = 0;
   if (C.pantalla === 'quien') {
     if (!a.quienListo) return; const nota = Sim.quien === 'david' ? 48 : 72;
     if (Sim.qn === 0 && dt >= 1.5) { Sim.qn = 1; Sim.tq = T.vt; simTocar(nota); } else if (Sim.qn === 1 && T.vt - Sim.tq >= 2.8) { Sim.qn = 2; simTocar(nota + 2); } return;
@@ -73,9 +73,9 @@ window.__clase = {
       const pc = tapados / (N * N);
       if (pc > .08) out.push({ quien: q, tipo: 'tapado', pct: Math.round(pc * 100), por: Object.keys(por).map(n => n + ' ' + Math.round(por[n] / (N * N) * 100) + '%').join(', ') });
     });
-    // escena del dúo: solo se ve al niño que toca; la partitura grande no la tapa ninguna cartela ni personaje
+    // escena del dúo: se ve al niño que toca (izquierda) y a Mozart (derecha); la partitura grande no la tapa ninguna cartela ni personaje
     if (V.est.duo) {
-      ['bach', 'mozart', 'tic'].forEach(q => { const e = V.pj[q], apaga = x => !x || x.getAnimations().some(an => an.transitionProperty === 'opacity' && an.playState === 'running'); /* aún desvaneciéndose de la escena anterior: no cuenta */ if ((vis(e) && !apaga(e)) || (q === 'tic' && vis(V.pj.ticp) && !apaga(V.pj.ticp))) out.push({ quien: q, tipo: 'no-debe-verse-en-el-duo' }); });
+      ['bach', 'tic'].forEach(q => { const e = V.pj[q], apaga = x => !x || x.getAnimations().some(an => an.transitionProperty === 'opacity' && an.playState === 'running'); /* aún desvaneciéndose de la escena anterior: no cuenta */ if ((vis(e) && !apaga(e)) || (q === 'tic' && vis(V.pj.ticp) && !apaga(V.pj.ticp))) out.push({ quien: q, tipo: 'no-debe-verse-en-el-duo' }); });
       if (Part.visible && Part.cv && vis(Part.cv)) { const pb = caja(Part.cv), area = (pb.x1 - pb.x0) * (pb.y1 - pb.y0); const choca = (nombre, b) => { const w = Math.min(pb.x1, b.x1) - Math.max(pb.x0, b.x0), h = Math.min(pb.y1, b.y1) - Math.max(pb.y0, b.y0); if (w > 0 && h > 0 && w * h / area > .015) out.push({ quien: nombre, tipo: 'sobre-partitura', pct: Math.round(w * h / area * 100) }); };
         if (V.cartelaE && vis(V.cartelaE)) choca('cartela', caja(V.cartelaE)); if (vis(V.pal)) choca('palabras', caja(V.pal)); const nn = C.clase && V.pj[C.clase.nino]; if (nn && vis(nn)) choca('nino', caja(nn)); }
     }

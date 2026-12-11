@@ -6,18 +6,20 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500;1,700&family=Andika:wght@400;700&family=Cormorant+Garamond:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
-<style>:root{--perg:#f3e6c4;--perg2:#e9d6a6;--tinta:#3b2412;--oro:#c9971a;--oro2:#e8b93c;--sello:#9b1c1c;--azul:#1d3a8a}
+<link rel="preload" as="image" href="arte/portada-fondo.webp"><style>:root{--perg:#f3e6c4;--perg2:#e9d6a6;--tinta:#3b2412;--oro:#c9971a;--oro2:#e8b93c;--sello:#9b1c1c;--azul:#1d3a8a}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
 html,body{width:100%;height:100%;overflow:hidden;background:#1a1008;font-family:Alegreya,Georgia,serif;color:var(--tinta);touch-action:none}
 #marco{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#3a2412,#150c05)}
+#esc::before{content:"";position:absolute;inset:0;background:url(arte/portada-fondo.webp) center/cover;animation:fundeIn .4s ease-out}
+@keyframes fundeIn{from{opacity:0}to{opacity:1}}
 #esc{position:relative;width:1280px;height:800px;flex:none;transform-origin:center center;overflow:hidden;background:#2a1b0c;box-shadow:0 0 40px rgba(0,0,0,.6)}
 .cap{position:absolute;inset:0}
-.bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .8s ease}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .45s ease}
 .bg.on{opacity:1}
-.sp{position:absolute;background-repeat:no-repeat;background-size:100% 100%;transition:opacity .7s ease,transform .7s ease,left .8s ease;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(40,20,0,.35))}
-.resp{animation:resp 4.2s ease-in-out infinite;transform-origin:50% 100%}
+.sp{position:absolute;background-repeat:no-repeat;background-size:100% 100%;transition:opacity .3s ease,transform .7s ease,left .8s ease;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(40,20,0,.35))}
+.resp{animation:resp 3.6s ease-in-out infinite alternate;transform-origin:50% 100%;will-change:transform}
 .habla{animation:habla .55s ease-in-out infinite;transform-origin:50% 100%}
-@keyframes resp{0%,100%{transform:scale(1)}50%{transform:scale(1.018)}}
+@keyframes resp{from{transform:scale(1,1)}to{transform:scale(.996,1.012)}}
 @keyframes habla{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-3px) rotate(-.6deg)}70%{transform:translateY(1px) rotate(.6deg)}}
 .oculto{opacity:0!important}
 #palabras{position:absolute;left:50%;top:70px;transform:translateX(-50%);z-index:12;display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 26px;font:700 56px/1.3 Andika,sans-serif;color:var(--azul);background:linear-gradient(#f9eecf,#eddcab);border:4px solid var(--oro);border-radius:18px;box-shadow:0 6px 16px rgba(40,20,0,.4),inset 0 0 14px rgba(150,100,30,.25);white-space:nowrap;transition:opacity .45s;pointer-events:none}
@@ -69,7 +71,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1a1008;font-family:
 .bl.mal,.ng.mal{background:linear-gradient(#e3dcec,#b8aac8)}
 @keyframes piz{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
 .kdedo{position:absolute;bottom:12px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:#1d3a8a;border:3px solid #fff;text-align:center;font:700 19px/24px Andika,sans-serif;z-index:3;color:#fff}
-.pant{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .8s ease}
+.pant{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .35s ease}
 .pant.on{opacity:1;pointer-events:auto}
 #p-logo{background:radial-gradient(ellipse at center,#f6ebcc,#e2c88e 70%,#c9a460);display:flex;align-items:center;justify-content:center;z-index:50}
 #p-logo .perg{position:absolute;inset:34px;border:3px double #a07c2a;border-radius:6px;box-shadow:inset 0 0 60px rgba(120,80,20,.35)}
@@ -98,7 +100,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1a1008;font-family:
 .retr .sellado{position:absolute;right:-6px;top:196px;width:96px;height:96px;font-size:36px;line-height:86px;opacity:.95;transform:rotate(-8deg);display:none}
 .retr.sell .sellado{display:block;opacity:.95;transform:rotate(-8deg)}
 .retr.venia{transform:scale(1.07)}
-.retr.atras{opacity:.6;transform:scale(.95)}
+.retr.atras{transform:scale(.95);filter:brightness(.62) saturate(.7)}
 #p-cuaderno{z-index:7;background:#2a1b0c}
 .pagina{position:absolute;left:50%;top:45%;width:760px;height:500px;transform:translate(-50%,-50%);background:radial-gradient(ellipse at 50% 40%,#f8eccb,#eadba7);border-radius:6px 14px 14px 6px;box-shadow:0 14px 40px rgba(0,0,0,.6),inset 0 0 50px rgba(150,100,30,.28),inset 14px 0 18px -10px rgba(90,50,10,.5);padding:36px 52px 24px 64px;font-family:"Cormorant Garamond",Alegreya,serif;color:#2c1a0c}
 .pagina h2{font:700 italic 60px/1 "Cormorant Garamond",serif;color:#3b2412;margin-bottom:12px}
@@ -141,9 +143,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1a1008;font-family:
 .musica-cv{position:absolute;left:40px;right:40px;top:104px;height:340px;z-index:10;border-radius:14px;background:rgba(250,240,208,.93);border:3px solid var(--oro);box-shadow:0 8px 22px rgba(0,0,0,.4);transition:opacity .6s}
 .hoja{position:absolute;left:50%;top:96px;transform:translateX(-50%);width:760px;height:380px;z-index:10;border-radius:10px;background:radial-gradient(ellipse at 50% 40%,#f8eccb,#eadba7);border:3px solid var(--oro);box-shadow:0 8px 22px rgba(0,0,0,.45);transition:opacity .6s}
 .chips{position:absolute;left:50%;top:160px;transform:translateX(-50%);display:flex;gap:16px;z-index:12}
-.chip{width:104px;height:104px;border-radius:18px;background:rgba(243,230,196,.92);border:3px solid var(--oro);display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 30px Andika,sans-serif;color:var(--tinta);transition:all .5s;opacity:.55}
+.chip{width:104px;height:104px;border-radius:18px;background:#e2d2a6;border:3px solid var(--oro);display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 30px Andika,sans-serif;color:#7a6a46;transition:all .5s;opacity:1}
 .chip svg{width:64px;height:64px}
-.chip.on{opacity:1;transform:scale(1.1);box-shadow:0 0 24px 6px rgba(232,185,60,.85);background:#fff6dc}
+.chip.on{color:var(--tinta);transform:scale(1.1);box-shadow:0 0 24px 6px rgba(232,185,60,.85);background:#fff6dc}
 .negras{position:absolute;left:50%;top:370px;transform:translateX(-50%);display:flex;gap:30px;z-index:12}
 .fade{transition:opacity .7s}
 #depurar{position:absolute;right:6px;bottom:2px;font:10px monospace;color:#fff;opacity:.0;z-index:99}
@@ -188,61 +190,211 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1a1008;font-family:
 .btn-opc:disabled:not(.puesto){opacity:.45}
 .btn-opc.off{opacity:.6;font-size:20px;cursor:default;border-style:dashed;box-shadow:none}
 .pagina .selloesp.ok{background:radial-gradient(circle,#c83a3a,#8a1414);border:3px solid #6a0f0f;color:transparent}
+/* ---- modo padres: barra baja de pergamino, botones grandes ---- */
+#sello.cargando{box-shadow:0 3px 8px rgba(0,0,0,.45)}
+@property --pd-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+#sello::after{content:"";position:absolute;inset:-9px;border-radius:50%;background:conic-gradient(var(--oro2) var(--pd-a),rgba(232,185,60,.0) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));opacity:0;pointer-events:none}
+#sello.cargando::after{opacity:1;animation:pdAnillo 3s linear forwards}
+@keyframes pdAnillo{to{--pd-a:360deg}}
+#padres{position:absolute;left:0;right:0;bottom:0;z-index:95;padding:8px 18px 14px;background:linear-gradient(#f6ebcb,#e9d6a6);border-top:5px solid var(--oro);box-shadow:0 -10px 26px rgba(30,14,0,.55);transform:translateY(110%);transition:transform .35s ease;pointer-events:none;font-family:Alegreya,serif;color:var(--tinta)}
+#padres.on{transform:none;pointer-events:auto}
+#padres .pd-cab{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+#padres .pd-sel{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c23030,#8a1414 70%);border:2px solid #6a0f0f;color:#f6d9b0;font:700 italic 14px/34px "Cormorant Garamond",serif;text-align:center;flex:none}
+#padres .pd-tit{display:flex;align-items:baseline;gap:10px}
+#padres .pd-tit b{font:700 italic 28px "Cormorant Garamond",serif;color:var(--sello)}
+#padres .pd-tit em{font:italic 500 17px Alegreya,serif;color:#6b5434}
+#padres .pd-ic{width:22px;height:22px;color:var(--azul);align-self:center}
+#padres .pd-ic svg{width:100%;height:100%}
+#padres .pd-mom{margin-left:auto;font:600 20px Alegreya,serif;max-width:520px;text-align:right}
+#padres .pd-mom b{color:var(--azul)}
+#padres .pd-fila{display:flex;gap:10px}
+#padres .pd-b{position:relative;flex:1 1 0;height:72px;border-radius:16px;border:3px solid var(--oro);background:linear-gradient(#fffbea,#f2e3b6);color:var(--tinta);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:700 17px/1.05 Andika,sans-serif;cursor:pointer;box-shadow:0 4px 0 #b88a1a,0 6px 10px rgba(60,30,0,.3);overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#padres .pd-b i{width:26px;height:26px;color:var(--azul)}
+#padres .pd-b i svg{width:100%;height:100%}
+#padres .pd-b:active{transform:translateY(3px);box-shadow:0 1px 0 #b88a1a}
+#padres .pd-b:disabled{opacity:.4;pointer-events:none}
+#padres .pd-seguir{flex:1.5 1 0;background:linear-gradient(#5f9a69,#3f7a4c);border-color:#2e5e3a;color:#fff;box-shadow:0 4px 0 #2a5535,0 6px 10px rgba(0,0,0,.3);font-size:22px}
+#padres .pd-seguir i{color:#fff;width:32px;height:32px}
+#padres .pd-fin{flex:1.15 1 0;border-color:#6a0f0f;color:var(--sello);box-shadow:0 4px 0 #6a0f0f,0 6px 10px rgba(60,0,0,.3)}
+#padres .pd-fin i{color:var(--sello)}
+#padres .pd-fin small{font:italic 500 13px Alegreya,serif;color:#7a4a3a}
+#padres .pd-fin u{position:absolute;left:0;bottom:0;height:7px;width:0;background:var(--sello);text-decoration:none}
+#padres .pd-fin.cargando u{animation:pdFin 1.5s linear forwards}
+@keyframes pdFin{to{width:100%}}
+#padres-ir{position:absolute;left:50%;bottom:140px;transform:translateX(-50%);z-index:96;width:760px;padding:14px 18px 18px;border-radius:20px;background:linear-gradient(#faf0d0,#ecdcac);border:4px solid var(--oro);box-shadow:0 14px 34px rgba(30,14,0,.6);display:none;color:var(--tinta)}
+#padres-ir.on{display:block}
+#padres-ir h4{margin:0 0 8px;font:700 italic 28px "Cormorant Garamond",serif;color:var(--sello)}
+#padres-ir .pd-lista{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#padres-ir button{display:flex;align-items:center;gap:12px;min-height:54px;padding:6px 14px;text-align:left;border-radius:14px;border:3px solid var(--oro);background:#fffbea;font:700 19px/1.1 Alegreya,serif;color:var(--tinta);cursor:pointer;touch-action:manipulation}
+#padres-ir button b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--azul);color:#fff;font:700 18px/32px Andika,sans-serif;text-align:center}
+#padres-ir button.ahora{background:#f1dc9a;border-color:var(--sello)}
+#padres-ir button small{margin-left:auto;font:italic 500 14px Alegreya,serif;color:#7a4a3a}
+#padres-cinta{position:absolute;left:50%;top:84px;transform:translateX(-50%);z-index:95;padding:6px 20px;border-radius:20px;background:rgba(42,26,12,.82);border:2px solid var(--oro);color:#fff6dc;font:700 17px Andika,sans-serif;opacity:0;pointer-events:none;transition:opacity .4s}
+#padres-cinta.on{opacity:1}
 
-/* ===== Panel de papá (panel.js) y hojas de la guía en la clase (lecciones.js · mGuia) ===== */
-#p-panel{background:radial-gradient(ellipse at 50% 0%,#fbf1d4,#f1e2b6 70%);padding:0;overflow-y:auto;overflow-x:hidden}
-#p-panel .pn{padding:26px 48px 56px;max-width:1280px;margin:0 auto}
-#p-panel .cab{display:flex;align-items:center;gap:20px;padding-bottom:14px;margin-bottom:16px;border-bottom:3px double var(--oro)}
-#p-panel .sellojsb{width:62px;height:62px;flex:none;border-radius:50%;background:radial-gradient(circle at 36% 32%,#b02a2a,#8a1414 62%,#5e0c0c);color:#f3d9a0;display:flex;align-items:center;justify-content:center;font:700 italic 22px "Cormorant Garamond",serif;box-shadow:0 3px 7px rgba(0,0,0,.4),inset 0 0 0 2px rgba(243,217,160,.55)}
+/* ---- respiración: solo el pecho (origen en los pies); Bach 0 s, Mozart 1,1 s, niños 2,3 s; se pausa al hablar y al aplaudir ---- */
+.pers.respv{animation:resp 3.6s ease-in-out infinite alternate;transform-origin:50% 100%;will-change:transform}
+.pers.respv.quieta{animation-play-state:paused}
+.pers.flota{animation:flota 2.4s ease-in-out infinite alternate;will-change:transform}
+@keyframes flota{from{transform:translateY(-4px)}to{transform:translateY(4px)}}
+.sombra{position:absolute;height:16px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(30,16,4,.55),rgba(30,16,4,0) 70%);pointer-events:none}
+/* ---- toque de sonido: píldora sobre el teclado, nunca sobre las teclas ---- */
+#toque-sonido{bottom:178px!important;font-size:19px!important;padding:8px 22px!important;background:#3b2a16!important;border-radius:999px!important;z-index:52!important}
+/* ---- vertical: el fondo a pantalla completa detrás del escenario ---- */
+#marco .mf{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity .4s ease;display:none}
+#marco .mf.on{opacity:1}
+#mfoscuro{position:absolute;inset:0;background:#08041a;opacity:0;transition:opacity 1.5s;display:none;pointer-events:none}
+#mfoscuro.on{opacity:.82}
+body.vert #marco .mf,body.vert #mfoscuro{display:block}
+body.vert #esc{background:transparent;box-shadow:none}
+body.vert #esc::before{display:none}
+body.vert .bg{display:none}
+body.vert #marco{background:#150c05}
+/* ---- ya hizo: tarjeta del cuaderno al 46 % a la derecha ---- */
+.pagina.der{left:auto;right:34px;top:40%;width:589px;height:410px;transform:translateY(-50%);padding:28px 36px 22px 48px}
+.pagina.der h2{font-size:50px}
+.pagina.der .lin{font-size:31px}
+.pagina.der .selloesp{left:48px}
+.sello-hoy{position:absolute;right:26px;bottom:18px;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c83a3a,#8a1414 72%);border:5px solid #6a0f0f;color:#f6d9b0;font:700 italic 40px/94px "Cormorant Garamond",serif;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,.45),inset 0 0 12px rgba(0,0,0,.4);transform:rotate(-8deg);z-index:3}
+.sello-hoy::before{content:"";position:absolute;inset:7px;border-radius:50%;border:2px dashed rgba(246,217,176,.6)}
+/* ---- premio final ---- */
+#premio{position:absolute;left:0;top:0;width:0;height:0;z-index:30;pointer-events:none}
+#premio .tarj{position:absolute;left:657px;top:76px;width:589px;height:560px;background:radial-gradient(ellipse at 50% 40%,#f8eccb,#eadba7);border-radius:6px 14px 14px 6px;box-shadow:0 14px 40px rgba(0,0,0,.6),inset 0 0 50px rgba(150,100,30,.28),inset 14px 0 18px -10px rgba(90,50,10,.5);padding:26px 40px 20px 52px;font-family:"Cormorant Garamond",Alegreya,serif;color:#2c1a0c;transform:translateY(-40px);opacity:0;transition:transform .6s cubic-bezier(.2,.9,.3,1),opacity .6s}
+#premio .tarj.ver{transform:none;opacity:1}
+#premio .tarj h2{font:700 italic 50px/1 "Cormorant Garamond",serif;color:#3b2412}
+#premio .tarj .lin{font:600 29px/1.2 "Cormorant Garamond",serif;margin:6px 0}
+#premio .estr{display:flex;gap:10px;margin:8px 0 4px;height:46px}
+#premio .estr svg{width:44px;height:44px;opacity:0;transform:scale(.4)}
+#premio .estr svg.on{opacity:1;transform:none;transition:transform .4s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+#premio .estr svg.vacia{filter:grayscale(1) brightness(1.25)}
+#premio .mini{position:absolute;left:52px;right:40px;bottom:26px;height:196px;border-radius:6px;background:#fbf3da;border:2px solid rgba(122,74,14,.35);box-shadow:0 5px 12px rgba(60,30,0,.3);transform:rotate(-1.2deg) translateY(20px);opacity:0;transition:transform .6s ease-out,opacity .5s;padding:12px 20px;overflow:hidden}
+#premio .mini.ver{opacity:1;transform:rotate(-1.2deg)}
+#premio .mini .nom{font:700 italic 38px/1 "Cormorant Garamond",serif;color:#1d3a8a;clip-path:inset(0 100% 0 0)}
+#premio .mini .nom.esc{clip-path:inset(-4px -4px -4px 0);transition:clip-path 1.4s linear}
+#premio .mini .fecha{font:italic 600 24px/1.3 "Cormorant Garamond",serif;color:#5a3a14;margin-top:4px;clip-path:inset(0 100% 0 0)}
+#premio .mini .fecha.esc{clip-path:inset(-4px -4px -4px 0);transition:clip-path 1.2s linear}
+#premio .mini .pluma{position:absolute;left:20px;top:10px;width:44px;height:44px;opacity:0;transform:translateX(0) rotate(-8deg);will-change:transform}
+#premio .cinta{position:absolute;right:30px;bottom:-4px;width:150px;height:130px;opacity:0}
+#premio .cinta.ver{opacity:1}
+#premio .cinta path{fill:none;stroke:#c9971a;stroke-width:9;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420}
+#premio .cinta.ver path{stroke-dashoffset:0;transition:stroke-dashoffset .6s ease-out}
+#premio .lacre{position:absolute;width:118px;height:118px;margin:-59px 0 0 -59px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c83a3a,#8a1414 72%);border:5px solid #6a0f0f;color:#f6d9b0;font:700 italic 44px/108px "Cormorant Garamond",serif;text-align:center;box-shadow:0 5px 14px rgba(0,0,0,.5),inset 0 0 14px rgba(0,0,0,.4);opacity:0;transform:translateY(-300px) scale(1.6) rotate(-14deg);will-change:transform;z-index:5}
+#premio .lacre::before{content:"";position:absolute;inset:7px;border-radius:50%;border:2px dashed rgba(246,217,176,.6)}
+#premio .lacre.cae{opacity:1;transform:rotate(-8deg);transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .1s}
+#premio .onda{position:absolute;width:118px;height:118px;margin:-59px 0 0 -59px;border-radius:50%;border:5px solid #9b1c1c;opacity:0;pointer-events:none;will-change:transform,opacity}
+#premio .onda.va{animation:onda .4s ease-out forwards}
+@keyframes onda{from{transform:scale(1);opacity:.9}to{transform:scale(1.4);opacity:0}}
+#premio .est7{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;opacity:0;will-change:transform,opacity}
+#premio .est7.va{animation:est7 1.4s ease-out forwards}
+@keyframes est7{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(90deg) scale(1)}}
+#premio .pj{position:absolute;pointer-events:none}
+#premio .pj .im{position:absolute;left:0;top:0;width:100%;height:100%;background-size:100% 100%}
+#premio .pj.entra{animation:entraPj .5s ease-out both}
+@keyframes entraPj{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+#premio .pj.aplaude{animation:aplPj .44s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes aplPj{from{transform:scale(1,1)}to{transform:scale(1.025,.985) translateY(2px)}}
+#premio .pj.tic.aplaude{animation:aplTic .44s ease-in-out infinite alternate}
+@keyframes aplTic{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+#premio .pj.venia{transition:transform .55s ease-in-out;transform-origin:50% 100%}
+#premio .pj.venia.baja{transform:rotate(-9deg) translateY(10px)}
+#premio .sombrap{position:absolute;height:18px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(30,16,4,.6),rgba(30,16,4,0) 70%);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.resp,.pers.respv,.pers.flota,#premio .pj.aplaude,#premio .pj.tic.aplaude,.logo .m{animation:none!important}#premio .est7.va{animation-duration:.01s!important}#premio .onda.va{animation:none!important}}
+#premio .tarj .lin{clip-path:inset(0 100% 0 0)}
+#premio .tarj .lin.esc{clip-path:inset(-4px -4px -4px 0);transition:clip-path var(--dur,2s) linear}
+#premio .tarj .dib{height:76px;margin:4px 0}
+#premio .tarj .selloesp{display:none}
+.pagina.der .selloesp{display:none}
+
+/* ===== Panel de papá (panel.js): dos páginas con pestañas, sin scroll ===== */
+#p-panel{background:radial-gradient(ellipse at 50% 0%,#fbf1d4,#f1e2b6 70%);padding:0;overflow:hidden}
+#p-panel .pn{height:100%;max-width:1400px;margin:0 auto;padding:22px 28px 22px;display:flex;flex-direction:column;gap:14px;position:relative}
+#p-panel .cab{display:flex;align-items:center;gap:14px;height:64px;flex:none;padding-bottom:10px;border-bottom:3px double var(--oro)}
+#p-panel .sellojsb{width:56px;height:56px;flex:none;border-radius:50%;background:radial-gradient(circle at 36% 32%,#b02a2a,#8a1414 62%,#5e0c0c);color:#f3d9a0;display:flex;align-items:center;justify-content:center;font:700 italic 20px "Cormorant Garamond",serif;box-shadow:0 3px 7px rgba(0,0,0,.4),inset 0 0 0 2px rgba(243,217,160,.55)}
 #p-panel .tit{margin-right:auto}
-#p-panel h1{font:700 italic 46px/1 "Cormorant Garamond",serif;color:var(--azul);margin:0}
-#p-panel .psub{font:600 italic 20px "Cormorant Garamond",serif;color:#7a4a0e;margin-top:3px}
-#p-panel .bt,#p-panel button{font:700 18px Andika,sans-serif;margin:0;padding:10px 20px;border-radius:14px;border:2px solid var(--oro);background:#fff6dc;color:var(--tinta);cursor:pointer;text-decoration:none;display:inline-block;transition:background .2s,transform .1s}
+#p-panel h1{font:700 italic 40px/1 "Cormorant Garamond",serif;color:var(--azul);margin:0}
+#p-panel .psub{font:400 14px Andika,sans-serif;color:#7a4a0e}
+#p-panel .bt,#p-panel button{font:700 16px Andika,sans-serif;margin:0;padding:9px 18px;border-radius:14px;border:2px solid var(--oro);background:#fff6dc;color:var(--tinta);cursor:pointer;text-decoration:none;display:inline-block;transition:background .2s,transform .1s}
 #p-panel .bt:active,#p-panel button:active{transform:scale(.97)}
 #p-panel #pn-volver{background:var(--azul);color:#fff;border-color:var(--azul)}
-#p-panel button.pel{background:#f3d3cb;border-color:#8a1414;color:#6a0e0e}
-#p-panel button.peq{font-size:16px;padding:8px 16px;margin-top:6px}
-#p-panel .res{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}
-#p-panel .tar{background:rgba(255,252,240,.8);border:2px solid var(--oro);border-radius:18px;padding:12px 18px;display:flex;flex-direction:column;gap:2px}
-#p-panel .tar i{font:600 italic 17px "Cormorant Garamond",serif;color:#7a4a0e}
-#p-panel .tar b{font:700 22px Andika,sans-serif;color:var(--tinta)}
-#p-panel .tar span{font:400 15px Andika,sans-serif;color:#8a7a5a}
-#p-panel .tar .pt{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:1px}
+#p-panel .pest{display:flex;gap:6px;background:rgba(201,151,26,.18);border-radius:16px;padding:4px;margin-right:auto}
+#p-panel .pest button{border:0;background:transparent;padding:8px 20px;font-size:17px;color:#5a4a2c}
+#p-panel .pest button.on{background:var(--azul);color:#fff;box-shadow:0 2px 5px rgba(0,0,0,.25)}
+#p-panel .pchips{display:flex;gap:12px;flex:none;flex-wrap:nowrap;overflow:hidden}
+#p-panel .pchip{font:400 15px/1 Andika,sans-serif;color:var(--tinta);background:rgba(255,252,240,.85);border:2px solid var(--oro);border-radius:999px;padding:7px 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#p-panel .pchip i{font:700 italic 17px "Cormorant Garamond",serif;color:#7a4a0e;margin-right:4px}
+#p-panel .pt{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:0}
 #p-panel .pt.ok{background:#4f8a5b}#p-panel .pt.no{background:#b0a080}
-#p-panel .ninos{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
-#p-panel .nino{background:rgba(255,252,240,.82);border:2px solid var(--oro);border-radius:22px;padding:18px 22px 16px;box-shadow:0 4px 14px rgba(90,60,10,.14)}
-#p-panel .nino header{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+#p-panel .c1,#p-panel .c2{display:contents}
+#p-panel .ninos{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#p-panel .nino{min-height:0;min-width:0;background:rgba(255,252,240,.85);border:2px solid var(--oro);border-radius:22px;padding:12px 20px 12px;box-shadow:0 4px 14px rgba(90,60,10,.14);display:flex;flex-direction:column;overflow:hidden}
+#p-panel .nino header{display:flex;align-items:center;gap:12px;height:56px;flex:none}
 #p-panel .av{width:52px;height:52px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font:700 italic 30px "Cormorant Garamond",serif;color:#fff;box-shadow:inset 0 0 0 3px rgba(255,255,255,.45)}
 #p-panel .av-sarah{background:#8a1414}#p-panel .av-david{background:#1d3a8a}
-#p-panel .nino .tt{margin-right:auto}
-#p-panel .nino h2{font:700 italic 36px/1 "Cormorant Garamond",serif;color:var(--tinta)}
-#p-panel .lec{font:400 17px Andika,sans-serif;color:#6a5a3a;margin-top:2px}
+#p-panel .nino .tt{margin-right:auto;min-width:0}
+#p-panel .nino h2{font:700 italic 32px/1 "Cormorant Garamond",serif;color:var(--tinta);margin:0}
+#p-panel .lec{font:400 14px Andika,sans-serif;color:#5a4a2c;margin-top:2px}
 #p-panel .lec b{color:var(--azul)}
-#p-panel .anillo{width:70px;height:70px;flex:none}
-#p-panel .anw{display:flex;flex-direction:column;align-items:center}
-#p-panel .un{font:italic 600 14px "Cormorant Garamond",serif;color:#7a4a0e;margin-top:-2px}
-#p-panel .nino h4{font:700 italic 21px "Cormorant Garamond",serif;color:#7a4a0e;margin:14px 0 4px;padding-bottom:2px;border-bottom:1px solid #e6dcbf}
-#p-panel .gr{width:100%;height:auto;display:block}
-#p-panel .gr .oir:hover circle{fill:#2b52c0}
-#p-panel details.det{margin-top:12px;font:400 15px Andika,sans-serif;border-top:1px solid #e6dcbf;padding-top:8px}
-#p-panel details.det summary{cursor:pointer;color:#7a4a0e;font-weight:700;outline:none}
-#p-panel details.det .fila{font-size:15px;line-height:1.4;margin:5px 0;color:#4a3a22}
-#p-panel h3.sec{font:700 italic 32px "Cormorant Garamond",serif;color:var(--azul);margin:30px 0 10px;padding-bottom:4px;border-bottom:3px double var(--oro)}
-#p-panel .aj{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
-#p-panel .aj #sel-piano{background:rgba(255,252,240,.82);border:2px solid var(--oro);border-radius:18px;padding:14px 18px}
-#p-panel .aj #sel-piano h3{font:700 italic 24px "Cormorant Garamond",serif;color:#7a4a0e;margin:0 0 6px}
-#p-panel .aj #sel-piano .fila{font-size:15px;line-height:1.35;margin:4px 0}
+#p-panel .anw{display:flex;align-items:center;gap:6px;flex:none}
+#p-panel .anillo{width:56px;height:56px;flex:none}
+#p-panel .un{font:italic 700 15px "Cormorant Garamond",serif;color:#7a4a0e;white-space:nowrap;line-height:1}
+#p-panel .cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;height:72px;flex:none;margin-top:6px;align-items:center;border-top:1px solid #e6dcbf;border-bottom:1px solid #e6dcbf}
+#p-panel .cifras div{display:flex;flex-direction:column;align-items:center;line-height:1.1}
+#p-panel .cifras b{font:700 34px/1 Andika,sans-serif;color:var(--azul)}
+#p-panel .cifras b.oro{color:#a87810}#p-panel .cifras b.apag{color:#8a7a5a}
+#p-panel .cifras span{font:400 14px Andika,sans-serif;color:#5a4a2c;margin-top:2px;text-align:center}
+#p-panel .cifras em{font:700 14px Andika,sans-serif;font-style:normal}
+#p-panel .cifras em.sube{color:#2f6a3c}#p-panel .cifras em.baja{color:#8a1414}
+#p-panel .nino h4{font:700 italic 20px "Cormorant Garamond",serif;color:#7a4a0e;margin:8px 0 2px;flex:none}
+#p-panel .gr{width:100%;height:auto;display:block;flex:none;max-height:100%}
+#p-panel .vacio{font:400 15px Andika,sans-serif;color:#5a4a2c;padding:8px 0}
+#p-panel .flojos{flex:none}
+#p-panel .ej{display:grid;grid-template-columns:minmax(0,1fr) 120px 44px 74px;align-items:center;gap:10px;height:28px;font:400 14px Andika,sans-serif;color:var(--tinta)}
+#p-panel .ej .et{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#p-panel .ej .barra{height:8px;border-radius:4px;background:#efe5c6;overflow:hidden}
+#p-panel .ej .barra i{display:block;height:100%;border-radius:4px;background:#4f8a5b}
+#p-panel .ej.mal .barra i{background:#b04a40}
+#p-panel .ej b{font-weight:700;text-align:right}
+#p-panel .ej.mal b{color:#8a1414}
+#p-panel .ej button.oir{font-size:14px;padding:2px 8px;border-radius:999px;background:var(--azul);color:#fff;border-color:var(--azul);margin:0}
+#p-panel .ayu{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px;font:400 14px Andika,sans-serif;color:#5a4a2c}
+#p-panel .ayu button.ver{font-size:14px;padding:5px 14px;background:transparent;color:var(--azul);border-color:var(--azul)}
+/* panel lateral de detalle (no estira la página) */
+#p-panel .vel{position:absolute;inset:0;background:rgba(59,36,18,.35);z-index:3}
+#p-panel .lat{position:absolute;top:0;right:0;bottom:0;width:min(440px,92%);z-index:4;background:#fbf1d4;border-left:3px double var(--oro);box-shadow:-8px 0 24px rgba(0,0,0,.3);padding:20px 22px;overflow:auto}
+#p-panel .lat-h{display:flex;justify-content:space-between;align-items:center}
+#p-panel .lat h2{font:700 italic 34px "Cormorant Garamond",serif;color:var(--tinta);margin:0}
+#p-panel .lat h4{font:700 italic 20px "Cormorant Garamond",serif;color:#7a4a0e;margin:14px 0 4px}
+#p-panel .lat .fila{font-size:15px;line-height:1.4;margin:6px 0;color:#4a3a22}
+/* página Ajustes */
+#p-panel .aj{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#p-panel .aj>div{min-height:0;min-width:0;display:flex;flex-direction:column;gap:12px;overflow:auto}
+#p-panel #sel-piano,#p-panel .herr{background:rgba(255,252,240,.85);border:2px solid var(--oro);border-radius:20px;padding:14px 20px}
+#p-panel h3{font:700 italic 26px "Cormorant Garamond",serif;color:var(--azul);margin:0 0 8px}
+#p-panel .fila{font:400 15px/1.4 Andika,sans-serif;margin:4px 0;color:#4a3a22}
 #p-panel #sel-piano .opc{display:flex;flex-direction:column;gap:10px;margin:4px 0 8px}
-#p-panel #sel-piano .opc button{min-width:0;flex:none;padding:10px 16px;border-radius:14px}
-#p-panel #sel-piano .opc button b{font:700 19px Andika,sans-serif}
-#p-panel #sel-piano .opc button span{font:400 14.5px/1.3 Andika,sans-serif;color:#5a4a2c}
-#p-panel .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
-#p-panel .grid button{width:100%;padding:12px 10px;font-size:16px}
-#p-panel .grid button.pel{grid-column:1/-1}
-#p-panel .grid .med{grid-column:1/-1;font:400 17px Andika,sans-serif;background:#fff6dc;border-radius:12px;padding:10px 14px;border:2px dashed var(--oro)}
-#p-panel .cred{background:rgba(255,252,240,.7);border:2px solid #e0cf9c;border-radius:16px;padding:12px 20px;font:400 15.5px/1.4 Andika,sans-serif;color:#4a3a22}
-#p-panel .cred p{margin:5px 0}
+#p-panel #sel-piano .opc button{text-align:left;padding:10px 16px;border-radius:16px;background:#fff6dc;display:block;width:100%}
+#p-panel #sel-piano .opc button.sel{background:#e4ecfb;border-color:var(--azul);box-shadow:0 0 0 2px var(--azul) inset}
+#p-panel #sel-piano .opc button b{display:block;font:700 17px Andika,sans-serif}
+#p-panel #sel-piano .opc button span{display:block;font:400 14px/1.35 Andika,sans-serif;color:#4a3a22;margin-top:2px}
+#p-panel button.peq{font-size:15px;padding:8px 16px;margin-top:6px;background:var(--azul);color:#fff;border-color:var(--azul)}
+#p-panel .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#p-panel .grid button{width:100%;height:48px;padding:0 10px;font-size:15px}
+#p-panel .grid .med{grid-column:1/-1;font:400 16px Andika,sans-serif;background:#fff6dc;border-radius:12px;padding:10px 14px;border:2px dashed var(--oro)}
+#p-panel .zona{display:flex;flex-direction:column;gap:10px}
+#p-panel button.pel{background:#8a1414;border-color:#6a0e0e;color:#fff;height:48px;width:100%}
+#p-panel details.cred{background:rgba(255,252,240,.7);border:2px solid #e0cf9c;border-radius:16px;padding:10px 16px;font:400 14px/1.4 Andika,sans-serif;color:#4a3a22}
+#p-panel details.cred summary{cursor:pointer;font:700 italic 20px "Cormorant Garamond",serif;color:#7a4a0e;outline:none}
+#p-panel details.cred p{margin:5px 0}
 #p-panel .sinfirmar{font:italic 14px Alegreya,serif;padding:0 8px;margin-left:6px}
+/* vertical: las dos tarjetas se apilan; ajustes también */
+@media (max-aspect-ratio:1/1){
+  #p-panel .c1,#p-panel .c2{display:flex}
+  #p-panel .ninos,#p-panel .aj{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+  #p-panel .aj{grid-template-rows:auto 1fr}
+  #p-panel .nino{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:56px 1fr;column-gap:22px}
+  #p-panel .nino header{grid-column:1/-1}
+  #p-panel .c1,#p-panel .c2{min-height:0;min-width:0;flex-direction:column}
+}
 
 /* hojas de la guía en la clase */
 .hoja .hj{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:14px 22px 12px;text-align:center}
@@ -261,7 +413,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1a1008;font-family:
 .hoja.a4 .hj{position:absolute;inset:0}
 .hoja.a4 .hj svg{display:block;width:100%;height:100%}
 </style></head>
-<body><div id="marco"><div id="esc"></div></div>
+<body><div id="marco"><div id="mf0" class="mf"></div><div id="mf1" class="mf"></div><div id="mfoscuro"></div><div id="esc"></div></div>
 <script>// =====================================================================
 //  MI PIANO 2 · F1 · entrada: piano MIDI (Web MIDI), teclado del computador y teclado de pantalla
 //  Todo termina en Entrada._nota(n, fuerza, on, t, fuente) → los oyentes del juego.
@@ -1776,7 +1928,7 @@ const Hist = {
   registrar(n, tipo, reg, fin) {
     const k = G.d.ninos[n]; if (!k) return; const c = C.cnt || {};
     const s = { fecha: reg.fecha, min: +(Math.max(0, T.vt - reg.t0 - (reg.lapiz || 0)) / 60).toFixed(1), leccion: tipo, fin: fin === 'completa' ? 'completa' : 'terminada',
-      ejercicios: (reg.medido || []).map(m => ({ tag: m.tag, ok: m.aciertos || 0, total: m.total || 0 })), aporreos: c.aporreos || 0, ayudas: { demos: c.demos || 0, tic: c.tic || 0 }, pausas: (reg.pausas || []).length, manos: reg.manosPct };
+      ejercicios: (reg.medido || []).map(m => ({ tag: m.tag, ok: m.aciertos || 0, total: m.total || 0 })), aporreos: c.aporreos || 0, ayudas: { demos: c.demos || 0, tic: c.tic || 0 }, pausas: (reg.pausas || []).length, manos: reg.manosPct, saltados: (reg.saltados || []).map(x => x.momento) }; // saltados: «saltado por papá», no cuentan para dominado ni para las gráficas
     k.sesiones.push(s); if (k.sesiones.length > Hist.MAX) k.sesiones.splice(0, k.sesiones.length - Hist.MAX); G.guardar(); lg('historial', { n, tipo, min: s.min }); return s;
   },
   // ?demo=1: 14 días ficticios, solo en memoria (G.demo impide guardarlos)
@@ -1946,7 +2098,9 @@ const Voz = {
     }
     Voz.actual = { a, id };
     return M.espera((fin, p) => {
-      const prev = p.cancel; p.x = T.en(dur + (op.pausa || 0.12), () => { if (a) Voz.audios.delete(a); if (quien === 'bach') { V.habla(false); try { Portada.duck(false); } catch (e) { } } else if (!op.quedar) V.cartelaOculta(); V.subtitulo(null); Voz.actual = null; fin(); });
+      const termina = () => { if (a) Voz.audios.delete(a); if (quien === 'bach') { V.habla(false); try { Portada.duck(false); } catch (e) { } } else if (!op.quedar) V.cartelaOculta(); V.subtitulo(null); Voz.actual = null; fin(); };
+      p.x = T.en(dur + (op.pausa || 0.12), termina);
+      Voz.actual.salta = () => { T.cancelar(p.x); try { a && a.pause(); } catch (e) { } termina(); }; // «Saltar frase» del modo padres
     });
   },
 };
@@ -2035,6 +2189,7 @@ function primerGesto() { C.gestoAudio = true; A.iniciar(); try { Salida.iniciar(
 ['pointerdown', 'keydown', 'touchend'].forEach(ev => addEventListener(ev, primerGesto, { capture: true, once: false }));
 
 // ---------- pausa ----------
+// modo padres: Pausa.abrir('padres', { tecla: false }): congela reloj, voces y música; NINGUNA tecla ni el tiempo la reanudan (solo «Seguir» de la barra)
 const Pausa = {
   abrir(motivo, op) {
     if (C.pausa || C.pantalla === 'logo') return; op = op || {};
@@ -2048,6 +2203,34 @@ const Pausa = {
   terminar() { if (!C.pausa) return; C.pausa = null; T.congelado = 0; A.reanudar(); V.pausaUI(false); V.oscuro(false); if (C.clase && C.clase.enMomento) { C.accion = 'terminar'; M.cancelar(); } },
 };
 document.addEventListener('visibilitychange', () => { if (document.hidden && C.clase && C.clase.enMomento && !C.pausa) Pausa.abrir('auto'); });
+// ---------- modo padres (la barra vive en vistas.js · V.padres) ----------
+const Padres = {
+  activa() { return !!(C.pausa && C.pausa.motivo === 'padres'); },
+  enClase() { return !!(C.clase && C.pantalla === 'clase' && !C.clase.libre); },
+  atajos() { return !!(Q.get('sim') || Q.get('padres')); }, // P y → solo para pruebas en computador
+  // sello 3 s durante una clase: pausa de apuntes + barra
+  abrir() {
+    if (!Padres.enClase() || C.panel) return;
+    if (!C.pausa) Pausa.abrir('padres', { tecla: false, padres: true });
+    else if (C.pausa.motivo !== 'padres') { C.pausa.motivo = 'padres'; C.pausa.tecla = false; C.pausa.cable = false; V.pausaUI(false); V.oscuro(false); V.vela(false); lg('pausa', { motivo: 'padres' }); }
+    V.padres.mostrar(true); lg('padres', { que: 'abrir' });
+  },
+  // sigue en el PASO ACTUAL: no cancela nada, solo descongela (la frase, el reloj y la música siguen donde iban)
+  seguir() {
+    if (!Padres.activa()) return; V.padres.mostrar(false); V.padres.cinta(false); C.pausa = null; T.congelado = 0; A.reanudar(); pausarVoces(false); lg('seguir', { que: 'padres', paso: C.arr.paso || null });
+    Quieto.reiniciar();
+  },
+  frase() { if (Padres.activa() && Voz.actual && Voz.actual.salta) { lg('padres', { que: 'saltar-frase' }); Voz.actual.salta(); } },
+  // saltar / ir: cierra el momento y sigue pausado en el nuevo (papá decide cuándo «Seguir»)
+  ir(dest) {
+    if (!Padres.activa() || !C.clase || !C.clase.enMomento) return; const N = LECCIONES[C.clase.tipo].momentos.length; dest = Math.max(0, Math.min(N - 1, dest));
+    C.accion = 'ir'; C.accionA = dest; lg('padres', { que: 'ir', de: C.clase.idx, a: dest }); M.cancelar();
+  },
+  saltar() { if (C.clase) Padres.ir(C.clase.idx + 1); },
+  anterior() { if (C.clase) Padres.ir(Math.max(0, C.clase.idx - 1)); },
+  terminar() { if (!Padres.activa()) return; V.padres.mostrar(false); V.padres.cinta(false); lg('padres', { que: 'terminar' }); Pausa.terminar(); },
+  panel() { if (!Padres.activa()) return; V.padres.mostrar(false); Panel.abrir(); },
+};
 let wl = null;
 async function wakeLock(si) { try { if (si && navigator.wakeLock) wl = await navigator.wakeLock.request('screen'); else if (wl) { await wl.release(); wl = null; } } catch (e) { } }
 
@@ -2154,20 +2337,25 @@ V.iniciar = function () {
   const bucle = () => { V.cuadro(); requestAnimationFrame(bucle); }; requestAnimationFrame(bucle);
   V.encajar(); addEventListener('resize', V.encajar);
   V.sello.addEventListener('contextmenu', e => e.preventDefault()); /* la pulsación larga no debe abrir menús ni cancelar el gesto */
-  V.sello.addEventListener('pointerdown', e => { try { V.sello.setPointerCapture(e.pointerId); } catch (x) { } clearTimeout(V.selloT); V.sello.classList.add('cargando'); V.selloT = setTimeout(() => { V.sello.classList.remove('cargando'); Panel.abrir(); }, 3000); });
+  V.sello.addEventListener('pointerdown', e => { try { V.sello.setPointerCapture(e.pointerId); } catch (x) { } clearTimeout(V.selloT); V.sello.classList.add('cargando'); V.selloT = setTimeout(() => { V.sello.classList.remove('cargando'); if (Padres.enClase()) Padres.abrir(); else Panel.abrir(); }, 3000); });
   ['pointerup', 'pointercancel'].forEach(n => V.sello.addEventListener(n, () => { clearTimeout(V.selloT); V.sello.classList.remove('cargando'); }));
   V.btnPausa.addEventListener('pointerdown', () => { if (C.clase && !C.pausa) Pausa.abrir('boton', { tecla: false }); });
 };
 V.encajar = function () {
-  const vw = innerWidth, vh = innerHeight, H = Math.max(720, Math.min(vh > vw ? 1000 : 800, 1280 * vh / vw)); V.H = Math.round(H);
+  const vw = innerWidth, vh = innerHeight, H = Math.max(720, Math.min(vh > vw ? 1100 : 800, 1280 * vh / vw)); V.H = Math.round(H);
   const e = $('#esc'); e.style.height = V.H + 'px'; e.style.transform = 'scale(' + Math.min(vw / 1280, vh / V.H) + ')';
-  e.style.marginTop = '0'; document.documentElement.style.setProperty('--H', V.H + 'px');
+  e.style.marginTop = '0'; document.documentElement.style.setProperty('--H', V.H + 'px'); document.body.classList.toggle('vert', vh > vw);
 };
 V.pantalla = (id, on) => { let p = V.pantallas[id]; if (!p) { p = V.pantallas[id] = el('div', 'pant', V.E); p.id = 'p-' + id; } p.classList.toggle('on', !!on); return p; };
+// en vertical el escenario no llena la pantalla: el mismo fondo, a pantalla completa (cover), se pinta detrás del escenario
+V.fondoMarco = function (nombre) {
+  const m = V.mf || (V.mf = [document.getElementById('mf0'), document.getElementById('mf1')]); if (!m[0]) return; V.mfI = 1 - (V.mfI || 0); const n = m[V.mfI], v = m[1 - V.mfI];
+  n.style.backgroundImage = nombre ? 'url(arte/' + nombre + '.webp)' : 'none'; n.classList.add('on'); v.classList.remove('on');
+};
 V.fondo = function (nombre, ms) {
   if (V.bgN === nombre) return; V.bgN = nombre; const n = V.bg[1 - V.bgI], v = V.bg[V.bgI];
   n.style.backgroundImage = nombre ? 'url(arte/' + nombre + '.webp)' : 'none'; n.style.backgroundPosition = 'center'; n.style.transition = 'none'; n.style.transform = ''; void n.offsetWidth; n.style.transition = '';
-  n.classList.add('on'); v.classList.remove('on'); V.bgI = 1 - V.bgI; V.est.fondo = nombre; if (ms === 0) { n.style.transition = v.style.transition = 'none'; requestAnimationFrame(() => { n.style.transition = v.style.transition = ''; }); }
+  n.classList.add('on'); v.classList.remove('on'); V.bgI = 1 - V.bgI; V.fondoMarco(nombre); V.est.fondo = nombre; if (ms === 0) { n.style.transition = v.style.transition = 'none'; requestAnimationFrame(() => { n.style.transition = v.style.transition = ''; }); }
 };
 // personajes: una capa de sprites por nombre
 V.sp = function (id, sp, x, y, w, op) {
@@ -2180,6 +2368,8 @@ V.sp = function (id, sp, x, y, w, op) {
 };
 // un personaje con cuadros completos en una pose, apoyado sobre el suelo en x (centro) y a «bottom» px del borde de abajo; null si no tiene hojas (se usa el recorte de siempre)
 V.persona = function (id, pose, x, alto, bottom, z) { if (!Pers.tiene(id)) return null; const P = Pers.crear(id); P.pose(pose); P.el.classList.remove('resp'); return P.colocar({ alto, x, bottom, z: z || 7 }); };
+// la venia: el personaje se inclina hacia adelante y vuelve (la respiración se pausa mientras tanto)
+V.venia = function (id, grados) { const P = Pers.inst[id]; if (!P) return; const e = P.el; P.sinResp = true; e.classList.remove('respv'); e.style.transformOrigin = '50% 100%'; const ant = e.style.transition; e.style.transition = 'opacity .3s, transform .5s ease-in-out'; setTimeout(() => { e.style.transform = 'rotate(' + (grados || -7) + 'deg) translateY(6px)'; }, 450); setTimeout(() => { e.style.transform = ''; }, 1250); setTimeout(() => { P.sinResp = false; e.style.transition = ant; }, 1800); };
 V.ocultar = id => { const d = V.pj[id]; if (d) d.style.opacity = 0; };
 V.limpiarPj = () => { Object.keys(V.pj).forEach(k => { const s = V.pj[k].style; s.transition = 'none'; s.opacity = 0; void V.pj[k].offsetWidth; s.transition = ''; }); /* sin fundido: nadie se queda a medias sobre la escena que sigue */ V.cartelaOculta(); V.palabras(null); V.partitura && V.partitura(null); V.hoja(null); V.chips(null); V.est.bach = null; V.est.tic = null; V.est.cartelaArriba = false; };
 const TAM = { g: 470, m: 430, p: 300 }; // alto de Bach (cuerpo entero): ~430 px junto a la acción
@@ -2213,7 +2403,7 @@ V.tic = function (estado, x, y, esc) {
   if (hojas) { const P = Pers.crear('tic'); P.pose(estado === 'vuela' ? 'vuela' : estado === 'duerme' ? 'duerme' : 'posado'); d = P.colocar({ alto: h, x: st.x + w / 2, bottom: V.H - (st.y + h), z: Z_TIC }); }
   else d = V.sp('tic', sp, st.x, st.y, w, { z: Z_TIC, resp: false });
   d.dataset.estado = estado;
-  let p = V.pj.ticp; if (!p) { p = V.pj.ticp = el('div', 'sp', V.capaPj); p.style.cssText += ';width:0;height:0;filter:none;transition:opacity .7s'; p.innerHTML = '<div class="rod" style="position:absolute;left:-2px;top:0;width:5px;height:' + R_PEND + 'px;background:linear-gradient(#e8b93c,#a97a14);border-radius:3px;transform-origin:50% 0"><div class="bola" style="position:absolute;left:-11px;bottom:-14px;width:27px;height:27px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a0,#c9971a 60%,#7a5410)"></div></div>'; }
+  let p = V.pj.ticp; if (!p) { p = V.pj.ticp = el('div', 'sp', V.capaPj); p.style.cssText += ';width:0;height:0;filter:none;transition:opacity .3s'; p.classList.add('flota'); p.style.animationDelay = Pers.fase(); p.innerHTML = '<div class="rod" style="position:absolute;left:-2px;top:0;width:5px;height:' + R_PEND + 'px;background:linear-gradient(#e8b93c,#a97a14);border-radius:3px;transform-origin:50% 0"><div class="bola" style="position:absolute;left:-11px;bottom:-14px;width:27px;height:27px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a0,#c9971a 60%,#7a5410)"></div></div>'; }
   p.style.left = (st.x + w * (hojas ? .5 : .43)) + 'px'; p.style.top = (st.y + bajo) + 'px'; p.style.zIndex = Z_PEND; p.style.opacity = estado === 'vuela' ? 0 : 1; V.rod = p.firstChild; V.rod.style.height = R + 'px';
 };
 // el péndulo sigue al pulso (tiempo virtual); sin pulso, cuelga quieto
@@ -2251,7 +2441,7 @@ V.tira = function (n) { V.tiraE.style.opacity = 0; /* la tira de 7 puntos se ree
 V.aviso = function (txt, peq) { V.avisoE.style.opacity = txt ? 1 : 0; if (txt) { V.avisoE.textContent = txt; V.avisoE.classList.toggle('peq', !!peq); } };
 V.subtitulo = function (txt) { if (!V.subE) V.subE = el('div', 'sub', V.E); V.subE.style.opacity = txt ? 1 : 0; if (txt) V.subE.textContent = txt; };
 V.controles = function (o) { V.ctlD.style.opacity = o && o.pluma ? 1 : 0; V.ctlI.style.opacity = o && o.flecha ? 1 : 0; };
-V.oscuro = si => V.osc.classList.toggle('on', !!si);
+V.oscuro = si => { V.osc.classList.toggle('on', !!si); const m = document.getElementById('mfoscuro'); if (m) m.classList.toggle('on', !!si); };
 // cartela de pergamino con borde dorado (Mozart, Tic y los cantos de Bach)
 V.cartela = function (quien, texto, op) {
   op = op || {}; let c = V.cartelaE; if (!c) { c = V.cartelaE = el('div', 'cartela', V.E); c.style.zIndex = 26; c.innerHTML = '<div class="retrato"></div><div class="quien"></div><div class="tx"></div>'; }
@@ -2297,6 +2487,7 @@ V.chips = function (lista, on) { let c = V.chipsE; if (!c) { c = V.chipsE = el('
 V.pausaUI = function (si, op) {
   op = op || {}; const p = V.pantalla('pausa', false);
   if (!si) { p.classList.remove('on'); return; }
+  if (op.padres) return; // el modo padres tiene su propia barra (V.padres)
   if (op.sola) { V.oscuro(true); V.vela(true, 590, 300); return; }
   p.innerHTML = '<div class="vel"></div><div class="tit">' + (op.cable ? 'Uy, ya no oigo tu piano' : 'Pausa') + '</div>' + (op.cable ? '<div class="cable">' + SVG.cable.replace('<svg', '<svg width="220"') + '<br>Se desconectó el piano. Revisa el cable.</div>' : '') +
     '<div class="op3" style="' + (op.cable ? 'display:none' : '') + '"><button data-a="seguir">' + SVG.seguir + 'Seguir</button><button data-a="otra">' + SVG.otra + 'Empezar este momento otra vez</button><button data-a="fin">' + SVG.fin + 'Terminar por hoy</button></div>';
@@ -2307,6 +2498,57 @@ V.vela = function (si, x, y) { let v = V.velaE; if (!v) { v = V.velaE = el('div'
 
 // zoom lento del fondo actual (planos de cine del cuaderno): de 100 % a «a» en «seg» segundos
 V.zoomFondo = function (a, seg) { const n = V.bg[V.bgI]; n.style.transition = 'opacity .6s, transform ' + seg + 's ease-out'; n.style.transform = 'scale(' + a + ')'; };
+
+// ---------- barra de padres (modo padres): franja baja de pergamino con botones grandes; se esconde sola a los 20 s y la clase sigue en pausa ----------
+V.padres = {
+  ico: {
+    seguir: '<svg viewBox="0 0 32 32"><path d="M9 5l17 11L9 27z" fill="currentColor"/></svg>',
+    frase: '<svg viewBox="0 0 32 32"><path d="M5 7l11 9L5 25zM17 7l11 9-11 9z" fill="currentColor"/></svg>',
+    saltar: '<svg viewBox="0 0 32 32"><path d="M4 7l10 9L4 25zM15 7l10 9-10 9z" fill="currentColor"/><rect x="26" y="7" width="3.5" height="18" rx="1" fill="currentColor"/></svg>',
+    anterior: '<svg viewBox="0 0 32 32"><rect x="2.5" y="7" width="3.5" height="18" rx="1" fill="currentColor"/><path d="M28 7L18 16l10 9zM17 7L7 16l10 9z" fill="currentColor"/></svg>',
+    ir: '<svg viewBox="0 0 32 32"><path d="M5 8h22M5 16h22M5 24h22" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>',
+    panel: '<svg viewBox="0 0 32 32"><rect x="5" y="19" width="5" height="8" fill="currentColor"/><rect x="13.5" y="12" width="5" height="15" fill="currentColor"/><rect x="22" y="5" width="5" height="22" fill="currentColor"/></svg>',
+    pausa: '<svg viewBox="0 0 32 32"><rect x="7" y="5" width="6" height="22" rx="1.5" fill="currentColor"/><rect x="19" y="5" width="6" height="22" rx="1.5" fill="currentColor"/></svg>',
+    fin: '<svg viewBox="0 0 32 32"><path d="M6 4v24" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M9 6h17l-4 6 4 6H9z" fill="currentColor"/></svg>',
+  },
+  montar() {
+    if (V.padres.e) return; const I = V.padres.ico, E = V.E;
+    const b = (a, ic, tx, cl) => '<button class="pd-b ' + (cl || '') + '" data-a="' + a + '"><i>' + I[ic] + '</i><span>' + tx + '</span></button>';
+    V.padres.e = el('div', '', E, '<div class="pd-cab"><div class="pd-sel">JSB</div><div class="pd-tit"><span class="pd-ic">' + I.pausa + '</span><b>Pausa de apuntes</b><em>la clase espera: no arranca sola</em></div><div class="pd-mom"></div></div>' +
+      '<div class="pd-fila">' + b('seguir', 'seguir', 'Seguir', 'pd-seguir') + b('frase', 'frase', 'Saltar frase') + b('anterior', 'anterior', 'Momento anterior') + b('saltar', 'saltar', 'Saltar momento') + b('ir', 'ir', 'Ir a…') + b('panel', 'panel', 'Panel') + '<button class="pd-b pd-fin" data-a="terminar"><u></u><i>' + I.fin + '</i><span>Terminar por hoy</span><small>mantén 1,5 s</small></button></div>');
+    V.padres.e.id = 'padres'; V.padres.menu = el('div', '', E); V.padres.menu.id = 'padres-ir'; V.padres.cintaE = el('div', '', E, 'Pausa de padres · mantén el sello 3 s'); V.padres.cintaE.id = 'padres-cinta';
+    const reinicia = () => { clearTimeout(V.padres.t); V.padres.t = setTimeout(() => { if (Padres.activa() && !V.padres.menuAbierto) V.padres.mostrar(false); }, 20000); };
+    V.padres.reinicia = reinicia;
+    const acc = { seguir: () => Padres.seguir(), frase: () => Padres.frase(), anterior: () => Padres.anterior(), saltar: () => Padres.saltar(), panel: () => Padres.panel(), ir: () => V.padres.ir(!V.padres.menuAbierto) };
+    V.padres.e.querySelectorAll('button').forEach(bt => {
+      const a = bt.dataset.a; bt.addEventListener('contextmenu', e => e.preventDefault());
+      if (a === 'terminar') { // botón destructivo: pide mantener 1,5 s (anillo que se llena)
+        let tm = null; const par = () => { clearTimeout(tm); tm = null; bt.classList.remove('cargando'); };
+        bt.addEventListener('pointerdown', e => { e.stopPropagation(); reinicia(); par(); void bt.offsetWidth; bt.classList.add('cargando'); tm = setTimeout(() => { par(); Padres.terminar(); }, 1500); });
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => bt.addEventListener(n, par)); return;
+      }
+      bt.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); reinicia(); if (a !== 'ir') V.padres.ir(false); acc[a](); V.padres.refrescar(); });
+    });
+    [V.padres.e, V.padres.menu].forEach(x => x.addEventListener('pointerdown', e => { e.stopPropagation(); reinicia(); }));
+  },
+  mostrar(si) {
+    V.padres.montar(); const e = V.padres.e; if (!si) { clearTimeout(V.padres.t); V.padres.ir(false); e.classList.remove('on'); if (Padres.activa()) V.padres.cinta(!C.panel); return; }
+    V.padres.cinta(false); V.padres.refrescar(); e.classList.add('on'); V.padres.reinicia();
+  },
+  cinta(si) { V.padres.montar(); V.padres.cintaE.classList.toggle('on', !!si); },
+  refrescar() {
+    if (!V.padres.e || !C.clase) return; const L = LECCIONES[C.clase.tipo], N = L.momentos.length, i = C.clase.idx || 0;
+    V.padres.e.querySelector('.pd-mom').innerHTML = 'Momento <b>' + (i + 1) + '</b> de ' + N + ' · ' + L.momentos[i][0];
+    V.padres.e.querySelector('[data-a=saltar]').disabled = i >= N - 1;
+    if (V.padres.menuAbierto) V.padres.ir(true);
+  },
+  ir(si) {
+    const m = V.padres.menu; V.padres.menuAbierto = !!si; if (!si) { m.classList.remove('on'); return; } const L = LECCIONES[C.clase.tipo], i = C.clase.idx || 0, sal = new Set(((C.clase.reg && C.clase.reg.saltados) || []).map(x => x.idx));
+    m.innerHTML = '<h4>Ir a…</h4><div class="pd-lista">' + L.momentos.map((x, k) => '<button data-k="' + k + '" class="' + (k === i ? 'ahora' : '') + (sal.has(k) ? ' salt' : '') + '"><b>' + (k + 1) + '</b><span>' + x[0] + '</span>' + (sal.has(k) ? '<small>saltado</small>' : '') + '</button>').join('') + '</div>';
+    m.querySelectorAll('button').forEach(bt => bt.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); V.padres.reinicia(); V.padres.ir(false); Padres.ir(+bt.dataset.k); V.padres.refrescar(); }));
+    m.classList.add('on');
+  },
+};
 
 /* ---- personaje.js ---- */
 'use strict';
@@ -2335,6 +2577,8 @@ const Pers = {
     const poses = [...new Set(buenos.map(c => c.pose))];
     Pers.datos[id] = { id, ancho, alto, altoVisible: meta.altoVisible || alto, anchoVisible: meta.anchoVisible || ancho, pie, cara: meta.cara || null, cuadros: buenos, poses, base: poses.includes('de-pie') ? 'de-pie' : poses[0] };
   },
+  // fase común (4,8 s) para que el cuerpo de Tic y su péndulo floten a la vez
+  fase() { return '-' + ((performance.now() / 1000) % 4.8).toFixed(2) + 's'; },
   crear(id) { return Pers.inst[id] || (Pers.inst[id] = new Personaje(id)); },
   // la voz de Bach (un <audio>): la boca sigue el volumen real
   voz(id, audio, texto, dur) { if (!Pers.tiene(id)) return; const p = Pers.crear(id); if (!p.conectar(audio)) p.texto(texto, dur); },
@@ -2357,7 +2601,7 @@ const Pers = {
 
 function Personaje(id) {
   const D = this.D = Pers.datos[id]; this.id = id;
-  const e = this.el = V.pj[id] = el('div', 'sp pers', V.capaPj); e.style.opacity = 0;
+  const e = this.el = V.pj[id] = el('div', 'sp pers', V.capaPj); e.style.opacity = 0; if (id === 'tic') { e.classList.add('flota'); e.style.animationDelay = Pers.fase(); } else { e.style.animationDelay = '-' + ({ bach: 0, mozart: 1.1 }[id] != null ? { bach: 0, mozart: 1.1 }[id] : 2.3) + 's'; }
   this.imgs = D.cuadros.map((c, i) => { const im = new Image(); im.src = c.url; im.className = 'fr'; im.draggable = false; im.style.opacity = 0; e.appendChild(im); return im; });
   this.pose_ = D.base; this.boca = 'cerrada'; this.mira = false; this.parp = false; this.act = -1; this.zc = 1; this.k = 1; this.fuente = null; this.libre = false;
   this.proxParp = performance.now() + rnd(3000, 6000); this.finParp = 0; this.ultBoca = 0; this.cambios = { boca: 0, ojos: 0, pose: 0 }; this.hist = [];
@@ -2417,6 +2661,7 @@ Personaje.prototype = {
     if (this.parp && ahora >= this.finParp) { this.parp = false; this.proxParp = ahora + rnd(3000, 6000); this.refrescar(); }
     else if (!this.parp && ahora >= this.proxParp) { if (vis) { this.parp = true; this.finParp = ahora + 120; this.cambios.parp = (this.cambios.parp || 0) + 1; this.refrescar(); } else this.proxParp = ahora + rnd(3000, 6000); }
     const habla = this.fuente || this.libre; if (habla !== this.mira) { this.mira = !!habla; this.refrescar(); }
+    if (this.id !== 'tic') { const cl = this.el.classList; cl.toggle('respv', !this.sinResp); cl.toggle('quieta', !!habla); } // respiración: solo el pecho; en pausa mientras habla o aplaude
     if (this.fuente === 'audio' && this.an) {
       this.an.getByteTimeDomainData(this.buf); let s = 0; for (let j = 0; j < this.buf.length; j++) { const x = (this.buf[j] - 128) / 128; s += x * x; } const r = Math.sqrt(s / this.buf.length); this.nivel = r;
       this.setBoca(r < .02 ? 'cerrada' : r < .07 ? 'media' : 'abierta');
@@ -2513,7 +2758,7 @@ V.partitura = function (op, pos) {
   if (!Part.cv) { Part.cv = el('canvas', 'musica-cv', V.E); Part.cv.width = 2400; Part.cv.height = 680; Part.cv.style.opacity = 0; Part.cv.style.zIndex = 10; }
   if (!op) { Part.cv.style.opacity = 0; Part.visible = false; Part.quitaLinea(); return; }
   Part.quitaLinea();
-  if (pos && pos.escala) op.escala = pos.escala; else op.escala = op.escala || 1; Part.op = op; Part.dor = new Set(); Part.est = {}; Part.comp = -1; const sty = Part.cv.style; sty.left = '40px'; sty.right = 'auto'; sty.width = (pos && pos.w ? pos.w : 1200) + 'px'; sty.top = ((pos && pos.top) || 100) + 'px'; sty.height = ((pos && pos.h) || 340) + 'px';
+  if (pos && pos.escala) op.escala = pos.escala; else op.escala = op.escala || 1; Part.op = op; Part.dor = new Set(); Part.est = {}; Part.comp = -1; const sty = Part.cv.style; sty.left = ((pos && pos.x != null) ? pos.x : 40) + 'px'; sty.right = 'auto'; sty.width = (pos && pos.w ? pos.w : 1200) + 'px'; sty.top = ((pos && pos.top) || 100) + 'px'; sty.height = ((pos && pos.h) || 340) + 'px';
   Part.cv.width = 2 * parseInt(sty.width); Part.cv.height = 2 * parseInt(sty.height); Part.visible = true; Part.cv.style.opacity = 1; Part.dibujar();
 };
 
@@ -2799,6 +3044,7 @@ const ninoPie = (alto) => { const n = S_(); alto = alto || 430; const bot = V.kb
 // la lista de DO del piano que cuentan (sin las teclas de control)
 const DOs = () => { const r = []; for (let n = G.d.calib.lo; n <= G.d.calib.hi; n++) if (n % 12 === 0 && !Ctl.esControl(n)) r.push(n); return r; };
 const PART_POS = { top: 66, h: 392, w: 1190, escala: 1.35 }; // grande y limpia: casi todo el ancho; en esta escena solo se ve al niño que toca (abajo a la izquierda)
+const PART_DUO = { top: 66, h: 392, w: 830, x: 220, escala: 1.1 }; // dúo con Mozart: el niño a la izquierda y Mozart a la derecha, de cuerpo grande, a los lados de la partitura
 const PART_CHICA = { top: 62, h: 296, w: 620 }; // la partitura estrecha de las escenas con Bach y Tic a la derecha (canto en la práctica del Preludio)
 const POS_TIC = [690, 270, .6]; // a la derecha de las hojas y la partitura (≤ x 700) y a la izquierda de Bach (≥ x 870)
 
@@ -3015,13 +3261,13 @@ async function mPractica() {
 // ---------- escuchar a Mozart: el tema completo con su partitura, sin que el niño toque (salida del aporreo y «¿tocamos otra vez?») ----------
 async function escucharMozart() {
   const K = MUSICA.k265; V.bach(null); V.tic(null); V.palabras(null); V.est.duo = true; Esc.limpiar(); A.silencio();
-  V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Mozart · 12 variaciones K. 265 · tema', yIni: 46, sep: 118 }, PART_POS);
+  V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Mozart · 12 variaciones K. 265 · tema', yIni: 46, sep: 118 }, PART_DUO);
   await Duo.tocarTodo(); V.partitura(null); V.est.duo = false;
 }
 // ---------- 6 · Música de verdad: el dúo con Mozart ----------
 function frasaA(c0, c1) { const K = MUSICA.k265, r = []; for (let c = c0; c < c1; c++) K.rh[c].forEach(([n, d]) => r.push([n - 12, d])); return r; }
 async function cantoFraseA(vol) {
-  const K = MUSICA.k265, b = 60 / 72; V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'la, la, la…', yIni: 46, sep: 118 }, V.est.duo ? PART_POS : PART_CHICA); Part.set({ comp: 0 });
+  const K = MUSICA.k265, b = 60 / 72; V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'la, la, la…', yIni: 46, sep: 118 }, V.est.duo ? PART_DUO : PART_CHICA); Part.set({ comp: 0 });
   Duo.trecho(0, 8, T.vt + .25, new Set(K.rh.slice(0, 8).flatMap((m, c) => m.map((_, i) => c + ':' + i))), c => Part.set({ comp: c }), { lh: 30 }); // Mozart acompaña muy suave (mano izquierda) y la melodía se oye clara
   await canto('c-03', frasaA(0, 8), { bpm: 72, vol: Math.min(1, (vol || .8) * 1.3), pos: [380, 320] });
   Part.set({ comp: -1 });
@@ -3029,7 +3275,9 @@ async function cantoFraseA(vol) {
 // la escena del dúo: fondo sin gente (sala-tarde), solo el niño que toca (pequeño, abajo a la izquierda, con su respiración) y las frases en cartela abajo a la derecha
 function escenaDuo(n, conPartitura) {
   ES({ fondo: 'sala-tarde', tira: 6, kb: { lo: 48, hi: 84 }, bach: null }); V.est.duo = true; V.est.cartelaArriba = false;
-  const e = V.persona(n, 'de-pie', 118, conPartitura ? 190 : 340, V.H - V.kbTop() - 6, conPartitura ? 12 : 7); if (e) e.classList.add('resp'); else V.sp('nino', SP[n].pie, 40, 0, conPartitura ? 100 : 160, { bottom: V.H - V.kbTop() - 2, z: 7 });
+  if (Part.cv) { Part.cv.style.transition = 'none'; Part.cv.style.opacity = 0; void Part.cv.offsetWidth; Part.cv.style.transition = ''; } // la partitura grande anterior no se desvanece detrás del niño, que aquí es grande
+  const alto = conPartitura ? Math.round(V.H * .52) : 340, bot = V.H - V.kbTop() - 6; // el niño a la izquierda, a la misma escala que Mozart (52 % del alto)
+  const e = V.persona(n, 'de-pie', conPartitura ? 118 : 118, alto, bot, 12); if (!e) V.sp('nino', SP[n].pie, 40, 0, conPartitura ? 190 : 160, { bottom: V.H - V.kbTop() - 2, z: 7 });
 }
 // Estrellita completa, guiada: la tecla que brilla es la que sigue; el niño toca la melodía entera (3 partes) aunque la perfeccione después y Mozart le va acompañando
 async function guiadaCompleta() { const l1 = C.clase.tipo === 'l1', r1 = await rondaCapa(l1 ? 3 : 2, l1 ? 'b-c1-120' : 'b-c1-123'); await bach('b-gen-040'); return [r1, await rondaCapa(3, null)]; } // Daniel: Estrellita una vez más al final, «otra vez, con calma»
@@ -3038,7 +3286,7 @@ const PRIMERAS = [0, 4, 8, 12, 16, 20];
 async function rondaCapa(capa, id, hasta) {
   const K = MUSICA.k265, notas = []; for (let c = 0; c < (hasta || 24); c++) K.rh[c].forEach(([n, d], i) => { notas.push({ c, i, n, ini: PRIMERAS.includes(c) && i === 0 }); });
   const R = { aciertos: 0, ayuda: 0, tocadas: 0, total: notas.length }; Part.est = {};
-  V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Estrellita · Mozart, K. 265', yIni: 46, sep: 118 }, PART_POS); Part.dor = new Set(); Part.dibujar();
+  V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Estrellita · Mozart, K. 265', yIni: 46, sep: 118 }, V.est.duo ? PART_DUO : PART_POS); Part.dor = new Set(); Part.dibujar();
   if (id) await bachOTexto(id);
   C.arr.esperando = notas.map(d => d.n - 12); C.arr.paso = 'capa ' + capa; C.arr.modo = 'duo'; C.arr.diag = false; C.arr.serial = (C.arr.serial || 0) + 1;
   Quieto.poner([[20, 1], [60, 2], [180, 3]]); let i = 0, esp = 0; const fallo = new Set(); Esc.cola.length = 0; if (!id) V.aviso('Toca la tecla que brilla, una tras otra');
@@ -3077,12 +3325,11 @@ async function mMozart() {
   Grab.inicio(); escenaDuo(n, true);
   if (!conoce) await bach('b-c1-037');
   // Mozart entra GRANDE, como un invitado importante (cuerpo entero, a la derecha, con la boca animada) y se retira cuando sale la partitura
-  const gm = V.persona('mozart', 'de-pie', 1000, 600, V.H - V.kbTop() + 6, 14); if (gm) { gm.style.opacity = 0; gm.style.transition = 'opacity .7s'; void gm.offsetWidth; gm.style.opacity = 1; }
+  const gm = V.persona('mozart', 'de-pie', 1162, Math.round(V.H * .52), V.H - V.kbTop() - 6, 14); if (gm) { gm.style.opacity = 0; gm.style.transform = 'translateX(60px)'; gm.style.transition = 'opacity .3s, transform .5s ease-out'; void gm.offsetWidth; gm.style.opacity = 1; gm.style.transform = ''; V.venia('mozart', -7); }
   if (!conoce) { await moz('m-c1-001-' + sfx(), { pausa: .3 }); await moz('m-c1-002'); } else await moz('m-gen-002');
-  if (gm) { gm.style.opacity = 0; setTimeout(() => gm.remove(), 800); }
-  k.conoce.mozart = true; G.guardar();
+    k.conoce.mozart = true; G.guardar();
   const L1 = tipo === 'l1';
-  if (L1) V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Mozart · 12 variaciones K. 265 · tema', yIni: 46, sep: 118 }, PART_POS), Part.dor = new Set(['5:0', '5:1', '6:0', '6:1', '7:0', '10:0', '10:1', '11:0', '11:1', '21:0', '21:1', '22:0', '22:1', '23:0']), Part.dibujar(); else { V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Mozart · 12 variaciones K. 265 · tema', yIni: 46, sep: 118 }, PART_POS); Part.dor = new Set(['21:0', '21:1', '22:0']); Part.dibujar(); } // David también ve la partitura: en oro, su «RE RE DO» del final
+  if (L1) V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Mozart · 12 variaciones K. 265 · tema', yIni: 46, sep: 118 }, PART_DUO), Part.dor = new Set(['5:0', '5:1', '6:0', '6:1', '7:0', '10:0', '10:1', '11:0', '11:1', '21:0', '21:1', '22:0', '22:1', '23:0']), Part.dibujar(); else { V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Mozart · 12 variaciones K. 265 · tema', yIni: 46, sep: 118 }, PART_DUO); Part.dor = new Set(['21:0', '21:1', '22:0']); Part.dibujar(); } // David también ve la partitura: en oro, su «RE RE DO» del final
   await bach('b-c1-038'); await Duo.tocarTodo(8); // solo la primera frase (8 compases): menos escuchar, más tocar; el tema completo se oye al final de la clase
   const notasL1 = [{ c: 5, i: 0, n: 76 }, { c: 5, i: 1, n: 76 }, { c: 6, i: 0, n: 74 }, { c: 6, i: 1, n: 74 }, { c: 7, i: 0, n: 72 }];
   const notasD = [{ c: 6, i: 0, n: 74 }, { c: 6, i: 1, n: 74 }, { c: 7, i: 0, n: 72 }];
@@ -3098,48 +3345,81 @@ async function mMozart() {
   }
   k.grab = Grab.fin(); G.d.ninos[n].grab = k.grab.slice(0, 400); (reg().duo = res.map(r => r.aciertos + '/' + (r.tocadas || 0)));
   V.partitura(null); V.palabras(null); V.cartelaOculta(); G.guardar();
+  if (gm) { V.venia('mozart', -7); await dormir(1.9); gm.style.transition = 'opacity .3s, transform .4s ease-in'; gm.style.transform = 'translateX(60px)'; gm.style.opacity = 0; await dormir(.4); } // Mozart saluda con la venia y sale
 }
 
 // ---------- 7 · Cierre ----------
-function paginaHTML(tipo, n, conBotones, siguiente) {
+function paginaHTML(tipo, n) {
   const l1 = tipo === 'l1', titulo = l1 ? 'Lección 1' : 'Preludio';
   const hoy = l1 ? (n === 'david' ? 'Hoy: MI y la negra, que dice tan.' : 'Hoy: el pulso, DO, RE y MI.') : 'Hoy: dónde vive DO y su vecina RE.';
   const prox = l1 ? 'Próxima lección: la nota larga.' : 'Próxima lección: MI, y una nota que se dice tan.';
   const dib = l1 ? '<div class="dib" style="display:flex;gap:26px;align-items:center"><div style="height:70px;width:30px">' + SVG.negra + '</div>' + ['DO', 'RE', 'MI'].map(x => '<div style="font:700 34px Andika,sans-serif;color:#1d3a8a;border:3px solid #c9971a;border-radius:10px;padding:2px 12px">' + x + '</div>').join('') + '</div>' :
     '<div class="dib"><svg viewBox="0 0 300 80" style="height:76px"><rect x="10" y="6" width="50" height="68" fill="#fffdf3" stroke="#3b2412" stroke-width="2"/><rect x="60" y="6" width="50" height="68" fill="#ffe48a" stroke="#3b2412" stroke-width="2"/><rect x="110" y="6" width="50" height="68" fill="#fffdf3" stroke="#3b2412" stroke-width="2"/><rect x="46" y="6" width="28" height="42" fill="#2a1a0a"/><rect x="96" y="6" width="28" height="42" fill="#2a1a0a"/><text x="35" y="66" font-family="Andika" font-weight="700" font-size="20" fill="#1d3a8a" text-anchor="middle">DO</text><text x="85" y="66" font-family="Andika" font-weight="700" font-size="20" fill="#1d3a8a" text-anchor="middle">RE</text></svg></div>';
-  return { titulo, hoy, prox, html: '<h2>' + titulo + '</h2><div class="lin" id="l-hoy"></div>' + dib + '<div class="lin" id="l-prox"></div><div class="selloesp">aquí, el sello<br>del viernes</div>' + (conBotones ? '<div class="opc" id="opc"><button class="btn-opc" id="op-rep" type="button"><b>↻</b> Repetir esta lección</button>' + (siguiente ? '<button class="btn-opc oro" id="op-sig" type="button">Siguiente lección <b>▶</b></button>' : '<div class="btn-opc off">La lección 2 llega pronto</div>') + '</div>' : '') };
+  return { titulo, hoy, prox, html: '<h2>' + titulo + '</h2><div class="lin" id="l-hoy"></div>' + dib + '<div class="lin" id="l-prox"></div><div class="selloesp">aquí, el sello<br>del viernes</div>' };
+}
+const ESTRELLA = '<svg viewBox="0 0 50 48"><path d="M25 3l6.6 14.2 15.4 1.9-11.4 10.6 3 15.3L25 37.2 11.4 45l3-15.3L3 19.1l15.4-1.9z" fill="#e8b33c" stroke="#a97a14" stroke-width="2.4" stroke-linejoin="round"/><path d="M25 9l4.6 10 8.4 1" fill="none" stroke="#fff2b8" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>';
+const fechaLarga = () => { try { const d = new Date(Dia.hoy() + 'T12:00:00'); return d.getDate() + ' de ' + ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][d.getMonth()] + ' de ' + d.getFullYear(); } catch (e) { return ''; } };
+// estrellas del día: 3 si todo quedó dominado, 2 si casi, 1 si practicó
+const estrellasDe = r => { const n = (r.aporreos || []).length; return r.deMemoria || (!r.capas && n === 0) ? 3 : n <= 2 ? 2 : 1; };
+// ---------- el premio final (~9 s; se salta con una tecla tras 3 s): sello JSB que cae, estrellas, aplauso de los personajes, la página del cuaderno con la cinta y la venia del niño ----------
+async function premioFinal(P, n, card, cardTop) {
+  const E = $('#premio'), top = cardTop, floor = Math.round(V.H * .88), vivo = { si: true }, red = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const en = (seg, f) => T.en(seg, () => { if (vivo.si) f(); });
+  const sx = 657 + 589 - 98, sy = top + 560 - 86, estr = estrellasDe(C.clase.reg);
+  // el sello JSB: cae desde arriba sobre la esquina de la tarjeta (1,6 → 1 con rebote, 350 ms), onda de lacre
+  const lacre = el('div', 'lacre', E, 'JSB'); lacre.style.left = sx + 'px'; lacre.style.top = sy + 'px'; const onda = el('div', 'onda', E); onda.style.left = sx + 'px'; onda.style.top = sy + 'px';
+  // estrellas: 7 salen del sello en abanico, giran 90° y se desvanecen en 1,4 s
+  const sg = [];
+  for (let i = 0; i < 7; i++) { const e = el('div', 'est7', E, ESTRELLA); const ang = (-90 + (i - 3) * 24) * Math.PI / 180, r = 150 + (i % 3) * 40; e.style.left = sx + 'px'; e.style.top = sy + 'px'; const sz = 18 + (i * 5) % 11; e.style.width = e.style.height = sz + 'px'; e.style.margin = (-sz / 2) + 'px 0 0 ' + (-sz / 2) + 'px'; e.style.setProperty('--dx', (Math.cos(ang) * r).toFixed(0) + 'px'); e.style.setProperty('--dy', (Math.sin(ang) * r).toFixed(0) + 'px'); sg.push(e); }
+  // los personajes: la tarima, la sombra de contacto y los tres aplaudiendo (láminas de «aplaude»)
+  const tar = el('div', '', E); tar.style.cssText = 'position:absolute;left:-20px;top:' + floor + 'px;width:690px;height:' + (V.H - floor + 40) + 'px;border-radius:0 26px 0 0;background:linear-gradient(#a9743a,#6a4220 14%,#3f2711);border-top:5px solid #e0b25a;box-shadow:0 -6px 16px rgba(0,0,0,.4);opacity:0;transition:opacity .4s';
+  const gente = []; const pon = (sp, x, alto, alza, cls) => { const w = alto * sp.w / sp.h, d = el('div', 'pj ' + cls, E); d.style.cssText += ';left:' + x + 'px;top:' + (floor - alto + 8 - alza) + 'px;width:' + w + 'px;height:' + alto + 'px;opacity:0'; d.innerHTML = '<div class="im" style="background-image:url(' + sp.url + ')"></div>'; const sh = el('div', 'sombrap', E); sh.style.cssText += ';left:' + (x + w * .12) + 'px;top:' + (floor - 12) + 'px;width:' + (w * .76 * (alza ? .55 : 1)) + 'px;opacity:0;transition:opacity .4s'; gente.push([d, sh]); return d; };
+  const h = V.H; const hb = Math.round(h * .5), hm = Math.round(h * .46), ht = Math.round(h * .26);
+  const dB = pon(SP.ap.bach, 18, hb, 0, 'bach'), dT = pon(SP.ap.tic, 300, ht, 70, 'tic'), dM = pon(SP.ap.mozart, 420, hm, 0, 'mozart');
+  dM.style.zIndex = 2; dB.style.zIndex = 1;
+  // la página del cuaderno de hoy, en miniatura, con la pluma que escribe el nombre y la fecha, y la cinta dorada
+  const mini = el('div', 'mini', card, '<div class="nom">' + NOMBRES[n] + '</div><div class="fecha">' + fechaLarga() + '</div><svg class="pluma" viewBox="0 0 64 64"><path d="M52 6C34 8 20 22 16 44l-6 12 4 2 6-10C42 46 54 28 52 6z" fill="#f3ead0" stroke="#3b2412" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 46C26 34 36 24 48 12" stroke="#3b2412" stroke-width="2" fill="none"/></svg>');
+  const cinta = el('div', 'cinta', card, '<svg viewBox="0 0 150 130" width="150" height="130"><path d="M75 72C48 38 18 22 14 48c-3 20 40 24 61 24zM75 72c27-34 57-50 61-24 3 20-40 24-61 24z"/><path d="M75 72c-8 22-14 38-22 52M75 72c8 22 14 38 24 52"/></svg>'); cinta.style.bottom = '168px'; cinta.style.right = '24px';
+  const nom = mini.querySelector('.nom'), fec = mini.querySelector('.fecha'), plu = mini.querySelector('.pluma');
+  const cuadros = [...card.querySelectorAll('.estr svg')];
+  // t=0,6 s: cae el sello (sonido de sello de página)
+  en(.6, () => { lacre.classList.add('cae'); A.selloPagina(); en(.3, () => { onda.classList.add('va'); }); lg('premio-sello', {}); });
+  // t=1,0: estrellas en abanico; t=1,2: las 3 estrellas quietas bajo el título (las que no ganó, apagadas)
+  en(1, () => { sg.forEach(e => e.classList.add('va')); A.feliz(); });
+  en(1.3, () => { cuadros.forEach((c, i) => { c.classList.toggle('vacia', i >= estr); c.classList.add('on'); }); });
+  // t=1,4: aplauso de los personajes (alternan «manos juntas» y «manos abiertas» cada 220 ms) durante 2,4 s
+  en(1.4, () => { tar.style.opacity = 1; gente.forEach(([d, sh]) => { d.style.opacity = 1; d.classList.add('entra'); sh.style.opacity = 1; }); en(.35, () => { if (!red) gente.forEach(([d]) => d.classList.add('aplaude')); A.aplauso(); lg('premio-aplauso', {}); }); fondo(bach('b-gen-037')); fondo(moz('m-gen-001', { quedar: false })); });
+  en(3.9, () => { gente.forEach(([d]) => d.classList.remove('aplaude')); });
+  // t=3,8: la página del cuaderno de hoy (pluma que escribe) y la cinta que se anuda
+  en(3.8, () => { mini.classList.add('ver'); en(.5, () => { plu.style.opacity = 1; plu.style.transition = red ? 'none' : 'transform 1.4s linear, opacity .3s'; plu.style.transform = 'translateX(' + (nom.scrollWidth * .9 + 40) + 'px) rotate(-8deg)'; nom.classList.add('esc'); A.pluma(); en(1.4, () => { plu.style.transition = 'transform 1.2s linear'; plu.style.transform = 'translate(' + 240 + 'px,56px) rotate(-8deg)'; fec.classList.add('esc'); en(1.3, () => { plu.style.opacity = 0; }); }); }); en(1.3, () => { cinta.classList.add('ver'); }); });
+  // t=6: el niño de la clase entra por la derecha y hace la venia con un guiño
+  let nino = null; en(6, () => {
+    nino = V.persona(n, 'saluda', 380, Math.round(V.H * .5), V.H - floor, 31); if (!nino) return; const P0 = Pers.inst[n]; P0.sinResp = true; nino.classList.remove('respv'); nino.style.transition = 'transform 1s ease-out, opacity .3s'; nino.style.opacity = 0; nino.style.transform = 'translateX(700px)'; void nino.offsetWidth; nino.style.opacity = 1; nino.style.transform = 'translateX(0)';
+    en(1.1, () => V.venia(n, n === 'david' ? 8 : -8)); en(1.7, () => { P0.parp = true; P0.finParp = performance.now() + 450; P0.refrescar(); });
+  });
+  // sin música de fondo que tape: espera 3 s, luego cualquier tecla salta; si no, ~9 s
+  Esc.cola.length = 0; await dormir(3); Esc.cola.length = 0; await Esc.sig(6); vivo.si = false;
+  gente.forEach(([d, sh]) => { d.classList.remove('aplaude'); d.style.transition = 'opacity .3s'; sh.style.opacity = 0; d.style.opacity = 0; }); tar.style.opacity = 0; if (nino) { nino.style.transition = 'opacity .3s'; nino.style.opacity = 0; }
+  Voz.parar(); await dormir(.4); const pn = Pers.inst[n]; if (pn) pn.sinResp = false; [lacre, onda, ...sg, tar, ...gente.flat()].forEach(x => x.remove());
 }
 async function mCierre() {
-  const n = S_(), tipo = C.clase.tipo, l1 = tipo === 'l1', P = paginaHTML(tipo, n, true, tipo === 'preludio');
-  ES({ fondo: 'sala-velas', tira: 7, kb: false, bach: ['escribe', 'p', 'izq'] }); V.vela(true, 1160, 340).classList.add('ll');
-  const pc = V.pantalla('cuaderno', false); pc.style.opacity = ''; pc.style.transition = ''; pc.style.background = 'rgba(14,8,2,.45)'; pc.innerHTML = '<div class="pagina">' + P.html + '</div><div class="prox"></div>'; pc.classList.add('on'); A.pagina();
+  const n = S_(), tipo = C.clase.tipo, l1 = tipo === 'l1', P = paginaHTML(tipo, n);
+  ES({ fondo: 'sala-velas', tira: 7, kb: false, bach: ['escribe', 'p', 'izq'] }); V.vela(false);
+  const prem = el('div', '', V.E); prem.id = 'premio'; const cardTop = Math.max(60, Math.round((V.H - 560) / 2) - 20);
+  const card = el('div', 'tarj', prem, P.html.replace('</h2>', '</h2><div class="estr">' + [0, 1, 2].map(() => ESTRELLA).join('') + '</div>')); card.style.top = cardTop + 'px'; card.querySelector('.selloesp').remove(); void card.offsetWidth; card.classList.add('ver'); A.pagina();
   await dormir(1.2);
   const idHoy = l1 ? 'b-c1-042-' + sfx() : 'b-c1-076'; plumaEn($('#l-hoy'), P.hoy, durVoz(idHoy)); await bach(idHoy); await dormir(.8);
   plumaEn($('#l-prox'), P.prox, durVoz(l1 ? 'b-c1-043' : 'b-c1-077') + (l1 ? durVoz('b-c1-087') : 0)); await bach(l1 ? 'b-c1-043' : 'b-c1-077'); if (l1) await bach('b-c1-087'); await dormir(.6);
   const idc = l1 ? 'b-c1-044' : 'b-c1-078'; await bach(idc);
-  // espera: cualquier tecla = la marqué (30 s lección 1; 1 min Preludio; si no toca, sigue solo)
-  C.arr.idx = 0; C.arr.esperando = [60]; C.arr.modo = 'casilla'; C.arr.paso = 'casilla'; C.arr.diag = false; C.arr.serial = (C.arr.serial || 0) + 1; Quieto.parar();
-  const elegida = new Promise(rs => { [['op-rep', 'repetir'], ['op-sig', 'siguiente']].forEach(([id, v]) => { const b = document.getElementById(id); if (b) b.onclick = () => { C.clase.despues = v; $('#opc').querySelectorAll('button').forEach(x => x.disabled = true); b.classList.add('puesto'); rs({ n: -2 }); }; }); });
-  const ev = await Promise.race([Esc.sig(l1 ? 30 : 60), elegida]); C.arr.modo = null; if (ev) { $('.selloesp').classList.add('ok'); A.selloPagina(); } await dormir(.8);
-  // el aplauso: Bach, Tic y Mozart
-  V.pj.bach.style.opacity = 0;
-  { const pg = $('.pagina'); pc.style.transition = 'background .5s'; pc.style.background = 'transparent'; pg.style.transition = 'transform .6s'; pg.style.transform = 'translate(-50%,-66%) scale(.62)'; await dormir(.7); } // la página sube y se achica: se ven los tres enteros a los lados
-  // Bach, Tic y Mozart aplauden: cuadros completos (pose «aplaude») si hay hojas; si no, los recortes de siempre
-  const AP = { bach: [190, 430, 10], tic: [640, 230, 24], mozart: [1090, 430, 10] }; // [centro x, alto, pie] con cuadros completos
-  [['apB', 'bach', SP.ap.bach, 6, 300, 10, 12], ['apT', 'tic', SP.ap.tic, 560, 150, 24, 0], ['apM', 'mozart', SP.ap.mozart, 970, 300, 10, 12]].forEach(([k, id, sp, x, w, bot, fade]) => { const h = AP[id], e = V.persona(id, 'aplaude', h[0], h[1], h[2], 30); if (e) V.pj[k] = e; else V.sp(k, sp, x, 0, w, { bottom: bot, z: 30, resp: false, fade }); });
-  ['apB', 'apT', 'apM'].forEach(k => V.pj[k].classList.add('habla')); A.aplauso(); A.feliz();
-  V.est.cartelaArriba = true; const pm = moz('m-gen-001', { quedar: false }); await bach('b-gen-037'); await pm; await dormir(1.4);
-  ['apB', 'apT', 'apM'].forEach(k => { V.pj[k].classList.remove('habla'); V.pj[k].style.opacity = 0; });
-  { const pg = $('.pagina'); pg.style.transform = ''; pc.style.background = 'rgba(14,8,2,.45)'; }
-  // la próxima página asoma con su cinta roja
-  V.bach('escribe', 'p', 'izq'); $('.pagina').classList.add('sigue'); $('.prox').classList.add('ver'); A.pagina(); await dormir(3);
-  if (C.clase.despues) { pc.classList.remove('on'); V.oscuro(false); V.vela(false); lg('despues', { v: C.clase.despues }); return; } // eligió repetir o seguir: no hay adiós ni vela
+  // el premio: Bach pasa a la fila de los que aplauden (láminas), así que su dibujo de escribir se retira
+  V.ocultar('bach'); V.est.bach = null; C.arr.idx = 0; C.arr.esperando = []; C.arr.modo = null; Quieto.parar(); await premioFinal(P, n, card, cardTop);
+  V.bach('escribe', 'p', 'izq'); await dormir(.5);
   // adiós: tecla aguda cierra el cuaderno con el acorde final (DO mayor)
   const r = await control({ pre: 'b-gen-023-' + sfx(), quieto: [[180, 3]] });
-  pc.classList.remove('on'); if (!Sfx.juega('arpa-cierre', .9)) [36, 48, 55, 60, 64, 67, 72].forEach((x, i) => T.enAudio(T.vt + .05 + i * .02, at => A.piano(x, 66, at, 3))); await dormir(1.2); // arpa real de cierre; sin archivo, el acorde de DO mayor
+  prem.style.transition = 'opacity .5s'; prem.style.opacity = 0; if (!Sfx.juega('arpa-cierre', .9)) [36, 48, 55, 60, 64, 67, 72].forEach((x, i) => T.enAudio(T.vt + .05 + i * .02, at => A.piano(x, 66, at, 3))); await dormir(1.2); prem.remove(); // arpa real de cierre; sin archivo, el acorde de DO mayor
   await bach('b-gen-026');
   // Bach sopla la vela
-  const v = V.vela(true); v.classList.add('apaga'); V.oscuro(true); A.velaSoplo(); await dormir(2.5); lg('vela-apagada', {}); C.clase.velaApagada = true;
+  V.vela(true, 1160, 340).classList.add('ll'); const v = V.vela(true); v.classList.add('apaga'); V.oscuro(true); A.velaSoplo(); await dormir(2.5); lg('vela-apagada', {}); C.clase.velaApagada = true;
 }
 
 // ---------- el guion de cada clase ----------
@@ -3255,7 +3535,7 @@ async function mostrarPortada() {
   C.pantalla = 'portada'; V.sello.style.opacity = .9; V.btnPausa.style.display = 'none'; const flujo = ++Flujo.activo;
   V.fondo('portada-fondo'); V.bach(null); V.tic(null); V.limpiarPj(); V.tira(0); V.palabras(null);
   const p = V.pantalla('portada', true); p.innerHTML = '<div class="velo"></div><div class="logo ver" style="--s:1"><img class="m" src="arte/logo-m-capital-1k.webp" alt=""><div class="tx"><span class="ip">i&nbsp;Piano</span><span class="sb">El cuaderno de Bach</span></div></div><div class="letrero" style="opacity:0">Toca la nota DO</div>';
-  p.style.background = 'transparent'; p.style.zIndex = 5; p.style.opacity = ''; p.style.transition = ''; $('.logo', p).style.transform = 'translateX(-50%) scale(.6)';
+  p.style.background = 'transparent'; p.style.zIndex = 5; p.style.opacity = ''; p.style.transition = ''; 
   respiran(p);
   V.kb.mostrar(true, { grande: true, lo: 36, hi: 96 }); V.kb.limpiar(); const dos = []; for (let n = 36; n <= 96; n++) if (n % 12 === 0) dos.push(n); V.kb.poner(dos, 'ten'); V.kb.marcaDO(true);
   V.pantalla('logo', false); await dormirG(.9); if (flujo !== Flujo.activo) return;
@@ -3271,15 +3551,16 @@ async function mostrarPortada() {
 // los niños «respiran»: una copia de la zona del piano en la portada, con bordes difuminados, que se escala apenas
 function respiran(p) {
   p.querySelectorAll('.resp').forEach(x => x.remove()); if (!respiran.enganche) { respiran.enganche = true; addEventListener('resize', () => setTimeout(() => { const pp = V.pantallas.portada; if (pp && C.pantalla === 'portada') respiran(pp); }, 60)); }
-  // portada por capas (2400×1350): el salón vacío de fondo (V.fondo), Sarah y David al clave (respiran) y Bach que invita (apenas se mece); posiciones medidas sobre la portada final aprobada
-  const H = V.H, s = Math.max(1280 / 2400, H / 1350), ox = (1280 - 2400 * s) / 2, oy = (H - 1350 * s) / 2;
-  const kbTop = H - 168; // el teclado espejo grande tapa abajo: los pies de cada uno quedan justo sobre las teclas
-  const capa = (nombre, w, h, k, x, y, anim, origen) => {
-    const w0 = w * k * s, h0 = h * k * s, y0 = y * s + oy, f = Math.min(1, (kbTop + 4 - y0) / h0), ww = w0 * f, hh = h0 * f, cx = x * s + ox + w0 / 2;
-    const d = el('div', 'resp', p); d.style.cssText = 'position:absolute;left:' + Math.max(8, Math.min(1280 - ww - 8, cx - ww / 2)) + 'px;top:' + (kbTop + 4 - hh) + 'px;width:' + ww + 'px;height:' + hh + 'px;background:url(arte/' + nombre + '.webp) 0 0/100% 100% no-repeat;transform-origin:' + origen + ';animation:' + anim + ';pointer-events:none;z-index:1'; return d;
+  // portada por capas (2400×1350): el salón de fondo (V.fondo), Sarah y David al clave y Bach que invita. Los pies de todos quedan ~8 px POR ENCIMA del borde del teclado ;
+  // Bach a ~72 % del alto libre. En vertical: logo al 80 % del ancho, niños y Bach juntos en el centro y el teclado abajo.
+  const H = V.H, vert = innerHeight > innerWidth, kbTop = H - 168 /* borde superior del teclado grande (156 de alto + 12 de margen) */, pie = kbTop - 8, libre = kbTop;
+  const capa = (nombre, w, h, alto, cx, anim, origen) => {
+    const ww = alto * w / h, d = el('div', 'resp', p); d.style.cssText = 'position:absolute;left:' + Math.max(8, Math.min(1280 - ww - 8, cx - ww / 2)) + 'px;top:' + (pie - alto) + 'px;width:' + ww + 'px;height:' + alto + 'px;background:url(arte/' + nombre + '.webp) 0 0/100% 100% no-repeat;transform-origin:' + origen + ';animation:' + anim + ';pointer-events:none;z-index:1'; return d;
   };
-  capa('portada-ninos', 1712, 1474, .52, 70, 514, 'resp 4.2s ease-in-out infinite', '40% 92%');
-  capa('portada-bach', 1323, 1900, .5, 1640, 340, 'resp 5.6s ease-in-out infinite .8s', '50% 96%');
+  const ab = Math.round(libre * (vert ? .5 : .72)), an = Math.round(ab * (vert ? .78 : .72));
+  capa('portada-ninos', 1712, 1474, an, vert ? 360 : 70 + an * 1712 / 1474 / 2, 'resp 3.6s ease-in-out infinite alternate -2.3s', '40% 100%');
+  capa('portada-bach', 1323, 1900, ab, vert ? 880 : 1280 - 36 - ab * 1323 / 1900 / 2, 'resp 3.6s ease-in-out infinite alternate', '50% 100%');
+  const lg_ = $('.logo', p); if (lg_) { const ww = lg_.offsetWidth || 1000, sc = vert ? Math.min(1.1, 1024 / ww) : .6; lg_.style.transform = 'translateX(-50%) scale(' + sc.toFixed(3) + ')'; lg_.style.top = (vert ? 40 : 22) + 'px'; const lt = $('.letrero', p); if (lt) lt.style.top = (vert ? Math.round(lg_.offsetHeight * sc + 56) : 300) + 'px'; }
 }
 
 // ---------- ¿Quién toca hoy? ----------
@@ -3294,16 +3575,16 @@ function lecciónProxima(n) { const seq = n === 'david' ? ['preludio', 'l1'] : [
 async function quienToca(post) {
   const flujo = ++Flujo.activo; C.pantalla = 'quien'; C.quien = null; V.fondo('rincon-dia'); V.limpiarPj(); V.tira(0); V.btnPausa.style.display = 'none'; V.palabras(null);
   { const pp = V.pantallas.portada; if (pp) { pp.style.transition = 'none'; pp.style.opacity = 0; pp.classList.remove('on'); } const pc0 = V.pantallas.cuaderno; if (pc0) { pc0.classList.remove('on'); pc0.style.transition = 'opacity .8s'; pc0.style.opacity = 0; setTimeout(() => { if (C.pantalla === 'quien') pc0.innerHTML = ''; }, 900); } }
-  const p = V.pantalla('quien', true); p.style.background = 'rgba(30,18,6,.28)'; const hoy = Dia.hoy();
+  const p = V.pantalla('quien', false); p.style.background = 'rgba(30,18,6,.28)'; const hoy = Dia.hoy(); /* fundido en dos tiempos: sale lo anterior y LUEGO entran los retratos */
   const sell = n => G.d.ninos[n].ultima === hoy;
   p.innerHTML = ['david', 'sarah'].map((n, i) => '<div class="retr ' + (sell(n) ? 'sell' : '') + '" data-n="' + n + '" style="left:' + (i ? 910 : 70) + 'px"><div class="ov" style="background-image:url(' + SP.ret[n].url + ')"><i></i></div><div class="nom">' + NOMBRES[n] + '</div><div class="cuadcerr"></div><div class="jsb sellado">JSB</div></div>').join('');
   V.kb.mostrar(true, { grande: true, lo: 36, hi: 84 }); V.kb.limpiar(); V.kb.poner([60], 'ten');
   V.bach(null);
   const retr = n => $('.retr[data-n=' + n + ']', p); let elegido = null, ult = T.vt, hecho = false; const venia = n => { const r = retr(n); r.classList.add('venia'); const vw = n === 'david' ? 170 : 200, vx = n === 'david' ? 382 : 710; let sp = V.persona(n, 'saluda', vx + vw / 2, 360, 176, 30); // cuerpo entero: da un paso al centro y hace una venía (se inclina) 
-    if (sp) { sp.style.transition = 'opacity .5s, transform .6s ease'; sp.style.transformOrigin = '50% 100%'; sp.style.opacity = 0; void sp.offsetWidth; sp.style.opacity = 1; setTimeout(() => { sp.style.transform = 'rotate(' + (n === 'david' ? 7 : -7) + 'deg) translateY(8px)'; }, 650 / T.vel + 200); setTimeout(() => { sp.style.transform = ''; }, 1500 / T.vel + 300); }
+    if (sp) { sp.style.transition = 'opacity .3s, transform .6s ease'; sp.style.transformOrigin = '50% 100%'; { const P0 = Pers.inst[n]; if (P0) { P0.sinResp = true; sp.classList.remove('respv'); setTimeout(() => { P0.sinResp = false; }, 2300 / T.vel + 300); } } sp.style.opacity = 0; void sp.offsetWidth; sp.style.opacity = 1; setTimeout(() => { sp.style.transform = 'rotate(' + (n === 'david' ? 7 : -7) + 'deg) translateY(8px)'; }, 650 / T.vel + 200); setTimeout(() => { sp.style.transform = ''; }, 1500 / T.vel + 300); }
     else { sp = V.sp('venia', SP[n].venia, vx, 0, vw, { bottom: 176, z: 30, resp: false }); sp.style.transition = 'opacity .5s'; }
     setTimeout(() => { r.classList.remove('venia'); sp.style.opacity = 0; if (sp.style.transform) sp.style.transform = ''; }, 1900 / T.vel + 300); };
-  await dormirG(.5); if (flujo !== Flujo.activo) return;
+  await dormirG(.45); if (flujo !== Flujo.activo) return; p.classList.add('on');
   let ocupado = true; const intro = (async () => { if (post) { await Voz.decir('bach', 'b-gen-004'); if (post.hermanoPendiente) { retr(post.otro).classList.add('brilla'); await Voz.decir('bach', 'b-gen-028'); } } else { await Voz.decir('bach', 'b-gen-001'); await Voz.decir('bach', 'b-gen-002'); } ocupado = false; ult = T.vt; })(); fondo(intro);
   C.arr.quienListo = true;
   const rep = T.en(20, function r() { if (hecho || C.pantalla !== 'quien') return; if (T.vt - ult >= 19.9 && !ocupado) { fondo(Voz.decir('bach', 'b-gen-002')); ult = T.vt; } T.en(5, r, true); }, true);
@@ -3319,11 +3600,11 @@ async function bach_(r) { await Voz.decir('bach', 'b-gen-035-' + (r === 'david' 
 
 // ---------- ya hizo su lección hoy (§1.5): página, oír mi página, dúo libre ----------
 async function yaHizo(n) {
-  C.pantalla = 'ya-hizo'; V.pantalla('quien', false); V.fondo('sala-tarde'); V.limpiarPj(); V.kb.mostrar(false); V.bach('libro', 'm', 'izq'); const k = G.d.ninos[n], h = k.hechas[k.hechas.length - 1] || { id: 'l1' };
-  const P = paginaHTML(h.id, n), pc = V.pantalla('cuaderno', true); pc.style.opacity = ''; pc.style.transition = ''; pc.style.background = 'rgba(14,8,2,.35)'; pc.innerHTML = '<div class="pagina">' + P.html + '</div>'; plumaEn($('#l-hoy'), P.hoy, .1); plumaEn($('#l-prox'), P.prox, .1);
+  C.pantalla = 'ya-hizo'; V.pantalla('quien', false); V.fondo('sala-tarde'); V.limpiarPj(); V.kb.mostrar(false); V.bach('libro', 'g', 'izq'); const k = G.d.ninos[n], h = k.hechas[k.hechas.length - 1] || { id: 'l1' };
+  const P = paginaHTML(h.id, n), pc = V.pantalla('cuaderno', true); pc.style.opacity = ''; pc.style.transition = ''; pc.style.background = 'rgba(14,8,2,.35)'; pc.innerHTML = '<div class="pagina der">' + P.html + '<div class="sello-hoy">JSB</div></div>'; /* tarjeta al 46 % a la derecha, con el sello JSB de hoy */ plumaEn($('#l-hoy'), P.hoy, .1); plumaEn($('#l-prox'), P.prox, .1);
   // volver a entrar el mismo día: nunca se queda fuera → puede repetir la lección de hoy (DO del medio) o adelantar la de mañana (RE)
-  const hoyOk = k.ultima === Dia.hoy(), prox0 = lecciónProxima(n), rid = hoyOk ? h.id : (prox0 || h.id), prox = hoyOk ? prox0 : null, tarj = (tecla, txt) => '<div style="background:#fffdf3;border:4px solid #c9971a;border-radius:16px;padding:10px 18px;font:700 26px Andika,sans-serif;color:#2c1a0c;text-align:center;box-shadow:0 6px 14px rgba(0,0,0,.35)"><div style="font-size:20px;color:#1d3a8a">' + tecla + '</div>' + txt + '</div>';
-  const op = document.createElement('div'); op.id = 'ya-opciones'; op.style.cssText = 'position:absolute;left:0;right:0;bottom:26px;display:flex;gap:22px;justify-content:center;z-index:40;pointer-events:none';
+  const hoyOk = k.ultima === Dia.hoy(), prox0 = lecciónProxima(n), rid = hoyOk ? h.id : (prox0 || h.id), prox = hoyOk ? prox0 : null, tarj = (tecla, txt) => '<div style="background:#fffdf3;border:4px solid #c9971a;border-radius:16px;padding:8px 16px;font:700 21px Andika,sans-serif;color:#2c1a0c;text-align:center;box-shadow:0 6px 14px rgba(0,0,0,.35)"><div style="font-size:17px;color:#1d3a8a">' + tecla + '</div>' + txt + '</div>';
+  const op = document.createElement('div'); op.id = 'ya-opciones'; op.style.cssText = 'position:absolute;left:0;right:0;bottom:176px;display:flex;gap:22px;justify-content:center;z-index:40;pointer-events:none';
   op.innerHTML = tarj('Toca DO del medio', 'Hacer otra vez la lección de hoy') + (prox ? tarj('Toca RE', 'Hacer la lección de mañana') : '') + tarj('Tecla más aguda', 'Escuchar a Mozart') + tarj('Tecla más grave', 'Otro niño'); pc.appendChild(op); V.kb.mostrar(true, { lo: 48, hi: 72 }); V.kb.pista(prox ? [60, 62] : [60], true);
   await Voz.decir('bach', 'b-gen-005'); await Voz.decir('bach', 'b-gen-036'); await Voz.decir('bach', 'b-gen-030'); // solo oír su página o escuchar a Mozart (sin dúo libre, decisión de Daniel)
   Esc.control = null; let res = null; const quieto = T.en(120, () => { res = 'dormir'; Esc.libre && Esc.libre({ n: -1 }); }, true);
@@ -3341,7 +3622,7 @@ async function yaHizo(n) {
 }
 async function duoLibre(tipo, n) {
   C.clase = { nino: n, tipo, reg: {}, idx: 0, libre: true, enMomento: false }; escenaDuo(n, tipo === 'l1'); const K = MUSICA.k265;
-  if (tipo === 'l1') { V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, yIni: 46, sep: 118 }, PART_POS); await Duo.entrada({ base: 0, c0: 5, id4: 'b-c1-041', notas: [{ c: 5, i: 0, n: 76 }, { c: 5, i: 1, n: 76 }, { c: 6, i: 0, n: 74 }, { c: 6, i: 1, n: 74 }, { c: 7, i: 0, n: 72 }] }); }
+  if (tipo === 'l1') { V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, yIni: 46, sep: 118 }, PART_DUO); await Duo.entrada({ base: 0, c0: 5, id4: 'b-c1-041', notas: [{ c: 5, i: 0, n: 76 }, { c: 5, i: 1, n: 76 }, { c: 6, i: 0, n: 74 }, { c: 6, i: 1, n: 74 }, { c: 7, i: 0, n: 72 }] }); }
   else { V.palabras(['RE', 'RE', 'DO'], 'todas'); await Duo.entrada({ base: 0, c0: 6, id4: 'b-c1-074', notas: [{ c: 6, i: 0, n: 74 }, { c: 6, i: 1, n: 74 }, { c: 7, i: 0, n: 72 }] }); }
   V.partitura(null); V.palabras(null); C.clase = null; await dormirG(.5);
 }
@@ -3363,8 +3644,10 @@ const Clase = {
       else if (nv === 3) { Pausa.abrir('sola', { sola: true }); }
     };
     Grab.activa = false; let fin = 'completa';
+    reg.saltados = []; C.clase.ej0s = []; let salto = null;
     for (let idx = inicio; idx < L.momentos.length; idx++) {
-      C.clase.idx = idx; C.clase.momento = L.momentos[idx][0]; C.clase.tMom = T.vt; C.clase.ej0 = (reg.medido || []).length; lg('momento', { tipo, idx, nombre: C.clase.momento }); if (idx > inicio) A.seccion(); // arpa de cambio de sección
+      C.clase.idx = idx; C.clase.momento = L.momentos[idx][0]; C.clase.tMom = T.vt; C.clase.ej0 = (reg.medido || []).length; if (C.clase.ej0s[idx] == null) C.clase.ej0s[idx] = C.clase.ej0; lg('momento', { tipo, idx, nombre: C.clase.momento }); if (idx > inicio) A.seccion(); // arpa de cambio de sección
+      reg.saltados = reg.saltados.filter(x => x.idx !== idx); try { V.padres.refrescar(); } catch (e) { } // volver a un momento saltado lo «des-salta»
       if (!op.prueba) { k.parcial = { tipo, idx, fecha: hoy, ms: Dia.ms() }; G.guardar(); }
       for (;;) {
         C.clase.enMomento = true;
@@ -3375,10 +3658,19 @@ const Clase = {
           if (e !== CANCELA) { console.error(e); fin = 'error'; break; }
           if (C.accion === 'terminar') { C.accion = null; fin = 'terminada'; break; }
           if (C.accion === 'reiniciar') { C.accion = null; continue; }
+          if (C.accion === 'ir') { // modo padres: «saltar momento», «momento anterior» o «Ir a…»
+            const dest = Math.max(0, Math.min(L.momentos.length - 1, C.accionA == null ? idx + 1 : C.accionA)); C.accion = null; C.accionA = null;
+            if (dest > idx) { // hacia adelante: lo que se deja sin hacer queda «saltado por papá» y sus ejercicios a medias no cuentan
+              reg.medido.length = Math.min(reg.medido.length, C.clase.ej0);
+              for (let j = idx; j < dest; j++) if (!reg.saltados.some(x => x.idx === j)) reg.saltados.push({ idx: j, momento: L.momentos[j][0], por: 'papá' });
+            } else if (C.clase.ej0s[dest] != null) reg.medido.length = Math.min(reg.medido.length, C.clase.ej0s[dest]);
+            salto = dest; lg('salto-papa', { de: idx, a: dest }); break;
+          }
           fin = 'terminada'; break;
         }
       }
       C.clase.enMomento = false; if (fin !== 'completa') break;
+      if (salto != null) { idx = salto - 1; salto = null; }
     }
     A.padOff(1); C.clase.enMomento = false; wakeLock(false); V.btnPausa.style.display = 'none'; Quieto.parar(); Quieto.alQuieto = null;
     if (fin === 'completa' && !op.prueba) {
@@ -3392,6 +3684,13 @@ const Clase = {
 };
 
 // ---------- panel de papá: ahora vive en panel.js ----------
+// ---------- modo padres: atajos de computador (solo ?sim=1 o ?padres=1) y vuelta del panel a la barra ----------
+addEventListener('keydown', e => {
+  if (!Padres.atajos() || !Padres.enClase() || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.code === 'KeyP') { e.stopImmediatePropagation(); e.preventDefault(); if (Padres.activa()) Padres.seguir(); else Padres.abrir(); }
+  else if (e.code === 'ArrowRight' && Padres.activa()) { e.stopImmediatePropagation(); e.preventDefault(); Padres.saltar(); }
+}, true);
+setTimeout(() => { const cerrar0 = Panel.cerrar; Panel.cerrar = function () { cerrar0.apply(this, arguments); if (Padres.activa()) { V.padres.mostrar(true); lg('padres', { que: 'vuelve-del-panel' }); } }; }, 0); // el panel abierto desde la barra vuelve a la barra, sin reiniciar el momento
 // ---------- el recorrido ----------
 async function sesion() {
   let prueba = null; try { prueba = sessionStorage.getItem('mp-prueba'); sessionStorage.removeItem('mp-prueba'); } catch (e) { }
@@ -3439,7 +3738,7 @@ const pnT = (x, y, t, o) => { o = o || {}; return '<text x="' + x + '" y="' + y 
 
 const Panel = {
   abrir() {
-    if (C.panel) return; C.panel = true; V.pantalla('panel', true); Panel.dibujar(); lg('panel', {}); if (C.clase && !C.pausa) { Pausa.abrir('panel', { tecla: false }); V.pantalla('pausa', false); }
+    if (C.panel) return; C.panel = true; Panel.tab = 'semana'; Panel.det = null; V.pantalla('panel', true); Panel.dibujar(); lg('panel', {}); if (C.clase && !C.pausa) { Pausa.abrir('panel', { tecla: false }); V.pantalla('pausa', false); }
   },
   cerrar() { C.panel = false; V.pantalla('panel', false); if (C.pausa && C.pausa.motivo === 'panel') { Pausa.otra(); } },
   // «Sonido del piano»: Salamander de la tablet o el piano que tocamos (MIDI de salida)
@@ -3463,92 +3762,88 @@ const Panel = {
 
   // ---------- gráficas (SVG por código; azul tinta, oro, rojo sello y verdes suaves; sin 3D) ----------
   vacio(w, h, t) { return '<svg viewBox="0 0 ' + w + ' ' + h + '" class="gr">' + pnT(w / 2, h / 2 + 4, t, { s: 14, c: PN.suave }) + '</svg>'; },
-  // (a) minutos de práctica por día, últimos 14 días
+  // minutos de práctica por día, últimos 14 días (barras redondeadas, hoy en oro, promedio punteado)
   gMinutos(n) {
-    const d = Panel.minPorDia(n, 14), W = 520, H = 168, x0 = 30, y0 = 14, x1 = W - 6, y1 = H - 28, mx = Math.max(20, Math.ceil(Math.max(...d.map(x => x.min)) / 10) * 10);
-    if (!d.some(x => x.min > 0)) return Panel.vacio(W, 80, 'Todavía no hay clases guardadas');
-    let g = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="gr" role="img" aria-label="Minutos de práctica por día">';
-    [0, .5, 1].forEach(k => { const y = y1 - k * (y1 - y0); g += '<path d="M' + x0 + ' ' + y + 'H' + x1 + '" stroke="' + PN.rejilla + '" stroke-width="1"' + (k ? ' stroke-dasharray="3 4"' : '') + '/>' + pnT(x0 - 6, y + 4, Math.round(mx * k), { a: 'end', s: 11 }); });
-    const bw = (x1 - x0) / d.length;
+    const d = Panel.minPorDia(n, 14), W = 560, H = 150, x0 = 34, y0 = 16, x1 = W - 4, y1 = H - 26, mx = Math.max(20, Math.ceil(Math.max(...d.map(x => x.min)) / 10) * 10);
+    if (!d.some(x => x.min > 0)) return Panel.vacio(W, H, 'Todavía no hay clases guardadas');
+    let g = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="gr" role="img" aria-label="Minutos de práctica por día, últimos 14 días">';
+    [0, .5, 1].forEach(k => { const y = y1 - k * (y1 - y0); g += '<path d="M' + x0 + ' ' + y + 'H' + x1 + '" stroke="' + PN.rejilla + '" stroke-width="1"' + (k ? ' stroke-dasharray="3 4"' : '') + '/>' + pnT(x0 - 6, y + 5, Math.round(mx * k), { a: 'end', s: 14 }); });
+    const bw = (x1 - x0) / d.length, prom = d.reduce((a, x) => a + x.min, 0) / d.length, yp = y1 - prom / mx * (y1 - y0);
     d.forEach((x, i) => { const cx = x0 + bw * (i + .5), h = x.min / mx * (y1 - y0), hoy = i === d.length - 1;
-      if (x.min > 0) g += '<rect x="' + (cx - bw * .3) + '" y="' + (y1 - h) + '" width="' + bw * .6 + '" height="' + h + '" rx="4" fill="' + (hoy ? PN.oro : PN.azul) + '"><title>' + fCorta(x.f) + ' · ' + x.min + ' min</title></rect>' + pnT(cx, y1 - h - 4, Math.round(x.min), { s: 11, c: PN.tinta, w: 700 });
+      if (x.min > 0) g += '<rect x="' + (cx - bw * .32) + '" y="' + (y1 - h) + '" width="' + bw * .64 + '" height="' + h + '" rx="5" fill="' + (hoy ? PN.oro : PN.azul) + '"><title>' + fCorta(x.f) + ' · ' + x.min + ' min</title></rect>';
       else g += '<circle cx="' + cx + '" cy="' + (y1 - 3) + '" r="2" fill="' + PN.rejilla + '"/>';
-      if (i % 2 === (d.length - 1) % 2) g += pnT(cx, H - 10, fCorta(x.f).replace(' ', '&nbsp;'), { s: 10.5 });
+      if (i % 3 === (d.length - 1) % 3) g += pnT(cx, H - 6, fCorta(x.f).replace(' ', '&nbsp;'), { s: 14 });
     });
+    g += '<path d="M' + x0 + ' ' + yp + 'H' + x1 + '" stroke="' + PN.sello + '" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round"/>' + '<rect x="' + (x1 - 118) + '" y="' + (yp - 22) + '" width="118" height="20" rx="10" fill="#fffcf0" fill-opacity=".92"/>' + pnT(x1 - 6, yp - 8, 'promedio ' + Math.round(prom) + ' min', { a: 'end', s: 14, c: PN.sello, w: 700 });
     return g + '</svg>';
   },
-  // (b) lecciones completadas y racha: números grandes + los últimos 14 días como puntos
-  gRacha(n) {
-    const k = G.d.ninos[n], d = Panel.minPorDia(n, 14), r = Panel.racha(n), comp = k.hechas.length, W = 520, H = 96;
-    let g = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="gr" role="img" aria-label="Lecciones completadas y racha">';
-    g += pnT(6, 44, comp, { s: 44, c: PN.azul, w: 700, a: 'start' }) + pnT(6, 66, comp === 1 ? 'lección completada' : 'lecciones completadas', { s: 12, a: 'start' });
-    g += pnT(176, 44, r, { s: 44, c: r ? PN.oro : PN.suave, w: 700, a: 'start' }) + pnT(176, 66, r === 1 ? 'día seguido' : 'días seguidos', { s: 12, a: 'start' });
-    const x0 = 300, bw = (W - 8 - x0) / 14;
-    d.forEach((x, i) => { const cx = x0 + bw * (i + .5), on = x.min > 0; g += '<circle cx="' + cx + '" cy="38" r="' + (bw * .34) + '" fill="' + (on ? PN.verde : 'none') + '" stroke="' + (on ? PN.verde : PN.rejilla) + '" stroke-width="2"><title>' + fCorta(x.f) + (on ? ' · practicó' : ' · sin clase') + '</title></circle>'; });
-    g += pnT(x0, 70, 'últimos 14 días', { s: 11, a: 'start' }) + pnT(W - 8, 70, 'hoy', { s: 11, a: 'end' });
-    return g + '</svg>';
-  },
-  // (c) acierto por ejercicio en la última clase: barras horizontales con ✓ / ⚠ y, si hay grabación, ▶
-  gEjercicios(n) {
-    const ss = Panel.sesiones(n), u = ss[ss.length - 1]; if (!u || !(u.ejercicios || []).length) return Panel.vacio(520, 80, 'Sin ejercicios medidos todavía');
-    const k = G.d.ninos[n], hayGrab = !!(k.grab && k.grab.length); let L = u.ejercicios.map(e => ({ e, bien: e.ok >= e.total }));
-    if (L.length > 9) { const mal = L.filter(x => !x.bien), bien = L.filter(x => x.bien); L = L.filter(x => mal.includes(x) || bien.slice(0, Math.max(0, 9 - mal.length)).includes(x)).slice(0, 9); }
-    const fh = 25, W = 520, H = L.length * fh + 6, xl = 190, xb = 342, xw = xb - xl - 6; let g = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="gr" role="img" aria-label="Acierto por ejercicio en la última clase">';
-    L.forEach(({ e, bien }, i) => { const y = 3 + i * fh, p = e.total ? e.ok / e.total : 0, col = bien ? PN.verde : PN.sello, tag = e.tag.length > 27 ? e.tag.slice(0, 26) + '…' : e.tag;
-      g += pnT(xl - 28, y + 15, tag, { a: 'end', s: 12, c: PN.tinta }) + '<g class="mk">' + pnT(xl - 14, y + 16, bien ? '✓' : '⚠', { s: 13, c: col, w: 700 }) + '</g>';
-      g += '<rect x="' + xl + '" y="' + (y + 5) + '" width="' + xw + '" height="12" rx="6" fill="' + PN.pista + '"/><rect x="' + xl + '" y="' + (y + 5) + '" width="' + Math.max(p ? 8 : 0, xw * p) + '" height="12" rx="6" fill="' + (bien ? PN.verde2 : '#d79a94') + '" stroke="' + col + '" stroke-width="1.2"><title>' + e.tag + ' · ' + e.ok + ' de ' + e.total + '</title></rect>';
-      g += pnT(xb + 6, y + 15, e.ok + '/' + e.total, { a: 'start', s: 12, c: PN.tinta, w: 700 });
-      if (!bien && hayGrab) g += '<g class="oir" data-n="' + n + '" style="cursor:pointer"><title>oír cómo lo tocó</title><circle cx="' + (xb + 66) + '" cy="' + (y + 11) + '" r="10" fill="' + PN.azul + '"/><path d="M' + (xb + 62.5) + ' ' + (y + 6) + 'l9 5-9 5z" fill="#fff"/></g>' + pnT(xb + 82, y + 15, 'oír cómo lo tocó', { a: 'start', s: 11 });
-    });
-    return g + '</svg>';
+  // los 4 ejercicios más flojos de la última clase: barras horizontales finas, con «oír cómo lo tocó»
+  flojos(n) {
+    const ss = Panel.sesiones(n), u = ss[ss.length - 1]; if (!u || !(u.ejercicios || []).length) return '<div class="vacio">Sin ejercicios medidos todavía</div>';
+    const k = G.d.ninos[n], hayGrab = !!(k.grab && k.grab.length);
+    const L = u.ejercicios.map(e => ({ e, p: e.total ? e.ok / e.total : 1, bien: e.ok >= e.total })).sort((a, b) => a.p - b.p).slice(0, 4);
+    return L.map(({ e, p, bien }) => '<div class="ej' + (bien ? '' : ' mal') + '"><span class="et" title="' + e.tag + '">' + e.tag + '</span><span class="barra"><i style="width:' + Math.max(p ? 6 : 0, p * 100) + '%"></i></span><b>' + e.ok + '/' + e.total + '</b>' + (!bien && hayGrab ? '<button class="oir" data-n="' + n + '" title="oír cómo lo tocó" aria-label="oír cómo lo tocó">&#9654; oír</button>' : '<em></em>') + '</div>').join('');
   },
   // (d) ayudas y aporreos por clase: barras apiladas pequeñas (últimas 10 clases)
   gAyudas(n) {
-    const ss = Panel.sesiones(n).slice(-10); if (!ss.length) return Panel.vacio(520, 70, 'Sin clases todavía');
-    const W = 520, H = 110, x0 = 8, y1 = H - 22, y0 = 8, S = ss.map(s => [s.ayudas ? s.ayudas.demos || 0 : 0, s.ayudas ? s.ayudas.tic || 0 : 0, s.aporreos || 0]), mx = Math.max(3, ...S.map(a => a[0] + a[1] + a[2])), cols = [PN.azul, PN.oro, PN.sello], nom = ['Bach demostró', 'Tic tocó contigo', 'aporreos'];
-    let g = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="gr" role="img" aria-label="Ayudas y aporreos por clase">', bw = Math.min(24, 290 / (ss.length * 1.5));
+    const ss = Panel.sesiones(n).slice(-10); if (!ss.length) return Panel.vacio(400, 70, 'Sin clases todavía');
+    const W = 400, H = 120, x0 = 8, y1 = H - 24, y0 = 8, S = ss.map(s => [s.ayudas ? s.ayudas.demos || 0 : 0, s.ayudas ? s.ayudas.tic || 0 : 0, s.aporreos || 0]), mx = Math.max(3, ...S.map(a => a[0] + a[1] + a[2])), cols = [PN.azul, PN.oro, PN.sello], nom = ['Bach demostró', 'Tic tocó contigo', 'aporreos'];
+    let g = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="gr" role="img" aria-label="Ayudas y aporreos por clase">', bw = Math.min(24, 250 / (ss.length * 1.5));
     g += '<path d="M' + x0 + ' ' + y1 + 'H' + (x0 + ss.length * bw * 1.5) + '" stroke="' + PN.rejilla + '"/>';
-    ss.forEach((s, i) => { let y = y1; const cx = x0 + 6 + i * bw * 1.5; S[i].forEach((v, j) => { if (!v) return; const h = v / mx * (y1 - y0); y -= h; g += '<rect x="' + cx + '" y="' + y + '" width="' + bw + '" height="' + (h - 1) + '" rx="3" fill="' + cols[j] + '"><title>' + fCorta(s.fecha) + ' · ' + nom[j] + ': ' + v + '</title></rect>'; }); g += pnT(cx + bw / 2, H - 8, fCorta(s.fecha).split(' ')[0], { s: 10.5 }); });
-    const lx = 340; nom.forEach((t, j) => { g += '<rect x="' + lx + '" y="' + (20 + j * 24) + '" width="12" height="12" rx="3" fill="' + cols[j] + '"/>' + pnT(lx + 20, 31 + j * 24, t, { a: 'start', s: 12, c: PN.tinta }); });
+    ss.forEach((s, i) => { let y = y1; const cx = x0 + 6 + i * bw * 1.5; S[i].forEach((v, j) => { if (!v) return; const h = v / mx * (y1 - y0); y -= h; g += '<rect x="' + cx + '" y="' + y + '" width="' + bw + '" height="' + (h - 1) + '" rx="3" fill="' + cols[j] + '"><title>' + fCorta(s.fecha) + ' · ' + nom[j] + ': ' + v + '</title></rect>'; }); g += pnT(cx + bw / 2, H - 5, fCorta(s.fecha).split(' ')[0], { s: 14 }); });
+    const lx = 232; nom.forEach((t, j) => { g += '<rect x="' + lx + '" y="' + (20 + j * 24) + '" width="12" height="12" rx="3" fill="' + cols[j] + '"/>' + pnT(lx + 20, 31 + j * 24, t, { a: 'start', s: 14, c: PN.tinta }); });
     return g + '</svg>';
   },
-  anillo(hechas, total) { const r = 30, c = 2 * Math.PI * r, p = total ? Math.min(1, hechas / total) : 0;
-    return '<svg viewBox="0 0 76 76" class="anillo" role="img" aria-label="Unidad 1: ' + hechas + ' de ' + total + '"><circle cx="38" cy="38" r="' + r + '" fill="none" stroke="' + PN.pista + '" stroke-width="9"/><circle cx="38" cy="38" r="' + r + '" fill="none" stroke="' + PN.oro + '" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + (c * p) + ' ' + c + '" transform="rotate(-90 38 38)"/><text x="38" y="44" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="19" fill="' + PN.azul + '">' + hechas + '/' + total + '</text></svg>'; },
+  anillo(hechas, total) { const r = 24, c = 2 * Math.PI * r, p = total ? Math.min(1, hechas / total) : 0;
+    return '<svg viewBox="0 0 64 64" class="anillo" role="img" aria-label="Unidad 1: ' + hechas + ' de ' + total + '"><circle cx="32" cy="32" r="' + r + '" fill="none" stroke="' + PN.pista + '" stroke-width="8"/><circle cx="32" cy="32" r="' + r + '" fill="none" stroke="' + PN.oro + '" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + (c * p) + ' ' + c + '" transform="rotate(-90 32 32)"/><text x="32" y="38" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="16" fill="' + PN.azul + '">' + hechas + '/' + total + '</text></svg>'; },
 
-  detalle(n) { // el registro fino de la última clase (lo que había antes), plegado
-    const k = G.d.ninos[n], x = ['preludio', 'l1'].filter(z => k.reg[z]).pop(); if (!x) return '';
+  detalle(n) { // el registro fino de la última clase, para el panel lateral
+    const k = G.d.ninos[n], x = ['preludio', 'l1'].filter(z => k.reg[z]).pop(); if (!x) return '<div class="fila">Todavía no hay una clase guardada.</div>';
     const r = k.reg[x], c = r.cnt || {}, med = (r.medido || []).map(m => m.tag + ': ' + (m.ok ? '✓' : '·') + ' ' + m.aciertos + '/' + m.total + (m.intentos > 1 ? ' (' + m.intentos + '.º intento)' : '')).join('<br>');
-    return '<details class="det"><summary>Detalle de la última clase · ' + NOM_LEC[x] + ' · ' + r.fecha + '</summary>' + (n === 'sarah' && k.reto ? '<div class="fila">Reto de entrada: ' + (k.reto.do4 || '') + ' · DO encontrados ' + (k.reto.doTodos || '') + ' · ecos ' + (k.reto.ecos || '') + '</div>' : '') + (n === 'david' && k.reto && k.reto.partes ? '<div class="fila">Repaso: ' + Object.entries(k.reto.partes).map(([a, b]) => a + ' ' + (b ? '✓' : '✗')).join(' · ') + '</div>' : '') +
-      '<div class="fila">Lo medido:<br>' + (med || '—') + '</div><div class="fila">Manos en las teclas: <b>' + (r.manosPct != null ? r.manosPct + ' %' : '—') + '</b> del tiempo de piano</div><div class="fila">Fallos ' + (c.fallos || 0) + ' · «toca otra cosa» ' + (c.otras || 0) + ' · quieto ' + (c.quieto || 0) + (r.aporreos && r.aporreos.length ? ' · aporreos en ' + r.aporreos.map(a => 'momento ' + (a.momento + 1)).join(', ') : '') + '</div><div class="fila">Duetos con Mozart (aciertos/notas): ' + ((r.duo || []).join(' · ') || '—') + '</div><div class="fila">Para el viernes: ¿numeró bien los dedos? ¿mano redonda en el dedo 1?</div></details>';
+    return '<div class="fila"><b>' + NOM_LEC[x] + ' · ' + r.fecha + '</b></div>' + (n === 'sarah' && k.reto ? '<div class="fila">Reto de entrada: ' + (k.reto.do4 || '') + ' · DO encontrados ' + (k.reto.doTodos || '') + ' · ecos ' + (k.reto.ecos || '') + '</div>' : '') + (n === 'david' && k.reto && k.reto.partes ? '<div class="fila">Repaso: ' + Object.entries(k.reto.partes).map(([a, b]) => a + ' ' + (b ? '✓' : '✗')).join(' · ') + '</div>' : '') +
+      '<div class="fila">Lo medido:<br>' + (med || '—') + '</div><div class="fila">Manos en las teclas: <b>' + (r.manosPct != null ? r.manosPct + ' %' : '—') + '</b> del tiempo de piano</div><div class="fila">Fallos ' + (c.fallos || 0) + ' · «toca otra cosa» ' + (c.otras || 0) + ' · quieto ' + (c.quieto || 0) + (r.aporreos && r.aporreos.length ? ' · aporreos en ' + r.aporreos.map(a => 'momento ' + (a.momento + 1)).join(', ') : '') + '</div><div class="fila">Duetos con Mozart (aciertos/notas): ' + ((r.duo || []).join(' · ') || '—') + '</div><div class="fila">Para el viernes: ¿numeró bien los dedos? ¿mano redonda en el dedo 1?</div>';
+  },
+  lateral(n) {
+    return '<aside class="lat" role="dialog" aria-label="Detalle de ' + NOMBRES[n] + '"><div class="lat-h"><h2>' + NOMBRES[n] + '</h2><button id="pn-lat-x">Cerrar</button></div><h4>Ayudas y aporreos por clase</h4>' + Panel.gAyudas(n) + '<h4>Última clase</h4>' + Panel.detalle(n) + '</aside>';
   },
   tarjeta(n) {
-    const k = G.d.ninos[n], hoy = Dia.hoy(), sig = lecciónSiguiente(n), seq = SEC[n], hechas = seq.filter(x => k.hechas.some(h => h.id === x)).length, p = k.parcial;
+    const k = G.d.ninos[n], sig = lecciónSiguiente(n), seq = SEC[n], hechas = seq.filter(x => k.hechas.some(h => h.id === x)).length, p = k.parcial, d = Panel.minPorDia(n, 14);
+    const sem = d.slice(7).reduce((a, x) => a + x.min, 0), ant = d.slice(0, 7).reduce((a, x) => a + x.min, 0), dif = Math.round(sem - ant), r = Panel.racha(n);
+    const ss = Panel.sesiones(n), u = ss[ss.length - 1];
     const actual = sig.ninguna ? 'Unidad 1 terminada' : sig.ya ? 'Hoy ya hizo su lección' : NOM_LEC[sig.id];
-    const sub = p ? 'Quedó a medias: ' + NOM_LEC[p.tipo] + ' (momento ' + (p.idx + 1) + ')' : sig.ya ? 'Sello JSB de hoy' : sig.ninguna ? 'Nada pendiente' : 'Le toca hoy';
-    return '<section class="nino" data-n="' + n + '"><header><div class="av av-' + n + '">' + NOMBRES[n][0] + '</div><div class="tt"><h2>' + NOMBRES[n] + '</h2><div class="lec"><b>' + actual + '</b> · ' + sub + '</div></div>' + '<div class="anw">' + Panel.anillo(hechas, seq.length) + '<div class="un">unidad 1</div></div></header>' +
-      '<h4>Minutos de práctica · últimos 14 días</h4>' + Panel.gMinutos(n) + '<h4>Lecciones completadas y racha</h4>' + Panel.gRacha(n) + '<h4>Acierto por ejercicio · última clase</h4>' + Panel.gEjercicios(n) + '<h4>Ayudas y aporreos por clase</h4>' + Panel.gAyudas(n) + Panel.detalle(n) + '</section>';
+    const sub = p ? 'a medias, momento ' + (p.idx + 1) : sig.ya ? 'Sello JSB de hoy' : sig.ninguna ? 'nada pendiente' : 'le toca hoy';
+    const ay = u ? 'Ayudas: Bach ' + ((u.ayudas || {}).demos || 0) + ' · Tic ' + ((u.ayudas || {}).tic || 0) + ' · aporreos ' + (u.aporreos || 0) : 'Ayudas: todavía sin clases';
+    return '<section class="nino" data-n="' + n + '"><header><div class="av av-' + n + '">' + NOMBRES[n][0] + '</div><div class="tt"><h2>' + NOMBRES[n] + '</h2><div class="lec"><b>' + actual + '</b> · ' + sub + '</div></div><div class="anw">' + Panel.anillo(hechas, seq.length) + '<div class="un">unidad 1</div></div></header>' +
+      '<div class="c1"><div class="cifras"><div><b>' + Math.round(sem) + '</b><span>min esta semana' + (u || ant ? ' <em class="' + (dif < 0 ? 'baja' : 'sube') + '">' + (dif >= 0 ? '+' : '−') + Math.abs(dif) + '</em>' : '') + '</span></div><div><b class="' + (r ? 'oro' : 'apag') + '">' + r + '</b><span>' + (r === 1 ? 'día seguido' : 'días seguidos') + '</span></div><div><b>' + k.hechas.length + '</b><span>' + (k.hechas.length === 1 ? 'lección completa' : 'lecciones completas') + '</span></div></div>' +
+      '<h4>Minutos · últimos 14 días</h4>' + Panel.gMinutos(n) + '</div>' +
+      '<div class="c2"><h4>Última clase' + (u ? ' · ' + fCorta(u.fecha) : '') + '</h4><div class="flojos">' + Panel.flojos(n) + '</div><div class="ayu"><span>' + ay + '</span><button class="ver" data-n="' + n + '">Ver detalle</button></div></div></section>';
   },
-  resumen() {
+  chips() {
     const x = new Date(Dia.hoy() + 'T12:00:00'), m = Mus.info(), disp = Entrada.dispositivos.join(', ');
-    return '<div class="res"><div class="tar"><i>Hoy</i><b>' + DIAS_L[x.getDay()] + ' ' + x.getDate() + ' de ' + MESES_L[x.getMonth()] + '</b>' + (G.d.diaFijo ? '<span>día simulado</span>' : '') + '</div>' +
-      '<div class="tar"><i>Piano conectado</i><b><span class="pt ' + (disp ? 'ok' : 'no') + '"></span>' + (disp || 'no detectado') + '</b><span>teclas medidas ' + G.d.calib.lo + ' a ' + G.d.calib.hi + (G.d.ajustes.teclado ? ' · teclado en pantalla' : '') + '</span></div>' +
-      '<div class="tar"><i>Sonido del piano</i><b>' + (m.modo === 'mio' ? 'Mi piano (MIDI)' : 'Salamander (tablet)') + '</b><span>' + (m.ajuste === 'auto' ? 'elegido solo' : 'elegido por ti') + (m.cayo ? ' · sin salida MIDI' : '') + '</span></div></div>';
+    return '<div class="pchips"><span class="pchip"><i>Hoy</i> ' + DIAS_L[x.getDay()] + ' ' + x.getDate() + ' ' + MESES[x.getMonth()] + (G.d.diaFijo ? ' (simulado)' : '') + '</span><span class="pchip"><i>Piano</i> <span class="pt ' + (disp ? 'ok' : 'no') + '"></span>' + (disp || 'no detectado') + '</span><span class="pchip"><i>Sonido</i> ' + (m.modo === 'mio' ? 'Mi piano (MIDI)' : 'Salamander (tablet)') + '</span></div>';
   },
+  tab: 'semana', det: null,
   dibujar() {
-    const p = V.pantalla('panel', true), sf = '<span class="sinfirmar">sin firmar</span>';
-    p.innerHTML = '<div class="pn"><header class="cab"><div class="sellojsb">JSB</div><div class="tit"><h1>Panel de papá</h1><div class="psub">Mi Piano · El cuaderno de Bach' + (G.demo ? ' · <b>datos de muestra (no se guardan)</b>' : '') + '</div></div><a class="bt" id="pn-guia" href="guia/" target="_blank" rel="noopener">Ver la guía</a><button class="bt" id="pn-volver">Volver</button></header>' +
-      Panel.resumen() + '<div class="ninos">' + Panel.tarjeta('sarah') + Panel.tarjeta('david') + '</div>' +
-      '<h3 class="sec">Ajustes</h3><div class="aj">' + Panel.selPiano() + '<div class="grid" id="pb"></div></div>' +
-      '<h3 class="sec">Créditos</h3><div class="cred"><p><b>Invención 1 en Do, BWV 772</b> · Johann Sebastian Bach (BGA, 1853) · transcripción en LilyPond de Jeff Covey, Mutopia Project · licencia CC BY-SA 3.0 ' + sf + '</p><p><b>Tema de las 12 variaciones K. 265</b> · Mozart · edición Breitkopf, 1878 ' + sf + '</p><p><b>Praeludium BWV 846a</b>: sin transcribir (en la guía en papel no suena nada).</p><p>Voces y sonidos generados con ElevenLabs. «Sin firmar» marca lo que Daniel aún no ha firmado.</p></div></div>';
+    const p = V.pantalla('panel', true), sf = '<span class="sinfirmar">sin firmar</span>', T = Panel.tab;
+    const cred = '<details class="cred"><summary>Créditos</summary><p><b>Invención 1 en Do, BWV 772</b> · Johann Sebastian Bach (BGA, 1853) · transcripción en LilyPond de Jeff Covey, Mutopia Project · licencia CC BY-SA 3.0 ' + sf + '</p><p><b>Tema de las 12 variaciones K. 265</b> · Mozart · edición Breitkopf, 1878 ' + sf + '</p><p><b>Praeludium BWV 846a</b>: sin transcribir (en la guía en papel no suena nada).</p><p>Voces y sonidos generados con ElevenLabs. «Sin firmar» marca lo que Daniel aún no ha firmado.</p></details>';
+    p.innerHTML = '<div class="pn"><header class="cab"><div class="sellojsb">JSB</div><div class="tit"><h1>Panel de papá</h1>' + (G.demo ? '<div class="psub"><b>datos de muestra (no se guardan)</b></div>' : '') + '</div>' +
+      '<nav class="pest" role="tablist"><button role="tab" id="pn-t-semana" class="' + (T === 'semana' ? 'on' : '') + '" aria-selected="' + (T === 'semana') + '">Esta semana</button><button role="tab" id="pn-t-ajustes" class="' + (T === 'ajustes' ? 'on' : '') + '" aria-selected="' + (T === 'ajustes') + '">Ajustes</button></nav>' +
+      '<a class="bt" id="pn-guia" href="guia/" target="_blank" rel="noopener">Ver la guía</a><button class="bt" id="pn-volver">Volver</button></header>' +
+      (T === 'semana' ? Panel.chips() + '<div class="ninos">' + Panel.tarjeta('sarah') + Panel.tarjeta('david') + '</div>' + (Panel.det ? '<div class="vel"></div>' + Panel.lateral(Panel.det) : '')
+        : '<div class="aj"><div class="colA">' + Panel.selPiano() + '</div><div class="colB"><div class="herr"><h3>Herramientas</h3><div class="grid" id="pb"></div></div><div class="zona"></div></div></div>') + '</div>';
     p.querySelectorAll('#sel-piano button[data-p]').forEach(x => { x.onclick = () => { Mus.poner(x.dataset.p); Panel.dibujar(); }; });
     const pb = $('#pn-prueba', p); if (pb) pb.onclick = () => Panel.probarPiano();
     $('#pn-volver', p).onclick = () => Panel.cerrar();
+    $('#pn-t-semana', p).onclick = () => { Panel.tab = 'semana'; Panel.dibujar(); }; $('#pn-t-ajustes', p).onclick = () => { Panel.tab = 'ajustes'; Panel.det = null; Panel.dibujar(); };
     p.querySelectorAll('.oir').forEach(x => { x.onclick = () => Panel.oir(x.dataset.n); });
+    p.querySelectorAll('.ver').forEach(x => { x.onclick = () => { Panel.det = x.dataset.n; Panel.dibujar(); }; });
+    const lx = $('#pn-lat-x', p); if (lx) { lx.onclick = () => { Panel.det = null; Panel.dibujar(); }; $('.vel', p).onclick = lx.onclick; }
+    if (T !== 'ajustes') return;
     const b = $('#pb', p), btn = (t, f, c) => { const x = el('button', c || '', b, t); x.onclick = f; return x; };
     btn('Medir teclado', () => Panel.medir()); btn('Teclado en pantalla: ' + (G.d.ajustes.teclado ? 'sí' : 'no'), () => { G.d.ajustes.teclado = !G.d.ajustes.teclado; G.guardar(); Panel.dibujar(); });
     btn('Simular día siguiente', () => { const d = new Date(Dia.hoy() + 'T12:00:00'); d.setDate(d.getDate() + 1); Dia.fijo = G.d.diaFijo = d.toISOString().slice(0, 10); G.guardar(); lg('dia', { fijo: Dia.fijo }); Panel.dibujar(); });
     ['sarah|l1|Probar: Lección 1 de Sarah', 'david|preludio|Probar: Preludio de David', 'david|l1|Probar: Lección 1 de David'].forEach(x => { const [a, c, t] = x.split('|'); btn(t, () => { try { sessionStorage.setItem('mp-prueba', a + ':' + c); } catch (e) { } location.href = location.pathname + location.search; }).title = 'no cuenta en el progreso'; });
-    btn('Borrar progreso', () => { if (confirm('¿Borrar todo el progreso de Sarah y David?')) { G.borrar(); Dia.fijo = null; Panel.dibujar(); lg('borrar', {}); } }, 'pel');
+    const z = $('.zona', p); z.innerHTML = ''; const bp = el('button', 'pel', z, 'Borrar progreso'); bp.onclick = () => { if (confirm('¿Borrar todo el progreso de Sarah y David?')) { G.borrar(); Dia.fijo = null; Panel.dibujar(); lg('borrar', {}); } }; z.insertAdjacentHTML('beforeend', cred);
   },
   medir() {
     const p = V.pantalla('panel', true); const fila = el('div', 'fila med', $('#pb', p), '<b>Toca la tecla MÁS GRAVE del piano…</b>'); const prev = Esc.libre; let paso = 0, lo = null;
@@ -3571,7 +3866,7 @@ function simPoll() {
   const sig = [C.pantalla, a.control ? 1 : 0, a.serial, a.idx, a.modo, (a.esperando || []).length, a.quienListo ? 1 : 0, C.clase ? C.clase.idx : -1].join('|');
   if (sig !== Sim.sig) { Sim.sig = sig; Sim.desde = T.vt; Sim.ok = 0; Sim.d = tipo === 'duda' ? 5 + rnd1() * 4 : 1.3; if (a.guiaMin) Sim.d = Math.max(Sim.d, a.guiaMin); }
   const dt = T.vt - Sim.desde;
-  if (C.pantalla === 'portada') { if (!Sim.pn && dt >= 2.2) { Sim.pn = 1; simTocar(60); } return; } else Sim.pn = 0;
+  if (C.pantalla === 'portada') { if (!Sim.pn && dt >= 2.2 && Esc.libre) { Sim.pn = 1; simTocar(60); } return; } else Sim.pn = 0;
   if (C.pantalla === 'quien') {
     if (!a.quienListo) return; const nota = Sim.quien === 'david' ? 48 : 72;
     if (Sim.qn === 0 && dt >= 1.5) { Sim.qn = 1; Sim.tq = T.vt; simTocar(nota); } else if (Sim.qn === 1 && T.vt - Sim.tq >= 2.8) { Sim.qn = 2; simTocar(nota + 2); } return;
@@ -3632,9 +3927,9 @@ window.__clase = {
       const pc = tapados / (N * N);
       if (pc > .08) out.push({ quien: q, tipo: 'tapado', pct: Math.round(pc * 100), por: Object.keys(por).map(n => n + ' ' + Math.round(por[n] / (N * N) * 100) + '%').join(', ') });
     });
-    // escena del dúo: solo se ve al niño que toca; la partitura grande no la tapa ninguna cartela ni personaje
+    // escena del dúo: se ve al niño que toca (izquierda) y a Mozart (derecha); la partitura grande no la tapa ninguna cartela ni personaje
     if (V.est.duo) {
-      ['bach', 'mozart', 'tic'].forEach(q => { const e = V.pj[q], apaga = x => !x || x.getAnimations().some(an => an.transitionProperty === 'opacity' && an.playState === 'running'); /* aún desvaneciéndose de la escena anterior: no cuenta */ if ((vis(e) && !apaga(e)) || (q === 'tic' && vis(V.pj.ticp) && !apaga(V.pj.ticp))) out.push({ quien: q, tipo: 'no-debe-verse-en-el-duo' }); });
+      ['bach', 'tic'].forEach(q => { const e = V.pj[q], apaga = x => !x || x.getAnimations().some(an => an.transitionProperty === 'opacity' && an.playState === 'running'); /* aún desvaneciéndose de la escena anterior: no cuenta */ if ((vis(e) && !apaga(e)) || (q === 'tic' && vis(V.pj.ticp) && !apaga(V.pj.ticp))) out.push({ quien: q, tipo: 'no-debe-verse-en-el-duo' }); });
       if (Part.visible && Part.cv && vis(Part.cv)) { const pb = caja(Part.cv), area = (pb.x1 - pb.x0) * (pb.y1 - pb.y0); const choca = (nombre, b) => { const w = Math.min(pb.x1, b.x1) - Math.max(pb.x0, b.x0), h = Math.min(pb.y1, b.y1) - Math.max(pb.y0, b.y0); if (w > 0 && h > 0 && w * h / area > .015) out.push({ quien: nombre, tipo: 'sobre-partitura', pct: Math.round(w * h / area * 100) }); };
         if (V.cartelaE && vis(V.cartelaE)) choca('cartela', caja(V.cartelaE)); if (vis(V.pal)) choca('palabras', caja(V.pal)); const nn = C.clase && V.pj[C.clase.nino]; if (nn && vis(nn)) choca('nino', caja(nn)); }
     }
