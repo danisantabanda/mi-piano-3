@@ -11,6 +11,7 @@ const ninoPie = (alto) => { const n = S_(); alto = alto || 430; const bot = V.kb
 // la lista de DO del piano que cuentan (sin las teclas de control)
 const DOs = () => { const r = []; for (let n = G.d.calib.lo; n <= G.d.calib.hi; n++) if (n % 12 === 0 && !Ctl.esControl(n)) r.push(n); return r; };
 const PART_POS = { top: 66, h: 392, w: 1190, escala: 1.35 }; // grande y limpia: casi todo el ancho; en esta escena solo se ve al niño que toca (abajo a la izquierda)
+const PART_DUO = { top: 66, h: 392, w: 830, x: 220, escala: 1.1 }; // dúo con Mozart: el niño a la izquierda y Mozart a la derecha, de cuerpo grande, a los lados de la partitura
 const PART_CHICA = { top: 62, h: 296, w: 620 }; // la partitura estrecha de las escenas con Bach y Tic a la derecha (canto en la práctica del Preludio)
 const POS_TIC = [690, 270, .6]; // a la derecha de las hojas y la partitura (≤ x 700) y a la izquierda de Bach (≥ x 870)
 
@@ -227,13 +228,13 @@ async function mPractica() {
 // ---------- escuchar a Mozart: el tema completo con su partitura, sin que el niño toque (salida del aporreo y «¿tocamos otra vez?») ----------
 async function escucharMozart() {
   const K = MUSICA.k265; V.bach(null); V.tic(null); V.palabras(null); V.est.duo = true; Esc.limpiar(); A.silencio();
-  V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Mozart · 12 variaciones K. 265 · tema', yIni: 46, sep: 118 }, PART_POS);
+  V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Mozart · 12 variaciones K. 265 · tema', yIni: 46, sep: 118 }, PART_DUO);
   await Duo.tocarTodo(); V.partitura(null); V.est.duo = false;
 }
 // ---------- 6 · Música de verdad: el dúo con Mozart ----------
 function frasaA(c0, c1) { const K = MUSICA.k265, r = []; for (let c = c0; c < c1; c++) K.rh[c].forEach(([n, d]) => r.push([n - 12, d])); return r; }
 async function cantoFraseA(vol) {
-  const K = MUSICA.k265, b = 60 / 72; V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'la, la, la…', yIni: 46, sep: 118 }, V.est.duo ? PART_POS : PART_CHICA); Part.set({ comp: 0 });
+  const K = MUSICA.k265, b = 60 / 72; V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'la, la, la…', yIni: 46, sep: 118 }, V.est.duo ? PART_DUO : PART_CHICA); Part.set({ comp: 0 });
   Duo.trecho(0, 8, T.vt + .25, new Set(K.rh.slice(0, 8).flatMap((m, c) => m.map((_, i) => c + ':' + i))), c => Part.set({ comp: c }), { lh: 30 }); // Mozart acompaña muy suave (mano izquierda) y la melodía se oye clara
   await canto('c-03', frasaA(0, 8), { bpm: 72, vol: Math.min(1, (vol || .8) * 1.3), pos: [380, 320] });
   Part.set({ comp: -1 });
@@ -241,7 +242,9 @@ async function cantoFraseA(vol) {
 // la escena del dúo: fondo sin gente (sala-tarde), solo el niño que toca (pequeño, abajo a la izquierda, con su respiración) y las frases en cartela abajo a la derecha
 function escenaDuo(n, conPartitura) {
   ES({ fondo: 'sala-tarde', tira: 6, kb: { lo: 48, hi: 84 }, bach: null }); V.est.duo = true; V.est.cartelaArriba = false;
-  const e = V.persona(n, 'de-pie', 118, conPartitura ? 190 : 340, V.H - V.kbTop() - 6, conPartitura ? 12 : 7); if (e) e.classList.add('resp'); else V.sp('nino', SP[n].pie, 40, 0, conPartitura ? 100 : 160, { bottom: V.H - V.kbTop() - 2, z: 7 });
+  if (Part.cv) { Part.cv.style.transition = 'none'; Part.cv.style.opacity = 0; void Part.cv.offsetWidth; Part.cv.style.transition = ''; } // la partitura grande anterior no se desvanece detrás del niño, que aquí es grande
+  const alto = conPartitura ? Math.round(V.H * .52) : 340, bot = V.H - V.kbTop() - 6; // el niño a la izquierda, a la misma escala que Mozart (52 % del alto)
+  const e = V.persona(n, 'de-pie', conPartitura ? 118 : 118, alto, bot, 12); if (!e) V.sp('nino', SP[n].pie, 40, 0, conPartitura ? 190 : 160, { bottom: V.H - V.kbTop() - 2, z: 7 });
 }
 // Estrellita completa, guiada: la tecla que brilla es la que sigue; el niño toca la melodía entera (3 partes) aunque la perfeccione después y Mozart le va acompañando
 async function guiadaCompleta() { const l1 = C.clase.tipo === 'l1', r1 = await rondaCapa(l1 ? 3 : 2, l1 ? 'b-c1-120' : 'b-c1-123'); await bach('b-gen-040'); return [r1, await rondaCapa(3, null)]; } // Daniel: Estrellita una vez más al final, «otra vez, con calma»
@@ -250,7 +253,7 @@ const PRIMERAS = [0, 4, 8, 12, 16, 20];
 async function rondaCapa(capa, id, hasta) {
   const K = MUSICA.k265, notas = []; for (let c = 0; c < (hasta || 24); c++) K.rh[c].forEach(([n, d], i) => { notas.push({ c, i, n, ini: PRIMERAS.includes(c) && i === 0 }); });
   const R = { aciertos: 0, ayuda: 0, tocadas: 0, total: notas.length }; Part.est = {};
-  V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Estrellita · Mozart, K. 265', yIni: 46, sep: 118 }, PART_POS); Part.dor = new Set(); Part.dibujar();
+  V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Estrellita · Mozart, K. 265', yIni: 46, sep: 118 }, V.est.duo ? PART_DUO : PART_POS); Part.dor = new Set(); Part.dibujar();
   if (id) await bachOTexto(id);
   C.arr.esperando = notas.map(d => d.n - 12); C.arr.paso = 'capa ' + capa; C.arr.modo = 'duo'; C.arr.diag = false; C.arr.serial = (C.arr.serial || 0) + 1;
   Quieto.poner([[20, 1], [60, 2], [180, 3]]); let i = 0, esp = 0; const fallo = new Set(); Esc.cola.length = 0; if (!id) V.aviso('Toca la tecla que brilla, una tras otra');
@@ -289,12 +292,11 @@ async function mMozart() {
   Grab.inicio(); escenaDuo(n, true);
   if (!conoce) await bach('b-c1-037');
   // Mozart entra GRANDE, como un invitado importante (cuerpo entero, a la derecha, con la boca animada) y se retira cuando sale la partitura
-  const gm = V.persona('mozart', 'de-pie', 1000, 600, V.H - V.kbTop() + 6, 14); if (gm) { gm.style.opacity = 0; gm.style.transition = 'opacity .7s'; void gm.offsetWidth; gm.style.opacity = 1; }
+  const gm = V.persona('mozart', 'de-pie', 1162, Math.round(V.H * .52), V.H - V.kbTop() - 6, 14); if (gm) { gm.style.opacity = 0; gm.style.transform = 'translateX(60px)'; gm.style.transition = 'opacity .3s, transform .5s ease-out'; void gm.offsetWidth; gm.style.opacity = 1; gm.style.transform = ''; V.venia('mozart', -7); }
   if (!conoce) { await moz('m-c1-001-' + sfx(), { pausa: .3 }); await moz('m-c1-002'); } else await moz('m-gen-002');
-  if (gm) { gm.style.opacity = 0; setTimeout(() => gm.remove(), 800); }
-  k.conoce.mozart = true; G.guardar();
+    k.conoce.mozart = true; G.guardar();
   const L1 = tipo === 'l1';
-  if (L1) V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Mozart · 12 variaciones K. 265 · tema', yIni: 46, sep: 118 }, PART_POS), Part.dor = new Set(['5:0', '5:1', '6:0', '6:1', '7:0', '10:0', '10:1', '11:0', '11:1', '21:0', '21:1', '22:0', '22:1', '23:0']), Part.dibujar(); else { V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Mozart · 12 variaciones K. 265 · tema', yIni: 46, sep: 118 }, PART_POS); Part.dor = new Set(['21:0', '21:1', '22:0']); Part.dibujar(); } // David también ve la partitura: en oro, su «RE RE DO» del final
+  if (L1) V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Mozart · 12 variaciones K. 265 · tema', yIni: 46, sep: 118 }, PART_DUO), Part.dor = new Set(['5:0', '5:1', '6:0', '6:1', '7:0', '10:0', '10:1', '11:0', '11:1', '21:0', '21:1', '22:0', '22:1', '23:0']), Part.dibujar(); else { V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Mozart · 12 variaciones K. 265 · tema', yIni: 46, sep: 118 }, PART_DUO); Part.dor = new Set(['21:0', '21:1', '22:0']); Part.dibujar(); } // David también ve la partitura: en oro, su «RE RE DO» del final
   await bach('b-c1-038'); await Duo.tocarTodo(8); // solo la primera frase (8 compases): menos escuchar, más tocar; el tema completo se oye al final de la clase
   const notasL1 = [{ c: 5, i: 0, n: 76 }, { c: 5, i: 1, n: 76 }, { c: 6, i: 0, n: 74 }, { c: 6, i: 1, n: 74 }, { c: 7, i: 0, n: 72 }];
   const notasD = [{ c: 6, i: 0, n: 74 }, { c: 6, i: 1, n: 74 }, { c: 7, i: 0, n: 72 }];
@@ -310,48 +312,81 @@ async function mMozart() {
   }
   k.grab = Grab.fin(); G.d.ninos[n].grab = k.grab.slice(0, 400); (reg().duo = res.map(r => r.aciertos + '/' + (r.tocadas || 0)));
   V.partitura(null); V.palabras(null); V.cartelaOculta(); G.guardar();
+  if (gm) { V.venia('mozart', -7); await dormir(1.9); gm.style.transition = 'opacity .3s, transform .4s ease-in'; gm.style.transform = 'translateX(60px)'; gm.style.opacity = 0; await dormir(.4); } // Mozart saluda con la venia y sale
 }
 
 // ---------- 7 · Cierre ----------
-function paginaHTML(tipo, n, conBotones, siguiente) {
+function paginaHTML(tipo, n) {
   const l1 = tipo === 'l1', titulo = l1 ? 'Lección 1' : 'Preludio';
   const hoy = l1 ? (n === 'david' ? 'Hoy: MI y la negra, que dice tan.' : 'Hoy: el pulso, DO, RE y MI.') : 'Hoy: dónde vive DO y su vecina RE.';
   const prox = l1 ? 'Próxima lección: la nota larga.' : 'Próxima lección: MI, y una nota que se dice tan.';
   const dib = l1 ? '<div class="dib" style="display:flex;gap:26px;align-items:center"><div style="height:70px;width:30px">' + SVG.negra + '</div>' + ['DO', 'RE', 'MI'].map(x => '<div style="font:700 34px Andika,sans-serif;color:#1d3a8a;border:3px solid #c9971a;border-radius:10px;padding:2px 12px">' + x + '</div>').join('') + '</div>' :
     '<div class="dib"><svg viewBox="0 0 300 80" style="height:76px"><rect x="10" y="6" width="50" height="68" fill="#fffdf3" stroke="#3b2412" stroke-width="2"/><rect x="60" y="6" width="50" height="68" fill="#ffe48a" stroke="#3b2412" stroke-width="2"/><rect x="110" y="6" width="50" height="68" fill="#fffdf3" stroke="#3b2412" stroke-width="2"/><rect x="46" y="6" width="28" height="42" fill="#2a1a0a"/><rect x="96" y="6" width="28" height="42" fill="#2a1a0a"/><text x="35" y="66" font-family="Andika" font-weight="700" font-size="20" fill="#1d3a8a" text-anchor="middle">DO</text><text x="85" y="66" font-family="Andika" font-weight="700" font-size="20" fill="#1d3a8a" text-anchor="middle">RE</text></svg></div>';
-  return { titulo, hoy, prox, html: '<h2>' + titulo + '</h2><div class="lin" id="l-hoy"></div>' + dib + '<div class="lin" id="l-prox"></div><div class="selloesp">aquí, el sello<br>del viernes</div>' + (conBotones ? '<div class="opc" id="opc"><button class="btn-opc" id="op-rep" type="button"><b>↻</b> Repetir esta lección</button>' + (siguiente ? '<button class="btn-opc oro" id="op-sig" type="button">Siguiente lección <b>▶</b></button>' : '<div class="btn-opc off">La lección 2 llega pronto</div>') + '</div>' : '') };
+  return { titulo, hoy, prox, html: '<h2>' + titulo + '</h2><div class="lin" id="l-hoy"></div>' + dib + '<div class="lin" id="l-prox"></div><div class="selloesp">aquí, el sello<br>del viernes</div>' };
+}
+const ESTRELLA = '<svg viewBox="0 0 50 48"><path d="M25 3l6.6 14.2 15.4 1.9-11.4 10.6 3 15.3L25 37.2 11.4 45l3-15.3L3 19.1l15.4-1.9z" fill="#e8b33c" stroke="#a97a14" stroke-width="2.4" stroke-linejoin="round"/><path d="M25 9l4.6 10 8.4 1" fill="none" stroke="#fff2b8" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>';
+const fechaLarga = () => { try { const d = new Date(Dia.hoy() + 'T12:00:00'); return d.getDate() + ' de ' + ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][d.getMonth()] + ' de ' + d.getFullYear(); } catch (e) { return ''; } };
+// estrellas del día: 3 si todo quedó dominado, 2 si casi, 1 si practicó
+const estrellasDe = r => { const n = (r.aporreos || []).length; return r.deMemoria || (!r.capas && n === 0) ? 3 : n <= 2 ? 2 : 1; };
+// ---------- el premio final (~9 s; se salta con una tecla tras 3 s): sello JSB que cae, estrellas, aplauso de los personajes, la página del cuaderno con la cinta y la venia del niño ----------
+async function premioFinal(P, n, card, cardTop) {
+  const E = $('#premio'), top = cardTop, floor = Math.round(V.H * .88), vivo = { si: true }, red = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const en = (seg, f) => T.en(seg, () => { if (vivo.si) f(); });
+  const sx = 657 + 589 - 98, sy = top + 560 - 86, estr = estrellasDe(C.clase.reg);
+  // el sello JSB: cae desde arriba sobre la esquina de la tarjeta (1,6 → 1 con rebote, 350 ms), onda de lacre
+  const lacre = el('div', 'lacre', E, 'JSB'); lacre.style.left = sx + 'px'; lacre.style.top = sy + 'px'; const onda = el('div', 'onda', E); onda.style.left = sx + 'px'; onda.style.top = sy + 'px';
+  // estrellas: 7 salen del sello en abanico, giran 90° y se desvanecen en 1,4 s
+  const sg = [];
+  for (let i = 0; i < 7; i++) { const e = el('div', 'est7', E, ESTRELLA); const ang = (-90 + (i - 3) * 24) * Math.PI / 180, r = 150 + (i % 3) * 40; e.style.left = sx + 'px'; e.style.top = sy + 'px'; const sz = 18 + (i * 5) % 11; e.style.width = e.style.height = sz + 'px'; e.style.margin = (-sz / 2) + 'px 0 0 ' + (-sz / 2) + 'px'; e.style.setProperty('--dx', (Math.cos(ang) * r).toFixed(0) + 'px'); e.style.setProperty('--dy', (Math.sin(ang) * r).toFixed(0) + 'px'); sg.push(e); }
+  // los personajes: la tarima, la sombra de contacto y los tres aplaudiendo (láminas de «aplaude»)
+  const tar = el('div', '', E); tar.style.cssText = 'position:absolute;left:-20px;top:' + floor + 'px;width:690px;height:' + (V.H - floor + 40) + 'px;border-radius:0 26px 0 0;background:linear-gradient(#a9743a,#6a4220 14%,#3f2711);border-top:5px solid #e0b25a;box-shadow:0 -6px 16px rgba(0,0,0,.4);opacity:0;transition:opacity .4s';
+  const gente = []; const pon = (sp, x, alto, alza, cls) => { const w = alto * sp.w / sp.h, d = el('div', 'pj ' + cls, E); d.style.cssText += ';left:' + x + 'px;top:' + (floor - alto + 8 - alza) + 'px;width:' + w + 'px;height:' + alto + 'px;opacity:0'; d.innerHTML = '<div class="im" style="background-image:url(' + sp.url + ')"></div>'; const sh = el('div', 'sombrap', E); sh.style.cssText += ';left:' + (x + w * .12) + 'px;top:' + (floor - 12) + 'px;width:' + (w * .76 * (alza ? .55 : 1)) + 'px;opacity:0;transition:opacity .4s'; gente.push([d, sh]); return d; };
+  const h = V.H; const hb = Math.round(h * .5), hm = Math.round(h * .46), ht = Math.round(h * .26);
+  const dB = pon(SP.ap.bach, 18, hb, 0, 'bach'), dT = pon(SP.ap.tic, 300, ht, 70, 'tic'), dM = pon(SP.ap.mozart, 420, hm, 0, 'mozart');
+  dM.style.zIndex = 2; dB.style.zIndex = 1;
+  // la página del cuaderno de hoy, en miniatura, con la pluma que escribe el nombre y la fecha, y la cinta dorada
+  const mini = el('div', 'mini', card, '<div class="nom">' + NOMBRES[n] + '</div><div class="fecha">' + fechaLarga() + '</div><svg class="pluma" viewBox="0 0 64 64"><path d="M52 6C34 8 20 22 16 44l-6 12 4 2 6-10C42 46 54 28 52 6z" fill="#f3ead0" stroke="#3b2412" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 46C26 34 36 24 48 12" stroke="#3b2412" stroke-width="2" fill="none"/></svg>');
+  const cinta = el('div', 'cinta', card, '<svg viewBox="0 0 150 130" width="150" height="130"><path d="M75 72C48 38 18 22 14 48c-3 20 40 24 61 24zM75 72c27-34 57-50 61-24 3 20-40 24-61 24z"/><path d="M75 72c-8 22-14 38-22 52M75 72c8 22 14 38 24 52"/></svg>'); cinta.style.bottom = '168px'; cinta.style.right = '24px';
+  const nom = mini.querySelector('.nom'), fec = mini.querySelector('.fecha'), plu = mini.querySelector('.pluma');
+  const cuadros = [...card.querySelectorAll('.estr svg')];
+  // t=0,6 s: cae el sello (sonido de sello de página)
+  en(.6, () => { lacre.classList.add('cae'); A.selloPagina(); en(.3, () => { onda.classList.add('va'); }); lg('premio-sello', {}); });
+  // t=1,0: estrellas en abanico; t=1,2: las 3 estrellas quietas bajo el título (las que no ganó, apagadas)
+  en(1, () => { sg.forEach(e => e.classList.add('va')); A.feliz(); });
+  en(1.3, () => { cuadros.forEach((c, i) => { c.classList.toggle('vacia', i >= estr); c.classList.add('on'); }); });
+  // t=1,4: aplauso de los personajes (alternan «manos juntas» y «manos abiertas» cada 220 ms) durante 2,4 s
+  en(1.4, () => { tar.style.opacity = 1; gente.forEach(([d, sh]) => { d.style.opacity = 1; d.classList.add('entra'); sh.style.opacity = 1; }); en(.35, () => { if (!red) gente.forEach(([d]) => d.classList.add('aplaude')); A.aplauso(); lg('premio-aplauso', {}); }); fondo(bach('b-gen-037')); fondo(moz('m-gen-001', { quedar: false })); });
+  en(3.9, () => { gente.forEach(([d]) => d.classList.remove('aplaude')); });
+  // t=3,8: la página del cuaderno de hoy (pluma que escribe) y la cinta que se anuda
+  en(3.8, () => { mini.classList.add('ver'); en(.5, () => { plu.style.opacity = 1; plu.style.transition = red ? 'none' : 'transform 1.4s linear, opacity .3s'; plu.style.transform = 'translateX(' + (nom.scrollWidth * .9 + 40) + 'px) rotate(-8deg)'; nom.classList.add('esc'); A.pluma(); en(1.4, () => { plu.style.transition = 'transform 1.2s linear'; plu.style.transform = 'translate(' + 240 + 'px,56px) rotate(-8deg)'; fec.classList.add('esc'); en(1.3, () => { plu.style.opacity = 0; }); }); }); en(1.3, () => { cinta.classList.add('ver'); }); });
+  // t=6: el niño de la clase entra por la derecha y hace la venia con un guiño
+  let nino = null; en(6, () => {
+    nino = V.persona(n, 'saluda', 380, Math.round(V.H * .5), V.H - floor, 31); if (!nino) return; const P0 = Pers.inst[n]; P0.sinResp = true; nino.classList.remove('respv'); nino.style.transition = 'transform 1s ease-out, opacity .3s'; nino.style.opacity = 0; nino.style.transform = 'translateX(700px)'; void nino.offsetWidth; nino.style.opacity = 1; nino.style.transform = 'translateX(0)';
+    en(1.1, () => V.venia(n, n === 'david' ? 8 : -8)); en(1.7, () => { P0.parp = true; P0.finParp = performance.now() + 450; P0.refrescar(); });
+  });
+  // sin música de fondo que tape: espera 3 s, luego cualquier tecla salta; si no, ~9 s
+  Esc.cola.length = 0; await dormir(3); Esc.cola.length = 0; await Esc.sig(6); vivo.si = false;
+  gente.forEach(([d, sh]) => { d.classList.remove('aplaude'); d.style.transition = 'opacity .3s'; sh.style.opacity = 0; d.style.opacity = 0; }); tar.style.opacity = 0; if (nino) { nino.style.transition = 'opacity .3s'; nino.style.opacity = 0; }
+  Voz.parar(); await dormir(.4); const pn = Pers.inst[n]; if (pn) pn.sinResp = false; [lacre, onda, ...sg, tar, ...gente.flat()].forEach(x => x.remove());
 }
 async function mCierre() {
-  const n = S_(), tipo = C.clase.tipo, l1 = tipo === 'l1', P = paginaHTML(tipo, n, true, tipo === 'preludio');
-  ES({ fondo: 'sala-velas', tira: 7, kb: false, bach: ['escribe', 'p', 'izq'] }); V.vela(true, 1160, 340).classList.add('ll');
-  const pc = V.pantalla('cuaderno', false); pc.style.opacity = ''; pc.style.transition = ''; pc.style.background = 'rgba(14,8,2,.45)'; pc.innerHTML = '<div class="pagina">' + P.html + '</div><div class="prox"></div>'; pc.classList.add('on'); A.pagina();
+  const n = S_(), tipo = C.clase.tipo, l1 = tipo === 'l1', P = paginaHTML(tipo, n);
+  ES({ fondo: 'sala-velas', tira: 7, kb: false, bach: ['escribe', 'p', 'izq'] }); V.vela(false);
+  const prem = el('div', '', V.E); prem.id = 'premio'; const cardTop = Math.max(60, Math.round((V.H - 560) / 2) - 20);
+  const card = el('div', 'tarj', prem, P.html.replace('</h2>', '</h2><div class="estr">' + [0, 1, 2].map(() => ESTRELLA).join('') + '</div>')); card.style.top = cardTop + 'px'; card.querySelector('.selloesp').remove(); void card.offsetWidth; card.classList.add('ver'); A.pagina();
   await dormir(1.2);
   const idHoy = l1 ? 'b-c1-042-' + sfx() : 'b-c1-076'; plumaEn($('#l-hoy'), P.hoy, durVoz(idHoy)); await bach(idHoy); await dormir(.8);
   plumaEn($('#l-prox'), P.prox, durVoz(l1 ? 'b-c1-043' : 'b-c1-077') + (l1 ? durVoz('b-c1-087') : 0)); await bach(l1 ? 'b-c1-043' : 'b-c1-077'); if (l1) await bach('b-c1-087'); await dormir(.6);
   const idc = l1 ? 'b-c1-044' : 'b-c1-078'; await bach(idc);
-  // espera: cualquier tecla = la marqué (30 s lección 1; 1 min Preludio; si no toca, sigue solo)
-  C.arr.idx = 0; C.arr.esperando = [60]; C.arr.modo = 'casilla'; C.arr.paso = 'casilla'; C.arr.diag = false; C.arr.serial = (C.arr.serial || 0) + 1; Quieto.parar();
-  const elegida = new Promise(rs => { [['op-rep', 'repetir'], ['op-sig', 'siguiente']].forEach(([id, v]) => { const b = document.getElementById(id); if (b) b.onclick = () => { C.clase.despues = v; $('#opc').querySelectorAll('button').forEach(x => x.disabled = true); b.classList.add('puesto'); rs({ n: -2 }); }; }); });
-  const ev = await Promise.race([Esc.sig(l1 ? 30 : 60), elegida]); C.arr.modo = null; if (ev) { $('.selloesp').classList.add('ok'); A.selloPagina(); } await dormir(.8);
-  // el aplauso: Bach, Tic y Mozart
-  V.pj.bach.style.opacity = 0;
-  { const pg = $('.pagina'); pc.style.transition = 'background .5s'; pc.style.background = 'transparent'; pg.style.transition = 'transform .6s'; pg.style.transform = 'translate(-50%,-66%) scale(.62)'; await dormir(.7); } // la página sube y se achica: se ven los tres enteros a los lados
-  // Bach, Tic y Mozart aplauden: cuadros completos (pose «aplaude») si hay hojas; si no, los recortes de siempre
-  const AP = { bach: [190, 430, 10], tic: [640, 230, 24], mozart: [1090, 430, 10] }; // [centro x, alto, pie] con cuadros completos
-  [['apB', 'bach', SP.ap.bach, 6, 300, 10, 12], ['apT', 'tic', SP.ap.tic, 560, 150, 24, 0], ['apM', 'mozart', SP.ap.mozart, 970, 300, 10, 12]].forEach(([k, id, sp, x, w, bot, fade]) => { const h = AP[id], e = V.persona(id, 'aplaude', h[0], h[1], h[2], 30); if (e) V.pj[k] = e; else V.sp(k, sp, x, 0, w, { bottom: bot, z: 30, resp: false, fade }); });
-  ['apB', 'apT', 'apM'].forEach(k => V.pj[k].classList.add('habla')); A.aplauso(); A.feliz();
-  V.est.cartelaArriba = true; const pm = moz('m-gen-001', { quedar: false }); await bach('b-gen-037'); await pm; await dormir(1.4);
-  ['apB', 'apT', 'apM'].forEach(k => { V.pj[k].classList.remove('habla'); V.pj[k].style.opacity = 0; });
-  { const pg = $('.pagina'); pg.style.transform = ''; pc.style.background = 'rgba(14,8,2,.45)'; }
-  // la próxima página asoma con su cinta roja
-  V.bach('escribe', 'p', 'izq'); $('.pagina').classList.add('sigue'); $('.prox').classList.add('ver'); A.pagina(); await dormir(3);
-  if (C.clase.despues) { pc.classList.remove('on'); V.oscuro(false); V.vela(false); lg('despues', { v: C.clase.despues }); return; } // eligió repetir o seguir: no hay adiós ni vela
+  // el premio: Bach pasa a la fila de los que aplauden (láminas), así que su dibujo de escribir se retira
+  V.ocultar('bach'); V.est.bach = null; C.arr.idx = 0; C.arr.esperando = []; C.arr.modo = null; Quieto.parar(); await premioFinal(P, n, card, cardTop);
+  V.bach('escribe', 'p', 'izq'); await dormir(.5);
   // adiós: tecla aguda cierra el cuaderno con el acorde final (DO mayor)
   const r = await control({ pre: 'b-gen-023-' + sfx(), quieto: [[180, 3]] });
-  pc.classList.remove('on'); if (!Sfx.juega('arpa-cierre', .9)) [36, 48, 55, 60, 64, 67, 72].forEach((x, i) => T.enAudio(T.vt + .05 + i * .02, at => A.piano(x, 66, at, 3))); await dormir(1.2); // arpa real de cierre; sin archivo, el acorde de DO mayor
+  prem.style.transition = 'opacity .5s'; prem.style.opacity = 0; if (!Sfx.juega('arpa-cierre', .9)) [36, 48, 55, 60, 64, 67, 72].forEach((x, i) => T.enAudio(T.vt + .05 + i * .02, at => A.piano(x, 66, at, 3))); await dormir(1.2); prem.remove(); // arpa real de cierre; sin archivo, el acorde de DO mayor
   await bach('b-gen-026');
   // Bach sopla la vela
-  const v = V.vela(true); v.classList.add('apaga'); V.oscuro(true); A.velaSoplo(); await dormir(2.5); lg('vela-apagada', {}); C.clase.velaApagada = true;
+  V.vela(true, 1160, 340).classList.add('ll'); const v = V.vela(true); v.classList.add('apaga'); V.oscuro(true); A.velaSoplo(); await dormir(2.5); lg('vela-apagada', {}); C.clase.velaApagada = true;
 }
 
 // ---------- el guion de cada clase ----------
