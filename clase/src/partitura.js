@@ -36,7 +36,7 @@ const Part = {
         if (Part.comp === mi) { c.fillStyle = 'rgba(232,185,60,.28)'; c.fillRect(mx, yb - 4 * s - 34, mw, 4 * s + 80); }
         c.strokeStyle = '#4a3220'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(mx + mw, yb); c.lineTo(mx + mw, yb - 4 * s); c.stroke();
         if (mi === ms.length - 1) { c.lineWidth = 4; c.beginPath(); c.moveTo(mx + mw + 5, yb); c.lineTo(mx + mw + 5, yb - 4 * s); c.stroke(); }
-        c.fillStyle = 'rgba(60,40,20,.5)'; c.font = '600 14px Alegreya,serif'; c.textAlign = 'left'; c.fillText(String((op.numero0 || 1) + mi), mx + 5, yb - 4 * s - 38);
+        c.fillStyle = 'rgba(60,40,20,.68)'; c.font = '700 20px Alegreya,serif'; c.textAlign = 'left'; c.fillText(String((op.numero0 || 1) + mi), mx + 5, yb - 4 * s - 38);
         let on = 0; const xs = [];
         notas.forEach(([n, d], i) => { const x = mx + pad + (on / 2) * (mw - 2 * pad), dia = Part.diat(n), y = yb - (dia - 30) * s / 2, dor = Part.dor.has(mi + ':' + i) || (op.todoDorado && op.todoDorado.has(mi + ':' + i)); xs.push({ x, y, d, n, dor, dia, st: Part.est && Part.est[mi + ':' + i] }); on += d; });
         xs.forEach((p, i) => { // adornos: rayitas adicionales
