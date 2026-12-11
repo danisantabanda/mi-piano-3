@@ -100,7 +100,7 @@ V.iniciar = function () {
   const bucle = () => { V.cuadro(); requestAnimationFrame(bucle); }; requestAnimationFrame(bucle);
   V.encajar(); addEventListener('resize', V.encajar);
   V.sello.addEventListener('contextmenu', e => e.preventDefault()); /* la pulsación larga no debe abrir menús ni cancelar el gesto */
-  V.sello.addEventListener('pointerdown', e => { try { V.sello.setPointerCapture(e.pointerId); } catch (x) { } clearTimeout(V.selloT); V.sello.classList.add('cargando'); V.selloT = setTimeout(() => { V.sello.classList.remove('cargando'); Panel.abrir(); }, 3000); });
+  V.sello.addEventListener('pointerdown', e => { try { V.sello.setPointerCapture(e.pointerId); } catch (x) { } clearTimeout(V.selloT); V.sello.classList.add('cargando'); V.selloT = setTimeout(() => { V.sello.classList.remove('cargando'); if (Padres.enClase()) Padres.abrir(); else Panel.abrir(); }, 3000); });
   ['pointerup', 'pointercancel'].forEach(n => V.sello.addEventListener(n, () => { clearTimeout(V.selloT); V.sello.classList.remove('cargando'); }));
   V.btnPausa.addEventListener('pointerdown', () => { if (C.clase && !C.pausa) Pausa.abrir('boton', { tecla: false }); });
 };
@@ -243,6 +243,7 @@ V.chips = function (lista, on) { let c = V.chipsE; if (!c) { c = V.chipsE = el('
 V.pausaUI = function (si, op) {
   op = op || {}; const p = V.pantalla('pausa', false);
   if (!si) { p.classList.remove('on'); return; }
+  if (op.padres) return; // el modo padres tiene su propia barra (V.padres)
   if (op.sola) { V.oscuro(true); V.vela(true, 590, 300); return; }
   p.innerHTML = '<div class="vel"></div><div class="tit">' + (op.cable ? 'Uy, ya no oigo tu piano' : 'Pausa') + '</div>' + (op.cable ? '<div class="cable">' + SVG.cable.replace('<svg', '<svg width="220"') + '<br>Se desconectó el piano. Revisa el cable.</div>' : '') +
     '<div class="op3" style="' + (op.cable ? 'display:none' : '') + '"><button data-a="seguir">' + SVG.seguir + 'Seguir</button><button data-a="otra">' + SVG.otra + 'Empezar este momento otra vez</button><button data-a="fin">' + SVG.fin + 'Terminar por hoy</button></div>';
@@ -253,3 +254,54 @@ V.vela = function (si, x, y) { let v = V.velaE; if (!v) { v = V.velaE = el('div'
 
 // zoom lento del fondo actual (planos de cine del cuaderno): de 100 % a «a» en «seg» segundos
 V.zoomFondo = function (a, seg) { const n = V.bg[V.bgI]; n.style.transition = 'opacity .6s, transform ' + seg + 's ease-out'; n.style.transform = 'scale(' + a + ')'; };
+
+// ---------- barra de padres (modo padres): franja baja de pergamino con botones grandes; se esconde sola a los 20 s y la clase sigue en pausa ----------
+V.padres = {
+  ico: {
+    seguir: '<svg viewBox="0 0 32 32"><path d="M9 5l17 11L9 27z" fill="currentColor"/></svg>',
+    frase: '<svg viewBox="0 0 32 32"><path d="M5 7l11 9L5 25zM17 7l11 9-11 9z" fill="currentColor"/></svg>',
+    saltar: '<svg viewBox="0 0 32 32"><path d="M4 7l10 9L4 25zM15 7l10 9-10 9z" fill="currentColor"/><rect x="26" y="7" width="3.5" height="18" rx="1" fill="currentColor"/></svg>',
+    anterior: '<svg viewBox="0 0 32 32"><rect x="2.5" y="7" width="3.5" height="18" rx="1" fill="currentColor"/><path d="M28 7L18 16l10 9zM17 7L7 16l10 9z" fill="currentColor"/></svg>',
+    ir: '<svg viewBox="0 0 32 32"><path d="M5 8h22M5 16h22M5 24h22" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>',
+    panel: '<svg viewBox="0 0 32 32"><rect x="5" y="19" width="5" height="8" fill="currentColor"/><rect x="13.5" y="12" width="5" height="15" fill="currentColor"/><rect x="22" y="5" width="5" height="22" fill="currentColor"/></svg>',
+    pausa: '<svg viewBox="0 0 32 32"><rect x="7" y="5" width="6" height="22" rx="1.5" fill="currentColor"/><rect x="19" y="5" width="6" height="22" rx="1.5" fill="currentColor"/></svg>',
+    fin: '<svg viewBox="0 0 32 32"><path d="M6 4v24" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M9 6h17l-4 6 4 6H9z" fill="currentColor"/></svg>',
+  },
+  montar() {
+    if (V.padres.e) return; const I = V.padres.ico, E = V.E;
+    const b = (a, ic, tx, cl) => '<button class="pd-b ' + (cl || '') + '" data-a="' + a + '"><i>' + I[ic] + '</i><span>' + tx + '</span></button>';
+    V.padres.e = el('div', '', E, '<div class="pd-cab"><div class="pd-sel">JSB</div><div class="pd-tit"><span class="pd-ic">' + I.pausa + '</span><b>Pausa de apuntes</b><em>la clase espera: no arranca sola</em></div><div class="pd-mom"></div></div>' +
+      '<div class="pd-fila">' + b('seguir', 'seguir', 'Seguir', 'pd-seguir') + b('frase', 'frase', 'Saltar frase') + b('anterior', 'anterior', 'Momento anterior') + b('saltar', 'saltar', 'Saltar momento') + b('ir', 'ir', 'Ir a…') + b('panel', 'panel', 'Panel') + '<button class="pd-b pd-fin" data-a="terminar"><u></u><i>' + I.fin + '</i><span>Terminar por hoy</span><small>mantén 1,5 s</small></button></div>');
+    V.padres.e.id = 'padres'; V.padres.menu = el('div', '', E); V.padres.menu.id = 'padres-ir'; V.padres.cintaE = el('div', '', E, 'Pausa de padres · mantén el sello 3 s'); V.padres.cintaE.id = 'padres-cinta';
+    const reinicia = () => { clearTimeout(V.padres.t); V.padres.t = setTimeout(() => { if (Padres.activa() && !V.padres.menuAbierto) V.padres.mostrar(false); }, 20000); };
+    V.padres.reinicia = reinicia;
+    const acc = { seguir: () => Padres.seguir(), frase: () => Padres.frase(), anterior: () => Padres.anterior(), saltar: () => Padres.saltar(), panel: () => Padres.panel(), ir: () => V.padres.ir(!V.padres.menuAbierto) };
+    V.padres.e.querySelectorAll('button').forEach(bt => {
+      const a = bt.dataset.a; bt.addEventListener('contextmenu', e => e.preventDefault());
+      if (a === 'terminar') { // botón destructivo: pide mantener 1,5 s (anillo que se llena)
+        let tm = null; const par = () => { clearTimeout(tm); tm = null; bt.classList.remove('cargando'); };
+        bt.addEventListener('pointerdown', e => { e.stopPropagation(); reinicia(); par(); void bt.offsetWidth; bt.classList.add('cargando'); tm = setTimeout(() => { par(); Padres.terminar(); }, 1500); });
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => bt.addEventListener(n, par)); return;
+      }
+      bt.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); reinicia(); if (a !== 'ir') V.padres.ir(false); acc[a](); V.padres.refrescar(); });
+    });
+    [V.padres.e, V.padres.menu].forEach(x => x.addEventListener('pointerdown', e => { e.stopPropagation(); reinicia(); }));
+  },
+  mostrar(si) {
+    V.padres.montar(); const e = V.padres.e; if (!si) { clearTimeout(V.padres.t); V.padres.ir(false); e.classList.remove('on'); if (Padres.activa()) V.padres.cinta(!C.panel); return; }
+    V.padres.cinta(false); V.padres.refrescar(); e.classList.add('on'); V.padres.reinicia();
+  },
+  cinta(si) { V.padres.montar(); V.padres.cintaE.classList.toggle('on', !!si); },
+  refrescar() {
+    if (!V.padres.e || !C.clase) return; const L = LECCIONES[C.clase.tipo], N = L.momentos.length, i = C.clase.idx || 0;
+    V.padres.e.querySelector('.pd-mom').innerHTML = 'Momento <b>' + (i + 1) + '</b> de ' + N + ' · ' + L.momentos[i][0];
+    V.padres.e.querySelector('[data-a=saltar]').disabled = i >= N - 1;
+    if (V.padres.menuAbierto) V.padres.ir(true);
+  },
+  ir(si) {
+    const m = V.padres.menu; V.padres.menuAbierto = !!si; if (!si) { m.classList.remove('on'); return; } const L = LECCIONES[C.clase.tipo], i = C.clase.idx || 0, sal = new Set(((C.clase.reg && C.clase.reg.saltados) || []).map(x => x.idx));
+    m.innerHTML = '<h4>Ir a…</h4><div class="pd-lista">' + L.momentos.map((x, k) => '<button data-k="' + k + '" class="' + (k === i ? 'ahora' : '') + (sal.has(k) ? ' salt' : '') + '"><b>' + (k + 1) + '</b><span>' + x[0] + '</span>' + (sal.has(k) ? '<small>saltado</small>' : '') + '</button>').join('') + '</div>';
+    m.querySelectorAll('button').forEach(bt => bt.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); V.padres.reinicia(); V.padres.ir(false); Padres.ir(+bt.dataset.k); V.padres.refrescar(); }));
+    m.classList.add('on');
+  },
+};
