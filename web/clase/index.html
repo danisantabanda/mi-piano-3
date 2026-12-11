@@ -2087,7 +2087,7 @@ const Voz = {
   decir(quien, id, op) {
     op = op || {};
     const texto = (op.texto || (quien === 'bach' ? Voz.txt[id] : Voz.txtOtros[id]) || id), real = Voz.dur[id] ? Voz.dur[id] : quien === 'bach' ? (Voz.dur[id] || Math.max(1.5, texto.length * .07)) : Math.max(2.4, texto.length * .075);
-    const rate = /^b-gui-|^b-c1-(067|068|103|104)/.test(id) ? .92 : 1; /* instrucciones de las hojas: un poquito más despacio (Daniel, 11-dic) */ const real2 = real / rate, dur = T.vel > 1 ? Math.min(real2, .3 * T.vel) : real2;
+    const rate = /^b-gui-00[15]$|^b-c1-(067|068|103|104)$/.test(id) ? .92 : 1; /* instrucciones de las hojas: un poquito más despacio (Daniel, 11-dic) */ const real2 = real / rate, dur = T.vel > 1 ? Math.min(real2, .3 * T.vel) : real2;
     lg('frase', { id, quien });
     C.frases = C.frases || []; C.frases.push(id);
     if (quien === 'bach') { V.habla(true); try { Portada.duck(true); } catch (e) { } } else { V.cartela(quien, texto); if (!Voz.dur[id]) Pers.texto(quien, texto, dur); } // Mozart y Tic (sin voz): la boca sigue las sílabas del texto
