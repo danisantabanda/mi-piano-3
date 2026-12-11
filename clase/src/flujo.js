@@ -159,8 +159,10 @@ const Clase = {
       else if (nv === 3) { Pausa.abrir('sola', { sola: true }); }
     };
     Grab.activa = false; let fin = 'completa';
+    reg.saltados = []; C.clase.ej0s = []; let salto = null;
     for (let idx = inicio; idx < L.momentos.length; idx++) {
-      C.clase.idx = idx; C.clase.momento = L.momentos[idx][0]; C.clase.tMom = T.vt; C.clase.ej0 = (reg.medido || []).length; lg('momento', { tipo, idx, nombre: C.clase.momento }); if (idx > inicio) A.seccion(); // arpa de cambio de sección
+      C.clase.idx = idx; C.clase.momento = L.momentos[idx][0]; C.clase.tMom = T.vt; C.clase.ej0 = (reg.medido || []).length; if (C.clase.ej0s[idx] == null) C.clase.ej0s[idx] = C.clase.ej0; lg('momento', { tipo, idx, nombre: C.clase.momento }); if (idx > inicio) A.seccion(); // arpa de cambio de sección
+      reg.saltados = reg.saltados.filter(x => x.idx !== idx); try { V.padres.refrescar(); } catch (e) { } // volver a un momento saltado lo «des-salta»
       if (!op.prueba) { k.parcial = { tipo, idx, fecha: hoy, ms: Dia.ms() }; G.guardar(); }
       for (;;) {
         C.clase.enMomento = true;
@@ -171,10 +173,19 @@ const Clase = {
           if (e !== CANCELA) { console.error(e); fin = 'error'; break; }
           if (C.accion === 'terminar') { C.accion = null; fin = 'terminada'; break; }
           if (C.accion === 'reiniciar') { C.accion = null; continue; }
+          if (C.accion === 'ir') { // modo padres: «saltar momento», «momento anterior» o «Ir a…»
+            const dest = Math.max(0, Math.min(L.momentos.length - 1, C.accionA == null ? idx + 1 : C.accionA)); C.accion = null; C.accionA = null;
+            if (dest > idx) { // hacia adelante: lo que se deja sin hacer queda «saltado por papá» y sus ejercicios a medias no cuentan
+              reg.medido.length = Math.min(reg.medido.length, C.clase.ej0);
+              for (let j = idx; j < dest; j++) if (!reg.saltados.some(x => x.idx === j)) reg.saltados.push({ idx: j, momento: L.momentos[j][0], por: 'papá' });
+            } else if (C.clase.ej0s[dest] != null) reg.medido.length = Math.min(reg.medido.length, C.clase.ej0s[dest]);
+            salto = dest; lg('salto-papa', { de: idx, a: dest }); break;
+          }
           fin = 'terminada'; break;
         }
       }
       C.clase.enMomento = false; if (fin !== 'completa') break;
+      if (salto != null) { idx = salto - 1; salto = null; }
     }
     A.padOff(1); C.clase.enMomento = false; wakeLock(false); V.btnPausa.style.display = 'none'; Quieto.parar(); Quieto.alQuieto = null;
     if (fin === 'completa' && !op.prueba) {
@@ -188,6 +199,13 @@ const Clase = {
 };
 
 // ---------- panel de papá: ahora vive en panel.js ----------
+// ---------- modo padres: atajos de computador (solo ?sim=1 o ?padres=1) y vuelta del panel a la barra ----------
+addEventListener('keydown', e => {
+  if (!Padres.atajos() || !Padres.enClase() || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.code === 'KeyP') { e.stopImmediatePropagation(); e.preventDefault(); if (Padres.activa()) Padres.seguir(); else Padres.abrir(); }
+  else if (e.code === 'ArrowRight' && Padres.activa()) { e.stopImmediatePropagation(); e.preventDefault(); Padres.saltar(); }
+}, true);
+setTimeout(() => { const cerrar0 = Panel.cerrar; Panel.cerrar = function () { cerrar0.apply(this, arguments); if (Padres.activa()) { V.padres.mostrar(true); lg('padres', { que: 'vuelve-del-panel' }); } }; }, 0); // el panel abierto desde la barra vuelve a la barra, sin reiniciar el momento
 // ---------- el recorrido ----------
 async function sesion() {
   let prueba = null; try { prueba = sessionStorage.getItem('mp-prueba'); sessionStorage.removeItem('mp-prueba'); } catch (e) { }
