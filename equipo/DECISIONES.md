@@ -76,3 +76,8 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - Daniel APROBÓ la escaleta 1–30 (https://claude.ai/artifact/ULDq7s5auRnCdVJkmSxrVt): sin fechas, uso 6 días a la semana, se avanza por dominio (~5 semanas); conciertos cada ~12 clases (12 y 24).
 - Excepción a «nada externo»: el Kyrie de la Misa en si menor BWV 232 se escucha con un video de YouTube incrustado, guiado por Bach; hay que elegir una grabación limpia.
 - Por confirmar: Preludio de David de ~8 clases.
+
+## 14-dic-2026 · Ritmo de producción y escaletas
+- Daniel eligió: aprobar escaletas **de a 30** (una unidad) y producir **2 a 3 clases por día**. De la 91 en adelante, escaleta en 4 líneas hasta entrar a la tanda. Daniel prueba al piano 1 de cada 10 clases.
+- Cada clase pasa por un revisor distinto (Fable) antes de que Daniel la vea; cada error nuevo se vuelve una prueba automática.
+- Ningún plan de clase sale sin: ≤15:00 de piano, manos en teclas ≥60 %, primer sonido <20 s, ≤1 concepto nuevo, 8–12 voces nuevas (resto del banco b-gen), una línea «Sorpresa:».
