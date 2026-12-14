@@ -5,7 +5,7 @@ Este README explica cómo se piden el arte y las voces de cada clase, cuántas p
 ## Archivos
 
 - **`sorpresas.md`**: catálogo de 20 sorpresas baratas y la regla de no repetir en 10 clases.
-- **`banco-bach.json`**: banco común de Bach, con 156 frases sin nombres propios. Se genera UNA sola vez y se guarda en `audio/voces/banco/<id>.mp3`.
+- **`banco-bach.json`**: banco ÚNICO de Bach (une el de Diseño y el de Pedagogía): 267 frases y 17 clips numéricos, sin nombres de niño; los campos `solo` y `solo_si` dicen cuándo se puede usar cada frase. Se genera UNA sola vez y se guarda en `audio/voces/banco/<id>.mp3`.
 - **`plantillas/u00-arte.json` y `u00-voces.json`**: el formato del manifiesto de cada unidad. Para cada unidad se copian como `u<N>-arte.json` y `u<N>-voces.json`.
 
 ## Nombres fijos
@@ -15,7 +15,7 @@ Este README explica cómo se piden el arte y las voces de cada clase, cuántas p
 | Arte de una clase | `c045-arte-<qué>.webp`, guardado en `arte/u<N>/` |
 | Frase de Bach de una clase | `b-c045-012` |
 | Frase de Mozart o de Tic | `m-c045-001` o `t-c045-001` |
-| Frase del banco | `b-banco-001` … `b-banco-156` |
+| Frase del banco | `b-banco-001` … `b-banco-267`, clips `b-banco-bn1…bv6` |
 
 ## Límites por clase
 

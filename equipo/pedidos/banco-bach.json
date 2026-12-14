@@ -2,8 +2,8 @@
  "voz": "Oslo – Grandpa Storyteller",
  "voice_id": "2lj4aExF052KSi14NJCI",
  "modelo": "eleven_v4",
- "nota": "Banco común de Bach sin nombres propios. Se genera UNA sola vez; nunca reintentar. Destino: audio/voces/banco/<id>.mp3",
- "total": 156,
+ "nota": "Banco ÚNICO de Bach (une el de Diseño y el de Pedagogía, equipo/estudios/banco-de-voces.md). Sin nombres de niño. Se genera UNA sola vez; nunca reintentar. Probar 20 frases antes de la tanda. Campos solo/solo_si = cuándo se puede usar. Destino: audio/voces/banco/<id>.mp3",
+ "total": 267,
  "frases": [
   {
    "id": "b-banco-001",
@@ -57,7 +57,7 @@
    "id": "b-banco-009",
    "categoria": "saludo",
    "emocion": "cálido, alegre",
-   "texto": "Bienvenido de nuevo a mi estudio."
+   "texto": "Qué bueno tenerte otra vez."
   },
   {
    "id": "b-banco-010",
@@ -195,7 +195,8 @@
    "id": "b-banco-032",
    "categoria": "elogio",
    "emocion": "contento, sincero",
-   "texto": "Hoy tocaste mejor que ayer."
+   "texto": "Hoy tocaste mejor que ayer.",
+   "solo_si": "hay dato real de que hoy salió mejor que ayer"
   },
   {
    "id": "b-banco-033",
@@ -261,7 +262,8 @@
    "id": "b-banco-043",
    "categoria": "elogio",
    "emocion": "contento, sincero",
-   "texto": "Esa sí fue tu mejor vez."
+   "texto": "Esa sí fue tu mejor vez.",
+   "solo_si": "hay dato real de que hoy salió mejor que ayer"
   },
   {
    "id": "b-banco-044",
@@ -435,7 +437,7 @@
    "id": "b-banco-072",
    "categoria": "otra_vez",
    "emocion": "animado",
-   "texto": "Ahora tú solo."
+   "texto": "Ahora tú, sin mi ayuda."
   },
   {
    "id": "b-banco-073",
@@ -453,7 +455,7 @@
    "id": "b-banco-075",
    "categoria": "escucha",
    "emocion": "suave, misterioso",
-   "texto": "Shh. Oye esto."
+   "texto": "Silencio. Oye esto."
   },
   {
    "id": "b-banco-076",
@@ -645,7 +647,8 @@
    "id": "b-banco-107",
    "categoria": "postura",
    "emocion": "cariñoso, de maestro",
-   "texto": "Los pies bien apoyados."
+   "texto": "Los pies bien apoyados.",
+   "solo": "Sarah (los pies de David no llegan al suelo)"
   },
   {
    "id": "b-banco-108",
@@ -663,13 +666,13 @@
    "id": "b-banco-110",
    "categoria": "postura",
    "emocion": "cariñoso, de maestro",
-   "texto": "Los dedos se paran en la puntita."
+   "texto": "Dedos redondos, como si abrazaran una pelota."
   },
   {
    "id": "b-banco-111",
    "categoria": "postura",
    "emocion": "cariñoso, de maestro",
-   "texto": "Siéntate en la mitad del banco."
+   "texto": "Siéntate en la parte de adelante del banco."
   },
   {
    "id": "b-banco-112",
@@ -687,13 +690,13 @@
    "id": "b-banco-114",
    "categoria": "postura",
    "emocion": "cariñoso, de maestro",
-   "texto": "Mira el piano, no tus manos."
+   "texto": "Mira la pantalla."
   },
   {
    "id": "b-banco-115",
    "categoria": "postura",
    "emocion": "cariñoso, de maestro",
-   "texto": "Muñecas en el aire, ni muy altas ni caídas."
+   "texto": "La muñeca, a la altura de la mano."
   },
   {
    "id": "b-banco-116",
@@ -765,7 +768,7 @@
    "id": "b-banco-127",
    "categoria": "espera",
    "emocion": "tranquilo",
-   "texto": "Cuando estés listo, toca."
+   "texto": "Cuando quieras, toca."
   },
   {
    "id": "b-banco-128",
@@ -783,7 +786,7 @@
    "id": "b-banco-130",
    "categoria": "espera",
    "emocion": "tranquilo",
-   "texto": "Toca cualquier tecla para seguir."
+   "texto": "Toca la tecla de la pluma para seguir."
   },
   {
    "id": "b-banco-131",
@@ -801,67 +804,78 @@
    "id": "b-banco-133",
    "categoria": "sorpresa",
    "emocion": "asombrado, travieso",
-   "texto": "¡Mira quién vino a visitarnos!"
+   "texto": "¡Mira quién vino a visitarnos!",
+   "solo_si": "la clase tiene esa escena (visita, carta, cajón, objeto)"
   },
   {
    "id": "b-banco-134",
    "categoria": "sorpresa",
    "emocion": "asombrado, travieso",
-   "texto": "¿Qué es esto que hay en mi escritorio?"
+   "texto": "¿Qué es esto que hay en mi escritorio?",
+   "solo_si": "la clase tiene esa escena (visita, carta, cajón, objeto)"
   },
   {
    "id": "b-banco-135",
    "categoria": "sorpresa",
    "emocion": "asombrado, travieso",
-   "texto": "Hoy encontré algo en un cajón viejo."
+   "texto": "Hoy encontré algo en un cajón viejo.",
+   "solo_si": "la clase tiene esa escena (visita, carta, cajón, objeto)"
   },
   {
    "id": "b-banco-136",
    "categoria": "sorpresa",
    "emocion": "asombrado, travieso",
-   "texto": "Alguien dejó una carta para ti."
+   "texto": "Alguien dejó una carta para ti.",
+   "solo_si": "la clase tiene esa escena (visita, carta, cajón, objeto)"
   },
   {
    "id": "b-banco-137",
    "categoria": "sorpresa",
    "emocion": "asombrado, travieso",
-   "texto": "¡Escucha! ¿De dónde viene esa música?"
+   "texto": "¡Escucha! ¿De dónde viene esa música?",
+   "solo_si": "la clase tiene esa escena (visita, carta, cajón, objeto)"
   },
   {
    "id": "b-banco-138",
    "categoria": "sorpresa",
    "emocion": "asombrado, travieso",
-   "texto": "Hoy el estudio está distinto. ¿Lo notas?"
+   "texto": "Hoy el estudio está distinto. ¿Lo notas?",
+   "solo_si": "la clase tiene esa escena (visita, carta, cajón, objeto)"
   },
   {
    "id": "b-banco-139",
    "categoria": "sorpresa",
    "emocion": "asombrado, travieso",
-   "texto": "Te traje algo de mi tiempo."
+   "texto": "Te traje algo de mi tiempo.",
+   "solo_si": "la clase tiene esa escena (visita, carta, cajón, objeto)"
   },
   {
    "id": "b-banco-140",
    "categoria": "sorpresa",
    "emocion": "asombrado, travieso",
-   "texto": "Esto no te lo había contado nunca."
+   "texto": "Esto no te lo había contado nunca.",
+   "solo_si": "la clase tiene esa escena (visita, carta, cajón, objeto)"
   },
   {
    "id": "b-banco-141",
    "categoria": "sorpresa",
    "emocion": "asombrado, travieso",
-   "texto": "Hoy tengo un regalo pequeño."
+   "texto": "Hoy tengo un regalo pequeño.",
+   "solo_si": "la clase tiene esa escena (visita, carta, cajón, objeto)"
   },
   {
    "id": "b-banco-142",
    "categoria": "sorpresa",
    "emocion": "asombrado, travieso",
-   "texto": "Mira por la ventana."
+   "texto": "Mira por la ventana.",
+   "solo_si": "la clase tiene esa escena (visita, carta, cajón, objeto)"
   },
   {
    "id": "b-banco-143",
    "categoria": "sorpresa",
    "emocion": "asombrado, travieso",
-   "texto": "¡Qué sorpresa!"
+   "texto": "¡Qué sorpresa!",
+   "solo_si": "la clase tiene esa escena (visita, carta, cajón, objeto)"
   },
   {
    "id": "b-banco-144",
@@ -940,6 +954,896 @@
    "categoria": "cierre",
    "emocion": "cálido, satisfecho",
    "texto": "Ve a contarle a tu familia lo que aprendiste."
+  },
+  {
+   "id": "b-banco-157",
+   "categoria": "apertura",
+   "emocion": "cálido, alegre",
+   "texto": "Hola. Qué alegría verte.",
+   "origen": "pedagogía b001"
+  },
+  {
+   "id": "b-banco-158",
+   "categoria": "apertura",
+   "emocion": "cálido, alegre",
+   "texto": "Hoy tenemos música nueva.",
+   "origen": "pedagogía b002"
+  },
+  {
+   "id": "b-banco-159",
+   "categoria": "apertura",
+   "emocion": "cálido, alegre",
+   "texto": "Vamos a empezar.",
+   "origen": "pedagogía b003"
+  },
+  {
+   "id": "b-banco-160",
+   "categoria": "apertura",
+   "emocion": "cálido, alegre",
+   "texto": "Primero, despertamos las manos.",
+   "origen": "pedagogía b004"
+  },
+  {
+   "id": "b-banco-161",
+   "categoria": "apertura",
+   "emocion": "cálido, alegre",
+   "texto": "Hoy tocamos, escuchamos y jugamos.",
+   "origen": "pedagogía b005"
+  },
+  {
+   "id": "b-banco-162",
+   "categoria": "apertura",
+   "emocion": "cálido, alegre",
+   "texto": "Empezamos con calma.",
+   "origen": "pedagogía b006"
+  },
+  {
+   "id": "b-banco-163",
+   "categoria": "apertura",
+   "emocion": "cálido, alegre",
+   "texto": "Prepárate. Ya viene la música.",
+   "origen": "pedagogía b007"
+  },
+  {
+   "id": "b-banco-164",
+   "categoria": "postura",
+   "emocion": "cariñoso, de maestro",
+   "texto": "Espalda alta, como una vela.",
+   "origen": "pedagogía b010"
+  },
+  {
+   "id": "b-banco-165",
+   "categoria": "postura",
+   "emocion": "cariñoso, de maestro",
+   "texto": "Hombros suaves, como de fideo.",
+   "origen": "pedagogía b011"
+  },
+  {
+   "id": "b-banco-166",
+   "categoria": "postura",
+   "emocion": "cariñoso, de maestro",
+   "texto": "Dedos curvos, sin aplastar.",
+   "origen": "pedagogía b013"
+  },
+  {
+   "id": "b-banco-167",
+   "categoria": "postura",
+   "emocion": "cariñoso, de maestro",
+   "texto": "Pies quietos en el suelo.",
+   "origen": "pedagogía b014"
+  },
+  {
+   "id": "b-banco-168",
+   "categoria": "postura",
+   "emocion": "cariñoso, de maestro",
+   "texto": "Codos sueltos.",
+   "origen": "pedagogía b015"
+  },
+  {
+   "id": "b-banco-169",
+   "categoria": "postura",
+   "emocion": "cariñoso, de maestro",
+   "texto": "Pulgar tranquilo, sin apretar.",
+   "origen": "pedagogía b017"
+  },
+  {
+   "id": "b-banco-170",
+   "categoria": "calentamiento",
+   "emocion": "animado",
+   "texto": "Despertamos las manos. Hazlo igual que yo.",
+   "origen": "pedagogía b018"
+  },
+  {
+   "id": "b-banco-171",
+   "categoria": "calentamiento",
+   "emocion": "animado",
+   "texto": "Los dedos dan un paseo por las teclas.",
+   "origen": "pedagogía b019"
+  },
+  {
+   "id": "b-banco-172",
+   "categoria": "calentamiento",
+   "emocion": "animado",
+   "texto": "Sube con los cinco dedos, baja despacito.",
+   "origen": "pedagogía b020"
+  },
+  {
+   "id": "b-banco-173",
+   "categoria": "calentamiento",
+   "emocion": "animado",
+   "texto": "Ahora la otra mano.",
+   "origen": "pedagogía b021"
+  },
+  {
+   "id": "b-banco-174",
+   "categoria": "calentamiento",
+   "emocion": "animado",
+   "texto": "Cierra el puño y ábrelo despacio.",
+   "origen": "pedagogía b022"
+  },
+  {
+   "id": "b-banco-175",
+   "categoria": "calentamiento",
+   "emocion": "animado",
+   "texto": "Toca suave, como una pluma.",
+   "origen": "pedagogía b023"
+  },
+  {
+   "id": "b-banco-176",
+   "categoria": "calentamiento",
+   "emocion": "animado",
+   "texto": "Toca fuerte, como un tambor. Luego suave.",
+   "origen": "pedagogía b024"
+  },
+  {
+   "id": "b-banco-177",
+   "categoria": "calentamiento",
+   "emocion": "animado",
+   "texto": "Ahora las dos manos juntas.",
+   "origen": "pedagogía b025"
+  },
+  {
+   "id": "b-banco-178",
+   "categoria": "calentamiento",
+   "emocion": "animado",
+   "texto": "Manos listas. ¡A tocar!",
+   "origen": "pedagogía b026"
+  },
+  {
+   "id": "b-banco-179",
+   "categoria": "repaso",
+   "emocion": "tranquilo, invitador",
+   "texto": "Un recuerdo de hace días. Tócalo.",
+   "origen": "pedagogía b029"
+  },
+  {
+   "id": "b-banco-180",
+   "categoria": "repaso",
+   "emocion": "tranquilo, invitador",
+   "texto": "Hoy repasamos lo que más te costó.",
+   "origen": "pedagogía b030"
+  },
+  {
+   "id": "b-banco-181",
+   "categoria": "repaso",
+   "emocion": "tranquilo, invitador",
+   "texto": "Escucha primero, y luego tocas.",
+   "origen": "pedagogía b031"
+  },
+  {
+   "id": "b-banco-182",
+   "categoria": "repaso",
+   "emocion": "tranquilo, invitador",
+   "texto": "Ahora, sin mirar.",
+   "origen": "pedagogía b032"
+  },
+  {
+   "id": "b-banco-183",
+   "categoria": "repaso",
+   "emocion": "tranquilo, invitador",
+   "texto": "Ahora, de principio a fin.",
+   "origen": "pedagogía b034"
+  },
+  {
+   "id": "b-banco-184",
+   "categoria": "repaso",
+   "emocion": "tranquilo, invitador",
+   "texto": "Toca todo lo que recuerdes.",
+   "origen": "pedagogía b035"
+  },
+  {
+   "id": "b-banco-185",
+   "categoria": "repaso",
+   "emocion": "tranquilo, invitador",
+   "texto": "Elige tú qué repasar.",
+   "origen": "pedagogía b036"
+  },
+  {
+   "id": "b-banco-186",
+   "categoria": "consigna",
+   "emocion": "claro, sereno",
+   "texto": "Toca esta nota…",
+   "origen": "pedagogía b037",
+   "plantilla": "termina en pausa; se concatena con un clip numérico (150 ms)"
+  },
+  {
+   "id": "b-banco-187",
+   "categoria": "consigna",
+   "emocion": "claro, sereno",
+   "texto": "Busca esta nota…",
+   "origen": "pedagogía b038",
+   "plantilla": "termina en pausa; se concatena con un clip numérico (150 ms)"
+  },
+  {
+   "id": "b-banco-188",
+   "categoria": "consigna",
+   "emocion": "claro, sereno",
+   "texto": "Ahora toca…",
+   "origen": "pedagogía b039",
+   "plantilla": "termina en pausa; se concatena con un clip numérico (150 ms)"
+  },
+  {
+   "id": "b-banco-189",
+   "categoria": "consigna",
+   "emocion": "claro, sereno",
+   "texto": "Usa este dedo…",
+   "origen": "pedagogía b040",
+   "plantilla": "termina en pausa; se concatena con un clip numérico (150 ms)"
+  },
+  {
+   "id": "b-banco-190",
+   "categoria": "consigna",
+   "emocion": "claro, sereno",
+   "texto": "Toca con el dedo…",
+   "origen": "pedagogía b041",
+   "plantilla": "termina en pausa; se concatena con un clip numérico (150 ms)"
+  },
+  {
+   "id": "b-banco-191",
+   "categoria": "consigna",
+   "emocion": "claro, sereno",
+   "texto": "Hazlo…",
+   "origen": "pedagogía b042",
+   "plantilla": "termina en pausa; se concatena con un clip numérico (150 ms)"
+  },
+  {
+   "id": "b-banco-192",
+   "categoria": "consigna",
+   "emocion": "claro, sereno",
+   "texto": "Repite…",
+   "origen": "pedagogía b043",
+   "plantilla": "termina en pausa; se concatena con un clip numérico (150 ms)"
+  },
+  {
+   "id": "b-banco-193",
+   "categoria": "consigna",
+   "emocion": "claro, sereno",
+   "texto": "Cuenta conmigo…",
+   "origen": "pedagogía b044",
+   "plantilla": "termina en pausa; se concatena con un clip numérico (150 ms)"
+  },
+  {
+   "id": "b-banco-194",
+   "categoria": "consigna",
+   "emocion": "claro, sereno",
+   "texto": "Tócalo igual que yo.",
+   "origen": "pedagogía b045"
+  },
+  {
+   "id": "b-banco-195",
+   "categoria": "consigna",
+   "emocion": "claro, sereno",
+   "texto": "Tócalo con la mano derecha.",
+   "origen": "pedagogía b046"
+  },
+  {
+   "id": "b-banco-196",
+   "categoria": "consigna",
+   "emocion": "claro, sereno",
+   "texto": "Tócalo con la mano izquierda.",
+   "origen": "pedagogía b047"
+  },
+  {
+   "id": "b-banco-197",
+   "categoria": "consigna",
+   "emocion": "claro, sereno",
+   "texto": "Ahora con las dos manos.",
+   "origen": "pedagogía b048"
+  },
+  {
+   "id": "b-banco-198",
+   "categoria": "consigna",
+   "emocion": "claro, sereno",
+   "texto": "Sube, una nota cada vez.",
+   "origen": "pedagogía b049"
+  },
+  {
+   "id": "b-banco-199",
+   "categoria": "consigna",
+   "emocion": "claro, sereno",
+   "texto": "Baja, una nota cada vez.",
+   "origen": "pedagogía b050"
+  },
+  {
+   "id": "b-banco-200",
+   "categoria": "consigna",
+   "emocion": "claro, sereno",
+   "texto": "Toca despacito.",
+   "origen": "pedagogía b051"
+  },
+  {
+   "id": "b-banco-201",
+   "categoria": "consigna",
+   "emocion": "claro, sereno",
+   "texto": "Ahora un poquito más rápido.",
+   "origen": "pedagogía b052"
+  },
+  {
+   "id": "b-banco-202",
+   "categoria": "consigna",
+   "emocion": "claro, sereno",
+   "texto": "Toca cuando la tecla brille.",
+   "origen": "pedagogía b055"
+  },
+  {
+   "id": "b-banco-203",
+   "categoria": "consigna",
+   "emocion": "claro, sereno",
+   "texto": "Toca cuando yo diga.",
+   "origen": "pedagogía b056"
+  },
+  {
+   "id": "b-banco-204",
+   "categoria": "consigna",
+   "emocion": "claro, sereno",
+   "texto": "Con Tic, a su ritmo.",
+   "origen": "pedagogía b057"
+  },
+  {
+   "id": "b-banco-205",
+   "categoria": "consigna",
+   "emocion": "claro, sereno",
+   "texto": "Sigue a Tic.",
+   "origen": "pedagogía b058"
+  },
+  {
+   "id": "b-banco-206",
+   "categoria": "consigna",
+   "emocion": "claro, sereno",
+   "texto": "Tic cuenta y tú tocas.",
+   "origen": "pedagogía b059"
+  },
+  {
+   "id": "b-banco-207",
+   "categoria": "consigna",
+   "emocion": "claro, sereno",
+   "texto": "Toca sin brillo, de memoria.",
+   "origen": "pedagogía b060"
+  },
+  {
+   "id": "b-banco-208",
+   "categoria": "consigna",
+   "emocion": "claro, sereno",
+   "texto": "Una tecla a la vez.",
+   "origen": "pedagogía b061"
+  },
+  {
+   "id": "b-banco-209",
+   "categoria": "consigna",
+   "emocion": "claro, sereno",
+   "texto": "Otra vez, despacito.",
+   "origen": "pedagogía b063"
+  },
+  {
+   "id": "b-banco-210",
+   "categoria": "consigna",
+   "emocion": "claro, sereno",
+   "texto": "Otra vez, un poquito más rápido.",
+   "origen": "pedagogía b064"
+  },
+  {
+   "id": "b-banco-211",
+   "categoria": "retroalimentacion",
+   "emocion": "contento, sincero",
+   "texto": "Así.",
+   "origen": "pedagogía b066"
+  },
+  {
+   "id": "b-banco-212",
+   "categoria": "retroalimentacion",
+   "emocion": "contento, sincero",
+   "texto": "Lo oí clarito.",
+   "origen": "pedagogía b067"
+  },
+  {
+   "id": "b-banco-213",
+   "categoria": "retroalimentacion",
+   "emocion": "contento, sincero",
+   "texto": "Mira dónde brilla, y prueba.",
+   "origen": "pedagogía b069"
+  },
+  {
+   "id": "b-banco-214",
+   "categoria": "retroalimentacion",
+   "emocion": "contento, sincero",
+   "texto": "Tu mano ya sabe. Despacito.",
+   "origen": "pedagogía b070"
+  },
+  {
+   "id": "b-banco-215",
+   "categoria": "retroalimentacion",
+   "emocion": "contento, sincero",
+   "texto": "Qué sonido tan bonito.",
+   "origen": "pedagogía b071"
+  },
+  {
+   "id": "b-banco-216",
+   "categoria": "retroalimentacion",
+   "emocion": "contento, sincero",
+   "texto": "Eso fue suave. Me gustó.",
+   "origen": "pedagogía b072"
+  },
+  {
+   "id": "b-banco-217",
+   "categoria": "retroalimentacion",
+   "emocion": "contento, sincero",
+   "texto": "Lo importante es seguir.",
+   "origen": "pedagogía b075"
+  },
+  {
+   "id": "b-banco-218",
+   "categoria": "retroalimentacion",
+   "emocion": "contento, sincero",
+   "texto": "Vamos de nuevo, más tranquilos.",
+   "origen": "pedagogía b076"
+  },
+  {
+   "id": "b-banco-219",
+   "categoria": "retroalimentacion",
+   "emocion": "contento, sincero",
+   "texto": "Tu mano está más tranquila.",
+   "origen": "pedagogía b077"
+  },
+  {
+   "id": "b-banco-220",
+   "categoria": "retroalimentacion",
+   "emocion": "contento, sincero",
+   "texto": "Qué bien sonó el final.",
+   "origen": "pedagogía b078"
+  },
+  {
+   "id": "b-banco-221",
+   "categoria": "retroalimentacion",
+   "emocion": "contento, sincero",
+   "texto": "Muy bien. Eso es música.",
+   "origen": "pedagogía b079"
+  },
+  {
+   "id": "b-banco-222",
+   "categoria": "espera",
+   "emocion": "paciente, amable",
+   "texto": "Tú puedes. Yo espero.",
+   "origen": "pedagogía b083"
+  },
+  {
+   "id": "b-banco-223",
+   "categoria": "espera",
+   "emocion": "paciente, amable",
+   "texto": "Respira y prueba otra vez.",
+   "origen": "pedagogía b084"
+  },
+  {
+   "id": "b-banco-224",
+   "categoria": "espera",
+   "emocion": "paciente, amable",
+   "texto": "Mira la tecla que brilla.",
+   "origen": "pedagogía b087"
+  },
+  {
+   "id": "b-banco-225",
+   "categoria": "espera",
+   "emocion": "paciente, amable",
+   "texto": "Sigo aquí contigo.",
+   "origen": "pedagogía b088"
+  },
+  {
+   "id": "b-banco-226",
+   "categoria": "escucha",
+   "emocion": "suave, misterioso",
+   "texto": "Escucha con los ojos cerrados.",
+   "origen": "pedagogía b089"
+  },
+  {
+   "id": "b-banco-227",
+   "categoria": "escucha",
+   "emocion": "suave, misterioso",
+   "texto": "Ahora solo escucha.",
+   "origen": "pedagogía b090"
+  },
+  {
+   "id": "b-banco-228",
+   "categoria": "escucha",
+   "emocion": "suave, misterioso",
+   "texto": "¿Sube o baja?",
+   "origen": "pedagogía b091"
+  },
+  {
+   "id": "b-banco-229",
+   "categoria": "escucha",
+   "emocion": "suave, misterioso",
+   "texto": "¿Suena igual o diferente?",
+   "origen": "pedagogía b092"
+  },
+  {
+   "id": "b-banco-230",
+   "categoria": "escucha",
+   "emocion": "suave, misterioso",
+   "texto": "Escucha cuántos sonidos hay.",
+   "origen": "pedagogía b093"
+  },
+  {
+   "id": "b-banco-231",
+   "categoria": "escucha",
+   "emocion": "suave, misterioso",
+   "texto": "¿Fuerte o suave?",
+   "origen": "pedagogía b094"
+  },
+  {
+   "id": "b-banco-232",
+   "categoria": "escucha",
+   "emocion": "suave, misterioso",
+   "texto": "¿Rápido o lento?",
+   "origen": "pedagogía b095"
+  },
+  {
+   "id": "b-banco-233",
+   "categoria": "escucha",
+   "emocion": "suave, misterioso",
+   "texto": "Escucha hasta el final.",
+   "origen": "pedagogía b096"
+  },
+  {
+   "id": "b-banco-234",
+   "categoria": "escucha",
+   "emocion": "suave, misterioso",
+   "texto": "Escucha el eco.",
+   "origen": "pedagogía b097"
+  },
+  {
+   "id": "b-banco-235",
+   "categoria": "tocar_encima",
+   "emocion": "animado",
+   "texto": "Ahora tocamos juntos, tú encima de la música.",
+   "origen": "pedagogía b099"
+  },
+  {
+   "id": "b-banco-236",
+   "categoria": "tocar_encima",
+   "emocion": "animado",
+   "texto": "Yo toco y tú tocas encima.",
+   "origen": "pedagogía b100"
+  },
+  {
+   "id": "b-banco-237",
+   "categoria": "tocar_encima",
+   "emocion": "animado",
+   "texto": "Tú tocas y la música sigue contigo.",
+   "origen": "pedagogía b101"
+  },
+  {
+   "id": "b-banco-238",
+   "categoria": "tocar_encima",
+   "emocion": "animado",
+   "texto": "Sigue la música, sin correr.",
+   "origen": "pedagogía b102"
+  },
+  {
+   "id": "b-banco-239",
+   "categoria": "tocar_encima",
+   "emocion": "animado",
+   "texto": "Tú tocas la parte de arriba.",
+   "origen": "pedagogía b103"
+  },
+  {
+   "id": "b-banco-240",
+   "categoria": "tocar_encima",
+   "emocion": "animado",
+   "texto": "Ahora canta conmigo.",
+   "origen": "pedagogía b104"
+  },
+  {
+   "id": "b-banco-241",
+   "categoria": "tocar_encima",
+   "emocion": "animado",
+   "texto": "Canta mientras tocas.",
+   "origen": "pedagogía b105"
+  },
+  {
+   "id": "b-banco-242",
+   "categoria": "tocar_encima",
+   "emocion": "animado",
+   "texto": "Cántala bajito.",
+   "origen": "pedagogía b106"
+  },
+  {
+   "id": "b-banco-243",
+   "categoria": "silencio_puno",
+   "emocion": "suave, lento",
+   "texto": "Ahora un silencio. Cierra la mano en un puño.",
+   "origen": "pedagogía b107"
+  },
+  {
+   "id": "b-banco-244",
+   "categoria": "silencio_puno",
+   "emocion": "suave, lento",
+   "texto": "Puño: la música descansa.",
+   "origen": "pedagogía b108"
+  },
+  {
+   "id": "b-banco-245",
+   "categoria": "silencio_puno",
+   "emocion": "suave, lento",
+   "texto": "Toca, y en el silencio, puño.",
+   "origen": "pedagogía b109"
+  },
+  {
+   "id": "b-banco-246",
+   "categoria": "silencio_puno",
+   "emocion": "suave, lento",
+   "texto": "El silencio también es música.",
+   "origen": "pedagogía b110"
+  },
+  {
+   "id": "b-banco-247",
+   "categoria": "silencio_puno",
+   "emocion": "suave, lento",
+   "texto": "Aprieta el puño y espera.",
+   "origen": "pedagogía b111"
+  },
+  {
+   "id": "b-banco-248",
+   "categoria": "silencio_puno",
+   "emocion": "suave, lento",
+   "texto": "Abre la mano. Seguimos.",
+   "origen": "pedagogía b112"
+  },
+  {
+   "id": "b-banco-249",
+   "categoria": "lapiz",
+   "emocion": "tranquilo",
+   "texto": "Hoy hay tres cosas en tu hoja.",
+   "origen": "pedagogía b114"
+  },
+  {
+   "id": "b-banco-250",
+   "categoria": "lapiz",
+   "emocion": "tranquilo",
+   "texto": "Primero, la primera hojita.",
+   "origen": "pedagogía b115"
+  },
+  {
+   "id": "b-banco-251",
+   "categoria": "lapiz",
+   "emocion": "tranquilo",
+   "texto": "Ahora, la hojita del medio.",
+   "origen": "pedagogía b116"
+  },
+  {
+   "id": "b-banco-252",
+   "categoria": "lapiz",
+   "emocion": "tranquilo",
+   "texto": "Y por último, la tercera hojita.",
+   "origen": "pedagogía b117"
+  },
+  {
+   "id": "b-banco-253",
+   "categoria": "lapiz",
+   "emocion": "tranquilo",
+   "texto": "Dibuja una carita según cómo te salió.",
+   "origen": "pedagogía b118"
+  },
+  {
+   "id": "b-banco-254",
+   "categoria": "lapiz",
+   "emocion": "tranquilo",
+   "texto": "Une cada cosa con su pareja.",
+   "origen": "pedagogía b119"
+  },
+  {
+   "id": "b-banco-255",
+   "categoria": "lapiz",
+   "emocion": "tranquilo",
+   "texto": "Escribe tus notas en el pentagrama.",
+   "origen": "pedagogía b120"
+  },
+  {
+   "id": "b-banco-256",
+   "categoria": "lapiz",
+   "emocion": "tranquilo",
+   "texto": "Colorea con calma.",
+   "origen": "pedagogía b121"
+  },
+  {
+   "id": "b-banco-257",
+   "categoria": "lapiz",
+   "emocion": "tranquilo",
+   "texto": "Mientras escribes, hay silencio.",
+   "origen": "pedagogía b123"
+  },
+  {
+   "id": "b-banco-258",
+   "categoria": "lapiz",
+   "emocion": "tranquilo",
+   "texto": "Cuando termines, toca cualquier tecla.",
+   "origen": "pedagogía b124"
+  },
+  {
+   "id": "b-banco-259",
+   "categoria": "lapiz",
+   "emocion": "tranquilo",
+   "texto": "Guarda tu lápiz.",
+   "origen": "pedagogía b125"
+  },
+  {
+   "id": "b-banco-260",
+   "categoria": "lapiz",
+   "emocion": "tranquilo",
+   "texto": "Qué bonita quedó tu hoja.",
+   "origen": "pedagogía b126"
+  },
+  {
+   "id": "b-banco-261",
+   "categoria": "cierre",
+   "emocion": "cálido, satisfecho",
+   "texto": "Hoy trabajaste con ganas.",
+   "origen": "pedagogía b128"
+  },
+  {
+   "id": "b-banco-262",
+   "categoria": "cierre",
+   "emocion": "cálido, satisfecho",
+   "texto": "Tu mano de hoy…",
+   "origen": "pedagogía b129"
+  },
+  {
+   "id": "b-banco-263",
+   "categoria": "cierre",
+   "emocion": "cálido, satisfecho",
+   "texto": "Así termina la clase.",
+   "origen": "pedagogía b130"
+  },
+  {
+   "id": "b-banco-264",
+   "categoria": "cierre",
+   "emocion": "cálido, satisfecho",
+   "texto": "Guarda tu estrella en el cuaderno.",
+   "origen": "pedagogía b131"
+  },
+  {
+   "id": "b-banco-265",
+   "categoria": "gancho",
+   "emocion": "travieso, cálido",
+   "texto": "Mañana hay algo nuevo.",
+   "origen": "pedagogía b132"
+  },
+  {
+   "id": "b-banco-266",
+   "categoria": "gancho",
+   "emocion": "travieso, cálido",
+   "texto": "Mañana traigo una sorpresa.",
+   "origen": "pedagogía b133"
+  },
+  {
+   "id": "b-banco-267",
+   "categoria": "gancho",
+   "emocion": "travieso, cálido",
+   "texto": "Mañana vuelve la música.",
+   "origen": "pedagogía b136"
   }
- ]
+ ],
+ "clips_numericos": [
+  {
+   "id": "b-banco-bn1",
+   "categoria": "clip_nota",
+   "emocion": "claro, mismo tono que la plantilla",
+   "texto": "DO"
+  },
+  {
+   "id": "b-banco-bn2",
+   "categoria": "clip_nota",
+   "emocion": "claro, mismo tono que la plantilla",
+   "texto": "RE"
+  },
+  {
+   "id": "b-banco-bn3",
+   "categoria": "clip_nota",
+   "emocion": "claro, mismo tono que la plantilla",
+   "texto": "MI"
+  },
+  {
+   "id": "b-banco-bn4",
+   "categoria": "clip_nota",
+   "emocion": "claro, mismo tono que la plantilla",
+   "texto": "FA"
+  },
+  {
+   "id": "b-banco-bn5",
+   "categoria": "clip_nota",
+   "emocion": "claro, mismo tono que la plantilla",
+   "texto": "SOL"
+  },
+  {
+   "id": "b-banco-bn6",
+   "categoria": "clip_nota",
+   "emocion": "claro, mismo tono que la plantilla",
+   "texto": "LA"
+  },
+  {
+   "id": "b-banco-bn7",
+   "categoria": "clip_nota",
+   "emocion": "claro, mismo tono que la plantilla",
+   "texto": "SI"
+  },
+  {
+   "id": "b-banco-bd1",
+   "categoria": "clip_dedo",
+   "emocion": "claro, mismo tono que la plantilla",
+   "texto": "uno"
+  },
+  {
+   "id": "b-banco-bd2",
+   "categoria": "clip_dedo",
+   "emocion": "claro, mismo tono que la plantilla",
+   "texto": "dos"
+  },
+  {
+   "id": "b-banco-bd3",
+   "categoria": "clip_dedo",
+   "emocion": "claro, mismo tono que la plantilla",
+   "texto": "tres"
+  },
+  {
+   "id": "b-banco-bd4",
+   "categoria": "clip_dedo",
+   "emocion": "claro, mismo tono que la plantilla",
+   "texto": "cuatro"
+  },
+  {
+   "id": "b-banco-bd5",
+   "categoria": "clip_dedo",
+   "emocion": "claro, mismo tono que la plantilla",
+   "texto": "cinco"
+  },
+  {
+   "id": "b-banco-bv2",
+   "categoria": "clip_veces",
+   "emocion": "claro, mismo tono que la plantilla",
+   "texto": "dos veces"
+  },
+  {
+   "id": "b-banco-bv3",
+   "categoria": "clip_veces",
+   "emocion": "claro, mismo tono que la plantilla",
+   "texto": "tres veces"
+  },
+  {
+   "id": "b-banco-bv4",
+   "categoria": "clip_veces",
+   "emocion": "claro, mismo tono que la plantilla",
+   "texto": "cuatro veces"
+  },
+  {
+   "id": "b-banco-bv5",
+   "categoria": "clip_veces",
+   "emocion": "claro, mismo tono que la plantilla",
+   "texto": "cinco veces"
+  },
+  {
+   "id": "b-banco-bv6",
+   "categoria": "clip_veces",
+   "emocion": "claro, mismo tono que la plantilla",
+   "texto": "seis veces"
+  }
+ ],
+ "total_clips": 17
 }
