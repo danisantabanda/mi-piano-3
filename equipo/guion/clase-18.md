@@ -30,6 +30,10 @@ Postura corta (`clase-1.md` §2.1): Bach saluda (b-gen-035, con el nombre), b-ge
 | Bach (id: texto) | Espera |
 |---|---|
 | b-c18-027: «Eco: yo toco fuerte y tú me copias. Ahora suave.» | **Imitar** DO MI SOL fuerte y luego suave; no se mide |
+| Beethoven be-c18-001: «¡Hm! Soy Lúdvig fan Bétoven otra vez.» (entra de lado, rótulo «Beethoven», se ríe) | Nada |
+| Beethoven be-c18-002: «¡Más fuerte! No para asustar: para que se oiga.» (antes del eco fuerte) | **Imitar** fuerte |
+| Beethoven be-c18-003: «Ahora suave, suave… como un gatito dormido.» (antes del eco suave) | **Imitar** suave; sale |
+Beethoven solo presta la voz a «fuerte con cariño / suave sin miedo»; Haydn sigue siendo el de la pieza. No cuenta su sordera. Los 3 audios (~14 s) caben en el tiempo de la sección; si no caben a la prueba, cae be-c18-001 (ya lo conocen de la lección 16).
 
 David: fuerte y suave como juego del cuerpo.
 
@@ -58,6 +62,7 @@ David: fuerte y suave como juego del cuerpo.
 | Bach (id: texto) | Espera |
 |---|---|
 | b-c18-028: «El golpe se toca con el peso del brazo: fuerte, pero sin aporrear. Déjalo caer.» | **Imitar** el golpe fuerte y la frase suave; el aporreo no cuenta |
+| Beethoven be-c18-004: «Fuerte con cariño, suave sin miedo. ¡Así!» (aplaude; sin quitar el golpe a Haydn) | Nada |
 
 David: golpe con la palma abierta sobre las teclas del brillo (gesto).
 
@@ -82,14 +87,16 @@ Bach b-c18-025 (nombre): «Hoy aprendiste que 1-3-5 también hace una melodía. 
 - **Pase:** DO DO MI MI SOL SOL MI a tempo ≥80 %, primer intento, sin brillo. **Dominado** = 2 pases en días distintos.
 - Si no pasa, mañana vuelve ésta con b-gen-035 y b-gen-038 y un descubrimiento nuevo (oír otra parte del Andante: la variación 1; **Verificar** edición y duración); la lección 19 no abre.
 
-**Cómo se ve David:** más oído y sin leer. Es la mejor pieza para él (repertorio-maestros): solo la frase 1, DO DO MI MI SOL SOL MI, a su ritmo. Escucha la sorpresa con el cuerpo (se agacha en lo suave y salta con el golpe) antes de tocar; la hoja es colorear, rodear y unir. Primero con negras (tan) y, cuando lo domina, con taca.
+**Cómo se ve David:** más oído y sin leer. Es la mejor pieza para él (repertorio-maestros): solo la frase 1, DO DO MI MI SOL SOL MI, a su ritmo. Escucha la sorpresa con el cuerpo (se agacha en lo suave y salta con el golpe) antes de tocar; la hoja es colorear, rodear y unir. Primero con negras (tan) y, cuando lo domina, con taca. Beethoven solo le presta la voz al fuerte y al suave: David salta fuerte, se acurruca suave y se ríe con el gruñido de mentira.
 
 ## Voces nuevas de esta lección (para generar en tanda)
 Bach: b-c18-001 a b-c18-026 (26 frases, textos arriba; b-c18-025 lleva el nombre del niño: dos versiones, Sarah y David; b-c18-013 y b-c18-014 son el mensaje de Dios). Mozart: m-c18-001. Tic: ninguna nueva. Cantos: c-10 (Haydn, frase 1 con «la», negra = 60, una octava abajo; melodía literal). Total: 28 audios + 1 versión de nombre.
 Siembra técnica (ajuste de fundamentos, 14-dic-2026): Bach: b-c18-027 a b-c18-028 (2 frases, textos arriba; se suman a las de arriba). Tic, Mozart, cantos: ninguno nuevo.
+**Beethoven (aparte):** be-c18-001 a be-c18-004 (4 frases, textos en 18.2 y 18.4; misma versión para Sarah y David, sin nombre del niño). Total Beethoven: 4 audios. Los totales de arriba no los incluyen.
 
 ## Verificar
 - Ritmo del tema en la edición (se asume 2/4: DO-DO MI-MI | SOL-SOL MI) y tempo del Andante; transcripción del fragmento y del golpe desde la partitura de dominio público (IMSLP), firmada por Daniel; la app no compone nada.
 - Que la anécdota del golpe («se cuenta que…») se diga como tradición, no como hecho.
 - Digitación 1-1-3-3-5-5-3 con Daniel el viernes (las notas repetidas, con el mismo dedo).
 - Bloque central de la hoja `sarah-l18` y el dibujo de la sorpresa (quien diseña la hoja).
+- Beethoven en 18: voz y alias de pronunciación «Lúdvig fan Bétoven» (Daniel; ElevenLabs a confirmar); que los 4 audios (~20 s) quepan en 18.2 y 18.4 sin subir el presupuesto; nada de sordera; ninguna frase con «mal»; que no robe protagonismo a Haydn.
