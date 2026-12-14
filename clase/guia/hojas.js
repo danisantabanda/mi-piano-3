@@ -79,11 +79,13 @@ const Hojas = (() => {
   };
   const bola = (x, y) => '<circle cx="' + x.toFixed(2) + '" cy="' + y.toFixed(2) + '" r="2.9" fill="#fff" stroke="#1d3a8a" stroke-width=".9"/>';
   const bloqueTeclado = (y, nino) => { // el teclado con DO RE MI y la frase MI MI RE RE DO: paso 1 pinta, paso 2 el dedo bajo cada tecla, paso 3 el dedo bajo cada nota
-    let g = encab(14, y, '2', 'DO · RE · MI', nino === 'David' ? '1 Colorea DO, RE y MI.  2 Colorea cada bolita de abajo del color de su dedo.  3 Colorea la bolita sobre cada nota.' : '1 Colorea DO, RE y MI.  2 Escribe el dedo en cada bolita de abajo: 1, 2, 3.  3 Escribe el dedo sobre cada nota.');
-    g += teclado(20, y + 8, 170, 20, 8, { etiquetas: { 0: 'DO', 1: 'RE', 2: 'MI' }, todas: true });
-    [0, 1, 2].forEach(i => { g += bola(20 + i * 21.25 + 10.6, y + 32); });
-    const P = pauta(16, y + 38, 178, 4), notas = [['MI', 2], ['MI', 2], ['RE', 1], ['RE', 1], ['DO', 0]], x = [96, 119, 142, 165, 188]; g += P.svg;
-    notas.forEach(([n, idx], i) => { if (idx === 0) g += adicional(x[i], P.y(0), 4); g += negra(x[i], P.y(idx), 4, { traza: true }) + TX(x[i], P.y(0) + 8, n, { s: 4.4 }) + bola(x[i], P.y(8) - 5.5); });
+    const d = nino === 'David';
+    let g = encab(14, y, '2', 'DO · RE · MI', d ? '1 Colorea DO, RE y MI.  2 Colorea cada bolita de abajo del color de su dedo.' : '1 Colorea DO, RE y MI.  2 Escribe el dedo en cada bolita de abajo: 1, 2, 3.');
+    g += TX(25, y + 9.4, d ? '3 Colorea la bolita sobre cada nota.' : '3 Escribe el dedo sobre cada nota.', { s: 3.6, c: GRIS, w: 400, a: 'start' });
+    g += teclado(20, y + 12, 170, 15, 8, { etiquetas: { 0: 'DO', 1: 'RE', 2: 'MI' }, todas: true });
+    [0, 1, 2].forEach(i => { g += bola(20 + i * 21.25 + 10.6, y + 32.5); });
+    const P = pauta(16, y + 38.5, 178, 4), notas = [['MI', 2], ['MI', 2], ['RE', 1], ['RE', 1], ['DO', 0]], x = [96, 119, 142, 165, 188]; g += P.svg;
+    notas.forEach(([n, idx], i) => { if (idx === 0) g += adicional(x[i], P.y(0), 4); g += negra(x[i], P.y(idx), 4, { traza: true }) + TX(x[i], P.y(0) + 8, n, { s: 4.4 }) + bola(x[i], P.y(8) - 6.8); });
     return g;
   };
   const bloqueEstrellas = y => { // Preludio 1: teclado con una estrella para pegar en cada DO
@@ -124,6 +126,7 @@ const Hojas = (() => {
     G.bloques.forEach((b, i) => { const [t, a] = MARCOS[i]; g += '<rect x="10" y="' + t + '" width="190" height="' + a + '" rx="4" fill="none" stroke="' + TINTA + '" stroke-width=".6"/>' + BLOQUES[b](op, t + 9); });
     if (op.activo != null) G.bloques.forEach((b, i) => { const [t, a] = MARCOS[i]; g += i === op.activo ? '<rect x="8.5" y="' + (t - 1.5) + '" width="193" height="' + (a + 3) + '" rx="5" fill="none" stroke="' + ORO + '" stroke-width="1.6"/>' : '<rect x="9" y="' + (t - 1) + '" width="192" height="' + (a + 2) + '" rx="4" fill="#fff" fill-opacity=".62"/>'; });
     g += TX(14, 289.5, 'Para papá y mamá', { s: 4.6, fam: SER, i: 1, a: 'start', c: GRIS }); [0, 1, 2].forEach(i => { g += estrella(64 + i * 11, 287.6, 4.6, { c: ORO, g: .6 }); });
+    g += TX(196, 289.5, 'Panel de papá y mamá: mantén 3 s el sello JSB de la app', { s: 3.4, a: 'end', c: GRIS, w: 400 });
     return g;
   };
   return {
