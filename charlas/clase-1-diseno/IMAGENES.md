@@ -86,3 +86,9 @@ Portada v2 por capas: fondo 2026-12-08-El-mismo-gran-salon-barroco-dd091305, ni�
 ## Posturas faltantes (8-dic noche)
 posturas/sarah-pies 2026-12-08-Sarah-exactamente-la-de-la-f97fa4b3; sarah-mano …-563cb534; david-sentado 2026-12-08-David-exactamente-el-de-la-c02dfe9e (pies en su cajita).
 | Beethoven 1-giro (prueba) | 2026-12-14-beethoven-giro-113ed7ee | hojas/beethoven/1-giro | mano suelta borrada; cuadros 3 y 5 espejados |
+| Beethoven 2-brazos | 2026-12-14-beethoven-brazos-8cb5663f | hojas/beethoven/2-brazos | ceño suavizado («más o menos bravo») |
+| Beethoven 3-cara | 2026-12-14-beethoven-cara-a1cc8c61 | hojas/beethoven/3-cara | rejilla negra borrada |
+| Beethoven 4-oficio | 2026-12-14-beethoven-oficio-a47b211b | hojas/beethoven/4-oficio | mano suelta borrada |
+| Beethoven 5-piezas | 2026-12-14-beethoven-piezas-ce01315f | hojas/beethoven/5-piezas | rejilla borrada |
+| Beethoven 6-poses-fuerte | 2026-12-14-beethoven-poses-a-3b149637 | hojas/beethoven/6-poses-fuerte | |
+| Beethoven 7-poses-escucha | 2026-12-14-beethoven-poses-b-b88cadd8 | hojas/beethoven/7-poses-escucha | mano suelta borrada; 2 guiños |
