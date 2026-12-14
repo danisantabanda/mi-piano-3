@@ -20,7 +20,8 @@ fs.writeFileSync(path.join(WEB, 'musica.js'), '// generado por clase/build-clase
 // ---- voces de Bach ----
 const lin = JSON.parse(rd(ROOT, 'voces/clase-1/bach-lineas.json')).concat(JSON.parse(rd(ROOT, 'voces/clase-1/bach-lineas-v2.json'))), dur = JSON.parse(rd(SRC, 'duraciones.json')), txt = {};
 lin.forEach(l => { txt[l.id] = l.texto; });
-let nv = 0; ['bach', 'mozart', 'tic'].forEach(carp => fs.readdirSync(path.join(ROOT, 'voces/clase-1', carp)).filter(f => f.endsWith('.ogg')).forEach(f => { fs.copyFileSync(path.join(ROOT, 'voces/clase-1', carp, f), path.join(WEB, 'voces', f)); nv++; })); // Bach (Oslo), Mozart (Charlee) y Tic (Winki): todos planos en voces/
+const FUENTES = fs.readdirSync(SRC).filter(f => f.endsWith('.js')).map(f => rd(SRC, f)).join('\n') + rd(__dirname, 'guia/hojas.js'); /* voces sin referencia en el código no entran al build (solo las dinámicas con sufijo -d/-s) */ const usada = id => FUENTES.includes(id) || (/-[ds]$/.test(id) && FUENTES.includes(id.replace(/[ds]$/, '').replace(/['"]/g,'')));
+let nv = 0; ['bach', 'mozart', 'tic'].forEach(carp => fs.readdirSync(path.join(ROOT, 'voces/clase-1', carp)).filter(f => f.endsWith('.ogg') && usada(f.replace(/\.ogg$/, ''))).forEach(f => { fs.copyFileSync(path.join(ROOT, 'voces/clase-1', carp, f), path.join(WEB, 'voces', f)); nv++; })); // Bach (Oslo), Mozart (Charlee) y Tic (Winki): todos planos en voces/
 
 // ---- arte (solo lo que se usa) ----
 const vistas = rd(SRC, 'vistas.js'), arte = /\/\*@arte\*\/'([^']+)'/.exec(vistas)[1].split(' ');

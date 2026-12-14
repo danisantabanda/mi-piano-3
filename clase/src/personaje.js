@@ -24,6 +24,8 @@ const Pers = {
     const poses = [...new Set(buenos.map(c => c.pose))];
     Pers.datos[id] = { id, ancho, alto, altoVisible: meta.altoVisible || alto, anchoVisible: meta.anchoVisible || ancho, pie, cara: meta.cara || null, cuadros: buenos, poses, base: poses.includes('de-pie') ? 'de-pie' : poses[0] };
   },
+  // fase común (4,8 s) para que el cuerpo de Tic y su péndulo floten a la vez
+  fase() { return '-' + ((performance.now() / 1000) % 4.8).toFixed(2) + 's'; },
   crear(id) { return Pers.inst[id] || (Pers.inst[id] = new Personaje(id)); },
   // la voz de Bach (un <audio>): la boca sigue el volumen real
   voz(id, audio, texto, dur) { if (!Pers.tiene(id)) return; const p = Pers.crear(id); if (!p.conectar(audio)) p.texto(texto, dur); },
@@ -46,7 +48,7 @@ const Pers = {
 
 function Personaje(id) {
   const D = this.D = Pers.datos[id]; this.id = id;
-  const e = this.el = V.pj[id] = el('div', 'sp pers', V.capaPj); e.style.opacity = 0;
+  const e = this.el = V.pj[id] = el('div', 'sp pers', V.capaPj); e.style.opacity = 0; if (id === 'tic') { e.classList.add('flota'); e.style.animationDelay = Pers.fase(); } else { e.style.animationDelay = '-' + ({ bach: 0, mozart: 1.1 }[id] != null ? { bach: 0, mozart: 1.1 }[id] : 2.3) + 's'; }
   this.imgs = D.cuadros.map((c, i) => { const im = new Image(); im.src = c.url; im.className = 'fr'; im.draggable = false; im.style.opacity = 0; e.appendChild(im); return im; });
   this.pose_ = D.base; this.boca = 'cerrada'; this.mira = false; this.parp = false; this.act = -1; this.zc = 1; this.k = 1; this.fuente = null; this.libre = false;
   this.proxParp = performance.now() + rnd(3000, 6000); this.finParp = 0; this.ultBoca = 0; this.cambios = { boca: 0, ojos: 0, pose: 0 }; this.hist = [];
@@ -106,6 +108,7 @@ Personaje.prototype = {
     if (this.parp && ahora >= this.finParp) { this.parp = false; this.proxParp = ahora + rnd(3000, 6000); this.refrescar(); }
     else if (!this.parp && ahora >= this.proxParp) { if (vis) { this.parp = true; this.finParp = ahora + 120; this.cambios.parp = (this.cambios.parp || 0) + 1; this.refrescar(); } else this.proxParp = ahora + rnd(3000, 6000); }
     const habla = this.fuente || this.libre; if (habla !== this.mira) { this.mira = !!habla; this.refrescar(); }
+    if (this.id !== 'tic') { const cl = this.el.classList; cl.toggle('respv', !this.sinResp); cl.toggle('quieta', !!habla); } // respiración: solo el pecho; en pausa mientras habla o aplaude
     if (this.fuente === 'audio' && this.an) {
       this.an.getByteTimeDomainData(this.buf); let s = 0; for (let j = 0; j < this.buf.length; j++) { const x = (this.buf[j] - 128) / 128; s += x * x; } const r = Math.sqrt(s / this.buf.length); this.nivel = r;
       this.setBoca(r < .02 ? 'cerrada' : r < .07 ? 'media' : 'abierta');

@@ -61,7 +61,7 @@ const Hist = {
   registrar(n, tipo, reg, fin) {
     const k = G.d.ninos[n]; if (!k) return; const c = C.cnt || {};
     const s = { fecha: reg.fecha, min: +(Math.max(0, T.vt - reg.t0 - (reg.lapiz || 0)) / 60).toFixed(1), leccion: tipo, fin: fin === 'completa' ? 'completa' : 'terminada',
-      ejercicios: (reg.medido || []).map(m => ({ tag: m.tag, ok: m.aciertos || 0, total: m.total || 0 })), aporreos: c.aporreos || 0, ayudas: { demos: c.demos || 0, tic: c.tic || 0 }, pausas: (reg.pausas || []).length, manos: reg.manosPct };
+      ejercicios: (reg.medido || []).map(m => ({ tag: m.tag, ok: m.aciertos || 0, total: m.total || 0 })), aporreos: c.aporreos || 0, ayudas: { demos: c.demos || 0, tic: c.tic || 0 }, pausas: (reg.pausas || []).length, manos: reg.manosPct, saltados: (reg.saltados || []).map(x => x.momento) }; // saltados: «saltado por papá», no cuentan para dominado ni para las gráficas
     k.sesiones.push(s); if (k.sesiones.length > Hist.MAX) k.sesiones.splice(0, k.sesiones.length - Hist.MAX); G.guardar(); lg('historial', { n, tipo, min: s.min }); return s;
   },
   // ?demo=1: 14 días ficticios, solo en memoria (G.demo impide guardarlos)
@@ -220,18 +220,20 @@ const Voz = {
   decir(quien, id, op) {
     op = op || {};
     const texto = (op.texto || (quien === 'bach' ? Voz.txt[id] : Voz.txtOtros[id]) || id), real = Voz.dur[id] ? Voz.dur[id] : quien === 'bach' ? (Voz.dur[id] || Math.max(1.5, texto.length * .07)) : Math.max(2.4, texto.length * .075);
-    const dur = T.vel > 1 ? Math.min(real, .3 * T.vel) : real;
+    const rate = /^b-gui-00[15]$|^b-c1-(067|068|103|104)$/.test(id) ? .92 : 1; /* instrucciones de las hojas: un poquito más despacio (Daniel, 11-dic) */ const real2 = real / rate, dur = T.vel > 1 ? Math.min(real2, .3 * T.vel) : real2;
     lg('frase', { id, quien });
     C.frases = C.frases || []; C.frases.push(id);
     if (quien === 'bach') { V.habla(true); try { Portada.duck(true); } catch (e) { } } else { V.cartela(quien, texto); if (!Voz.dur[id]) Pers.texto(quien, texto, dur); } // Mozart y Tic (sin voz): la boca sigue las sílabas del texto
     if (Q.get('subtitulos') === '1' && quien === 'bach') V.subtitulo(texto);
     let a = null;
     if (Voz.dur[id] && !(window.__sinVoz)) {
-      try { a = new Audio('voces/' + id + '.ogg'); a.volume = 1; Voz.audios.add(a); Pers.voz(quien, a, texto, dur); a.play().catch(() => { }); if (T.vel > 1) T.en(.3 * T.vel, () => { try { a.pause(); } catch (e) { } }); } catch (e) { }
+      try { a = new Audio('voces/' + id + '.ogg'); a.volume = 1; if (rate !== 1) { a.preservesPitch = true; a.playbackRate = rate; } Voz.audios.add(a); Pers.voz(quien, a, texto, dur); a.play().catch(() => { }); if (T.vel > 1) T.en(.3 * T.vel, () => { try { a.pause(); } catch (e) { } }); } catch (e) { }
     }
     Voz.actual = { a, id };
     return M.espera((fin, p) => {
-      const prev = p.cancel; p.x = T.en(dur + (op.pausa || 0.12), () => { if (a) Voz.audios.delete(a); if (quien === 'bach') { V.habla(false); try { Portada.duck(false); } catch (e) { } } else if (!op.quedar) V.cartelaOculta(); V.subtitulo(null); Voz.actual = null; fin(); });
+      const termina = () => { if (a) Voz.audios.delete(a); if (quien === 'bach') { V.habla(false); try { Portada.duck(false); } catch (e) { } } else if (!op.quedar) V.cartelaOculta(); V.subtitulo(null); Voz.actual = null; fin(); };
+      p.x = T.en(dur + (op.pausa || 0.12), termina);
+      Voz.actual.salta = () => { T.cancelar(p.x); try { a && a.pause(); } catch (e) { } termina(); }; // «Saltar frase» del modo padres
     });
   },
 };
@@ -320,6 +322,7 @@ function primerGesto() { C.gestoAudio = true; A.iniciar(); try { Salida.iniciar(
 ['pointerdown', 'keydown', 'touchend'].forEach(ev => addEventListener(ev, primerGesto, { capture: true, once: false }));
 
 // ---------- pausa ----------
+// modo padres: Pausa.abrir('padres', { tecla: false }): congela reloj, voces y música; NINGUNA tecla ni el tiempo la reanudan (solo «Seguir» de la barra)
 const Pausa = {
   abrir(motivo, op) {
     if (C.pausa || C.pantalla === 'logo') return; op = op || {};
@@ -333,5 +336,33 @@ const Pausa = {
   terminar() { if (!C.pausa) return; C.pausa = null; T.congelado = 0; A.reanudar(); V.pausaUI(false); V.oscuro(false); if (C.clase && C.clase.enMomento) { C.accion = 'terminar'; M.cancelar(); } },
 };
 document.addEventListener('visibilitychange', () => { if (document.hidden && C.clase && C.clase.enMomento && !C.pausa) Pausa.abrir('auto'); });
+// ---------- modo padres (la barra vive en vistas.js · V.padres) ----------
+const Padres = {
+  activa() { return !!(C.pausa && C.pausa.motivo === 'padres'); },
+  enClase() { return !!(C.clase && C.pantalla === 'clase' && !C.clase.libre); },
+  atajos() { return !!(Q.get('sim') || Q.get('padres')); }, // P y → solo para pruebas en computador
+  // sello 3 s durante una clase: pausa de apuntes + barra
+  abrir() {
+    if (!Padres.enClase() || C.panel) return;
+    if (!C.pausa) Pausa.abrir('padres', { tecla: false, padres: true });
+    else if (C.pausa.motivo !== 'padres') { C.pausa.motivo = 'padres'; C.pausa.tecla = false; C.pausa.cable = false; V.pausaUI(false); V.oscuro(false); V.vela(false); lg('pausa', { motivo: 'padres' }); }
+    V.padres.mostrar(true); lg('padres', { que: 'abrir' });
+  },
+  // sigue en el PASO ACTUAL: no cancela nada, solo descongela (la frase, el reloj y la música siguen donde iban)
+  seguir() {
+    if (!Padres.activa()) return; V.padres.mostrar(false); V.padres.cinta(false); C.pausa = null; T.congelado = 0; A.reanudar(); pausarVoces(false); lg('seguir', { que: 'padres', paso: C.arr.paso || null });
+    Quieto.reiniciar();
+  },
+  frase() { if (Padres.activa() && Voz.actual && Voz.actual.salta) { lg('padres', { que: 'saltar-frase' }); Voz.actual.salta(); } },
+  // saltar / ir: cierra el momento y sigue pausado en el nuevo (papá decide cuándo «Seguir»)
+  ir(dest) {
+    if (!Padres.activa() || !C.clase || !C.clase.enMomento) return; const N = LECCIONES[C.clase.tipo].momentos.length; dest = Math.max(0, Math.min(N - 1, dest));
+    C.accion = 'ir'; C.accionA = dest; lg('padres', { que: 'ir', de: C.clase.idx, a: dest }); M.cancelar();
+  },
+  saltar() { if (C.clase) Padres.ir(C.clase.idx + 1); },
+  anterior() { if (C.clase) Padres.ir(Math.max(0, C.clase.idx - 1)); },
+  terminar() { if (!Padres.activa()) return; V.padres.mostrar(false); V.padres.cinta(false); lg('padres', { que: 'terminar' }); Pausa.terminar(); },
+  panel() { if (!Padres.activa()) return; V.padres.mostrar(false); Panel.abrir(); },
+};
 let wl = null;
 async function wakeLock(si) { try { if (si && navigator.wakeLock) wl = await navigator.wakeLock.request('screen'); else if (wl) { await wl.release(); wl = null; } } catch (e) { } }

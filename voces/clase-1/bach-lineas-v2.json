@@ -121,8 +121,8 @@
  },
  {
   "id": "b-gui-002",
-  "texto": "Tercera hojita, las palmas. Pinta un círculo por cada tic de Tic.",
-  "prompt": "[calm] [warm] Tercera hojita, las palmas. Pinta un círculo por cada tic de Tic.",
+  "texto": "Tercera hojita, las palmas. Colorea un círculo por cada tic de Tic.",
+  "prompt": "[calm] [warm] Tercera hojita, las palmas. Colorea un círculo por cada tic de Tic.",
   "motivo": "nueva (audio pendiente de bajar, ElevenLabs 7pubqlYH0VxiUUAopTCU)"
  },
  {
@@ -259,14 +259,14 @@
  },
  {
   "id": "b-gui-003",
-  "texto": "Segunda hojita, tu teclado. Uno: pinta las teclas DO, RE y MI. Dos: debajo de cada tecla hay una bolita; escribe su dedo, uno en DO, dos en RE y tres en MI. Tres: sobre cada nota, escribe su dedo: tres, tres, dos, dos, uno.",
-  "prompt": "[clear] [warm] Segunda hojita, tu teclado. Uno: pinta las teclas do, re y mi. Dos: debajo de cada tecla hay una bolita; escribe su dedo, uno en do, dos en re y tres en mi. Tres: sobre cada nota, escribe su dedo: tres, tres, dos, dos, uno.",
+  "texto": "Segunda hojita, tu teclado. Uno: colorea las teclas DO, RE y MI. Dos: debajo de cada tecla hay una bolita; escribe su dedo, uno en DO, dos en RE y tres en MI. Tres: sobre cada nota, escribe su dedo: tres, tres, dos, dos, uno.",
+  "prompt": "[clear] [warm] Segunda hojita, tu teclado. Uno: colorea las teclas do, re y mi. Dos: debajo de cada tecla hay una bolita; escribe su dedo, uno en do, dos en re y tres en mi. Tres: sobre cada nota, escribe su dedo: tres, tres, dos, dos, uno.",
   "motivo": "nueva"
  },
  {
   "id": "b-gui-004",
-  "texto": "Segunda hojita, tu teclado. Uno: pinta las teclas DO, RE y MI. Dos: pinta cada bolita de abajo del color de su dedo. Tres: pinta la bolita que está sobre cada nota.",
-  "prompt": "[clear] [warm] Segunda hojita, tu teclado. Uno: pinta las teclas do, re y mi. Dos: pinta cada bolita de abajo del color de su dedo. Tres: pinta la bolita que está sobre cada nota.",
+  "texto": "Segunda hojita, tu teclado. Uno: colorea las teclas DO, RE y MI. Dos: colorea cada bolita de abajo del color de su dedo. Tres: colorea la bolita que está sobre cada nota.",
+  "prompt": "[clear] [warm] Segunda hojita, tu teclado. Uno: colorea las teclas do, re y mi. Dos: colorea cada bolita de abajo del color de su dedo. Tres: colorea la bolita que está sobre cada nota.",
   "motivo": "nueva"
  },
  {
