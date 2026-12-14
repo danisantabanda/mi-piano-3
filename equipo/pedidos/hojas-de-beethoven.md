@@ -49,7 +49,11 @@ Pedido del Cerebro del 14-dic, por idea de Daniel. Es un pedido de Diseño y **t
 
 **Posturas al piano**, como las de Bach (sentarse, pies, espalda, mano): por ahora no. Se piden si Pedagogía le da a Beethoven un momento de postura.
 
-## 3. Cuándo aparece: lección 18, «La sorpresa de Haydn» (semana 3)
+## 3. Cuándo aparece
+
+**Ajuste del Cerebro (14-dic, alineado con equipo/estudios/beethoven.md):** entra en la **clase 16** («Las líneas») como visita de unos 90 s. Oyen de 15 a 20 s del tema del Himno: «cada nota en su casa». Para eso hacen falta la pose de entrada, la de escuchar y la de sonreír (hojas 2, 3 y 7). En la **18** vuelve con la escena del portazo, para «fuerte con cariño», que se describe abajo. Haydn sigue siendo el maestro de esa pieza. Es maestro principal en las clases **37 a 40**. Su nombre se pronuncia «Lúdvig fan Bétoven».
+
+### La escena de la lección 18
 
 **Por qué en esa lección.** Es el primer día de **fuerte y suave**: el golpe de Haydn se toca «fuerte, sin aporrear», y desde esa lección el eco fuerte/suave entra en la rotación. Además, la historia es real: **Beethoven fue alumno de Haydn en Viena en 1792**. El dato hay que verificarlo contra la fuente antes del guion.
 

@@ -85,3 +85,4 @@ Portada v2 por capas: fondo 2026-12-08-El-mismo-gran-salon-barroco-dd091305, ni√
 
 ## Posturas faltantes (8-dic noche)
 posturas/sarah-pies 2026-12-08-Sarah-exactamente-la-de-la-f97fa4b3; sarah-mano ‚Ä¶-563cb534; david-sentado 2026-12-08-David-exactamente-el-de-la-c02dfe9e (pies en su cajita).
+| Beethoven 1-giro (prueba) | 2026-12-14-beethoven-giro-113ed7ee | hojas/beethoven/1-giro | mano suelta borrada; cuadros 3 y 5 espejados |
