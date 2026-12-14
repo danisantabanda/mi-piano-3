@@ -60,8 +60,8 @@ const Hist = {
   // al terminar una lección (completa o «terminar por hoy»): fecha, minutos, lección, ejercicios [{tag, ok, total}], aporreos, ayudas, pausas
   registrar(n, tipo, reg, fin) {
     const k = G.d.ninos[n]; if (!k) return; const c = C.cnt || {};
-    const s = { fecha: reg.fecha, min: +(Math.max(0, T.vt - reg.t0 - (reg.lapiz || 0)) / 60).toFixed(1), leccion: tipo, fin: fin === 'completa' ? 'completa' : 'terminada',
-      ejercicios: (reg.medido || []).map(m => ({ tag: m.tag, ok: m.aciertos || 0, total: m.total || 0 })), aporreos: c.aporreos || 0, ayudas: { demos: c.demos || 0, tic: c.tic || 0 }, pausas: (reg.pausas || []).length, manos: reg.manosPct, saltados: (reg.saltados || []).map(x => x.momento) }; // saltados: «saltado por papá», no cuentan para dominado ni para las gráficas
+    const s = { fecha: reg.fecha, min: +(Math.max(0, T.vt - reg.t0 + (reg.acum0 || 0) - (reg.lapiz || 0)) / 60).toFixed(1), leccion: tipo, fin: fin === 'completa' ? 'completa' : 'terminada',
+      ejercicios: (reg.medido || []).map(m => ({ tag: m.tag, ok: m.aciertos || 0, total: m.total || 0 })), aporreos: c.aporreos || 0, ayudas: { demos: c.demos || 0, tic: c.tic || 0 }, pausas: (reg.pausas || []).length, manos: reg.manosPct, vozFalla: reg.vozFalla || 0, saltados: (reg.saltados || []).map(x => x.momento) }; // saltados: «saltado por papá», no cuentan para dominado ni para las gráficas
     k.sesiones.push(s); if (k.sesiones.length > Hist.MAX) k.sesiones.splice(0, k.sesiones.length - Hist.MAX); G.guardar(); lg('historial', { n, tipo, min: s.min }); return s;
   },
   // ?demo=1: 14 días ficticios, solo en memoria (G.demo impide guardarlos)
@@ -227,7 +227,7 @@ const Voz = {
     if (Q.get('subtitulos') === '1' && quien === 'bach') V.subtitulo(texto);
     let a = null;
     if (Voz.dur[id] && !(window.__sinVoz)) {
-      try { a = new Audio('voces/' + id + '.ogg'); a.volume = 1; if (rate !== 1) { a.preservesPitch = true; a.playbackRate = rate; } Voz.audios.add(a); Pers.voz(quien, a, texto, dur); a.play().catch(() => { }); if (T.vel > 1) T.en(.3 * T.vel, () => { try { a.pause(); } catch (e) { } }); } catch (e) { }
+      try { a = new Audio('voces/' + id + '.ogg'); a.volume = 1; if (rate !== 1) { a.preservesPitch = true; a.playbackRate = rate; } Voz.audios.add(a); Pers.voz(quien, a, texto, dur); const sinVoz = err => { if (err && err.name === 'AbortError') return; if (quien === 'bach' && !(op.sinSub)) V.subtitulo(texto); Voz.falla = (Voz.falla || 0) + 1; if (C.clase && C.clase.reg) C.clase.reg.vozFalla = (C.clase.reg.vozFalla || 0) + 1; lg('voz-falla', { id, err: (err && err.name) || 'error' }); if (err && err.name === 'NotAllowedError' && !C.gestoAudio) { try { V.toque.style.display = 'block'; } catch (e) { } } }; a.addEventListener('error', sinVoz); a.play().catch(sinVoz); if (T.vel > 1) T.en(.3 * T.vel, () => { try { a.pause(); } catch (e) { } }); } catch (e) { }
     }
     Voz.actual = { a, id };
     return M.espera((fin, p) => {
@@ -333,6 +333,7 @@ const Pausa = {
   seguir() { if (!C.pausa) return; const p = C.pausa; C.pausa = null; T.congelado = 0; A.reanudar(); pausarVoces(false); V.pausaUI(false); V.oscuro(false); lg('seguir', {});
     if (C.clase && C.clase.enMomento) { C.accion = 'reiniciar'; C.clase.retomo = true; M.cancelar(); } },
   otra() { if (!C.pausa) return; C.pausa = null; T.congelado = 0; A.reanudar(); V.pausaUI(false); V.oscuro(false); if (C.clase && C.clase.enMomento) { C.accion = 'reiniciar'; M.cancelar(); } },
+  otro() { if (!C.pausa) return; C.pausa = null; T.congelado = 0; A.reanudar(); V.pausaUI(false); V.oscuro(false); if (C.clase && C.clase.enMomento) { C.accion = 'otro'; M.cancelar(); } }, // «No soy yo»: vuelve a elegir niño sin guardar nada
   terminar() { if (!C.pausa) return; C.pausa = null; T.congelado = 0; A.reanudar(); V.pausaUI(false); V.oscuro(false); if (C.clase && C.clase.enMomento) { C.accion = 'terminar'; M.cancelar(); } },
 };
 document.addEventListener('visibilitychange', () => { if (document.hidden && C.clase && C.clase.enMomento && !C.pausa) Pausa.abrir('auto'); });

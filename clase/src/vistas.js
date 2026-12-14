@@ -253,8 +253,8 @@ V.pausaUI = function (si, op) {
   if (op.padres) return; // el modo padres tiene su propia barra (V.padres)
   if (op.sola) { V.oscuro(true); V.vela(true, 590, 300); return; }
   p.innerHTML = '<div class="vel"></div><div class="tit">' + (op.cable ? 'Uy, ya no oigo tu piano' : 'Pausa') + '</div>' + (op.cable ? '<div class="cable">' + SVG.cable.replace('<svg', '<svg width="220"') + '<br>Se desconectó el piano. Revisa el cable.</div>' : '') +
-    '<div class="op3" style="' + (op.cable ? 'display:none' : '') + '"><button data-a="seguir">' + SVG.seguir + 'Seguir</button><button data-a="otra">' + SVG.otra + 'Empezar este momento otra vez</button><button data-a="fin">' + SVG.fin + 'Terminar por hoy</button></div>';
-  p.querySelectorAll('button').forEach(b => b.onpointerdown = e => { e.stopPropagation(); const a = b.dataset.a; a === 'seguir' ? Pausa.seguir() : a === 'otra' ? Pausa.otra() : Pausa.terminar(); });
+    '<div class="op3" style="' + (op.cable ? 'display:none' : '') + '"><button data-a="seguir">' + SVG.seguir + 'Seguir</button><button data-a="otra">' + SVG.otra + 'Empezar este momento otra vez</button><button data-a="fin">' + SVG.fin + 'Terminar por hoy</button><button data-a="otro">' + SVG.otra + 'No soy yo · cambiar de niño</button></div>';
+  p.querySelectorAll('button').forEach(b => b.onpointerdown = e => { e.stopPropagation(); const a = b.dataset.a; a === 'seguir' ? Pausa.seguir() : a === 'otra' ? Pausa.otra() : a === 'otro' ? Pausa.otro() : Pausa.terminar(); });
   p.classList.add('on');
 };
 V.vela = function (si, x, y) { let v = V.velaE; if (!v) { v = V.velaE = el('div', 'vela', V.E, '<div class="llama"></div><div class="cuerpo"></div>'); v.style.zIndex = 45; } if (x != null) { v.style.left = x + 'px'; v.style.top = y + 'px'; } v.style.opacity = si ? 1 : 0; v.classList.remove('apaga'); return v; };

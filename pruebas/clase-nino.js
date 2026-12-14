@@ -74,6 +74,25 @@ function informe(tag, nombre, r, d, errs, extra) {
     const { pg, errs } = await abrir(b); await listo(pg); await pg.evaluate(([f, v]) => { __clase.fecha(f); __clase.vel(v); __clase.nino('quieto', 'sarah'); }, [fecha, VEL]);
     const r = await correr(pg, 'e-quieto', st => st.pausa === 'sola', 400); await espera(2500); await pg.screenshot({ path: OUT + '/e-quieto-zz-pausa-sola.png' }); const d = await datos(pg); informe('e', "Sarah 'quieto'", r, d, errs, { pausaSola: d.st.pausa === 'sola', frasesQuieto: d.frases.filter(x => /b-gen-01[45]/.test(x)) }); await pg.context().close();
   }
+  if (ESC.includes('g')) { // g) «elegir niño equivocado»: teclas al azar no entran; confirmar con la misma tecla; «No soy yo» no guarda nada
+    const { pg, errs } = await abrir(b); await listo(pg); await pg.evaluate(([f, v]) => { __clase.fecha(f); __clase.vel(v); }, [fecha, VEL]);
+    const nota = n => pg.evaluate(n => { Entrada._nota(n, 90, true, performance.now(), 'prueba'); setTimeout(() => Entrada._nota(n, 0, false, performance.now(), 'prueba'), 120); }, n);
+    const est = () => pg.evaluate(() => __clase.estado(true));
+    const hasta = async (f, ms) => { const t0 = Date.now(); for (;;) { const s = await est(); if (f(s)) return s; if (Date.now() - t0 > ms) return s; await espera(300); } };
+    const res = []; const ok = (nombre, cond) => { res.push({ nombre, ok: !!cond }); };
+    await pg.keyboard.press('Space').catch(() => { }); await pg.mouse.click(640, 400);
+    let s = await hasta(x => x.pantalla === 'portada', 40000); await espera(3500); await nota(60);
+    s = await hasta(x => x.pantalla === 'quien' && x.arr && true, 40000); await espera(3000);
+    await nota(50); await espera(600); await nota(52); await espera(1200); s = await est(); ok('dos teclas distintas del mismo lado NO empiezan', s.pantalla === 'quien');
+    await nota(52); await espera(800); s = await hasta(x => x.pantalla === 'clase', 45000); ok('la misma tecla confirma y entra David ' + JSON.stringify([s.pantalla, s.nino, s.leccion]), s.pantalla === 'clase' && s.nino === 'david');
+    await hasta(x => x.momento, 20000); await espera(2500);
+    await pg.evaluate(() => { Pausa.abrir('boton', { tecla: false }); }); await espera(800); await pg.screenshot({ path: OUT + '/g-pausa-no-soy-yo.png' });
+    await pg.evaluate(() => { document.querySelector('#p-pausa button[data-a=otro]').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); });
+    s = await hasta(x => x.pantalla === 'quien', 25000); ok('«No soy yo» vuelve a elegir niño', s.pantalla === 'quien');
+    const g = await pg.evaluate(() => JSON.stringify(__clase.guardado())); ok('nada guardado de David (sin parcial, sin historial)', !/"parcial":\{/.test(g) && !/"hist":\[\{/.test(g));
+    await espera(3500); await nota(72); await espera(600); await nota(72); s = await hasta(x => x.pantalla === 'clase', 25000); ok('luego Sarah entra a su lección 1', s.pantalla === 'clase' && s.nino === 'sarah' && s.leccion === 'l1');
+    console.log(JSON.stringify({ escenario: 'g', pruebas: res, erroresConsola: errs.length, errores: errs.slice(0, 5) })); resumen.push({ escenario: 'g', llegoAlCierre: res.every(x => x.ok), velaApagada: true, minutosSimulados: 0, erroresConsola: errs.length, choquesTotal: 0 }); await pg.context().close();
+  }
   if (ESC.includes('f')) { // f) duda: tarda 5–9 s en cada nota (se observa 6 min simulados)
     const { pg, errs } = await abrir(b); await listo(pg); await pg.evaluate(([f, v]) => { __clase.fecha(f); __clase.vel(v); __clase.nino('duda', 'sarah'); }, [fecha, VEL]);
     const r = await correr(pg, 'f-duda', st => st.vt > 420, 400); const d = await datos(pg); informe('f', "Sarah 'duda'", r, d, errs, { dudas: d.st.log.filter(x => x.tipo === 'duda').length }); await pg.context().close();
