@@ -1,0 +1,945 @@
+{
+ "voz": "Oslo – Grandpa Storyteller",
+ "voice_id": "2lj4aExF052KSi14NJCI",
+ "modelo": "eleven_v4",
+ "nota": "Banco común de Bach sin nombres propios. Se genera UNA sola vez; nunca reintentar. Destino: audio/voces/banco/<id>.mp3",
+ "total": 156,
+ "frases": [
+  {
+   "id": "b-banco-001",
+   "categoria": "saludo",
+   "emocion": "cálido, alegre",
+   "texto": "¡Qué gusto verte otra vez!"
+  },
+  {
+   "id": "b-banco-002",
+   "categoria": "saludo",
+   "emocion": "cálido, alegre",
+   "texto": "Buenos días. El cuaderno te estaba esperando."
+  },
+  {
+   "id": "b-banco-003",
+   "categoria": "saludo",
+   "emocion": "cálido, alegre",
+   "texto": "Pasa, pasa. Hoy tengo algo preparado para ti."
+  },
+  {
+   "id": "b-banco-004",
+   "categoria": "saludo",
+   "emocion": "cálido, alegre",
+   "texto": "¡Ah, llegaste! Siéntate, que empezamos."
+  },
+  {
+   "id": "b-banco-005",
+   "categoria": "saludo",
+   "emocion": "cálido, alegre",
+   "texto": "Hoy hay una página nueva en tu cuaderno."
+  },
+  {
+   "id": "b-banco-006",
+   "categoria": "saludo",
+   "emocion": "cálido, alegre",
+   "texto": "Mira qué luz tan bonita hay hoy en el estudio."
+  },
+  {
+   "id": "b-banco-007",
+   "categoria": "saludo",
+   "emocion": "cálido, alegre",
+   "texto": "Me alegra que vengas a tocar conmigo."
+  },
+  {
+   "id": "b-banco-008",
+   "categoria": "saludo",
+   "emocion": "cálido, alegre",
+   "texto": "Ya afiné el piano para ti."
+  },
+  {
+   "id": "b-banco-009",
+   "categoria": "saludo",
+   "emocion": "cálido, alegre",
+   "texto": "Bienvenido de nuevo a mi estudio."
+  },
+  {
+   "id": "b-banco-010",
+   "categoria": "saludo",
+   "emocion": "cálido, alegre",
+   "texto": "Hoy va a ser un buen día de música."
+  },
+  {
+   "id": "b-banco-011",
+   "categoria": "repaso",
+   "emocion": "tranquilo, invitador",
+   "texto": "Primero, recordemos lo de ayer."
+  },
+  {
+   "id": "b-banco-012",
+   "categoria": "repaso",
+   "emocion": "tranquilo, invitador",
+   "texto": "¿Te acuerdas de esto? Tócalo conmigo."
+  },
+  {
+   "id": "b-banco-013",
+   "categoria": "repaso",
+   "emocion": "tranquilo, invitador",
+   "texto": "Un repaso cortito, y seguimos."
+  },
+  {
+   "id": "b-banco-014",
+   "categoria": "repaso",
+   "emocion": "tranquilo, invitador",
+   "texto": "Esto ya lo sabes. Muéstrame."
+  },
+  {
+   "id": "b-banco-015",
+   "categoria": "repaso",
+   "emocion": "tranquilo, invitador",
+   "texto": "Vamos a despertar los dedos."
+  },
+  {
+   "id": "b-banco-016",
+   "categoria": "repaso",
+   "emocion": "tranquilo, invitador",
+   "texto": "Lo de ayer, una vez más, despacito."
+  },
+  {
+   "id": "b-banco-017",
+   "categoria": "repaso",
+   "emocion": "tranquilo, invitador",
+   "texto": "Tus dedos se acuerdan mejor que tú. Ya verás."
+  },
+  {
+   "id": "b-banco-018",
+   "categoria": "repaso",
+   "emocion": "tranquilo, invitador",
+   "texto": "Antes de lo nuevo, lo conocido."
+  },
+  {
+   "id": "b-banco-019",
+   "categoria": "elogio",
+   "emocion": "contento, sincero",
+   "texto": "¡Eso es!"
+  },
+  {
+   "id": "b-banco-020",
+   "categoria": "elogio",
+   "emocion": "contento, sincero",
+   "texto": "Muy bien."
+  },
+  {
+   "id": "b-banco-021",
+   "categoria": "elogio",
+   "emocion": "contento, sincero",
+   "texto": "¡Así se toca!"
+  },
+  {
+   "id": "b-banco-022",
+   "categoria": "elogio",
+   "emocion": "contento, sincero",
+   "texto": "Qué bonito sonó eso."
+  },
+  {
+   "id": "b-banco-023",
+   "categoria": "elogio",
+   "emocion": "contento, sincero",
+   "texto": "Ese pulso estuvo firme como un reloj."
+  },
+  {
+   "id": "b-banco-024",
+   "categoria": "elogio",
+   "emocion": "contento, sincero",
+   "texto": "Lo tocaste parejito, como debe ser."
+  },
+  {
+   "id": "b-banco-025",
+   "categoria": "elogio",
+   "emocion": "contento, sincero",
+   "texto": "Escuché cada nota clarita."
+  },
+  {
+   "id": "b-banco-026",
+   "categoria": "elogio",
+   "emocion": "contento, sincero",
+   "texto": "¡Bravo!"
+  },
+  {
+   "id": "b-banco-027",
+   "categoria": "elogio",
+   "emocion": "contento, sincero",
+   "texto": "Eso fue música de verdad."
+  },
+  {
+   "id": "b-banco-028",
+   "categoria": "elogio",
+   "emocion": "contento, sincero",
+   "texto": "Tus dedos ya saben el camino."
+  },
+  {
+   "id": "b-banco-029",
+   "categoria": "elogio",
+   "emocion": "contento, sincero",
+   "texto": "Me gustó mucho cómo esperaste el tiempo."
+  },
+  {
+   "id": "b-banco-030",
+   "categoria": "elogio",
+   "emocion": "contento, sincero",
+   "texto": "Así, con calma. Perfecto."
+  },
+  {
+   "id": "b-banco-031",
+   "categoria": "elogio",
+   "emocion": "contento, sincero",
+   "texto": "Lo hiciste sin apuro. Muy bien."
+  },
+  {
+   "id": "b-banco-032",
+   "categoria": "elogio",
+   "emocion": "contento, sincero",
+   "texto": "Hoy tocaste mejor que ayer."
+  },
+  {
+   "id": "b-banco-033",
+   "categoria": "elogio",
+   "emocion": "contento, sincero",
+   "texto": "Tic está contento: no se perdió ni un tiempo."
+  },
+  {
+   "id": "b-banco-034",
+   "categoria": "elogio",
+   "emocion": "contento, sincero",
+   "texto": "Ese sonido fue suave y bonito."
+  },
+  {
+   "id": "b-banco-035",
+   "categoria": "elogio",
+   "emocion": "contento, sincero",
+   "texto": "Lo lograste."
+  },
+  {
+   "id": "b-banco-036",
+   "categoria": "elogio",
+   "emocion": "contento, sincero",
+   "texto": "Eso merece un sello en el cuaderno."
+  },
+  {
+   "id": "b-banco-037",
+   "categoria": "elogio",
+   "emocion": "contento, sincero",
+   "texto": "Hasta en Láipsig se oiría lo bien que tocaste."
+  },
+  {
+   "id": "b-banco-038",
+   "categoria": "elogio",
+   "emocion": "contento, sincero",
+   "texto": "¡Qué orejas tan atentas tienes!"
+  },
+  {
+   "id": "b-banco-039",
+   "categoria": "elogio",
+   "emocion": "contento, sincero",
+   "texto": "Te salió redondo."
+  },
+  {
+   "id": "b-banco-040",
+   "categoria": "elogio",
+   "emocion": "contento, sincero",
+   "texto": "Muy bien. Sigamos."
+  },
+  {
+   "id": "b-banco-041",
+   "categoria": "elogio",
+   "emocion": "contento, sincero",
+   "texto": "Eso es tocar con cariño."
+  },
+  {
+   "id": "b-banco-042",
+   "categoria": "elogio",
+   "emocion": "contento, sincero",
+   "texto": "Estoy orgulloso de ti."
+  },
+  {
+   "id": "b-banco-043",
+   "categoria": "elogio",
+   "emocion": "contento, sincero",
+   "texto": "Esa sí fue tu mejor vez."
+  },
+  {
+   "id": "b-banco-044",
+   "categoria": "animo",
+   "emocion": "paciente, amable",
+   "texto": "Casi. Vamos otra vez."
+  },
+  {
+   "id": "b-banco-045",
+   "categoria": "animo",
+   "emocion": "paciente, amable",
+   "texto": "No pasa nada. Los dedos están aprendiendo."
+  },
+  {
+   "id": "b-banco-046",
+   "categoria": "animo",
+   "emocion": "paciente, amable",
+   "texto": "Respira, y lo intentamos de nuevo."
+  },
+  {
+   "id": "b-banco-047",
+   "categoria": "animo",
+   "emocion": "paciente, amable",
+   "texto": "Mira cuál brilla, y tócala."
+  },
+  {
+   "id": "b-banco-048",
+   "categoria": "animo",
+   "emocion": "paciente, amable",
+   "texto": "Despacito. No hay prisa."
+  },
+  {
+   "id": "b-banco-049",
+   "categoria": "animo",
+   "emocion": "paciente, amable",
+   "texto": "Yo también me equivocaba de niño."
+  },
+  {
+   "id": "b-banco-050",
+   "categoria": "animo",
+   "emocion": "paciente, amable",
+   "texto": "Equivocarse es parte de aprender."
+  },
+  {
+   "id": "b-banco-051",
+   "categoria": "animo",
+   "emocion": "paciente, amable",
+   "texto": "Escucha cómo suena, y luego tú."
+  },
+  {
+   "id": "b-banco-052",
+   "categoria": "animo",
+   "emocion": "paciente, amable",
+   "texto": "Muy cerca. Una vez más."
+  },
+  {
+   "id": "b-banco-053",
+   "categoria": "animo",
+   "emocion": "paciente, amable",
+   "texto": "Te ayudo: tócala conmigo."
+  },
+  {
+   "id": "b-banco-054",
+   "categoria": "animo",
+   "emocion": "paciente, amable",
+   "texto": "Vamos más despacio esta vez."
+  },
+  {
+   "id": "b-banco-055",
+   "categoria": "animo",
+   "emocion": "paciente, amable",
+   "texto": "Esa nota se escondió. Búscala con calma."
+  },
+  {
+   "id": "b-banco-056",
+   "categoria": "animo",
+   "emocion": "paciente, amable",
+   "texto": "Lo vas a lograr. Ya casi."
+  },
+  {
+   "id": "b-banco-057",
+   "categoria": "animo",
+   "emocion": "paciente, amable",
+   "texto": "Primero miramos, después tocamos."
+  },
+  {
+   "id": "b-banco-058",
+   "categoria": "animo",
+   "emocion": "paciente, amable",
+   "texto": "Tic va a contar más lento para ti."
+  },
+  {
+   "id": "b-banco-059",
+   "categoria": "animo",
+   "emocion": "paciente, amable",
+   "texto": "Bien intentado. Otra vez, con calma."
+  },
+  {
+   "id": "b-banco-060",
+   "categoria": "animo",
+   "emocion": "paciente, amable",
+   "texto": "Cada vez te sale un poquito mejor."
+  },
+  {
+   "id": "b-banco-061",
+   "categoria": "animo",
+   "emocion": "paciente, amable",
+   "texto": "Así se aprende: probando."
+  },
+  {
+   "id": "b-banco-062",
+   "categoria": "animo",
+   "emocion": "paciente, amable",
+   "texto": "Escuchemos juntos primero."
+  },
+  {
+   "id": "b-banco-063",
+   "categoria": "animo",
+   "emocion": "paciente, amable",
+   "texto": "No te preocupes, lo hacemos de nuevo."
+  },
+  {
+   "id": "b-banco-064",
+   "categoria": "otra_vez",
+   "emocion": "animado",
+   "texto": "¿Otra vez?"
+  },
+  {
+   "id": "b-banco-065",
+   "categoria": "otra_vez",
+   "emocion": "animado",
+   "texto": "Una vez más, ¡que sale!"
+  },
+  {
+   "id": "b-banco-066",
+   "categoria": "otra_vez",
+   "emocion": "animado",
+   "texto": "Vamos de nuevo, desde el comienzo."
+  },
+  {
+   "id": "b-banco-067",
+   "categoria": "otra_vez",
+   "emocion": "animado",
+   "texto": "Ahora, un poquito más suave."
+  },
+  {
+   "id": "b-banco-068",
+   "categoria": "otra_vez",
+   "emocion": "animado",
+   "texto": "Ahora, un poquito más fuerte."
+  },
+  {
+   "id": "b-banco-069",
+   "categoria": "otra_vez",
+   "emocion": "animado",
+   "texto": "Esta vez, sin mirar las manos."
+  },
+  {
+   "id": "b-banco-070",
+   "categoria": "otra_vez",
+   "emocion": "animado",
+   "texto": "Otra vez, con Tic."
+  },
+  {
+   "id": "b-banco-071",
+   "categoria": "otra_vez",
+   "emocion": "animado",
+   "texto": "Ahora sin mi ayuda."
+  },
+  {
+   "id": "b-banco-072",
+   "categoria": "otra_vez",
+   "emocion": "animado",
+   "texto": "Ahora tú solo."
+  },
+  {
+   "id": "b-banco-073",
+   "categoria": "otra_vez",
+   "emocion": "animado",
+   "texto": "Ahora juntos, tú y yo."
+  },
+  {
+   "id": "b-banco-074",
+   "categoria": "escucha",
+   "emocion": "suave, misterioso",
+   "texto": "Escucha…"
+  },
+  {
+   "id": "b-banco-075",
+   "categoria": "escucha",
+   "emocion": "suave, misterioso",
+   "texto": "Shh. Oye esto."
+  },
+  {
+   "id": "b-banco-076",
+   "categoria": "escucha",
+   "emocion": "suave, misterioso",
+   "texto": "¿Oyes cómo sube?"
+  },
+  {
+   "id": "b-banco-077",
+   "categoria": "escucha",
+   "emocion": "suave, misterioso",
+   "texto": "¿Oyes cómo baja?"
+  },
+  {
+   "id": "b-banco-078",
+   "categoria": "escucha",
+   "emocion": "suave, misterioso",
+   "texto": "Escucha bien, y luego me cuentas con el piano."
+  },
+  {
+   "id": "b-banco-079",
+   "categoria": "escucha",
+   "emocion": "suave, misterioso",
+   "texto": "Cierra los ojos y escucha."
+  },
+  {
+   "id": "b-banco-080",
+   "categoria": "escucha",
+   "emocion": "suave, misterioso",
+   "texto": "¿Sonó alto o bajo?"
+  },
+  {
+   "id": "b-banco-081",
+   "categoria": "escucha",
+   "emocion": "suave, misterioso",
+   "texto": "¿Fue largo o corto?"
+  },
+  {
+   "id": "b-banco-082",
+   "categoria": "escucha",
+   "emocion": "suave, misterioso",
+   "texto": "Escucha el pulso: tan, tan, tan."
+  },
+  {
+   "id": "b-banco-083",
+   "categoria": "escucha",
+   "emocion": "suave, misterioso",
+   "texto": "Esta música la escribió una persona hace muchos años."
+  },
+  {
+   "id": "b-banco-084",
+   "categoria": "escucha",
+   "emocion": "suave, misterioso",
+   "texto": "Fíjate en la mano izquierda."
+  },
+  {
+   "id": "b-banco-085",
+   "categoria": "escucha",
+   "emocion": "suave, misterioso",
+   "texto": "¿Lo oíste? Otra vez."
+  },
+  {
+   "id": "b-banco-086",
+   "categoria": "transicion",
+   "emocion": "claro, sereno",
+   "texto": "Ahora, algo nuevo."
+  },
+  {
+   "id": "b-banco-087",
+   "categoria": "transicion",
+   "emocion": "claro, sereno",
+   "texto": "Vamos al piano."
+  },
+  {
+   "id": "b-banco-088",
+   "categoria": "transicion",
+   "emocion": "claro, sereno",
+   "texto": "Es la hora del lápiz."
+  },
+  {
+   "id": "b-banco-089",
+   "categoria": "transicion",
+   "emocion": "claro, sereno",
+   "texto": "Busca tu guía y tu lápiz."
+  },
+  {
+   "id": "b-banco-090",
+   "categoria": "transicion",
+   "emocion": "claro, sereno",
+   "texto": "Muy bien. Pasemos a lo siguiente."
+  },
+  {
+   "id": "b-banco-091",
+   "categoria": "transicion",
+   "emocion": "claro, sereno",
+   "texto": "Tic, danos la cuenta."
+  },
+  {
+   "id": "b-banco-092",
+   "categoria": "transicion",
+   "emocion": "claro, sereno",
+   "texto": "Ahora tocamos la obra de hoy."
+  },
+  {
+   "id": "b-banco-093",
+   "categoria": "transicion",
+   "emocion": "claro, sereno",
+   "texto": "Vamos a escuchar a un maestro."
+  },
+  {
+   "id": "b-banco-094",
+   "categoria": "transicion",
+   "emocion": "claro, sereno",
+   "texto": "Ahora te toca a ti."
+  },
+  {
+   "id": "b-banco-095",
+   "categoria": "transicion",
+   "emocion": "claro, sereno",
+   "texto": "Pon las manos en el piano."
+  },
+  {
+   "id": "b-banco-096",
+   "categoria": "transicion",
+   "emocion": "claro, sereno",
+   "texto": "Deja el lápiz y vuelve al piano."
+  },
+  {
+   "id": "b-banco-097",
+   "categoria": "transicion",
+   "emocion": "claro, sereno",
+   "texto": "Mira la partitura."
+  },
+  {
+   "id": "b-banco-098",
+   "categoria": "transicion",
+   "emocion": "claro, sereno",
+   "texto": "Sigue la línea dorada."
+  },
+  {
+   "id": "b-banco-099",
+   "categoria": "transicion",
+   "emocion": "claro, sereno",
+   "texto": "Primero yo, después tú."
+  },
+  {
+   "id": "b-banco-100",
+   "categoria": "transicion",
+   "emocion": "claro, sereno",
+   "texto": "Ya casi terminamos."
+  },
+  {
+   "id": "b-banco-101",
+   "categoria": "transicion",
+   "emocion": "claro, sereno",
+   "texto": "Una última cosa antes de cerrar."
+  },
+  {
+   "id": "b-banco-102",
+   "categoria": "transicion",
+   "emocion": "claro, sereno",
+   "texto": "Ahora, el concierto."
+  },
+  {
+   "id": "b-banco-103",
+   "categoria": "transicion",
+   "emocion": "claro, sereno",
+   "texto": "Vamos a calentar los dedos."
+  },
+  {
+   "id": "b-banco-104",
+   "categoria": "transicion",
+   "emocion": "claro, sereno",
+   "texto": "Escucha la cuenta y entra conmigo."
+  },
+  {
+   "id": "b-banco-105",
+   "categoria": "transicion",
+   "emocion": "claro, sereno",
+   "texto": "Y ahora… una sorpresa."
+  },
+  {
+   "id": "b-banco-106",
+   "categoria": "postura",
+   "emocion": "cariñoso, de maestro",
+   "texto": "Espalda derecha, como un árbol."
+  },
+  {
+   "id": "b-banco-107",
+   "categoria": "postura",
+   "emocion": "cariñoso, de maestro",
+   "texto": "Los pies bien apoyados."
+  },
+  {
+   "id": "b-banco-108",
+   "categoria": "postura",
+   "emocion": "cariñoso, de maestro",
+   "texto": "Hombros sueltos."
+  },
+  {
+   "id": "b-banco-109",
+   "categoria": "postura",
+   "emocion": "cariñoso, de maestro",
+   "texto": "Manos redondas, como si tuvieras una manzana."
+  },
+  {
+   "id": "b-banco-110",
+   "categoria": "postura",
+   "emocion": "cariñoso, de maestro",
+   "texto": "Los dedos se paran en la puntita."
+  },
+  {
+   "id": "b-banco-111",
+   "categoria": "postura",
+   "emocion": "cariñoso, de maestro",
+   "texto": "Siéntate en la mitad del banco."
+  },
+  {
+   "id": "b-banco-112",
+   "categoria": "postura",
+   "emocion": "cariñoso, de maestro",
+   "texto": "El codo a la altura del teclado."
+  },
+  {
+   "id": "b-banco-113",
+   "categoria": "postura",
+   "emocion": "cariñoso, de maestro",
+   "texto": "Mano suelta, como una pluma."
+  },
+  {
+   "id": "b-banco-114",
+   "categoria": "postura",
+   "emocion": "cariñoso, de maestro",
+   "texto": "Mira el piano, no tus manos."
+  },
+  {
+   "id": "b-banco-115",
+   "categoria": "postura",
+   "emocion": "cariñoso, de maestro",
+   "texto": "Muñecas en el aire, ni muy altas ni caídas."
+  },
+  {
+   "id": "b-banco-116",
+   "categoria": "postura",
+   "emocion": "cariñoso, de maestro",
+   "texto": "Bien sentado. Ahora sí."
+  },
+  {
+   "id": "b-banco-117",
+   "categoria": "postura",
+   "emocion": "cariñoso, de maestro",
+   "texto": "El pulgar descansa de lado."
+  },
+  {
+   "id": "b-banco-118",
+   "categoria": "calma",
+   "emocion": "muy suave, lento",
+   "texto": "Respira conmigo."
+  },
+  {
+   "id": "b-banco-119",
+   "categoria": "calma",
+   "emocion": "muy suave, lento",
+   "texto": "Manos en las rodillas."
+  },
+  {
+   "id": "b-banco-120",
+   "categoria": "calma",
+   "emocion": "muy suave, lento",
+   "texto": "Inhala… y suelta."
+  },
+  {
+   "id": "b-banco-121",
+   "categoria": "calma",
+   "emocion": "muy suave, lento",
+   "texto": "La música no se toca con fuerza, se toca con cariño."
+  },
+  {
+   "id": "b-banco-122",
+   "categoria": "calma",
+   "emocion": "muy suave, lento",
+   "texto": "Despacio. El piano escucha."
+  },
+  {
+   "id": "b-banco-123",
+   "categoria": "calma",
+   "emocion": "muy suave, lento",
+   "texto": "Un momento de silencio."
+  },
+  {
+   "id": "b-banco-124",
+   "categoria": "calma",
+   "emocion": "muy suave, lento",
+   "texto": "Ya está. Ahora sí, con calma."
+  },
+  {
+   "id": "b-banco-125",
+   "categoria": "calma",
+   "emocion": "muy suave, lento",
+   "texto": "Escucha el silencio antes de tocar."
+  },
+  {
+   "id": "b-banco-126",
+   "categoria": "espera",
+   "emocion": "tranquilo",
+   "texto": "Te espero."
+  },
+  {
+   "id": "b-banco-127",
+   "categoria": "espera",
+   "emocion": "tranquilo",
+   "texto": "Cuando estés listo, toca."
+  },
+  {
+   "id": "b-banco-128",
+   "categoria": "espera",
+   "emocion": "tranquilo",
+   "texto": "¿Seguimos?"
+  },
+  {
+   "id": "b-banco-129",
+   "categoria": "espera",
+   "emocion": "tranquilo",
+   "texto": "Aquí estoy, sin prisa."
+  },
+  {
+   "id": "b-banco-130",
+   "categoria": "espera",
+   "emocion": "tranquilo",
+   "texto": "Toca cualquier tecla para seguir."
+  },
+  {
+   "id": "b-banco-131",
+   "categoria": "espera",
+   "emocion": "tranquilo",
+   "texto": "Tómate tu tiempo."
+  },
+  {
+   "id": "b-banco-132",
+   "categoria": "espera",
+   "emocion": "tranquilo",
+   "texto": "El cuaderno no se va a ningún lado."
+  },
+  {
+   "id": "b-banco-133",
+   "categoria": "sorpresa",
+   "emocion": "asombrado, travieso",
+   "texto": "¡Mira quién vino a visitarnos!"
+  },
+  {
+   "id": "b-banco-134",
+   "categoria": "sorpresa",
+   "emocion": "asombrado, travieso",
+   "texto": "¿Qué es esto que hay en mi escritorio?"
+  },
+  {
+   "id": "b-banco-135",
+   "categoria": "sorpresa",
+   "emocion": "asombrado, travieso",
+   "texto": "Hoy encontré algo en un cajón viejo."
+  },
+  {
+   "id": "b-banco-136",
+   "categoria": "sorpresa",
+   "emocion": "asombrado, travieso",
+   "texto": "Alguien dejó una carta para ti."
+  },
+  {
+   "id": "b-banco-137",
+   "categoria": "sorpresa",
+   "emocion": "asombrado, travieso",
+   "texto": "¡Escucha! ¿De dónde viene esa música?"
+  },
+  {
+   "id": "b-banco-138",
+   "categoria": "sorpresa",
+   "emocion": "asombrado, travieso",
+   "texto": "Hoy el estudio está distinto. ¿Lo notas?"
+  },
+  {
+   "id": "b-banco-139",
+   "categoria": "sorpresa",
+   "emocion": "asombrado, travieso",
+   "texto": "Te traje algo de mi tiempo."
+  },
+  {
+   "id": "b-banco-140",
+   "categoria": "sorpresa",
+   "emocion": "asombrado, travieso",
+   "texto": "Esto no te lo había contado nunca."
+  },
+  {
+   "id": "b-banco-141",
+   "categoria": "sorpresa",
+   "emocion": "asombrado, travieso",
+   "texto": "Hoy tengo un regalo pequeño."
+  },
+  {
+   "id": "b-banco-142",
+   "categoria": "sorpresa",
+   "emocion": "asombrado, travieso",
+   "texto": "Mira por la ventana."
+  },
+  {
+   "id": "b-banco-143",
+   "categoria": "sorpresa",
+   "emocion": "asombrado, travieso",
+   "texto": "¡Qué sorpresa!"
+  },
+  {
+   "id": "b-banco-144",
+   "categoria": "sorpresa",
+   "emocion": "asombrado, travieso",
+   "texto": "Esta es de mis favoritas."
+  },
+  {
+   "id": "b-banco-145",
+   "categoria": "cierre",
+   "emocion": "cálido, satisfecho",
+   "texto": "Por hoy terminamos."
+  },
+  {
+   "id": "b-banco-146",
+   "categoria": "cierre",
+   "emocion": "cálido, satisfecho",
+   "texto": "Qué buena clase."
+  },
+  {
+   "id": "b-banco-147",
+   "categoria": "cierre",
+   "emocion": "cálido, satisfecho",
+   "texto": "Hoy aprendiste algo nuevo."
+  },
+  {
+   "id": "b-banco-148",
+   "categoria": "cierre",
+   "emocion": "cálido, satisfecho",
+   "texto": "Tu cuaderno tiene una página más."
+  },
+  {
+   "id": "b-banco-149",
+   "categoria": "cierre",
+   "emocion": "cálido, satisfecho",
+   "texto": "Mañana seguimos."
+  },
+  {
+   "id": "b-banco-150",
+   "categoria": "cierre",
+   "emocion": "cálido, satisfecho",
+   "texto": "Descansa los dedos."
+  },
+  {
+   "id": "b-banco-151",
+   "categoria": "cierre",
+   "emocion": "cálido, satisfecho",
+   "texto": "Gracias por tocar conmigo."
+  },
+  {
+   "id": "b-banco-152",
+   "categoria": "cierre",
+   "emocion": "cálido, satisfecho",
+   "texto": "Lo que aprendiste hoy ya es tuyo."
+  },
+  {
+   "id": "b-banco-153",
+   "categoria": "cierre",
+   "emocion": "cálido, satisfecho",
+   "texto": "Hasta mañana."
+  },
+  {
+   "id": "b-banco-154",
+   "categoria": "cierre",
+   "emocion": "cálido, satisfecho",
+   "texto": "Que Dios te bendiga. Hasta mañana."
+  },
+  {
+   "id": "b-banco-155",
+   "categoria": "cierre",
+   "emocion": "cálido, satisfecho",
+   "texto": "Cierra el cuaderno con cuidado."
+  },
+  {
+   "id": "b-banco-156",
+   "categoria": "cierre",
+   "emocion": "cálido, satisfecho",
+   "texto": "Ve a contarle a tu familia lo que aprendiste."
+  }
+ ]
+}

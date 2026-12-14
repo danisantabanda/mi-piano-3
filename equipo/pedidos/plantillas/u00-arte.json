@@ -1,0 +1,27 @@
+{
+ "unidad": 0,
+ "nombre": "Ejemplo",
+ "clases": "1-12",
+ "revisado_por": "",
+ "estilo": "2K · croma #00FF00 · contorno parejo por código (MaxFilter 9, tinta #1b1626) · máx. 6 cuadros por hoja · ojos grandes · sin texto en la imagen",
+ "referencias_fijas": ["2026-12-08-Hoja-de-expresiones-del-mismo-18011c5c", "2026-12-07-c1-portada-salon-hd-f482197e"],
+ "prueba_primero": "u00-arte-01",
+ "piezas": [
+  {
+   "id": "u00-arte-01",
+   "clase": 3,
+   "uso": "sorpresa O4: metrónomo antiguo sobre el escritorio",
+   "sorpresa": "O4",
+   "archivo": "arte/u00/c003-arte-metronomo.webp",
+   "relacion": "3:2",
+   "resolucion": "2K",
+   "fondo": "croma",
+   "referencias": ["2026-12-08-Hoja-de-personaje-del-mismo-44584181"],
+   "prompt": "…",
+   "reutiliza_si_falla": "posturas/bach-mano.webp",
+   "estado": "pedido|hecho|aprobado|descartado",
+   "id_gemini": ""
+  }
+ ],
+ "reutiliza": ["hojas/bach/2-brazos.webp", "libro/4-pluma.webp"]
+}
