@@ -45,6 +45,14 @@ Postura corta (`clase-1.md` §2.1): Bach saluda (b-gen-035, con el nombre), b-ge
 | 6:50 | Bach b-c5-013: «Y ahora desde un DO agudo. ¿Suena más fino o más gordo?» | Igual, arriba | **Espera. Cinco notas** desde un DO agudo |
 | 7:25 | Bach b-c5-014: «El DO del medio es tu mapa. Siempre puedes volver a casa.» | El DO central brilla suave | Nada (+0:20 margen) |
 
+**Siembra técnica (ajuste de fundamentos): los grupos de teclas negras (se nombran hoy; usar antes de nombrar).** Sin explicar; no cambia el presupuesto (queda dentro del tiempo de la sección).
+| Bach (id: texto) | Espera |
+|---|---|
+| b-c5-027: «Mira las teclas negras: unas van de dos en dos, otras de tres en tres.» | Tocar un grupo de dos y uno de tres con el dedo 2 |
+| b-c5-028: «El DO vive a la izquierda del grupo de dos. Así encuentras el DO en todo el piano.» | Buscar un DO nuevo con el dedo 2 |
+
+David: toca los grupos y los cuenta con los dedos, como juego; el nombre «grupo de dos / de tres» solo de oído.
+
 ## 5.5 Hora del lápiz · aparte (2:45) · rincón del escritorio
 La hoja **Guía de Sarah · lección 5** (código: `clase/guia/hojas.js`, id `sarah-l5`): (1) *El DO central*: pintar el DO central entre los dos pentagramas; (2) bloque central: *¿Grave o agudo?* (Escucha y rodea lo que oyes); (3) *Mi nota en el pentagrama*: dibujar una nota donde cae el DO central. Voces: Bach b-c5-015 «Toma tu lápiz; hoy hay tres cosas en tu hoja.» · b-c5-016 «Primero, pinta la casa del medio.» · b-c5-017 «Ahora, el cuadro del medio.» · b-c5-018 «Y dibuja esa nota en el pentagrama.» Espera: cualquier tecla = terminé; a los 20 s, b-c1-024; a los 3 min, b-gen-029.
 
@@ -70,6 +78,7 @@ Bach b-c5-025 (nombre): «Hoy encontraste la casa del medio. Tu mano de hoy…»
 
 ## Voces nuevas de esta lección (para generar en tanda)
 Bach: b-c5-001 a b-c5-026 (26 frases, textos arriba; b-c5-025 lleva el nombre del niño: dos versiones, Sarah y David). Mozart: m-c5-001. Tic: ninguna nueva. Cantos: ninguno. Total: 27 audios + 1 versión de nombre.
+Siembra técnica (ajuste de fundamentos, 14-dic-2026): Bach: b-c5-027 a b-c5-028 (2 frases, textos arriba; se suman a las de arriba). Tic, Mozart, cantos: ninguno nuevo.
 
 ## Verificar
 - Que la app detecte el registro del DO (grave/agudo) con la octava calibrada en `entrada.js`, incluso en pianos de 61 teclas.

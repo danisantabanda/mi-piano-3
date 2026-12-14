@@ -44,6 +44,13 @@ Postura corta (`clase-1.md` §2.1): Bach saluda (b-gen-035, con el nombre), b-ge
 | 6:30 | Bach b-c50-011 «Ahora en la izquierda, la quinta en el uno, y silencio en el dos y el tres: puño cerrado.» | Tic en 3; el puño cerrado se ve en pantalla en dos y tres | **Quinta DO–SOL** en el uno (una pulsación) y **puño cerrado** en dos y tres, 4 compases |
 | 7:05 | Bach b-c50-012 «Un compás de tres repite el uno, dos, tres, una y otra vez.» | — | Nada (+0:20 margen) |
 
+**Siembra técnica (ajuste de fundamentos): las cifras del compás (se ven en la guía).** Sin explicar; no cambia el presupuesto (queda dentro del tiempo de la sección).
+| Bach (id: texto) | Espera |
+|---|---|
+| b-c50-023: «El número de arriba dice cuántos tics caben en cada compás.» | Palmas con Tic en 3/4; no se mide |
+
+David: palmas de tres, de oído.
+
 ## 50.5 Hora del lápiz · aparte (2:45) · rincón del escritorio
 La hoja **Guía de Sarah · lección 50** (código: `clase/guia/hojas.js`, id `sarah-l50`; la de David es `david-l50`): (1) *Contar 1-2-3*: escribir los números 1, 2, 3 bajo cada grupo de tres pulsos; (2) bloque central de repaso: *Las barras*: dibujar las barras de compás de tres en tres; (3) *DO RE MI*: escribir las notas en el pentagrama. David (`david-l50`): colorear los grupos de tres, rodear el número 1 de cada grupo y unir cada número con su pulso; solo lápiz y colores. Voces: Bach b-c50-013 «Toma tu lápiz; hoy hay tres cosas en tu hoja.» · b-c50-014 «Primero, escribe los números 1, 2, 3 bajo cada grupo de tres pulsos.» · b-c50-015 «Ahora, repasa: dibuja las barras de compás de tres en tres.» · b-c50-016 «Y escribe en el pentagrama DO, RE y MI.» Espera: cualquier tecla = terminé; a los 20 s, b-c1-024; a los 3 min, b-gen-029.
 
@@ -67,6 +74,7 @@ Bach b-c50-021 (nombre): «Hoy aprendiste que un compás de tres repite el uno, 
 
 ## Voces nuevas de esta lección (para generar en tanda)
 Bach: b-c50-001 a b-c50-022 (22 frases, textos arriba; b-c50-021 lleva el nombre del niño: dos versiones, Sarah y David). Mozart: m-c50-001. Tic: ninguna nueva. Cantos: ninguno nuevo. Total: 23 audios + 1 versión de nombre.
+Siembra técnica (ajuste de fundamentos, 14-dic-2026): Bach: b-c50-023 (1 frase, textos arriba; se suman a las de arriba). Tic, Mozart, cantos: ninguno nuevo.
 
 ## Verificar
 - La unidad 5 se llama «Tres tiempos» (minuetos, no valses; regla del Cerebro). La escaleta usa «vals» en las lecciones 52 y 56 («bajo-acorde sostiene el vals», «bajo de vals»); aquí se dice «bajo de tres» y «danza de tres».

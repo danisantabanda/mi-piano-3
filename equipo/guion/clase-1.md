@@ -338,6 +338,13 @@ Ver §4.1 (es igual para los dos, cambian las frases).
 
 ---
 
+**Siembra técnica (ajuste de fundamentos): brazo de fideo en la postura.** Sin explicar; dentro del tiempo de la postura (§2.1), sin cambiar el presupuesto.
+| Bach (id: texto) | Espera |
+|---|---|
+| b-c1-125: «Deja caer el brazo como un fideo cocido. Ahora pon la mano redonda encima.» | **Imitar**; no se mide |
+
+David: lo hace como juego (el brazo de fideo que cae).
+
 ## 3. El Preludio (solo David, antes de la lección 1) (13:15 de piano nominal, tope 15:00 + la Hora del lápiz aparte)
 Lo nuevo: **Estrellita entera, tocada con luz desde el minuto 2** (en tres capas, como en 2.2), el pulso con Tic, dónde vive DO (junto a las dos teclas negras, en tres alturas) y su vecina RE. Hora del lápiz: dos hojitas en un solo momento (estrella en cada DO del teclado y colorear el pulgar), sin figuras (aún no ve la negra). Obra: tema de K. 265; él toca la melodía con luz y, al final, «RE RE DO» encima de Mozart.
 **En el cuaderno la página se llama «Preludio», sin número**, para que nunca se compare «lección 1 vs lección 2» entre hermanos (J). Es el primer día de David; después de él sigue la lección 1 (§2), igual que Sarah.
@@ -779,6 +786,8 @@ Tic no dice nada más: el resto son pitidos y madera (ya existen en `dia.js`: «
 **Opcional (si Daniel quiere que cada línea diga dedo y veces):** regenerar con texto nuevo, en ids nuevos, b-c1-057, 058, 059, 089, 090, 091, 093, 095, 096, 085 y 086 (§0.11). No bloquea nada.
 
 ---
+
+Siembra técnica (ajuste de fundamentos, 14-dic-2026): Bach: b-c1-125 (1 frase, texto en §2). Tic, Mozart, cantos: ninguno nuevo.
 
 ## 8. «No se nos queda nada»: lo nuevo que pide este guion
 Ya está en el inventario: estudio de Bach, sala con el clave, rincón del escritorio, sala con Mozart, página del cuaderno; las poses de Bach, Sarah, David, Tic y Mozart; las hojas de la mano y del teclado. Lo demás es nuevo o hay que confirmar que existe:

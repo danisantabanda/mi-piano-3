@@ -27,6 +27,13 @@ Postura corta (`clase-1.md` §2.1): Bach saluda (b-gen-035, con el nombre), b-ge
 | 1:25 | b-c30-002: «Otra vez, un poquito más rápido.» | Imitar a Tic 72 |
 | 1:38 | b-c30-003: «Así.» (asiente) | Nada |
 
+**Siembra técnica (ajuste de fundamentos): escala de DO hasta SI.** Sin explicar; no cambia el presupuesto (queda dentro del tiempo de la sección).
+| Bach (id: texto) | Espera |
+|---|---|
+| b-c30-025: «Un poco más arriba: DO RE MI, ¡pasa!, FA SOL LA SI.» | **Imitar** con la derecha 1-2-3-1-2-3-4 (derecha 1-2-3-1-2-3-4-5 (por confirmar con Daniel)) |
+
+David: gesto y dos mitades, de oído.
+
 ## 30.3 Repaso · 1:45–4:15 (sin ayuda primero; aporreo no cuenta)
 | ítem | Bach | Espera |
 |---|---|---|
@@ -67,6 +74,7 @@ Bach b-c30-023 (nombre): «Hoy revisamos tu cuaderno de colores. Tu mano de hoy�
 
 ## Voces nuevas de esta lección (para generar en tanda)
 Bach: b-c30-001 a b-c30-024 (24 frases, textos arriba; b-c30-023 lleva el nombre del niño: dos versiones, Sarah y David). Mozart: m-c30-001. Tic: ninguna nueva. Cantos: ninguno nuevo (reutiliza c-29-01, la melodía con «la»). Total: 25 audios + 1 versión de nombre.
+Siembra técnica (ajuste de fundamentos, 14-dic-2026): Bach: b-c30-025 (1 frase, textos arriba; se suman a las de arriba). Tic, Mozart, cantos: ninguno nuevo.
 
 ## Verificar
 - El gancho de 30.8 y el nombre «Mitad del coral»: la escaleta dice «faltan las demás clases del coral» y no detalla las lecciones 31–36; ajustar con la escaleta de esas lecciones.

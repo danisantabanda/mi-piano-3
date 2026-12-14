@@ -27,6 +27,13 @@ Postura corta (`clase-1.md` §2.1): Bach saluda (b-gen-035, con el nombre), b-ge
 | 1:25 | b-c26-002: «Otra vez, un poquito más rápido.» | Imitar a Tic 72 |
 | 1:38 | b-c26-003: «Así.» (asiente) | Nada |
 
+**Siembra técnica (ajuste de fundamentos): acorde de mano en mano.** Sin explicar; no cambia el presupuesto (queda dentro del tiempo de la sección).
+| Bach (id: texto) | Espera |
+|---|---|
+| b-c26-026: «Acorde de mano en mano: la izquierda toca DO MI SOL; la derecha sigue, una octava arriba.» | **Imitar** izquierda DO-MI-SOL y derecha DO-MI-SOL, ida y vuelta; no se mide nota |
+
+David: de oído, con el brillo de las teclas; una mano a la vez.
+
 ## 26.3 Repaso · 1:45–4:15 (sin ayuda primero; aporreo no cuenta)
 | ítem | Bach | Espera |
 |---|---|---|
@@ -61,6 +68,11 @@ Si no pasa: se repite en «espera» con las tres teclas brillando. Si aporrea 2 
 ## 26.7 Música de verdad: Haydn y Martinillo · 10:45–13:30 · sala con Haydn
 Dúo con la app, a tempo (Tic 72), con la derecha y **sin acordes debajo**: la IA no arma acompañamientos para piezas reales (se espera el cifrado de una fuente verificada; ver Verificar). (a) **Haydn completo** con la app (≈1:15): Bach b-c26-022 «Haydn te espera. Toca las dos frases.» (b) **Martinillo en canon** (≈1:15): Bach b-c26-023 «Ahora Martinillo; yo canto detrás de ti.» Mozart no aparece hoy.
 
+**Siembra técnica (ajuste de fundamentos): ¿alegre o pensativo?.** Sin explicar; no cambia el presupuesto (queda dentro del tiempo de la sección).
+| Bach (id: texto) | Espera |
+|---|---|
+| b-c26-027: «¿Esta música suena alegre o pensativa?» | Cualquier respuesta es buena; no se mide |
+
 ## 26.8 Cierre · 13:30–14:00
 Bach b-c26-024 (nombre): «Hoy aprendiste un acorde que pregunta. Tu mano de hoy…». b-c26-025: «Mañana, un tercer color: FA.» Cinta: sello 7. El niño marca en su guía.
 
@@ -70,6 +82,7 @@ Bach b-c26-024 (nombre): «Hoy aprendiste un acorde que pregunta. Tu mano de hoy
 
 ## Voces nuevas de esta lección (para generar en tanda)
 Bach: b-c26-001 a b-c26-025 (25 frases, textos arriba; b-c26-024 lleva el nombre del niño: dos versiones, Sarah y David). Mozart: ninguna. Tic: ninguna nueva. Cantos: ninguno. Total: 25 audios + 1 versión de nombre.
+Siembra técnica (ajuste de fundamentos, 14-dic-2026): Bach: b-c26-026 a b-c26-027 (2 frases, textos arriba; se suman a las de arriba). Tic, Mozart, cantos: ninguno nuevo.
 
 ## Verificar
 - **Posición y digitación del acorde de SOL** (SOL SI RE o una inversión que deje la mano quieta respecto a DO) con Daniel.

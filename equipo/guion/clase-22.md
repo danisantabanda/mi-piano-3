@@ -64,6 +64,11 @@ Si no pasa: se repite en «espera» con la nota brillando. Si aporrea 2 veces se
 ## 22.7 Música de verdad: Haydn completo · 10:45–13:30 · sala con Haydn
 Dúo como en la lección 21: el niño toca el tema (frases 1 y 2, con el cambio de lugar de la mano) y la app toca el resto de la partitura. Entrada 1 a tempo (Tic 72); entrada 2 un poquito más rápido (Tic 76). Bach: b-c22-023 «Haydn te espera. Toca las dos frases.» · b-c22-024 «Otra vez, un poquito más rápido.» Mozart no aparece hoy.
 
+**Siembra técnica (ajuste de fundamentos): ¿alegre o pensativo? (juego de oído).** Sin explicar; no cambia el presupuesto (queda dentro del tiempo de la sección).
+| Bach (id: texto) | Espera |
+|---|---|
+| b-c22-027: «Mientras escuchas: ¿esta música suena alegre o pensativa?» | Cualquier respuesta es buena; no se mide |
+
 ## 22.8 Cierre · 13:30–14:00
 Bach b-c22-025 (nombre): «Hoy aprendiste que una música puede ser una oración. Tu mano de hoy…». b-c22-026: «Mañana, el cuaderno se llena: repasamos todo.» Cinta: sello 7. El niño marca en su guía.
 
@@ -73,6 +78,7 @@ Bach b-c22-025 (nombre): «Hoy aprendiste que una música puede ser una oración
 
 ## Voces nuevas de esta lección (para generar en tanda)
 Bach: b-c22-001 a b-c22-026 (26 frases, textos arriba; b-c22-025 lleva el nombre del niño: dos versiones, Sarah y David). Mozart: ninguna. Tic: ninguna nueva. Cantos: ninguno. Total: 26 audios + 1 versión de nombre.
+Siembra técnica (ajuste de fundamentos, 14-dic-2026): Bach: b-c22-027 (1 frase, textos arriba; se suman a las de arriba). Tic, Mozart, cantos: ninguno nuevo.
 
 ## Verificar
 - La grabación exacta del Kyrie (BWV 232), los cortes de cada tramo y que el video incrustado funcione en la tablet; plan sin internet (arriba).

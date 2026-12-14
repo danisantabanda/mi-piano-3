@@ -27,6 +27,13 @@ Postura corta (`clase-1.md` §2.1): Bach saluda (b-gen-035, con el nombre), b-ge
 | 1:25 | b-c25-002: «Otra vez, un poquito más rápido.» | Imitar a Tic 72 |
 | 1:38 | b-c25-003: «Así.» (asiente) | Nada |
 
+**Siembra técnica (ajuste de fundamentos): DO RE MI-pasa-FA (escala de DO, paso 1).** Sin explicar; no cambia el presupuesto (queda dentro del tiempo de la sección).
+| Bach (id: texto) | Espera |
+|---|---|
+| b-c25-028: «Tócame esto, igual que yo: DO, RE, MI, ¡pasa!, FA, SOL.» | **Imitar** con la derecha 1-2-3-1-2 (derecha 1-2-3-1-2-3-4-5 (por confirmar con Daniel)); no se mide nota |
+
+David: solo el gesto del pulgar, sin sonido ni presión.
+
 ## 25.3 Repaso · 1:45–4:15 (sin ayuda primero; aporreo no cuenta)
 | ítem | Bach | Espera |
 |---|---|---|
@@ -76,6 +83,7 @@ Bach b-c25-026 (nombre): «Hoy aprendiste que tres notas juntas hacen un acorde.
 
 ## Voces nuevas de esta lección (para generar en tanda)
 Bach: b-c25-001 a b-c25-027 (27 frases, textos arriba; b-c25-026 lleva el nombre del niño: dos versiones, Sarah y David). Mozart: ninguna. Tic: ninguna nueva. Cantos: ninguno (el coral suena desde la partitura). Total: 27 audios + 1 versión de nombre.
+Siembra técnica (ajuste de fundamentos, 14-dic-2026): Bach: b-c25-028 (1 frase, textos arriba; se suman a las de arriba). Tic, Mozart, cantos: ninguno nuevo.
 
 ## Verificar
 - **Posición y digitación del acorde de DO con la izquierda** (dedos 5-3-1, octava, o inversión) con Daniel; el resto de la unidad 3 depende de ello.

@@ -27,6 +27,13 @@ Postura corta (`clase-1.md` §2.1): Bach saluda (b-gen-035, con el nombre), b-ge
 | 1:25 | b-c47-002: «Otra vez, un poquito más rápido.» | Imitar a Tic 72 |
 | 1:38 | b-c47-003: «Así.» (asiente) | Nada |
 
+**Siembra técnica (ajuste de fundamentos): escala de DO de una octava con la izquierda.** Sin explicar; no cambia el presupuesto (queda dentro del tiempo de la sección).
+| Bach (id: texto) | Espera |
+|---|---|
+| b-c47-024: «Sube toda la escalera con la izquierda: de DO a DO.» | **Imitar** (izquierda 5-4-3-2-1-3-2-1 (por confirmar con Daniel)) |
+
+David: gesto solamente.
+
 ## 47.3 Repaso · 1:45–4:15 (sin ayuda primero; aporreo no cuenta)
 | ítem | Bach | Espera |
 |---|---|---|
@@ -68,6 +75,7 @@ Bach b-c47-022 (nombre): «Hoy mostraste lo que sabes sin ayuda, en las dos clav
 
 ## Voces nuevas de esta lección (para generar en tanda)
 Bach: b-c47-001 a b-c47-023 (23 frases, textos arriba; b-c47-022 lleva el nombre del niño: dos versiones, Sarah y David). Mozart: m-c47-001. Tic: ninguna nueva. Cantos: ninguno nuevo. Total: 24 audios + 1 versión de nombre.
+Siembra técnica (ajuste de fundamentos, 14-dic-2026): Bach: b-c47-024 (1 frase, textos arriba; se suman a las de arriba). Tic, Mozart, cantos: ninguno nuevo.
 
 ## Verificar
 - Notas del Himno de la alegría (Beethoven, Sinfonía 9 op. 125, IV; escaleta: frase 1 MI MI FA SOL SOL FA MI RE, frase 2 DO DO RE MI MI RE RE): **no hay PDF de op. 125 en `partituras/`** ni transcripción; **VERIFICAR contra el PDF** las notas, el ritmo (incluida la figura con puntillo al final de la frase 2), cuántos compases son (fragmento recortado: se dice en pantalla) y la tonalidad original (RE; en DO es transportado, fidelidad 2).

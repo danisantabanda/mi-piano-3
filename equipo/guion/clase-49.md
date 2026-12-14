@@ -44,6 +44,14 @@ Postura corta (`clase-1.md` §2.1): Bach saluda (b-gen-035, con el nombre), b-ge
 | 6:30 | Bach b-c49-011 «Y bajas: FA, SOL, FA, y luego MI, RE, DO.» | Brillan los siguientes tres; Tic cuenta | **FA SOL FA** y **MI RE DO**, a tempo (Tic 60 en 3), a 3 de 4 |
 | 7:05 | Bach b-c49-012 «Un compás de tres: fuerte, suave, suave. Así se mece una danza.» | — | Nada (+0:20 margen) |
 
+**Siembra técnica (ajuste de fundamentos): se nombran 2/4, 3/4 y 4/4 juntos.** Sin explicar; no cambia el presupuesto (queda dentro del tiempo de la sección).
+| Bach (id: texto) | Espera |
+|---|---|
+| b-c49-023: «Tic puede contar de dos, de tres o de cuatro. Escucha: Estrellita cuenta de dos; el minueto, de tres; el Himno, de cuatro.» | La app marca el pulso de cada una con Tic; se sigue con palmas; VERIFICAR el compás de cada pieza contra su PDF |
+| b-c49-024: «Estos números se llaman compás: 2/4, 3/4 y 4/4.» | Nada brilla; se ven las tres cifras |
+
+David: palmas de dos, de tres y de cuatro, como juego; las cifras solo se ven.
+
 ## 49.5 Hora del lápiz · aparte (2:45) · rincón del escritorio
 La hoja **Guía de Sarah · lección 49** (código: `clase/guia/hojas.js`, id `sarah-l49`; la de David es `david-l49`): (1) *Las barras de tres*: dibujar barras de compás de tres en tres entre los pulsos; (2) bloque central de repaso: *Clave de fa*: copiar la clave de fa y el DO grave; (3) *Las tres notas*: escribir en el pentagrama DO, RE y MI. David (`david-l49`): colorear grupos de tres pulsos, rodear el pulso uno y unir cada grupo con su barca; solo lápiz y colores. Voces: Bach b-c49-013 «Toma tu lápiz; hoy hay tres cosas en tu hoja.» · b-c49-014 «Primero, dibuja las barras de compás: tres pulsos entre una barra y otra.» · b-c49-015 «Ahora, repasa: escribe la clave de fa y el DO grave.» · b-c49-016 «Y escribe en el pentagrama las tres primeras notas de hoy, DO, RE, MI.» Espera: cualquier tecla = terminé; a los 20 s, b-c1-024; a los 3 min, b-gen-029.
 
@@ -67,6 +75,7 @@ Bach b-c49-021 (nombre): «Hoy aprendiste que una danza de tres tiempos se sient
 
 ## Voces nuevas de esta lección (para generar en tanda)
 Bach: b-c49-001 a b-c49-022 (22 frases, textos arriba; b-c49-021 lleva el nombre del niño: dos versiones, Sarah y David). Mozart: m-c49-001. Tic: t-c49-001 («un, dos, tres», madera, con la campanita en el uno; sonido nuevo). Cantos: ninguno nuevo. Total: 24 audios + 1 versión de nombre.
+Siembra técnica (ajuste de fundamentos, 14-dic-2026): Bach: b-c49-023 a b-c49-024 (2 frases, textos arriba; se suman a las de arriba). Tic, Mozart, cantos: ninguno nuevo.
 
 ## Verificar
 - Minueto K. 1 de Mozart (`originales/mozart-k1-breitkopf-1878.pdf`, descargado, **sin transcripción**): para escucharlo hace falta transcribirlo; mientras tanto, nada de él suena y la lección usa solo a Tic y a Bach para el balanceo. **VERIFICAR contra el PDF** compás (3/4), tonalidad, número de compases y cuáles se escuchan.

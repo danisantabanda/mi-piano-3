@@ -26,6 +26,13 @@ Postura corta (`clase-1.md` §2.1): Bach saluda (b-gen-035, con el nombre), b-ge
 | 1:25 | b-c14-002: «Otra vez, un poquito más rápido.» | Imitar a Tic 72 |
 | 1:38 | b-c14-003: «Así.» (asiente) | Nada |
 
+**Siembra técnica (ajuste de fundamentos): pulgar viajero (20 s, sin sonido).** Sin explicar; no cambia el presupuesto (queda dentro del tiempo de la sección).
+| Bach (id: texto) | Espera |
+|---|---|
+| b-c14-025: «Pulgar viajero: la mano redonda quieta y el pulgar pasa por debajo, sin tocar. Como un ratón por un túnel.» | **Imitar** el gesto sobre las teclas sin presionar; no se mide |
+
+David: solo el gesto, como juego del ratón; sin presión.
+
 ## 14.3 Repaso · 1:45–4:15 (sin ayuda primero; aporreo no cuenta)
 | ítem | Bach | Espera |
 |---|---|---|
@@ -69,6 +76,7 @@ Bach b-c14-023 (nombre): «Hoy aprendiste una canción con la voz y con los dedo
 
 ## Voces nuevas de esta lección (para generar en tanda)
 Bach: b-c14-001 a b-c14-024 (24 frases, textos arriba; b-c14-023 lleva el nombre del niño: dos versiones, Sarah y David). Mozart: m-c14-001. Tic: t-c14-001 (sonido: campana de mañana, tres toques). Cantos: c-07 (Martinillo, frase 1, «Martinillo, Martinillo», DO RE MI DO ×2, negra = 72, una octava abajo). Total: 27 audios + 1 versión de nombre.
+Siembra técnica (ajuste de fundamentos, 14-dic-2026): Bach: b-c14-025 (1 frase, textos arriba; se suman a las de arriba). Tic, Mozart, cantos: ninguno nuevo.
 
 ## Verificar
 - **Inconsistencia con la escaleta:** dice «DO RE MI DO con corcheas y negras», pero la frase 1 tradicional va toda en negras; aquí la melodía queda en negras y las corcheas entran como patrón de ejercicio (ronda 2). Confirmar con Daniel.

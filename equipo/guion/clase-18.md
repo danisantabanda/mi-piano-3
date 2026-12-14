@@ -26,6 +26,13 @@ Postura corta (`clase-1.md` §2.1): Bach saluda (b-gen-035, con el nombre), b-ge
 | 1:25 | b-c18-002: «Otra vez, un poquito más rápido.» | Imitar a Tic 72 |
 | 1:38 | b-c18-003: «Así.» (asiente) | Nada |
 
+**Siembra técnica (ajuste de fundamentos): eco fuerte/suave (desde hoy, en la rotación).** Sin explicar; no cambia el presupuesto (queda dentro del tiempo de la sección).
+| Bach (id: texto) | Espera |
+|---|---|
+| b-c18-027: «Eco: yo toco fuerte y tú me copias. Ahora suave.» | **Imitar** DO MI SOL fuerte y luego suave; no se mide |
+
+David: fuerte y suave como juego del cuerpo.
+
 ## 18.3 Repaso · 1:45–4:15 (sin ayuda primero; aporreo no cuenta)
 | ítem | Bach | Espera |
 |---|---|---|
@@ -46,6 +53,13 @@ Postura corta (`clase-1.md` §2.1): Bach saluda (b-gen-035, con el nombre), b-ge
 | 7:30 | Bach b-c18-014: «Hacedlo bien: Bach practicaba para darle a Dios lo mejor.» | — | Nada (+0:15 margen) |
 
 **Mensaje de Dios (Versículo):** «Cantadle cántico nuevo; hacedlo bien, tañendo con júbilo.» — Salmo 33:3 (RV1960). «Hacedlo bien»: Bach practicaba para darle a Dios lo mejor.
+
+**Siembra técnica (ajuste de fundamentos): el golpe de Haydn, con peso del brazo.** Sin explicar; no cambia el presupuesto (queda dentro del tiempo de la sección).
+| Bach (id: texto) | Espera |
+|---|---|
+| b-c18-028: «El golpe se toca con el peso del brazo: fuerte, pero sin aporrear. Déjalo caer.» | **Imitar** el golpe fuerte y la frase suave; el aporreo no cuenta |
+
+David: golpe con la palma abierta sobre las teclas del brillo (gesto).
 
 ## 18.5 Hora del lápiz · aparte (2:45) · rincón del escritorio
 La hoja **Guía de Sarah · lección 18** (código: `clase/guia/hojas.js`, id `sarah-l18`): (1) *La sorpresa*: dibujar la sorpresa de Haydn (el golpe fuerte en medio de la música suave); (2) bloque central, de repaso, *Lo de ayer*: pintar el faro DO central y el faro SOL en un teclado y en un pentagrama pequeño; (3) *Haydn en el pentagrama*: escribir las notas del tema (DO DO MI MI SOL SOL MI). **David** (`david-l18`, solo lápiz y colores): colorear la sorpresa, rodear las tres teclas 1-3-5, unir cada tecla con su color en la partitura de colores. Voces: Bach b-c18-015 «Toma tu lápiz; hoy hay tres cosas en tu hoja.» · b-c18-016 «Primero, dibuja la sorpresa.» · b-c18-017 «Ahora, lo de ayer.» · b-c18-018 «Y escribe el tema de Haydn en el pentagrama.» Espera: cualquier tecla = terminé; a los 20 s, b-c1-024; a los 3 min, b-gen-029.
@@ -72,6 +86,7 @@ Bach b-c18-025 (nombre): «Hoy aprendiste que 1-3-5 también hace una melodía. 
 
 ## Voces nuevas de esta lección (para generar en tanda)
 Bach: b-c18-001 a b-c18-026 (26 frases, textos arriba; b-c18-025 lleva el nombre del niño: dos versiones, Sarah y David; b-c18-013 y b-c18-014 son el mensaje de Dios). Mozart: m-c18-001. Tic: ninguna nueva. Cantos: c-10 (Haydn, frase 1 con «la», negra = 60, una octava abajo; melodía literal). Total: 28 audios + 1 versión de nombre.
+Siembra técnica (ajuste de fundamentos, 14-dic-2026): Bach: b-c18-027 a b-c18-028 (2 frases, textos arriba; se suman a las de arriba). Tic, Mozart, cantos: ninguno nuevo.
 
 ## Verificar
 - Ritmo del tema en la edición (se asume 2/4: DO-DO MI-MI | SOL-SOL MI) y tempo del Andante; transcripción del fragmento y del golpe desde la partitura de dominio público (IMSLP), firmada por Daniel; la app no compone nada.

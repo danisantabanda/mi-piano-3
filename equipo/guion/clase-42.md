@@ -27,6 +27,13 @@ Postura corta (`clase-1.md` §2.1): Bach saluda (b-gen-035, con el nombre), b-ge
 | 1:25 | b-c42-002: «Otra vez, un poquito más rápido.» | Imitar a Tic 72 |
 | 1:38 | b-c42-003: «Así.» (asiente) | Nada |
 
+**Siembra técnica (ajuste de fundamentos): escala de DO con la izquierda (hasta SOL y el gesto del 3).** Sin explicar; no cambia el presupuesto (queda dentro del tiempo de la sección).
+| Bach (id: texto) | Espera |
+|---|---|
+| b-c42-023: «Ahora la izquierda: sube DO RE MI FA SOL, y el dedo 3 pasa por encima del pulgar.» | **Imitar** con la izquierda (izquierda 5-4-3-2-1-3-2-1 (por confirmar con Daniel)); no se mide nota |
+
+David: solo el gesto, con una mano a la vez.
+
 ## 42.3 Repaso · 1:45–4:15 (sin ayuda primero; aporreo no cuenta)
 | ítem | Bach | Espera |
 |---|---|---|
@@ -67,6 +74,7 @@ Bach b-c42-021 (nombre): «Hoy tu mano izquierda leyó sola, por primera vez. Tu
 
 ## Voces nuevas de esta lección (para generar en tanda)
 Bach: b-c42-001 a b-c42-022 (22 frases, textos arriba; b-c42-021 lleva el nombre del niño: dos versiones, Sarah y David). Mozart: m-c42-001. Tic: ninguna nueva. Cantos: ninguno nuevo. Total: 23 audios + 1 versión de nombre.
+Siembra técnica (ajuste de fundamentos, 14-dic-2026): Bach: b-c42-023 (1 frase, textos arriba; se suman a las de arriba). Tic, Mozart, cantos: ninguno nuevo.
 
 ## Verificar
 - Posición del DO grave y del SOL de la quinta con la izquierda (propuesta: DO3 y SOL2; en clave de fa, DO en el segundo espacio y SOL en la primera línea): la confirma Daniel y debe coincidir con la quinta de la lección 19.

@@ -27,6 +27,13 @@ Postura corta (`clase-1.md` §2.1): Bach saluda (b-gen-035, con el nombre), b-ge
 | 1:25 | b-c31-002: «Otra vez, un poquito más rápido.» | Imitar a Tic 72 |
 | 1:38 | b-c31-003: «Así.» (asiente) | Nada |
 
+**Siembra técnica (ajuste de fundamentos): acorde de mano en mano, a tempo.** Sin explicar; no cambia el presupuesto (queda dentro del tiempo de la sección).
+| Bach (id: texto) | Espera |
+|---|---|
+| b-c31-025: «Acorde de mano en mano, ahora con Tic.» | **Imitar** a Tic 72 |
+
+David: de oído, una mano a la vez.
+
 ## 31.3 Repaso · 1:45–4:15 (sin ayuda primero; aporreo no cuenta)
 | ítem | Bach | Espera |
 |---|---|---|
@@ -69,6 +76,7 @@ Bach b-c31-023 (nombre): «Hoy aprendiste que la mano de abajo también canta: s
 
 ## Voces nuevas de esta lección (para generar en tanda)
 Bach: b-c31-001 a b-c31-024 (24 frases, textos arriba; b-c31-023 lleva el nombre del niño: dos versiones, Sarah y David). Mozart: m-c31-001. Tic: ninguna nueva. Cantos: ninguno nuevo. Total: 25 audios + 1 versión de nombre.
+Siembra técnica (ajuste de fundamentos, 14-dic-2026): Bach: b-c31-025 (1 frase, textos arriba; se suman a las de arriba). Tic, Mozart, cantos: ninguno nuevo.
 
 ## Verificar
 - Notas, ritmo, tonalidad y acordes reales de «Cristo me ama» (Bradbury, 1862): no hay PDF en `partituras/`; **VERIFICAR contra el PDF** de una edición de dominio público antes de transcribir (ver lecciones 29–30). Hasta entonces el guion no escribe ninguna nota de la melodía.

@@ -27,6 +27,13 @@ Postura corta (`clase-1.md` §2.1): Bach saluda (b-gen-035, con el nombre), b-ge
 | 1:25 | b-c44-002: «Otra vez, un poquito más rápido.» | Imitar a Tic 72 |
 | 1:38 | b-c44-003: «Así.» (asiente) | Nada |
 
+**Siembra técnica (ajuste de fundamentos): escala de DO con la izquierda (hasta SI).** Sin explicar; no cambia el presupuesto (queda dentro del tiempo de la sección).
+| Bach (id: texto) | Espera |
+|---|---|
+| b-c44-023: «La izquierda otra vez: el 3 pasa por encima.» | **Imitar** (izquierda 5-4-3-2-1-3-2-1 (por confirmar con Daniel)) |
+
+David: solo el gesto.
+
 ## 44.3 Repaso · 1:45–4:15 (sin ayuda primero; aporreo no cuenta)
 | ítem | Bach | Espera |
 |---|---|---|
@@ -67,6 +74,7 @@ Bach b-c44-021 (nombre): «Hoy tocaste con las dos manos a la vez. Tu mano de ho
 
 ## Voces nuevas de esta lección (para generar en tanda)
 Bach: b-c44-001 a b-c44-022 (22 frases, textos arriba; b-c44-021 lleva el nombre del niño: dos versiones, Sarah y David). Mozart: m-c44-001. Tic: ninguna nueva. Cantos: ninguno nuevo. Total: 23 audios + 1 versión de nombre.
+Siembra técnica (ajuste de fundamentos, 14-dic-2026): Bach: b-c44-023 (1 frase, textos arriba; se suman a las de arriba). Tic, Mozart, cantos: ninguno nuevo.
 
 ## Verificar
 - **Detección con dos manos:** la app debe separar las manos (corte en el DO central o por canal de teclas) y no tomar por aporreo la melodía y el bajo que caen juntos en el pulso 1 (dos notas de manos distintas en <0,1 s). La quinta DO–SOL (izquierda) y los acordes de bloque son una sola pulsación (≤0,12 s entre sus notas).

@@ -26,6 +26,13 @@ Postura corta (regla de postura, `clase-1.md` §2.1): Bach saluda (b-gen-035, co
 | 1:20 | b-c4-002: «Otra vez, un poquito más rápido.» | Imitar a Tic 72 |
 | 1:38 | b-c4-003: «Así.» (asiente) | Nada |
 
+**Siembra técnica (ajuste de fundamentos): ligado desde hoy (los cinco dedos van siempre ligados).** Sin explicar; no cambia el presupuesto (queda dentro del tiempo de la sección).
+| Bach (id: texto) | Espera |
+|---|---|
+| b-c4-026: «Los dedos se pasan la pelota: que el sonido no se corte entre una nota y otra. Tócame esto, ligado.» | **Imitar** DO RE MI FA SOL ligado; la app mide por MIDI si se corta (traslape); si se corta, se repite una vez, sin regañar |
+
+David: lo hace de oído, «la pelota» pasando de dedo en dedo.
+
 ## 4.3 Repaso · 1:45–4:15 (sin ayuda primero; aporreo no cuenta)
 | ítem | Bach | Espera |
 |---|---|---|
@@ -71,6 +78,7 @@ Bach b-c4-024 (nombre): «Hoy aprendiste que cada dedo tiene su nota. Tu mano de
 
 ## Voces nuevas de esta lección (para generar en tanda)
 Bach: b-c4-001 a b-c4-025 (25 frases, textos arriba; b-c4-024 lleva el nombre del niño: dos versiones, Sarah y David). Mozart: m-c4-001. Tic: ninguna nueva. Cantos: ninguno nuevo (se usa c-02 «do» con «fa» y «sol»; **Verificar**: grabar «fa» y «sol» con la misma voz). Total: 26 audios + 1 versión de nombre.
+Siembra técnica (ajuste de fundamentos, 14-dic-2026): Bach: b-c4-026 (1 frase, textos arriba; se suman a las de arriba). Tic, Mozart, cantos: ninguno nuevo.
 
 ## Verificar
 - Digitación 1-2-3-4-5 en mano derecha con Daniel el viernes.

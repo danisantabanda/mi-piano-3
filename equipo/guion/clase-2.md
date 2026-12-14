@@ -26,6 +26,13 @@ Como 1 §2.1: Bach saluda (nombre del niño), cuatro gestos de postura con «Aho
 | 1:50 | b-c2-002: «Otra vez, un poquito más rápido.» | Imitar a Tic 76 |
 | 2:08 | b-c2-003: «Así.» (asiente) | Nada |
 
+**Siembra técnica (ajuste de fundamentos): brazo de fideo (20 s dentro del minuto).** Sin explicar; no cambia el presupuesto (queda dentro del tiempo de la sección).
+| Bach (id: texto) | Espera |
+|---|---|
+| b-c2-024: «Brazo de fideo. Y ahora la mano redonda encima.» | Imitar; no se mide |
+
+David: lo hace como juego (el brazo de fideo que cae).
+
 ## 2.3 Repaso · 2:15–4:15 (sin ayuda primero; aporreo no cuenta)
 | ítem | Bach | Espera |
 |---|---|---|
@@ -63,6 +70,7 @@ Bach b-c2-022 (nombre): «Hoy aprendiste que hay sonidos largos. Tu mano de hoy�
 
 ## Voces nuevas de esta lección (para generar en tanda)
 Bach: b-c2-001 a b-c2-023 (23 frases, textos arriba; b-c2-022 lleva el nombre del niño: dos versiones, Sarah y David). Mozart: m-c2-001. Tic: ninguna nueva. Cantos: ninguno. Total: 24 audios + 1 versión de nombre.
+Siembra técnica (ajuste de fundamentos, 14-dic-2026): Bach: b-c2-024 (1 frase, textos arriba; se suman a las de arriba). Tic, Mozart, cantos: ninguno nuevo.
 
 ## Verificar
 - Digitación de DO largo (dedo 3 o 1) con Daniel el viernes.

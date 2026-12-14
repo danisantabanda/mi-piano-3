@@ -26,6 +26,13 @@ Como 1 §2.1: Bach saluda (b-gen-035, con el nombre), cuatro gestos de postura c
 | 1:50 | b-c3-002: «Otra vez, y el cuarto tic, quieto.» | Imitar a Tic 66 |
 | 2:08 | b-c3-003: «Así.» (asiente) | Nada |
 
+**Siembra técnica (ajuste de fundamentos): brazo de fideo (20 s dentro del minuto).** Sin explicar; no cambia el presupuesto (queda dentro del tiempo de la sección).
+| Bach (id: texto) | Espera |
+|---|---|
+| b-c3-027: «Brazo de fideo. Y la mano redonda, como siempre.» | Imitar; no se mide |
+
+David: lo hace como juego (el brazo de fideo que cae).
+
 ## 3.3 Repaso · 2:15–4:15 (sin ayuda primero; aporreo no cuenta)
 | ítem | Bach | Espera |
 |---|---|---|
@@ -67,6 +74,7 @@ Bach b-c3-025 (nombre): «Hoy aprendiste que el silencio también es música. Tu
 
 ## Voces nuevas de esta lección (para generar en tanda)
 Bach: b-c3-001 a b-c3-026 (26 frases, textos arriba; b-c3-025 lleva el nombre del niño: dos versiones, Sarah y David). Mozart: m-c3-001. Tic: ninguna nueva. Cantos: ninguno. Total: 27 audios + 1 versión de nombre.
+Siembra técnica (ajuste de fundamentos, 14-dic-2026): Bach: b-c3-027 (1 frase, textos arriba; se suman a las de arriba). Tic, Mozart, cantos: ninguno nuevo.
 
 ## Pase, dominio y repetición
 - **Pase de la lección:** «DO RE MI + silencio» a tempo con ≥80 % de notas y silencios a tiempo, primer intento, sin demostración ni «toca conmigo»; aporreo no cuenta. **Dominado** = 2 pases en días distintos (`plan-de-estudios.md` §5).

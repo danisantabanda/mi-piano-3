@@ -44,6 +44,13 @@ Postura corta (`clase-1.md` §2.1): Bach saluda (b-gen-035, con el nombre), b-ge
 | 6:35 | Bach b-c46-011 «¿Notas que, cuando cantas, tocas más parejo?» | — | Nada |
 | 7:05 | Bach b-c46-012 «Cantar lo que tocas ayuda a tocarlo mejor.» | — | Nada (+0:20 margen) |
 
+**Siembra técnica (ajuste de fundamentos): las letras p y f (se tocó suave y fuerte desde la 18).** Sin explicar; no cambia el presupuesto (queda dentro del tiempo de la sección).
+| Bach (id: texto) | Espera |
+|---|---|
+| b-c46-024: «Esta letra, p, quiere decir piano: suave. Esta, f, quiere decir forte: fuerte.» | Tocar el Himno suave (p) y fuerte (f) con las letras a la vista; no se mide nota |
+
+David: suave y fuerte con el cuerpo; las letras solo se ven.
+
 ## 46.5 Hora del lápiz · aparte (2:45) · rincón del escritorio
 La hoja **Guía de Sarah · lección 46** (código: `clase/guia/hojas.js`, id `sarah-l46`; la de David es `david-l46`): (1) *Mi palabra de alegría*: escribir una palabra que alegre y rodearla con colores; (2) bloque central: *La montaña del tema*: dibujar una línea que suba y baje como el tema; (3) *Repaso*: escribir en el pentagrama el DO central y el SOL de arriba. David (`david-l46`): colorear la palabra de alegría, la montaña y rodear el DO central; solo lápiz y colores. Voces: Bach b-c46-013 «Toma tu lápiz; hoy hay tres cosas en tu hoja.» · b-c46-014 «Primero, escribe una palabra que te dé alegría.» · b-c46-015 «Ahora, dibuja el tema como una montaña que sube y baja.» · b-c46-016 «Y repasa: pon en el pentagrama el DO central y el SOL de arriba.» Espera: cualquier tecla = terminé; a los 20 s, b-c1-024; a los 3 min, b-gen-029.
 
@@ -67,6 +74,7 @@ Bach b-c46-022 (nombre): «Hoy cantaste y tocaste el Himno entero. Tu mano de ho
 
 ## Voces nuevas de esta lección (para generar en tanda)
 Bach: b-c46-001 a b-c46-023 (23 frases, textos arriba; b-c46-022 lleva el nombre del niño: dos versiones, Sarah y David). Mozart: m-c46-001. Tic: ninguna nueva. Cantos: ninguno nuevo. Total: 24 audios + 1 versión de nombre.
+Siembra técnica (ajuste de fundamentos, 14-dic-2026): Bach: b-c46-024 (1 frase, textos arriba; se suman a las de arriba). Tic, Mozart, cantos: ninguno nuevo.
 
 ## Verificar
 - Notas del Himno de la alegría (Beethoven, Sinfonía 9 op. 125, IV; escaleta: frase 1 MI MI FA SOL SOL FA MI RE, frase 2 DO DO RE MI MI RE RE): **no hay PDF de op. 125 en `partituras/`** ni transcripción; **VERIFICAR contra el PDF** las notas, el ritmo (incluida la figura con puntillo al final de la frase 2), cuántos compases son (fragmento recortado: se dice en pantalla) y la tonalidad original (RE; en DO es transportado, fidelidad 2).

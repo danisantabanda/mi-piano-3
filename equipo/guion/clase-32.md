@@ -27,6 +27,13 @@ Postura corta (`clase-1.md` §2.1): Bach saluda (b-gen-035, con el nombre), b-ge
 | 1:25 | b-c32-002: «Otra vez, un poquito más rápido.» | Imitar a Tic 72 |
 | 1:38 | b-c32-003: «Así.» (asiente) | Nada |
 
+**Siembra técnica (ajuste de fundamentos): escala de DO de una octava (subiendo).** Sin explicar; no cambia el presupuesto (queda dentro del tiempo de la sección).
+| Bach (id: texto) | Espera |
+|---|---|
+| b-c32-024: «Toda la escalera: de DO a DO. Tócame esto, igual que yo.» | **Imitar** con la derecha 1-2-3-1-2-3-4-5 (derecha 1-2-3-1-2-3-4-5 (por confirmar con Daniel)) |
+
+David: 5 notas y luego 3 notas, de oído (dos mitades).
+
 ## 32.3 Repaso · 1:45–4:15 (sin ayuda primero; aporreo no cuenta)
 | ítem | Bach | Espera |
 |---|---|---|
@@ -67,6 +74,7 @@ Bach b-c32-022 (nombre): «Hoy aprendiste a cantar y tocar a la vez, mirando a l
 
 ## Voces nuevas de esta lección (para generar en tanda)
 Bach: b-c32-001 a b-c32-023 (23 frases, textos arriba; b-c32-022 lleva el nombre del niño: dos versiones, Sarah y David). Mozart: m-c32-001. Tic: ninguna nueva. Cantos: ninguno nuevo. Total: 24 audios + 1 versión de nombre.
+Siembra técnica (ajuste de fundamentos, 14-dic-2026): Bach: b-c32-024 (1 frase, textos arriba; se suman a las de arriba). Tic, Mozart, cantos: ninguno nuevo.
 
 ## Verificar
 - Qué canción corta lleva DO, FA y SOL en la partitura real: hasta que Daniel lo confirme se usa «Cristo me ama» (lección 29 §Verificar). Notas, ritmo, tonalidad y acordes reales de «Cristo me ama» (Bradbury, 1862): no hay PDF en `partituras/`; **VERIFICAR contra el PDF** de una edición de dominio público antes de transcribir (ver lecciones 29–30). Hasta entonces el guion no escribe ninguna nota de la melodía.

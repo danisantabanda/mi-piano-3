@@ -26,6 +26,11 @@ Postura corta (`clase-1.md` §2.1): Bach saluda (b-gen-035, con el nombre), b-ge
 | 1:25 | b-c16-002: «Otra vez, un poquito más rápido.» | Imitar a Tic 72 |
 | 1:38 | b-c16-003: «Así.» (asiente) | Nada |
 
+**Siembra técnica (ajuste de fundamentos): tecla caliente (picado).** Sin explicar; no cambia el presupuesto (queda dentro del tiempo de la sección).
+| Bach (id: texto) | Espera |
+|---|---|
+| b-c16-025: «Tecla caliente: tócala y suéltala rápido.» | **Imitar**; no se mide nota |
+
 ## 16.3 Repaso · 1:45–4:15 (sin ayuda primero; aporreo no cuenta)
 | ítem | Bach | Espera |
 |---|---|---|
@@ -69,6 +74,7 @@ Bach b-c16-023 (nombre): «Hoy aprendiste dónde viven DO, MI y SOL. Tu mano de 
 
 ## Voces nuevas de esta lección (para generar en tanda)
 Bach: b-c16-001 a b-c16-024 (24 frases, textos arriba; b-c16-023 lleva el nombre del niño: dos versiones, Sarah y David). Mozart: m-c16-001. Tic: ninguna nueva. Cantos: c-09 (DO MI SOL MI DO, patrón de ejercicio, negra = 60, una octava abajo). Total: 26 audios + 1 versión de nombre.
+Siembra técnica (ajuste de fundamentos, 14-dic-2026): Bach: b-c16-025 (1 frase, textos arriba; se suman a las de arriba). Tic, Mozart, cantos: ninguno nuevo.
 
 ## Verificar
 - **Escaleta:** dice «DO, MI y SOL sobre las líneas»; en clave de sol el DO central cae en una línea adicional corta bajo el pentagrama (aquí Bach lo dice así). Confirmar con Daniel que se enseña así.

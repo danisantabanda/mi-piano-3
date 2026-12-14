@@ -1,4 +1,6 @@
 # Escaleta de las clases 61–90 (v1)
+Ajuste técnico (fundamentos-tecnicos.md, 14-dic-2026): escalas, pulgar, primera vista, toque y compases se siembran en el calentamiento y se nombran en 38, 49–50, 69 y 74. Digitación derecha 1-2-3-1-2-3-4-5 e izquierda 5-4-3-2-1-3-2-1 por confirmar con Daniel.
+
 
 Plan del Cerebro: 61–72 canon y dos voces (concierto 72); 73–84 leer con soltura y acordes (concierto 84); 85–90 el gran concierto (sin concepto nuevo en 88–90, con concierto a solas para Dios). Sin fechas. Mensaje de Dios al menos 1 de cada 7. Toda pieza real viene de IMSLP y lleva VERIFICAR compases/tonalidad contra el PDF antes del guion; la IA no compone nada de lo que tocan.
 
@@ -10,7 +12,7 @@ Un concepto nuevo por semana: 61–66 canon e imitación; 67–72 teclas negras 
 - Se hará: Repaso de Estrellita (K. 265) con la app. Cantar Martinillo a dos voces: Bach empieza y ellos entran dos compases después (la melodía tradicional, sin notas añadidas). Tocar la frase 1 con la derecha.
 - Se aprende: Un canon es una melodía que entra otra vez un poco más tarde, y las dos suenan juntas.
 - Se toca: Martinillo, frase 1 (DO RE MI DO) con la derecha mientras la app repite la misma frase desde el segundo compás; Estrellita K. 265 en dúo (VERIFICAR compases/tonalidad contra el PDF).
-- Calentamiento: Cinco dedos, la izquierda entra un tiempo después.
+- Calentamiento: Cinco dedos, la izquierda entra un tiempo después. Escala de DO en movimiento contrario (espejo): los dos pulgares en el DO central, misma digitación en las dos manos.
 - Guía: Pentagrama con dos renglones: la frase 1 escrita dos veces, la segunda corrida dos compases; unir con flechas quién persigue a quién. Un bloque repasa DO RE MI FA SOL en el teclado.
 
 ## 62 · La izquierda persigue
@@ -18,7 +20,7 @@ Un concepto nuevo por semana: 61–66 canon e imitación; 67–72 teclas negras 
 - Se hará: Repaso del canon de ayer y de la quinta DO–SOL izquierda. Tocar la frase 1 con la derecha y, desde el segundo compás, la misma frase con la izquierda una octava más abajo (dedos 5-4-3-5 desde el DO grave).
 - Se aprende: Cada mano puede llevar su propia voz.
 - Se toca: Martinillo, frase 1, en canon con las dos manos y lento; DO–SOL izquierda para empezar y cerrar.
-- Calentamiento: Cinco dedos de la izquierda y acorde que sube.
+- Calentamiento: Cinco dedos de la izquierda y acorde que sube. Escala de DO en espejo, a pulso.
 - Guía: Dos pentagramas (clave de sol y clave de fa): las mismas notas una octava más abajo; colorear lo de cada mano. Un bloque repasa DO y SOL en clave de fa.
 - Mensaje de Dios: «Mejores son dos que uno; porque tienen mejor paga de su trabajo.» (Eclesiastés 4:9 (RV1960))
 
@@ -43,7 +45,7 @@ Un concepto nuevo por semana: 61–66 canon e imitación; 67–72 teclas negras 
 - Se hará: Repaso del motivo en las dos manos. Con la partitura delante, escuchar los primeros compases de la Invención y seguir una voz con el dedo, luego la otra. Después, recordar el coral de Bach (cuatro voces, la de arriba se canta).
 - Se aprende: Una música con dos voces se escucha mejor si se sigue una a la vez.
 - Se toca: Motivo con las dos manos por turnos, más fluido; Martinillo en canon a dos manos; la cadencia DO FA SOL DO del coral (VERIFICAR compases/tonalidad contra el PDF).
-- Calentamiento: Acorde que sube y cadencia.
+- Calentamiento: Acorde que sube y cadencia. Escala de DO en espejo, ligada.
 - Guía: Un renglón de pentagrama: pintar la voz de arriba con un color y la de abajo con otro (los compases iniciales de la Invención, calcados). Un bloque repasa la cadencia DO FA SOL.
 
 ## 66 · Un canon de Türk
@@ -56,7 +58,7 @@ Un concepto nuevo por semana: 61–66 canon e imitación; 67–72 teclas negras 
 
 ## 67 · Las teclas negras
 - Novedad: Hay teclas oscuras y más altas que esperaban su turno: ¿suenan distinto?
-- Se hará: Repaso del canon de Türk. Explorar las teclas negras de oído: el grupo de dos y el grupo de tres; eco de Bach con tres o cuatro negras; subir y bajar con ellas.
+- Se hará: Repaso del canon de Türk. Explorar las teclas negras de oído: el grupo de dos y el grupo de tres; eco de Bach con tres o cuatro negras; subir y bajar con ellas. Inventar sobre las teclas negras (meta de David); los grupos de 2 y 3 ya tienen nombre desde la 5.
 - Se aprende: Las teclas negras forman grupos de dos y de tres, y sirven para ubicarse en el teclado (aún sin nombres).
 - Se toca: Eco de Bach con las negras; DO MI SOL en las blancas; Estrellita K. 265 en dúo (VERIFICAR compases/tonalidad contra el PDF).
 - Calentamiento: Cinco dedos en el grupo de tres negras.
@@ -74,7 +76,7 @@ Un concepto nuevo por semana: 61–66 canon e imitación; 67–72 teclas negras 
 ## 69 · Un poquito más arriba
 - Novedad: Cada tecla negra tiene una vecina blanca a cada lado: una más grave y otra más aguda.
 - Se hará: Repaso del Himno en RE. Tocar de oído pares blanca–negra y negra–blanca, cantando «sube un poquito» y «baja un poquito».
-- Se aprende: Del mismo sitio salen dos sonidos vecinos: un poquito más arriba o un poquito más abajo.
+- Se aprende: Del mismo sitio salen dos sonidos vecinos: un poquito más arriba o un poquito más abajo. «Medio paso» = nota vecina sin tecla en medio (MI-FA); «paso entero» = con una tecla en medio. Las palabras tono/semitono: año 2.
 - Se toca: Eco de pares de notas vecinas con las dos manos; FA–negra–SOL subiendo y bajando; frase 1 del Himno en RE y en DO (VERIFICAR compases/tonalidad contra el PDF).
 - Calentamiento: Cinco dedos a pulso con una negra en medio.
 - Guía: Teclado con flechas que suben y bajan «un poquito», y un renglón de pentagrama donde dibujan una nota y su vecina. Un bloque repasa el compás de 3 y el silencio.
@@ -113,10 +115,10 @@ Un concepto nuevo por semana: 61–66 canon e imitación; 67–72 teclas negras 
 
 ## 74 · La escalera de SOL
 - Novedad: Una escalera que sube en dos escalones de cuatro notas; la penúltima es una tecla negra que ya conocen.
-- Se hará: Repaso de la casa de SOL. Subir de oído SOL LA SI DO y luego RE MI FA♯ SOL con la mano en dos posiciones, sin que pase el pulgar; compararla con la escalera de DO.
-- Se aprende: Para sonar «como en DO», en SOL el FA sube: FA♯ (ya lo habían usado en RE).
-- Se toca: Escalera de SOL en dos mitades con la derecha y con la izquierda; FA♯ en su sitio; Anh. 114, primer compás (VERIFICAR compases/tonalidad contra el PDF).
-- Calentamiento: Cinco dedos desde SOL y acorde que sube.
+- Se hará: Repaso de la casa de SOL. Subir de oído SOL LA SI DO y luego RE MI FA♯ SOL con la mano en dos posiciones, sin que pase el pulgar; compararla con la escalera de DO. Sarah: la escalera de SOL entera, una octava con el pulgar (ya lo domina desde la 38). David: dos mitades, como antes.
+- Se aprende: Para sonar «como en DO», en SOL el FA sube: FA♯ (ya lo habían usado en RE). La receta paso-paso-medio · paso · paso-paso-medio es la misma que la de DO; por eso FA♯.
+- Se toca: Escalera de SOL en dos mitades con la derecha y con la izquierda; FA♯ en su sitio; Anh. 114, primer compás (VERIFICAR compases/tonalidad contra el PDF). Escalera de SOL de una octava con pulgar (Sarah).
+- Calentamiento: Cinco dedos desde SOL y acorde que sube. Escala de DO ligada y primer intento de la de SOL.
 - Guía: Teclado con la escalera numerada y FA♯ marcado; pentagrama: escribir la escalera con ♯ antes de FA. Un bloque repasa sostenido y bemol.
 - Mensaje de Dios: «Lámpara es a mis pies tu palabra, y lumbrera a mi camino.» (Salmo 119:105 (RV1960))
 
@@ -131,7 +133,7 @@ Un concepto nuevo por semana: 61–66 canon e imitación; 67–72 teclas negras 
 ## 76 · Acordes de SOL
 - Novedad: La mano izquierda aprende tres acordes nuevos, la familia de SOL.
 - Se hará: Repaso de la cadencia DO FA SOL. Tocar de oído SOL (SOL SI RE), DO (DO MI SOL) y RE (RE FA♯ LA); leer en el PDF una pieza breve de Diabelli op. 149 donde la app toca el secondo (elegir una fácil, ojalá en SOL).
-- Se aprende: En SOL los tres acordes son SOL, DO y RE; el de RE lleva FA♯.
+- Se aprende: En SOL los tres acordes son SOL, DO y RE; el de RE lleva FA♯. Los números I-IV-V (lo que no cambia al transportar), para Sarah.
 - Se toca: Cadencia SOL – DO – RE – SOL con la izquierda en bloque; compases 3–4 de Anh. 114; la pieza de Diabelli (primo) con la app (VERIFICAR compases/tonalidad contra el PDF).
 - Calentamiento: Acorde que sube y cadencia en SOL.
 - Guía: Cifrado SOL/DO/RE sobre las frases; pentagrama: acorde de RE con ♯. Un bloque repasa la cadencia en DO.
@@ -157,7 +159,7 @@ Un concepto nuevo por semana: 61–66 canon e imitación; 67–72 teclas negras 
 - Se hará: Repaso de la casa de SOL. Escuchar la misma frase picada y ligada (de Anh. 114 o de Türk) y decir cuál suena «de seda»; tocar cinco dedos ligados, soltando la tecla solo cuando cae la siguiente.
 - Se aprende: Ligar es que el sonido pase de una nota a la siguiente sin cortarse.
 - Se toca: Cinco dedos ligados y picados en DO y en SOL; frase 1 de Estrellita ligada de dos en dos (VERIFICAR compases/tonalidad contra el PDF).
-- Calentamiento: Cinco dedos ligados.
+- Calentamiento: Cinco dedos ligados. En vez de cinco dedos: escala de DO ligada y luego picada (tecla caliente).
 - Guía: Pentagrama con notas: trazar curvas que unan de dos en dos con lápiz. Un bloque repasa el FA♯.
 
 ## 80 · La ligadura se escribe
@@ -165,7 +167,7 @@ Un concepto nuevo por semana: 61–66 canon e imitación; 67–72 teclas negras 
 - Se hará: Repaso. Buscar en una pieza fácil de Gurlitt op. 117 (por descargar) las curvas escritas por el editor y tocarlas.
 - Se aprende: La ligadura, una curva sobre notas distintas, pide tocar sin cortar (legato).
 - Se toca: Primera frase de la pieza de Gurlitt con las ligaduras de la edición; Estrellita K. 265 (VERIFICAR compases/tonalidad contra el PDF).
-- Calentamiento: Cinco dedos ligados en SOL.
+- Calentamiento: Cinco dedos ligados en SOL. Escala de DO ligada, con la curva en el aire.
 - Guía: Pentagrama: copiar el primer compás de Gurlitt con su curva. Un bloque repasa los acordes de SOL.
 - Mensaje de Dios: «Y todo lo que hagáis, hacedlo de corazón, como para el Señor y no para los hombres.» (Colosenses 3:23 (RV1960))
 
@@ -174,7 +176,7 @@ Un concepto nuevo por semana: 61–66 canon e imitación; 67–72 teclas negras 
 - Se hará: Repaso de la ligadura. Leer corcheas unidas por barra (lo que ya conocían como «taca») dentro de la pieza de Gurlitt y de una pieza breve de Diabelli op. 149; tocar corcheas ligadas de dos en dos.
 - Se aprende: Las corcheas con barra se leen «taca»; la curva las une.
 - Se toca: Pieza de Gurlitt, frase 2; Martinillo con corcheas ligadas; Diabelli (primo) con la app (VERIFICAR compases/tonalidad contra el PDF).
-- Calentamiento: Cinco dedos en taca; Hanon n.º 1 (IMSLP; verificar).
+- Calentamiento: Cinco dedos en taca; Hanon n.º 1 (IMSLP; verificar). Escala de SOL ligada, a corcheas.
 - Guía: Pentagrama: rodear las parejas de corcheas y trazar las curvas. Un bloque repasa el 3/4.
 
 ## 82 · Otro minueto de Bach en SOL
@@ -182,7 +184,7 @@ Un concepto nuevo por semana: 61–66 canon e imitación; 67–72 teclas negras 
 - Se hará: Repaso de Anh. 114. Escuchar el Minueto en SOL, BWV 841, seguir la melodía con el dedo y tocar los compases 1–4 con la derecha (la otra mitad queda para otra clase, pues junta FA♯, curvas y saltos).
 - Se aprende: Dos minuetos de Bach en la misma tonalidad se parecen: frases de cuatro compases y 3/4.
 - Se toca: BWV 841, compases 1–4, derecha, la app toca la izquierda original; en el catálogo está en el Clavier-Büchlein de W. F. Bach, no en el de Ana Magdalena: VERIFICAR dónde (VERIFICAR compases/tonalidad contra el PDF).
-- Calentamiento: Cinco dedos en 3 desde SOL.
+- Calentamiento: Cinco dedos en 3 desde SOL. Escala de SOL ligada a Tic 72.
 - Guía: Pentagrama: copiar el compás 1 de BWV 841 y compararlo con el de Anh. 114 en dos colores. Un bloque repasa el letrero del ♯.
 
 ## 83 · Sin ayudas: leer con soltura
@@ -190,7 +192,7 @@ Un concepto nuevo por semana: 61–66 canon e imitación; 67–72 teclas negras 
 - Se hará: Leer a primera vista dos compases sencillos de Türk o Diabelli op. 149 (elegidos y verificados); repaso sin pistas de ligadura, SOL y BWV 841.
 - Se aprende: Saber hacerlo sin ayuda.
 - Se toca: Dos compases a primera vista; Anh. 114 y BWV 841 compases 1–4 sin colores (VERIFICAR compases/tonalidad contra el PDF).
-- Calentamiento: Cinco dedos y acorde que sube en SOL.
+- Calentamiento: Cinco dedos y acorde que sube en SOL. Escalas de DO y de SOL sin ayuda.
 - Guía: Carita y notas identificadas, pentagrama sin letras. Un bloque repasa las curvas.
 
 ## 84 · Séptimo concierto
@@ -198,7 +200,7 @@ Un concepto nuevo por semana: 61–66 canon e imitación; 67–72 teclas negras 
 - Se hará: Concierto: saludar, tocar, agradecer; la app guarda el recuerdo.
 - Se aprende: Preparar, tocar, agradecer.
 - Se toca: Estrellita K. 265, Anh. 114, BWV 841 compases 1–4, la pieza de Gurlitt, Martinillo en canon y el motivo de la Invención (VERIFICAR compases/tonalidad contra el PDF).
-- Calentamiento: Cinco dedos.
+- Calentamiento: Cinco dedos. Escalas de DO y de SOL ligadas antes del concierto.
 - Guía: Programa con firma S.D.G. y un renglón de pentagrama con el comienzo de Anh. 114.
 
 ## 85 · Suave y fuerte
@@ -206,7 +208,7 @@ Un concepto nuevo por semana: 61–66 canon e imitación; 67–72 teclas negras 
 - Se hará: Repaso de Anh. 114 y K. 1. Escuchar el Andante de Haydn y levantar la mano en el golpe; tocar el tema suave y el golpe fuerte (peso del brazo, sin aporrear).
 - Se aprende: La música puede sonar suave o fuerte, y el cambio sorprende.
 - Se toca: Tema del Andante de Haydn en DO con la app, frases por turnos suave/fuerte (VERIFICAR compases/tonalidad contra el PDF).
-- Calentamiento: Cinco dedos suaves y fuertes.
+- Calentamiento: Cinco dedos suaves y fuertes. En vez de cinco dedos: escala de DO suave y fuerte.
 - Guía: Pentagrama: el primer compás del tema con un círculo donde está la sorpresa. Un bloque repasa el FA♯.
 
 ## 86 · p y f en la partitura
@@ -214,7 +216,7 @@ Un concepto nuevo por semana: 61–66 canon e imitación; 67–72 teclas negras 
 - Se hará: Repaso. Buscar en la partitura de Haydn (Breitkopf 1855 y el autógrafo) las marcas que él puso y tocar el tema leyéndolas.
 - Se aprende: p significa suave (piano) y f fuerte (forte); ff es muy fuerte; van debajo del pentagrama.
 - Se toca: Tema del Andante con las marcas de la edición, sin añadir otras (VERIFICAR compases/tonalidad contra el PDF).
-- Calentamiento: Cinco dedos en 3, suave y fuerte.
+- Calentamiento: Cinco dedos en 3, suave y fuerte. Escala de SOL con p y f.
 - Guía: Pentagrama: calcar el comienzo del tema y escribir p y f debajo. Un bloque repasa la ligadura.
 - Mensaje de Dios: «Entrad por sus puertas con acción de gracias, por sus atrios con alabanza; alabadle, bendecid su nombre.» (Salmo 100:4 (RV1960))
 
@@ -223,7 +225,7 @@ Un concepto nuevo por semana: 61–66 canon e imitación; 67–72 teclas negras 
 - Se hará: Repaso de p y f. Escuchar un crescendo y dibujar el abanico en el aire; tocar una frase que lo traiga escrito en la edición (de Türk, de Gurlitt o de Haydn; si ninguna pieza fácil lo trae, solo se escucha).
 - Se aprende: El crescendo (<) va de suave a fuerte poco a poco.
 - Se toca: Frase con crescendo de la edición; Haydn con p y f; Anh. 114 (VERIFICAR compases/tonalidad contra el PDF).
-- Calentamiento: Cinco dedos que crecen.
+- Calentamiento: Cinco dedos que crecen. Escala de DO subiendo con crescendo.
 - Guía: Pentagrama: calcar el abanico de la partitura impresa. Un bloque repasa sostenido y bemol.
 
 ## 88 · Elegir el programa

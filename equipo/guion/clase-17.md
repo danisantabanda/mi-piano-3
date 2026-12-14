@@ -26,6 +26,13 @@ Postura corta (`clase-1.md` §2.1): Bach saluda (b-gen-035, con el nombre), b-ge
 | 1:25 | b-c17-002: «Otra vez, un poquito más rápido.» | Imitar a Tic 72 |
 | 1:38 | b-c17-003: «Así.» (asiente) | Nada |
 
+**Siembra técnica (ajuste de fundamentos): pulgar viajero (20 s, sin sonido).** Sin explicar; no cambia el presupuesto (queda dentro del tiempo de la sección).
+| Bach (id: texto) | Espera |
+|---|---|
+| b-c17-026: «Pulgar viajero otra vez: el pulgar viaja por debajo, sin sonido.» | **Imitar** el gesto; no se mide |
+
+David: solo el gesto.
+
 ## 17.3 Repaso · 1:45–4:15 (sin ayuda primero; aporreo no cuenta)
 | ítem | Bach | Espera |
 |---|---|---|
@@ -56,6 +63,14 @@ La hoja **Guía de Sarah · lección 17** (código: `clase/guia/hojas.js`, id `s
 | 3 | b-c17-021 «Salta de faro en faro: DO, SOL, DO, SOL, y un paso.» | saltos entre faros y un paso al final; a tempo (nunca 3 iguales seguidas) | 4 veces |
 Si no pasa: se repite en «espera» con las notas brillando. Si aporrea 2 veces seguidas: 30 s de cuerpo (b-c1-052) y retoma.
 
+**Siembra técnica (ajuste de fundamentos): carta sorpresa (desde hoy, a diario; 20–30 s dentro de la práctica dirigida).** Sin explicar; no cambia el presupuesto (queda dentro del tiempo de la sección).
+| Bach (id: texto) | Espera |
+|---|---|
+| b-c17-027: «Carta sorpresa: dos compases que nunca viste. Léelos y tócalos.» | La app muestra dos compases con notas ya aprendidas (el generador usa solo lo visto); 20–30 s; no hay mala respuesta |
+| b-c17-028: «Así. Mañana llega otra carta.» | Nada |
+
+David: ritmo leído (palmas), desde su ~clase 45; antes, la carta es un dibujo para señalar.
+
 ## 17.7 Música de verdad: K. 265 y Martinillo desde los faros · 10:45–13:30 · sala con Mozart
 (a) **K. 265 (≈1:30)**: tres entradas como `clase-11.md` §11.7, a tempo; la partitura sin brillos y con los faros marcados: la frase A se lee desde el faro DO (DO DO) y el faro SOL (SOL SOL, LA LA a un paso). Mozart: m-gen-002 y m-c17-001 «Mi tema empieza en un faro y salta al otro.» Bach: b-c17-022 «Mozart te espera. Hoy lees desde los faros.» (b) **Martinillo (≈1:15)**: frases 1 y 2 leídas desde el faro DO, en dúo con la app, a tempo; Bach b-c17-023 «Y la campana, con tus dos faros.»
 
@@ -70,6 +85,7 @@ Bach b-c17-024 (nombre): «Hoy aprendiste a encontrar notas con dos faros. Tu ma
 
 ## Voces nuevas de esta lección (para generar en tanda)
 Bach: b-c17-001 a b-c17-025 (25 frases, textos arriba; b-c17-024 lleva el nombre del niño: dos versiones, Sarah y David). Mozart: m-c17-001. Tic: ninguna nueva. Cantos: ninguno. Total: 26 audios + 1 versión de nombre.
+Siembra técnica (ajuste de fundamentos, 14-dic-2026): Bach: b-c17-026 a b-c17-028 (3 frases, textos arriba; se suman a las de arriba). Tic, Mozart, cantos: ninguno nuevo.
 
 ## Verificar
 - Que el dibujo del faro lo haga el arte de la app (no lo diseña este guion) y que el DO central y el SOL se marquen igual en la hoja y en pantalla.

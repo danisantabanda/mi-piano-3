@@ -44,6 +44,14 @@ Postura corta (`clase-1.md` §2.1): Bach saluda (b-gen-035, con el nombre), b-ge
 | 6:30 | Bach b-c38-011 «Las dos juntas, con Tic: la frase entera.» | Tic cuenta; brillo guía el primero | **Frase 1** completa, a tempo (Tic 60), derecha; 2 de 3 limpias |
 | 7:05 | Bach b-c38-012 «Los pasos seguidos suenan como una escalera.» | — | Nada (+0:20 margen) |
 
+**Siembra técnica (ajuste de fundamentos): se nombran la escala de DO y la octava.** Sin explicar; no cambia el presupuesto (queda dentro del tiempo de la sección).
+| Bach (id: texto) | Espera |
+|---|---|
+| b-c38-023: «Estas ocho notas, de DO a DO, se llaman escala de DO.» | Se ven las ocho teclas iluminadas, sin tocar |
+| b-c38-024: «Del primer DO al último hay una octava.» | Tocar la escala subiendo con la derecha (derecha 1-2-3-1-2-3-4-5 (por confirmar con Daniel)); el pulgar pasa; la app mide pulso, no nota |
+
+David: la escala en dos mitades (5 + 3 notas), de oído, sin pulgar; se le nombra «escalera de DO».
+
 ## 38.5 Hora del lápiz · aparte (2:45) · rincón del escritorio
 La hoja **Guía de Sarah · lección 38** (código: `clase/guia/hojas.js`, id `sarah-l38`; la de David es `david-l38`): (1) *Las ocho notas*: escribir en el pentagrama las notas de la frase 1 (copiar); (2) bloque central de repaso: *El comienzo*: rodear en la frase las cuatro notas que ya sabías; (3) *Sube y baja*: numerar las notas y pintar de un color las que suben y de otro las que bajan. David (`david-l38`): colorear las notas que suben y las que bajan y rodear las cuatro primeras; solo lápiz y colores. Voces: Bach b-c38-013 «Toma tu lápiz; hoy hay tres cosas en tu hoja.» · b-c38-014 «Primero, escribe las ocho notas de la frase en el pentagrama.» · b-c38-015 «Ahora, repasa: rodea el comienzo que ya sabías.» · b-c38-016 «Y numera las notas de 1 a 8 y pinta de dos colores las que suben y las que bajan.» Espera: cualquier tecla = terminé; a los 20 s, b-c1-024; a los 3 min, b-gen-029.
 
@@ -67,6 +75,7 @@ Bach b-c38-021 (nombre): «Hoy tocaste la primera frase completa del Himno. Tu m
 
 ## Voces nuevas de esta lección (para generar en tanda)
 Bach: b-c38-001 a b-c38-022 (22 frases, textos arriba; b-c38-021 lleva el nombre del niño: dos versiones, Sarah y David). Mozart: m-c38-001. Tic: ninguna nueva. Cantos: ninguno nuevo. Total: 23 audios + 1 versión de nombre.
+Siembra técnica (ajuste de fundamentos, 14-dic-2026): Bach: b-c38-023 a b-c38-024 (2 frases, textos arriba; se suman a las de arriba). Tic, Mozart, cantos: ninguno nuevo.
 
 ## Verificar
 - Notas del Himno de la alegría (Beethoven, Sinfonía 9 op. 125, IV; escaleta: frase 1 MI MI FA SOL SOL FA MI RE, frase 2 DO DO RE MI MI RE RE): **no hay PDF de op. 125 en `partituras/`** ni transcripción; **VERIFICAR contra el PDF** las notas, el ritmo (incluida la figura con puntillo al final de la frase 2), cuántos compases son (fragmento recortado: se dice en pantalla) y la tonalidad original (RE; en DO es transportado, fidelidad 2).

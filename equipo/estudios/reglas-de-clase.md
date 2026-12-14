@@ -19,3 +19,5 @@ Guardián de la pedagogía. Salen de sus comentarios sobre la escaleta de las cl
 14. **No soltar lo recién introducido:** si ayer se introdujo algo (p. ej. 3/4), hoy se repasa antes de seguir.
 15. **Concierto en privado para Dios:** el último concierto de cada tanda incluye tocar a solas, puerta cerrada (Mateo 6:6), como un regalo a Dios.
 16. **Acompañamientos de piezas con banda** (p. ej. Cristo me ama acompañada, clase 36) se producen con el MCP de ECOSET y sincronizados con las notas de la app (intérprete). Un video incrustado de YouTube vale cuando haga falta (Kyrie, coral).
+
+17. **Fundamentos técnicos:** ver `fundamentos-tecnicos.md`; ninguna clase nueva los saca de lo sembrado.

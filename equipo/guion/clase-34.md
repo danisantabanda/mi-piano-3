@@ -60,6 +60,13 @@ Si no pasa: se repite en «espera» con ayuda de brillo. Si aporrea 2 veces segu
 ## 34.7 Música de verdad: el coral, la canción y Mozart · 10:45–13:30
 (a) **El coral desde la transcripción** (≈0:45): las dos líneas del arranque suenan juntas (voz de arriba iluminada) y el niño la canta con «la» (no se mide). Bach b-c34-021 «Cántala conmigo, con «la», la voz de arriba.» (b) **«Cristo me ama» por turnos** (≈1:15, Tic 72). Bach b-c34-022 «Y ahora la canción, derecha y izquierda por turnos.» (c) **Estrellita (K. 265)** (≈0:45, dúo): Mozart m-c34-001 «Mi Estrellita también tiene dos voces: una canta y otra sostiene.» (m-gen-002 al entrar.)
 
+**Siembra técnica (ajuste de fundamentos): el final de cada frase se sostiene (calderón: se nombra en la guía).** Sin explicar; no cambia el presupuesto (queda dentro del tiempo de la sección).
+| Bach (id: texto) | Espera |
+|---|---|
+| b-c34-025: «Fíjate: al final de cada frase, la música se detiene un rato y respira. Ese signo se llama calderón.» | La app sostiene la última nota de cada frase del coral; escuchar; no se mide |
+
+David: escucha y levanta la mano al final de cada frase (gesto).
+
 ## 34.8 Cierre · 13:30–14:00
 Bach b-c34-023 (nombre): «Hoy aprendiste que una música puede tener cuatro voces, y que la de arriba es la que se canta. Tu mano de hoy…». b-c34-024: «Mañana, el cuaderno se cierra: sin ayudas.» Cinta: sello 7. El niño marca en su guía.
 
@@ -69,6 +76,7 @@ Bach b-c34-023 (nombre): «Hoy aprendiste que una música puede tener cuatro voc
 
 ## Voces nuevas de esta lección (para generar en tanda)
 Bach: b-c34-001 a b-c34-024 (24 frases, textos arriba; b-c34-023 lleva el nombre del niño: dos versiones, Sarah y David). Mozart: m-c34-001. Tic: ninguna nueva. Cantos: ninguno nuevo (el coral suena desde el video y la transcripción). Total: 25 audios + 1 versión de nombre.
+Siembra técnica (ajuste de fundamentos, 14-dic-2026): Bach: b-c34-025 (1 frase, textos arriba; se suman a las de arriba). Tic, Mozart, cantos: ninguno nuevo.
 
 ## Verificar
 - Coral «O Haupt voll Blut und Wunden» (BWV 244, Pasión según san Mateo, edición Bach-Gesellschaft): **no hay PDF en `partituras/`**; **VERIFICAR contra el PDF** cuál de los corales de BWV 244 con esa melodía se usa, su tonalidad, las notas del arranque de la melodía (cuántas y cuáles) y las del bajo. El guion no escribe ninguna nota del coral.

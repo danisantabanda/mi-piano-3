@@ -27,6 +27,13 @@ Postura corta (`clase-1.md` §2.1): Bach saluda (b-gen-035, con el nombre), b-ge
 | 1:25 | b-c27-002: «Otra vez, un poquito más rápido.» | Imitar a Tic 72 |
 | 1:38 | b-c27-003: «Así.» (asiente) | Nada |
 
+**Siembra técnica (ajuste de fundamentos): escala de DO hasta LA.** Sin explicar; no cambia el presupuesto (queda dentro del tiempo de la sección).
+| Bach (id: texto) | Espera |
+|---|---|
+| b-c27-024: «Otra vez conmigo: DO RE MI, ¡pasa!, FA SOL LA.» | **Imitar** con la derecha 1-2-3-1-2-3 (derecha 1-2-3-1-2-3-4-5 (por confirmar con Daniel)) |
+
+David: gesto del pulgar; la escala en dos mitades, de oído.
+
 ## 27.3 Repaso · 1:45–4:15 (sin ayuda primero; aporreo no cuenta)
 | ítem | Bach | Espera |
 |---|---|---|
@@ -68,6 +75,7 @@ Bach b-c27-022 (nombre): «Hoy conociste un tercer color. Tu mano de hoy…». b
 
 ## Voces nuevas de esta lección (para generar en tanda)
 Bach: b-c27-001 a b-c27-023 (23 frases, textos arriba; b-c27-022 lleva el nombre del niño: dos versiones, Sarah y David). Mozart: ninguna. Tic: ninguna nueva. Cantos: ninguno. Total: 23 audios + 1 versión de nombre.
+Siembra técnica (ajuste de fundamentos, 14-dic-2026): Bach: b-c27-024 (1 frase, textos arriba; se suman a las de arriba). Tic, Mozart, cantos: ninguno nuevo.
 
 ## Verificar
 - **Posición y digitación del acorde de FA** y del movimiento DO — FA — SOL (mover la mano sin mirar demasiado) con Daniel el viernes.

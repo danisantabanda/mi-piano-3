@@ -26,6 +26,13 @@ Postura corta (`clase-1.md` §2.1): Bach saluda (b-gen-035, con el nombre), b-ge
 | 1:25 | b-c13-002: «Otra vez, un poquito más rápido.» | Imitar a Tic 72 |
 | 1:38 | b-c13-003: «Así.» (asiente) | Nada |
 
+**Siembra técnica (ajuste de fundamentos): tecla caliente (picado).** Sin explicar; no cambia el presupuesto (queda dentro del tiempo de la sección).
+| Bach (id: texto) | Espera |
+|---|---|
+| b-c13-026: «La tecla está caliente: tócala y suéltala rápido. Hazlo conmigo.» | **Imitar** DO RE MI con el dedo 2, picado; no se mide nota |
+
+David: «tecla caliente» como juego, con un dedo.
+
 ## 13.3 Repaso · 1:45–4:15 (sin ayuda primero; aporreo no cuenta)
 | ítem | Bach | Espera |
 |---|---|---|
@@ -69,6 +76,7 @@ Bach b-c13-024 (nombre): «Hoy aprendiste que un tic se parte en dos. Tu mano de
 
 ## Voces nuevas de esta lección (para generar en tanda)
 Bach: b-c13-001 a b-c13-025 (25 frases, textos arriba; b-c13-024 lleva el nombre del niño: dos versiones, Sarah y David). Mozart: m-c13-001. Tic: t-c13-001 (sonido: «tan» y «taca-taca» en madera). Cantos: c-06 (Martinillo completo, tradicional, melodía literal, negra = 72, una octava abajo; **Verificar** letra y tempo con Daniel, hasta entonces «la» y la palabra «Martinillo»). Total: 28 audios + 1 versión de nombre.
+Siembra técnica (ajuste de fundamentos, 14-dic-2026): Bach: b-c13-026 (1 frase, textos arriba; se suman a las de arriba). Tic, Mozart, cantos: ninguno nuevo.
 
 ## Verificar
 - Letra de Martinillo (versión colombiana) y transcripción de la melodía, con Daniel el viernes.

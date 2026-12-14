@@ -1,4 +1,6 @@
 # Escaleta de las clases 31–60 (v2)
+Ajuste técnico (fundamentos-tecnicos.md, 14-dic-2026): escalas, pulgar, primera vista, toque y compases se siembran en el calentamiento y se nombran en 38, 49–50, 69 y 74. Digitación derecha 1-2-3-1-2-3-4-5 e izquierda 5-4-3-2-1-3-2-1 por confirmar con Daniel.
+
 
 Aprobada en lo general por Daniel el 8-dic; v2 con ayuda del Cerebro. Sin fechas. Conciertos 36, 48, 60. Mensaje de Dios al menos 1 de cada 7. Repertorio y compases por verificar contra el PDF antes del guion.
 
@@ -8,7 +10,7 @@ Aprobada en lo general por Daniel el 8-dic; v2 con ayuda del Cerebro. Sin fechas
 - Se hará: Tocar el acorde DO con la izquierda mientras la derecha lleva la melodía de oído.
 - Se aprende: El acompañamiento se hace con acordes, uno por frase.
 - Se toca: Acorde DO y SOL por frase; la melodía de Cristo me ama con la derecha.
-- Calentamiento: Acorde que sube y cinco dedos.
+- Calentamiento: Acorde que sube y cinco dedos. «Acorde de mano en mano» a tempo.
 - Guía: Cifrado DO/SOL sobre la letra y notas de la melodía en el pentagrama.
 
 ## 32 · Cantar y acompañar
@@ -16,7 +18,7 @@ Aprobada en lo general por Daniel el 8-dic; v2 con ayuda del Cerebro. Sin fechas
 - Se hará: Cantar la primera frase mientras tocan los acordes.
 - Se aprende: Cantar y tocar a la vez: mirar a las dos cosas.
 - Se toca: Los tres acordes DO, FA y SOL en una canción corta.
-- Calentamiento: Cinco dedos con ritmo.
+- Calentamiento: Cinco dedos con ritmo. Escala de DO de una octava con la derecha, subiendo.
 - Guía: Escribir el acorde bajo cada frase y dibujar una nota por frase.
 
 ## 33 · Servir con música
@@ -30,18 +32,18 @@ Aprobada en lo general por Daniel el 8-dic; v2 con ayuda del Cerebro. Sin fechas
 
 ## 34 · El coral a cuatro voces
 - Novedad: Un coral de Bach tiene cuatro voces a la vez; la más aguda lleva la melodía.
-- Se hará: Guiados por Bach, escuchar 1–2 minutos del coral «O Haupt voll Blut und Wunden» (BWV 244, video incrustado) y seguir la voz más aguda con el dedo. Después tocar la cadencia.
+- Se hará: Guiados por Bach, escuchar 1–2 minutos del coral «O Haupt voll Blut und Wunden» (BWV 244, video incrustado) y seguir la voz más aguda con el dedo. Después tocar la cadencia. El final de cada frase del coral se sostiene (calderón, sin nombre aún).
 - Se aprende: Una música puede tener varias voces a la vez; la de arriba es la que se canta.
 - Se toca: Cadencia DO FA SOL DO con las dos manos y el arranque de la melodía del coral con la derecha (notas por verificar contra el PDF de la edición BG).
 - Calentamiento: Acorde que sube y cadencia.
-- Guía: Dibujar la melodía de arriba con un color y el bajo con otro, en un pentagrama con las notas del arranque.
+- Guía: Dibujar la melodía de arriba con un color y el bajo con otro, en un pentagrama con las notas del arranque. Se suma: nombrar el calderón (fermata) sobre las notas finales.
 
 ## 35 · Sin ayudas: el coral
 - Novedad: El cuaderno se cierra: solo manos y oído.
 - Se hará: Repaso sin pistas de acordes y de Cristo me ama.
 - Se aprende: Saber hacerlo sin ayuda.
 - Se toca: Cadencia y canción acompañada, a tempo.
-- Calentamiento: Acorde que sube y cinco dedos.
+- Calentamiento: Acorde que sube y cinco dedos. Escala de DO de una octava con la derecha, subiendo y bajando, ligada.
 - Guía: Carita y notas identificadas.
 
 ## 36 · Tercer concierto
@@ -62,11 +64,11 @@ Aprobada en lo general por Daniel el 8-dic; v2 con ayuda del Cerebro. Sin fechas
 
 ## 38 · Frase 1 del Himno
 - Novedad: El tema empieza en MI y va hacia SOL.
-- Se hará: Tocar la frase 1 del Himno con la derecha.
-- Se aprende: Los pasos seguidos suenan como una escalera.
-- Se toca: MI MI FA SOL SOL FA MI RE con la app.
+- Se hará: Tocar la frase 1 del Himno con la derecha. Tocar la escala de DO subiendo con la derecha, imitando; el pulgar pasa. David: en dos mitades (5 + 3 notas), de oído, sin pulgar.
+- Se aprende: Los pasos seguidos suenan como una escalera. Las 8 notas de DO a DO son la escala de DO; de un DO al otro hay una octava.
+- Se toca: MI MI FA SOL SOL FA MI RE con la app. La escala de DO de una octava con la derecha (digitación derecha 1-2-3-1-2-3-4-5, por confirmar con Daniel).
 - Calentamiento: Cinco dedos y acorde que sube.
-- Guía: Escribir las notas de la frase sobre el pentagrama.
+- Guía: Escribir las notas de la frase sobre el pentagrama. Se suma: numerar los dedos bajo las ocho notas.
 
 ## 39 · Frase 2 del Himno
 - Novedad: Ahora la melodía baja a casa: DO.
@@ -98,7 +100,7 @@ Aprobada en lo general por Daniel el 8-dic; v2 con ayuda del Cerebro. Sin fechas
 - Se hará: Leer DO RE MI en clave de fa y tocarlos; escuchar una pieza corta para la izquierda de Türk (a elegir y verificar).
 - Se aprende: Cada mano tiene su clave.
 - Se toca: DO RE MI FA SOL de la izquierda, leyendo, y un pedacito de Türk de manos separadas.
-- Calentamiento: Cinco dedos mano izquierda.
+- Calentamiento: Cinco dedos mano izquierda. Escala de DO con la izquierda hasta SOL, y el gesto del 3 que pasa por encima (izquierda 5-4-3-2-1-3-2-1, por confirmar con Daniel).
 - Guía: Dibujar en clave de fa las notas que acaban de tocar (desde el nombre).
 
 ## 43 · La redonda
@@ -107,14 +109,14 @@ Aprobada en lo general por Daniel el 8-dic; v2 con ayuda del Cerebro. Sin fechas
 - Se aprende: La redonda dura 4 pulsos y tiene la cabeza hueca, sin plica.
 - Se toca: Una nota redonda en el bajo mientras la derecha toca el Himno.
 - Calentamiento: Cinco dedos con ritmos.
-- Guía: Dibujar la redonda y unirla con «taaaan».
+- Guía: Dibujar la redonda y unirla con «taaaan». Se suma: el silencio de redonda.
 
 ## 44 · Las manos juntas
 - Novedad: Por primera vez las dos manos tocan juntas.
 - Se hará: Tocar el Himno con la derecha y una redonda con la izquierda.
 - Se aprende: Dos manos, una melodía y una base.
 - Se toca: Himno con redonda DO en la izquierda; la app marca cuando suena la quinta DO–SOL como acorde de bloque (no es aporreo).
-- Calentamiento: Cinco dedos ambas manos.
+- Calentamiento: Cinco dedos ambas manos. Escala de DO con la izquierda hasta SI (el 3 cruza por encima).
 - Guía: Colorear lo de cada mano.
 
 ## 45 · DO central, el puente
@@ -127,11 +129,11 @@ Aprobada en lo general por Daniel el 8-dic; v2 con ayuda del Cerebro. Sin fechas
 
 ## 46 · Cantar el Himno
 - Novedad: La alegría se canta con todo el cuerpo.
-- Se hará: Cantar el tema con la letra de alegría y tocarlo.
+- Se hará: Cantar el tema con la letra de alegría y tocarlo. Se tocan suave y fuerte con la letra: aparecen las letras p y f.
 - Se aprende: Cantar lo que tocan ayuda a tocarlo mejor.
 - Se toca: Himno entero, cantando y tocando.
 - Calentamiento: Cinco dedos y acorde que sube.
-- Guía: Escribir una palabra que los alegre y dibujar el tema.
+- Guía: Escribir una palabra que los alegre y dibujar el tema. Se suma: las letras p y f («cantar con todo el cuerpo»).
 - Mensaje de Dios: «Cantad alegres a Jehová, toda la tierra; levantad la voz, y aplaudid, y cantad salmos.» (Salmo 98:4 (RV1960))
 
 ## 47 · Sin ayudas: las dos claves
@@ -139,7 +141,7 @@ Aprobada en lo general por Daniel el 8-dic; v2 con ayuda del Cerebro. Sin fechas
 - Se hará: Repaso de Himno y clave de fa sin pistas.
 - Se aprende: Saber hacerlo sin ayuda.
 - Se toca: Himno completo a tempo con las dos manos.
-- Calentamiento: Cinco dedos.
+- Calentamiento: Cinco dedos. Escala de DO de una octava con la izquierda (5-4-3-2-1-3-2-1, por confirmar con Daniel).
 - Guía: Carita y notas identificadas en las dos claves.
 
 ## 48 · Cuarto concierto
@@ -153,7 +155,7 @@ Aprobada en lo general por Daniel el 8-dic; v2 con ayuda del Cerebro. Sin fechas
 ## 49 · El balanceo de tres
 - Novedad: Una danza de tres tiempos se siente como una barquita que se mece.
 - Se hará: Escuchar un minueto (Mozart, K. 1) y balancearse contando 1-2-3.
-- Se aprende: El compás de 3 tiene tres pulsos: fuerte-suave-suave.
+- Se aprende: El compás de 3 tiene tres pulsos: fuerte-suave-suave. Tic cuenta de 2, de 3 y de 4: se nombran 2/4, 3/4 y 4/4 juntos (Estrellita cuenta de dos; el Himno, de cuatro; VERIFICAR contra el PDF).
 - Se toca: Cualquier nota con 1-2-3 en el piano, con Tic en 3.
 - Calentamiento: Cinco dedos a ritmo de tres.
 - Guía: Dibujar las barras de compás de tres en tres.
@@ -164,7 +166,7 @@ Aprobada en lo general por Daniel el 8-dic; v2 con ayuda del Cerebro. Sin fechas
 - Se aprende: Un compás de 3 repite el 1-2-3.
 - Se toca: DO RE MI en compás de 3.
 - Calentamiento: Cinco dedos en 3.
-- Guía: Barras de compás y números 1-2-3.
+- Guía: Barras de compás y números 1-2-3. Se suma: las cifras del compás (2/4, 3/4, 4/4).
 
 ## 51 · Tres pulsos de una vez
 - Novedad: Una nota larga que dura todo el compás.
@@ -221,7 +223,7 @@ Aprobada en lo general por Daniel el 8-dic; v2 con ayuda del Cerebro. Sin fechas
 - Se aprende: Un baile antiguo tiene frases y repeticiones.
 - Se toca: Primer pedazo del Minueto K. 1 (derecha).
 - Calentamiento: Cinco dedos en 3.
-- Guía: Notas del minueto en el pentagrama.
+- Guía: Notas del minueto en el pentagrama. Se suma: el signo de repetición.
 
 ## 58 · Todo junto
 - Novedad: El cuaderno se llena otra vez.

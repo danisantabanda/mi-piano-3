@@ -26,6 +26,13 @@ Postura corta (`clase-1.md` §2.1): Bach saluda (b-gen-035, con el nombre), b-ge
 | 1:25 | b-c20-002: «Otra vez, un poquito más rápido.» | Imitar a Tic 72 |
 | 1:38 | b-c20-003: «Así.» (asiente) | Nada |
 
+**Siembra técnica (ajuste de fundamentos): tecla caliente y pulgar viajero.** Sin explicar; no cambia el presupuesto (queda dentro del tiempo de la sección).
+| Bach (id: texto) | Espera |
+|---|---|
+| b-c20-025: «Tecla caliente, rápida. Y ahora el pulgar viajero, sin sonido.» | **Imitar** ambos; no se mide |
+
+David: solo gestos.
+
 ## 20.3 Repaso · 1:45–4:15 (sin ayuda primero; aporreo no cuenta)
 | ítem | Bach | Espera |
 |---|---|---|
@@ -69,6 +76,7 @@ Bach b-c20-023 (nombre): «Hoy aprendiste a esperar tu turno. Tu mano de hoy…�
 
 ## Voces nuevas de esta lección (para generar en tanda)
 Bach: b-c20-001 a b-c20-024 (24 frases, textos arriba; b-c20-023 lleva el nombre del niño: dos versiones, Sarah y David). Mozart: m-c20-001. Tic: ninguna nueva. Cantos: ninguno. Total: 25 audios + 1 versión de nombre.
+Siembra técnica (ajuste de fundamentos, 14-dic-2026): Bach: b-c20-025 (1 frase, textos arriba; se suman a las de arriba). Tic, Mozart, cantos: ninguno nuevo.
 
 ## Verificar
 - Que la app distinga el turno de cada mano por registro (derecha por encima del DO central; izquierda por debajo) y que una nota de la mano equivocada no cuente como error grave el primer día.

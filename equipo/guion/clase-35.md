@@ -27,6 +27,13 @@ Postura corta (`clase-1.md` §2.1): Bach saluda (b-gen-035, con el nombre), b-ge
 | 1:25 | b-c35-002: «Otra vez, un poquito más rápido.» | Imitar a Tic 72 |
 | 1:38 | b-c35-003: «Así.» (asiente) | Nada |
 
+**Siembra técnica (ajuste de fundamentos): escala de DO subiendo y bajando, ligada.** Sin explicar; no cambia el presupuesto (queda dentro del tiempo de la sección).
+| Bach (id: texto) | Espera |
+|---|---|
+| b-c35-024: «Sube y baja la escalera de DO, ligada, conmigo.» | **Imitar** con la derecha a Tic 60 (derecha 1-2-3-1-2-3-4-5 (por confirmar con Daniel)) |
+
+David: dos mitades, de oído.
+
 ## 35.3 Repaso · 1:45–4:15 (sin ayuda primero; aporreo no cuenta)
 | ítem | Bach | Espera |
 |---|---|---|
@@ -68,6 +75,7 @@ Bach b-c35-022 (nombre): «Hoy mostraste lo que sabes sin ayuda. Tu mano de hoy�
 
 ## Voces nuevas de esta lección (para generar en tanda)
 Bach: b-c35-001 a b-c35-023 (23 frases, textos arriba; b-c35-022 lleva el nombre del niño: dos versiones, Sarah y David). Reutiliza b-c30-009 a b-c30-011. Mozart: m-c35-001. Tic: ninguna nueva. Cantos: ninguno nuevo. Total: 24 audios + 1 versión de nombre.
+Siembra técnica (ajuste de fundamentos, 14-dic-2026): Bach: b-c35-024 (1 frase, textos arriba; se suman a las de arriba). Tic, Mozart, cantos: ninguno nuevo.
 
 ## Verificar
 - Coral «O Haupt voll Blut und Wunden» (BWV 244, Pasión según san Mateo, edición Bach-Gesellschaft): **no hay PDF en `partituras/`**; **VERIFICAR contra el PDF** cuál de los corales de BWV 244 con esa melodía se usa, su tonalidad, las notas del arranque de la melodía (cuántas y cuáles) y las del bajo. El guion no escribe ninguna nota del coral.
