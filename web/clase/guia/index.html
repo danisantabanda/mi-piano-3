@@ -985,7 +985,7 @@ const Hojas = (() => {
   const GUIAS = {
     'sarah-l1': { nino: 'Sarah', leccion: 'Lección 1', tab: 'S1', cara: 'sarah', bloques: ['manos', 'teclado', 'negra'] },
     'david-preludio': { nino: 'David', leccion: 'Preludio', tab: 'Pre', cara: 'david', bloques: ['estrellas', 'doRe', 'palmas'] },
-    'sarah-l2': { nino: 'Sarah', leccion: 'Lección 2', tab: 'S2', cara: 'sarah', bloques: ['figuras', 'rDoReMi', 'blanca'] },
+    'sarah-l2': { nino: 'Sarah', leccion: 'Lección 2', tab: 'S2', cara: 'sarah', bloques: ['figuras', 'cincoDedos', 'blanca'] },
     'sarah-l3': { nino: 'Sarah', leccion: 'Lección 3', tab: 'S3', cara: 'sarah', bloques: ['l3a', 'rTanTaan', 'l3c'] },
     'sarah-l4': { nino: 'Sarah', leccion: 'Lección 4', tab: 'S4', cara: 'sarah', bloques: ['l4a', 'rCalcaMiMi', 'l4c'] },
     'sarah-l5': { nino: 'Sarah', leccion: 'Lección 5', tab: 'S5', cara: 'sarah', bloques: ['l5a', 'rPunosS', 'l5c'] },
@@ -1049,7 +1049,7 @@ const Hojas = (() => {
     GUIAS, ORDEN, NOM, MARCOS,
     titulo: id => 'Guía de ' + GUIAS[id].nino + ' · ' + GUIAS[id].leccion,
     // la hoja de la guía de este niño y esta lección: 'sarah-l1' | 'david-preludio' | 'david-l1'
-    idDe: (nino, tipo) => nino + '-' + (tipo === 'preludio' ? 'preludio' : 'l1'),
+    idDe: (nino, tipo) => nino + '-' + (tipo === 'preludio' ? 'preludio' : tipo === 'l1' ? 'l1' : 'l' + tipo.slice(1)),
     svg(id, op) { return '<svg viewBox="' + ((op && op.vb) || '0 0 210 297') + '" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:100%">' + hoja(id, op) + '</svg>'; },
   };
 })();
