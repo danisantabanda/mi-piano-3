@@ -22,7 +22,7 @@ const lin = JSON.parse(rd(ROOT, 'voces/clase-1/bach-lineas.json')).concat(JSON.p
 lin.forEach(l => { txt[l.id] = l.texto; });
 /* frases solo de texto (sin audio aún): se muestran como subtítulo */
 Object.assign(txt, { 'b-fin-001': 'Ya terminaste todas las lecciones que Bach tiene escritas. Pronto llegará la siguiente.', 'b-fin-002': 'Hoy repasamos lo que ya sabes.', 'b-eco-001': 'Ahora, un poquito más arriba.', 'b-fin-003': 'Si no suena Bach, papá puede subir el volumen de la tablet.' });
-const FUENTES = fs.readdirSync(SRC).filter(f => f.endsWith('.js')).map(f => rd(SRC, f)).join('\n') + rd(__dirname, 'guia/hojas.js'); /* voces sin referencia en el código no entran al build (solo las dinámicas con sufijo -d/-s) */ const usada = id => FUENTES.includes(id) || (/-[ds]$/.test(id) && FUENTES.includes(id.replace(/[ds]$/, '').replace(/['"]/g,'')));
+const FUENTES = fs.readdirSync(SRC).filter(f => f.endsWith('.js')).map(f => rd(SRC, f)).join('\n') + rd(__dirname, 'guia/hojas.js') + (fs.existsSync(path.join(__dirname, 'datos')) ? fs.readdirSync(path.join(__dirname, 'datos')).filter(f => f.endsWith('.json')).map(f => rd(__dirname, 'datos', f)).join('\n') : ''); /* voces sin referencia en el código no entran al build (solo las dinámicas con sufijo -d/-s) */ const usada = id => FUENTES.includes(id) || (/-[ds]$/.test(id) && FUENTES.includes(id.replace(/[ds]$/, '').replace(/['"]/g,'')));
 let nv = 0; ['bach', 'mozart', 'tic'].forEach(carp => fs.readdirSync(path.join(ROOT, 'voces/clase-1', carp)).filter(f => f.endsWith('.ogg') && usada(f.replace(/\.ogg$/, ''))).forEach(f => { fs.copyFileSync(path.join(ROOT, 'voces/clase-1', carp, f), path.join(WEB, 'voces', f)); nv++; })); // Bach (Oslo), Mozart (Charlee) y Tic (Winki): todos planos en voces/
 
 // ---- arte (solo lo que se usa) ----
@@ -57,7 +57,8 @@ ARTE_GUIA.forEach(f => fs.copyFileSync(path.join(__dirname, 'arte', f), path.joi
 const hojasJs = rd(__dirname, 'guia', 'hojas.js');
 
 // ---- el código ----
-const app = 'window.VOZ = ' + JSON.stringify({ txt, dur }) + ';\nwindow.SFX_LISTA = ' + JSON.stringify(sfx) + ';\nwindow.PERSONAJES = ' + JSON.stringify(PERS) + ';\n' + '/* ---- guia/hojas.js ---- */\n' + hojasJs + '\n' + ['nucleo', 'vistas', 'personaje', 'partitura', 'motor', 'lecciones', 'flujo', 'panel', 'gancho'].map(f => '/* ---- ' + f + '.js ---- */\n' + rd(SRC, f + '.js')).join('\n');
+const DATOS = {}; (fs.existsSync(path.join(__dirname, 'datos')) ? fs.readdirSync(path.join(__dirname, 'datos')).filter(f => /^u\d+-l\d+\.json$/.test(f)) : []).forEach(f => { const D = JSON.parse(rd(path.join(__dirname, 'datos'), f)); DATOS[D.id] = D; Object.assign(txt, D.textos || {}); });
+const app = 'window.DATOS_CLASES = ' + JSON.stringify(DATOS) + ';\nwindow.VOZ = ' + JSON.stringify({ txt, dur }) + ';\nwindow.SFX_LISTA = ' + JSON.stringify(sfx) + ';\nwindow.PERSONAJES = ' + JSON.stringify(PERS) + ';\n' + '/* ---- guia/hojas.js ---- */\n' + hojasJs + '\n' + ['nucleo', 'vistas', 'personaje', 'partitura', 'motor', 'lecciones', 'fabrica', 'flujo', 'panel', 'gancho'].map(f => '/* ---- ' + f + '.js ---- */\n' + rd(SRC, f + '.js')).join('\n');
 let html = rd(SRC, 'index.html').replace('/*@css*/', () => rd(SRC, 'estilos.css') + '\n' + rd(SRC, 'panel.css')).replace('/*@entrada*/', () => rd(ROOT, 'src/entrada.js')).replace('/*@kit*/', () => rd(ROOT, 'src/kit-sonido.js')).replace('/*@app*/', () => app.replace(/<\/script/gi, '<\\/script'));
 fs.writeFileSync(path.join(WEB, 'index.html'), html);
 fs.mkdirSync(path.join(WEB, 'guia'), { recursive: true });

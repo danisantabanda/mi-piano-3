@@ -31,9 +31,9 @@ function simPoll() {
     if (Sim.serieR === a.serial) return; Sim.serieR = a.serial; const g = 1.0; esp.forEach((n, j) => T.en(1.2 + j * g * (1 + (rnd1() - .5) * .08), () => { if (C.arr.serial === Sim.serieR) simTocar(n, fz); }, true)); return;
   }
   if (idx >= esp.length) return;
-  if (Sim.ok === 0 && dt >= Sim.d) { const malo = tipo === 'bueno' && a.modo !== 'diag-do' && a.modo !== 'guia' && a.modo !== 'casilla' && !a.diag && rnd1() < .08; Sim.ok = malo ? 1 : 2; Sim.t = T.vt; simTocar(malo ? esp[idx] + 3 : esp[idx], fz); }
-  else if (Sim.ok === 1 && T.vt - Sim.t >= 2) { Sim.ok = 2; Sim.t = T.vt; simTocar(esp[idx], fz); }
-  else if (Sim.ok === 2 && T.vt - Sim.t >= 5 && a.modo !== 'guia' && a.modo !== 'casilla') { Sim.t = T.vt; simTocar(esp[idx], fz); }
+  if (Sim.ok === 0 && dt >= Sim.d) { const malo = tipo === 'bueno' && a.modo !== 'diag-do' && a.modo !== 'guia' && a.modo !== 'casilla' && !a.diag && rnd1() < .08; Sim.ok = malo ? 1 : 2; Sim.t = T.vt; simTocar(malo ? esp[idx] + 3 : esp[idx], fz, a.sostSeg ? a.sostSeg + .5 : undefined); }
+  else if (Sim.ok === 1 && T.vt - Sim.t >= 2) { Sim.ok = 2; Sim.t = T.vt; simTocar(esp[idx], fz, a.sostSeg ? a.sostSeg + .5 : undefined); }
+  else if (Sim.ok === 2 && T.vt - Sim.t >= 5 && a.modo !== 'guia' && a.modo !== 'casilla') { Sim.t = T.vt; simTocar(esp[idx], fz, a.sostSeg ? a.sostSeg + .5 : undefined); }
 }
 // las pausas congelan el reloj: el niño simulado responde con un reloj real
 let simPausaT = 0;
@@ -43,6 +43,7 @@ window.__clase = {
   listo: false,
   estado(completo) { const a = C.arr; return { pantalla: C.pantalla, nino: C.clase ? C.clase.nino : C.quien || null, leccion: C.clase ? C.clase.tipo : null, momento: C.clase ? C.clase.momento : null, momentoIdx: C.clase ? C.clase.idx : null, paso: a.paso || null, modo: a.modo || null, esperando: (a.esperando || []).slice(), pausa: C.pausa ? C.pausa.motivo : null, vt: +T.vt.toFixed(1), vel: T.vel, dia: Dia.hoy(), cnt: Object.assign({}, C.cnt), ultimaClase: C.ultimaClase || null, reposo: !!C.reposo, vela: !!(C.clase && C.clase.velaApagada), log: completo ? C.log.slice() : C.log.slice(-60) }; },
   fecha(f) { Dia.fijo = f; G.d.diaFijo = f; G.guardar(); },
+  hechas(n, ids) { if (!navigator.webdriver && !Q.get('sim')) return; const k = G.d.ninos[n]; k.hechas = ids.map(id => ({ id, fecha: '2027-01-25' })); k.ultima = '2027-01-25'; Object.keys(k.conoce).forEach(x => { k.conoce[x] = true; }); G.guardar(); },
   vel(x) { T.vel = Math.max(1, +x || 1); },
   reset() { try { localStorage.removeItem(G.k); sessionStorage.clear(); } catch (e) { } location.reload(); },
   nino(tipo, quien) { if (!navigator.webdriver && !Q.get('sim')) return; /* el niño simulado SOLO existe en pruebas automáticas (navegador de prueba o ?sim=1), nunca en la app real */ Sim.tipo = tipo || 'bueno'; Sim.quien = quien || 'sarah'; Sim.activo = Sim.tipo !== 'nada' || true; Sim.sig = ''; Sim.qn = 0; Sim.pn = 0; Sim.serieR = Sim.serieT = -1; lg('nino', { tipo: Sim.tipo, quien: Sim.quien }); },

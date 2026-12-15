@@ -75,3 +75,9 @@ Orden y condición de salida de cada paso: **la prueba actual (`clase-nino.js` a
 4. Habilidades y repaso en cajas por habilidad (sección 5); prueba de 300 clases simuladas.
 5. `clase-lote.js` con la batería y la hoja de contacto (sección 2).
 6. Plantilla para escribir clases + revisor Fable; entonces sí, 2–3 clases por día, en tandas de 30 escaletas aprobadas.
+
+## 7. Estado (15-dic-2026)
+- **Hecho:** paso 1 (Seguir/retomar) y pasos 2–3 en su forma mínima: `clase/datos/u01-l002.json` es la primera clase hecha **solo por datos**; `clase/src/fabrica.js` compila sus momentos (`bienvenida`, `pasos`, `guia`, `duo`, `cierre`) y agrega «sostener la tecla» (`Sost`, `ejSost`: la blanca se mide por cuánto mantiene la tecla, ≥ 75 % de sus pulsos). El orden de lecciones de cada niño sale de `secuenciaDe(n)` (código + fábrica).
+- **Batería:** `node pruebas/validar-clase.js u01-l002` (esquema, voces con mp3+ogg y duración, hoja existente, palabras prohibidas «pega/recorta», todo ejercicio de ≥ 3 notas con voz) y `node pruebas/clase-lote.js u01-l002` (validador + niño bueno de principio a fin: cierra con vela, 0 errores, 0 choques, 12–20 min, todos los momentos, ejercicios resueltos). `node pruebas/clase-nino.js l2` corre cualquier clase de la fábrica.
+- **Lo que NO se hizo todavía:** convertir Preludio y Lección 1 a datos (siguen en código, con su prueba a/b/c/g verde); el aporreo, quieto/duda, cortar-y-retomar, frases únicas, dominio y peso de la batería; habilidades y repaso en cajas; el **DO largo dentro del dúo** (hoy se pide justo antes del dúo, no sobre la entrada de Mozart); David solo hace la lección 2 cuando existan sus Preludios 2–8.
+- **Regla para clases nuevas:** voces en `clase/datos/<id>.json → textos` y mp3+ogg en `voces/clase-1/{bach,mozart}`; correr el lote antes de abrir PR.

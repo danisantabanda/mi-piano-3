@@ -84,14 +84,16 @@ function respiran(p) {
 }
 
 // ---------- ¿Quién toca hoy? ----------
+// el orden de las lecciones de cada niño: las de código (Preludio, L1) y, después, las que salen de la fábrica (clase/datos)
+function secuenciaDe(n) { return (n === 'david' ? ['preludio', 'l1'] : ['l1']).concat(Object.values(Fabrica.DATOS).filter(d => (d.para || []).includes(n)).map(d => d.tipo).filter(t => t !== 'l1')); }
 function lecciónSiguiente(n) {
-  const k = G.d.ninos[n], seq = n === 'david' ? ['preludio', 'l1'] : ['l1'], hoy = Dia.hoy();
+  const k = G.d.ninos[n], seq = secuenciaDe(n), hoy = Dia.hoy();
   const hechas = k.hechas.map(h => h.id);
   if (k.ultima === hoy || k.cierreAmable === hoy) return { ya: true }; // cierreAmable: hoy se cerró con «mañana seguimos» (3.er aporreo)
   const s = seq.find(x => !hechas.includes(x)); return s ? { id: s } : { ninguna: true };
 }
 // la próxima lección que le toca a n (sin mirar si ya hizo hoy), o null si ya hizo todas las que existen
-function lecciónProxima(n) { const seq = n === 'david' ? ['preludio', 'l1'] : ['l1'], hechas = G.d.ninos[n].hechas.map(h => h.id); return seq.find(x => !hechas.includes(x)) || null; }
+function lecciónProxima(n) { const seq = secuenciaDe(n), hechas = G.d.ninos[n].hechas.map(h => h.id); return seq.find(x => !hechas.includes(x)) || null; }
 async function quienToca(post) {
   const flujo = ++Flujo.activo; C.pantalla = 'quien'; C.quien = null; V.fondo('rincon-dia'); V.limpiarPj(); V.tira(0); V.btnPausa.style.display = 'none'; V.palabras(null);
   { const pp = V.pantallas.portada; if (pp) { pp.style.transition = 'none'; pp.style.opacity = 0; pp.classList.remove('on'); } const pc0 = V.pantallas.cuaderno; if (pc0) { pc0.classList.remove('on'); pc0.style.transition = 'opacity .8s'; pc0.style.opacity = 0; setTimeout(() => { if (C.pantalla === 'quien') pc0.innerHTML = ''; }, 900); } }

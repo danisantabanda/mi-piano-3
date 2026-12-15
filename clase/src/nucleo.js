@@ -288,10 +288,10 @@ const Grab = { activa: false, notas: [], t0: 0, inicio() { Grab.activa = true; G
 function alNota(ev) {
   const sim = Entrada.ultimoDispositivo === 'simulado' && ev.fuente === 'midi';
   const fuente = sim ? 'simulado' : ev.fuente;
-  if (!ev.on) { if ((fuente === 'midi' || fuente === 'simulado') && Mus.modo() === 'app') A.ninoOff(ev.nota); return; }
+  if (!ev.on) { Sost.alOff(ev.nota); if ((fuente === 'midi' || fuente === 'simulado') && Mus.modo() === 'app') A.ninoOff(ev.nota); return; }
   if (fuente !== 'midi' && fuente !== 'simulado') C.arr.teclado = true;
   if (!C.gestoAudio) { A.iniciar(); }
-  const n = ev.nota, t = T.vt - A.lat(fuente) * T.vel;
+  const n = ev.nota, t = T.vt - A.lat(fuente) * T.vel; Sost.alOn(n);
   const e = { n, fuerza: ev.fuerza, t, fuente, tv: T.vt };
   C.cnt.notas = (C.cnt.notas || 0) + 1;
   { const M = C.manos = C.manos || { ult: null, seg: 0 }; if (M.ult != null) M.seg += Math.min(7, Math.max(0, T.vt - M.ult)); M.ult = T.vt; } // «manos en las teclas»: una nota hace menos de 7 s
