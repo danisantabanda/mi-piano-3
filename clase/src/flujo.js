@@ -157,7 +157,7 @@ const Clase = {
     op = op || {}; const L = LECCIONES[tipo], k = G.d.ninos[n], hoy = Dia.hoy();
     C.manos = { ult: null, seg: 0 }; const reg = { tipo, fecha: hoy, t0: T.vt, medido: [], pausas: [], aporreos: [], frases: 0 };
     C.clase = { nino: n, tipo, reg, idx: 0, enMomento: false, prueba: !!op.prueba, repetida: !!op.repetida, atajo: false, momento: '' }; C.cnt = {}; C.frases = []; C.arr = {}; Quieto.parar();
-    C.pantalla = 'clase'; V.btnPausa.style.display = ''; wakeLock(true); let inicio = 0, acum0 = 0, repasoIdx = -1, saltarA = null; const parcial0 = k.parcial ? JSON.parse(JSON.stringify(k.parcial)) : null;
+    C.pantalla = 'clase'; V.kbE.classList.toggle('kb-david', n === 'david'); V.btnPausa.style.display = ''; wakeLock(true); let inicio = 0, acum0 = 0, repasoIdx = -1, saltarA = null; const parcial0 = k.parcial ? JSON.parse(JSON.stringify(k.parcial)) : null;
     if (k.parcial && k.parcial.tipo === tipo && !op.prueba) { // retomar (§1.8)
       const mismo = k.parcial.fecha === hoy, hace = (Dia.ms() - k.parcial.ms) / 3600000;
       if (mismo) { inicio = k.parcial.idx; acum0 = k.parcial.acum || 0; reg.acum0 = acum0; C.clase.retomo = true; C.clase.largo = hace > 2; }
