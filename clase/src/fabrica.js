@@ -27,7 +27,7 @@ async function ejSost(c) {
       if (ev.n !== x.n) { R.fallos++; V.kb.mal(ev.n); await dormir(.4); V.kb.pista([x.n], true); intentos++; continue; }
       if (!largo) { hecho = true; break; }
       const dur = await Sost.mantener(x.n, seg(x.b) * 1.8);
-      if (dur >= seg(x.b) * .75) hecho = true; else { R.fallos++; intentos++; V.aviso('Un poquito más largo: cuenta dos tics con Tic'); await bach('b-gen-040'); V.kb.pista([x.n], true); }
+      if (dur >= seg(x.b) * .75) hecho = true; else { R.fallos++; intentos++; V.aviso('Otra vez, con calma. Tú puedes.'); await bach('b-gen-040'); V.kb.pista([x.n], true); }
     }
     if (hecho) { R.aciertos++; V.kb.pista([]); await dormir(.35); } else { await dormir(.4); }
     R.intentos += 1;

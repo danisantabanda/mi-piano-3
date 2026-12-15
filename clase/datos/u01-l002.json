@@ -58,7 +58,8 @@
   "b-c2-022-d": "David, hoy aprendiste que hay sonidos largos, y tu mano ya sabe esperar.",
   "b-c2-023": "Mañana, un silencio.",
   "b-c2-024": "Brazo de fideo. Y ahora la mano redonda encima.",
-  "m-c2-001": "Mi final también tiene sonido largo."
+  "m-c2-001": "Mi final también tiene sonido largo.",
+  "b-c2-025": "Ahora la blanca va primero: DO largo, RE, MI."
  },
  "momentos": [
   {
@@ -428,7 +429,16 @@
        64
       ]
      },
-     "reps": 2
+     "reps": 2,
+     "voz": "b-c2-025",
+     "demo": {
+      "notas": [
+       60,
+       62,
+       64
+      ],
+      "bpm": 66
+     }
     },
     {
      "voz": "b-c2-020",

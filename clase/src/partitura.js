@@ -46,7 +46,7 @@ const Part = {
           if (p.dor || p.st) { c.save(); c.fillStyle = p.st === 'ok' ? 'rgba(90,200,120,.55)' : p.st === 'mal' ? 'rgba(185,178,205,.5)' : 'rgba(255,208,70,.55)'; c.shadowColor = p.st === 'ok' ? '#4fd17c' : p.st === 'mal' ? '#b9b2cd' : '#ffcf3a'; c.shadowBlur = 18; c.beginPath(); c.arc(p.x, p.y, 17, 0, 7); c.fill(); c.restore(); }
           c.save(); c.translate(p.x, p.y); c.rotate(-.35); c.beginPath(); c.ellipse(0, 0, 8.6, 6, 0, 0, 7); const hueco = p.d >= 2;
           if (hueco) { c.lineWidth = (p.dor || p.st) ? 3.2 : 2.4; c.strokeStyle = tinta; if (p.dor || p.st) { c.fillStyle = p.st === 'ok' ? '#9be3b0' : p.st === 'mal' ? '#d9d4e6' : '#ffe28a'; c.fill(); } c.stroke(); }
-          else { c.fillStyle = p.st === 'ok' ? '#2fae63' : p.st === 'mal' ? '#a39bb8' : p.dor ? '#f0b21c' : '#2c1a0c'; c.fill(); if (p.dor || p.st) { c.lineWidth = 1.6; c.strokeStyle = p.st === 'ok' ? '#14502b' : p.st === 'mal' ? '#5b5470' : '#8a5a08'; c.stroke(); } } c.restore();
+          else { c.fillStyle = p.st === 'ok' ? '#2fae63' : p.st === 'mal' ? '#a39bb8' : p.dor ? '#d98200' : '#2c1a0c'; c.fill(); if (p.dor || p.st) { c.lineWidth = 1.6; c.strokeStyle = p.st === 'ok' ? '#14502b' : p.st === 'mal' ? '#5b5470' : '#8a5a08'; c.stroke(); } } c.restore();
           if (p.d >= 4) return; c.strokeStyle = tinta; c.fillStyle = tinta; c.lineWidth = p.dor ? 2.6 : 2;
           const abajo = p.dia >= 34, sx = abajo ? p.x - 8 : p.x + 8, ey = abajo ? p.y + 40 : p.y - 40;
           if (p.d >= 2 || true) { c.beginPath(); c.moveTo(sx, p.y); c.lineTo(sx, ey); c.stroke(); }

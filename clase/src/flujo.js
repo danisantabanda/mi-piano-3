@@ -135,12 +135,15 @@ async function yaHizo(n) {
   if (prox0) { await Voz.decir('bach', 'b-gen-005'); await Voz.decir('bach', 'b-gen-036'); } else if (hoyOk) { await bachOTexto('b-fin-001'); } else { await bachOTexto('b-fin-002'); } await Voz.decir('bach', 'b-gen-030'); // solo oír su página o escuchar a Mozart (sin dúo libre, decisión de Daniel)
   Esc.control = null; let res = null; const quieto = T.en(120, () => { res = 'dormir'; Esc.libre && Esc.libre({ n: -1 }); }, true);
   C.arr.idx = 0; C.arr.esperando = [60]; C.arr.modo = 'ya-hizo'; C.arr.serial = (C.arr.serial || 0) + 1;
+  let pend = null; // una pulsación suelta no decide nada: hay que tocar la misma tecla otra vez (como al elegir niño)
+  const confirma = async nn => { if (pend === nn) return true; pend = nn; V.aviso('Toca otra vez para empezar.'); await Voz.decir('bach', 'b-gen-003'); return false; };
   for (;;) {
     const e = await new Promise(rs => { Esc.libre = ev => rs(ev); }); Esc.libre = null;
     if (e.n === -1) { pc.classList.remove('on'); V.oscuro(true); V.vela(true, 590, 300); lg('vela', {}); return 'dormir'; }
     if (Ctl.esGrave(e.n)) break;
-    if (e.n === 60) { T.cancelar(quieto); pc.classList.remove('on'); V.kb.pista([]); lg('ya-repetir', { id: rid }); return { repetir: rid }; }
-    if (e.n === 62 && prox) { T.cancelar(quieto); pc.classList.remove('on'); V.kb.pista([]); lg('ya-adelantar', { id: prox }); return { adelantar: prox }; }
+    if (e.n !== 60 && !(e.n === 62 && prox)) pend = null;
+    if (e.n === 60) { if (!(await confirma(60))) continue; V.aviso(null); T.cancelar(quieto); pc.classList.remove('on'); V.kb.pista([]); lg('ya-repetir', { id: rid }); return { repetir: rid }; }
+    if (e.n === 62 && prox) { if (!(await confirma(62))) continue; V.aviso(null); T.cancelar(quieto); pc.classList.remove('on'); V.kb.pista([]); lg('ya-adelantar', { id: prox }); return { adelantar: prox }; }
     if (Ctl.esAguda(e.n)) { pc.classList.remove('on'); await escucharMozart(); pc.classList.add('on'); continue; }
     const g = (k.grab || []); if (g.length) { const t0 = T.vt + .3; g.forEach(([nn, tt, v]) => T.enAudio(t0 + tt, at => A.piano(nn, v || 80, at, .9))); await dormirG((g[g.length - 1][1]) + 1.2); }
   }

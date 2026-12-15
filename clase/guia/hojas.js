@@ -130,8 +130,8 @@ const Hojas = (() => {
   };
   const bloqueBlanca = y => { // lección 2: MI RE DO taaan en el pentagrama (calcar)
     let g = encab(14, y, '3', 'La blanca «taaan»', 'La cabeza de la blanca va hueca. Calca: MI · RE · DO taaan.');
-    const by = y + 8; g += negra(36, by + 14, 5, { tallo: 12, hueca: 1 }) + TX(52, by + 15, 'blanca · taaan', { s: 11, fam: SER, i: 1, a: 'start' });
-    const P = pauta(16, by + 24, 178, 4); g += P.svg;
+    const by = y + 3; g += negra(36, by + 14, 5, { tallo: 12, hueca: 1 }) + TX(52, by + 15, 'blanca · taaan', { s: 11, fam: SER, i: 1, a: 'start' });
+    const P = pauta(16, by + 25, 178, 4); g += P.svg;
     [[90, 2, 'MI', 'tan', 0], [125, 1, 'RE', 'tan', 0], [160, 0, 'DO', 'taaan', 1]].forEach(([xx, idx, n, sil, h]) => {
       if (idx === 0) g += adicional(xx, P.y(0), 4);
       g += negra(xx, P.y(idx), 4, { traza: true, hueca: h }) + TX(xx, P.y(0) + 8, n, { s: 4 }) + TX(xx, P.y(0) + 13, sil, { s: 3.8, c: GRIS, w: 400 }); });
