@@ -40,12 +40,14 @@ Los minutos sobrantes (hasta 15) son pausas, transiciones y «otra vez» pedidos
 |---|---|---|---|---|---|---|
 | 1 | Los pasos de Tic | Pasos de Tic | Eco de Bach (1 nota, cualquier tecla) | — (primer día) | Pinta a Tic | «Mañana, Tic vuela alto» |
 | 2 | Arriba y abajo | Arriba y abajo | Pasos de Tic con giro (rápido/lento) | Eco | Pinta a Tic arriba y a Sansón abajo | «Mañana, Sansón ladra fuerte» |
-| 3 | Fuerte y suave | Fuerte y suave | Arriba y abajo con giro (grave y fuerte) | Pasos | Colorea a Sansón dormido y ladrando | «Mañana, trenes con negras» |
-| 4 | El tren de las negras | El tren de 2 y de 3 | Fuerte y suave con giro | Arriba y abajo | Colorea el tren | «Mañana, Sansón esconde un hueso» |
-| 5 | La casita del DO | El hueso de Sansón | Tren con giro | Fuerte y suave | Pinta el DO junto a las 2 negras | «Mañana, un dedo y otro dedo» |
-| 6 | Dedo 1 y dedo 2 | DO con el dedo 1, RE con el 2 (vecinos) | Hueso con giro | Tren | Colorea dedos 1 y 2 | «Mañana, el silencio» |
+| 3 | El tren de las negras | El tren de 2 y de 3 | Arriba y abajo con giro (grave y fuerte) | Pasos | Colorea el tren | «Mañana, Sansón ladra fuerte» |
+| 4 | Fuerte y suave | Fuerte y suave | Tren con giro | Arriba y abajo | Colorea a Sansón dormido y ladrando | «Mañana, Sansón esconde un hueso» |
+| 5 | La casita del DO | El hueso de Sansón | Fuerte y suave con giro | Tren | Pinta el DO junto a las 2 negras | «Mañana, un dedo y otro dedo» |
+| 6 | Dedo 1 y dedo 2 | DO con el dedo 1, RE con el 2 (vecinos) | Hueso con giro | Fuerte y suave | Colorea dedos 1 y 2 | «Mañana, el silencio» |
 | 7 | Eco y estatua | Eco de 2–3 notas (DO RE) | Estatua | Hueso | Colorea la mano que se queda quieta | «Mañana, el concierto» |
 | 8 | Concierto para Sansón | Concierto (pulso + DO RE + fuerte/suave) | Estatua con Tic | Eco | Programa del concierto | «Mañana, el cuaderno de Friedemann» |
+
+> **Orden fijado con Pedagogía (15-dic):** P3 trenes antes de la casita del DO; P4 fuerte y suave. Sin Estrellita ni Mozart en los Preludios. Dedos con número solo desde P6.
 
 ## 5. Del Preludio 8 a la Lección 1
 - Es la **Lección 1 de Sarah, sin cambios** de estructura: el libro de Friedemann, Estrellita en tres capas, DO RE MI, guía, obra con Mozart y cierre. Desaparece el Preludio único actual (`LECCIONES.preludio`), que pasa a ser 8 clases de datos.
@@ -56,12 +58,13 @@ Los minutos sobrantes (hasta 15) son pausas, transiciones y «otra vez» pedidos
   - cartelas y subtítulos apagados; todo por voz y gesto;
   - la partitura se ve con cabezas de nota en el color de su tecla.
 - **Antes de entrar:** el cierre del Preludio 8 es la entrega: Bach ata la cinta (8 cuentas) al cuaderno cerrado, que se abre en la Lección 1.
+  - **Qué recibe David exactamente en la entrega (propuesta para fijar con Pedagogía):** (1) la cinta con las 8 cuentas de colores, atada por Bach; (2) su «programa del concierto» del P8, que queda como primera hoja del cuaderno; (3) una frase de Bach: «Ya sabes caminar con la música. Mañana abrimos el libro de Friedemann». Nada más: el libro, DO RE MI y Mozart abren en la L1.
 
 ## 6. Medida, dominio y panel
 - **Preludios 1–4:** miden participación (manos en las teclas ≥ 60 %, notas por tic), no acierto. «Dominado» = completó los 2 juegos con ganas.
 - **Preludios 5–8:** acierto suave (≥ 80 % a tiempo, sin ayuda, en 2 días) en lo que se nombra (DO, RE, dedo 1 y 2, eco).
-- **Habilidades** (ids estables para el repaso en cajas): `hab.pulso-tic`, `hab.agudo-grave`, `hab.fuerte-suave`, `hab.grupos-2-3`, `hab.do`, `hab.dedos-1-2`, `hab.eco`, `hab.silencio-gesto`.
-- **Panel de papá:** «Preludio 4 de 8 · El tren de las negras». En el cuaderno de David el Preludio va **sin número** (solo el nombre y la cuenta de la cinta), para que no se compare con Sarah. Las cifras del panel agrupan los 8 como «unidad 0».
+- **Habilidades** (ids estables para el repaso en cajas): `hab.pulso-tic`, `hab.agudo-grave`, `hab.grupos-2-3`, `hab.fuerte-suave`, `hab.do`, `hab.dedos-1-2`, `hab.eco`, `hab.silencio-gesto`.
+- **Panel de papá:** «Preludio 3 de 8 · El tren de las negras». En el cuaderno de David el Preludio va **sin número** (solo el nombre y la cuenta de la cinta), para que no se compare con Sarah. Las cifras del panel agrupan los 8 como «unidad 0».
 - La fábrica: ids `u00-p01 … u00-p08`; en la secuencia de David van antes de `u01-l001`.
 
 ## 7. Lo que hay que producir
