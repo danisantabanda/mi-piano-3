@@ -95,13 +95,19 @@ async function mRepaso() {
     R.doTodos = hallados.size + ' de ' + lista.length; await dormir(.8);
     V.kb.mostrar(true, { grande: true, lo: 48, hi: 84 }); V.kb.limpiar();
     await bach('b-c1-007'); let eco = 0;
-    for (const patron of [[60, 62, 64], [64, 62, 60], [60, 62, 64]]) { await clave(patron, { bpm: 72 }); const r = await ej({ tag: 'eco ' + patron.map(nom).join('-'), notas: patron, diag: true, espMax: 6 }); if (r.aciertos === 3) eco++; await dormir(.6); }
-    R.ecos = eco + ' de 3';
+    // «quiero oírte»: más ecos (≈ 1 min más). Primero DO RE MI y al revés; luego sube a FA y SOL (todo en la posición de cinco dedos)
+    const ECOS = [[60, 62, 64], [64, 62, 60], [60, 62, 64], [64, 65, 67], [67, 65, 64], [62, 64, 65], [65, 64, 62], [60, 62, 64, 65]];
+    for (const patron of ECOS) { if (patron === ECOS[3]) await bachOTexto('b-eco-001'); await clave(patron, { bpm: 72 }); const r = await ej({ tag: 'eco ' + patron.map(nom).join('-'), notas: patron, diag: true, espMax: 6 }); if (r.aciertos === patron.length) eco++; await dormir(.6); }
+    R.ecos = eco + ' de ' + ECOS.length;
   } else {
     await bach('b-c1-003');
     const pasos = [['b-c1-095', 'DO del medio', 60], ['b-c1-058', 'DO grave', { pc: 0, lo: 24, hi: 59, hint: 48 }], ['b-c1-059', 'DO agudo', { pc: 0, lo: 61, hi: 108, hint: 72 }], ['b-c1-096', 'RE del medio', 62]]; let todos = true; R.partes = {};
     V.kb.mostrar(true, { grande: true, lo: 36, hi: 96 });
     for (const [id, nombre, spec] of pasos) { await bach(id); const r = await ej({ tag: 'repaso ' + nombre, notas: [spec], diag: true, espMax: 8 }); R.partes[nombre] = r.aciertos === 1; if (r.aciertos !== 1) todos = false; await dormir(.5); }
+    // ecos cortos con DO y RE (lo que David ya sabe): él escucha y repite
+    await bach('b-c1-007'); const ECOS_D = [[60, 62], [62, 60], [60, 60, 62], [62, 62, 60], [60, 62, 60]]; let ecoD = 0;
+    for (const patron of ECOS_D) { await clave(patron, { bpm: 72 }); const r = await ej({ tag: 'eco ' + patron.map(nom).join('-'), notas: patron, diag: true, espMax: 7 }); if (r.aciertos === patron.length) ecoD++; await dormir(.6); }
+    R.ecos = ecoD + ' de ' + ECOS_D.length;
     C.clase.atajo = todos;
   }
   V.bach('escribe', 'm', 'der'); await bach('b-c1-008'); A.pluma(); await dormir(.8);
