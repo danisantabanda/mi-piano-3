@@ -1,83 +1,82 @@
-# Guion del Preludio 7 · «La primera frase, con Mozart» (David)
-Guardián de la pedagogía, 15-dic-2026. Sigue `clase-1.md` §0 y `../estudios/preludio-v2.md`. Reglas: `../estudios/reglas-de-clase.md` y `../estudios/lista-de-calidad-de-clase.md`. Solo David: todo por voz, luz, dibujo y sonido.
+# Guion del Preludio 7 · «El eco y la estatua» (David) · v3
+Guardián de la pedagogía, 15-dic-2026 (v3). Marco común: `../estudios/preludio-v2.md` §Marco. Respuesta de la app: `clase-1.md` §0.4. Solo David; en pantalla ninguna palabra: una oreja dibujada (eco) y un puño (estatua).
 
-**Obra:** tema de K. 265, compases 1–4 (DO DO SOL SOL LA LA SOL SOL) aprendidos de oído y por trozos, y el tema entero en dúo con Mozart. **Novedad:** ¡el piano de la sala no tocaba solo: era Mozart! **Lo nuevo (1):** la primera frase de Estrellita: «el salto» (DO → SOL) y «el pasito» (SOL LA SOL). **Usa sin nombrar:** SOL y LA (sus nombres llegan en las lecciones 2 y 3). **Repasa:** suave/fuerte (lo de ayer), RE RE DO, el pulso. **Prepara la L1:** Mozart ya conocido (en §2.5 dice m-gen-002) y la frase A encima de Mozart (b-c1-119).
+**Obra:** Haydn, Sinfonía 94, II, tema (c. 1–16, la de P4), ahora con estatua: suave en c. 1–8, **puño** en c. 9–15 («la mano escucha»), ¡fuerte! en c. 16 (**por transcribir, VERIFICAR contra el PDF**). **Novedad:** la música también calla, y la mano se vuelve estatua. **Lo nuevo (1):** el silencio con el puño cerrado (regla 7: nunca «sh»), dentro de ecos de 2–3 notas. **Usa sin nombrar:** MI (con luz), el pulso. **Repasa:** DO y RE con dedos 1 y 2 (P6), suave/fuerte (P4), trenes (P3). **Prepara:** los ecos de la L1 (§2.1, §2.3b; para David, una oreja dibujada en vez de «ECO») y el silencio de la lección 3.
 
-## Presupuesto (piano nominal 13:30; tope 15:00; lápiz aparte)
+## Presupuesto (piano nominal 13:15; tope 15:00; lápiz aparte)
 | Momento | Piano | Notas |
 |---|---|---|
-| P7.1 Primer sonido y postura corta | 0:00–0:40 | b-gen-011 |
-| P7.2 Calentamiento: la araña en las negras | 0:40–1:40 | imitando |
-| P7.3 Repaso | 1:40–3:00 | 3 ítems |
-| P7.4 Lo nuevo: llega Mozart y la primera frase | 3:00–6:45 | por trozos, con luz |
+| P7.1 Primer sonido, bienvenida y postura corta | 0:00–0:45 | b-gen-011 |
+| P7.2 Calentamiento: tambor y pluma | 0:45–1:45 | imitando |
+| P7.3 Repaso | 1:45–2:45 | 3 ítems |
+| P7.4 Lo nuevo: el eco y la estatua | 2:45–6:00 | se hace, luego se nombra |
 | P7.5 Hora del lápiz | aparte 1:30 | hoja `david-preludio-7` |
-| P7.6 Juegos: el salto y el pasito | 6:45–9:45 | 3 juegos |
-| P7.7 Música de verdad: Estrellita en dúo con Mozart | 9:45–13:00 | 2 pasadas, aplauso |
-| P7.8 Cierre | 13:00–13:30 | gancho: «toda la canción, en un concierto» |
+| P7.6 Juegos: la estatua musical | 6:00–9:15 | 3 juegos |
+| P7.7 Música de verdad: la sorpresa con estatua | 9:15–12:45 | 2 pasadas, aplauso |
+| P7.8 Cierre | 12:45–13:15 | gancho: «un concierto para Sansón» |
 
-**Manos en teclas (estimado):** 0:25 + 0:50 + 1:05 + 2:35 + 2:35 + 2:20 + 0:10 = 10:00 de 13:30 (**≈74 %**). **Primer sonido:** ≈0:04. **Pausa más larga:** ≈15 s (la parte B en dúo, Mozart solo, P7.7). **Se recorta primero:** el juego 3 de P7.6.
+**Manos en teclas:** 0:30 + 0:50 + 0:50 + 2:25 + 2:35 + 2:00 + 0:10 = 9:20 de 13:15 (**≈70 %**; los silencios de puño pedidos cuentan: son parte del juego y duran ≤14 s). **Primer sonido:** ≈0:04. **Pausa más larga:** ≈14 s (el puño de c. 9–15 en P7.7). **Se recorta primero:** el juego 3 de P7.6.
 
-## P7.1 Primer sonido y postura corta · 0:00–0:40
-0:00 b-gen-021 → **primer sonido ≈0:04**, b-gen-022. 0:10 b-gen-011 + b-gen-039. 0:22 b-gen-p05. Margen.
+## P7.1 Primer sonido, bienvenida y postura corta · 0:00–0:45
+0:00 b-gen-021 → **primer sonido ≈0:04**, b-gen-022. 0:08 b-gen-b147 + bp6-025 (gancho de ayer) + b-gen-b148: Bach se pone la mano en la oreja. 0:16 b-gen-011 + b-gen-039. 0:28 b-gen-p05.
 
-## P7.2 Calentamiento: la araña en las negras · 0:40–1:40 (ejercicio, no repertorio)
-Como en el Preludio 2 (distinto del de ayer): b-gen-b018 · bp2-001 (imitar: ≥8 negras en 15 s, subiendo) · b-gen-b021 (izquierda, bajando) · b-gen-b053 «Ahora más suave.» (≥8 negras, fuerza < 60) · b-gen-b066.
+## P7.2 Calentamiento: tambor y pluma · 0:45–1:45 (ejercicio, no repertorio)
+0:45 b-gen-b018 · 0:49 b-gen-b024 «Toca fuerte, como un tambor. Luego suave.» (Bach: cinco blancas subiendo fuerte, bajando suave; **imitar**: 5 a 80–115 y 5 < 60) · 1:15 b-gen-b021 · 1:35 b-gen-b066.
 
-## P7.3 Repaso · 1:40–3:00 (sin ayuda primero)
+## P7.3 Repaso · 1:45–2:45 (sin ayuda primero)
 | ítem | Bach | Espera → éxito |
 |---|---|---|
-| Pluma y tambor (ayer) | b-gen-b094: «¿Fuerte o suave?» | 2 llamadas (tambor, pluma) con DO RE; fuerza en rango |
-| RE RE DO largo | b-c1-074: «Ahora tu RE, RE, DO.» | Sin luz; el DO ≥1,4 s |
-| Tres pasitos con Tic | bp3-004 | DO RE MI (sin nombre) a pulso y puño |
+| ¿Uno o dos? (ayer) | b-gen-b027 + b-gen-b041 + bd1/bd2 | 4 llamadas; ≥3 |
+| DO RE DO RE con Tic | b-c1-090 + Tic a 60 | a tiempo ≥3 de 4 |
+| ¿Dos o tres? (P3) | bp1-006 | 2 llamadas |
 
-## P7.4 Lo nuevo: llega Mozart y la primera frase · 3:00–6:45 · sala de Mozart
-Mozart se presenta en tres pedazos, **cada uno seguido de un toque**, para no pasar de 20 s sin tocar.
-| t | Quién: línea | Pantalla | Espera → éxito |
+## P7.4 Lo nuevo: el eco y la estatua · 2:45–6:00 · sala con el clave
+Puño = **0 notas** en el silencio pedido (el puño mismo no se ve: la app mide que no suene nada).
+| t | Bach (id: texto) | Pantalla | Espera → éxito |
 |---|---|---|---|
-| 3:00 | Bach bp7-001: «Escucha el comienzo de la canción.» | el piano de la sala, la tapa abierta | El piano toca c. 1–4 (≈7 s); nada |
-| 3:12 | — | brilla el primer DO | **Toque:** DO 60 (≤6 s) |
-| 3:18 | **Mozart aparece** detrás del piano. Mozart m-p7-001: «¡Era yo! Yo tocaba la canción.» | Mozart grande, sonriendo | Nada (4 s) |
-| 3:23 | Mozart m-c1-001-d: «¡Hola, David! Soy Wolfgang Amadeus Mozart.» | — | **Toque:** RE RE DO con luz (≤8 s) |
-| 3:35 | Mozart m-c1-002: «Esta canción la cantaban los niños de Francia. Yo le hice doce variaciones.» | Mozart se retira | **Toque:** DO RE DO suave (≤8 s) |
-| 3:50 | **El salto.** Bach bp7-002: «DO, DO, y un salto grande, hasta aquí.» | brillan DO 60 y SOL 67 (la tecla del salto, sin nombre); un saltamontes dibujado | **DO DO SOL SOL**, con luz. Éxito: notas en orden. 2 veces (2.ª: otra octava, b-gen-b140) |
-| 4:30 | **El pasito.** Bach bp7-003: «Desde ahí, un pasito arriba y vuelve.» | brillan SOL y LA | **SOL SOL LA LA SOL SOL**, con luz. 2 veces; la 2.ª, suave (b-gen-b053). Éxito: notas en orden, 1 de 2 |
-| 5:10 | Bach bp7-004: «Ahora todo junto: el salto y el pasito.» | brillan las 8 teclas en orden (c. 1–4) | **DO DO SOL SOL LA LA SOL SOL**, a su ritmo. Éxito ≥6 de 8 |
-| 5:35 | Bach b-gen-b052: «Ahora un poquito más rápido.» (cambia: Tic a 72) | igual | Igual, con Tic |
-| 6:00 | Bach b-c1-110: «Otra vez. Ahora solo brilla la primera tecla de cada frase.» (cambia: una sola luz) | brilla solo el primer DO | Igual, sin luces después del primer DO; ayuda suave a los 4 s. Éxito ≥5 de 8 |
-| 6:30 | Mozart m-c1-003: «¡Qué bonito terminaste mi canción!» | — | Nada (+0:10) |
+| 2:45 | b-gen-b097 «Escucha el eco.» Bach: DO RE al clave | oreja dibujada | **Eco:** DO RE |
+| 2:55 | — (cambia: 3 notas) | — | RE DO RE |
+| 3:05 | — (cambia: zona y tren) | — | tren de 2 abajo + DO arriba |
+| 3:17 | — (cambia: 3 notas con la tercera blanca, con luz) | brillan DO RE MI (MI sin nombre) | DO RE MI. Éxito de los 4 ecos: ≥3 en orden |
+| 3:32 | b-gen-b107 «Ahora un silencio. Cierra la mano en un puño.» Bach: DO RE, **puño** 2 tics (Tic suena), DO | un puño dibujado en el hueco | DO RE · 0 notas en el hueco · DO. 2 veces |
+| 4:00 | b-gen-b143 «Cuando Tic se calla, puño.» (cambia: con Tic) | Tic: 4 tics con tecla, se calla 2 | Pulso en DO o RE y 0 notas en la parada; 4 paradas, la 2.ª y la 4.ª antes de lo esperado. Éxito ≥3 de 4 |
+| 4:55 | b-gen-b110 «El silencio también es música.» (nombre después de hacerlo) | puño grande, Tic quieto | Nada (4 s) |
+| 5:00 | b-c1-118 (cambia: quién toca) | David toca 2–3 notas y un puño; Bach imita (y espera su puño) | 2 veces |
+| 5:40 | b-gen-b112 «Abre la mano. Seguimos.» | — | Nada (+0:15) |
 
 ## P7.5 Hora del lápiz · aparte (1:30)
-Hoja `david-preludio-7` (**por rehacer**): (1) *El salto y el pasito*: «Traza el salto grande.» (un arco grande DO→SOL y uno chiquito SOL→LA sobre un teclado); (2) **Repaso**: «Colorea la pluma suave.» (pluma y tambor); (3) *Renglón*: la frase 1 en puntos grandes (DO DO abajo, SOL SOL más arriba, LA LA, SOL SOL): «Une los puntos.» Voces: b-gen-b113, b-gen-b114, b-gen-b115/b116/b117, b-gen-b119, b-gen-b121, b-gen-b124. Espera: cualquier tecla; 20 s b-c1-024; 3 min b-gen-029.
+Hoja `david-preludio-7`: (1) «Rodea el puño.» (fila de 4 dibujos: mano, mano, puño, mano); (2) **Repaso**: «Colorea el pulgar y DO.»; (3) *Renglón*: puntos con un hueco grande en el medio: «Pinta el hueco de gris.»
 
-## P7.6 Juegos: el salto y el pasito · 6:45–9:45
+## P7.6 Juegos: la estatua musical · 6:00–9:15
 | t | Bach (id: texto) | Cambia | Espera → éxito |
 |---|---|---|---|
-| 6:45 | **Eco.** b-c1-117 | eco 1: DO SOL (el salto) · eco 2: SOL LA SOL (el pasito) · eco 3: LA SOL · eco 4: SOL DO (salto que baja) | Notas en orden; éxito ≥3 de 4 |
-| 7:45 | **¿Salto o pasito?** bp7-005: «¿Salto grande o pasito? Toca igual.» | Bach toca 2 notas: DO-SOL, SOL-LA, RE-DO, DO-SOL agudo; el saltamontes o el pasito aparecen después | Éxito: la distancia correcta (salto ≥5 semitonos / pasito ≤2) ≥3 de 4 |
-| 8:45 | **Quién toca.** b-c1-118 | David toca 2–3 notas con saltos o pasitos; Bach imita | 2 veces |
-| 9:20 | b-gen-b075: «Lo importante es seguir.» | — | Nada (+0:15) |
+| 6:00 | **Estatua musical.** bp7-021: «Cuando el clave para, ¡estatua!» | Bach toca un trozo de BWV 772 (c. 1–2) y para de golpe 3 veces; David toca DO RE DO RE a pulso mientras suena | 0 notas en las 3 paradas (≤1 s de reacción); ≥2 de 3 |
+| 6:50 | b-gen-b150 (cambia: estatua fuerte, estatua suave) | al volver la música, la 1.ª vez fuerte, la 2.ª suave | Igual; la fuerza no bloquea |
+| 7:40 | **Eco con puño.** b-c1-117 | Bach: DO, puño, RE · RE RE, puño, DO · tren de 3, puño, DO (cada vez en otra zona) | Notas y 0 notas en el puño; ≥2 de 3 |
+| 8:40 | **Sansón despierta.** bp7-022: «Sansón duerme. Si tocas en el silencio, ¡se despierta!» | Tic: 2 tics con tecla suave, 2 de puño, 4 veces | Puño correcto ≥3 de 4; si suena en el puño, Sansón bosteza (sin frase) |
+| 9:10 | b-gen-b077 | — | Nada |
 
-## P7.7 Música de verdad: Estrellita en dúo con Mozart · 9:45–13:00 · sala de Mozart
-Mozart toca su mano izquierda todo el tiempo y la melodía donde David no toca. **David:** c. 1–4 (frase 1), c. 7–8 (RE RE DO), c. 17–20 (frase 1 otra vez), c. 23–24 (RE RE DO). **Mozart solo:** c. 5–6 (≈3 s) y la parte B, c. 9–16 (≈13 s). La música espera a David (a su ritmo).
-| t | Quién: línea | Cambia | Espera → éxito |
+## P7.7 Música de verdad: la sorpresa con estatua · 9:15–12:45 · sala con el clave
+La app toca el tema de Haydn (c. 1–16, ≈30 s a 60). **c. 1–8:** suave, una nota por compás en la tecla grave que brilla (como en P4). **c. 9–15:** puño (la mano escucha; brilla el puño). **c. 16:** ¡brazo fuerte! en la zona de Sansón.
+| t | Bach (id: texto) | Cambia | Espera → éxito |
 |---|---|---|---|
-| 9:45 | Bach bp7-006: «Tú y Mozart, juntos. Él te espera.» | — | Nada (4 s) |
-| 9:50 | Tic cuenta (t-gen-001, 002) | pasada 1: todas las luces | Éxito: ≥80 % de las notas de David |
-| 10:50 | Bach b-c1-111: «Ahora de memoria, sin luces. Tus dedos ya la saben.» (cambia: sin luces; ayuda suave a los 4 s) | pasada 2 | ≥70 % sin ayuda |
-| 11:50 | Bach b-gen-037 · Mozart m-gen-001 «¡Bravo!» (aplauden con Tic) | — | Nada |
-| 11:56–13:00 | — | — | Margen |
+| 9:15 | bp7-023: «¿Te acuerdas de la sorpresa? Hoy, en el medio, estatua.» | — | Nada (5 s) |
+| 9:21 | — | pasada 1: pluma, puño y tambor se ven 1 s antes | Suaves ≥5 de 8, ≤1 nota en c. 9–15, fuerte en c. 16 |
+| 10:05 | b-gen-b150 (cambia: sin dibujos; solo Tic) | pasada 2 | Igual |
+| 10:50 | b-gen-037 (aplauso; Sansón salta) | — | Nada |
+| 10:56–12:45 | — | — | Margen |
 
-## P7.8 Cierre · 13:00–13:30
-Bach dibuja a Mozart en la hojita y la guarda en la carpeta. bp7-007 (nombre): «Hoy tocaste la primera frase de Estrellita con Mozart, David.» · bp7-008: «Mañana tocas toda la canción, en un concierto.» · b-c1-044 · b-gen-026.
+## P7.8 Cierre · 12:45–13:15
+Bach dibuja una oreja y un puño en la hojita y la guarda en la carpeta. bp7-024 (nombre): «Hoy tocaste ecos y tu mano fue estatua en el silencio, David.» · bp7-025: «Mañana das un concierto para Sansón.» · b-c1-044 · b-gen-026.
 
-## Pase y repetición
-- **Pase:** frase 1 con una sola luz ≥5 de 8 y la pasada 2 de P7.7 ≥70 %. Un pase basta (J).
-- Si no pasa: vuelve con b-gen-035 y b-gen-038 y algo nuevo (Mozart toca otra variación de K. 265, 15 s, con m-gen-002).
+## Pase
+**Pase:** la estatua con Tic (P7.4) ≥3 de 4 y la pasada 1 de P7.7. Si no pasa: b-gen-035, b-gen-038 y algo nuevo (la estatua más larga: 4 tics de puño).
 
-## Voces nuevas
-Bach: bp7-001 a bp7-008 (8; bp7-007 con nombre). Mozart: m-p7-001 (1). **Total nuevas: 9.** Reusa: bp2-001, bp3-004; b-c1-024, 044, 074, 110, 111, 117, 118; m-c1-001-d, m-c1-002, m-c1-003, m-gen-001 (ya generadas); b-gen-011, 021, 022, 026, 029, 037, 039, p05; t-gen-001, 002; banco b018, b021, b052, b053, b066, b075, b094, b113–b117, b119, b121, b124, b140. Cantos: ninguno.
+## Voces
+**Nuevas (5):** bp7-021 a bp7-025 (bp7-024 con nombre). **Banco nuevo:** ninguno. **Reusa:** bp1-006, bp6-025; b-c1-044, 090, 117, 118; b-gen-011, 021, 022, 026, 037, 039, p05; banco b018, b021, b024, b027, b041 + bd1/bd2, b066, b077, b097, b107, b110, b112, b113–b117, b121, b124, b143, b147, b148, b150. Foley: bostezo de Sansón.
+**v1 sin uso (no generar):** bp7-001 a bp7-008 y m-p7-001 (Mozart y la primera frase de Estrellita entran en la L1).
 
 ## Verificar
-- c. 1–4 de la transcripción: DO DO | SOL SOL | LA LA | SOL SOL (c. 4 en dos negras, no blanca): **VERIFICAR contra el PDF**.
-- m-c1-002 («los niños de Francia… doce variaciones»): dato de Mozart ya aprobado en la L1; confirmar que se puede usar aquí.
+- Haydn 94, II, c. 9–15 sin sorpresa y c. 16 con ella: **VERIFICAR contra el PDF**.
+- BWV 772 c. 1–2 con paradas de la app (estatua musical): es la obra real cortada, no compuesta; oír con Daniel dónde cortar.
 - Niño realista: pendiente.

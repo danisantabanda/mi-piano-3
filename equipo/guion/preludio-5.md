@@ -1,90 +1,84 @@
-# Guion del Preludio 5 · «RE, la vecina» (David)
-Guardián de la pedagogía, 15-dic-2026. Sigue `clase-1.md` §0 y `../estudios/preludio-v2.md`. Reglas: `../estudios/reglas-de-clase.md` y `../estudios/lista-de-calidad-de-clase.md`. Solo David: todo por voz, luz, dibujo y sonido.
+# Guion del Preludio 5 · «La casita del DO» (David) · v3
+Guardián de la pedagogía, 15-dic-2026 (v3). Marco común: `../estudios/preludio-v2.md` §Marco. Respuesta de la app: `clase-1.md` §0.4. Solo David; en pantalla, una sola palabra grande («DO»), y solo **después** de oírlo y tocarlo.
 
-**Obra:** tema de K. 265, de oído, en el piano de la sala (sin Mozart): David toca «RE, RE, DO» al final de las partes A y A'. **Novedad:** entre las dos negras se esconde una tecla blanca. **Lo nuevo (1):** RE. **Usa sin nombrar:** pulgar en DO y el dedo vecino en RE (los números llegan en la L1, con el cuaderno de Friedemann), MI en el calentamiento, lo suave. **Repasa:** corto/largo (lo de ayer), el tambor con Tic, DO. **Prepara la L1:** DO RE MI con 1-2-3 (§2.3b) y el ancla «¿RE?» (b-c1-113).
+**Obra:** la pieza de Türk de P3 (*Handstücke* vol. 1, en DO; **por elegir y transcribir, VERIFICAR contra el PDF**), al clave: ahora David contesta con DO y toca el DO final. **Novedad:** la tecla blanca que vive pegadita a las dos negras: las dos negras son el techo de su casita. **Lo nuevo (1):** DO, en todo el piano; el nombre llega **después** de oírlo y tocarlo tres veces. **Usa sin nombrar:** el pulso (tambor de DO), suave/fuerte. **Repasa:** suave y fuerte (P4), los trenes (P3), arriba/abajo (P2). **Prepara:** el DO del pulgar de la L1 (§2.3b) y la portada («Toca la nota DO»).
 
 ## Presupuesto (piano nominal 13:15; tope 15:00; lápiz aparte)
 | Momento | Piano | Notas |
 |---|---|---|
-| P5.1 Primer sonido y postura corta | 0:00–0:40 | b-gen-011 |
-| P5.2 Calentamiento: el gusanito | 0:40–1:40 | imitando |
-| P5.3 Repaso | 1:40–3:00 | 3 ítems |
-| P5.4 Lo nuevo: RE | 3:00–6:00 | se toca, luego se nombra |
+| P5.1 Primer sonido, bienvenida y postura corta | 0:00–0:45 | b-gen-011 |
+| P5.2 Calentamiento: la araña en las negras | 0:45–1:45 | imitando |
+| P5.3 Repaso | 1:45–2:45 | 3 ítems |
+| P5.4 Lo nuevo: la casita del DO | 2:45–6:00 | se oye y se toca; luego «DO» |
 | P5.5 Hora del lápiz | aparte 1:30 | hoja `david-preludio-5` |
-| P5.6 Juegos: DO y RE | 6:00–9:30 | 3 juegos |
-| P5.7 Música de verdad: «RE, RE, DO» en Estrellita | 9:30–12:45 | 3 pasadas, aplauso |
-| P5.8 Cierre | 12:45–13:15 | gancho: «la pluma y el tambor» |
+| P5.6 Juegos con DO | 6:00–9:15 | 3 juegos |
+| P5.7 Música de verdad: DO contesta | 9:15–12:45 | 3 pasadas, aplauso |
+| P5.8 Cierre | 12:45–13:15 | gancho: «DO conoce a su vecina» |
 
-**Manos en teclas (estimado):** 0:25 + 0:50 + 1:05 + 2:20 + 2:55 + 2:15 + 0:10 = 10:00 de 13:15 (**≈75 %**). **Primer sonido:** ≈0:04. **Pausa más larga:** ≈10 s. **Se recorta primero:** el juego 3 de P5.6, luego la pasada 3 de P5.7.
+**Manos en teclas:** 0:30 + 0:50 + 0:50 + 2:20 + 2:40 + 2:00 + 0:10 = 9:20 de 13:15 (**≈70 %**). **Primer sonido:** ≈0:04. **Pausa más larga:** ≈10 s. **Se recorta primero:** el juego 3 de P5.6, luego la pasada 3 de P5.7.
 
-## P5.1 Primer sonido y postura corta · 0:00–0:40
-0:00 b-gen-021 → **primer sonido ≈0:04**, b-gen-022. 0:10 b-gen-011 + b-gen-039 (una tecla). 0:22 b-gen-p05. Margen.
+## P5.1 Primer sonido, bienvenida y postura corta · 0:00–0:45
+0:00 b-gen-021 → **primer sonido ≈0:04**, b-gen-022. 0:08 b-gen-b147 + bp4-025 (gancho de ayer) + b-gen-b148: Bach pone sobre el teclado dibujado una casita de papel con techo negro. 0:16 b-gen-011 + b-gen-039. 0:28 b-gen-p05.
 
-## P5.2 Calentamiento: el gusanito · 0:40–1:40 (ejercicio, no repertorio)
-| t | Bach (id: texto) | Espera → éxito |
-|---|---|---|
-| 0:40 | b-gen-b018: «Despertamos las manos. Hazlo igual que yo.» | Nada |
-| 0:44 | bp5-001: «El gusanito sube tres teclas y vuelve.» (tres blancas seguidas desde cualquier DO, y de vuelta; dedos 1-2-3 sin nombrar) | **Imitar:** 3 subiendo + 3 bajando, de a una tecla |
-| 1:05 | b-gen-b052: «Ahora un poquito más rápido.» | Igual |
-| 1:20 | b-gen-b047: «Tócalo con la mano izquierda.» | Igual, izquierda |
-| 1:37 | b-gen-b066: «Así.» | Nada |
+## P5.2 Calentamiento: la araña en las negras · 0:45–1:45 (ejercicio, no repertorio)
+0:45 b-gen-b018 · 0:49 bp2-001 «La araña camina por las negras: dos patitas, tres patitas.» (dedos 2-3 en un grupo de 2, 2-3-4 en el de 3, subiendo; **imitar**: ≥8 negras en 15 s) · 1:10 b-gen-b021 (izquierda, bajando) · 1:27 b-gen-b053 «Ahora más suave.» · 1:42 b-gen-b066.
 
-## P5.3 Repaso · 1:40–3:00 (sin ayuda primero)
+## P5.3 Repaso · 1:45–2:45 (sin ayuda primero)
 | ítem | Bach | Espera → éxito |
 |---|---|---|
-| El tren corto-corto-largo (ayer) | b-gen-b027: «Vamos a recordar lo de ayer.» + bp4-004 | C♯ D♯ C, tan-tan-taaan, sin luz ni barra; duraciones correctas |
-| El tambor con la estatua | b-gen-b143 + Tic a 66 | 8 pulsos y 1 parada sin notas |
-| DO en tres alturas | b-c1-065 | 3 DO en su zona (pájaro, oso, medio) |
+| ¿Pluma o tambor? (ayer) | b-gen-b027 + b-gen-b094 | 2 llamadas; fuerza en rango ≥1 |
+| Sansón duerme | bp4-021 | 6 notas suaves en el medio |
+| Dos y tres negras arriba y abajo (P2–P3) | b-c1-055 con b-gen-b146 · b-gen-b141 con b-gen-b145 | Tren de 2 abajo, tren de 3 arriba |
 
-## P5.4 Lo nuevo: RE · 3:00–6:00 · sala con el clave
+## P5.4 Lo nuevo: la casita del DO · 2:45–6:00 · sala con el clave
+Hasta las 3:55 **no se dice «DO»**: la tecla es «la blanca de la casita».
 | t | Bach (id: texto) | Pantalla | Espera → éxito |
 |---|---|---|---|
-| 3:00 | bp5-002: «Mira: entre las dos negras hay una blanca escondida. Tócala.» | brillan las dos negras del medio; la blanca entre ellas, apenas | RE 62 en ≤6 s |
-| 3:12 | b-gen-b139: «Abajo, como un osito.» | brillan las dos negras graves | RE < 60 |
-| 3:22 | b-gen-b140: «Arriba, como un pajarito.» | brillan las dos negras agudas | RE > 62 |
-| 3:32 | b-c1-088: «Entre las dos negras vive RE, la vecina de DO.» (nombre después de tocarla) | los RE tocados en dorado; «RE» grande, una palabra | Nada (5 s) |
-| 3:38 | b-c1-089: «Ahora RE, entre las dos negras.» | nada brilla; aparece un animal (medio, oso, pájaro) | 3 RE en su zona. Éxito ≥2 de 3. Error: a los 4 s brillan las dos negras |
-| 4:15 | bp5-003: «Pulgar en DO. Su vecino toca RE.» (Bach muestra el pulgar y el índice; sin números) | mano dibujada sobre DO y RE | **DO RE** con pulgar e índice, 1 vez |
-| 4:30 | b-c1-121: «Ahora al revés: RE, DO, una vez cada uno.» | igual | RE DO |
-| 4:45 | bp5-004: «DO, RE, DO, y el último largo.» | barra en el último DO | DO RE DO, el DO final ≥1,4 s. Éxito: notas y largo |
-| 5:05 | b-gen-b139 (cambia: en el osito) | igual, abajo | DO RE DO largo, zona grave |
-| 5:25 | b-gen-b053: «Ahora más suave.» (cambia: suave) | — | DO RE DO, fuerza < 60 |
-| 5:45 | b-gen-b067: «Lo oí clarito.» | — | Nada (+0:10) |
+| 2:45 | b-c1-055: «Toca dos negras juntas.» | brillan las dos negras del medio; encima, el techo de la casita | Las dos, en ≤1 s |
+| 2:53 | bp2-002: «Ahora la blanca de antes, pegadita a las dos negras.» (el dedo de Bach se desliza a la izquierda; el clave la toca) | brilla la blanca (MIDI 60), sin nombre; la puerta de la casita se abre | Esa tecla en ≤6 s |
+| 3:05 | bp5-021: «Las dos negras son su techo. Ahí vive.» | casita completa sobre DO 60 | Tocarla otra vez (≤6 s) |
+| 3:15 | b-gen-b146: «Abajo, donde camina Sansón.» | brillan las dos negras graves con su techo | La blanca de su casita: MIDI 48 o 36 |
+| 3:28 | b-gen-b145: «Arriba, donde vuela Tic.» | igual, agudas | MIDI 72 u 84 |
+| 3:40 | b-c1-056: «Al lado de las dos negras, abajo, vive DO.» (**el nombre, después de oírlo y tocarlo tres veces**) | los tres DO tocados en dorado; «DO» grande, una sola palabra | Nada (5 s) |
+| 3:46 | b-c1-065: «Ahora busca un DO tú solo.» | nada brilla; aparece un personaje (Sansón, medio, Tic, Sansón) | 4 DO en la zona del personaje; ≥3 de 4. Error: suena; a los 4 s brilla el techo de esa zona; a los 8 s, el DO |
+| 4:35 | bp2-003: «¿Cuántos DO tiene el piano? Tócalos todos, de abajo arriba.» | cada DO encontrado queda dorado | ≥5 DO distintos subiendo en ≤40 s |
+| 5:20 | bp2-004: «Ahora de arriba abajo.» (cambia: dirección) | los dorados se apagan | ≥5 DO bajando en ≤35 s |
+| 5:55 | b-c1-066: «Ya sabes dónde vive DO.» | — | Nada |
 
 ## P5.5 Hora del lápiz · aparte (1:30)
-Hoja `david-preludio-5` (**por rehacer**): (1) *La casa de RE*: «Colorea RE entre negras.» (teclado con 3 grupos de dos negras); (2) **Repaso**: «Une sonido y camino.» (corto/largo de ayer); (3) *Renglón*: DO y RE como dos puntos grandes de color, uno en la línea y otro justo encima: «Colorea DO y RE.» Voces: b-gen-b113, b-gen-b114, b-gen-b115/b116/b117, b-gen-b119, b-gen-b121, b-gen-b124. Espera: cualquier tecla; 20 s b-c1-024; 3 min b-gen-029.
+Hoja `david-preludio-5`: (1) «Colorea cada casita de DO.» (teclado grande con 3 grupos de dos negras; los DO con borde punteado y un techito encima); (2) **Repaso**: «Colorea la pluma suave.»; (3) *Renglón*: tres puertas grandes sobre una línea: «Traza las tres puertas.»
 
-## P5.6 Juegos: DO y RE · 6:00–9:30
+## P5.6 Juegos con DO · 6:00–9:15
 | t | Bach (id: texto) | Cambia | Espera → éxito |
 |---|---|---|---|
-| 6:00 | **Eco.** b-c1-117 | eco 1: DO RE · eco 2: RE DO RE (otra octava) · eco 3: RE RE DO (último largo) · eco 4: DO agudo, RE grave | Notas y orden; éxito ≥3 de 4 |
-| 7:05 | **¿Subió o bajó?** b-gen-b091: «¿Sube o baja?» Bach toca DO RE o RE DO; David responde con las mismas | cada vez en otra zona | 4 llamadas; éxito ≥3 de 4 |
-| 8:00 | **Quién toca.** b-c1-118 | David toca 2–3 notas con DO y RE; Bach imita | 2 veces |
-| 8:35 | **RE con Tic.** b-gen-b057: «Con Tic, a su ritmo.» | DO RE DO + puño, Tic a 60, luego a 72 | Notas a tiempo ≥2 de 3 y puño sin notas |
-| 9:15 | b-gen-b079: «Muy bien. Eso es música.» | — | Nada |
+| 6:00 | **Las negras guiñan.** bp2-005: «Las negras guiñan. Toca su DO, rápido.» | un grupo de 2 parpadea, cada vez en otra zona | DO de ese grupo en ≤4 s; ≥3 de 4 |
+| 6:55 | **Eco.** b-c1-117 | DO medio → DO agudo · las dos negras → DO · DO agudo → DO grave · DO grave → medio → agudo | Notas en orden; ≥3 de 4 |
+| 7:55 | **El tambor de DO.** bp3-003: «Ahora tu tambor: DO abajo, DO en el medio, con Tic.» | Tic a 60; alterna mano y DO; la 2.ª vez, fuerte arriba y suave abajo (b-gen-b150) | 8 notas alternadas ≥6 a tiempo; en la 2.ª, la fuerza no bloquea |
+| 8:55 | b-c1-060 «Ese DO de abajo sonó redondo.» | — | Nada (+0:10) |
 
-## P5.7 Música de verdad: «RE, RE, DO» en Estrellita · 9:30–12:45 · sala de Mozart, sin Mozart
-K. 265 entero a 72 (≈40 s). David toca **RE, RE, DO** en c. 7–8 y 23–24 (la semicorchea MI de c. 7 y 23 la toca la app; el DO es blanca: largo), y un toque con luz al final de c. 4 (SOL), 12 (RE), 16 (RE) y 20 (SOL), para no pasar de 7 s sin tocar.
+## P5.7 Música de verdad: DO contesta · 9:15–12:45 · sala con el clave
+Bach toca la pieza de Türk de P3, de 2 en 2 compases; en el hueco, David contesta con **DO** (la música espera hasta 4 s); al final de la pieza, el **DO final** con Bach.
 | t | Bach (id: texto) | Cambia | Espera → éxito |
 |---|---|---|---|
-| 9:30 | bp5-005: «La canción termina con RE, RE, DO. ¡Ese final es tuyo!» | — | Nada (5 s) |
-| 9:36 | — | pasada 1: todo con luz | RE RE DO en c. 7–8 y 23–24 (DO ≥1,17 s); éxito ≥4 de 6 notas de esos finales |
-| 10:20 | b-c1-074: «Ahora tu RE, RE, DO.» | pasada 2: RE RE DO sin luz; los otros toques con luz | Igual, sin luz |
-| 11:05 | b-c1-075: «Otra vez: RE, RE, DO, más suave todavía.» | pasada 3: sin luz y suave (< 60) | Notas ≥4 de 6; fuerza no bloquea |
-| 11:50 | b-gen-037: «¡Bravo! Lo lograste.» (aplauso de Bach y Tic) | — | Nada |
-| 11:56–12:45 | — | — | Margen |
+| 9:15 | bp5-022: «¿Te acuerdas de mi trencito? Hoy contesta DO.» | — | Nada (4 s) |
+| 9:20 | — | pasada 1: el DO del medio brilla en cada hueco | DO en ≤4 s ≥3 de 4, y el DO final |
+| 10:05 | b-gen-b150 (cambia: sin luz) | pasada 2: sin luz; el personaje dice la zona (Sansón o Tic) | Un DO en la zona ≥3 de 4 |
+| 10:50 | b-gen-b151 (cambia: suave) | pasada 3: DO sin luz, todos suaves | DO ≥3 de 4, < 60 |
+| 11:35 | b-gen-037 (aplauso; Tic «feliz») | — | Nada |
+| 11:41–12:45 | — | — | Margen |
 
 ## P5.8 Cierre · 12:45–13:15
-Bach dibuja DO y RE junto a dos negras en la hojita y la guarda en la carpeta. bp5-006 (nombre): «Hoy tocaste RE, RE, DO al final de la canción, David.» · bp5-007: «Mañana jugamos con una pluma y un tambor.» · b-c1-044 · b-gen-026.
+Bach dibuja una casita con techo negro y la palabra DO en la puerta, y la guarda en la carpeta. bp5-023 (nombre): «Hoy encontraste la casita de DO en todo el piano, David.» · bp4-009: «Mañana, DO conoce a su vecina.» · b-c1-044 · b-gen-026.
 
-## Pase y repetición
-- **Pase:** «busca RE» ≥2 de 3, ecos ≥3 de 4 y RE RE DO sin luz (pasada 2) ≥4 de 6 notas. Un pase basta (J).
-- Si no pasa: vuelve con b-gen-035 y b-gen-038 y algo nuevo (Bach canta «re, re, do» y David contesta en el piano).
+## Pase
+**Pase:** «busca un DO» ≥3 de 4 y la pasada 2 de P5.7. Si no pasa: b-gen-035, b-gen-038 y algo nuevo (el DO más grave del piano, «el abuelo DO»).
 
-## Voces nuevas
-Bach: bp5-001 a bp5-007 (7; bp5-006 con nombre). Banco: ninguna nueva. Reusa: bp4-004; b-c1-024, 044, 065, 074, 075, 088, 089, 117, 118, 121; b-gen-011, 021, 022, 026, 029, 037, 039, p05; banco b018, b027, b047, b052, b053, b057, b066, b067, b079, b091, b113–b117, b119, b121, b124, b139, b140, b143. Tic, Mozart, cantos: ninguno. **No se usa b-c1-073** (nombra a Mozart antes de que aparezca).
+## Voces
+**Nuevas (10):** bp2-001, bp2-002, bp2-003, bp2-004, bp2-005, bp3-003, bp4-009 (textos de la v1), bp5-021, bp5-022, bp5-023 (bp5-023 con nombre). **Banco nuevo:** ninguno. **Reusa:** bp4-021, bp4-025; b-c1-044, 055, 056, 060, 065, 066, 117; b-gen-011, 021, 022, 026, 037, 039, p05; banco b018, b021, b027, b053, b066, b094, b113–b117, b121, b124, b141, b145–b148, b150, b151. 
+**v1 sin uso (no generar):** bp5-004 a bp5-007 (RE sale de aquí: pasa a P6, que usa bp5-002 y bp5-003 de la v1).
 
 ## Verificar
-- c. 7 y 23: RE negra, RE corchea con puntillo + MI semicorchea (la toca la app), DO blanca en c. 8 y 24: según la transcripción; **VERIFICAR contra el PDF**.
-- Pulgar e índice sin número: confirmar con Daniel que los números (1–5) esperan a la L1.
+- Que b-c1-056 diga «abajo» por «a la izquierda»: con Sansón abajo = grave coincide; oírlo con Daniel.
+- La pieza de Türk termina en DO y sus huecos de 2 compases admiten un DO (VERIFICAR con la pieza elegida y con Daniel, a oído).
+- Cuántos DO tiene el piano de casa (88 teclas: 8; 61: 6). El éxito «≥5» vale para los dos.
 - Niño realista: pendiente.

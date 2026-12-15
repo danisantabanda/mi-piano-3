@@ -1,90 +1,86 @@
-# Guion del Preludio 6 · «La pluma y el tambor» (David)
-Guardián de la pedagogía, 15-dic-2026. Sigue `clase-1.md` §0 y `../estudios/preludio-v2.md`. Reglas: `../estudios/reglas-de-clase.md` y `../estudios/lista-de-calidad-de-clase.md`. Solo David: todo por voz, luz, dibujo y sonido.
+# Guion del Preludio 6 · «El dedo uno y el dedo dos» (David) · v3
+Guardián de la pedagogía, 15-dic-2026 (v3). Marco común: `../estudios/preludio-v2.md` §Marco. Respuesta de la app: `clase-1.md` §0.4. Solo David; en pantalla una mano dibujada con **el pulgar rojo (uno) y el índice azul (dos)**, y DO y RE del mismo color que su dedo; una sola palabra grande («RE»), después de tocarla. Sin números escritos: los dedos se dicen con la voz.
 
-**Obra:** tema de K. 265, de oído, en el piano de la sala (sin Mozart), por turnos con Bach. **Novedad:** Bach y David conversan en el piano: uno pregunta, el otro contesta. **Lo nuevo (1):** suave y fuerte (pluma y tambor), por turnos. **Mensaje de Dios:** Salmo 33:3. **Usa sin nombrar:** el turno (pregunta y respuesta), el puño. **Repasa:** RE (lo de ayer), DO RE DO largo, el pulso. **Prepara la L1:** los juegos suave y fuerte de §2.3b (b-c1-116, b-c1-086) y el «quién toca» (b-c1-118).
+**Obra:** Bach, Invención 1 en DO, BWV 772, c. 1–6 (la de P1), al clave: «tú empiezas, yo sigo»: David toca DO RE, el comienzo del motivo, en las entradas de c. 1, y Bach sigue; después, el pulso en la tecla grave que brilla (**por transcribir, VERIFICAR contra el PDF**). **Novedad:** DO tiene una vecina, entre las dos negras. **Lo nuevo (1):** dedos 1 y 2 en DO y RE vecinos (como juego). **Usa sin nombrar:** MI (la tercera tecla del gusanito y del motivo; solo con luz). **Repasa:** DO (P5), suave/fuerte (P4), el pulso (P1). **Prepara:** DO RE MI con dedos 1-2-3 de la L1 (§2.3b) y la mano «Mi mano» de su hoja de la L1.
 
 ## Presupuesto (piano nominal 13:15; tope 15:00; lápiz aparte)
 | Momento | Piano | Notas |
 |---|---|---|
-| P6.1 Primer sonido y postura corta | 0:00–0:40 | b-gen-011 |
-| P6.2 Calentamiento: fideo y lluvia suave | 0:40–1:40 | imitando |
-| P6.3 Repaso | 1:40–3:00 | 3 ítems |
-| P6.4 Lo nuevo: la pluma y el tambor | 3:00–6:00 | se toca, luego se nombra |
+| P6.1 Primer sonido, bienvenida y postura corta | 0:00–0:45 | b-gen-011 |
+| P6.2 Calentamiento: lluvia suave | 0:45–1:45 | imitando |
+| P6.3 Repaso | 1:45–2:45 | 3 ítems |
+| P6.4 Lo nuevo: el dedo uno en DO, el dedo dos en RE | 2:45–6:00 | se toca, luego se nombra |
 | P6.5 Hora del lápiz | aparte 1:30 | hoja `david-preludio-6` |
-| P6.6 Juegos por turnos y el Salmo | 6:00–9:30 | 2 juegos y el mensaje de Dios |
-| P6.7 Música de verdad: Estrellita por turnos | 9:30–12:45 | 2 pasadas, aplauso |
-| P6.8 Cierre | 12:45–13:15 | gancho: «quien tocaba la canción» |
+| P6.6 Juegos: ¿uno o dos? | 6:00–9:15 | 3 juegos |
+| P6.7 Música de verdad: tú empiezas, yo sigo | 9:15–12:45 | 3 pasadas, aplauso |
+| P6.8 Cierre | 12:45–13:15 | gancho: «el eco y la estatua» |
 
-**Manos en teclas (estimado):** 0:25 + 0:50 + 1:05 + 2:20 + 2:35 + 2:10 + 0:10 = 9:35 de 13:15 (**≈72 %**). **Primer sonido:** ≈0:04. **Pausa más larga:** ≈12 s (el Salmo, partido por un toque). **Se recorta primero:** el juego 2 de P6.6 (nunca el Salmo).
+**Manos en teclas:** 0:30 + 0:50 + 0:50 + 2:25 + 2:40 + 2:05 + 0:10 = 9:30 de 13:15 (**≈72 %**). **Primer sonido:** ≈0:04. **Pausa más larga:** ≈9 s. **Se recorta primero:** el juego 3 de P6.6.
 
-## P6.1 Primer sonido y postura corta · 0:00–0:40
-0:00 b-gen-021 → **primer sonido ≈0:04**, b-gen-022. 0:10 b-gen-011 + b-gen-039. 0:22 b-gen-p05. Margen.
+## P6.1 Primer sonido, bienvenida y postura corta · 0:00–0:45
+0:00 b-gen-021 → **primer sonido ≈0:04**, b-gen-022. 0:08 b-gen-b147 + bp4-009 (gancho de ayer) + b-gen-b148: en la casita de DO se enciende la ventana de la vecina. 0:16 b-gen-011 + b-gen-039. 0:28 b-gen-p05.
 
-## P6.2 Calentamiento: fideo y lluvia suave · 0:40–1:40 (ejercicio, no repertorio)
-Distinto del de ayer (el gusanito).
-| t | Bach (id: texto) | Espera → éxito |
-|---|---|---|
-| 0:40 | b-gen-b018: «Despertamos las manos. Hazlo igual que yo.» | Nada |
-| 0:44 | b-c1-125 (brazo de fideo), derecha y luego izquierda (b-gen-b021) | **Imitar:** una nota por caída, fuerza < 100 |
-| 1:10 | b-gen-b019: «Los dedos dan un paseo por las teclas.» | ≥6 notas en 10 s |
-| 1:25 | b-gen-b063: «Otra vez, despacito.» | ≥6 notas, más separadas |
-| 1:37 | b-gen-b066: «Así.» | Nada |
+## P6.2 Calentamiento: lluvia suave · 0:45–1:45 (ejercicio, no repertorio)
+0:45 b-gen-b018 · 0:49 b-c1-125 (brazo de fideo, derecha y luego izquierda con b-gen-b021; **imitar**: una nota por caída, fuerza < 100) · 1:15 b-gen-b019 (≥6 notas en 10 s) · 1:28 b-gen-b063 «Otra vez, despacito.» · 1:42 b-gen-b066.
 
-## P6.3 Repaso · 1:40–3:00 (sin ayuda primero)
+## P6.3 Repaso · 1:45–2:45 (sin ayuda primero)
 | ítem | Bach | Espera → éxito |
 |---|---|---|
-| RE (ayer) | b-c1-089: «Ahora RE, entre las dos negras.» | 2 RE (pájaro, oso), sin luz |
-| DO RE DO largo | bp5-004 | Notas y el último ≥1,4 s, sin barra |
-| RE RE DO con Tic | b-gen-b059: «Tic cuenta y tú tocas.» (Tic a 66) | RE RE DO a tiempo, DO largo |
+| DO en su casita (ayer) | b-gen-b027 + b-c1-065 (aparece Tic, Sansón, medio) | 3 DO en su zona, sin luz; ≥2 de 3 |
+| Las negras guiñan | bp2-005 | 2 DO en ≤4 s |
+| Tambor de DO, fuerte y suave (P4–P5) | bp3-003 + Tic a 60 | 8 notas alternadas; la fuerza no bloquea |
 
-## P6.4 Lo nuevo: la pluma y el tambor · 3:00–6:00 · sala con el clave
-Suave = fuerza < 55; fuerte = 80–115, sin aporreo (> 115: b-gen-b070 «Tu mano ya sabe. Despacito.» y se repite una vez). Calibrable por piano.
+## P6.4 Lo nuevo: el dedo uno en DO, el dedo dos en RE · 2:45–6:00 · sala con el clave
+Hasta las 3:30 **no se dice «RE»**.
 | t | Bach (id: texto) | Pantalla | Espera → éxito |
 |---|---|---|---|
-| 3:00 | b-gen-b045: «Tócalo igual que yo.» Bach toca DO RE DO muy suave | nada nuevo | DO RE DO; éxito: notas y fuerza < 55 |
-| 3:15 | b-gen-b045 (cambia: Bach toca fuerte) | — | DO RE DO, 80–115 |
-| 3:30 | bp6-001: «Suave, como una pluma. Fuerte, como un tambor. Sin golpear.» (nombre después de tocarlo) | aparecen una pluma y un tambor | Nada (5 s) |
-| 3:37 | b-gen-b023: «Toca suave, como una pluma.» | la pluma | RE DO, suave |
-| 3:50 | b-gen-b024: «Toca fuerte, como un tambor. Luego suave.» | el tambor y luego la pluma | RE RE DO fuerte, luego suave |
-| 4:15 | **¿Pluma o tambor?** b-gen-b094: «¿Fuerte o suave?» Bach toca un sonido; David contesta igual | el dibujo aparece después | 4 llamadas: pluma · tambor · tambor · pluma, en notas distintas (DO, RE, DO agudo, RE grave). Éxito: fuerza en el rango ≥3 de 4 |
-| 5:15 | bp6-002: «El tambor se va despacito, despacito… hasta la pluma.» (cambia: de fuerte a suave en 3 notas) | tambor → pluma | DO RE DO con fuerza bajando (cada nota menor que la anterior). Éxito 1 de 2 |
-| 5:45 | b-c1-061: «Tu sonido suave quedó muy bonito.» | — | Nada (+0:10) |
+| 2:45 | bp5-002: «Mira: entre las dos negras hay una blanca escondida. Tócala.» | brillan las dos negras del medio; la blanca entre ellas, apenas | RE 62 en ≤6 s |
+| 2:57 | b-gen-b146 · b-gen-b145 (abajo y arriba) | las dos negras graves, luego las agudas | RE < 60, luego RE > 62 |
+| 3:15 | b-c1-088: «Entre las dos negras vive RE, la vecina de DO.» (nombre después de tocarla tres veces) | los RE tocados en dorado; «RE» grande | Nada (5 s) |
+| 3:21 | bp6-021: «Tu pulgar es el dedo uno. Va en DO.» (Bach levanta el pulgar; el pulgar de la mano dibujada se pinta rojo) | DO rojo | DO con el pulgar, 2 veces (no se mide el dedo) |
+| 3:35 | bp6-022: «El dedo dos, su vecino, va en RE.» | índice y RE azules | RE con el índice, 2 veces |
+| 3:48 | bp5-003: «Pulgar en DO. Su vecino toca RE.» | los dos colores | **DO RE**, 1 vez |
+| 3:58 | b-c1-121: «Ahora al revés: RE, DO, una vez cada uno.» | — | RE DO |
+| 4:10 | b-c1-090: «Ahora DO, RE, DO, RE, uno por uno.» | — | 4 notas en orden ≥3 |
+| 4:30 | b-c1-091: «Ahora DO, RE, DO, RE, muy suave.» (cambia: suave) | la pluma | Igual, < 55 |
+| 4:50 | b-gen-b146 (cambia: abajo, con la otra mano) | Sansón; la mano izquierda dibujada (pulgar rojo, índice azul) | DO RE DO RE, zona grave ≥3 |
+| 5:15 | b-gen-b057 «Con Tic, a su ritmo.» (cambia: con pulso) | Tic a 60 | DO RE DO RE a tiempo ≥3 de 4 |
+| 5:40 | b-gen-b067 «Lo oí clarito.» | — | Nada (+0:15) |
 
 ## P6.5 Hora del lápiz · aparte (1:30)
-Hoja `david-preludio-6` (**por rehacer**): (1) *Pluma y tambor*: «Colorea la pluma suave.» (una pluma y un tambor; pinta la pluma de un color claro y el tambor de uno fuerte, según el ejemplo); (2) **Repaso**: «Colorea RE entre negras.»; (3) *Renglón*: puntos grandes (fuerte) y chiquitos (suave): «Rodea los puntos chiquitos.» Voces: b-gen-b113, b-gen-b114, b-gen-b115/b116/b117, b-gen-b121, b-gen-b124. Espera: cualquier tecla; 20 s b-c1-024; 3 min b-gen-029.
+Hoja `david-preludio-6`: (1) «Colorea el pulgar y DO.» (mano y teclado: el pulgar y DO del mismo color, el índice y RE de otro, según el ejemplo); (2) **Repaso**: «Colorea cada casita de DO.»; (3) *Renglón*: dos puntos vecinos, uno en la línea y otro justo encima: «Une los dos vecinos.»
 
-## P6.6 Juegos por turnos y el Salmo · 6:00–9:30
-| t | Quién: línea | Cambia | Espera → éxito |
-|---|---|---|---|
-| 6:00 | **Pregunta y respuesta.** Bach bp6-003: «Yo pregunto suave. Tú contestas fuerte.» | Bach: DO RE (suave) → David: DO RE (fuerte); Bach: RE DO RE → David igual | Notas y fuerza contraria; ≥2 de 3 |
-| 6:40 | bp6-004: «Ahora al revés: yo fuerte, tú suave.» | otra zona (pajarito), notas: RE RE DO | Igual |
-| 7:15 | **Quién toca.** b-c1-118: «Ahora toca tú, y yo te imito.» | David toca 2–3 notas, fuerte o suave; Bach imita la fuerza | 2 veces |
-| 7:50 | **Mensaje de Dios.** Bach bp6-005: «Escucha lo que dice la Biblia.» (Bach abre una Biblia grande) | — | **Toque:** DO RE DO suave, con la mano en la Biblia dibujada (≤8 s después) |
-| 8:05 | Bach bp6-006: «Hacedlo bien, tañendo con júbilo. Salmo treinta y tres.» | el Salmo a pluma (Daniel lo lee si quiere; David no necesita leer) | Nada (6 s) |
-| 8:12 | Bach bp6-007: «Tañer es tocar. Toquemos con alegría, para Dios.» | Bach se sienta al clave | **RE RE DO fuerte y alegre, con Bach;** luego RE RE DO suave. Éxito: notas; fuerza no bloquea |
-| 8:45 | b-gen-b071: «Qué sonido tan bonito.» | — | Nada (+0:40 de margen) |
-
-## P6.7 Música de verdad: Estrellita por turnos · 9:30–12:45 · sala de Mozart, sin Mozart
-K. 265 entero a 72 (≈40 s). David toca los finales que ya sabe: SOL (c. 4, luz), **RE RE DO** (c. 7–8, 23–24, sin luz), RE (c. 12, 16, luz), SOL (c. 20, luz).
+## P6.6 Juegos: ¿uno o dos? · 6:00–9:15
 | t | Bach (id: texto) | Cambia | Espera → éxito |
 |---|---|---|---|
-| 9:30 | bp6-008: «Primero todo suave, como una pluma.» | pasada 1: suave | Notas ≥6 de 9; fuerza media < 60 |
-| 10:20 | bp6-009: «Ahora por turnos: tú fuerte, yo en el medio, tú suave.» | pasada 2: parte A **fuerte**; parte B (c. 9–16) **Bach toca los finales en el clave y David hace puño y escucha** (≈13 s); parte A' **suave** | A fuerte (80–115) y A' suave (< 60) en ≥4 de 6 notas; ≤2 notas en B |
-| 11:15 | b-gen-037: «¡Bravo! Lo lograste.» (aplauso de Bach y Tic) | — | Nada |
-| 11:21–12:45 | — | — | Margen |
+| 6:00 | **¿Uno o dos?** b-gen-b041 «Toca con el dedo…» + clip bd1 «uno» o bd2 «dos» (plantilla del banco) | 6 llamadas rápidas: 1, 2, 2, 1, 2, 1; la mano dibujada se pinta después | DO para «uno», RE para «dos» en ≤4 s; ≥4 de 6 |
+| 7:05 | b-gen-b150 (cambia: abajo, con Sansón) | igual, zona grave, mano izquierda | ≥4 de 6 |
+| 7:55 | **Eco de vecinos.** b-c1-117 | DO RE DO · RE RE DO · DO DO RE · RE DO RE (el 3.º fuerte, el 4.º suave) | Notas en orden ≥3 de 4 |
+| 8:50 | b-c1-118 (cambia: quién toca) | David toca 2–3 notas con DO y RE; Bach imita | 1 vez |
+| 9:05 | b-gen-b073 | — | Nada |
+
+## P6.7 Música de verdad: tú empiezas, yo sigo · 9:15–12:45 · sala con el clave
+Bach toca BWV 772, c. 1–6 (≈26 s a 56). En cada entrada del motivo que empieza en DO (c. 1 arriba y c. 1 abajo, una octava más grave; las demás, si la transcripción las confirma) **brillan DO (rojo) y RE (azul)**: David toca **DO RE** y Bach sigue el motivo (la música espera, a su ritmo). Desde c. 3, David toca el pulso en la tecla grave que brilla (como en P1).
+| t | Bach (id: texto) | Cambia | Espera → éxito |
+|---|---|---|---|
+| 9:15 | bp6-023: «Mi Invención empieza con DO, RE. Tú empiezas, yo sigo.» | — | Nada (5 s) |
+| 9:21 | — | pasada 1: con luces de color | DO RE en las 2 entradas; pulso ≥60 % a tiempo |
+| 10:05 | b-gen-b150 (cambia: sin luces en las entradas; solo la mano dibujada) | pasada 2 | DO RE sin luz ≥1 de 2; pulso igual |
+| 10:50 | b-gen-b152 (cambia: arriba fuerte, abajo suave) | pasada 3 | Notas; la fuerza no bloquea |
+| 11:35 | b-gen-037 (aplauso; Sansón mueve la cola) | — | Nada |
+| 11:41–12:45 | — | — | Margen |
 
 ## P6.8 Cierre · 12:45–13:15
-Bach dibuja una pluma y un tambor en la hojita y la guarda en la carpeta. bp6-010 (nombre): «Hoy tocaste suave como una pluma y fuerte como un tambor, David.» · bp6-011: «Mañana conoces a quien toca esta canción.» · b-c1-044 · b-gen-026.
+Bach dibuja la mano con el pulgar rojo y el índice azul sobre DO y RE, y la guarda en la carpeta. bp6-024 (nombre): «Hoy tu dedo uno tocó DO y tu dedo dos tocó RE, David.» · bp6-025: «Mañana jugamos al eco y a la estatua.» · b-c1-044 · b-gen-026.
 
-## Pase y repetición
-- **Pase:** «¿pluma o tambor?» ≥3 de 4 y la pasada 2 de P6.7 (A fuerte, A' suave). Un pase basta (J).
-- Si no pasa: vuelve con b-gen-035 y b-gen-038 y algo nuevo (el eco que se va: fuerte, menos, menos, pluma).
+## Pase
+**Pase:** «¿uno o dos?» ≥4 de 6 (primera ronda) y DO RE sin luz en la pasada 2. Si no pasa: b-gen-035, b-gen-038 y algo nuevo (Bach toca el motivo entero, DO RE MI FA RE MI DO, y David lo empieza en otra octava).
 
-## Voces nuevas
-Bach: bp6-001 a bp6-011 (11; bp6-010 con nombre). Banco: ninguna nueva. Reusa: bp5-004; b-c1-024, 044, 061, 089, 118, 125; b-gen-011, 021, 022, 026, 029, 037, 039, p05; banco b018, b019, b021, b023, b024, b045, b059, b063, b066, b070, b071, b094, b113–b117, b121, b124. Tic, Mozart, cantos: ninguno.
+## Voces
+**Nuevas (7):** bp5-002, bp5-003 (textos de la v1), bp6-021 a bp6-025 (bp6-024 con nombre). **Banco nuevo:** ninguno; usa la plantilla b-gen-b041 + clips bd1 y bd2 (ya en el banco, §2 «Variables»). **Reusa:** bp2-005, bp3-003, bp4-009; b-c1-044, 065, 088, 090, 091, 117, 118, 121, 125; b-gen-011, 021, 022, 026, 037, 039, p05; banco b018, b019, b021, b027, b057, b063, b066, b067, b073, b113–b117, b121, b124, b145–b148, b150, b152.
+**v1 sin uso (no generar):** bp6-008 a bp6-011 (bp6-005, 006 y 007, el Salmo 33:3, pasan a P8, antes del concierto).
 
 ## Verificar
-- **Salmo 33:3, RV1960:** «Cantadle cántico nuevo; hacedlo bien, tañendo con júbilo.» Bach cita solo la segunda mitad: **VERIFICAR** el texto exacto antes de grabar.
-- Umbrales de fuerza en el piano de casa (calibrar pluma y tambor).
-- Finales de K. 265 según la transcripción: **VERIFICAR contra el PDF**.
+- BWV 772: qué entradas del motivo empiezan en DO en c. 1–6 y la nota grave de cada compás: **VERIFICAR contra el PDF**. Que la música espere el DO RE sin que se oiga cortada (oírlo con Daniel).
+- Plantilla b-gen-b041 + bd1/bd2 a 150 ms: probar que no suene a pegote (`banco-de-voces.md` §5).
 - Niño realista: pendiente.

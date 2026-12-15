@@ -1,77 +1,95 @@
-# Guion de la lección 2 · «El sonido largo» (Sarah)
-Guardián de la pedagogía, 8-dic-2026. Sigue las convenciones de `clase-1.md` §0 (teclas de control, quién suena, cómo responde la app, «cada día algo nuevo», nombre solo en saludo/cierre). Reglas de `../estudios/reglas-de-clase.md`: usar antes de nombrar, calentamiento de 1 min, guía de una página con 3 bloques y pentagrama, nada depende de papá. David hace esta lección ≈ 8 clases después de empezar su Preludio, con la misma estructura y a su paso.
+# Guion de la lección 2 · «El sonido largo» (Sarah y David)
+Guardián de la pedagogía, 8-dic-2026; **revisado el 15-dic** (revisión externa: saludo propio, sketch del libro, la blanca con pulso, criterio medible, voz en las correcciones). Sigue `clase-1.md` §0 (teclas de control, quién suena, cómo responde la app, elogio, estrellas, «cada día algo nuevo», nombre solo en saludo y cierre). Reglas: `../estudios/reglas-de-clase.md` y `../estudios/lista-de-calidad-de-clase.md`. **La misma lección para los dos;** David la hace después de su L1 (sus 8 Preludios van antes), a su ritmo y con menos letras (`../estudios/preludio-v2.md`).
 
-**Obra:** tema de K. 265 (Mozart): el dúo de la lección 1 más el final con el DO largo (compases 8 y 24). **Novedad:** la blanca «taaan» (dos pulsos, cabeza hueca). **Usa sin nombrar:** los cinco dedos (DO–SOL) en el calentamiento y la práctica, por imitación; FA y SOL se nombran en la lección 4.
+**Obra:** tema de K. 265 (Mozart), Estrellita con Mozart como el final de la L1, ahora con **el DO largo de c. 8 y 24** (`partituras/transcripciones/mozart-k265-tema.json`). **Novedad:** la blanca «taaan» (dos pulsos, cabeza hueca). **Usa sin nombrar:** DO RE MI con los dedos 1-2-3 en distintas alturas (FA y SOL no se piden: los dedos 4 y 5 no se enseñaron). **Sketch del libro:** Friedemann y la nota larga en el órgano (`../estudios/sketch-libro.md`).
 
-## Presupuesto (piano nominal 14:00; tope 15:00; la Hora del lápiz va aparte y no corre el reloj)
+## Presupuesto (piano nominal 13:15; tope 15:00; la Hora del lápiz va aparte)
 | Momento | Piano | Notas |
 |---|---|---|
-| 2.1 Bienvenida y postura | 0:00–1:15 | postura completa (3 primeras lecciones) |
-| 2.2 Calentamiento: cinco dedos | 1:15–2:15 | imitando, sin nombres |
-| 2.3 Repaso | 2:15–4:15 | tres ítems, primero sin ayuda |
-| 2.4 Lo nuevo: la blanca «taaan» | 4:15–7:45 | de cuerpo → una nota → melodía |
-| 2.5 Hora del lápiz | aparte 2:45 | la hoja `sarah-l2`, 3 bloques |
-| 2.6 Práctica dirigida | 7:45–10:45 | 3 rondas |
-| 2.7 Música de verdad | 10:45–13:30 | dúo K. 265 con el DO largo |
-| 2.8 Cierre | 13:30–14:00 | gancho: «mañana, un silencio» |
+| 2.1 Bienvenida, primer sonido y postura | 0:00–1:00 | plantilla con el gancho de la L1; postura completa (Sarah) o corta (David) |
+| 2.2 Calentamiento: DO RE MI en tres alturas | 1:00–2:00 | imitando, dedos 1-2-3 |
+| 2.3 Repaso | 2:00–3:30 | tres ítems, primero sin ayuda |
+| 2.4 Lo nuevo: el sketch y la blanca «taaan» | 3:30–7:00 | sketch ≤40 s → una nota → melodía |
+| 2.5 Hora del lápiz | aparte 2:45 | hojas `sarah-l2` / `david-l2`, 3 bloques |
+| 2.6 Práctica dirigida | 7:00–10:00 | 3 rondas; la 3.ª con Tic |
+| 2.7 Música de verdad | 10:00–12:45 | Estrellita con Mozart y el DO largo |
+| 2.8 Cierre | 12:45–13:15 | gancho: «mañana, un silencio» |
 
-## 2.1 Bienvenida y postura · 0:00–1:15
-Como 1 §2.1: Bach saluda (nombre del niño), cuatro gestos de postura con «Ahora tú.» (b-gen-039), respiración. Pausa de control al final.
+**Manos en teclas (estimado):** 0:35 + 0:50 + 1:10 + 2:15 + 2:20 + 1:45 + 0:10 = 8:05 de 13:15 (**≈61 %**). **Primer sonido:** ≈0:04. **Pausa más larga:** ≈13 s (el sketch, antes de su primer toque). **Se recorta primero:** la ronda 2 de 2.6.
 
-## 2.2 Calentamiento: cinco dedos · 1:15–2:15 (ejercicio, no repertorio)
-| t | Bach (id: texto) | Espera |
-|---|---|---|
-| 1:15 | b-c2-001: «Primero despertamos los dedos. Tócame esto, igual que yo.» | Nada |
-| 1:22 | Bach toca DO RE MI FA SOL y vuelve, lento, a pulso de Tic | **Imitar**: cinco teclas ascendentes y descendentes; se mide el pulso (±25 %), no la nota |
-| 1:50 | b-c2-002: «Otra vez, un poquito más rápido.» | Imitar a Tic 76 |
-| 2:08 | b-c2-003: «Así.» (asiente) | Nada |
-
-**Siembra técnica (ajuste de fundamentos): brazo de fideo (20 s dentro del minuto).** Sin explicar; no cambia el presupuesto (queda dentro del tiempo de la sección).
-| Bach (id: texto) | Espera |
-|---|---|
-| b-c2-024: «Brazo de fideo. Y ahora la mano redonda encima.» | Imitar; no se mide |
-
-David: lo hace como juego (el brazo de fideo que cae).
-
-## 2.3 Repaso · 2:15–4:15 (sin ayuda primero; aporreo no cuenta)
-| ítem | Bach | Espera |
-|---|---|---|
-| DO RE MI | b-c2-004: «¿Te acuerdas de DO, RE y MI? Tócalos.» | DO RE MI y MI RE DO, a tu ritmo |
-| La negra «tan» | b-c2-005: «Ahora cuéntalas con Tic: tan, tan, tan, tan.» | 4 negras en cualquier nota, a tempo |
-| «MI MI RE RE DO» | b-c2-006: «Esta es la frase de Mozart. Tócala.» | La frase; sin ayuda; si falla, la app da el eco |
-
-## 2.4 Lo nuevo: la blanca «taaan» · 4:15–7:45
-| t | Quién: línea | Gesto/pantalla | Espera |
+## 2.1 Bienvenida, primer sonido y postura · 0:00–1:00
+**Saludo propio de la L2 (nunca «Hoy conocerás a…»; vale para toda lección que no sea la primera).** b-gen-035 ya sonó al elegir el retrato.
+| t | Bach (id: texto) | Pantalla | Espera → éxito |
 |---|---|---|---|
-| 4:15 | Bach b-c2-007: «Mira a Tic. Se queda quieto… ¿cuánto dura un tic que no se acaba?» | Tic detenido, brazos de Bach abiertos | Nada |
-| 4:30 | Bach b-c2-008: «Hay sonidos cortos: tan. Y sonidos largos: taaan. Ahora tú, con los brazos.» | Bach estira los brazos; cuadro con Sarah | Mover los brazos 2 tics (cuerpo) |
-| 5:00 | Bach b-c2-009: «El sonido largo dura dos tics. Escucha: taaan.» | Suena un DO largo, 2 pulsos | Nada |
-| 5:20 | Bach b-c2-010: «Tócame un DO, y espera dos tics.» | DO brilla | **Espera. DO** sostenido ≥ 1,5 pulsos (blanca) |
-| 5:50 | Bach b-c2-011: «Mira: la cabeza de la blanca va hueca. La negra va rellena.» | Muestra las dos figuras con el nombre debajo | Nada |
-| 6:15 | Bach b-c2-012: «Tan, tan, taaan. Tócalo: MI, RE, DO largo.» | Brillan MI RE DO; DO con cabeza hueca | **Espera. MI RE DO(taaan)**; nota y duración; escalera espera → a tu ritmo → a tempo |
-| 7:15 | Bach b-c2-013: «Bien. El sonido largo canta.» | — | Nada (+0:30 margen) |
+| 0:00 | b-gen-021: «Si me oyes, toca la tecla más aguda del piano.» | piano con la estrellita | **PRIMER SONIDO ≈0:04.** b-gen-022 |
+| 0:08 | **Plantilla b-gen:** b-gen-b147 «¿Te acuerdas de lo que te prometí?» + **el gancho que sonó en el cierre de la L1** (mismo audio: b-c1-087 «En la próxima lección: la nota larga.»; o b-c1-131 «Mañana seguimos con el libro de Bach.» si fue ese) + b-gen-b148 «¡Hoy es el día!» | la página de la L1 en el cuaderno, con la línea «Próxima lección…» | Nada (≈7 s) |
+| 0:15 | Postura: **Sarah** (2.ª de sus 3 primeras lecciones) los 4 gestos tocados (b-gen-p01 · p02 · p03 · p04 + b-gen-039); **David**, corta (b-gen-011 + b-gen-039) | — | Una tecla por gesto |
+| 0:50 | b-gen-p05 | — | Nada (+0:05) |
+
+## 2.2 Calentamiento: DO RE MI en tres alturas · 1:00–2:00 (ejercicio, no repertorio)
+| t | Bach (id: texto) | Espera → éxito |
+|---|---|---|
+| 1:00 | b-gen-b018: «Despertamos las manos. Hazlo igual que yo.» | Nada |
+| 1:04 | Bach toca DO RE MI RE DO con 1-2-3-2-1 en el DO del medio, a pulso de Tic (60) | **Imitar**: 5 notas, dedos 1-2-3; se mide el pulso (±25 %) |
+| 1:20 | b-gen-b145 «Arriba, donde vuela Tic.» (cambia: un DO más arriba) | Igual, en el DO agudo |
+| 1:35 | b-gen-b064 «Otra vez, un poquito más rápido.» (cambia: Tic a 76, en el DO del medio) | Igual |
+| 1:48 | b-c1-125 (brazo de fideo y la mano redonda) | Imitar; no se mide |
+| 1:57 | b-gen-b066 «Así.» | Nada |
+**No se piden FA ni SOL ni los dedos 4 y 5** (no se han enseñado).
+
+## 2.3 Repaso · 2:00–3:30 (sin ayuda primero; aporreo no cuenta)
+| ítem | Bach | Espera → éxito |
+|---|---|---|
+| DO RE MI con 1-2-3 (L1) | b-gen-b028 «Esto ya lo sabes. Tócalo.» | DO RE MI y MI RE DO, a su ritmo; ≥5 de 6 |
+| La negra «tan» con Tic (L1) | b-gen-b059 «Tic cuenta y tú tocas.» | 4 negras en DO, a tempo 60 (±0,22 s); ≥3 de 4 |
+| «MI MI RE RE» fuerte y suave (L1, juego 3) | b-gen-b028 + b-gen-b053 «Ahora más suave.» | La frase sin ayuda; la 2.ª vez < 55. Si falla: la app da el eco |
+
+## 2.4 Lo nuevo: el sketch y la blanca «taaan» · 3:30–7:00 · sala con el clave
+**Primero el sketch (≤40 s, `../estudios/sketch-libro.md`):** el niño toca la nota larga con Friedemann antes de que se nombre; la palabra «blanca» llega aquí después.
+| t | Quién: línea | Pantalla | Espera → éxito |
+|---|---|---|---|
+| 3:30 | **Sketch del libro** (sk-l2-001 a sk-l2-004, guion en `sketch-libro.md`) | el órgano, Friedemann, la vela quieta | Dos DO sostenidos ≥1,4 s con el órgano (Tic a 60) |
+| 4:10 | Bach b-c2-009: «El sonido largo dura dos tics. Escucha: taaan.» | DO largo, 2 pulsos; Tic marca 2 tics | Nada (4 s) |
+| 4:16 | Bach b-c2-010: «Tócame un DO, y espera dos tics.» | DO brilla; una barra se llena mientras se sostiene | **DO mantenido ≥1,4 s con Tic a 60.** Si suelta antes: la barra queda a medias (nunca roja) y Bach dice **b-gen-b149 «Sostén, que ese dura dos tics.»**; otro intento con la otra mano (cambia) |
+| 4:45 | Bach b-c2-011: «Mira: la cabeza de la blanca va hueca. La negra va rellena.» (**aquí se nombra la blanca**) | las dos figuras grandes con su nombre (David: solo las figuras) | Nada (5 s) |
+| 4:51 | Bach b-c2-012: «Tan, tan, taaan. Tócalo: MI, RE, DO largo.» | **pentagrama pequeño con negra, negra, blanca (MI RE DO)** mientras suena «tan, tan, taaan»; brillan MI RE DO | **MI RE DO(taaan)**: notas y DO ≥1,4 s. Escalera: espera → a su ritmo → a tempo (Tic 60). Corta: b-gen-b149 |
+| 6:10 | b-gen-b071 «Qué sonido tan bonito.» | — | Nada (+0:45 de margen) |
+
+**Pentagrama responsivo (para la app):** una **negra** que se ilumina **sigue rellena** (cabeza dorada llena); una **blanca** se ilumina **con la cabeza hueca** (contorno dorado y el hueco claro) y su barra de duración se llena mientras se sostiene. Nunca se vuelve rellena una blanca ni hueca una negra al encenderse.
 
 ## 2.5 Hora del lápiz · aparte (2:45) · rincón del escritorio
-La hoja **Guía de Sarah · lección 2** (código: `clase/guia/hojas.js`, id `sarah-l2`): (1) *Corto y largo*: unir la negra y la blanca con «tan» y «taaan» y contar sus pulsos; (2) *Cinco dedos, cinco teclas*: unir cada dedo con su tecla (solo DO RE MI con nombre); (3) *La blanca «taaan»*: calcar MI · RE · DO taaan en el pentagrama, con la cabeza de la blanca hueca. Voces: Bach b-c2-014 «Toma tu lápiz; hoy hay tres cosas en tu hoja.» · b-c2-015 «Primero, une cada figura con su sonido.» · b-c2-016 «Ahora, cada dedo con su tecla.» · b-c2-017 «Y calca la frase en el pentagrama.» Espera: cualquier tecla = terminé; a los 20 s, b-c1-024; a los 3 min, b-gen-029.
+Hoja `sarah-l2` (David: `david-l2`, colorear y trazar; `clase/guia/hojas.js`): (1) *Corto y largo*: unir la negra y la blanca con «tan» y «taaan» y contar sus pulsos (David: colorear la negra llena y trazar la blanca); (2) **Repaso** *Tres dedos, tres teclas*: unir los dedos 1, 2 y 3 con DO, RE y MI (sin dedos 4 y 5); (3) *La blanca «taaan»*: calcar MI · RE · DO taaan en el pentagrama, con la cabeza de la blanca hueca. **El recuadro del bloque 3 no corta el renglón «tan, tan, taaan»** (el renglón entero, con sus tres palabras, queda dentro). Voces, un paso cada vez (se espera la tecla entre uno y otro): b-gen-b113 + b-gen-b114 · b-c2-015 «Primero, une cada figura con su sonido.» · b-c2-016 «Ahora, cada dedo con su tecla.» · b-c2-017 «Y calca la frase en el pentagrama.» Espera: cualquier tecla = terminé; antes de 20 s, b-c1-024; a los 3 min, b-gen-029.
 
-## 2.6 Práctica dirigida · 7:45–10:45
-| Ronda | Bach | Cambia | Espera |
+## 2.6 Práctica dirigida · 7:00–10:00
+**Una ronda que cambia de patrón lo anuncia con voz** (b-gen-b150 y la consigna nueva) y Bach la toca antes una vez.
+| Ronda | Bach | Cambia | Espera → éxito |
 |---|---|---|---|
-| 1 | b-c2-018 «MI, RE, DO largo.» | blanca final, a tu ritmo | 4 veces, ≥80 % |
-| 2 | b-c2-019 «Ahora DO, RE, MI, y MI largo.» | la blanca cambia de lugar (nunca 3 iguales seguidas) | 4 veces |
-| 3 | b-c2-020 «Cinco dedos, con tan y taaan, como yo.» | cinco dedos con ritmo tan/taaan imitando | 4 veces |
-Si no pasa: se repite en «espera» con la nota brillando. Si aporrea 2 veces seguidas: 30 s de cuerpo (b-c1-052) y retoma.
+| 1 | b-c2-018 «MI, RE, DO largo.» | blanca final, a su ritmo | 4 veces; notas y DO ≥1,4 s ≥3 de 4 |
+| 2 | b-gen-b150 «Ojo, ahora cambia. Escucha primero.» + b-c2-019 «Ahora DO, RE, MI, y MI largo.» | la blanca cambia de lugar | 4 veces; MI ≥1,4 s ≥3 de 4 |
+| 3 | b-gen-b150 + b-c2-025 «Ahora con Tic: tan, tan, taaan.» | **con Tic sonando a 60:** MI y RE a pulso (±0,22 s) y DO ≥1,4 s | 4 veces; ≥3 de 4 con las negras a tiempo y la blanca sostenida |
+Corta: b-gen-b149 (voz) y la barra a medias (pantalla). Si no pasa: se repite en «espera» con la nota brillando. Si aporrea 2 veces seguidas: 30 s de cuerpo (b-gen-018) y retoma.
 
-## 2.7 Música de verdad: el dúo con el DO largo · 10:45–13:30 · sala con Mozart
-Como lección 1 §2.6 (Estrellita completa, tres entradas), con una diferencia: **en la entrada 1 («MI MI RE RE DO») el último DO se sostiene como blanca** (la app lo pide con la cabeza hueca). Mozart: m-gen (saludo) y m-c2-001 «Mi final también tiene sonido largo.» Bach: b-c2-021 «Mozart te espera. Ahora el final es largo.»
+## 2.7 Música de verdad: Estrellita con Mozart y el DO largo · 10:00–12:45 · sala con Mozart
+Como el final de la L1 (§2.6, capa 3 «con pocas luces»), **a 60** para que el DO largo quepa: **en c. 8 y 24 el DO es una blanca** (cabeza hueca en el pentagrama; barra que se llena).
+| t | Quién: línea | Pantalla | Espera → éxito |
+|---|---|---|---|
+| 0:00 | **Mozart:** «Mi final también tiene sonido largo.» (m-c2-001) | Mozart grande; luego se retira | **Toque:** DO largo con luz (≥1,4 s) |
+| 0:07 | Tic cuenta «un, dos · un, dos» (t-gen-001, 002) | la partitura entera | Nada (3 s) |
+| 0:10–1:00 | — | Estrellita con pocas luces; Mozart, mano izquierda | Sarah a tempo (±0,30 s); David a su ritmo. **DO de c. 8 y 24 ≥1,4 s**; corto: b-gen-b149 al final de la frase, sin parar la música |
+| 1:00 | Bach b-gen-037 · Mozart m-gen-001 | aplauso de los tres; estrellas por lo tocado | Nada (6 s). El «¡Bravo!» único |
+| 1:06–2:45 | — | — | Margen |
 
-## 2.8 Cierre · 13:30–14:00
-Bach b-c2-022 (nombre): «Hoy aprendiste que hay sonidos largos. Tu mano de hoy…». b-c2-023: «Mañana, un silencio.» Cinta: sello 7. El niño marca en su guía.
+## 2.8 Cierre · 12:45–13:15
+Bach b-c2-026-s / b-c2-026-d (nombre): «Hoy tocaste tu primer sonido largo, con Mozart, Sarah.» / «…, David.» · b-c2-023: «Mañana, un silencio.» (el gancho que repetirá la plantilla de la L3) · b-c1-044 · b-gen-023-s / -d. Cinta: sello 7.
 
-## Voces nuevas de esta lección (para generar en tanda)
-Bach: b-c2-001 a b-c2-023 (23 frases, textos arriba; b-c2-022 lleva el nombre del niño: dos versiones, Sarah y David). Mozart: m-c2-001. Tic: ninguna nueva. Cantos: ninguno. Total: 24 audios + 1 versión de nombre.
-Siembra técnica (ajuste de fundamentos, 14-dic-2026): Bach: b-c2-024 (1 frase, textos arriba; se suman a las de arriba). Tic, Mozart, cantos: ninguno nuevo.
+## Voces de esta lección
+**Bach, nuevas (12 textos, 13 audios):** b-c2-009, 010, 011, 012, 015, 016, 017, 018, 019, 023, **b-c2-025 «Ahora con Tic: tan, tan, taaan.»**, **b-c2-026-s «Hoy tocaste tu primer sonido largo, con Mozart, Sarah.» / -d «…, David.»** **Mozart:** m-c2-001 «Mi final también tiene sonido largo.» **Sketch:** sk-l2-001 a sk-l2-004 (`sketch-libro.md`). **Banco nuevo:** b-gen-b147, b148, b149 «Sostén, que ese dura dos tics.», b150. **Reusa:** b-c1-024, 044, 087 o 131, 125; b-gen-021, 022, 023-s/-d, 029, 035, 037, 039, p01–p05, 011; banco b018, b028, b053, b059, b064, b066, b071, b113, b114, b145; m-gen-001; t-gen-001, 002.
+**Sin uso desde el 15-dic (no generar):** b-c2-001 (→ b-gen-b018), 002 (→ b064), 003 (→ b066), 004 y 006 (→ b028), 005 (→ b059), 007 y 008 (el sketch los reemplaza), 013 (→ b071), 014 (→ b113 + b114), 020 (pedía cinco dedos), 021 (lo dice Mozart), 022 (terminaba en «Tu mano de hoy…», frase huérfana), 024 (→ b-c1-125, mismo texto).
 
 ## Verificar
-- Digitación de DO largo (dedo 3 o 1) con Daniel el viernes.
-- Que la app mida «sostener ≥ 1,5 pulsos» sin penalizar al niño que levanta pronto (el primer día se acepta ≥ 1 pulso y Bach dice «un poquito más»).
+- Digitación del DO largo (dedo 3 o 1) con Daniel el viernes.
+- Criterio de la blanca: **tecla mantenida ≥1,4 s con Tic a 60** (70 % de 2 s). El primer intento de la lección acepta ≥1 s y Bach dice b-gen-b149; desde la ronda 1 de 2.6 rige 1,4 s. En Estrellita a 60, c. 8 y 24 igual.
+- Estrellita a 60 en 2.7 (en la L1 el final va a 72): oírlo con Daniel.
+- Hoja `sarah-l2` / `david-l2`: bloque 2 sin dedos 4 y 5; recuadro del bloque 3 que no corte «tan, tan, taaan» (Código: `hojas.js`).
+- Que la app guarde el gancho que sonó en la L1 (b-c1-087 o b-c1-131) para la plantilla de 2.1.
+- Niño realista: pendiente.
