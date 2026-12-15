@@ -31,7 +31,7 @@ arte.forEach(a => { const propio = path.join(__dirname, 'arte', a + '.webp'); fs
 
 // ---- sonidos opcionales de ElevenLabs: clase/sfx/<id>.mp3 → web/clase/sfx/ (si no hay archivo, la app usa su respaldo) ----
 fs.mkdirSync(path.join(WEB, 'sfx'), { recursive: true });
-const SFX_IDS = ['sello', 'arpa-seccion', 'arpa-cierre', 'pluma', 'pagina', 'sello-pagina', 'vela-soplo', 'aplauso-sala', 'campanita-tic', 'tic-1', 'tic-2', 'tic-3', 'tic-4'];
+const SFX_IDS = ['sello', 'arpa-seccion', 'arpa-cierre', 'pluma', 'pagina', 'sello-pagina', 'vela-soplo', 'aplauso-sala', 'campanita-tic', 'respira-in', 'respira-out', 'tic-1', 'tic-2', 'tic-3', 'tic-4'];
 const sfxDir = path.join(__dirname, 'sfx'), sfx = fs.existsSync(sfxDir) ? fs.readdirSync(sfxDir).filter(f => /\.mp3$/i.test(f) && SFX_IDS.includes(f.replace(/\.mp3$/i, ''))).map(f => f.replace(/\.mp3$/i, '')) : [];
 sfx.forEach(id => fs.copyFileSync(path.join(sfxDir, id + '.mp3'), path.join(WEB, 'sfx', id + '.mp3')));
 // la cuenta de Tic con su voz (Winki): t-gen-001..004 (un, dos, tres, cuá) se cargan como sonidos para que caigan exactos en el pulso
