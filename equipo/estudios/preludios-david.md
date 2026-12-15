@@ -45,7 +45,7 @@ Los minutos sobrantes (hasta 15) son pausas, transiciones y «otra vez» pedidos
 | 5 | La casita del DO | El hueso de Sansón | Fuerte y suave con giro | Tren | Pinta el DO junto a las 2 negras | «Mañana, un dedo y otro dedo» |
 | 6 | Dedo 1 y dedo 2 | DO con el dedo 1, RE con el 2 (vecinos) | Hueso con giro | Fuerte y suave | Colorea dedos 1 y 2 | «Mañana, el silencio» |
 | 7 | Eco y estatua | Eco de 2–3 notas (DO RE) | Estatua | Hueso | Colorea la mano que se queda quieta | «Mañana, el concierto» |
-| 8 | Concierto para Sansón | Concierto (pulso + DO RE + fuerte/suave) | Estatua con Tic | Eco | Programa del concierto | «Mañana, el cuaderno de Friedemann» |
+| 8 | Concierto para Sansón | Concierto (pulso + DO RE + fuerte/suave) | Estatua con Tic | Eco | Programa del concierto | «Mañana, un libro muy especial» |
 
 > **Orden fijado con Pedagogía (15-dic):** P3 trenes antes de la casita del DO; P4 fuerte y suave. Sin Estrellita ni Mozart en los Preludios. Dedos con número solo desde P6.
 
@@ -58,7 +58,7 @@ Los minutos sobrantes (hasta 15) son pausas, transiciones y «otra vez» pedidos
   - cartelas y subtítulos apagados; todo por voz y gesto;
   - la partitura se ve con cabezas de nota en el color de su tecla.
 - **Antes de entrar:** el cierre del Preludio 8 es la entrega: Bach ata la cinta (8 cuentas) al cuaderno cerrado, que se abre en la Lección 1.
-  - **Qué recibe David exactamente en la entrega (propuesta para fijar con Pedagogía):** (1) la cinta con las 8 cuentas de colores, atada por Bach; (2) su «programa del concierto» del P8, que queda como primera hoja del cuaderno; (3) una frase de Bach: «Ya sabes caminar con la música. Mañana abrimos el libro de Friedemann». Nada más: el libro, DO RE MI y Mozart abren en la L1.
+  - **Qué recibe David exactamente en la entrega (propuesta para fijar con Pedagogía):** (1) la cinta con las 8 cuentas de colores, atada por Bach; (2) su «programa del concierto» del P8, que queda como primera hoja del cuaderno; (3) una frase de Bach: «Mañana te enseño un libro muy especial.» (bp8-009, sin nombrar a Friedemann: su historia la cuenta Bach en la L1). Nada más: el libro, DO RE MI y Mozart abren en la L1.
 
 ## 6. Medida, dominio y panel
 - **Preludios 1–4:** miden participación (manos en las teclas ≥ 60 %, notas por tic), no acierto. «Dominado» = completó los 2 juegos con ganas.
