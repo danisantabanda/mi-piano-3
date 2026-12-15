@@ -71,3 +71,18 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 ## 9-dic-2026 · El acompañamiento sigue al niño (Daniel)
 - Daniel probó Estrellita en capas: «¡AMÉ ESTO! Que el acompañamiento los siga» (la mano izquierda de Mozart suena con cada nota que el niño toca, y espera si se demora). **Úsese a cada rato** en todas las lecciones y obras: el acompañamiento sigue al niño, no al revés.
 - En Estrellita el niño toca TODAS las notas de la melodía, incluida la semicorchea de los compases 7, 15 y 23 (aunque aún no la haga a ritmo); la app ya no la toca por él.
+## 8-dic-2026 · Gesto de silencio
+- Silencio = **puño cerrado** (no manos abiertas). Aparece desde las lecciones 3 y 4; la clase 1 no lo usa. Aplicar al escribir esas lecciones (guion, guías y código).
+- Calentamientos (propuesta de Pedagogía, sin confirmar): uno de 1 min por clase, rotando; son ejercicio, no repertorio. El tipo Hanon sale de Hanon/Schmitt/Czerny en IMSLP, nunca inventado.
+
+## 8-dic-2026 · Escaleta de 30 clases
+- Daniel APROBÓ la escaleta 1–30 (https://claude.ai/artifact/ULDq7s5auRnCdVJkmSxrVt): sin fechas, uso 6 días a la semana, se avanza por dominio (~5 semanas); conciertos cada ~12 clases (12 y 24).
+- Excepción a «nada externo»: el Kyrie de la Misa en si menor BWV 232 se escucha con un video de YouTube incrustado, guiado por Bach; hay que elegir una grabación limpia.
+- Por confirmar: Preludio de David de ~8 clases.
+
+## 14-dic-2026 · Ritmo de producción y escaletas
+- Daniel eligió: aprobar escaletas **de a 30** (una unidad) y producir **2 a 3 clases por día**. De la 91 en adelante, escaleta en 4 líneas hasta entrar a la tanda. Daniel prueba al piano 1 de cada 10 clases.
+- Cada clase pasa por un revisor distinto (Fable) antes de que Daniel la vea; cada error nuevo se vuelve una prueba automática.
+- Ningún plan de clase sale sin: ≤15:00 de piano, manos en teclas ≥60 %, primer sonido <20 s, ≤1 concepto nuevo, 8–12 voces nuevas (resto del banco b-gen), una línea «Sorpresa:».
+
+- 14-dic (aprobado por Daniel el 15-dic): Beethoven. Voz = candidata A «Beethoven · Mi Piano» (pr0RR4Cux4r2ZAYhcdT6). Entra en la clase 16 (visita), vuelve en la 18 (portazo, «fuerte con cariño»), maestro principal en 37–40. Sus 7 hojas (charlas/clase-1-diseno/hojas/beethoven/) aprobadas: «me gustó». Frases be-c16-001…006 y be-c18-001…004 en voces/beethoven/.
