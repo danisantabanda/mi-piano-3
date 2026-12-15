@@ -138,7 +138,9 @@ const A = {
     lp.connect(g); g.connect(K.bus('efectos')); A.pad = { g, os, ctx }; } catch (e) { A.pad = null; } },
   padOff(seg) { const P = A.pad; if (!P) return; A.pad = null; try { const t = P.ctx.currentTime, s = seg || 3; P.g.gain.cancelScheduledValues(t); P.g.gain.setValueAtTime(Math.max(.0001, P.g.gain.value), t); P.g.gain.linearRampToValueAtTime(.0001, t + s); P.os.forEach(o => o.stop(t + s + .1)); } catch (e) { } },
   // respirar: un soplo suave de aire (ruido filtrado) que sube al inhalar y baja al exhalar, del largo del círculo
-  soplo(dir, seg) { if (!A.listo) return; try { const K = KitSonido, ctx = K.contexto(), t0 = K.ahora() + .03, n = Math.floor(ctx.sampleRate * (seg + .3)), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0); let l = 0; for (let i = 0; i < n; i++) { l = l * .86 + (Math.random() * 2 - 1) * .14; d[i] = l * 3.2; }
+  // la respiración real (inhalar / exhalar, ElevenLabs); si faltan los archivos, el soplo de ruido filtrado
+  soplo(dir, seg) { Sfx.suena(dir === 'in' ? 'respira-in' : 'respira-out', () => A.soploSint(dir, seg)); },
+  soploSint(dir, seg) { if (!A.listo) return; try { const K = KitSonido, ctx = K.contexto(), t0 = K.ahora() + .03, n = Math.floor(ctx.sampleRate * (seg + .3)), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0); let l = 0; for (let i = 0; i < n; i++) { l = l * .86 + (Math.random() * 2 - 1) * .14; d[i] = l * 3.2; }
     const src = ctx.createBufferSource(); src.buffer = buf; const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = .8; const g = ctx.createGain(), ent = dir === 'in';
     bp.frequency.setValueAtTime(ent ? 700 : 1700, t0); bp.frequency.linearRampToValueAtTime(ent ? 1700 : 650, t0 + seg);
     g.gain.setValueAtTime(.0001, t0); if (ent) { g.gain.linearRampToValueAtTime(.55, t0 + seg * .85); g.gain.linearRampToValueAtTime(.0001, t0 + seg + .2); } else { g.gain.linearRampToValueAtTime(.5, t0 + seg * .15); g.gain.linearRampToValueAtTime(.0001, t0 + seg); }
