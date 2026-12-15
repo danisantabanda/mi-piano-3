@@ -1,0 +1,13 @@
+{
+ "unidad": 0,
+ "clases": "1-12",
+ "revisado_por": "",
+ "flow_elevenlabs": "",
+ "tope_creditos": 15000,
+ "voces": {"bach": "2lj4aExF052KSi14NJCI", "mozart": "Z4xMMei7qJ1IRLfYRLmE", "tic": "XgzC6sja29Hfrswp9tbu"},
+ "alias": "nombres escritos fonéticos: Yójan Sebástian Baj, Mótsart, Frídeman, Láipsig",
+ "frases": [
+  {"id": "b-c003-001", "clase": 3, "voz": "bach", "emocion": "asombrado", "texto": "…", "sorpresa": "O4", "archivo": "audio/voces/c003/b-c003-001.mp3", "estado": "pedido|generado|bajado|aprobado"}
+ ],
+ "usa_banco": ["b-banco-012", "b-banco-097"]
+}

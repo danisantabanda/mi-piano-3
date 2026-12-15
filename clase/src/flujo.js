@@ -59,7 +59,11 @@ async function mostrarPortada() {
   A.iniciar(); Portada.arranca(); setTimeout(() => { if (C.pantalla === 'portada' && (ritmoAudioBloqueado() || !A772.ok)) V.toque.style.display = 'block'; }, 900); // sigue sin cortes: la música ya sonaba desde el logo
   // esperar el DO: tecla que no es DO → el DO más cercano brilla + b-gen-034; a la 2.ª equivocada, cualquier tecla abre
   let malas = 0, hecho = false, ult = T.vt;
-  const dicho = T.en(6, function rep() { if (hecho || C.pantalla !== 'portada') return; if (Entrada.dispositivos.length === 0 && !C.arr.huboPiano) { V.aviso('No encuentro el piano. Revisa que esté encendido y conectado.', true); fondo(Voz.decir('bach', 'b-gen-013')); } else { V.aviso(null); fondo(Voz.decir('bach', 'b-gen-033')); } T.en(15, rep, true); }, true);
+  const dicho = T.en(6, function rep() { if (hecho || C.pantalla !== 'portada') return; if (Entrada.dispositivos.length === 0 && !C.arr.huboPiano) {
+      let bt = document.getElementById('btn-teclado-pantalla'); if (!bt) { bt = document.createElement('div'); bt.id = 'btn-teclado-pantalla'; bt.textContent = 'Papá o mamá: usar el teclado en pantalla'; bt.addEventListener('pointerdown', ev => { ev.stopPropagation(); G.d.ajustes.teclado = true; G.guardar(); bt.style.display = 'none'; V.aviso('Teclado en pantalla activado. Toca el DO.', true); lg('teclado-pantalla', { desde: 'portada' }); }); V.E.appendChild(bt); } bt.style.display = G.d.ajustes.teclado ? 'none' : 'block';
+      if (!navigator.requestMIDIAccess) { V.aviso('Este navegador no puede conectarse al piano (iPad y Safari no tienen MIDI). Papá o mamá: abran la clase en Chrome, en un computador o en Android, o activen el teclado en pantalla.', true); lg('sin-soporte-midi', {}); } // distinto del cable suelto: no se repite la voz de «llama a papá»
+      else { V.aviso('No encuentro el piano. Revisa que esté encendido y conectado.', true); fondo(Voz.decir('bach', 'b-gen-013')); }
+    } else { V.aviso(null); { const bt = document.getElementById('btn-teclado-pantalla'); if (bt) bt.style.display = 'none'; } fondo(Voz.decir('bach', 'b-gen-033')); } T.en(15, rep, true); }, true);
   const r = await new Promise(res => { Esc.libre = e => { if (hecho) return; ult = T.vt; if (e.n % 12 === 0 && !Ctl.esControl(e.n)) { hecho = true; res('do'); } else if (malas >= 1) { hecho = true; res('otra'); } else { malas++; let c = Math.round((e.n - 0) / 12) * 12; c = Math.max(36, Math.min(96, c)); V.kb.pista([V.kb.plegar(c) % 12 === 0 ? c : 60], true); fondo(Voz.decir('bach', 'b-gen-034')); lg('portada-mala', { n: e.n }); } }; });
   Esc.libre = null; T.cancelar(dicho); Portada.parar(); V.toque.style.display = 'none'; { const lt = $('.letrero', p); lt.style.animation = 'none'; lt.style.opacity = 0; } V.kb.pista([]); A.glissando(); lg('portada-do', { r });
   await dormirG(1.4); p.classList.remove('on'); V.kb.limpiar();
@@ -80,33 +84,39 @@ function respiran(p) {
 }
 
 // ---------- ¿Quién toca hoy? ----------
+// el orden de las lecciones de cada niño: las de código (Preludio, L1) y, después, las que salen de la fábrica (clase/datos)
+function secuenciaDe(n) { return (n === 'david' ? ['preludio', 'l1'] : ['l1']).concat(Object.values(Fabrica.DATOS).filter(d => (d.para || []).includes(n)).map(d => d.tipo).filter(t => t !== 'l1')); }
 function lecciónSiguiente(n) {
-  const k = G.d.ninos[n], seq = n === 'david' ? ['preludio', 'l1'] : ['l1'], hoy = Dia.hoy();
+  const k = G.d.ninos[n], seq = secuenciaDe(n), hoy = Dia.hoy();
   const hechas = k.hechas.map(h => h.id);
   if (k.ultima === hoy || k.cierreAmable === hoy) return { ya: true }; // cierreAmable: hoy se cerró con «mañana seguimos» (3.er aporreo)
   const s = seq.find(x => !hechas.includes(x)); return s ? { id: s } : { ninguna: true };
 }
 // la próxima lección que le toca a n (sin mirar si ya hizo hoy), o null si ya hizo todas las que existen
-function lecciónProxima(n) { const seq = n === 'david' ? ['preludio', 'l1'] : ['l1'], hechas = G.d.ninos[n].hechas.map(h => h.id); return seq.find(x => !hechas.includes(x)) || null; }
+function lecciónProxima(n) { const seq = secuenciaDe(n), hechas = G.d.ninos[n].hechas.map(h => h.id); return seq.find(x => !hechas.includes(x)) || null; }
 async function quienToca(post) {
   const flujo = ++Flujo.activo; C.pantalla = 'quien'; C.quien = null; V.fondo('rincon-dia'); V.limpiarPj(); V.tira(0); V.btnPausa.style.display = 'none'; V.palabras(null);
   { const pp = V.pantallas.portada; if (pp) { pp.style.transition = 'none'; pp.style.opacity = 0; pp.classList.remove('on'); } const pc0 = V.pantallas.cuaderno; if (pc0) { pc0.classList.remove('on'); pc0.style.transition = 'opacity .8s'; pc0.style.opacity = 0; setTimeout(() => { if (C.pantalla === 'quien') pc0.innerHTML = ''; }, 900); } }
   const p = V.pantalla('quien', false); p.style.background = 'rgba(30,18,6,.28)'; const hoy = Dia.hoy(); /* fundido en dos tiempos: sale lo anterior y LUEGO entran los retratos */
   const sell = n => G.d.ninos[n].ultima === hoy;
   p.innerHTML = ['david', 'sarah'].map((n, i) => '<div class="retr ' + (sell(n) ? 'sell' : '') + '" data-n="' + n + '" style="left:' + (i ? 910 : 70) + 'px"><div class="ov" style="background-image:url(' + SP.ret[n].url + ')"><i></i></div><div class="nom">' + NOMBRES[n] + '</div><div class="cuadcerr"></div><div class="jsb sellado">JSB</div></div>').join('');
-  V.kb.mostrar(true, { grande: true, lo: 36, hi: 84 }); V.kb.limpiar(); V.kb.poner([60], 'ten');
+  V.kb.mostrar(true, { grande: true, lo: 36, hi: 84 }); V.kb.limpiar(); V.kb.poner([48, 72], 'ten');
   V.bach(null);
-  const retr = n => $('.retr[data-n=' + n + ']', p); let elegido = null, ult = T.vt, hecho = false; const venia = n => { const r = retr(n); r.classList.add('venia'); const vw = n === 'david' ? 170 : 200, vx = n === 'david' ? 382 : 710; let sp = V.persona(n, 'saluda', vx + vw / 2, 360, 176, 30); // cuerpo entero: da un paso al centro y hace una venía (se inclina) 
+  const retr = n => $('.retr[data-n=' + n + ']', p); let elegido = null, teclaElegida = null, ult = T.vt, hecho = false; const venia = n => { const r = retr(n); r.classList.add('venia'); const vw = n === 'david' ? 170 : 200, vx = n === 'david' ? 382 : 710; let sp = V.persona(n, 'saluda', vx + vw / 2, 360, 176, 30); // cuerpo entero: da un paso al centro y hace una venía (se inclina) 
     if (sp) { sp.style.transition = 'opacity .3s, transform .6s ease'; sp.style.transformOrigin = '50% 100%'; { const P0 = Pers.inst[n]; if (P0) { P0.sinResp = true; sp.classList.remove('respv'); setTimeout(() => { P0.sinResp = false; }, 2300 / T.vel + 300); } } sp.style.opacity = 0; void sp.offsetWidth; sp.style.opacity = 1; setTimeout(() => { sp.style.transform = 'rotate(' + (n === 'david' ? 7 : -7) + 'deg) translateY(8px)'; }, 650 / T.vel + 200); setTimeout(() => { sp.style.transform = ''; }, 1500 / T.vel + 300); }
     else { sp = V.sp('venia', SP[n].venia, vx, 0, vw, { bottom: 176, z: 30, resp: false }); sp.style.transition = 'opacity .5s'; }
     setTimeout(() => { r.classList.remove('venia'); sp.style.opacity = 0; if (sp.style.transform) sp.style.transform = ''; }, 1900 / T.vel + 300); };
   await dormirG(.45); if (flujo !== Flujo.activo) return; p.classList.add('on');
   let ocupado = true; const intro = (async () => { if (post) { await Voz.decir('bach', 'b-gen-004'); if (post.hermanoPendiente) { retr(post.otro).classList.add('brilla'); await Voz.decir('bach', 'b-gen-028'); } } else { await Voz.decir('bach', 'b-gen-001'); await Voz.decir('bach', 'b-gen-002'); } ocupado = false; ult = T.vt; })(); fondo(intro);
   C.arr.quienListo = true;
+  p.querySelectorAll('.retr').forEach(r => { r.style.pointerEvents = 'auto'; r.addEventListener('pointerdown', ev => { ev.stopPropagation(); if (Esc.libre) Esc.libre({ n: r.dataset.n === 'david' ? 48 : 72, vel: 90, toque: true }); }); });
   const rep = T.en(20, function r() { if (hecho || C.pantalla !== 'quien') return; if (T.vt - ult >= 19.9 && !ocupado) { fondo(Voz.decir('bach', 'b-gen-002')); ult = T.vt; } T.en(5, r, true); }, true);
   const r = await new Promise(res => { Esc.libre = async e => {
     if (hecho) return; ult = T.vt; C.arr.quienListo = true; const lado = e.n < 60 ? 'david' : 'sarah';
-    if (elegido === lado) { hecho = true; res(lado); return; }
+    /* confirmar = la MISMA tecla (o el mismo retrato) otra vez: dos teclas distintas del mismo lado no arrancan la clase */
+    if (elegido === lado && teclaElegida === e.n) { hecho = true; res(lado); return; }
+    teclaElegida = e.n; p.querySelectorAll('.confirma').forEach(x => x.parentNode.removeChild(x));
+    { const cf = document.createElement('div'); cf.className = 'confirma'; cf.textContent = '¿Eres ' + NOMBRES[lado] + '? Toca otra vez'; retr(lado).appendChild(cf); }
     elegido = lado; ['david', 'sarah'].forEach(x => retr(x).classList.toggle('atras', x !== lado)); venia(lado); lg('quien-eleccion', { lado }); Voz.parar(); fondo(Voz.decir('bach', 'b-gen-003'));
   }; });
   Esc.libre = null; T.cancelar(rep); Voz.parar(); C.quien = r; C.arr.quienListo = false;
@@ -121,8 +131,8 @@ async function yaHizo(n) {
   // volver a entrar el mismo día: nunca se queda fuera → puede repetir la lección de hoy (DO del medio) o adelantar la de mañana (RE)
   const hoyOk = k.ultima === Dia.hoy(), prox0 = lecciónProxima(n), rid = hoyOk ? h.id : (prox0 || h.id), prox = hoyOk ? prox0 : null, tarj = (tecla, txt) => '<div style="background:#fffdf3;border:4px solid #c9971a;border-radius:16px;padding:8px 16px;font:700 21px Andika,sans-serif;color:#2c1a0c;text-align:center;box-shadow:0 6px 14px rgba(0,0,0,.35)"><div style="font-size:17px;color:#1d3a8a">' + tecla + '</div>' + txt + '</div>';
   const op = document.createElement('div'); op.id = 'ya-opciones'; op.style.cssText = 'position:absolute;left:0;right:0;bottom:176px;display:flex;gap:22px;justify-content:center;z-index:40;pointer-events:none';
-  op.innerHTML = tarj('Toca DO del medio', 'Hacer otra vez la lección de hoy') + (prox ? tarj('Toca RE', 'Hacer la lección de mañana') : '') + tarj('Tecla más aguda', 'Escuchar a Mozart') + tarj('Tecla más grave', 'Otro niño'); pc.appendChild(op); V.kb.mostrar(true, { lo: 48, hi: 72 }); V.kb.pista(prox ? [60, 62] : [60], true);
-  await Voz.decir('bach', 'b-gen-005'); await Voz.decir('bach', 'b-gen-036'); await Voz.decir('bach', 'b-gen-030'); // solo oír su página o escuchar a Mozart (sin dúo libre, decisión de Daniel)
+  op.innerHTML = tarj('Toca DO del medio', hoyOk ? 'Hacer otra vez la lección de hoy' : 'Repasar mi última lección') + (prox ? tarj('Toca RE', 'Hacer la lección de mañana') : '') + tarj('Tecla más aguda', 'Escuchar a Mozart') + tarj('Tecla más grave', 'No soy yo · otro niño'); pc.appendChild(op); V.kb.mostrar(true, { lo: 48, hi: 72 }); V.kb.pista(prox ? [60, 62] : [60], true);
+  if (prox0) { await Voz.decir('bach', 'b-gen-005'); await Voz.decir('bach', 'b-gen-036'); } else if (hoyOk) { await bachOTexto('b-fin-001'); } else { await bachOTexto('b-fin-002'); } await Voz.decir('bach', 'b-gen-030'); // solo oír su página o escuchar a Mozart (sin dúo libre, decisión de Daniel)
   Esc.control = null; let res = null; const quieto = T.en(120, () => { res = 'dormir'; Esc.libre && Esc.libre({ n: -1 }); }, true);
   C.arr.idx = 0; C.arr.esperando = [60]; C.arr.modo = 'ya-hizo'; C.arr.serial = (C.arr.serial || 0) + 1;
   for (;;) {
@@ -149,10 +159,11 @@ const Clase = {
     op = op || {}; const L = LECCIONES[tipo], k = G.d.ninos[n], hoy = Dia.hoy();
     C.manos = { ult: null, seg: 0 }; const reg = { tipo, fecha: hoy, t0: T.vt, medido: [], pausas: [], aporreos: [], frases: 0 };
     C.clase = { nino: n, tipo, reg, idx: 0, enMomento: false, prueba: !!op.prueba, repetida: !!op.repetida, atajo: false, momento: '' }; C.cnt = {}; C.frases = []; C.arr = {}; Quieto.parar();
-    C.pantalla = 'clase'; V.btnPausa.style.display = ''; wakeLock(true); let inicio = 0;
+    C.pantalla = 'clase'; V.kbE.classList.toggle('kb-david', n === 'david'); V.btnPausa.style.display = ''; wakeLock(true); let inicio = 0, acum0 = 0, repasoIdx = -1, saltarA = null; const parcial0 = k.parcial ? JSON.parse(JSON.stringify(k.parcial)) : null;
     if (k.parcial && k.parcial.tipo === tipo && !op.prueba) { // retomar (§1.8)
       const mismo = k.parcial.fecha === hoy, hace = (Dia.ms() - k.parcial.ms) / 3600000;
-      if (mismo) { inicio = k.parcial.idx; C.clase.retomo = true; C.clase.largo = hace > 2; }
+      if (mismo) { inicio = k.parcial.idx; acum0 = k.parcial.acum || 0; reg.acum0 = acum0; C.clase.retomo = true; C.clase.largo = hace > 2; }
+      else if (k.parcial.idx > 1) { /* otro día: bienvenida y repaso otra vez, y luego sigue donde iba (nunca desde cero) */ const rI = L.momentos.findIndex(m => m[0] === 'Repaso'); repasoIdx = rI >= 0 ? rI : 1; saltarA = k.parcial.idx; lg('retomar-otro-dia', { desde: k.parcial.idx }); }
     }
     Quieto.alQuieto = nv => {
       if (nv === 1) { V.controles({ pluma: true }); fondo(Voz.decir('bach', 'b-gen-014-' + sfx())); }
@@ -164,7 +175,7 @@ const Clase = {
     for (let idx = inicio; idx < L.momentos.length; idx++) {
       C.clase.idx = idx; C.clase.momento = L.momentos[idx][0]; C.clase.tMom = T.vt; C.clase.ej0 = (reg.medido || []).length; if (C.clase.ej0s[idx] == null) C.clase.ej0s[idx] = C.clase.ej0; lg('momento', { tipo, idx, nombre: C.clase.momento }); if (idx > inicio) A.seccion(); // arpa de cambio de sección
       reg.saltados = reg.saltados.filter(x => x.idx !== idx); try { V.padres.refrescar(); } catch (e) { } // volver a un momento saltado lo «des-salta»
-      if (!op.prueba) { k.parcial = { tipo, idx, fecha: hoy, ms: Dia.ms() }; G.guardar(); }
+      if (!op.prueba) { k.parcial = { tipo, idx, fecha: hoy, ms: Dia.ms(), acum: +(acum0 + T.vt - reg.t0).toFixed(1) }; G.guardar(); }
       for (;;) {
         C.clase.enMomento = true;
         try {
@@ -173,6 +184,7 @@ const Clase = {
         } catch (e) {
           if (e !== CANCELA) { console.error(e); fin = 'error'; break; }
           if (C.accion === 'terminar') { C.accion = null; fin = 'terminada'; break; }
+          if (C.accion === 'otro') { C.accion = null; fin = 'otro'; break; }
           if (C.accion === 'reiniciar') { C.accion = null; continue; }
           if (C.accion === 'ir') { // modo padres: «saltar momento», «momento anterior» o «Ir a…»
             const dest = Math.max(0, Math.min(L.momentos.length - 1, C.accionA == null ? idx + 1 : C.accionA)); C.accion = null; C.accionA = null;
@@ -187,13 +199,15 @@ const Clase = {
       }
       C.clase.enMomento = false; if (fin !== 'completa') break;
       if (salto != null) { idx = salto - 1; salto = null; }
+      else if (saltarA != null && idx === repasoIdx) { if (saltarA > idx + 1) idx = saltarA - 1; saltarA = null; }
     }
+    if (fin === 'otro') { k.parcial = parcial0; G.guardar(); lg('no-soy-yo', { nino: n }); } /* nada de esa «clase» queda en el historial ni en el registro */
     A.padOff(1); C.clase.enMomento = false; wakeLock(false); V.btnPausa.style.display = 'none'; Quieto.parar(); Quieto.alQuieto = null;
     if (fin === 'completa' && !op.prueba) {
-      reg.dur = +(T.vt - reg.t0).toFixed(1); { const pt = Math.max(1, reg.dur - (reg.lapiz || 0)); reg.manosPct = Math.round(100 * Math.min(1, ((C.manos && C.manos.seg) || 0) / pt)); } reg.frases = (C.frases || []).length; reg.cnt = Object.assign({}, C.cnt);
+      reg.dur = +(T.vt - reg.t0 + acum0).toFixed(1); { const pt = Math.max(1, (T.vt - reg.t0) - (reg.lapiz || 0)); reg.manosPct = Math.round(100 * Math.min(1, ((C.manos && C.manos.seg) || 0) / pt)); } reg.frases = (C.frases || []).length; reg.cnt = Object.assign({}, C.cnt);
       k.hechas.push({ id: tipo, fecha: hoy }); k.ultima = hoy; k.parcial = null; k.reg[tipo] = reg; G.guardar();
     } else if (fin === 'terminada' && !op.prueba) { reg.incompleta = true; k.reg[tipo + '-incompleta'] = reg; G.guardar(); }
-    if (!op.prueba && fin !== 'error') { try { Hist.registrar(n, tipo, reg, fin); } catch (e) { console.error(e); } } // historial para las gráficas del panel de papá
+    if (!op.prueba && fin !== 'error' && fin !== 'otro') { try { Hist.registrar(n, tipo, reg, fin); } catch (e) { console.error(e); } } // historial para las gráficas del panel de papá
     lg('clase-fin', { fin, tipo, dur: +(T.vt - reg.t0).toFixed(1) }); C.ultimaClase = { fin, tipo, nino: n, dur: +(T.vt - reg.t0).toFixed(1) };
     C.clase.fin = fin; const rr = C.clase; C.clase = null; return rr;
   },
@@ -208,10 +222,25 @@ addEventListener('keydown', e => {
 }, true);
 setTimeout(() => { const cerrar0 = Panel.cerrar; Panel.cerrar = function () { cerrar0.apply(this, arguments); if (Padres.activa()) { V.padres.mostrar(true); lg('padres', { que: 'vuelve-del-panel' }); } }; }, 0); // el panel abierto desde la barra vuelve a la barra, sin reiniciar el momento
 // ---------- el recorrido ----------
+// al recargar el mismo día con una clase a medias: sin logo ni portada, un solo toque y sigue donde iba
+async function retomarDirecto() {
+  const hoy = Dia.hoy(); let cand = null;
+  ['david', 'sarah'].forEach(x => { const k = G.d.ninos[x]; if (k.parcial && k.parcial.fecha === hoy && (Dia.ms() - k.parcial.ms) < 4 * 3600000 && LECCIONES[k.parcial.tipo] && (!cand || k.parcial.ms > cand.parcial.ms)) cand = { n: x, parcial: k.parcial }; });
+  if (!cand) return null;
+  C.pantalla = 'retomar'; V.fondo('rincon-dia'); V.limpiarPj(); V.kb.mostrar(true, { lo: 48, hi: 72 }); V.kb.mostrar(false); V.bach(null); V.btnPausa.style.display = 'none';
+  const p = V.pantalla('retomar', true); p.style.background = 'rgba(30,18,6,.35)'; p.style.zIndex = 80;
+  p.innerHTML = '<div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:760px;text-align:center;background:#fffdf3;border:5px solid #c9971a;border-radius:22px;padding:30px 34px;box-shadow:0 12px 28px rgba(0,0,0,.45)"><div style="font:700 italic 54px/1.1 \'Cormorant Garamond\',serif;color:#2c1a0c">Hola, ' + NOMBRES[cand.n] + '</div><div style="font:700 28px Andika,sans-serif;color:#1d3a8a;margin-top:14px">Toca aquí o una tecla para seguir tu clase</div><div id="no-soy" style="margin-top:22px;font:700 20px Andika,sans-serif;color:#7a4a0e;text-decoration:underline">No soy ' + NOMBRES[cand.n] + '</div></div>';
+  C.arr = { quienListo: true }; lg('retomar-directo', { nino: cand.n });
+  return await new Promise(res => {
+    const fin = v => { Esc.libre = null; p.classList.remove('on'); res(v); };
+    Esc.libre = () => fin(cand);
+    p.addEventListener('pointerdown', ev => { ev.stopPropagation(); fin(ev.target.id === 'no-soy' ? null : cand); });
+  });
+}
 async function sesion() {
   let prueba = null; try { prueba = sessionStorage.getItem('mp-prueba'); sessionStorage.removeItem('mp-prueba'); } catch (e) { }
-  if (!prueba) { await mostrarLogo(); await mostrarPortada(); }
-  let post = null, encadena = null;
+  let post = null, encadena = null, directo = null;
+  if (!prueba) { directo = await retomarDirecto(); if (directo) encadena = { n: directo.n, tipo: directo.parcial.tipo, repite: false }; else { await mostrarLogo(); await mostrarPortada(); } }
   for (;;) {
     let n, tipo, esPrueba = false, repite = false;
     if (encadena) { ({ n, tipo, repite } = encadena); encadena = null; }
@@ -220,7 +249,7 @@ async function sesion() {
       for (;;) {
         n = await quienToca(post); post = null; const s = lecciónSiguiente(n);
         try { if (new Date(Dia.hoy() + 'T12:00:00').getDay() === 5 && !s.ya) await Voz.decir('bach', 'b-gen-007'); } catch (e) { } // viernes: «Hoy también te espera papá»
-        if (s.ya || s.ninguna) { await Voz.decir('bach', s.ya ? 'b-gen-004' : 'b-gen-010'); const r = await yaHizo(n); if (r === 'dormir') return; if (r && r.repetir) { tipo = r.repetir; repite = true; break; } if (r && r.adelantar) { tipo = r.adelantar; break; } continue; }
+        if (s.ya || s.ninguna) { if (s.ya) await Voz.decir('bach', 'b-gen-004'); else await bachOTexto('b-fin-001'); const r = await yaHizo(n); if (r === 'dormir') return; if (r && r.repetir) { tipo = r.repetir; repite = true; break; } if (r && r.adelantar) { tipo = r.adelantar; break; } continue; }
         tipo = s.id; break;
       }
     }
@@ -234,6 +263,7 @@ async function sesion() {
       C.pantalla = 'reposo'; V.fondo('sala-velas'); V.limpiarPj(); V.kb.mostrar(false); V.bach(null); V.vela(true, 1160, 340).classList.add('ll'); await Voz.decir('bach', 'b-gen-027'); lg('reposo', {}); C.reposo = true; await dormirG(120); wakeLock(false); return;
     }
     if (rr.fin === 'completa' && rr.despues) { const p = rr.despues === 'repetir' ? tipo : lecciónProxima(n); if (p) { encadena = { n, tipo: p, repite: rr.despues === 'repetir' }; continue; } }
+    if (rr.fin === 'otro') { post = null; continue; }
     post = { n, hermanoPendiente: G.d.ninos[otro].ultima !== hoy, otro };
   }
 }

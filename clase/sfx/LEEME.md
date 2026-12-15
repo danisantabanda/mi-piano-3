@@ -14,3 +14,4 @@ Si un archivo no existe, la app usa un respaldo que **no suena a MIDI** (ver la 
 | `vela-soplo` | Soplo suave que apaga una vela, ≈ 0,9 s | Bach sopla la vela al final | Soplo de ruido filtrado |
 | `aplauso-sala` | Aplauso pequeño de 3 personas (Bach, Tic, Mozart), ≈ 2 s | Cierre de la clase | Palmas sintetizadas |
 | `campanita-tic` | Campanita brillante de Tic, ≈ 0,6 s | Tic llega o saluda | Pitido corto de flauta y celesta |
+| `respira-in` / `respira-out` | Inhalar y exhalar calmados, ≈ 3,4 s cada uno (ElevenLabs sound effects v3) | El círculo de respirar | Soplo de ruido filtrado |

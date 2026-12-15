@@ -1,0 +1,143 @@
+{
+ "obra": "bach-invencion-01",
+ "titulo": "J. S. Bach, Invención 1 en DO, BWV 772",
+ "fuente": "partituras/originales/mutopia/bach-bwv772/bach-invention-01.mid",
+ "epoca": "barroco",
+ "instrumento": "piano",
+ "tempo": 76,
+ "compas": "4/4",
+ "melodia": "iguales",
+ "frases": [
+  {
+   "compases": [
+    1,
+    6
+   ],
+   "cumbre": 5,
+   "dinamica": "mf",
+   "final": "enlaza"
+  },
+  {
+   "compases": [
+    7,
+    10
+   ],
+   "cumbre": 10,
+   "dinamica": "mp",
+   "final": "enlaza"
+  },
+  {
+   "compases": [
+    11,
+    14
+   ],
+   "cumbre": 14,
+   "dinamica": "mf",
+   "final": "enlaza"
+  },
+  {
+   "compases": [
+    15,
+    18
+   ],
+   "cumbre": 15,
+   "dinamica": "mp",
+   "final": "enlaza"
+  },
+  {
+   "compases": [
+    19,
+    22
+   ],
+   "cumbre": 21,
+   "dinamica": "mf",
+   "final": "cadencia"
+  }
+ ],
+ "entradas": [
+  {
+   "voz": "md",
+   "compas": 1,
+   "tiempo": 0.25
+  },
+  {
+   "voz": "mi",
+   "compas": 1,
+   "tiempo": 2.25
+  },
+  {
+   "voz": "md",
+   "compas": 2,
+   "tiempo": 0.25
+  },
+  {
+   "voz": "mi",
+   "compas": 2,
+   "tiempo": 2.25
+  },
+  {
+   "voz": "md",
+   "compas": 7,
+   "tiempo": 2.25
+  },
+  {
+   "voz": "mi",
+   "compas": 7,
+   "tiempo": 0.25
+  },
+  {
+   "voz": "md",
+   "compas": 8,
+   "tiempo": 2.25
+  },
+  {
+   "voz": "mi",
+   "compas": 8,
+   "tiempo": 0.25
+  },
+  {
+   "voz": "md",
+   "compas": 9,
+   "tiempo": 2.25
+  },
+  {
+   "voz": "mi",
+   "compas": 9,
+   "tiempo": 0.25
+  },
+  {
+   "voz": "md",
+   "compas": 10,
+   "tiempo": 2.25
+  },
+  {
+   "voz": "md",
+   "compas": 15,
+   "tiempo": 0.25
+  },
+  {
+   "voz": "mi",
+   "compas": 15,
+   "tiempo": 2.25
+  },
+  {
+   "voz": "md",
+   "compas": 19,
+   "tiempo": 0.25
+  },
+  {
+   "voz": "mi",
+   "compas": 20,
+   "tiempo": 2.25
+  }
+ ],
+ "final": {
+  "ritardando": 0.1,
+  "tiempos": 4,
+  "fermata": true
+ },
+ "pedal": "nada",
+ "max_ms": 15,
+ "semilla": 772,
+ "notas_del_interprete": "Dos voces que conversan, ninguna acompaña: se destaca quien dice el sujeto (do-re-mi-fa-re-mi-do). Toque barroco: semicorcheas casi ligadas, corcheas despegadas, sin pedal. Las cadencias (SOL en c. 7, LA menor en c. 15) ya respiran con los silencios que Bach escribió. Calderón y ritardando solo en el final. En clave: cambiar instrumento a «clave» y max_ms a 10. Sin adornos (mordentes y trinos de la partitura) hasta que Daniel los firme."
+}

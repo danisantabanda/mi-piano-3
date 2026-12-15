@@ -1,0 +1,500 @@
+{
+ "id": "u01-l002",
+ "tipo": "l2",
+ "version": 1,
+ "unidad": "u01",
+ "nombre": "Lección 2",
+ "titulo": "El sonido largo",
+ "para": [
+  "sarah"
+ ],
+ "preludio": false,
+ "obra": {
+  "id": "k265-tema"
+ },
+ "topes": {
+  "total_min": 20,
+  "piano_min": 15
+ },
+ "entrega_al_repaso": [
+  "hab.blanca-taaan",
+  "hab.cinco-dedos"
+ ],
+ "marca_dominado": {
+  "hab.blanca-taaan": {
+   "ejercicio": "ronda 1: MI RE DO largo",
+   "min": 0.75
+  }
+ },
+ "arte": [
+  "sala-dia",
+  "rincon-dia",
+  "sala-velas"
+ ],
+ "guia": "sarah-l2",
+ "textos": {
+  "b-c2-001": "Primero despertamos los dedos. Tócame esto, igual que yo.",
+  "b-c2-002": "Otra vez, un poquito más rápido.",
+  "b-c2-003": "Así.",
+  "b-c2-004": "¿Te acuerdas de DO, RE y MI? Tócalos.",
+  "b-c2-005": "Ahora cuéntalas con Tic: tan, tan, tan, tan.",
+  "b-c2-006": "Esta es la frase de Mozart. Tócala.",
+  "b-c2-007": "Mira a Tic. Se queda quieto… ¿cuánto dura un tic que no se acaba?",
+  "b-c2-008": "Hay sonidos cortos: tan. Y sonidos largos: taaan. Ahora tú, con los brazos.",
+  "b-c2-009": "El sonido largo dura dos tics. Escucha: taaan.",
+  "b-c2-010": "Tócame un DO, y espera dos tics.",
+  "b-c2-011": "Mira: la cabeza de la blanca va hueca. La negra va rellena.",
+  "b-c2-012": "Tan, tan, taaan. Tócalo: MI, RE, DO largo.",
+  "b-c2-013": "Bien. El sonido largo canta.",
+  "b-c2-014": "Toma tu lápiz; hoy hay tres cosas en tu hoja.",
+  "b-c2-015": "Primero, une cada figura con su sonido.",
+  "b-c2-016": "Ahora, cada dedo con su tecla.",
+  "b-c2-017": "Y calca la frase en el pentagrama.",
+  "b-c2-018": "MI, RE, DO largo.",
+  "b-c2-019": "Ahora DO, RE, MI, y MI largo.",
+  "b-c2-020": "Cinco dedos, con tan y taaan, como yo.",
+  "b-c2-021": "Mozart te espera. Ahora el final es largo.",
+  "b-c2-022-s": "Sarah, hoy aprendiste que hay sonidos largos, y tu mano ya sabe esperar.",
+  "b-c2-022-d": "David, hoy aprendiste que hay sonidos largos, y tu mano ya sabe esperar.",
+  "b-c2-023": "Mañana, un silencio.",
+  "b-c2-024": "Brazo de fideo. Y ahora la mano redonda encima.",
+  "m-c2-001": "Mi final también tiene sonido largo."
+ },
+ "momentos": [
+  {
+   "nombre": "Bienvenida y postura",
+   "tipo": "bienvenida"
+  },
+  {
+   "nombre": "Calentamiento: cinco dedos",
+   "tipo": "pasos",
+   "escena": {
+    "fondo": "sala-dia",
+    "tira": 2,
+    "kb": {
+     "grande": true,
+     "lo": 48,
+     "hi": 84
+    },
+    "bach": [
+     "rodillas",
+     "m",
+     "der"
+    ]
+   },
+   "pasos": [
+    {
+     "voz": "b-c2-001"
+    },
+    {
+     "demo": {
+      "notas": [
+       60,
+       62,
+       64,
+       65,
+       67,
+       65,
+       64,
+       62,
+       60
+      ],
+      "bpm": 60
+     }
+    },
+    {
+     "ej": {
+      "tag": "cinco dedos, imitando",
+      "notas": [
+       60,
+       62,
+       64,
+       65,
+       67,
+       65,
+       64,
+       62,
+       60
+      ],
+      "diag": true,
+      "espMax": 8
+     }
+    },
+    {
+     "voz": "b-c2-002"
+    },
+    {
+     "demo": {
+      "notas": [
+       60,
+       62,
+       64,
+       65,
+       67,
+       65,
+       64,
+       62,
+       60
+      ],
+      "bpm": 76
+     }
+    },
+    {
+     "ej": {
+      "tag": "cinco dedos, más rápido",
+      "notas": [
+       60,
+       62,
+       64,
+       65,
+       67,
+       65,
+       64,
+       62,
+       60
+      ],
+      "diag": true,
+      "espMax": 8
+     }
+    },
+    {
+     "voz": "b-c2-003"
+    },
+    {
+     "voz": "b-c2-024",
+     "brazos": 4
+    }
+   ]
+  },
+  {
+   "nombre": "Repaso",
+   "tipo": "pasos",
+   "escena": {
+    "fondo": "sala-dia",
+    "tira": 2,
+    "kb": {
+     "grande": true,
+     "lo": 48,
+     "hi": 84
+    },
+    "bach": [
+     "rodillas",
+     "m",
+     "der"
+    ]
+   },
+   "pasos": [
+    {
+     "voz": "b-c2-004"
+    },
+    {
+     "ej": {
+      "tag": "repaso DO-RE-MI",
+      "notas": [
+       60,
+       62,
+       64
+      ],
+      "diag": true,
+      "espMax": 8
+     }
+    },
+    {
+     "ej": {
+      "tag": "repaso MI-RE-DO",
+      "notas": [
+       64,
+       62,
+       60
+      ],
+      "diag": true,
+      "espMax": 8
+     }
+    },
+    {
+     "voz": "b-c2-005",
+     "tic": {
+      "pose": "posado",
+      "x": 690,
+      "y": 270,
+      "esc": 0.6
+     }
+    },
+    {
+     "ej": {
+      "tag": "repaso 4 negras a tempo",
+      "notas": [
+       60,
+       60,
+       60,
+       60
+      ],
+      "modo": "tempo",
+      "bpm": 66,
+      "diag": true,
+      "pal": "DO"
+     }
+    },
+    {
+     "voz": "b-c2-006"
+    },
+    {
+     "ej": {
+      "tag": "repaso frase de Mozart",
+      "notas": [
+       64,
+       64,
+       62,
+       62,
+       60
+      ],
+      "diag": true,
+      "espMax": 8
+     },
+     "siFalla": {
+      "demo": {
+       "notas": [
+        64,
+        64,
+        62,
+        62,
+        60
+       ],
+       "bpm": 66
+      },
+      "ej": {
+       "tag": "repaso frase de Mozart (eco)",
+       "notas": [
+        64,
+        64,
+        62,
+        62,
+        60
+       ],
+       "diag": true,
+       "espMax": 8
+      }
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "Lo nuevo: la blanca «taaan»",
+   "tipo": "pasos",
+   "escena": {
+    "fondo": "sala-dia",
+    "tira": 2,
+    "kb": {
+     "grande": true,
+     "lo": 48,
+     "hi": 84
+    },
+    "bach": [
+     "rodillas",
+     "m",
+     "der"
+    ]
+   },
+   "pasos": [
+    {
+     "voz": "b-c2-007",
+     "tic": {
+      "pose": "posado",
+      "x": 690,
+      "y": 270,
+      "esc": 0.6
+     }
+    },
+    {
+     "voz": "b-c2-008",
+     "brazos": 5
+    },
+    {
+     "voz": "b-c2-009",
+     "demoLargo": 60
+    },
+    {
+     "voz": "b-c2-010",
+     "sost": {
+      "tag": "DO largo (blanca)",
+      "bpm": 66,
+      "notas": [
+       {
+        "n": 60,
+        "b": 2
+       }
+      ]
+     },
+     "reps": 1
+    },
+    {
+     "voz": "b-c2-011",
+     "hojaHtml": "figuras",
+     "pausa": 3,
+     "quitaHoja": true
+    },
+    {
+     "voz": "b-c2-012",
+     "sost": {
+      "tag": "MI RE DO largo",
+      "bpm": 66,
+      "notas": [
+       64,
+       62,
+       {
+        "n": 60,
+        "b": 2
+       }
+      ]
+     },
+     "reps": 3
+    },
+    {
+     "voz": "b-c2-013"
+    }
+   ]
+  },
+  {
+   "nombre": "La guía en papel",
+   "tipo": "guia",
+   "hoja": "sarah-l2",
+   "voces": [
+    "b-c2-014",
+    "b-c2-015",
+    "b-c2-016",
+    "b-c2-017"
+   ]
+  },
+  {
+   "nombre": "Práctica dirigida",
+   "tipo": "pasos",
+   "escena": {
+    "fondo": "sala-dia",
+    "tira": 2,
+    "kb": {
+     "grande": true,
+     "lo": 48,
+     "hi": 84
+    },
+    "bach": [
+     "rodillas",
+     "m",
+     "der"
+    ]
+   },
+   "pasos": [
+    {
+     "voz": "b-c2-018",
+     "sost": {
+      "tag": "ronda 1: MI RE DO largo",
+      "bpm": 66,
+      "notas": [
+       64,
+       62,
+       {
+        "n": 60,
+        "b": 2
+       }
+      ]
+     },
+     "reps": 4
+    },
+    {
+     "voz": "b-c2-019",
+     "sost": {
+      "tag": "ronda 2: DO RE MI largo",
+      "bpm": 66,
+      "notas": [
+       60,
+       62,
+       {
+        "n": 64,
+        "b": 2
+       }
+      ]
+     },
+     "reps": 2
+    },
+    {
+     "sost": {
+      "tag": "ronda 2: blanca al principio",
+      "bpm": 66,
+      "notas": [
+       {
+        "n": 60,
+        "b": 2
+       },
+       62,
+       64
+      ]
+     },
+     "reps": 2
+    },
+    {
+     "voz": "b-c2-020",
+     "demo": {
+      "notas": [
+       60,
+       62,
+       64,
+       65,
+       67
+      ],
+      "bpm": 66
+     },
+     "sost": {
+      "tag": "ronda 3: cinco dedos tan y taaan",
+      "bpm": 66,
+      "notas": [
+       60,
+       62,
+       64,
+       65,
+       {
+        "n": 67,
+        "b": 2
+       }
+      ]
+     },
+     "reps": 3
+    }
+   ]
+  },
+  {
+   "nombre": "Música de verdad: dúo con Mozart",
+   "tipo": "duo",
+   "antes": [
+    {
+     "voz": "b-c2-021"
+    },
+    {
+     "moz": "m-c2-001"
+    },
+    {
+     "voz": "b-c2-010",
+     "sost": {
+      "tag": "DO largo del final de Mozart",
+      "bpm": 66,
+      "notas": [
+       {
+        "n": 60,
+        "b": 2
+       }
+      ]
+     },
+     "reps": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Cierre",
+   "tipo": "cierre",
+   "titulo": "Lección 2",
+   "hoy": "b-c2-022",
+   "prox": "b-c2-023",
+   "textoHoy": "Hoy: la blanca, que dice taaan.",
+   "textoProx": "Próxima lección: un silencio.",
+   "dib": "blanca"
+  }
+ ]
+}

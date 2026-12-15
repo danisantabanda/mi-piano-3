@@ -7,15 +7,17 @@ const PN = { azul: '#1d3a8a', oro: '#c9971a', sello: '#8a1414', verde: '#4f8a5b'
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'], DIAS_L = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'], MESES_L = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const fMas = (f, d) => { const x = new Date(f + 'T12:00:00'); x.setDate(x.getDate() + d); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
 const fCorta = f => { const x = new Date(f + 'T12:00:00'); return x.getDate() + ' ' + MESES[x.getMonth()]; };
-const SEC = { sarah: ['l1'], david: ['preludio', 'l1'] }; // las lecciones de la unidad 1 de cada niño
+const SEC = { get sarah() { return secuenciaDe('sarah'); }, get david() { return secuenciaDe('david'); } }; // las lecciones de la unidad 1 de cada niño
 const NOM_LEC = { preludio: 'Preludio', l1: 'Lección 1' };
 const pnT = (x, y, t, o) => { o = o || {}; return '<text x="' + x + '" y="' + y + '" font-family="Andika,sans-serif" font-size="' + (o.s || 12) + '" font-weight="' + (o.w || 400) + '" fill="' + (o.c || PN.suave) + '" text-anchor="' + (o.a || 'middle') + '">' + t + '</text>'; };
 
 const Panel = {
+  // con el panel abierto no debe asomar nada de lo de atrás (el letrero «Toca la nota DO», avisos, el piano de la portada)
+  tapa(si) { ['portada', 'quien', 'retomar', 'logo'].forEach(n => { const x = V.pantallas[n]; if (x) x.style.visibility = si ? 'hidden' : ''; }); if (V.avisoE) V.avisoE.style.visibility = si ? 'hidden' : ''; const b = document.getElementById('btn-teclado-pantalla'); if (b) b.style.visibility = si ? 'hidden' : ''; if (V.toque) V.toque.style.visibility = si ? 'hidden' : ''; },
   abrir() {
-    if (C.panel) return; C.panel = true; Panel.tab = 'semana'; Panel.det = null; V.pantalla('panel', true); Panel.dibujar(); lg('panel', {}); if (C.clase && !C.pausa) { Pausa.abrir('panel', { tecla: false }); V.pantalla('pausa', false); }
+    if (C.panel) return; C.panel = true; Panel.tab = 'semana'; Panel.det = null; V.pantalla('panel', true); V.sello.style.visibility = 'hidden'; Panel.tapa(true); Panel.dibujar(); lg('panel', {}); if (C.clase && !C.pausa) { Pausa.abrir('panel', { tecla: false }); V.pantalla('pausa', false); }
   },
-  cerrar() { C.panel = false; V.pantalla('panel', false); if (C.pausa && C.pausa.motivo === 'panel') { Pausa.otra(); } },
+  cerrar() { C.panel = false; V.pantalla('panel', false); V.sello.style.visibility = ''; Panel.tapa(false); if (C.pausa && C.pausa.motivo === 'panel') { Pausa.otra(); } },
   // «Sonido del piano»: Salamander de la tablet o el piano que tocamos (MIDI de salida)
   selPiano() {
     const m = Mus.info(), sel = x => (m.ajuste === x || (m.ajuste === 'auto' && m.modo === x)) ? ' sel' : '';
@@ -43,13 +45,13 @@ const Panel = {
     if (!d.some(x => x.min > 0)) return Panel.vacio(W, H, 'Todavía no hay clases guardadas');
     let g = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="gr" role="img" aria-label="Minutos de práctica por día, últimos 14 días">';
     [0, .5, 1].forEach(k => { const y = y1 - k * (y1 - y0); g += '<path d="M' + x0 + ' ' + y + 'H' + x1 + '" stroke="' + PN.rejilla + '" stroke-width="1"' + (k ? ' stroke-dasharray="3 4"' : '') + '/>' + pnT(x0 - 6, y + 5, Math.round(mx * k), { a: 'end', s: 14 }); });
-    const bw = (x1 - x0) / d.length, prom = d.reduce((a, x) => a + x.min, 0) / d.length, yp = y1 - prom / mx * (y1 - y0);
+    const bw = (x1 - x0) / d.length, dc = d.filter(x => x.min > 0), prom = dc.length ? dc.reduce((a, x) => a + x.min, 0) / dc.length : 0, yp = y1 - prom / mx * (y1 - y0);
     d.forEach((x, i) => { const cx = x0 + bw * (i + .5), h = x.min / mx * (y1 - y0), hoy = i === d.length - 1;
       if (x.min > 0) g += '<rect x="' + (cx - bw * .32) + '" y="' + (y1 - h) + '" width="' + bw * .64 + '" height="' + h + '" rx="5" fill="' + (hoy ? PN.oro : PN.azul) + '"><title>' + fCorta(x.f) + ' · ' + x.min + ' min</title></rect>';
       else g += '<circle cx="' + cx + '" cy="' + (y1 - 3) + '" r="2" fill="' + PN.rejilla + '"/>';
       if (i % 3 === (d.length - 1) % 3) g += pnT(cx, H - 6, fCorta(x.f).replace(' ', '&nbsp;'), { s: 14 });
     });
-    g += '<path d="M' + x0 + ' ' + yp + 'H' + x1 + '" stroke="' + PN.sello + '" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round"/>' + '<rect x="' + (x1 - 118) + '" y="' + (yp - 22) + '" width="118" height="20" rx="10" fill="#fffcf0" fill-opacity=".92"/>' + pnT(x1 - 6, yp - 8, 'promedio ' + Math.round(prom) + ' min', { a: 'end', s: 14, c: PN.sello, w: 700 });
+    g += '<path d="M' + x0 + ' ' + yp + 'H' + x1 + '" stroke="' + PN.sello + '" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round"/>' + '<rect x="' + (x1 - 168) + '" y="' + (yp - 22) + '" width="168" height="20" rx="10" fill="#fffcf0" fill-opacity=".92"/>' + pnT(x1 - 6, yp - 8, 'promedio ' + Math.round(prom) + ' min por clase', { a: 'end', s: 14, c: PN.sello, w: 700 });
     return g + '</svg>';
   },
   // los 4 ejercicios más flojos de la última clase: barras horizontales finas, con «oír cómo lo tocó»
@@ -73,7 +75,7 @@ const Panel = {
     return '<svg viewBox="0 0 64 64" class="anillo" role="img" aria-label="Unidad 1: ' + hechas + ' de ' + total + '"><circle cx="32" cy="32" r="' + r + '" fill="none" stroke="' + PN.pista + '" stroke-width="8"/><circle cx="32" cy="32" r="' + r + '" fill="none" stroke="' + PN.oro + '" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + (c * p) + ' ' + c + '" transform="rotate(-90 32 32)"/><text x="32" y="38" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="16" fill="' + PN.azul + '">' + hechas + '/' + total + '</text></svg>'; },
 
   detalle(n) { // el registro fino de la última clase, para el panel lateral
-    const k = G.d.ninos[n], x = ['preludio', 'l1'].filter(z => k.reg[z]).pop(); if (!x) return '<div class="fila">Todavía no hay una clase guardada.</div>';
+    const k = G.d.ninos[n], x = ['preludio', 'l1'].concat(Object.keys(LECCIONES).filter(z => !['preludio', 'l1'].includes(z))).filter(z => k.reg[z]).pop(); if (!x) return '<div class="fila">Todavía no hay una clase guardada.</div>';
     const r = k.reg[x], c = r.cnt || {}, med = (r.medido || []).map(m => m.tag + ': ' + (m.ok ? '✓' : '·') + ' ' + m.aciertos + '/' + m.total + (m.intentos > 1 ? ' (' + m.intentos + '.º intento)' : '')).join('<br>');
     return '<div class="fila"><b>' + NOM_LEC[x] + ' · ' + r.fecha + '</b></div>' + (n === 'sarah' && k.reto ? '<div class="fila">Reto de entrada: ' + (k.reto.do4 || '') + ' · DO encontrados ' + (k.reto.doTodos || '') + ' · ecos ' + (k.reto.ecos || '') + '</div>' : '') + (n === 'david' && k.reto && k.reto.partes ? '<div class="fila">Repaso: ' + Object.entries(k.reto.partes).map(([a, b]) => a + ' ' + (b ? '✓' : '✗')).join(' · ') + '</div>' : '') +
       '<div class="fila">Lo medido:<br>' + (med || '—') + '</div><div class="fila">Manos en las teclas: <b>' + (r.manosPct != null ? r.manosPct + ' %' : '—') + '</b> del tiempo de piano</div><div class="fila">Fallos ' + (c.fallos || 0) + ' · «toca otra cosa» ' + (c.otras || 0) + ' · quieto ' + (c.quieto || 0) + (r.aporreos && r.aporreos.length ? ' · aporreos en ' + r.aporreos.map(a => 'momento ' + (a.momento + 1)).join(', ') : '') + '</div><div class="fila">Duetos con Mozart (aciertos/notas): ' + ((r.duo || []).join(' · ') || '—') + '</div><div class="fila">Para el viernes: ¿numeró bien los dedos? ¿mano redonda en el dedo 1?</div>';
@@ -83,13 +85,13 @@ const Panel = {
   },
   tarjeta(n) {
     const k = G.d.ninos[n], sig = lecciónSiguiente(n), seq = SEC[n], hechas = seq.filter(x => k.hechas.some(h => h.id === x)).length, p = k.parcial, d = Panel.minPorDia(n, 14);
-    const sem = d.slice(7).reduce((a, x) => a + x.min, 0), ant = d.slice(0, 7).reduce((a, x) => a + x.min, 0), dif = Math.round(sem - ant), r = Panel.racha(n);
+    const sem = d.slice(7).reduce((a, x) => a + x.min, 0), ant = d.slice(0, 7).reduce((a, x) => a + x.min, 0), dif = Math.round(sem - ant), r = d.slice(7).filter(x => x.min > 0).length;
     const ss = Panel.sesiones(n), u = ss[ss.length - 1];
     const actual = sig.ninguna ? 'Unidad 1 terminada' : sig.ya ? 'Hoy ya hizo su lección' : NOM_LEC[sig.id];
     const sub = p ? 'a medias, momento ' + (p.idx + 1) : sig.ya ? 'Sello JSB de hoy' : sig.ninguna ? 'nada pendiente' : 'le toca hoy';
-    const ay = u ? 'Ayudas: Bach ' + ((u.ayudas || {}).demos || 0) + ' · Tic ' + ((u.ayudas || {}).tic || 0) + ' · aporreos ' + (u.aporreos || 0) : 'Ayudas: todavía sin clases';
+    const ay = u ? 'Ayudas: Bach ' + ((u.ayudas || {}).demos || 0) + ' · Tic ' + ((u.ayudas || {}).tic || 0) + ' · aporreos ' + (u.aporreos || 0) + (u.vozFalla ? ' · la voz de Bach falló ' + u.vozFalla + ' veces: revisa el volumen o la conexión' : '') : 'Ayudas: todavía sin clases';
     return '<section class="nino" data-n="' + n + '"><header><div class="av av-' + n + '">' + NOMBRES[n][0] + '</div><div class="tt"><h2>' + NOMBRES[n] + '</h2><div class="lec"><b>' + actual + '</b> · ' + sub + '</div></div><div class="anw">' + Panel.anillo(hechas, seq.length) + '<div class="un">unidad 1</div></div></header>' +
-      '<div class="c1"><div class="cifras"><div><b>' + Math.round(sem) + '</b><span>min esta semana' + (u || ant ? ' <em class="' + (dif < 0 ? 'baja' : 'sube') + '">' + (dif >= 0 ? '+' : '−') + Math.abs(dif) + '</em>' : '') + '</span></div><div><b class="' + (r ? 'oro' : 'apag') + '">' + r + '</b><span>' + (r === 1 ? 'día seguido' : 'días seguidos') + '</span></div><div><b>' + k.hechas.length + '</b><span>' + (k.hechas.length === 1 ? 'lección completa' : 'lecciones completas') + '</span></div></div>' +
+      '<div class="c1"><div class="cifras"><div><b>' + Math.round(sem) + '</b><span>min esta semana' + (u || ant ? ' <em class="' + (dif < 0 ? 'baja' : 'sube') + '">' + (dif >= 0 ? '+' : '−') + Math.abs(dif) + '</em>' : '') + '</span></div><div><b class="' + (r ? 'oro' : 'apag') + '">' + r + '</b><span>' + (r === 1 ? 'clase esta semana' : 'clases esta semana') + '</span></div><div><b>' + k.hechas.length + '</b><span>' + (k.hechas.length === 1 ? 'lección completa' : 'lecciones completas') + '</span></div></div>' +
       '<h4>Minutos · últimos 14 días</h4>' + Panel.gMinutos(n) + '</div>' +
       '<div class="c2"><h4>Última clase' + (u ? ' · ' + fCorta(u.fecha) : '') + '</h4><div class="flojos">' + Panel.flojos(n) + '</div><div class="ayu"><span>' + ay + '</span><button class="ver" data-n="' + n + '">Ver detalle</button></div></div></section>';
   },
