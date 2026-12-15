@@ -81,3 +81,5 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - Daniel eligió: aprobar escaletas **de a 30** (una unidad) y producir **2 a 3 clases por día**. De la 91 en adelante, escaleta en 4 líneas hasta entrar a la tanda. Daniel prueba al piano 1 de cada 10 clases.
 - Cada clase pasa por un revisor distinto (Fable) antes de que Daniel la vea; cada error nuevo se vuelve una prueba automática.
 - Ningún plan de clase sale sin: ≤15:00 de piano, manos en teclas ≥60 %, primer sonido <20 s, ≤1 concepto nuevo, 8–12 voces nuevas (resto del banco b-gen), una línea «Sorpresa:».
+
+- 14-dic (aprobado por Daniel el 15-dic): Beethoven. Voz = candidata A «Beethoven · Mi Piano» (pr0RR4Cux4r2ZAYhcdT6). Entra en la clase 16 (visita), vuelve en la 18 (portazo, «fuerte con cariño»), maestro principal en 37–40. Sus 7 hojas (charlas/clase-1-diseno/hojas/beethoven/) aprobadas: «me gustó». Frases be-c16-001…006 y be-c18-001…004 en voces/beethoven/.
