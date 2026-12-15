@@ -3113,7 +3113,7 @@ async function mBienvenida() {
   const parte = [['banco', 'banco', 'b-gen-p01'], ['pies', 'pies', n === 'david' ? 'b-gen-p02b' : 'b-gen-p02'], ['espalda', 'espalda', 'b-gen-p03'], ['mano', 'mano', 'b-gen-p04']];
   if (posturaCompleta(n, tipo)) {
     V.bach(null); V.limpiarPj();
-    for (let i = 0; i < parte.length; i++) { posturaVista(parte[i][0], n); V.chips(parte.map(p => [p[0], p[1]]), i); V.palabras(parte[i][1], null); await bach(parte[i][2]); await dormir(i === 0 ? 2 : 1.2); if (i === 0) await bach('b-gen-039'); await dormir(i === 0 ? 3 : 2.2); } // «Ahora tú.» solo en el primer gesto; en los demás basta la instrucción
+    for (let i = 0; i < parte.length; i++) { posturaVista(parte[i][0], n); V.chips(parte.map(p => [p[0], p[1]]), i); V.palabras(parte[i][1], null); await bach(parte[i][2]); await dormir(i === 0 ? 2 : 1.2); await dormir(i === 0 ? 3 : 2.2); } // «Ahora tú.» solo en el primer gesto; en los demás basta la instrucción
     quitaPostura(); V.bach('libro', 'g', 'der'); ninoPie(430);
   } else { V.bach('libro', 'g', 'der'); await bach('b-gen-011'); }
   V.chips(null); const pb5 = bach('b-gen-p05'); await respira(2); await pb5;
