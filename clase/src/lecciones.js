@@ -256,12 +256,12 @@ async function rondaCapa(capa, id, hasta) {
   V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Estrellita · Mozart, K. 265', yIni: 46, sep: 118 }, V.est.duo ? PART_DUO : PART_POS); Part.dor = new Set(); Part.dibujar();
   if (id) await bachOTexto(id);
   C.arr.esperando = notas.map(d => d.n - 12); C.arr.paso = 'capa ' + capa; C.arr.modo = 'duo'; C.arr.diag = false; C.arr.serial = (C.arr.serial || 0) + 1;
-  Quieto.poner([[20, 1], [60, 2], [180, 3]]); let i = 0, esp = 0; const fallo = new Set(); Esc.cola.length = 0; if (!id) V.aviso('Toca la tecla que brilla, una tras otra');
-  const luz = () => { C.arr.idx = i; const d = notas[i]; const ver = capa === 1 || (capa === 2 && d && d.ini) || esp >= 4; V.kb.pista(d && ver ? [d.n - 12] : [], true); if (d) { const dd = d.c - (d.c % 8); Part.set({ desde: dd, comp: d.c }); } };
+  Quieto.poner([[20, 1], [60, 2], [180, 3]]); let i = 0, esp = 0; const ESPERA = (S_() === 'david' && capa > 1) ? 2 : 4; /* David (4 años): la ayuda llega a los 2 s, no a los 4 */ const fallo = new Set(); Esc.cola.length = 0; if (!id) V.aviso('Toca la tecla que brilla, una tras otra');
+  const luz = () => { C.arr.idx = i; const d = notas[i]; const ver = capa === 1 || (capa === 2 && d && d.ini) || esp >= ESPERA; V.kb.pista(d && ver ? [d.n - 12] : [], true); if (d) { const dd = d.c - (d.c % 8); Part.set({ desde: dd, comp: d.c }); } };
   luz();
   while (i < notas.length) {
-    const ev = await Esc.sig(4);
-    if (!ev) { esp += 4; if (esp >= 4 && capa > 1) { luz(); R.ayuda += esp === 4 ? 1 : 0; } continue; }
+    const ev = await Esc.sig(ESPERA);
+    if (!ev) { esp += ESPERA; if (esp >= ESPERA && capa > 1) { luz(); R.ayuda += esp === ESPERA ? 1 : 0; } continue; }
     esp = 0;
     const d = notas[i]; R.tocadas++;
     if (ev.n >= 60 && ev.n <= 83 && ev.n % 12 === (d.n - 12) % 12) {

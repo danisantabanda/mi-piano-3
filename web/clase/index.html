@@ -308,6 +308,9 @@ body.vert #marco{background:#150c05}
 .retr .confirma{position:absolute;left:50%;transform:translateX(-50%);top:-48px;white-space:nowrap;background:#fffdf3;border:3px solid #c9971a;border-radius:14px;padding:6px 16px;font:700 24px Andika,sans-serif;color:#2c1a0c;box-shadow:0 5px 12px rgba(0,0,0,.35);z-index:5}
 #btn-teclado-pantalla{position:absolute;left:50%;transform:translateX(-50%);bottom:250px;z-index:60;background:#fffdf3;border:3px solid #c9971a;border-radius:14px;padding:8px 18px;font:700 20px Andika,sans-serif;color:#2c1a0c;box-shadow:0 5px 12px rgba(0,0,0,.35);display:none}
 
+/* ayuda más visible para David: la tecla que toca brilla más y late más grande */
+.kb-david .bl.piz,.kb-david .ng.piz{box-shadow:inset 0 0 26px 8px rgba(255,235,120,1),0 0 26px 10px rgba(255,205,60,.95)}
+
 /* ===== Panel de papá (panel.js): dos páginas con pestañas, sin scroll ===== */
 #p-panel{background:radial-gradient(ellipse at 50% 0%,#fbf1d4,#f1e2b6 70%);padding:0;overflow:hidden}
 #p-panel .pn{height:100%;max-width:1400px;margin:0 auto;padding:22px 28px 22px;display:flex;flex-direction:column;gap:14px;position:relative}
@@ -3299,12 +3302,12 @@ async function rondaCapa(capa, id, hasta) {
   V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, titulo: 'Estrellita · Mozart, K. 265', yIni: 46, sep: 118 }, V.est.duo ? PART_DUO : PART_POS); Part.dor = new Set(); Part.dibujar();
   if (id) await bachOTexto(id);
   C.arr.esperando = notas.map(d => d.n - 12); C.arr.paso = 'capa ' + capa; C.arr.modo = 'duo'; C.arr.diag = false; C.arr.serial = (C.arr.serial || 0) + 1;
-  Quieto.poner([[20, 1], [60, 2], [180, 3]]); let i = 0, esp = 0; const fallo = new Set(); Esc.cola.length = 0; if (!id) V.aviso('Toca la tecla que brilla, una tras otra');
-  const luz = () => { C.arr.idx = i; const d = notas[i]; const ver = capa === 1 || (capa === 2 && d && d.ini) || esp >= 4; V.kb.pista(d && ver ? [d.n - 12] : [], true); if (d) { const dd = d.c - (d.c % 8); Part.set({ desde: dd, comp: d.c }); } };
+  Quieto.poner([[20, 1], [60, 2], [180, 3]]); let i = 0, esp = 0; const ESPERA = (S_() === 'david' && capa > 1) ? 2 : 4; /* David (4 años): la ayuda llega a los 2 s, no a los 4 */ const fallo = new Set(); Esc.cola.length = 0; if (!id) V.aviso('Toca la tecla que brilla, una tras otra');
+  const luz = () => { C.arr.idx = i; const d = notas[i]; const ver = capa === 1 || (capa === 2 && d && d.ini) || esp >= ESPERA; V.kb.pista(d && ver ? [d.n - 12] : [], true); if (d) { const dd = d.c - (d.c % 8); Part.set({ desde: dd, comp: d.c }); } };
   luz();
   while (i < notas.length) {
-    const ev = await Esc.sig(4);
-    if (!ev) { esp += 4; if (esp >= 4 && capa > 1) { luz(); R.ayuda += esp === 4 ? 1 : 0; } continue; }
+    const ev = await Esc.sig(ESPERA);
+    if (!ev) { esp += ESPERA; if (esp >= ESPERA && capa > 1) { luz(); R.ayuda += esp === ESPERA ? 1 : 0; } continue; }
     esp = 0;
     const d = notas[i]; R.tocadas++;
     if (ev.n >= 60 && ev.n <= 83 && ev.n % 12 === (d.n - 12) % 12) {
@@ -3651,7 +3654,7 @@ const Clase = {
     op = op || {}; const L = LECCIONES[tipo], k = G.d.ninos[n], hoy = Dia.hoy();
     C.manos = { ult: null, seg: 0 }; const reg = { tipo, fecha: hoy, t0: T.vt, medido: [], pausas: [], aporreos: [], frases: 0 };
     C.clase = { nino: n, tipo, reg, idx: 0, enMomento: false, prueba: !!op.prueba, repetida: !!op.repetida, atajo: false, momento: '' }; C.cnt = {}; C.frases = []; C.arr = {}; Quieto.parar();
-    C.pantalla = 'clase'; V.btnPausa.style.display = ''; wakeLock(true); let inicio = 0, acum0 = 0, repasoIdx = -1, saltarA = null; const parcial0 = k.parcial ? JSON.parse(JSON.stringify(k.parcial)) : null;
+    C.pantalla = 'clase'; V.kbE.classList.toggle('kb-david', n === 'david'); V.btnPausa.style.display = ''; wakeLock(true); let inicio = 0, acum0 = 0, repasoIdx = -1, saltarA = null; const parcial0 = k.parcial ? JSON.parse(JSON.stringify(k.parcial)) : null;
     if (k.parcial && k.parcial.tipo === tipo && !op.prueba) { // retomar (§1.8)
       const mismo = k.parcial.fecha === hoy, hace = (Dia.ms() - k.parcial.ms) / 3600000;
       if (mismo) { inicio = k.parcial.idx; acum0 = k.parcial.acum || 0; reg.acum0 = acum0; C.clase.retomo = true; C.clase.largo = hace > 2; }
