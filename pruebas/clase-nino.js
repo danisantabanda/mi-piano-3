@@ -52,7 +52,7 @@ function informe(tag, nombre, r, d, errs, extra) {
 (async () => {
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
   const fecha = '2027-01-26';
-  for (const tipoF of ESC.filter(x => /^l\d+$/.test(x))) { // lecciones de la fábrica (clase/datos/*.json): el niño 'bueno' del primer niño al que va dirigida; uso: node pruebas/clase-nino.js l2
+  for (const tipoF of ESC.filter(x => /^[lp]\d+$/.test(x))) { // lecciones de la fábrica (clase/datos/*.json): el niño 'bueno' del primer niño al que va dirigida; uso: node pruebas/clase-nino.js l2
     const { pg, errs } = await abrir(b); await listo(pg); const quien = await pg.evaluate(t => (Fabrica.DATOS[t] || { para: ['sarah'] }).para[0], tipoF);
     const previas = await pg.evaluate(([t, q]) => secuenciaDe(q).filter(x => x !== t && secuenciaDe(q).indexOf(x) < secuenciaDe(q).indexOf(t)), [tipoF, quien]);
     await pg.evaluate(([f, v, q, pv, t]) => { __clase.fecha(f); __clase.vel(v); __clase.hechas(q, pv); __clase.nino('bueno', q); }, [fecha, VEL, quien, previas, tipoF]);
@@ -63,7 +63,7 @@ function informe(tag, nombre, r, d, errs, extra) {
     const r = await correr(pg, 'a-sarah-l1', st => cerrada(st, 'l1') , 1500); await espera(3500); const d = await datos(pg); informe('a', 'Sarah · Lección 1 (bueno)', r, d, errs); await pg.screenshot({ path: OUT + '/a-sarah-l1-zz-final.png' }); await pg.context().close();
   }
   if (ESC.includes('b') || ESC.includes('c')) { // b) David, Preludio; c) al día siguiente, su Lección 1 (mismo almacenamiento)
-    const { pg, errs } = await abrir(b); await listo(pg); await pg.evaluate(([f, v]) => { __clase.fecha(f); __clase.vel(v); __clase.nino('bueno', 'david'); }, [fecha, VEL]);
+    const { pg, errs } = await abrir(b); await listo(pg); await pg.evaluate(([f, v]) => { __clase.fecha(f); __clase.vel(v); __clase.nino('bueno', 'david'); if (typeof Fabrica !== 'undefined' && Fabrica.DATOS.p1) __clase.hechas('david', ['p1']); }, [fecha, VEL]); /* el Preludio 1 de la fábrica va antes: aquí se da por hecho */
     if (ESC.includes('b')) { const r = await correr(pg, 'b-david-preludio', st => cerrada(st, 'preludio'), 1500); await espera(3500); const d = await datos(pg); informe('b', 'David · Preludio (bueno)', r, d, errs); await pg.screenshot({ path: OUT + '/b-david-preludio-zz-final.png' }); }
     if (ESC.includes('c')) {
       await pg.evaluate(() => { __clase.fecha('2027-01-27'); }); await pg.reload(); await pg.waitForFunction(() => window.__clase && window.__clase.listo, null, { timeout: 60000 }); await vigilar(pg);

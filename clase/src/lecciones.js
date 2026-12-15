@@ -57,7 +57,7 @@ async function mBienvenida() {
     V.zoomFondo(1.08, durVoz(idA) * .5); const p = bach(idA);
     T.en(durVoz(idA) * .55, () => { V.limpiarPj(); V.fondo('estudio-dia'); V.zoomFondo(1.12, durVoz(idA) * .5); V.persona('bach', 'de-pie', 640, 1900, -1153, 7); }); await p; // plano 2: primer plano del maestro (el mismo Bach, grande)
     ES({ fondo: 'estudio-dia', tira: 1, kb: false, bach: ['libro', 'g', 'der'] }); ninoPie(430);
-  } else if (tipo === 'l1' || tipo === 'preludio') await bach('b-c1-094'); // las clases de la fábrica no repiten «hoy conocerás a MI»: cada una dice lo suyo en su propio guion
+  } else if (tipo === 'l1' || tipo === 'preludio') await bach('b-c1-094'); else if (/^p\d+$/.test(tipo)) await bach(tipo === 'p1' ? 'b-c1-050' : 'b-c1-094'); // las clases de la fábrica no repiten «hoy conocerás a MI»: cada una dice lo suyo en su propio guion
   await control({ pre: 'b-gen-021', aviso: '¿Se oye a Bach? Sube el volumen de la tablet.' }); await bach('b-gen-022');
   if (libro) { // 3 el recuerdo de 1720 con Friedemann (sepia, vela) · 4 la pluma · 5 el cuaderno nuevo con su nombre a pluma
     V.bach(null); V.limpiarPj(); V.fondo('libro-3'); entraDesdeNegro(2.6); await dormir(1.8); V.zoomFondo(1.08, durVoz(idB) * .4); const d = durVoz(idB);
@@ -326,7 +326,7 @@ async function mMozart() {
 
 // ---------- 7 · Cierre ----------
 function paginaHTML(tipo, n) {
-  const CD = C.cierreDatos; if (CD) { const dib = '<div class="dib" style="display:flex;gap:26px;align-items:center">' + (CD.dib === 'blanca' ? '<svg viewBox="0 0 60 80" style="height:76px"><ellipse cx="22" cy="62" rx="16" ry="11" fill="#fffdf3" stroke="#1b1626" stroke-width="4" transform="rotate(-20 22 62)"/><line x1="37" y1="58" x2="37" y2="8" stroke="#1b1626" stroke-width="4"/></svg><div style="font:700 34px Andika,sans-serif;color:#1d3a8a;border:3px solid #c9971a;border-radius:10px;padding:2px 12px">taaan</div>' : '') + '</div>'; return { titulo: CD.titulo, hoy: CD.textoHoy, prox: CD.textoProx, html: '<h2>' + CD.titulo + '</h2><div class="lin" id="l-hoy"></div>' + dib + '<div class="lin" id="l-prox"></div><div class="selloesp">aquí, el sello<br>del viernes</div>' }; }
+  const CD = C.cierreDatos; if (CD) { const dib = '<div class="dib" style="display:flex;gap:26px;align-items:center">' + (CD.dib === 'corazon' ? '<svg viewBox="0 0 60 56" style="height:70px"><path d="M30 52C6 34 2 18 12 8c8-7 15-2 18 6 3-8 10-13 18-6 10 10 6 26-18 44z" fill="#c9971a" stroke="#1b1626" stroke-width="3"/></svg>' : CD.dib === 'blanca' ? '<svg viewBox="0 0 60 80" style="height:76px"><ellipse cx="22" cy="62" rx="16" ry="11" fill="#fffdf3" stroke="#1b1626" stroke-width="4" transform="rotate(-20 22 62)"/><line x1="37" y1="58" x2="37" y2="8" stroke="#1b1626" stroke-width="4"/></svg><div style="font:700 34px Andika,sans-serif;color:#1d3a8a;border:3px solid #c9971a;border-radius:10px;padding:2px 12px">taaan</div>' : '') + '</div>'; return { titulo: CD.titulo, hoy: CD.textoHoy, prox: CD.textoProx, html: '<h2>' + CD.titulo + '</h2><div class="lin" id="l-hoy"></div>' + dib + '<div class="lin" id="l-prox"></div><div class="selloesp">aquí, el sello<br>del viernes</div>' }; }
   const l1 = tipo === 'l1', titulo = l1 ? 'Lección 1' : 'Preludio';
   const hoy = l1 ? (n === 'david' ? 'Hoy: MI y la negra, que dice tan.' : 'Hoy: el pulso, DO, RE y MI.') : 'Hoy: dónde vive DO y su vecina RE.';
   const prox = l1 ? 'Próxima lección: la nota larga.' : 'Próxima lección: MI, y una nota que se dice tan.';
