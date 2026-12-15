@@ -28,7 +28,7 @@ const Hojas = (() => {
     return { svg: g, y: idx => y0 + 4 * s + (2 - idx) * s / 2 };
   };
   const adicional = (xc, y, s) => L(xc - s * 1.1, y, xc + s * 1.1, y, .4); // línea adicional (DO central)
-  // teclado: n blancas desde DO, todo en línea (sin relleno). etiquetas: {i: 'DO'}; estrellas: [i] (círculo punteado donde se pega); dosNegras: corchete en cada grupo de dos
+  // teclado: n blancas desde DO, todo en línea (sin relleno). etiquetas: {i: 'DO'}; estrellas: [i] (círculo punteado donde se colorea); dosNegras: corchete en cada grupo de dos
   const teclado = (x0, y0, w, h, n, o) => {
     o = o || {}; const kw = w / n, bw = kw * .58, bh = h * .62; let g = '', neg = '', ext = '';
     for (let i = 0; i < n; i++) {
@@ -88,8 +88,8 @@ const Hojas = (() => {
     notas.forEach(([n, idx], i) => { if (idx === 0) g += adicional(x[i], P.y(0), 4); g += negra(x[i], P.y(idx), 4, { traza: true }) + TX(x[i], P.y(0) + 8, n, { s: 4.4 }) + bola(x[i], P.y(8) - 6.8); });
     return g;
   };
-  const bloqueEstrellas = y => { // Preludio 1: teclado con una estrella para pegar en cada DO
-    let g = encab(14, y, '1', 'Una estrella en cada DO', 'Pega una estrella en cada DO.');
+  const bloqueEstrellas = y => { // Preludio 1: teclado con una estrella para colorear en cada DO
+    let g = encab(14, y, '1', 'Una estrella en cada DO', 'Colorea una estrella en cada DO.');
     g += teclado(20, y + 12, 170, 42, 8, { dosNegras: true, estrellas: [0, 7], etiquetas: { 0: 'DO', 7: 'DO' }, todas: true });
     return g;
   };

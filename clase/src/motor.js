@@ -103,7 +103,7 @@ async function ej(c) {
   C.arr.paso = c.tag; let modo = c.modo, bpm = c.bpm, pista = c.pista || 'sigue', max = c.diag ? 1 : 4; /* hasta 4 intentos con ayuda amable; si aún no sale, salida amable y se sigue */
   C.arr.fuerza = c.fuerza || null; C.arr.esperando = c.notas.map(primera); C.arr.serial = (C.arr.serial || 0) + 1; C.arr.modo = modo; C.arr.diag = !!c.diag;
   for (let k = 1; k <= max; k++) {
-    R.intentos = k; let r; if (!c.diag && !c.sinInstr) V.aviso(c.avisoOctava ? 'Toca la tecla que brilla: es la misma nota, pero en la octava de la clase. Espera la cuenta de Tic.' : instruccion(c, modo)); Esc.cola.length = 0; // lo tocado mientras Bach hablaba no cuenta
+    R.intentos = k; let r; if (!c.diag && !c.sinInstr && c.avisoOctava) { bach('b-oct-001'); } if (!c.diag && !c.sinInstr) V.aviso(c.avisoOctava ? 'Toca la tecla que brilla: es la misma nota, pero en la octava de la clase. Espera la cuenta de Tic.' : instruccion(c, modo)); Esc.cola.length = 0; // lo tocado mientras Bach hablaba no cuenta
     for (;;) { r = modo === 'tempo' ? await rondaTempo(c, bpm, k, R) : await rondaEspera(c, modo === 'ritmo', pista, k, R); if (!r.reinicia) break; }
     R.aciertos = r.aciertos; R.ok = r.ok; R.tiempos = r.tiempos; R.fallos += r.fallos; R.fuerzaMala = r.fuerzaMala;
     if (!r.noEntra && !c.diag) { if (Array.isArray(c.pal) && c.pal.length === N) V.palabras(c.pal); await dormir(1.3); } // deja sonar la última nota y que el niño reaccione (con el resultado nota por nota a la vista) antes de que Bach hable
@@ -178,7 +178,7 @@ async function rondaTempo(c, bpm, intento, R0) {
     hayNotas++; let j = 0, mejor = 1e9; for (let k = 0; k < N; k++) { if (hit[k]) continue; const d = Math.abs(ev.t - E[k]); if (d < mejor) { mejor = d; j = k; } }
     if (mejor === 1e9 || mejor > tol) { R.fuera++; R.fallos++; if (!c.diag) { lg('fuera-de-tiempo', { dt: +(ev.t - E[j]).toFixed(2) }); marcaJ(j, 'mal'); } continue; }
     if (acepta(c.notas[j], ev.n)) { hit[j] = true; (R.tiempos = R.tiempos || []).push(ev.t); R.aciertos++; fz.push(ev.fuerza); V.kb.pista([]); if (!c.diag) marcaJ(j, 'ok'); }
-    else { R.fallos++; lg('error', { paso: c.tag, nota: ev.n, esperada: primera(c.notas[j]) }); if (ev.n % 12 === primera(c.notas[j]) % 12) { R.octava = (R.octava || 0) + 1; if (!c.diag) V.aviso('¡Casi! Esa nota es la correcta, pero en otra octava. Toca la que brilla en el teclado.'); } if (!c.diag) { marcaJ(j, 'mal'); V.kb.mal(ev.n); V.kb.pista([primera(c.notas[j])], true); T.enAudio(T.vt + .25, at => A.suave(primera(c.notas[j]), at)); } }
+    else { R.fallos++; lg('error', { paso: c.tag, nota: ev.n, esperada: primera(c.notas[j]) }); if (ev.n % 12 === primera(c.notas[j]) % 12) { R.octava = (R.octava || 0) + 1; if (!c.diag) { V.aviso('¡Casi! Esa nota es la correcta, pero en otra octava. Toca la que brilla en el teclado.'); if (!R.octVoz) { R.octVoz = 1; bach('b-oct-002'); } } } if (!c.diag) { marcaJ(j, 'mal'); V.kb.mal(ev.n); V.kb.pista([primera(c.notas[j])], true); T.enAudio(T.vt + .25, at => A.suave(primera(c.notas[j]), at)); } }
   }
   V.pulso.act = false; V.kb.pista([]); V.palabras(null); R.tiempos = R.tiempos || [];
   if (!hayNotas) { R.noEntra = true; if (c.diag) { await bach('b-c1-005'); } return R; }
