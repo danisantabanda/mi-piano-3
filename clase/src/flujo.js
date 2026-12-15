@@ -85,7 +85,7 @@ function respiran(p) {
 
 // ---------- ¿Quién toca hoy? ----------
 // el orden de las lecciones de cada niño: las de código (Preludio, L1) y, después, las que salen de la fábrica (clase/datos)
-function secuenciaDe(n) { return (n === 'david' ? ['preludio', 'l1'] : ['l1']).concat(Object.values(Fabrica.DATOS).filter(d => (d.para || []).includes(n)).map(d => d.tipo).filter(t => t !== 'l1')); }
+function secuenciaDe(n) { const F = Object.values(Fabrica.DATOS).filter(d => (d.para || []).includes(n)).map(d => d.tipo).filter(t => t !== 'l1'), esP = t => /^p\d+$/.test(t), P = F.filter(esP).sort((a, b) => a.slice(1) - b.slice(1)); /* los Preludios de David van antes de la Lección 1 */ return (n === 'david' ? P.concat(['preludio', 'l1']) : ['l1']).concat(F.filter(t => !esP(t))); }
 function lecciónSiguiente(n) {
   const k = G.d.ninos[n], seq = secuenciaDe(n), hoy = Dia.hoy();
   const hechas = k.hechas.map(h => h.id);

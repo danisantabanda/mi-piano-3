@@ -369,6 +369,9 @@ const Hojas = (() => {
 
   const BD = {
     // ----- Preludio 2 a 8 -----
+    pc1a: (op, y) => { let g = encab(14, y, '1', 'Los tics de Tic', 'Colorea los ocho corazones.'); for (let i = 0; i < 8; i++) g += corazon(32 + i * 20, y + 26, 7.5); return g; },
+    pc1b: (op, y) => encab(14, y, '2', 'Mi mano redonda', 'Colorea la mano.', 1) + mano(op, 'der', 82, y + 11, 54, {}).svg,
+    pc1c: (op, y) => { let g = encab(14, y, '3', 'Puntos parejos', 'Traza los puntos, uno tras otro.'); for (let i = 0; i < 8; i++) g += '<circle cx="' + (32 + i * 20) + '" cy="' + (y + 24) + '" r="3.2" fill="none" stroke="' + TINTA + '" stroke-width=".7" stroke-dasharray="1.4 1.1"/>'; return g; },
     p2a: (op, y) => encab(14, y, '1', 'Mis tres dedos', 'Colorea los tres dedos.') + mano(op, 'der', 82, y + 11, 54, { 1: 'DO', 2: 'RE', 3: 'MI' }).svg,
     p2b: (op, y) => encab(14, y, '2', 'Sus tres teclas', 'Colorea cada tecla.') + teclado(30, y + 11, 150, 36, 3, { dosNegras: true, etiquetas: { 0: 'DO', 1: 'RE', 2: 'MI' } }) + bolitasDedos(30, 150, 3, y + 53),
     p2c: (op, y) => encab(14, y, '3', 'Tres puntos de color', 'Colorea los tres puntos.') + dRen(y + 18, [{ x: 80, i: 0, m: 'c', n: 'DO' }, { x: 120, i: 1, m: 'c', n: 'RE' }, { x: 160, i: 2, m: 'c', n: 'MI' }]).svg,
@@ -996,6 +999,7 @@ const Hojas = (() => {
     'sarah-l10': { nino: 'Sarah', leccion: 'Lección 10', tab: 'S10', cara: 'sarah', bloques: ['l10a', 'rFraseB', 'l10c'] },
     'sarah-l11': { nino: 'Sarah', leccion: 'Lección 11', tab: 'S11', cara: 'sarah', bloques: ['l11a', 'l11b', 'l11c'] },
     'sarah-l12': { nino: 'Sarah', leccion: 'Lección 12', tab: 'S12', cara: 'sarah', bloques: ['l12a', 'l12b', 'l12c'] },
+    'david-pre1': { nino: 'David', leccion: 'Preludio 1', tab: 'Pre 1', cara: 'david', bloques: ['pc1a', 'pc1b', 'pc1c'] },
     'david-preludio-2': { nino: 'David', leccion: 'Preludio 2', tab: 'Pre 2', cara: 'david', bloques: ['p2a', 'rpEstrellas', 'p2c'] },
     'david-preludio-3': { nino: 'David', leccion: 'Preludio 3', tab: 'Pre 3', cara: 'david', bloques: ['p3a', 'rpTresTeclas', 'p3c'] },
     'david-preludio-4': { nino: 'David', leccion: 'Preludio 4', tab: 'Pre 4', cara: 'david', bloques: ['p4a', 'rpCortoLargo', 'p4c'] },
@@ -1026,7 +1030,7 @@ const Hojas = (() => {
     GUIAS['sarah-l' + n] = { nino: 'Sarah', leccion: 'Lección ' + n, tab: 'S' + n, cara: 'sarah', bloques: ['a', 'b', 'c'].map(k => 's' + n + k) };
     GUIAS['david-l' + n] = { nino: 'David', leccion: 'Lección ' + n, tab: 'D' + n, cara: 'david', bloques: ['a', 'b', 'c'].map(k => 'd' + n + k) };
   }
-  const ORDEN = [].concat(Array.from({ length: 60 }, (_, k) => 'sarah-l' + (k + 1)), ['david-preludio'], [2, 3, 4, 5, 6, 7, 8].map(k => 'david-preludio-' + k), Array.from({ length: 60 }, (_, k) => 'david-l' + (k + 1)));
+  const ORDEN = [].concat(Array.from({ length: 60 }, (_, k) => 'sarah-l' + (k + 1)), ['david-preludio', 'david-pre1'], [2, 3, 4, 5, 6, 7, 8].map(k => 'david-preludio-' + k), Array.from({ length: 60 }, (_, k) => 'david-l' + (k + 1)));
   const CARAS = { sarah: [634, 653], david: [517, 649] }; // px de clase/arte/cara-<id>-color.png
   const BLOQUES = { manos: (op, y) => bloqueManos(op, y), negra: (op, y) => bloqueNegra(y), teclado: (op, y) => bloqueTeclado(y, op.nino), estrellas: (op, y) => bloqueEstrellas(y), doRe: (op, y) => bloqueDoRe(y), palmas: (op, y) => bloquePalmas(y), figuras: (op, y) => bloqueFiguras(y), cincoDedos: (op, y) => { BASE = op.base; return bloqueCincoDedos(y); }, blanca: (op, y) => bloqueBlanca(y) };
   Object.assign(BLOQUES, B2);
@@ -1049,7 +1053,7 @@ const Hojas = (() => {
     GUIAS, ORDEN, NOM, MARCOS,
     titulo: id => 'Guía de ' + GUIAS[id].nino + ' · ' + GUIAS[id].leccion,
     // la hoja de la guía de este niño y esta lección: 'sarah-l1' | 'david-preludio' | 'david-l1'
-    idDe: (nino, tipo) => nino + '-' + (tipo === 'preludio' ? 'preludio' : tipo === 'l1' ? 'l1' : 'l' + tipo.slice(1)),
+    idDe: (nino, tipo) => nino + '-' + (tipo === 'preludio' ? 'preludio' : tipo === 'l1' ? 'l1' : tipo[0] === 'p' ? 'pre' + tipo.slice(1) : 'l' + tipo.slice(1)),
     svg(id, op) { return '<svg viewBox="' + ((op && op.vb) || '0 0 210 297') + '" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:100%">' + hoja(id, op) + '</svg>'; },
   };
 })();

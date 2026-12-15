@@ -17,7 +17,7 @@ function validar(id) {
   let D; try { D = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return { id, errs: ['JSON inválido: ' + e.message], av }; }
   for (const k of ['id', 'tipo', 'version', 'nombre', 'para', 'momentos', 'textos']) if (D[k] == null) errs.push('falta el campo «' + k + '»');
   if (D.id !== id) errs.push('el id del archivo (' + D.id + ') no coincide con su nombre');
-  if (!/^l\d+$/.test(D.tipo || '')) errs.push('tipo debe ser lN (ej. l2)');
+  if (!/^[lp]\d+$/.test(D.tipo || '')) errs.push('tipo debe ser lN o pN (ej. l2, p1)');
   if (!Array.isArray(D.para) || !D.para.every(x => ['sarah', 'david'].includes(x))) errs.push('«para» debe ser una lista de sarah/david');
   const ids = new Set(), pide = (v, donde) => { if (v) ids.add(v); };
   (D.momentos || []).forEach((m, i) => {
