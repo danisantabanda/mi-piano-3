@@ -37,7 +37,7 @@ async function clave(notas, op) {
 async function canto(id, notas, op) {
   op = op || {}; const bpm = op.bpm || 60, b = 60 / bpm; lg('canto', { id });
   C.frases = C.frases || []; C.frases.push(id);
-  const pos = op.pos || [320, 92]; V.cartela('bach', Voz.txtOtros[id], { canto: true, pos });
+  const pos = op.pos || [320, 92]; V.cartela('bach', Voz.txtOtros[id] || Voz.txt[id], { canto: true, pos });
   V.habla(true); const t0 = T.vt + .25; let t = t0;
   notas.forEach(([n, d], i) => { const tt = t; T.enAudio(tt, at => { A.clave(n + (op.oct || 0), at, d * b * .95, op.vol || .85); if (op.tic) A.tic(i % 4 === 0, at); }); T.en(tt - T.vt, () => { if (op.alNota) op.alNota(i, n); }); t += d * b; });
   await dormir(t - T.vt + .2); V.habla(false); V.cartelaOculta(); V.kb.pista([]);

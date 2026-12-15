@@ -221,7 +221,7 @@ const Voz = {
   // devuelve una promesa que termina cuando acaba la frase (en tiempo virtual)
   decir(quien, id, op) {
     op = op || {};
-    const texto = (op.texto || (quien === 'bach' ? Voz.txt[id] : Voz.txtOtros[id]) || id), real = Voz.dur[id] ? Voz.dur[id] : quien === 'bach' ? (Voz.dur[id] || Math.max(1.5, texto.length * .07)) : Math.max(2.4, texto.length * .075);
+    const texto = (op.texto || (quien === 'bach' ? Voz.txt[id] : (Voz.txtOtros[id] || Voz.txt[id])) || id), real = Voz.dur[id] ? Voz.dur[id] : quien === 'bach' ? (Voz.dur[id] || Math.max(1.5, texto.length * .07)) : Math.max(2.4, texto.length * .075);
     const rate = /^b-gui-00[15]$|^b-c1-(067|068|103|104)$/.test(id) ? .92 : 1; /* instrucciones de las hojas: un poquito más despacio (Daniel, 11-dic) */ const real2 = real / rate, dur = T.vel > 1 ? Math.min(real2, .3 * T.vel) : real2;
     lg('frase', { id, quien });
     C.frases = C.frases || []; C.frases.push(id);

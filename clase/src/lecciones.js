@@ -57,7 +57,7 @@ async function mBienvenida() {
     V.zoomFondo(1.08, durVoz(idA) * .5); const p = bach(idA);
     T.en(durVoz(idA) * .55, () => { V.limpiarPj(); V.fondo('estudio-dia'); V.zoomFondo(1.12, durVoz(idA) * .5); V.persona('bach', 'de-pie', 640, 1900, -1153, 7); }); await p; // plano 2: primer plano del maestro (el mismo Bach, grande)
     ES({ fondo: 'estudio-dia', tira: 1, kb: false, bach: ['libro', 'g', 'der'] }); ninoPie(430);
-  } else await bach('b-c1-094');
+  } else if (tipo === 'l1' || tipo === 'preludio') await bach('b-c1-094'); // las clases de la fábrica no repiten «hoy conocerás a MI»: cada una dice lo suyo en su propio guion
   await control({ pre: 'b-gen-021', aviso: '¿Se oye a Bach? Sube el volumen de la tablet.' }); await bach('b-gen-022');
   if (libro) { // 3 el recuerdo de 1720 con Friedemann (sepia, vela) · 4 la pluma · 5 el cuaderno nuevo con su nombre a pluma
     V.bach(null); V.limpiarPj(); V.fondo('libro-3'); entraDesdeNegro(2.6); await dormir(1.8); V.zoomFondo(1.08, durVoz(idB) * .4); const d = durVoz(idB);
@@ -386,7 +386,7 @@ async function mCierre() {
   const card = el('div', 'tarj', prem, P.html.replace('</h2>', '</h2><div class="estr">' + [0, 1, 2].map(() => ESTRELLA).join('') + '</div>')); card.style.top = cardTop + 'px'; card.querySelector('.selloesp').remove(); void card.offsetWidth; card.classList.add('ver'); A.pagina();
   await dormir(1.2);
   const idHoy = CD ? CD.hoy + '-' + (n === 'david' ? 'd' : 's') : l1 ? (n === 'david' ? 'b-mp-013' : 'b-mp-012') : 'b-c1-076'; plumaEn($('#l-hoy'), P.hoy, durVoz(idHoy)); await bach(idHoy); await dormir(.8);
-  { const idP = CD ? CD.prox : l1 ? 'b-c1-043' : 'b-mp-014'; plumaEn($('#l-prox'), P.prox, durVoz(idP) + (l1 ? durVoz('b-c1-087') : 0)); await bach(idP); if (l1) await bach('b-c1-087'); } await dormir(.6);
+  { const idP = CD ? CD.prox : l1 ? 'b-c1-043' : 'b-mp-014'; const nota = l1 && n !== 'david'; /* David aún no tiene la lección 2: no se le anuncia «la nota larga» */ plumaEn($('#l-prox'), P.prox, durVoz(idP) + (nota ? durVoz('b-c1-087') : 0)); await bach(idP); if (nota) await bach('b-c1-087'); } await dormir(.6);
   const idc = (l1 || CD) ? 'b-c1-044' : 'b-c1-078'; await bach(idc);
   // el premio: Bach pasa a la fila de los que aplauden (láminas), así que su dibujo de escribir se retira
   V.ocultar('bach'); V.est.bach = null; C.arr.idx = 0; C.arr.esperando = []; C.arr.modo = null; Quieto.parar(); await premioFinal(P, n, card, cardTop);
