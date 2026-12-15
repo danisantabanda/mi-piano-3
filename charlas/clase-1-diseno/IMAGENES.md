@@ -92,3 +92,6 @@ posturas/sarah-pies 2026-12-08-Sarah-exactamente-la-de-la-f97fa4b3; sarah-mano ‚
 | Beethoven 5-piezas | 2026-12-14-beethoven-piezas-ce01315f | hojas/beethoven/5-piezas | rejilla borrada |
 | Beethoven 6-poses-fuerte | 2026-12-14-beethoven-poses-a-3b149637 | hojas/beethoven/6-poses-fuerte | |
 | Beethoven 7-poses-escucha | 2026-12-14-beethoven-poses-b-b88cadd8 | hojas/beethoven/7-poses-escucha | mano suelta borrada; 2 gui√±os |
+
+## Sketches del libro (15-dic)
+l2/1-organo 2026-12-15-l2-sketch-organo-a682f9ba (letras falsas de la madera borradas); l2/2-tecla-vela 2026-12-15-l2-sketch-tecla-vela-225e1059.
