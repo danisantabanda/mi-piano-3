@@ -3773,10 +3773,12 @@ const NOM_LEC = { preludio: 'Preludio', l1: 'Lección 1' };
 const pnT = (x, y, t, o) => { o = o || {}; return '<text x="' + x + '" y="' + y + '" font-family="Andika,sans-serif" font-size="' + (o.s || 12) + '" font-weight="' + (o.w || 400) + '" fill="' + (o.c || PN.suave) + '" text-anchor="' + (o.a || 'middle') + '">' + t + '</text>'; };
 
 const Panel = {
+  // con el panel abierto no debe asomar nada de lo de atrás (el letrero «Toca la nota DO», avisos, el piano de la portada)
+  tapa(si) { ['portada', 'quien', 'retomar', 'logo'].forEach(n => { const x = V.pantallas[n]; if (x) x.style.visibility = si ? 'hidden' : ''; }); if (V.avisoE) V.avisoE.style.visibility = si ? 'hidden' : ''; const b = document.getElementById('btn-teclado-pantalla'); if (b) b.style.visibility = si ? 'hidden' : ''; if (V.toque) V.toque.style.visibility = si ? 'hidden' : ''; },
   abrir() {
-    if (C.panel) return; C.panel = true; Panel.tab = 'semana'; Panel.det = null; V.pantalla('panel', true); V.sello.style.visibility = 'hidden'; Panel.dibujar(); lg('panel', {}); if (C.clase && !C.pausa) { Pausa.abrir('panel', { tecla: false }); V.pantalla('pausa', false); }
+    if (C.panel) return; C.panel = true; Panel.tab = 'semana'; Panel.det = null; V.pantalla('panel', true); V.sello.style.visibility = 'hidden'; Panel.tapa(true); Panel.dibujar(); lg('panel', {}); if (C.clase && !C.pausa) { Pausa.abrir('panel', { tecla: false }); V.pantalla('pausa', false); }
   },
-  cerrar() { C.panel = false; V.pantalla('panel', false); V.sello.style.visibility = ''; if (C.pausa && C.pausa.motivo === 'panel') { Pausa.otra(); } },
+  cerrar() { C.panel = false; V.pantalla('panel', false); V.sello.style.visibility = ''; Panel.tapa(false); if (C.pausa && C.pausa.motivo === 'panel') { Pausa.otra(); } },
   // «Sonido del piano»: Salamander de la tablet o el piano que tocamos (MIDI de salida)
   selPiano() {
     const m = Mus.info(), sel = x => (m.ajuste === x || (m.ajuste === 'auto' && m.modo === x)) ? ' sel' : '';
