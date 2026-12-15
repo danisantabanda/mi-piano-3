@@ -157,10 +157,11 @@ const Clase = {
     op = op || {}; const L = LECCIONES[tipo], k = G.d.ninos[n], hoy = Dia.hoy();
     C.manos = { ult: null, seg: 0 }; const reg = { tipo, fecha: hoy, t0: T.vt, medido: [], pausas: [], aporreos: [], frases: 0 };
     C.clase = { nino: n, tipo, reg, idx: 0, enMomento: false, prueba: !!op.prueba, repetida: !!op.repetida, atajo: false, momento: '' }; C.cnt = {}; C.frases = []; C.arr = {}; Quieto.parar();
-    C.pantalla = 'clase'; V.btnPausa.style.display = ''; wakeLock(true); let inicio = 0, acum0 = 0; const parcial0 = k.parcial ? JSON.parse(JSON.stringify(k.parcial)) : null;
+    C.pantalla = 'clase'; V.btnPausa.style.display = ''; wakeLock(true); let inicio = 0, acum0 = 0, repasoIdx = -1, saltarA = null; const parcial0 = k.parcial ? JSON.parse(JSON.stringify(k.parcial)) : null;
     if (k.parcial && k.parcial.tipo === tipo && !op.prueba) { // retomar (§1.8)
       const mismo = k.parcial.fecha === hoy, hace = (Dia.ms() - k.parcial.ms) / 3600000;
       if (mismo) { inicio = k.parcial.idx; acum0 = k.parcial.acum || 0; reg.acum0 = acum0; C.clase.retomo = true; C.clase.largo = hace > 2; }
+      else if (k.parcial.idx > 1) { /* otro día: bienvenida y repaso otra vez, y luego sigue donde iba (nunca desde cero) */ const rI = L.momentos.findIndex(m => m[0] === 'Repaso'); repasoIdx = rI >= 0 ? rI : 1; saltarA = k.parcial.idx; lg('retomar-otro-dia', { desde: k.parcial.idx }); }
     }
     Quieto.alQuieto = nv => {
       if (nv === 1) { V.controles({ pluma: true }); fondo(Voz.decir('bach', 'b-gen-014-' + sfx())); }
@@ -196,6 +197,7 @@ const Clase = {
       }
       C.clase.enMomento = false; if (fin !== 'completa') break;
       if (salto != null) { idx = salto - 1; salto = null; }
+      else if (saltarA != null && idx === repasoIdx) { if (saltarA > idx + 1) idx = saltarA - 1; saltarA = null; }
     }
     if (fin === 'otro') { k.parcial = parcial0; G.guardar(); lg('no-soy-yo', { nino: n }); } /* nada de esa «clase» queda en el historial ni en el registro */
     A.padOff(1); C.clase.enMomento = false; wakeLock(false); V.btnPausa.style.display = 'none'; Quieto.parar(); Quieto.alQuieto = null;
