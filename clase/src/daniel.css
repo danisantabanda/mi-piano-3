@@ -1,6 +1,6 @@
 /* ===== Nivel de Daniel (daniel.js): mismo pergamino, oro y azul que el panel de papá ===== */
 #p-daniel{background:radial-gradient(ellipse at 50% 0%,#fbf1d4,#f1e2b6 70%);padding:0;overflow:hidden}
-#p-daniel .dn{height:100%;padding:18px 26px;display:flex;flex-direction:column;gap:12px}
+#p-daniel .dn{height:100%;padding:18px 26px 182px;display:flex;flex-direction:column;gap:12px}
 #p-daniel header{display:flex;align-items:center;gap:14px;height:64px;flex:none;padding-bottom:10px;border-bottom:3px double var(--oro)}
 #p-daniel .sellojsb{width:56px;height:56px;flex:none;border-radius:50%;background:radial-gradient(circle at 36% 32%,#b02a2a,#8a1414 62%,#5e0c0c);color:#f3d9a0;display:flex;align-items:center;justify-content:center;font:700 italic 24px "Cormorant Garamond",serif;box-shadow:0 3px 7px rgba(0,0,0,.4),inset 0 0 0 2px rgba(243,217,160,.55)}
 #p-daniel .tit{margin-right:auto}
