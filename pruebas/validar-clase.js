@@ -23,15 +23,15 @@ function validar(id) {
   (D.momentos || []).forEach((m, i) => {
     const q = 'momento ' + (i + 1) + ' «' + m.nombre + '»';
     if (!TIPOS.includes(m.tipo)) errs.push(q + ': tipo desconocido ' + m.tipo);
-    if (m.tipo === 'guia') { (m.voces || []).forEach(v => pide(v)); if (!new RegExp("'" + m.hoja + "':").test(hojas)) errs.push(q + ': la hoja ' + m.hoja + ' no existe en clase/guia/hojas.js'); if ((m.voces || []).length < 2) errs.push(q + ': la guía necesita voz de introducción y de cada bloque'); }
+    if (m.tipo === 'guia') { const listas = Array.isArray(m.voces) ? [m.voces] : Object.values(m.voces || {}); listas.forEach(l => l.forEach(v => pide(v))); if (!Array.isArray(m.voces) && m.voces) m = Object.assign({}, m, { voces: listas.reduce((a, l) => l.length < a.length ? l : a, listas[0] || []) }); if (!new RegExp("'" + m.hoja + "':").test(hojas)) errs.push(q + ': la hoja ' + m.hoja + ' no existe en clase/guia/hojas.js'); if ((m.voces || []).length < 2) errs.push(q + ': la guía necesita voz de introducción y de cada bloque'); }
     if (m.tipo === 'cierre') { ['hoy', 'prox'].forEach(k => { if (!m[k]) errs.push(q + ': falta «' + k + '»'); }); (D.para || []).forEach(n => pide(m.hoy + '-' + (n === 'david' ? 'd' : 's'))); pide(m.prox); if (PROHIBIDAS.test((m.textoHoy || '') + (m.textoProx || ''))) errs.push(q + ': texto con palabra prohibida'); }
     const pasos = m.tipo === 'duo' ? (m.antes || []) : (m.pasos || []);
     let conVoz = false;
     pasos.forEach((p, j) => {
       if (p.voz) { pide(p.voz); conVoz = true; } if (p.moz) pide(p.moz);
-      const nj = j + 1, esEj = p.ej || p.sost; if (!esEj) return;
-      const notas = (p.ej ? p.ej.notas : p.sost.notas) || []; if (notas.length >= 3 && !p.voz && !conVoz) errs.push(q + ', paso ' + nj + ': ejercicio de ' + notas.length + ' notas sin voz que lo explique');
-      if (!(p.ej ? p.ej.tag : p.sost.tag)) errs.push(q + ', paso ' + nj + ': el ejercicio no tiene «tag»');
+      const nj = j + 1, esEj = p.ej || p.sost || p.sil; if (!esEj) return;
+      const notas = (esEj.notas) || []; if (notas.length >= 3 && !p.voz && !conVoz) errs.push(q + ', paso ' + nj + ': ejercicio de ' + notas.length + ' notas sin voz que lo explique');
+      if (!esEj.tag) errs.push(q + ', paso ' + nj + ': el ejercicio no tiene «tag»');
       if (p.siFalla && p.siFalla.voz) pide(p.siFalla.voz);
     });
   });

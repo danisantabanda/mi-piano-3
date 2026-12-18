@@ -29,7 +29,7 @@ const necesita = (total, u) => Math.max(1, Math.round((u == null ? .8 : u) * tot
 async function clave(notas, op) {
   op = op || {}; const b = 60 / (op.bpm || 60); let t = T.vt + .15;
   if (op.tic) { for (let k = 0; k < 2; k++) T.enAudio(t + k * b, at => A.tic(k === 0, at)); t += 2 * b; } // la demostración va a tempo: dos clics de Tic y luego las notas, un clic por nota
-  notas.forEach((n, i) => { const tt = t + i * b * (op.paso || 1); T.enAudio(tt, at => A.clave(n, at, b * .9, .85)); if (op.tic) T.enAudio(tt, at => A.tic(false, at)); T.en(tt - T.vt, () => { if (op.brillo !== false) V.kb.pista([n], true); V.palabras && op.pal && V.palabras(op.pal, i); }); });
+  notas.forEach((n, i) => { const tt = t + i * b * (op.paso || 1); if (n == null || n === 'p') { /* silencio: el puño en pantalla, sin sonido */ if (op.tic) T.enAudio(tt, at => A.tic(false, at)); T.en(tt - T.vt, () => { V.kb.pista([]); Puno.ver(true); }); T.en(tt - T.vt + b * .85, () => Puno.ver(false)); return; } T.enAudio(tt, at => A.clave(n, at, b * .9, .85)); if (op.tic) T.enAudio(tt, at => A.tic(false, at)); T.en(tt - T.vt, () => { if (op.brillo !== false) V.kb.pista([n], true); V.palabras && op.pal && V.palabras(op.pal, i); }); });
   await dormir(t + notas.length * b * (op.paso || 1) - T.vt);
   if (op.brillo !== false && !op.dejar) V.kb.pista([]);
 }
