@@ -8,8 +8,8 @@ const BASE = process.env.CLASE_URL || 'http://localhost:8765/clase/', espera = m
   const caso = async (q, quiero) => {
     const cx = await b.newContext({ viewport: { width: 1280, height: 800 }, hasTouch: true, serviceWorkers: 'block' }); await instalar(cx, BASE); const pg = await cx.newPage(); const errs = [];
     pg.on('pageerror', e => errs.push(e.message)); pg.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
-    await pg.goto(BASE + q); await pg.waitForFunction(() => window.__clase && window.__clase.listo, null, { timeout: 60000 }); await pg.evaluate(() => __clase.vel(15));
-    let st = null; for (let i = 0; i < 60; i++) { st = await pg.evaluate(() => __clase.estado()); if (st.leccion || st.pantalla === 'quien' || st.pantalla === 'portada') break; await espera(500); }
+    await pg.goto(BASE + q); await pg.waitForFunction(() => window.__clase && window.__clase.listo, null, { timeout: 60000 }); await pg.evaluate(() => { __clase.vel(15); __clase.nino('bueno', 'sarah'); });
+    let st = null; for (let i = 0; i < 90; i++) { st = await pg.evaluate(() => __clase.estado()); if (st.leccion || st.pantalla === 'quien') break; await espera(500); }
     const hechas = await pg.evaluate(() => JSON.stringify(G.d.ninos.sarah.hechas || []));
     const ok = (quiero ? st.leccion === quiero && st.nino === 'sarah' && hechas === '[]' : !st.leccion) && errs.length === 0;
     console.log((ok ? 'OK    ' : 'FALLA ') + q + ' → pantalla ' + st.pantalla + ', lección ' + st.leccion + ', niño ' + st.nino + ', hechas ' + hechas + (errs.length ? ', errores: ' + errs.join(' | ') : ''));

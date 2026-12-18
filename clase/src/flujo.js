@@ -247,6 +247,7 @@ async function sesion() {
   let post = null, encadena = null, directo = null;
   if (Q.has('daniel')) await Daniel.abrirDirecto(Q.get('daniel')); // enlace directo a una pieza del nivel de Daniel, p. ej. clase/?daniel=mk-001
   if (!prueba) { directo = await retomarDirecto(); if (directo) encadena = { n: directo.n, tipo: directo.parcial.tipo, repite: false }; else { await mostrarLogo(); await mostrarPortada(); } }
+  else { await mostrarLogo(); await mostrarPortada(); } /* una prueba (enlace ?leccion= o botón del panel) también pasa por la portada: ese primer toque enciende el audio y arma el teclado */
   for (;;) {
     let n, tipo, esPrueba = false, repite = false;
     if (encadena) { ({ n, tipo, repite } = encadena); encadena = null; }
