@@ -243,9 +243,11 @@ async function retomarDirecto() {
 }
 async function sesion() {
   let prueba = null; try { prueba = sessionStorage.getItem('mp-prueba'); sessionStorage.removeItem('mp-prueba'); } catch (e) { }
+  if (!prueba && Q.has('leccion')) { /* enlace directo a una lección para que papá la pruebe sin tocar el progreso: clase/?leccion=sarah-l2 */ const m = /^(sarah|david)[-:]([a-z]+\d*)$/.exec(Q.get('leccion') || ''); if (m && secuenciaDe(m[1]).includes(m[2])) prueba = m[1] + ':' + m[2]; }
   let post = null, encadena = null, directo = null;
   if (Q.has('daniel')) await Daniel.abrirDirecto(Q.get('daniel')); // enlace directo a una pieza del nivel de Daniel, p. ej. clase/?daniel=mk-001
   if (!prueba) { directo = await retomarDirecto(); if (directo) encadena = { n: directo.n, tipo: directo.parcial.tipo, repite: false }; else { await mostrarLogo(); await mostrarPortada(); } }
+  else { await mostrarLogo(); await mostrarPortada(); } /* una prueba (enlace ?leccion= o botón del panel) también pasa por la portada: ese primer toque enciende el audio y arma el teclado */
   for (;;) {
     let n, tipo, esPrueba = false, repite = false;
     if (encadena) { ({ n, tipo, repite } = encadena); encadena = null; }
@@ -261,7 +263,7 @@ async function sesion() {
     V.pantalla('quien', false); V.pantalla('portada', false); V.pantalla('logo', false); V.pantalla('cuaderno', false); V.oscuro(false); V.vela(false); { const pr = document.getElementById('premio'); if (pr) pr.remove(); }
     const rr = await Clase.correr(n, tipo, { prueba: esPrueba, repetida: repite });
     V.pantalla('cuaderno', false);
-    if (esPrueba) { lg('prueba-fin', {}); try { location.href = location.pathname + location.search; } catch (e) { } return; }
+    if (esPrueba) { lg('prueba-fin', {}); try { const q = new URLSearchParams(location.search); q.delete('leccion'); location.href = location.pathname + (q.toString() ? '?' + q : ''); } catch (e) { } return; }
     const hoy = Dia.hoy(), otro = n === 'david' ? 'sarah' : 'david';
     V.oscuro(false); V.vela(false);
     if (rr.fin === 'completa' && G.d.ninos[otro].ultima === hoy) { // los dos ya hicieron su lección: el estudio de noche con una vela
