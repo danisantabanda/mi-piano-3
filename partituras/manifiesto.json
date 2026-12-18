@@ -125,7 +125,8 @@
       "pdf": "https://imslp.org/images/7/7c/PMLP3661-bartok_mikrokosmos_vol.1.pdf",
       "archivo": "originales/bartok-mikrokosmos-1.pdf",
       "uso": "Nivel Daniel: piezas del libro 1 para que el sistema revise si las toca bien",
-      "estado": "elegida"
+      "estado": "descargada",
+      "sha256": "1f3e0e1f5942cd6ac689367b20af33a6869b55eb2c88b1b958dfc558b521d39a"
     }
   ],
   "pendientes": [
