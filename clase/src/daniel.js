@@ -149,8 +149,8 @@ function elige(p) {
   const r = aplana(p); D.notas = r.notas; D.bm = r.bm; D.total = r.total; D.est = {}; D.idx = null; D.tempo = p.tempo; q('dn-tempo').value = p.tempo; q('dn-tv').textContent = p.tempo;
   q('dn-tit').innerHTML = '<h2>' + p.titulo + '</h2><div class="dn-fuente">' + p.fuente + ' · ' + p.estado + '</div>'; q('dn-inf').innerHTML = ''; lista(); dibujar();
 }
-function abrir() {
-  if (D.abierto) return; D.abierto = true; const p = V.pantalla('daniel', true); Panel.tapa(true); if (V.sello) V.sello.style.visibility = 'hidden';
+function abrir(id) {
+  if (D.abierto) return; D.abierto = true; { const z = (window.PIEZAS_DANIEL || []).find(x => x.id === id); if (z) { D.cat = z.categoria; D.pz = z; } } const p = V.pantalla('daniel', true); Panel.tapa(true); if (V.sello) V.sello.style.visibility = 'hidden'; V.kb.mostrar(true, { grande: true, lo: 36, hi: 84 }); /* el teclado de la app queda abajo, para tocar y ver las teclas */
   p.innerHTML = '<div class="dn"><header><div class="sellojsb">D</div><div class="tit"><h1>Nivel de Daniel</h1><div class="psub">Toca la partitura y el cuaderno te dice si va bien</div></div>' +
     '<div class="pest"><button data-c="bartok">Bartók</button><button data-c="solfeo">Solfeo</button></div><button class="bt" id="dn-volver">Volver</button></header>' +
     '<div class="dn-cuerpo"><aside id="dn-lista"></aside><section><div id="dn-tit"></div><div class="dn-hoja"><canvas id="dn-cv"></canvas></div>' +
@@ -164,7 +164,9 @@ function abrir() {
   q('dn-tempo').oninput = ev => { D.tempo = +ev.target.value; q('dn-tv').textContent = D.tempo; };
   prevLibre = Esc.libre; Esc.libre = alNota; lista(); elige(D.pz && D.pz.categoria === D.cat ? D.pz : (window.PIEZAS_DANIEL || []).find(z => z.categoria === D.cat) || null);
 }
-function cerrar() { if (!D.abierto) return; parar(); D.abierto = false; Esc.libre = prevLibre; prevLibre = null; V.pantalla('daniel', false); Panel.tapa(false); if (V.sello) V.sello.style.visibility = ''; }
+function cerrar() { if (!D.abierto) return; parar(); if (D.alCerrar) { const f = D.alCerrar; D.alCerrar = null; setTimeout(f, 0); } D.abierto = false; Esc.libre = prevLibre; prevLibre = null; V.pantalla('daniel', false); Panel.tapa(false); if (V.sello) V.sello.style.visibility = ''; }
 addEventListener('resize', () => D.abierto && dibujar());
-return { abrir, cerrar, D, _nota: alNota, _fin: finTempo };
+// enlace directo (?daniel=mk-001): abre su nivel desde el arranque y, al volver, sigue el flujo normal de la app
+const abrirDirecto = id => new Promise(res => { D.alCerrar = () => { try { V.kb.mostrar(false); } catch (e) { } res(); }; abrir(id); });
+return { abrir, abrirDirecto, cerrar, D, _nota: alNota, _fin: finTempo };
 })();
