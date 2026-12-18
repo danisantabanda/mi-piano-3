@@ -1,0 +1,45 @@
+== u00-p001
+OK    1 validador · 7 momentos, 29 voces
+OK    2 niño bueno cierra con vela · cierre true, vela true
+OK    2b sin errores de consola · 0 errores
+OK    2c sin choques de encuadre · 0 choques
+OK    3 duración simulada 12–20 min · 12.2 min
+OK    4 recorre todos los momentos · 7 de 7
+OK    5 ejercicios del niño bueno resueltos · 35 ejercicios
+
+LA CLASE PASA LA BATERÍA · u00-p001 · capturas en /tmp/lote-u00-p001
+== u01-l002
+OK    1 validador · 8 momentos, 30 voces
+OK    [sarah] 2 niño bueno cierra con vela · cierre true, vela true
+OK    [sarah] 2b sin errores de consola · 0 errores
+OK    [sarah] 2c sin choques de encuadre · 0 choques
+OK    [sarah] 3 duración simulada 12–20 min · 12.1 min
+OK    [sarah] 4 recorre todos los momentos · 8 de 8
+OK    [sarah] 5 ejercicios del niño bueno resueltos · 22 ejercicios
+OK    [david] 2 niño bueno cierra con vela · cierre true, vela true
+OK    [david] 2b sin errores de consola · 0 errores
+OK    [david] 2c sin choques de encuadre · 0 choques
+OK    [david] 3 duración simulada 12–20 min · 12.2 min
+OK    [david] 4 recorre todos los momentos · 8 de 8
+OK    [david] 5 ejercicios del niño bueno resueltos · 22 ejercicios
+
+LA CLASE PASA LA BATERÍA · u01-l002 · capturas en /tmp/lote-u01-l002
+== u01-l003
+OK    1 validador · 8 momentos, 27 voces
+OK    2 niño bueno cierra con vela · cierre true, vela true
+OK    2b sin errores de consola · 0 errores
+OK    2c sin choques de encuadre · 0 choques
+OK    3 duración simulada 12–20 min · 13 min
+OK    4 recorre todos los momentos · 8 de 8
+OK    5 ejercicios del niño bueno resueltos · 16 ejercicios
+
+LA CLASE PASA LA BATERÍA · u01-l003 · capturas en /tmp/lote-u01-l003
+== regresión a,b,c
+RESUMEN [{"e":"a","cierre":true,"vela":true,"min":18.1,"errores":0,"choques":0},{"e":"b","cierre":true,"vela":true,"min":18.4,"errores":0,"choques":0},{"e":"c","cierre":true,"vela":true,"min":17.1,"errores":0,"choques":0}]
+== enlace directo
+OK    ?leccion=sarah-l2 → pantalla clase, lección l2, niño sarah, hechas []
+OK    ?leccion=sarah-l1 → pantalla clase, lección l1, niño sarah, hechas []
+OK    ?leccion=sarah-l3 → pantalla clase, lección l3, niño sarah, hechas []
+OK    ?leccion=david-l2 → pantalla clase, lección l2, niño david, hechas []
+OK    ?leccion=sarah-zz9 → pantalla quien, lección null, niño sarah, hechas []
+fallo=0
