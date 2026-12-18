@@ -115,6 +115,17 @@
       "uso": "Facsímil para el cuaderno: la página que Bach escribió para su hijo; contraste con la BGA",
       "estado": "descargada",
       "sha256": "3875e362b1204329959c14171c2ae11ffd3c81efec7033a47b328f0520074a3d"
+    },
+    {
+      "id": "bartok-mikrokosmos-1",
+      "unidad": "daniel",
+      "obra": "Bartók, Mikrokosmos, Sz. 107, Libro 1 (n.º 1–36)",
+      "imslp": 3661,
+      "edicion": "Escaneo de IMSLP #919697 (Book 1); alternativa #907523. Revisar la edición al bajarla: Bartók † 1945, dominio público en Colombia desde 2026; en EE. UU. sigue protegida, así que solo se usa desde Colombia/EU y se ofrece a Daniel",
+      "pdf": "https://imslp.org/images/7/7c/PMLP3661-bartok_mikrokosmos_vol.1.pdf",
+      "archivo": "originales/bartok-mikrokosmos-1.pdf",
+      "uso": "Nivel Daniel: piezas del libro 1 para que el sistema revise si las toca bien",
+      "estado": "elegida"
     }
   ],
   "pendientes": [

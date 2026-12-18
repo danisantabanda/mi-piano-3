@@ -1,0 +1,15 @@
+{
+ "nota": "Cada pieza sale de una partitura real transcrita en partituras/transcripciones/. La IA nunca compone. 'categoria': bartok | solfeo. Para sumar una pieza: transcribirla (mismo formato que mozart-k265-tema.json), revisarla contra el PDF y agregar una línea aquí.",
+ "piezas": [
+  {
+   "id": "k265-tema",
+   "categoria": "solfeo",
+   "titulo": "Tema de Estrellita (Mozart, K. 265)",
+   "subtitulo": "Pieza de prueba del motor: lectura y ritmo, mano derecha",
+   "desde": "partituras/transcripciones/mozart-k265-tema.json",
+   "tempo": 66,
+   "compas": [2, 4],
+   "estado": "prueba del motor"
+  }
+ ]
+}
