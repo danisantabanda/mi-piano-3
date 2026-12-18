@@ -15,6 +15,7 @@ const midiDe = s => { const x = /^([A-G])([#b]?)(\d)$/.exec(s); if (!x) throw ne
 const conv = mano => mano.map(c => c.map(([n, d]) => [midiDe(n), d]));
 const k265 = { obra: K.obra, fuente: K.fuente, compas: K.compas, estado: K.estado, rh: conv(K.mano_derecha), lh: conv(K.mano_izquierda) };
 if (k265.rh.length !== 24 || k265.lh.length !== 24) throw new Error('K. 265: se esperaban 24 compases');
+fs.writeFileSync(path.join(WEB, 'musica-daniel.js'), '// generado por clase/build-clase.js desde daniel/piezas.json (partituras reales)\nwindow.PIEZAS_DANIEL = ' + JSON.stringify(require('../daniel/piezas.js')(ROOT)) + ';\n');
 fs.writeFileSync(path.join(WEB, 'musica.js'), '// generado por clase/build-clase.js · ' + 'datos de partituras reales (no compuestas por la IA)\nwindow.MUSICA = ' + JSON.stringify({ bwv772, k265 }) + ';\n');
 
 // ---- voces de Bach ----
@@ -58,8 +59,8 @@ const hojasJs = rd(__dirname, 'guia', 'hojas.js');
 
 // ---- el código ----
 const DATOS = {}; (fs.existsSync(path.join(__dirname, 'datos')) ? fs.readdirSync(path.join(__dirname, 'datos')).filter(f => /^u\d+-[lp]\d+\.json$/.test(f)) : []).forEach(f => { const D = JSON.parse(rd(path.join(__dirname, 'datos'), f)); DATOS[D.id] = D; Object.assign(txt, D.textos || {}); });
-const app = 'window.DATOS_CLASES = ' + JSON.stringify(DATOS) + ';\nwindow.VOZ = ' + JSON.stringify({ txt, dur }) + ';\nwindow.SFX_LISTA = ' + JSON.stringify(sfx) + ';\nwindow.PERSONAJES = ' + JSON.stringify(PERS) + ';\n' + '/* ---- guia/hojas.js ---- */\n' + hojasJs + '\n' + ['nucleo', 'vistas', 'personaje', 'partitura', 'motor', 'lecciones', 'fabrica', 'flujo', 'panel', 'gancho'].map(f => '/* ---- ' + f + '.js ---- */\n' + rd(SRC, f + '.js')).join('\n');
-let html = rd(SRC, 'index.html').replace('/*@css*/', () => rd(SRC, 'estilos.css') + '\n' + rd(SRC, 'panel.css')).replace('/*@entrada*/', () => rd(ROOT, 'src/entrada.js')).replace('/*@kit*/', () => rd(ROOT, 'src/kit-sonido.js')).replace('/*@app*/', () => app.replace(/<\/script/gi, '<\\/script'));
+const app = 'window.DATOS_CLASES = ' + JSON.stringify(DATOS) + ';\nwindow.VOZ = ' + JSON.stringify({ txt, dur }) + ';\nwindow.SFX_LISTA = ' + JSON.stringify(sfx) + ';\nwindow.PERSONAJES = ' + JSON.stringify(PERS) + ';\n' + '/* ---- guia/hojas.js ---- */\n' + hojasJs + '\n' + ['nucleo', 'vistas', 'personaje', 'partitura', 'motor', 'lecciones', 'fabrica', 'flujo', 'panel', 'daniel', 'gancho'].map(f => '/* ---- ' + f + '.js ---- */\n' + rd(SRC, f + '.js')).join('\n');
+let html = rd(SRC, 'index.html').replace('/*@css*/', () => rd(SRC, 'estilos.css') + '\n' + rd(SRC, 'panel.css') + '\n' + rd(SRC, 'daniel.css')).replace('/*@entrada*/', () => rd(ROOT, 'src/entrada.js')).replace('/*@kit*/', () => rd(ROOT, 'src/kit-sonido.js')).replace('/*@app*/', () => app.replace(/<\/script/gi, '<\\/script'));
 fs.writeFileSync(path.join(WEB, 'index.html'), html);
 fs.mkdirSync(path.join(WEB, 'guia'), { recursive: true });
 fs.writeFileSync(path.join(WEB, 'guia', 'index.html'), rd(__dirname, 'guia', 'index.html').replace('/*@hojas*/', () => hojasJs));
@@ -68,8 +69,8 @@ fs.writeFileSync(path.join(WEB, 'guia', 'index.html'), rd(__dirname, 'guia', 'in
 fs.writeFileSync(path.join(WEB, 'manifest.webmanifest'), JSON.stringify({ name: 'Mi Piano · El cuaderno de Bach', short_name: 'Mi Piano', lang: 'es-CO', start_url: './', scope: './', id: './clase', display: 'fullscreen', orientation: 'landscape', background_color: '#2a1b0c', theme_color: '#2a1b0c',
   icons: [{ src: 'icono-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icono-512.png', sizes: '512x512', type: 'image/png' }, { src: 'icono-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] }, null, 2));
 ['icono-192.png', 'icono-512.png', 'icono-maskable-512.png', 'apple-touch-icon.png'].forEach(f => fs.copyFileSync(path.join(ROOT, 'clase/iconos', f), path.join(WEB, f)));
-const archivos = ['./', 'index.html', 'guia/', 'guia/index.html', 'musica.js', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'apple-touch-icon.png'].concat(ARTE_GUIA.map(f => 'arte/' + f), arte.map(a => 'arte/' + a + '.webp'), fs.readdirSync(path.join(WEB, 'voces')).map(f => 'voces/' + f), sfx.map(id => 'sfx/' + id + '.mp3'), MUSICA_ARCH.map(f => 'musica/' + f), persArchivos);
-const version = crypto.createHash('sha1').update(html).update(fs.readFileSync(path.join(WEB, 'musica.js'))).update(fs.readFileSync(path.join(WEB, 'guia', 'index.html'))).digest('hex').slice(0, 10);
+const archivos = ['./', 'index.html', 'guia/', 'guia/index.html', 'musica.js', 'musica-daniel.js', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'apple-touch-icon.png'].concat(ARTE_GUIA.map(f => 'arte/' + f), arte.map(a => 'arte/' + a + '.webp'), fs.readdirSync(path.join(WEB, 'voces')).map(f => 'voces/' + f), sfx.map(id => 'sfx/' + id + '.mp3'), MUSICA_ARCH.map(f => 'musica/' + f), persArchivos);
+const version = crypto.createHash('sha1').update(html).update(fs.readFileSync(path.join(WEB, 'musica.js'))).update(fs.readFileSync(path.join(WEB, 'musica-daniel.js'))).update(fs.readFileSync(path.join(WEB, 'guia', 'index.html'))).digest('hex').slice(0, 10);
 fs.writeFileSync(path.join(WEB, 'sw.js'), `// Service worker de «El cuaderno de Bach» (scope clase/): cache-first, para usar sin internet. Versión ${version}
 const V = 'clase-${version}', LISTA = ${JSON.stringify(archivos)};
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => Promise.all(LISTA.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => { })))).then(() => self.skipWaiting())); });

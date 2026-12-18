@@ -100,6 +100,7 @@ async function quienToca(post) {
   const p = V.pantalla('quien', false); p.style.background = 'rgba(30,18,6,.28)'; const hoy = Dia.hoy(); /* fundido en dos tiempos: sale lo anterior y LUEGO entran los retratos */
   const sell = n => G.d.ninos[n].ultima === hoy;
   p.innerHTML = ['david', 'sarah'].map((n, i) => '<div class="retr ' + (sell(n) ? 'sell' : '') + '" data-n="' + n + '" style="left:' + (i ? 910 : 70) + 'px"><div class="ov" style="background-image:url(' + SP.ret[n].url + ')"><i></i></div><div class="nom">' + NOMBRES[n] + '</div><div class="cuadcerr"></div><div class="jsb sellado">JSB</div></div>').join('');
+  { const bd = document.createElement('div'); bd.id = 'btn-daniel'; bd.textContent = 'Nivel de Daniel'; bd.addEventListener('pointerdown', ev => { ev.stopPropagation(); Daniel.abrir(); }); p.appendChild(bd); } /* Daniel toca su propio nivel: Bartók y solfeo */
   V.kb.mostrar(true, { grande: true, lo: 36, hi: 84 }); V.kb.limpiar(); V.kb.poner([48, 72], 'ten');
   V.bach(null);
   const retr = n => $('.retr[data-n=' + n + ']', p); let elegido = null, teclaElegida = null, ult = T.vt, hecho = false; const venia = n => { const r = retr(n); r.classList.add('venia'); const vw = n === 'david' ? 170 : 200, vx = n === 'david' ? 382 : 710; let sp = V.persona(n, 'saluda', vx + vw / 2, 360, 176, 30); // cuerpo entero: da un paso al centro y hace una venía (se inclina) 
