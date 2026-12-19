@@ -5,6 +5,8 @@
 const Part = {
   cv: null, op: null, dor: new Set(), comp: -1, pag: 0, visible: false, ph: null, est: {},
   S: 14, // espacio entre líneas
+  pts: [], // [beat, x, fila] de cada nota: el cabezal se mueve de nota en nota (fluido) y solo salta al cambiar de línea
+  posX(notas, mx, mw, pad) { const w = notas.map(n => Math.pow(n[1], .65)), tot = w.reduce((a, b) => a + b, 0) || 1, ava = mw - 2 * pad - 8; let c = 0; return w.map(v => { const x = mx + pad + (c / tot) * ava; c += v; return x; }); }, // espaciado: cada nota según su duración, para que las cortas no se amontonen
   diat(n) { const pc = ((n % 12) + 12) % 12, oct = Math.floor(n / 12) - 1, L = { 0: 0, 2: 1, 4: 2, 5: 3, 7: 4, 9: 5, 11: 6, 1: 0, 3: 1, 6: 3, 8: 4, 10: 5 }[pc]; return L + 7 * oct; },
   clave(c, x, yG) { const s = Part.S; c.save(); c.translate(x, yG); c.strokeStyle = '#2c1a0c'; c.lineWidth = 3.4; c.lineCap = 'round'; c.lineJoin = 'round';
     c.beginPath(); c.moveTo(.1 * s, 3.2 * s); c.lineTo(.1 * s, -3.4 * s);
@@ -18,7 +20,7 @@ const Part = {
   // medidas = [[ [midi,dur], … ], …] ; dibuja filas de 4
   dibujar() {
     const op = Part.op; if (!op || !Part.cv) return; const esc = op.escala || 1, cv = Part.cv, c = cv.getContext('2d'), W = cv.width / 2 / esc, H = cv.height / 2 / esc, s = Part.S; // escala: la partitura grande del dúo (todo crece parejo)
-    c.setTransform(2 * esc, 0, 0, 2 * esc, 0, 0); c.clearRect(0, 0, W, H);
+    c.setTransform(2 * esc, 0, 0, 2 * esc, 0, 0); c.clearRect(0, 0, W, H); Part.pts = [];
     const ms = op.medidas, desde = op.desde || 0, hasta = Math.min(ms.length, desde + (op.cuantos || 8)), filas = Math.ceil((hasta - desde) / 4);
     const yIni = op.yIni != null ? op.yIni : (filas === 1 ? H / 2 - 20 : 74), sep = op.sep || 128;
     for (let f = 0; f < filas; f++) {
@@ -37,8 +39,8 @@ const Part = {
         c.strokeStyle = '#4a3220'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(mx + mw, yb); c.lineTo(mx + mw, yb - 4 * s); c.stroke();
         if (mi === ms.length - 1) { c.lineWidth = 4; c.beginPath(); c.moveTo(mx + mw + 5, yb); c.lineTo(mx + mw + 5, yb - 4 * s); c.stroke(); }
         c.fillStyle = 'rgba(60,40,20,.68)'; c.font = '700 20px Alegreya,serif'; c.textAlign = 'left'; c.fillText(String((op.numero0 || 1) + mi), mx + 5, Math.max(yb - 4 * s - 38, 22));
-        let on = 0; const xs = [];
-        notas.forEach(([n, d], i) => { const x = mx + pad + (on / 2) * (mw - 2 * pad), dia = Part.diat(n), y = yb - (dia - 30) * s / 2, dor = Part.dor.has(mi + ':' + i) || (op.todoDorado && op.todoDorado.has(mi + ':' + i)); xs.push({ x, y, d, n, dor, dia, st: Part.est && Part.est[mi + ':' + i] }); on += d; });
+        let on = 0; const xs = []; const PX = Part.posX(notas, mx, mw, pad);
+        notas.forEach(([n, d], i) => { Part.pts.push([(mi - desde) * 2 + on, PX[i], f]); const x = PX[i], dia = Part.diat(n), y = yb - (dia - 30) * s / 2, dor = Part.dor.has(mi + ':' + i) || (op.todoDorado && op.todoDorado.has(mi + ':' + i)); xs.push({ x, y, d, n, dor, dia, st: Part.est && Part.est[mi + ':' + i] }); on += d; });
         xs.forEach((p, i) => { // adornos: rayitas adicionales
           c.strokeStyle = '#2c1a0c'; c.lineWidth = 1.5; for (let l = 40; l >= 40 && p.dia >= 40; l -= 2) { if (p.dia >= l) { const yy = yb - (l - 30) * s / 2; c.beginPath(); c.moveTo(p.x - 13, yy); c.lineTo(p.x + 13, yy); c.stroke(); } }
           if (p.dia <= 28) for (let l = 28; l >= p.dia; l -= 2) { const yy = yb - (l - 30) * s / 2; c.beginPath(); c.moveTo(p.x - 13, yy); c.lineTo(p.x + 13, yy); c.stroke(); }
@@ -59,9 +61,10 @@ const Part = {
         xs.forEach(p => { if (p.dor) { c.fillStyle = '#7a4a0e'; c.font = '700 17px Andika,sans-serif'; c.textAlign = 'center'; c.fillText(nom(p.n), p.x, yb + 40); } });
       }
     }
-    if (Part.ph != null) { // la línea que avanza a tempo sobre las notas (Part.ph = posición en negras desde la primera nota)
-      const n = hasta - desde, beat = Math.min(Part.ph, 2 * n), mi = Math.max(0, Math.min(n - 1, Math.floor(beat / 2))), off = beat - 2 * mi, f = Math.floor(mi / 4), k = mi % 4;
-      const yb = yIni + f * sep + 4 * s, xIni = f === 0 && !op.sinCompas ? 150 : 112, nk = Math.min(4, n - f * 4), mw = (W - 30 - xIni) / nk, pad = Math.min(28, mw * .16), x = xIni + k * mw + pad + (off / 2) * (mw - 2 * pad);
+    if (Part.ph != null && Part.pts.length) { // la línea que avanza a tempo sobre las notas (Part.ph = posición en negras desde la primera nota); fluida: va de nota en nota, también al cambiar de compás
+      const n = hasta - desde, beat = Math.min(Part.ph, 2 * n), P = Part.pts; let i = 0; for (let q = 0; q < P.length; q++) { if (P[q][0] <= beat) i = q; else break; }
+      const a = P[i], nx = P[i + 1], xFin2 = W - 30; let t1, x1; if (nx && nx[2] === a[2]) { t1 = nx[0]; x1 = nx[1]; } else { t1 = Math.min(n, (a[2] + 1) * 4) * 2; x1 = xFin2; }
+      const x = a[1] + (x1 - a[1]) * Math.max(0, Math.min(1, (beat - a[0]) / Math.max(1e-6, t1 - a[0]))), yb = yIni + a[2] * sep + 4 * s;
       c.save(); c.shadowColor = '#ffcf3a'; c.shadowBlur = 14; c.strokeStyle = '#e0a21a'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, yb - 4 * s - 24); c.lineTo(x, yb + 22); c.stroke(); c.restore();
     }
     if (op.titulo) { c.fillStyle = '#7a4a0e'; c.font = 'italic 700 22px "Cormorant Garamond",serif'; c.textAlign = 'right'; c.fillText(op.titulo, W - 24, esc > 1 ? H - 5 : 24); /* en la partitura chica el título va arriba, para no tapar los nombres de las notas */ }

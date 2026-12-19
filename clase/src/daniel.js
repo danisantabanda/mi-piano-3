@@ -21,6 +21,14 @@ function clic(t, fuerte) {
   const a = audio(), t0 = a.currentTime + t, o = a.createOscillator(), g = a.createGain(); o.frequency.value = fuerte ? 1500 : 1000; o.connect(g); g.connect(a.destination);
   g.gain.setValueAtTime(.16, t0); g.gain.exponentialRampToValueAtTime(.0005, t0 + .06); o.start(t0); o.stop(t0 + .08);
 }
+// espaciado de las notas de un compás: cada nota recibe espacio según su duración (d^0,65), para que las cortas no se amontonen;
+// y el cabezal sigue fluido: se mueve de nota en nota (de onset a onset, también al cambiar de compás) y solo salta al cambiar de línea
+const posX = (m, mx, mw, pad) => { const w = m.map(n => Math.pow(n[1], .65)), tot = w.reduce((a, b) => a + b, 0) || 1, ava = mw - 2 * pad - 8; let c = 0; return w.map(v => { const x = mx + pad + (c / tot) * ava; c += v; return x; }); };
+function cursorX(b, finFila, xFin) { // D.pts = [[beat, x, fila], …] en orden; finFila(fila) = beat donde termina esa fila
+  const P = D.pts || []; if (!P.length) return null; let i = 0; for (let q = 0; q < P.length; q++) { if (P[q][0] <= b) i = q; else break; }
+  const a = P[i], nx = P[i + 1]; let t1, x1; if (nx && nx[2] === a[2]) { t1 = nx[0]; x1 = nx[1]; } else { t1 = finFila(a[2]); x1 = xFin; }
+  return { x: a[1] + (x1 - a[1]) * Math.max(0, Math.min(1, (b - a[0]) / Math.max(1e-6, t1 - a[0]))), fila: a[2] };
+}
 function aplana(p) {
   const n = []; const bm = p.compas[0] * 4 / p.compas[1];
   p.medidas.forEach((m, mi) => { let s = 0; m.forEach(([midi, d], k) => { n.push({ mi, k, midi, t: mi * bm + s, d, silencio: !midi }); s += d; }); });
@@ -42,7 +50,7 @@ const COL = { ok: '#1f7a43', mal: '#b3261e', tarde: '#b87d0c', pronto: '#b87d0c'
 function dibujar() {
   const p = D.pz, cv = cvEl(); if (!p) return; if (p.gran) return dibujarGran();
   const W = Math.max(520, cv.parentElement.clientWidth - 12), por = 4, filas = Math.ceil(p.medidas.length / por), sep = 128, H = filas * sep + 40, dpr = window.devicePixelRatio || 1;
-  cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + 'px'; const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + 'px'; const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H); D.pts = [];
   const bm = D.bm, x0 = 20, xIni = 100, xFin = W - 16, mw = (xFin - xIni) / por; D.geo = { por, sep, xIni, mw, bm, W };
   for (let f = 0; f < filas; f++) {
     const yb = 60 + f * sep + 4 * S; c.strokeStyle = '#4a3220'; c.lineWidth = 1.2;
@@ -56,8 +64,8 @@ function dibujar() {
     if (mi === p.medidas.length - 1) { c.lineWidth = 4; c.beginPath(); c.moveTo(mx + mw + 4, yb); c.lineTo(mx + mw + 4, yb - 4 * S); c.stroke(); }
     c.fillStyle = 'rgba(60,40,20,.6)'; c.font = '700 14px Alegreya,serif'; c.textAlign = 'left'; c.fillText(mi + 1, mx + 4, yb - 4 * S - 22);
     const pad = Math.min(24, mw * .14);
-    let s = 0; m.forEach(([midi, d, dia, alt], i) => {
-      const x = mx + pad + (s / bm) * (mw - 2 * pad), y = yb - (dia - 30) * S / 2, est = D.est[mi + ':' + i], col = est ? COL[est] || '#2c1a0c' : '#2c1a0c';
+    let s = 0; const PX = posX(m, mx, mw, pad); m.forEach(([midi, d, dia, alt], i) => {
+      D.pts.push([mi * bm + s, PX[i], f]); const x = PX[i], y = yb - (dia - 30) * S / 2, est = D.est[mi + ':' + i], col = est ? COL[est] || '#2c1a0c' : '#2c1a0c';
       s += d; if (!midi) { silencio(c, x, yb, d); return; }
       if (D.idx !== null && D.modo === 'paso' && D.notas.length && sonoras()[D.idx] && sonoras()[D.idx].mi === mi && sonoras()[D.idx].k === i) { c.save(); c.fillStyle = 'rgba(255,208,70,.5)'; c.beginPath(); c.arc(x, y, 17, 0, 7); c.fill(); c.restore(); }
       c.strokeStyle = '#2c1a0c'; c.lineWidth = 1.4; if (dia <= 28) for (let l = 28; l >= dia; l -= 2) { const yy = yb - (l - 30) * S / 2; c.beginPath(); c.moveTo(x - 11, yy); c.lineTo(x + 11, yy); c.stroke(); }
@@ -71,8 +79,8 @@ function dibujar() {
       if (D.nombres) { c.fillStyle = '#7a4a0e'; c.font = '700 13px Andika,sans-serif'; c.textAlign = 'center'; c.fillText(nom(midi), x, yb + 30); }
     });
   });
-  if (D.cursor != null) { const b = D.cursor, mi = Math.min(p.medidas.length - 1, Math.floor(b / bm)), f = Math.floor(mi / por), k = mi % por, pad = Math.min(24, mw * .14), x = xIni + k * mw + pad + ((b - mi * bm) / bm) * (mw - 2 * pad), yb = 60 + f * sep + 4 * S;
-    c.save(); c.strokeStyle = '#e0a21a'; c.lineWidth = 3; c.shadowColor = '#ffcf3a'; c.shadowBlur = 10; c.beginPath(); c.moveTo(x, yb - 4 * S - 18); c.lineTo(x, yb + 40); c.stroke(); c.restore(); }
+  if (D.cursor != null) { const cu = cursorX(D.cursor, f => Math.min(p.medidas.length, (f + 1) * por) * bm, xFin); if (cu) { const x = cu.x, yb = 60 + cu.fila * sep + 4 * S;
+    c.save(); c.strokeStyle = '#e0a21a'; c.lineWidth = 3; c.shadowColor = '#ffcf3a'; c.shadowBlur = 10; c.beginPath(); c.moveTo(x, yb - 4 * S - 18); c.lineTo(x, yb + 40); c.stroke(); c.restore(); } }
 }
 
 // ---------- el pentagrama del libro de Pozzoli: dos pentagramas unidos, clave de Do en el centro; se ven dos sistemas a la vez ----------
@@ -88,7 +96,7 @@ function dibujarGran() {
   if (D.modo === 'paso' || D.modo === 'tempo' || D.modo === 'oir') { let foco = null; if (D.modo === 'paso' && D.idx != null && sonoras()[D.idx]) foco = sonoras()[D.idx].mi; else if (D.cursor != null) foco = Math.max(0, Math.min(p.medidas.length - 1, Math.floor(D.cursor / bm))); if (foco != null) D.pag = Math.floor(filaDe(foco) / 2) * 2; }
   D.pag = Math.max(0, Math.min(F.length - 1, D.pag || 0)); D.pag -= D.pag % 2;
   const r0 = D.pag, filas = F.slice(r0, r0 + 2), H = filas.length * sysH + 12; let m0 = 0; for (let r = 0; r < r0; r++) m0 += F[r].n;
-  cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + 'px'; const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + 'px'; const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H); D.pts = [];
   const x0 = 24, xIni = 84, xFin = W - 16; let mi = m0;
   filas.forEach((f, k) => {
     const yc = 6 + k * sysH + sysH / 2, mw = (xFin - xIni) / f.n, y = pos => yc - pos * st;
@@ -103,8 +111,8 @@ function dibujarGran() {
       c.strokeStyle = '#4a3220'; c.lineWidth = 1.3; c.beginPath(); c.moveTo(mx + mw, y(f.g + 8)); c.lineTo(mx + mw, y(-f.g - 8)); c.stroke();
       if (mi === p.medidas.length - 1) { c.lineWidth = 3.6; c.beginPath(); c.moveTo(mx + mw + 3, y(f.g + 8)); c.lineTo(mx + mw + 3, y(-f.g - 8)); c.stroke(); }
       c.fillStyle = 'rgba(60,40,20,.55)'; c.font = '700 11px Alegreya,serif'; c.textAlign = 'left'; c.fillText(mi + 1, mx + 3, y(f.g + 8) - 4);
-      let s2 = 0; m.forEach(([midi, d, dia], i) => {
-        const x = mx + pad + (s2 / bm) * (mw - 2 * pad), pos = dia - 28, yy = y(pos), est = D.est[mi + ':' + i], col = est ? COL[est] || '#2c1a0c' : '#2c1a0c'; s2 += d;
+      let s2 = 0; const PX = posX(m, mx, mw, pad); m.forEach(([midi, d, dia], i) => {
+        D.pts.push([mi * bm + s2, PX[i], k]); const x = PX[i], pos = dia - 28, yy = y(pos), est = D.est[mi + ':' + i], col = est ? COL[est] || '#2c1a0c' : '#2c1a0c'; s2 += d;
         if (!midi) { c.fillStyle = '#2c1a0c'; if (d >= 4) c.fillRect(x - 7, y(f.g + 2) , 14, 4); else if (d >= 2) c.fillRect(x - 7, y(f.g + 2) - 4, 14, 4); else { c.lineWidth = 2; c.strokeStyle = '#2c1a0c'; c.beginPath(); c.moveTo(x - 3, y(f.g + 6)); c.lineTo(x + 3, y(f.g + 4)); c.lineTo(x - 3, y(f.g + 2)); c.lineTo(x + 2, y(f.g)); c.stroke(); } return; }
         if (D.modo === 'paso' && D.idx != null && sonoras()[D.idx] && sonoras()[D.idx].mi === mi && sonoras()[D.idx].k === i) { c.save(); c.fillStyle = 'rgba(255,208,70,.55)'; c.beginPath(); c.arc(x, yy, 14, 0, 7); c.fill(); c.restore(); }
         c.strokeStyle = '#2c1a0c'; c.lineWidth = 1.2; const lw = d >= 4 ? 12 : 9;
@@ -117,7 +125,7 @@ function dibujarGran() {
         if ($n()) { c.fillStyle = '#7a4a0e'; c.font = '700 11px Andika,sans-serif'; c.textAlign = 'center'; c.fillText(nom(midi), x, y(-f.g - 8) + 13); }
       });
     }
-    if (D.cursor != null) { const b = D.cursor, mj = Math.floor(b / bm), kk = mj - (mi - f.n); if (kk >= 0 && kk < f.n) { const pad = Math.min(16, mw * .2), xx = xIni + kk * mw + pad + ((b - mj * bm) / bm) * (mw - 2 * pad); c.save(); c.strokeStyle = '#e0a21a'; c.lineWidth = 2.6; c.shadowColor = '#ffcf3a'; c.shadowBlur = 8; c.beginPath(); c.moveTo(xx, y(f.g + 9)); c.lineTo(xx, y(-f.g - 9)); c.stroke(); c.restore(); } }
+    if (D.cursor != null && k === 0) { const fin = r => { let a = 0; for (let q = 0; q <= r0 + r; q++) a += F[q].n; return a * bm; }, cu = cursorX(D.cursor, fin, xFin); if (cu) { const kk = cu.fila, y2 = 6 + kk * sysH + sysH / 2, g2 = filas[kk].g; c.save(); c.strokeStyle = '#e0a21a'; c.lineWidth = 2.6; c.shadowColor = '#ffcf3a'; c.shadowBlur = 8; c.beginPath(); c.moveTo(cu.x, y2 - (g2 + 9) * st); c.lineTo(cu.x, y2 + (g2 + 9) * st); c.stroke(); c.restore(); } }
   });
   c.fillStyle = 'rgba(60,40,20,.55)'; c.font = 'italic 700 12px Alegreya,serif'; c.textAlign = 'right'; c.fillText('líneas ' + (r0 + 1) + '–' + Math.min(F.length, r0 + 2) + ' de ' + F.length, W - 8, H - 2);
 }
