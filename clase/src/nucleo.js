@@ -48,7 +48,7 @@ const G = {
   vacio() { return { calib: { lo: 21, hi: 108 }, ninos: { sarah: G.nino(), david: G.nino() }, ajustes: { teclado: false }, pasadas: 0 }; },
   nino() { return { hechas: [], ultima: null, reg: {}, parcial: null, conoce: { cuaderno: false, tic: false, mozart: false }, grab: null, fecha_inicio: null, sesiones: [] }; },
   cargar() { try { G.d = JSON.parse(localStorage.getItem(G.k)) || G.vacio(); } catch (e) { G.d = G.vacio(); } G.d.ninos = G.d.ninos || {}; ['sarah', 'david'].forEach(n => { G.d.ninos[n] = Object.assign(G.nino(), G.d.ninos[n] || {}); if (!Array.isArray(G.d.ninos[n].sesiones)) G.d.ninos[n].sesiones = []; }); if (Q.get('demo') === '1') G.demo = true; },
-  guardar() { if (G.demo) return; try { localStorage.setItem(G.k, JSON.stringify(G.d)); } catch (e) { } }, // con ?demo=1 nada se guarda: el historial de muestra vive solo en memoria
+  guardar() { if (G.demo || G.efimero) return; try { localStorage.setItem(G.k, JSON.stringify(G.d)); } catch (e) { } }, // con ?demo=1 nada se guarda: el historial de muestra vive solo en memoria
   borrar() { try { localStorage.removeItem(G.k); } catch (e) { } G.d = G.vacio(); },
 };
 const Dia = { fijo: null, hoy() { if (Dia.fijo) return Dia.fijo; const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); },
