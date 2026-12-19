@@ -244,6 +244,7 @@ async function retomarDirecto() {
 async function sesion() {
   let prueba = null; try { prueba = sessionStorage.getItem('mp-prueba'); sessionStorage.removeItem('mp-prueba'); } catch (e) { }
   let post = null, encadena = null, directo = null;
+  if (Q.has('recorrido')) return Recorrido.correr(); // modo demo: todas las clases solas (clase/?recorrido=1)
   if (Q.has('daniel')) await Daniel.abrirDirecto(Q.get('daniel')); // enlace directo a una pieza del nivel de Daniel, p. ej. clase/?daniel=mk-001
   if (!prueba) { directo = await retomarDirecto(); if (directo) encadena = { n: directo.n, tipo: directo.parcial.tipo, repite: false }; else { await mostrarLogo(); await mostrarPortada(); } }
   for (;;) {
