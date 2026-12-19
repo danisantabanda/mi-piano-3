@@ -1,0 +1,545 @@
+{
+ "id": "u01-l003",
+ "tipo": "l3",
+ "version": 1,
+ "unidad": "u01",
+ "nombre": "Lección 3",
+ "titulo": "El silencio que también suena",
+ "para": [
+  "sarah"
+ ],
+ "preludio": false,
+ "obra": {
+  "id": "k265-tema"
+ },
+ "topes": {
+  "total_min": 20,
+  "piano_min": 15
+ },
+ "entrega_al_repaso": [
+  "hab.silencio-negra",
+  "hab.cinco-dedos"
+ ],
+ "marca_dominado": {
+  "hab.silencio-negra": {
+   "ejercicio": "ronda 1: DO RE MI y puño",
+   "min": 0.8
+  }
+ },
+ "arte": [
+  "sala-dia",
+  "rincon-dia",
+  "sala-velas"
+ ],
+ "guia": "sarah-l3",
+ "textos": {
+  "b-c3-001": "Despertamos los dedos. Tócame esto, igual que yo. Mira mi puño.",
+  "b-c3-002": "Otra vez, y el cuarto tic, quieto.",
+  "b-c3-003": "Así.",
+  "b-c3-004": "¿Te acuerdas del sonido largo? Tócame MI, RE y DO largo.",
+  "b-c3-005": "Ahora con Tic: DO, RE, MI, MI, RE, DO.",
+  "b-c3-006": "Esta es la frase de Mozart. Tócala con su final largo.",
+  "b-c3-007": "Mira a Tic. Tan, tan, tan… y ahora, mira mi puño.",
+  "b-c3-008": "Cuando el puño se cierra, la música descansa. Eso es un silencio.",
+  "b-c3-009": "Ahora tú: palma, palma, palma, y puño.",
+  "b-c3-010": "El silencio dura lo mismo que una nota: un tic.",
+  "b-c3-011": "Toca un DO y espera un tic con el puño.",
+  "b-c3-012": "Tres notas y un silencio: DO, RE, MI, puño.",
+  "b-c3-013": "Escucha: Tic sigue, aunque tú descanses.",
+  "b-c3-014": "Estad quietos, y conoced que yo soy Dios.",
+  "b-c3-015": "La quietud también es una forma de escuchar a Dios.",
+  "b-c3-016": "Toma tu lápiz; hoy hay tres cosas en tu hoja.",
+  "b-c3-017": "Primero, encierra cada silencio.",
+  "b-c3-018": "Ahora, el cuadro del medio.",
+  "b-c3-019": "Y dibuja un silencio en el pentagrama.",
+  "b-c3-020": "DO, RE, MI, puño.",
+  "b-c3-021": "Ahora: DO, puño, MI, RE.",
+  "b-c3-022": "Cinco dedos con silencios, como yo.",
+  "b-c3-024": "Ahora el dúo con Mozart, igual que ayer.",
+  "b-c3-025-s": "Sarah, hoy aprendiste que el silencio también es música, y tu mano ya sabe descansar.",
+  "b-c3-025-d": "David, hoy aprendiste que el silencio también es música, y tu mano ya sabe descansar.",
+  "b-c3-026": "Mañana, dos dedos tienen nombre nuevo.",
+  "b-c3-027": "Brazo de fideo. Y la mano redonda, como siempre.",
+  "b-c2-010": "Tócame un DO, y espera dos tics."
+ },
+ "momentos": [
+  {
+   "nombre": "Bienvenida y postura",
+   "tipo": "bienvenida"
+  },
+  {
+   "nombre": "Calentamiento: cinco dedos con silencio",
+   "tipo": "pasos",
+   "escena": {
+    "fondo": "sala-dia",
+    "tira": 2,
+    "kb": {
+     "grande": true,
+     "lo": 48,
+     "hi": 84
+    },
+    "bach": [
+     "rodillas",
+     "m",
+     "der"
+    ]
+   },
+   "pasos": [
+    {
+     "voz": "b-c3-001",
+     "demo": {
+      "notas": [
+       60,
+       62,
+       64,
+       "p",
+       65,
+       67,
+       65,
+       "p",
+       64,
+       62,
+       60,
+       "p"
+      ],
+      "bpm": 60,
+      "tic": true
+     }
+    },
+    {
+     "sil": {
+      "tag": "cinco dedos con silencio, imitando",
+      "notas": [
+       60,
+       62,
+       64,
+       "p",
+       65,
+       67,
+       65,
+       "p",
+       64,
+       62,
+       60,
+       "p"
+      ],
+      "bpm": 60,
+      "min": 0.6
+     }
+    },
+    {
+     "voz": "b-c3-002",
+     "sil": {
+      "tag": "cinco dedos con silencio, más rápido",
+      "notas": [
+       60,
+       62,
+       64,
+       "p",
+       65,
+       67,
+       65,
+       "p",
+       64,
+       62,
+       60,
+       "p"
+      ],
+      "bpm": 66,
+      "min": 0.6
+     }
+    },
+    {
+     "voz": "b-c3-003"
+    },
+    {
+     "voz": "b-c3-027",
+     "brazos": 4
+    }
+   ]
+  },
+  {
+   "nombre": "Repaso",
+   "tipo": "pasos",
+   "escena": {
+    "fondo": "sala-dia",
+    "tira": 2,
+    "kb": {
+     "grande": true,
+     "lo": 48,
+     "hi": 84
+    },
+    "bach": [
+     "rodillas",
+     "m",
+     "der"
+    ]
+   },
+   "pasos": [
+    {
+     "voz": "b-c3-004",
+     "sost": {
+      "tag": "repaso MI RE DO largo",
+      "bpm": 66,
+      "notas": [
+       64,
+       62,
+       {
+        "n": 60,
+        "b": 2
+       }
+      ]
+     }
+    },
+    {
+     "voz": "b-c3-005",
+     "tic": {
+      "pose": "posado",
+      "x": 690,
+      "y": 270,
+      "esc": 0.6
+     }
+    },
+    {
+     "ej": {
+      "tag": "repaso DO RE MI MI RE DO a tempo",
+      "notas": [
+       60,
+       62,
+       64,
+       64,
+       62,
+       60
+      ],
+      "modo": "tempo",
+      "bpm": 66,
+      "diag": true
+     }
+    },
+    {
+     "voz": "b-c3-006",
+     "sost": {
+      "tag": "repaso frase de Mozart con final largo",
+      "bpm": 66,
+      "notas": [
+       64,
+       64,
+       62,
+       62,
+       {
+        "n": 60,
+        "b": 2
+       }
+      ]
+     },
+     "siFalla": {
+      "demo": {
+       "notas": [
+        64,
+        64,
+        62,
+        62,
+        60
+       ],
+       "bpm": 66
+      },
+      "sost": {
+       "tag": "repaso frase de Mozart (eco)",
+       "bpm": 66,
+       "notas": [
+        64,
+        64,
+        62,
+        62,
+        {
+         "n": 60,
+         "b": 2
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "Lo nuevo: el silencio",
+   "tipo": "pasos",
+   "escena": {
+    "fondo": "sala-dia",
+    "tira": 2,
+    "kb": {
+     "grande": true,
+     "lo": 48,
+     "hi": 84
+    },
+    "bach": [
+     "rodillas",
+     "m",
+     "der"
+    ]
+   },
+   "pasos": [
+    {
+     "voz": "b-c3-007",
+     "tic": {
+      "pose": "posado",
+      "x": 690,
+      "y": 270,
+      "esc": 0.6
+     }
+    },
+    {
+     "demo": {
+      "notas": [
+       60,
+       62,
+       64,
+       "p"
+      ],
+      "bpm": 60,
+      "tic": true
+     }
+    },
+    {
+     "voz": "b-c3-008",
+     "puno": true,
+     "pausa": 1.5
+    },
+    {
+     "voz": "b-c3-009",
+     "brazos": 6
+    },
+    {
+     "voz": "b-c3-010",
+     "puno": false,
+     "hojaHtml": "silencio",
+     "pausa": 3,
+     "quitaHoja": true
+    },
+    {
+     "voz": "b-c3-011",
+     "sil": {
+      "tag": "DO y un silencio",
+      "notas": [
+       60,
+       "p",
+       60,
+       "p"
+      ],
+      "bpm": 56,
+      "min": 0.75
+     }
+    },
+    {
+     "voz": "b-c3-012",
+     "demo": {
+      "notas": [
+       60,
+       62,
+       64,
+       "p"
+      ],
+      "bpm": 60,
+      "tic": true
+     },
+     "sil": {
+      "tag": "DO RE MI y silencio",
+      "notas": [
+       60,
+       62,
+       64,
+       "p"
+      ],
+      "bpm": 50,
+      "bpmRep": [
+       50,
+       56,
+       63
+      ],
+      "min": 0.75
+     },
+     "reps": 3
+    },
+    {
+     "voz": "b-c3-013",
+     "demo": {
+      "notas": [
+       "p",
+       "p",
+       "p",
+       "p"
+      ],
+      "bpm": 60,
+      "tic": true
+     }
+    },
+    {
+     "hojaHtml": "salmo",
+     "puno": true
+    },
+    {
+     "voz": "b-c3-014",
+     "pausa": 4
+    },
+    {
+     "voz": "b-c3-015",
+     "puno": false,
+     "quitaHoja": true
+    }
+   ]
+  },
+  {
+   "nombre": "La guía en papel",
+   "tipo": "guia",
+   "hoja": "sarah-l3",
+   "voces": [
+    "b-c3-016",
+    "b-c3-017",
+    "b-c3-018",
+    "b-c3-019"
+   ]
+  },
+  {
+   "nombre": "Práctica dirigida",
+   "tipo": "pasos",
+   "escena": {
+    "fondo": "sala-dia",
+    "tira": 2,
+    "kb": {
+     "grande": true,
+     "lo": 48,
+     "hi": 84
+    },
+    "bach": [
+     "rodillas",
+     "m",
+     "der"
+    ]
+   },
+   "pasos": [
+    {
+     "voz": "b-c3-020",
+     "sil": {
+      "tag": "ronda 1: DO RE MI y puño",
+      "notas": [
+       60,
+       62,
+       64,
+       "p",
+       60,
+       62,
+       64,
+       "p"
+      ],
+      "bpm": 56,
+      "min": 0.8
+     },
+     "reps": 2
+    },
+    {
+     "voz": "b-c3-021",
+     "demo": {
+      "notas": [
+       60,
+       "p",
+       64,
+       62
+      ],
+      "bpm": 60,
+      "tic": true
+     },
+     "sil": {
+      "tag": "ronda 2: DO puño MI RE",
+      "notas": [
+       60,
+       "p",
+       64,
+       62,
+       60,
+       "p",
+       64,
+       62
+      ],
+      "bpm": 60,
+      "min": 0.8
+     },
+     "reps": 2
+    },
+    {
+     "voz": "b-c3-022",
+     "demo": {
+      "notas": [
+       60,
+       62,
+       "p",
+       64,
+       65,
+       "p",
+       67,
+       65,
+       "p",
+       64,
+       62,
+       "p"
+      ],
+      "bpm": 60,
+      "tic": true
+     },
+     "sil": {
+      "tag": "ronda 3: cinco dedos con silencios",
+      "notas": [
+       60,
+       62,
+       "p",
+       64,
+       65,
+       "p",
+       67,
+       65,
+       "p",
+       64,
+       62,
+       "p"
+      ],
+      "bpm": 60,
+      "min": 0.75
+     },
+     "reps": 2
+    }
+   ]
+  },
+  {
+   "nombre": "Música de verdad: dúo con Mozart",
+   "tipo": "duo",
+   "antes": [
+    {
+     "voz": "b-c3-024"
+    },
+    {
+     "voz": "b-c2-010",
+     "sost": {
+      "tag": "DO largo del final de Mozart",
+      "bpm": 66,
+      "notas": [
+       {
+        "n": 60,
+        "b": 2
+       }
+      ]
+     },
+     "reps": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Cierre",
+   "tipo": "cierre",
+   "titulo": "Lección 3",
+   "hoy": "b-c3-025",
+   "prox": "b-c3-026",
+   "textoHoy": "Hoy: el silencio, con el puño cerrado.",
+   "textoProx": "Próxima lección: dos dedos con nombre nuevo.",
+   "dib": "silencio"
+  }
+ ]
+}

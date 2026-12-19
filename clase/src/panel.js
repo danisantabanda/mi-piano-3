@@ -119,7 +119,7 @@ const Panel = {
     const b = $('#pb', p), btn = (t, f, c) => { const x = el('button', c || '', b, t); x.onclick = f; return x; };
     btn('Medir teclado', () => Panel.medir()); btn('Teclado en pantalla: ' + (G.d.ajustes.teclado ? 'sí' : 'no'), () => { G.d.ajustes.teclado = !G.d.ajustes.teclado; G.guardar(); Panel.dibujar(); });
     btn('Simular día siguiente', () => { const d = new Date(Dia.hoy() + 'T12:00:00'); d.setDate(d.getDate() + 1); Dia.fijo = G.d.diaFijo = d.toISOString().slice(0, 10); G.guardar(); lg('dia', { fijo: Dia.fijo }); Panel.dibujar(); });
-    ['sarah|l1|Probar: Lección 1 de Sarah', 'david|preludio|Probar: Preludio de David', 'david|l1|Probar: Lección 1 de David'].forEach(x => { const [a, c, t] = x.split('|'); btn(t, () => { try { sessionStorage.setItem('mp-prueba', a + ':' + c); } catch (e) { } location.href = location.pathname + location.search; }).title = 'no cuenta en el progreso'; });
+    ['sarah', 'david'].flatMap(a => secuenciaDe(a).map(c => a + '|' + c + '|Probar: ' + (c === 'preludio' ? 'Preludio' : /^p\d+$/.test(c) ? 'Preludio ' + c.slice(1) : 'Lección ' + c.replace(/^l/, '')) + ' de ' + NOMBRES[a])).forEach(x => { const [a, c, t] = x.split('|'); btn(t, () => { try { sessionStorage.setItem('mp-prueba', a + ':' + c); } catch (e) { } location.href = location.pathname + location.search; }).title = 'no cuenta en el progreso'; });
     const z = $('.zona', p); z.innerHTML = ''; const bp = el('button', 'pel', z, 'Borrar progreso'); bp.onclick = () => { if (confirm('¿Borrar todo el progreso de Sarah y David?')) { G.borrar(); Dia.fijo = null; Panel.dibujar(); lg('borrar', {}); } }; z.insertAdjacentHTML('beforeend', cred);
   },
   medir() {

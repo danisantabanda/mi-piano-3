@@ -1,0 +1,38 @@
+name: Batería de clases
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['clase/**', 'pruebas/**', '.github/workflows/bateria.yml']
+  workflow_dispatch:
+    inputs:
+      clases: { description: 'ids de la fábrica, separados por espacio', default: 'u01-l002' }
+permissions: { contents: write }
+jobs:
+  bateria:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Playwright
+        run: npm i -g playwright@1 && npx -y playwright@1 install --with-deps chromium
+      - name: Armar
+        run: node build.js
+      - name: Batería
+        run: |
+          mkdir -p /tmp/out; : > /tmp/out/resumen.txt
+          CLASES="${{ github.event.inputs.clases }}"; [ -z "$CLASES" ] && CLASES=$(ls clase/datos | sed 's/\.json$//' | tr '\n' ' ')
+          fallo=0
+          for c in $CLASES; do echo "== $c" >> /tmp/out/resumen.txt; node pruebas/clase-lote.js $c 15 >> /tmp/out/resumen.txt 2>&1 || fallo=1; mkdir -p /tmp/out/$c; cp /tmp/lote-$c/*.png /tmp/out/$c/ 2>/dev/null || true; done
+          echo "== regresión a,b,c" >> /tmp/out/resumen.txt; node pruebas/clase-nino.js a,b,c 15 /tmp/out/regresion 2>&1 | grep -v '^{' >> /tmp/out/resumen.txt || fallo=1
+          cp /tmp/out/regresion/resumen.json /tmp/out/regresion-resumen.json 2>/dev/null || true
+          echo "== enlace directo" >> /tmp/out/resumen.txt; node pruebas/enlace-leccion.js >> /tmp/out/resumen.txt 2>&1 || fallo=1
+          cat /tmp/out/resumen.txt >> $GITHUB_STEP_SUMMARY; echo "fallo=$fallo" >> /tmp/out/resumen.txt; exit $fallo
+      - name: Guardar capturas en la rama bateria-capturas
+        if: always()
+        run: |
+          cd /tmp/out && find . -name '*.png' -size +400k -delete; git init -q . && git checkout -q -b bateria-capturas
+          git config user.name "bateria" && git config user.email "bateria@users.noreply.github.com"
+          echo "${{ github.sha }}" > revision.txt; git add -A && git commit -qm "Batería ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" bateria-capturas

@@ -1,12 +1,13 @@
 {
  "id": "u01-l002",
  "tipo": "l2",
- "version": 1,
+ "version": 2,
  "unidad": "u01",
  "nombre": "Lección 2",
  "titulo": "El sonido largo",
  "para": [
-  "sarah"
+  "sarah",
+  "david"
  ],
  "preludio": false,
  "obra": {
@@ -59,7 +60,10 @@
   "b-c2-023": "Mañana, un silencio.",
   "b-c2-024": "Brazo de fideo. Y ahora la mano redonda encima.",
   "m-c2-001": "Mi final también tiene sonido largo.",
-  "b-c2-025": "Ahora la blanca va primero: DO largo, RE, MI."
+  "b-c2-025": "Ahora la blanca va primero: DO largo, RE, MI.",
+  "b-c2-026": "Primero, une cada nota con su camino.",
+  "b-c2-027": "Ahora, colorea DO, RE y MI.",
+  "b-c2-028": "Y calca la blanca al final."
  },
  "momentos": [
   {
@@ -359,12 +363,20 @@
    "nombre": "La guía en papel",
    "tipo": "guia",
    "hoja": "sarah-l2",
-   "voces": [
-    "b-c2-014",
-    "b-c2-015",
-    "b-c2-016",
-    "b-c2-017"
-   ]
+   "voces": {
+    "sarah": [
+     "b-c2-014",
+     "b-c2-015",
+     "b-c2-016",
+     "b-c2-017"
+    ],
+    "david": [
+     "b-c2-014",
+     "b-c2-026",
+     "b-c2-027",
+     "b-c2-028"
+    ]
+   }
   },
   {
    "nombre": "Práctica dirigida",
