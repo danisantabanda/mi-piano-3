@@ -4980,13 +4980,17 @@ const D = { abierto: false, cat: 'bartok', pz: null, modo: null, tempo: 72, est:
 let ac = null, prevLibre = null;
 const audio = () => { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); return ac; };
 const cvEl = () => q('dn-cv');
+// todo lo que programamos (notas de «Escuchar», metrónomo) sale por un solo bus: «Parar» lo corta de golpe y evita que suene encima de lo siguiente
+let bus = null;
+const salida = () => { const a = audio(); if (!bus) { bus = a.createGain(); bus.connect(a.destination); } return bus; };
+const silencio_ya = () => { if (bus) { try { bus.disconnect(); } catch (e) { } bus = null; } };
 function tono(midi, t = 0, dur = 1.1, vol = .2) {
   const a = audio(), f = 440 * Math.pow(2, (midi - 69) / 12), t0 = a.currentTime + t, g = a.createGain();
-  g.connect(a.destination); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + .008); g.gain.exponentialRampToValueAtTime(.0008, t0 + dur);
+  g.connect(salida()); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + .008); g.gain.exponentialRampToValueAtTime(.0008, t0 + dur);
   [['triangle', 1, 1], ['sine', 2, .25], ['sine', 3, .08]].forEach(([ty, m, v]) => { const o = a.createOscillator(), gg = a.createGain(); o.type = ty; o.frequency.value = f * m; gg.gain.value = v; o.connect(gg); gg.connect(g); o.start(t0); o.stop(t0 + dur + .05); });
 }
 function clic(t, fuerte) {
-  const a = audio(), t0 = a.currentTime + t, o = a.createOscillator(), g = a.createGain(); o.frequency.value = fuerte ? 1500 : 1000; o.connect(g); g.connect(a.destination);
+  const a = audio(), t0 = a.currentTime + t, o = a.createOscillator(), g = a.createGain(); o.frequency.value = fuerte ? 1500 : 1000; o.connect(g); g.connect(salida());
   g.gain.setValueAtTime(.16, t0); g.gain.exponentialRampToValueAtTime(.0005, t0 + .06); o.start(t0); o.stop(t0 + .08);
 }
 // espaciado de las notas de un compás: cada nota recibe espacio según su duración (d^0,65), para que las cortas no se amontonen;
@@ -5155,7 +5159,7 @@ function oir() {
   sonoras().forEach(n => tono(n.midi, ini - a.currentTime + n.t * spb, Math.max(.4, n.d * spb * 1.1), .2));
   const marco = () => { if (D.corre !== corre) return; const b = (a.currentTime - ini) / spb; D.cursor = b < 0 ? null : b; dibujar(); if (b > D.total) { D.cursor = null; D.modo = null; dibujar(); return; } requestAnimationFrame(marco); }; requestAnimationFrame(marco);
 }
-function parar() { D.corre++; D.modo = null; D.cursor = null; D.t0 = null; msg(''); dibujar(); }
+function parar() { silencio_ya(); D.corre++; D.modo = null; D.cursor = null; D.t0 = null; msg(''); dibujar(); }
 // ---------- la nota que llega desde la app (Esc.libre) ----------
 function alNota(e) {
   if (!D.abierto) return;
