@@ -1,5 +1,5 @@
 // Arma web/clase/ (el prototipo «Mi Piano · El cuaderno de Bach»): Node 22, sin dependencias.
-// Fuente: clase/src/*. Reutiliza src/entrada.js y src/kit-sonido.js del juego de noviembre (sin tocarlos).
+// Fuente: clase/src/*. entrada.js y kit-sonido.js vienen del juego de noviembre (rama archivo/ciudad-belen).
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '..'), SRC = path.join(__dirname, 'src'), WEB = path.join(ROOT, 'web', 'clase');
 const leerMidi = require('./midi-lector.js');
@@ -60,7 +60,7 @@ const hojasJs = rd(__dirname, 'guia', 'hojas.js');
 // ---- el código ----
 const DATOS = {}; (fs.existsSync(path.join(__dirname, 'datos')) ? fs.readdirSync(path.join(__dirname, 'datos')).filter(f => /^u\d+-[lp]\d+\.json$/.test(f)) : []).forEach(f => { const D = JSON.parse(rd(path.join(__dirname, 'datos'), f)); DATOS[D.id] = D; Object.assign(txt, D.textos || {}); });
 const app = 'window.DATOS_CLASES = ' + JSON.stringify(DATOS) + ';\nwindow.VOZ = ' + JSON.stringify({ txt, dur }) + ';\nwindow.SFX_LISTA = ' + JSON.stringify(sfx) + ';\nwindow.PERSONAJES = ' + JSON.stringify(PERS) + ';\n' + '/* ---- guia/hojas.js ---- */\n' + hojasJs + '\n' + ['nucleo', 'vistas', 'personaje', 'partitura', 'motor', 'lecciones', 'fabrica', 'flujo', 'panel', 'daniel', 'recorrido', 'gancho'].map(f => '/* ---- ' + f + '.js ---- */\n' + rd(SRC, f + '.js')).join('\n');
-let html = rd(SRC, 'index.html').replace('/*@css*/', () => rd(SRC, 'estilos.css') + '\n' + rd(SRC, 'panel.css') + '\n' + rd(SRC, 'daniel.css')).replace('/*@entrada*/', () => rd(ROOT, 'src/entrada.js')).replace('/*@kit*/', () => rd(ROOT, 'src/kit-sonido.js')).replace('/*@app*/', () => app.replace(/<\/script/gi, '<\\/script'));
+let html = rd(SRC, 'index.html').replace('/*@css*/', () => rd(SRC, 'estilos.css') + '\n' + rd(SRC, 'panel.css') + '\n' + rd(SRC, 'daniel.css')).replace('/*@entrada*/', () => rd(SRC, 'entrada.js')).replace('/*@kit*/', () => rd(SRC, 'kit-sonido.js')).replace('/*@app*/', () => app.replace(/<\/script/gi, '<\\/script'));
 fs.writeFileSync(path.join(WEB, 'index.html'), html);
 fs.mkdirSync(path.join(WEB, 'guia'), { recursive: true });
 fs.writeFileSync(path.join(WEB, 'guia', 'index.html'), rd(__dirname, 'guia', 'index.html').replace('/*@hojas*/', () => hojasJs));

@@ -5,7 +5,7 @@ Currículo del año, progresión de cada unidad (`../../src/progresion.js`, `PRO
 
 ## Archivos clave
 - `../estudios/pedagogia-base.md` (resumen) y el doc https://claude.ai/artifact/3HHkrgJobx6MW6P8DtKhkn.
-- `../../PROYECTO.md` (Pedagogía, M6, Charla 7); `../../src/progresion.js`, `misiones.js`, `contenido6.js`, `dia.js`, `juegos.js` (generador retoGen5).
+- Época de la ciudad (rama `archivo/ciudad-belen`): `PROYECTO.md`, `src/progresion.js` y afines. Hoy: `../../clase/datos/` y `../estudios/`.
 
 ## Reglas
 - Principios 1–4 del CANON. Toda propuesta dice qué evidencia la respalda o si es juicio.
