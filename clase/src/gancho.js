@@ -24,7 +24,7 @@ function simPoll() {
   const idx = a.idx || 0, fz = simFuerza();
   if (a.modo === 'tempo' && a.pulsos) {
     if (tipo === 'duda') return; if (Sim.serieT === a.serial) return; Sim.serieT = a.serial; let malo = tipo === 'bueno' && rnd1() < .08 ? Math.floor(rnd1() * esp.length) : -1;
-    a.pulsos.forEach((p, j) => { const n = j === malo ? esp[j] + 3 : esp[j], jit = (rnd1() - .5) * .14; T.en(Math.max(0, p - T.vt + jit), () => { if (C.arr.serial === Sim.serieT) simTocar(n, fz); }, true); });
+    a.pulsos.forEach((p, j) => { if (esp[j] == null) return; /* silencio: el niño bueno no toca */ const n = j === malo ? esp[j] + 3 : esp[j], jit = (rnd1() - .5) * .14; T.en(Math.max(0, p - T.vt + jit), () => { if (C.arr.serial === Sim.serieT) simTocar(n, fz); }, true); });
     return;
   }
   if (a.modo === 'ritmo' && tipo !== 'duda') {

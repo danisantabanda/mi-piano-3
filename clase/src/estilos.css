@@ -302,3 +302,4 @@ body.vert #marco{background:#150c05}
 
 /* ayuda más visible para David: la tecla que toca brilla más y late más grande */
 .kb-david .bl.piz,.kb-david .ng.piz{box-shadow:inset 0 0 26px 8px rgba(255,235,120,1),0 0 26px 10px rgba(255,205,60,.95)}
+.puno svg{width:100%;height:100%}

@@ -13,16 +13,20 @@ const filas = []; const fila = (paso, ok, detalle) => { filas.push({ paso, ok, d
 const v = validar(id); fila('1 validador', v.errs.length === 0, v.errs.length ? v.errs.join(' | ') : v.momentos + ' momentos, ' + v.voces + ' voces');
 if (v.errs.length) { console.log('\nLa clase no pasa el validador: no se corre lo demás.'); process.exit(1); }
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'clase/datos', id + '.json'), 'utf8')), OUT = '/tmp/lote-' + id;
-const r = spawnSync('node', [path.join(__dirname, 'clase-nino.js'), D.tipo, VEL, OUT], { encoding: 'utf8', timeout: 900000 });
-let res = null; try { res = JSON.parse(fs.readFileSync(OUT + '/resumen.json', 'utf8')).find(x => x.escenario === D.tipo); } catch (e) { }
-if (!res) { fila('2 niño bueno', false, 'no hubo resumen: ' + (r.stderr || r.stdout || '').slice(-300)); process.exit(1); }
-fila('2 niño bueno cierra con vela', !!(res.llegoAlCierre && res.velaApagada), 'cierre ' + res.llegoAlCierre + ', vela ' + res.velaApagada);
-fila('2b sin errores de consola', res.erroresConsola === 0, res.erroresConsola + ' errores');
-fila('2c sin choques de encuadre', (res.choquesTotal || 0) === 0, (res.choquesTotal || 0) + ' choques');
+const quienes = D.para && D.para.length ? D.para : ['sarah'], tags = quienes.map((q, i) => i === 0 ? D.tipo : D.tipo + '@' + q);
+const r = spawnSync('node', [path.join(__dirname, 'clase-nino.js'), tags.join(','), VEL, OUT], { encoding: 'utf8', timeout: 900000 * tags.length });
+let todos = null; try { todos = JSON.parse(fs.readFileSync(OUT + '/resumen.json', 'utf8')); } catch (e) { }
+for (let i = 0; i < tags.length; i++) {
+const res = (todos || []).find(x => x.escenario === tags[i]), pre = tags.length > 1 ? '[' + quienes[i] + '] ' : '';
+if (!res) { fila(pre + '2 niño bueno', false, 'no hubo resumen: ' + (r.stderr || r.stdout || '').slice(-300)); continue; }
+fila(pre + '2 niño bueno cierra con vela', !!(res.llegoAlCierre && res.velaApagada), 'cierre ' + res.llegoAlCierre + ', vela ' + res.velaApagada);
+fila(pre + '2b sin errores de consola', res.erroresConsola === 0, res.erroresConsola + ' errores');
+fila(pre + '2c sin choques de encuadre', (res.choquesTotal || 0) === 0, (res.choquesTotal || 0) + ' choques');
 const topes = D.topos || D.topes || { total_min: 20 }; const min = res.minutosSimulados;
-fila('3 duración simulada 12–' + topes.total_min + ' min', min >= 12 && min <= topes.total_min, min + ' min');
+fila(pre + '3 duración simulada 12–' + topes.total_min + ' min', min >= 12 && min <= topes.total_min, min + ' min');
 const hechos = (res.momentos || []).length, decl = D.momentos.length;
-fila('4 recorre todos los momentos', hechos >= decl, hechos + ' de ' + decl);
+fila(pre + '4 recorre todos los momentos', hechos >= decl, hechos + ' de ' + decl);
 const ejs = res.ejercicios || [], malos = ejs.filter(e => / NO /.test(e));
-fila('5 ejercicios del niño bueno resueltos', malos.length === 0, ejs.length + ' ejercicios' + (malos.length ? '; sin resolver: ' + malos.join(', ') : ''));
+fila(pre + '5 ejercicios del niño bueno resueltos', malos.length === 0, ejs.length + ' ejercicios' + (malos.length ? '; sin resolver: ' + malos.join(', ') : ''));
+}
 const bien = filas.every(f => f.ok); console.log('\n' + (bien ? 'LA CLASE PASA LA BATERÍA' : 'LA CLASE NO PASA') + ' · ' + id + ' · capturas en ' + OUT); process.exit(bien ? 0 : 1);

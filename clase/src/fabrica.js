@@ -83,6 +83,43 @@ async function invencionSuena(seg) {
   T.en(seg, () => { Portada.vol(0, .8); setTimeout(() => { if (!A772.vivo) { try { a.pause(); } catch (e) { } } }, 1200); }, true);
 }
 
+// ---------- El silencio (lección 3): «p» en las notas = un tic de puño cerrado, sin teclas ----------
+// Con Tic: primero cuenta «entrada» tics; luego cada tic pide su nota (±tol) o un silencio (ninguna tecla desde 0,15 s antes del tic
+// hasta 0,6 del pulso después: así no se castiga al que adelanta un poco la nota que sigue). El puño se ve en pantalla en cada silencio.
+const SVGS = {
+  puno: '<svg viewBox="0 0 120 120"><path d="M30 58C30 40 38 30 52 30h32c12 0 16 10 16 22v28c0 18-12 28-30 28H56c-16 0-26-10-26-24z" fill="#f4d3ae" stroke="#3b2412" stroke-width="4" stroke-linejoin="round"/><g fill="#f4d3ae" stroke="#3b2412" stroke-width="4"><rect x="36" y="22" width="18" height="30" rx="9"/><rect x="52" y="18" width="18" height="34" rx="9"/><rect x="68" y="20" width="18" height="32" rx="9"/><rect x="84" y="26" width="16" height="28" rx="8"/></g><path d="M40 52c-6 8-8 18 0 24 10 6 26 0 34-6" fill="#f4d3ae" stroke="#3b2412" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  silencio: '<svg viewBox="0 0 40 90"><path d="M14 6l14 18c-6 6-10 12-2 22l4 6c-6-3-16-2-14 8 1 6 6 12 10 16-12-4-20-12-16-22 3-8 10-9 14-8L10 28c6-6 8-12 4-22z" fill="#1b1626"/></svg>',
+};
+const Puno = {
+  e: null,
+  ver(on) { if (!Puno.e) { const e = Puno.e = el('div', 'puno', V.E, SVGS.puno); Object.assign(e.style, { position: 'absolute', width: '128px', height: '128px', left: 'calc(50% - 64px)', zIndex: 40, opacity: 0, transition: 'opacity .12s, transform .12s', pointerEvents: 'none', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,.35))' }); } Puno.e.style.top = (V.kbTop() - 150) + 'px'; Puno.e.style.opacity = on ? 1 : 0; Puno.e.style.transform = on ? 'scale(1)' : 'scale(.85)'; },
+  mal() { if (!Puno.e) return; Puno.e.style.transform = 'scale(1.18) rotate(-6deg)'; setTimeout(() => { if (Puno.e) Puno.e.style.transform = ''; }, 260); },
+};
+async function ejSilencio(c) {
+  const bpm = c.bpm || 60, b = 60 / bpm, pat = c.notas.map(x => x === 'p' ? null : x), N = pat.length, tol = (c.tol || .3) * b, ent = c.entrada == null ? 4 : c.entrada, E = [], hit = new Array(N).fill(false), malSil = new Array(N).fill(false);
+  const R = { tag: c.tag || '', modo: 'silencio', total: N, aciertos: 0, fallos: 0, ok: false, intentos: 1, demos: 0 };
+  C.arr.paso = c.tag; C.arr.serial = (C.arr.serial || 0) + 1; C.arr.diag = false; C.arr.fuerza = null; C.arr.idx = 0; Esc.cola.length = 0; Quieto.poner([[20, 1], [60, 2], [180, 3]]);
+  const t0 = T.vt + .8 + ent * b;
+  for (let j = 0; j < ent; j++) { const q = j; T.enAudio(T.vt + .8 + j * b, at => A.tic(q === 0, at)); }
+  for (let j = 0; j < N; j++) { E.push(t0 + j * b); const q = j; T.enAudio(E[j], at => A.tic(q % 4 === 0, at)); T.en(Math.max(0, E[j] - T.vt - .55 * b), () => { if (pat[q] == null) { V.kb.pista([]); Puno.ver(true); } else { Puno.ver(false); V.kb.pista([pat[q]], true); } }); }
+  T.en(Math.max(0, E[N - 1] - T.vt + .7 * b), () => Puno.ver(false));
+  V.pulso.t0 = T.vt + .8; V.pulso.b = b; V.pulso.act = true;
+  C.arr.pulsos = E.slice(); C.arr.modo = 'tempo'; C.arr.tempoB = b; C.arr.esperando = pat.slice();
+  const finT = E[N - 1] + Math.max(tol, .6 * b);
+  for (;;) {
+    const resto = finT - T.vt; if (resto <= 0) break; const ev = await Esc.sig(resto); if (!ev) break;
+    const s = E.findIndex((e, k) => pat[k] == null && ev.t >= e - .15 && ev.t <= e + .6 * b);
+    if (s >= 0) { if (!malSil[s]) { malSil[s] = true; R.fallos++; } Puno.mal(); continue; } // una tecla en el silencio: error de silencio, no aporreo
+    let j = -1, mejor = 1e9; for (let k = 0; k < N; k++) { if (hit[k] || pat[k] == null) continue; const d = Math.abs(ev.t - E[k]); if (d < mejor) { mejor = d; j = k; } }
+    if (j < 0 || mejor > tol) { R.fallos++; continue; }
+    if (ev.n !== pat[j]) { R.fallos++; V.kb.mal(ev.n); continue; }
+    hit[j] = true; R.aciertos++; C.arr.idx = j + 1;
+  }
+  for (let k = 0; k < N; k++) if (pat[k] == null && !malSil[k]) R.aciertos++; // un silencio bien guardado cuenta como acierto
+  V.pulso.act = false; V.kb.pista([]); Puno.ver(false); Quieto.parar(); R.ok = R.aciertos >= Math.ceil(N * (c.min || .8));
+  return cierraEj(R);
+}
+
 const Fabrica = {
   DATOS: {},
   // convierte las notas de un paso: 64 | 'MI' | { n, b }
@@ -96,6 +133,8 @@ const Fabrica = {
     if (p.brazos) await dormir(p.brazos); // gesto con el cuerpo: Bach lo pide con voz y se espera sin medir
     if (p.demo) await clave(p.demo.notas, { bpm: p.demo.bpm || 60, tic: !!p.demo.tic, paso: p.demo.paso });
     if (p.demoLargo) { const b = 60 / p.demoLargo; T.enAudio(T.vt + .15, at => A.clave(60, at, 2 * b * .95, .85)); T.en(.15, () => V.kb.pista([60], true)); await dormir(2 * b + .5); V.kb.pista([]); }
+    if (p.hojaHtml === 'silencio') V.hoja('<div style="width:320px;height:230px;margin:10px auto;display:flex;gap:56px;justify-content:center;align-items:flex-end"><div style="text-align:center"><svg viewBox="0 0 60 80" style="height:130px"><ellipse cx="22" cy="62" rx="16" ry="11" fill="#1b1626" transform="rotate(-20 22 62)"/><line x1="37" y1="58" x2="37" y2="8" stroke="#1b1626" stroke-width="4"/></svg><div style="font:700 30px Andika,sans-serif">tan</div></div><div style="text-align:center"><div style="height:130px;display:flex;align-items:center;justify-content:center"><div style="height:110px;width:50px">' + SVGS.silencio + '</div></div><div style="font:700 30px Andika,sans-serif">silencio</div></div></div>', { w: 380, h: 270, top: 110, left: '28%' });
+    if (p.hojaHtml === 'salmo') V.hoja('<div style="width:440px;margin:18px auto;text-align:center;font:italic 600 34px/1.3 \'Cormorant Garamond\',serif;color:#3b2412">«Estad quietos, y conoced que yo soy Dios.»<div style="margin-top:14px;font:700 24px Andika,sans-serif;color:#8a1414">Salmo 46:10</div></div>', { w: 500, h: 250, top: 120, left: '26%' });
     if (p.hojaHtml === 'figuras') V.hoja('<div style="width:300px;height:230px;margin:10px auto;display:flex;gap:46px;justify-content:center;align-items:flex-end"><div style="text-align:center"><svg viewBox="0 0 60 80" style="height:130px"><ellipse cx="22" cy="62" rx="16" ry="11" fill="#1b1626" transform="rotate(-20 22 62)"/><line x1="37" y1="58" x2="37" y2="8" stroke="#1b1626" stroke-width="4"/></svg><div style="font:700 30px Andika,sans-serif">tan</div></div><div style="text-align:center"><svg viewBox="0 0 60 80" style="height:130px"><ellipse cx="22" cy="62" rx="16" ry="11" fill="#fffdf3" stroke="#1b1626" stroke-width="4" transform="rotate(-20 22 62)"/><line x1="37" y1="58" x2="37" y2="8" stroke="#1b1626" stroke-width="4"/></svg><div style="font:700 30px Andika,sans-serif">taaan</div></div></div>', { w: 360, h: 270, top: 110, left: '28%' });
     if (p.sost) { const reps = p.reps || 1; let r; for (let k = 0; k < reps; k++) { r = await ejSost({ tag: p.sost.tag + (reps > 1 ? ' ' + (k + 1) : ''), bpm: p.sost.bpm, notas: p.sost.notas.map(Fabrica.nota), espMax: p.sost.espMax }); } return r; }
     if (p.ej) {
@@ -104,6 +143,8 @@ const Fabrica = {
       return r;
     }
     if (p.pulso) { const reps = p.reps || 1; let r; for (let k = 0; k < reps; k++) { r = await ejPulso(Object.assign({}, p.pulso, { tag: p.pulso.tag + (reps > 1 ? ' ' + (k + 1) : ''), min: (p.pulso.minRep && p.pulso.minRep[k]) || p.pulso.min, bpm: (p.pulso.bpmRep && p.pulso.bpmRep[k]) || p.pulso.bpm, esconde: (p.pulso.escondeRep && p.pulso.escondeRep[k] != null) ? p.pulso.escondeRep[k] : p.pulso.esconde })); await dormir(p.pausaRep || .6); } if (p.pausa) await dormir(p.pausa); return r; }
+    if (p.sil) { const reps = p.reps || 1; let r; for (let k = 0; k < reps; k++) { r = await ejSilencio(Object.assign({}, p.sil, { tag: p.sil.tag + (reps > 1 ? ' ' + (k + 1) : ''), bpm: (p.sil.bpmRep && p.sil.bpmRep[k]) || p.sil.bpm })); await dormir(p.pausaRep || .5); } return r; }
+    if (p.puno != null) Puno.ver(!!p.puno);
     if (p.lleva) { const reps = p.reps || 1; let r; for (let k = 0; k < reps; k++) r = await ejLleva(Object.assign({}, p.lleva, { tag: p.lleva.tag + (reps > 1 ? ' ' + (k + 1) : '') })); return r; }
     if (p.libre) await ejLibre(p.libre);
     if (p.pausa) await dormir(p.pausa);
@@ -117,7 +158,7 @@ const Fabrica = {
     if (m.tipo === 'pasos') return async () => { if (m.escena) ES(m.escena); await Fabrica.pasos(m, D); };
     if (m.tipo === 'guia') return async () => {
       const n = S_(), id = Hojas.idDe(n, C.clase.tipo), t0 = T.vt; if (C.manos) C.manos.ult = null; ES({ fondo: 'rincon-dia', tira: 4, kb: false, bach: ['escribe', 'm', 'der'] });
-      await bach(m.voces[0]); for (let i = 0; i < m.voces.length - 1; i++) { guiaVista(id, i); await decirBloque(m.voces[i + 1]); await esperaHoja(); }
+      const vs = Array.isArray(m.voces) ? m.voces : (m.voces[n] || m.voces.sarah); /* cada niño puede tener sus voces de la hoja (sus bloques son otros) */ await bach(vs[0]); for (let i = 0; i < vs.length - 1; i++) { guiaVista(id, i); await decirBloque(vs[i + 1]); await esperaHoja(); }
       reg().lapiz = (reg().lapiz || 0) + (T.vt - t0); guiaQuita(); V.hoja(null);
     };
     if (m.tipo === 'duo') return async () => { C.cierreDatos = null; C.duoDatos = m; C.clase.atajo = true; try { await mMozart(); } finally { C.duoDatos = null; } };
