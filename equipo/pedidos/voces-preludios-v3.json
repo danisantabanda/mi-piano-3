@@ -1,0 +1,572 @@
+[
+ {
+  "id": "b-gen-b145",
+  "texto": "Arriba, donde vuela Tic.",
+  "emocion": "juguetón",
+  "voz": "bach"
+ },
+ {
+  "id": "b-gen-b146",
+  "texto": "Abajo, donde camina Sansón.",
+  "emocion": "juguetón",
+  "voz": "bach"
+ },
+ {
+  "id": "b-gen-b147",
+  "texto": "¿Te acuerdas de lo que te prometí?",
+  "emocion": "curioso",
+  "voz": "bach"
+ },
+ {
+  "id": "b-gen-b148",
+  "texto": "¡Hoy es el día!",
+  "emocion": "emocionado",
+  "voz": "bach"
+ },
+ {
+  "id": "b-gen-b149",
+  "texto": "Sostén, que ese dura dos tics.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "b-gen-b150",
+  "texto": "Ojo, ahora cambia. Escucha primero.",
+  "emocion": "atento",
+  "voz": "bach"
+ },
+ {
+  "id": "b-gen-b151",
+  "texto": "Brazo de fideo: suave.",
+  "emocion": "juguetón",
+  "voz": "bach"
+ },
+ {
+  "id": "b-gen-b152",
+  "texto": "Brazo fuerte, sin golpear.",
+  "emocion": "firme, cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "b-gen-b153",
+  "texto": "¿Tic o Sansón? Escucha y toca igual.",
+  "emocion": "curioso",
+  "voz": "bach"
+ },
+ {
+  "id": "b-c1-126",
+  "texto": "Ahora toda Estrellita con Mozart, con pocas luces. Tic cuenta.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "b-c1-127",
+  "texto": "Esa la tocaste de memoria.",
+  "emocion": "orgulloso",
+  "voz": "bach"
+ },
+ {
+  "id": "b-c1-128-s",
+  "texto": "Segunda hojita, tu teclado. Dibuja una estrella en cada DO.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "b-c1-128-d",
+  "texto": "Segunda hojita, tu teclado. Colorea una estrella en cada DO.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "b-c1-129-s",
+  "texto": "Ahora escribe DO, RE y MI en sus teclas.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "b-c1-129-d",
+  "texto": "Ahora colorea DO, RE y MI.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "b-c1-130-s",
+  "texto": "Y encima, sus dedos: uno, dos y tres.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "b-c1-130-d",
+  "texto": "Cada una, del color de su dedo.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "b-c1-131",
+  "texto": "Mañana seguimos con el libro de Bach.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "b-c2-025",
+  "texto": "Ahora con Tic: tan, tan, taaan.",
+  "emocion": "juguetón",
+  "voz": "bach"
+ },
+ {
+  "id": "b-c2-026-s",
+  "texto": "Hoy tocaste tu primer sonido largo, con Mozart, Sarah.",
+  "emocion": "orgulloso, tierno",
+  "voz": "bach"
+ },
+ {
+  "id": "b-c2-026-d",
+  "texto": "Hoy tocaste tu primer sonido largo, con Mozart, David.",
+  "emocion": "orgulloso, tierno",
+  "voz": "bach"
+ },
+ {
+  "id": "m-c2-001",
+  "texto": "Mi final también tiene sonido largo.",
+  "emocion": "amable",
+  "voz": "mozart"
+ },
+ {
+  "id": "bp3-001",
+  "texto": "Escucha. Algo viene volando.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp3-002",
+  "texto": "Es Tic. Hace tic, tic, tic.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp3-005",
+  "texto": "Tic va a cambiar. ¡Síguelo!",
+  "emocion": "juguetón",
+  "voz": "bach"
+ },
+ {
+  "id": "bp3-007",
+  "texto": "Hoy tu tambor tocó con el corazón de la música, David.",
+  "emocion": "orgulloso, tierno",
+  "voz": "bach"
+ },
+ {
+  "id": "bp1-021",
+  "texto": "Toca una tecla con cada tic. La que quieras.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp1-022",
+  "texto": "Una mano, otra mano, como un tambor.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp1-023",
+  "texto": "Tic se esconde. Tú sigues solito.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp1-024",
+  "texto": "Ahora arriba… y ahora abajo.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp1-025",
+  "texto": "Sigue la luz, sin perder a Tic.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp1-026",
+  "texto": "Tic duerme. Toca parejito y se despierta.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp1-027",
+  "texto": "Esta es mi música. Tú tocas su corazón.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp1-028",
+  "texto": "Mañana viene Sansón a jugar con Tic.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp2-021",
+  "texto": "Arriba suena agudo, como Tic. Abajo, grave, como Sansón.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp2-022",
+  "texto": "Con Tic: cuatro arriba, cuatro abajo.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp2-023",
+  "texto": "Sansón sube a ver a Tic. Tres saltos.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp2-024",
+  "texto": "Ahora Tic baja a ver a Sansón.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp2-025",
+  "texto": "Si yo toco arriba, tú abajo.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp2-026",
+  "texto": "Escucha mi minueto. Al final de cada trozo, contestas tú.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp2-027",
+  "texto": "Ahora se turnan: Tic, Sansón, Tic, Sansón.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp2-028",
+  "texto": "Hoy Tic voló arriba y Sansón caminó abajo en tu piano, David.",
+  "emocion": "orgulloso, tierno",
+  "voz": "bach"
+ },
+ {
+  "id": "bp2-029",
+  "texto": "Mañana llegan los trenes de las teclas negras.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp5-001",
+  "texto": "El gusanito sube tres teclas y vuelve.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp3-021",
+  "texto": "Son trenes: uno de dos vagones, otro de tres.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp3-022",
+  "texto": "El tren camina con Tic: un vagón en cada tic.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp3-023",
+  "texto": "Toca todos los trenes de dos, de abajo arriba.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp3-024",
+  "texto": "Ahora los de tres, de arriba abajo.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp3-025",
+  "texto": "Un tren se esconde y silba. ¡Encuéntralo!",
+  "emocion": "juguetón",
+  "voz": "bach"
+ },
+ {
+  "id": "bp3-026",
+  "texto": "Yo toco un trozo. Tu tren contesta.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp3-027",
+  "texto": "Hoy tus trenes de dos y de tres corrieron por el piano, David.",
+  "emocion": "orgulloso, tierno",
+  "voz": "bach"
+ },
+ {
+  "id": "bp3-028",
+  "texto": "Mañana tu brazo será fideo… y será fuerte.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp4-001",
+  "texto": "El elefante cae abajo, como un fideo. La hormiga corre arriba, chiquita.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp6-001",
+  "texto": "Suave, como una pluma. Fuerte, como un tambor. Sin golpear.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp6-002",
+  "texto": "El tambor se va despacito, despacito… hasta la pluma.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp6-003",
+  "texto": "Yo pregunto suave. Tú contestas fuerte.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp6-004",
+  "texto": "Ahora al revés: yo fuerte, tú suave.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp4-021",
+  "texto": "Sansón duerme. Toca suave, suavecito.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp4-022",
+  "texto": "¡Ahora despiértalo, fuerte!",
+  "emocion": "juguetón",
+  "voz": "bach"
+ },
+ {
+  "id": "bp4-023",
+  "texto": "Una música muy suave… y luego, ¡una sorpresa!",
+  "emocion": "juguetón",
+  "voz": "bach"
+ },
+ {
+  "id": "bp4-024",
+  "texto": "Hoy tu brazo tocó suave como una pluma y fuerte como un tambor, David.",
+  "emocion": "orgulloso, tierno",
+  "voz": "bach"
+ },
+ {
+  "id": "bp4-025",
+  "texto": "Mañana buscamos la casita de una tecla blanca.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp2-001",
+  "texto": "La araña camina por las negras: dos patitas, tres patitas.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp2-002",
+  "texto": "Ahora la blanca de antes, pegadita a las dos negras.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp2-003",
+  "texto": "¿Cuántos DO tiene el piano? Tócalos todos, de abajo arriba.",
+  "emocion": "curioso",
+  "voz": "bach"
+ },
+ {
+  "id": "bp2-004",
+  "texto": "Ahora de arriba abajo.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp2-005",
+  "texto": "Las negras guiñan. Toca su DO, rápido.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp3-003",
+  "texto": "Ahora tu tambor: DO abajo, DO en el medio, con Tic.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp4-009",
+  "texto": "Mañana, DO conoce a su vecina.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp5-021",
+  "texto": "Las dos negras son su techo. Ahí vive.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp5-022",
+  "texto": "¿Te acuerdas de mi trencito? Hoy contesta DO.",
+  "emocion": "curioso",
+  "voz": "bach"
+ },
+ {
+  "id": "bp5-023",
+  "texto": "Hoy encontraste la casita de DO en todo el piano, David.",
+  "emocion": "orgulloso, tierno",
+  "voz": "bach"
+ },
+ {
+  "id": "bp5-002",
+  "texto": "Mira: entre las dos negras hay una blanca escondida. Tócala.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp5-003",
+  "texto": "Pulgar en DO. Su vecino toca RE.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp6-021",
+  "texto": "Tu pulgar es el dedo uno. Va en DO.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp6-022",
+  "texto": "El dedo dos, su vecino, va en RE.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp6-023",
+  "texto": "Mi Invención empieza con DO, RE. Tú empiezas, yo sigo.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp6-024",
+  "texto": "Hoy tu dedo uno tocó DO y tu dedo dos tocó RE, David.",
+  "emocion": "orgulloso, tierno",
+  "voz": "bach"
+ },
+ {
+  "id": "bp6-025",
+  "texto": "Mañana jugamos al eco y a la estatua.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp7-021",
+  "texto": "Cuando el clave para, ¡estatua!",
+  "emocion": "juguetón",
+  "voz": "bach"
+ },
+ {
+  "id": "bp7-022",
+  "texto": "Sansón duerme. Si tocas en el silencio, ¡se despierta!",
+  "emocion": "juguetón",
+  "voz": "bach"
+ },
+ {
+  "id": "bp7-023",
+  "texto": "¿Te acuerdas de la sorpresa? Hoy, en el medio, estatua.",
+  "emocion": "curioso",
+  "voz": "bach"
+ },
+ {
+  "id": "bp7-024",
+  "texto": "Hoy tocaste ecos y tu mano fue estatua en el silencio, David.",
+  "emocion": "orgulloso, tierno",
+  "voz": "bach"
+ },
+ {
+  "id": "bp7-025",
+  "texto": "Mañana das un concierto para Sansón.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp6-005",
+  "texto": "Escucha lo que dice la Biblia.",
+  "emocion": "solemne, pausado",
+  "voz": "bach"
+ },
+ {
+  "id": "bp6-006",
+  "texto": "Hacedlo bien, tañendo con júbilo. Salmo treinta y tres.",
+  "emocion": "solemne, pausado",
+  "voz": "bach"
+ },
+ {
+  "id": "bp6-007",
+  "texto": "Tañer es tocar. Toquemos con alegría, para Dios.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp8-009",
+  "texto": "Mañana te enseño un libro muy especial.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp8-021",
+  "texto": "Hoy das un concierto. Sansón quiere oírte.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp8-022",
+  "texto": "Primero, una reverencia con la cabeza.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp8-023",
+  "texto": "Tú decides cuándo empezar: la tecla más aguda.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp8-024",
+  "texto": "Pase lo que pase, la música sigue hasta el final.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp8-025",
+  "texto": "Sansón, Tic y yo ya estamos sentados.",
+  "emocion": "cálido",
+  "voz": "bach"
+ },
+ {
+  "id": "bp8-026",
+  "texto": "Hoy diste tu primer concierto, y Sansón lo oyó todo, David.",
+  "emocion": "orgulloso, tierno",
+  "voz": "bach"
+ },
+ {
+  "id": "bp8-027",
+  "texto": "Este es tu cuaderno. Aquí viven tus ocho hojitas.",
+  "emocion": "cálido",
+  "voz": "bach"
+ }
+]

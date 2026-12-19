@@ -42,5 +42,8 @@ Una clase pasa a Daniel solo si TODOS los puntos dicen «sí». El revisor respo
 27. **Sección «Verificar»** con notas, compases, versículos y letras pendientes.
 28. **David**: sección «Cómo se ve David» con lo que hace ese día y dónde va (~8 clases detrás).
 
+## F2. Sketch del libro de Bach
+30. **Sketch ≤40 s con una idea que se usa antes de nombrar** (el niño la toca dentro del sketch; la palabra llega en «Lo nuevo»), sin lectura y sin restar piano (`sketch-libro.md`).
+
 ## G. Prueba
 29. **Pasada con el «niño realista»** (`pruebas/clase-nino.js`: 20 % errores, dudas de 5 s, hoja de 100 s): piano ≤15:00 y sin bloqueos. Se anota el resultado en el guion.

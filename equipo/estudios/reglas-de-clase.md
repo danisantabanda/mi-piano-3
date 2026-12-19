@@ -9,7 +9,7 @@ Guardián de la pedagogía. Salen de sus comentarios sobre la escaleta de las cl
 6. **Sin fechas:** usan la app 6 días a la semana; se avanza por dominio.
 7. **Silencio con el puño cerrado** (no manos abiertas).
 8. **Nada depende de papá;** su clase semanal es un extra.
-9. **David:** Preludio de ~8 clases (propuesta; falta que Daniel confirme el número) y luego las mismas lecciones, unas 8 clases detrás de Sarah.
+9. **David:** 8 Preludios de juego (Daniel, 15-dic: `preludio-v2.md`) y luego las mismas lecciones, unas 8 clases detrás de Sarah; su lección 1 abre con el libro de Friedemann.
 10. **Guías en código;** el PDF solo para imprimir.
 
 ## Reglas añadidas el 8-dic (comentarios de Daniel sobre las guías y las clases 31–60)
