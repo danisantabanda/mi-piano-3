@@ -96,7 +96,7 @@ window.__clase = {
   Entrada.alCambiar = () => {
     const hay = Entrada.dispositivos.length > 0; if (hay) C.arr.huboPiano = true;
     if (C.arr.huboPiano !== undefined && C.huboPiano2 && !hay && C.clase && C.clase.enMomento && !C.pausa) { Pausa.abrir('cable', { cable: true, tecla: false }); try { new Audio('voces/b-gen-011b.ogg').play().catch(() => { }); } catch (e) { } C.clase.cable = true; }
-    else if (hay && C.pausa && C.pausa.cable) { try { new Audio('voces/b-gen-012.ogg').play().catch(() => { }); } catch (e) { } Pausa.seguir(); }
+    else if (hay && C.pausa && C.pausa.cable) { try { new Audio('voces/b-gen-012.' + Voz.ext).play().catch(() => { }); } catch (e) { } Pausa.seguir(); }
     if (hay) C.huboPiano2 = true;
   };
   const alCamb = Entrada.alCambiar; Entrada.alCambiar = () => { alCamb && alCamb(); try { Salida.buscar(); } catch (e) { } };

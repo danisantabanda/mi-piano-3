@@ -3009,6 +3009,7 @@ const Sfx = {
 
 // ---------- voces: Bach (audio real), Mozart y Tic (texto en pantalla) ----------
 const Voz = {
+  ext: (() => { try { return new Audio().canPlayType('audio/ogg; codecs="opus"') ? 'ogg' : 'mp3'; } catch (e) { return 'ogg'; } })(), /* Safari de iPhone/iPad: mp3 */
   txt: {}, dur: {}, actual: null, audios: new Set(),
   parar() { for (const a of Voz.audios) { try { a.pause(); } catch (e) { } } Voz.audios.clear(); Voz.actual = null; V.habla(false); V.cartelaOculta(); },
   // devuelve una promesa que termina cuando acaba la frase (en tiempo virtual)
@@ -3022,7 +3023,7 @@ const Voz = {
     if (Q.get('subtitulos') === '1' && quien === 'bach') V.subtitulo(texto);
     let a = null;
     if (Voz.dur[id] && !(window.__sinVoz)) {
-      try { a = new Audio('voces/' + id + '.ogg'); a.volume = 1; if (rate !== 1) { a.preservesPitch = true; a.playbackRate = rate; } Voz.audios.add(a); Pers.voz(quien, a, texto, dur); const sinVoz = err => { if (err && err.name === 'AbortError') return; if (quien === 'bach' && !(op.sinSub)) V.subtitulo(texto); Voz.falla = (Voz.falla || 0) + 1; if (C.clase && C.clase.reg) C.clase.reg.vozFalla = (C.clase.reg.vozFalla || 0) + 1; lg('voz-falla', { id, err: (err && err.name) || 'error' }); if (err && err.name === 'NotAllowedError' && !C.gestoAudio) { try { V.toque.style.display = 'block'; } catch (e) { } } }; a.addEventListener('error', sinVoz); a.play().catch(sinVoz); if (T.vel > 1) T.en(.3 * T.vel, () => { try { a.pause(); } catch (e) { } }); } catch (e) { }
+      try { a = new Audio('voces/' + id + '.' + Voz.ext); a.volume = 1; if (rate !== 1) { a.preservesPitch = true; a.playbackRate = rate; } Voz.audios.add(a); Pers.voz(quien, a, texto, dur); const sinVoz = err => { if (err && err.name === 'AbortError') return; if (quien === 'bach' && !(op.sinSub)) V.subtitulo(texto); Voz.falla = (Voz.falla || 0) + 1; if (C.clase && C.clase.reg) C.clase.reg.vozFalla = (C.clase.reg.vozFalla || 0) + 1; lg('voz-falla', { id, err: (err && err.name) || 'error' }); if (err && err.name === 'NotAllowedError' && !C.gestoAudio) { try { V.toque.style.display = 'block'; } catch (e) { } } }; a.addEventListener('error', sinVoz); a.play().catch(sinVoz); if (T.vel > 1) T.en(.3 * T.vel, () => { try { a.pause(); } catch (e) { } }); } catch (e) { }
     }
     Voz.actual = { a, id };
     return M.espera((fin, p) => {
@@ -5240,7 +5241,7 @@ const Recorrido = {
   },
   activarVoces() {
     try { KitSonido.reanudar(); } catch (e) { }
-    try { const a = new Audio('voces/b-gen-001.ogg'); a.volume = 0; a.play().then(() => { a.pause(); }).catch(() => { }); } catch (e) { }
+    try { const a = new Audio('voces/b-gen-001.' + Voz.ext); a.volume = 0; a.play().then(() => { a.pause(); }).catch(() => { }); } catch (e) { }
     Voz.falla = 0; const bt = Recorrido.hud.querySelector('[data-a=voz]'); bt.style.display = 'none'; Recorrido.hud.classList.remove('abierta');
   },
   marcar() { const b = Recorrido.hud; b.querySelector('.info').innerHTML = 'Lección <b>' + (Recorrido.i + 1) + '</b> de ' + Recorrido.cola.length; b.querySelector('select').value = String(Recorrido.i); },
@@ -5373,7 +5374,7 @@ window.__clase = {
   Entrada.alCambiar = () => {
     const hay = Entrada.dispositivos.length > 0; if (hay) C.arr.huboPiano = true;
     if (C.arr.huboPiano !== undefined && C.huboPiano2 && !hay && C.clase && C.clase.enMomento && !C.pausa) { Pausa.abrir('cable', { cable: true, tecla: false }); try { new Audio('voces/b-gen-011b.ogg').play().catch(() => { }); } catch (e) { } C.clase.cable = true; }
-    else if (hay && C.pausa && C.pausa.cable) { try { new Audio('voces/b-gen-012.ogg').play().catch(() => { }); } catch (e) { } Pausa.seguir(); }
+    else if (hay && C.pausa && C.pausa.cable) { try { new Audio('voces/b-gen-012.' + Voz.ext).play().catch(() => { }); } catch (e) { } Pausa.seguir(); }
     if (hay) C.huboPiano2 = true;
   };
   const alCamb = Entrada.alCambiar; Entrada.alCambiar = () => { alCamb && alCamb(); try { Salida.buscar(); } catch (e) { } };
