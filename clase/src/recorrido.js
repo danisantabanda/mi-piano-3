@@ -37,14 +37,24 @@ const Recorrido = {
 #rec-inicio button{margin-top:16px;font:700 24px Andika,sans-serif;color:#fffdf3;background:#1d3a8a;border:0;border-radius:16px;padding:12px 30px;cursor:pointer}`;
     document.head.appendChild(st);
     const b = document.createElement('div'); b.id = 'rec-barra'; b.addEventListener('pointerdown', e => e.stopPropagation()); b.addEventListener('keydown', e => e.stopPropagation());
-    b.innerHTML = '<span class="tit">Modo recorrido</span><button data-a="ant" title="Lección anterior">⏮</button><span class="info"></span><button data-a="sig" title="Saltar a la lección siguiente">⏭</button><select title="Ir a una lección"></select><button data-a="vel" title="Velocidad"></button><button class="sal" data-a="salir">Salir</button>';
+    b.innerHTML = '<span class="tit">Modo recorrido</span><button data-a="ant" title="Lección anterior">⏮</button><span class="info"></span><button data-a="sig" title="Saltar a la lección siguiente">⏭</button><select title="Ir a una lección"></select><button data-a="vel" title="Velocidad"></button><button data-a="voz" style="display:none;background:#8a2b1d"></button><button class="sal" data-a="salir">Salir</button>';
     document.body.appendChild(b); Recorrido.hud = b; const sel = b.querySelector('select');
     sel.innerHTML = Recorrido.cola.map((it, j) => '<option value="' + j + '">' + (j + 1) + '. ' + Recorrido.nombre(it) + '</option>').join('');
     sel.addEventListener('change', () => Recorrido.ir(+sel.value));
-    b.addEventListener('click', e => { const a = e.target.dataset && e.target.dataset.a; if (!a) return; if (a === 'ant') Recorrido.ir(Recorrido.i - 1); else if (a === 'sig') Recorrido.ir(Recorrido.i + 1); else if (a === 'vel') Recorrido.cambiarVel(); else if (a === 'salir') { location.href = location.pathname; } });
+    b.addEventListener('click', e => { const a = e.target.dataset && e.target.dataset.a; if (!a) return; if (a === 'ant') Recorrido.ir(Recorrido.i - 1); else if (a === 'sig') Recorrido.ir(Recorrido.i + 1); else if (a === 'vel') Recorrido.cambiarVel(); else if (a === 'voz') Recorrido.activarVoces(); else if (a === 'salir') { location.href = location.pathname; } });
     Recorrido.cambiarVel(true);
   },
   cambiarVel(inicial) { const op = [1, 2, 4, 8], j = op.indexOf(Recorrido.vel); if (!inicial) Recorrido.vel = op[(j + 1) % op.length]; T.vel = Recorrido.vel; Recorrido.hud.querySelector('[data-a=vel]').textContent = '× ' + Recorrido.vel + ' ⏩'; },
+  // si el navegador bloquea las voces (iPad/Safari exigen un toque), se avisa en la barra y un toque las vuelve a activar
+  vigilarVoces() {
+    const bt = Recorrido.hud.querySelector('[data-a=voz]'); let ult = 0;
+    setInterval(() => { const n = Voz.falla || 0; if (n > ult) { const e = (C.log || []).filter(x => x.tipo === 'voz-falla').pop(); bt.style.display = ''; bt.textContent = '🔇 Voces sin sonido · toca aquí' + (e && e.err ? ' (' + e.err + ')' : ''); Recorrido.hud.classList.add('abierta'); } ult = n; }, 800);
+  },
+  activarVoces() {
+    try { KitSonido.reanudar(); } catch (e) { }
+    try { const a = new Audio('voces/b-gen-001.ogg'); a.volume = 0; a.play().then(() => { a.pause(); }).catch(() => { }); } catch (e) { }
+    Voz.falla = 0; const bt = Recorrido.hud.querySelector('[data-a=voz]'); bt.style.display = 'none'; Recorrido.hud.classList.remove('abierta');
+  },
   marcar() { const b = Recorrido.hud; b.querySelector('.info').innerHTML = 'Lección <b>' + (Recorrido.i + 1) + '</b> de ' + Recorrido.cola.length; b.querySelector('select').value = String(Recorrido.i); },
   // saltar a otra lección: corta la actual con «terminar» y el bucle sigue en la pedida
   ir(j) {
@@ -61,6 +71,7 @@ const Recorrido = {
     Recorrido.ui();
     await Recorrido.carta('<h1>Modo recorrido</h1>Verás todas las clases de ' + Recorrido.nombres() + ' una tras otra, con un niño que toca solo.<br><small>' + Recorrido.cola.length + ' lecciones · en la barra de abajo puedes saltar, volver, acelerar o salir.</small>', ['Empezar']);
     A.iniciar(); try { Salida.iniciar(); } catch (e) { }
+    Recorrido.activarVoces(); Recorrido.vigilarVoces();
     Recorrido.hud.classList.add('abierta'); setTimeout(() => Recorrido.hud.classList.remove('abierta'), 6000);
     while (Recorrido.i < Recorrido.cola.length) {
       const it = Recorrido.cola[Recorrido.i]; Recorrido.marcar(); Recorrido.dest = null; Recorrido.preparar(it); T.vel = Recorrido.vel;
