@@ -1,7 +1,7 @@
-# CANON de Mi Piano 3 · «El viaje de Bach»
+# CANON de Mi Piano · «El cuaderno de Bach» · v2.0 (19-dic-2026)
 
 Es la ley del equipo. Lo leen el Cerebro y los tres guardianes antes de pensar. Si algo de aquí cambia, lo cambia el Cerebro con el visto bueno de Daniel, y se reemplaza (no se apila).
-Detalle de cada decisión: `../PROYECTO.md`. Lo que se va decidiendo ahora: `DECISIONES.md`. Lo estudiado: `estudios/BIBLIOTECA.md`.
+Mapa del repo: `../MAPA.md`. Lo que se va decidiendo ahora: `DECISIONES.md`. Lo estudiado: `estudios/BIBLIOTECA.md`.
 
 ## 0. El norte (Daniel, 7-dic, «empecemos de cero»)
 **Músicos excelentes que aman la música y la disfrutan.** Toda idea pasa por tres preguntas: ¿aprenden más? ¿aman más la música? ¿los distrae del piano? Hermoso y divertido, pero al servicio de la música. Se usa **sentados al piano**, no para explorar: **cada jornada con la app es una clase** (repaso, enseñanza, guía para llenar, práctica dirigida). Propuesta desde cero: https://claude.ai/artifact/RvAQTZmfesb2RhitN8XrSh Daniel aceptó la propuesta (ver DECISIONES.md); lo que choque abajo con esto queda superado.
@@ -23,28 +23,36 @@ La app enseña y hace practicar de martes a jueves (15 min de piano puro para lo
 9. **Licencias limpias:** dominio público o propio. Nada de personajes con derechos de terceros.
 
 ## 3. Fechas y alcance
-- **Los niños empiezan a finales de enero de 2027.** No arranca con Navidad.
-- Belén se conserva (Daniel lo encuentra «muyyy lindo»): propuesta vigente = en enero es «la ciudad del pastor David» (1 Samuel 16); pesebre y villancicos vuelven en diciembre de 2027. Pendiente de confirmar (decisión 1 de la base pedagógica).
+- **Los niños empiezan el 26 de enero de 2027.** No arranca con Navidad.
+- La app es **la clase diaria** («Mi Piano · El cuaderno de Bach»). El juego de la ciudad (Belén, mapa, misiones) está archivado en la rama `archivo/ciudad-belen` y no se usa.
+- El Nivel de Daniel no es parte de la app de los niños: sale a un proyecto aparte (Daniel, 19-dic).
 - Orden de prueba: niño simulado → Daniel → los niños.
 
-## 4. Lo que ya está decidido (resumen; el detalle en PROYECTO.md)
-- Mundo: vista desde arriba tipo Pokémon clásico, cruz de 4 flechas + «¡Toca!», 12 ciudades sobre un mapa cuyo camino es un pentagrama. El piano nunca mueve al personaje.
-- Sesión: Patio (cuerpo) → Coro (oído y voz) → Salón de Bach (lo nuevo) → Teatro (la canción por pedazos) → Taller (inventar) → órgano del día. Cada edificio con su gracia.
-- Personajes: Sarah, David, Bach, Tic (robot-metrónomo), Sansón (golden), papá, mamá, rival trompetista.
-- Marca: manuscrito iluminado + neobrutalismo; arcoíris DO–SI solo para la música. Ver skill `marca-escuela-ninos` y `../marca/manual.html`.
-- Arte M7: ilustraciones con Gemini (MCP «Gemini Imágenes», modelo pro), aprobadas por Daniel el 23-nov. **El estilo final (pixel art o gráficos más espectaculares) está en revisión** en el hilo «Decidir el estilo gráfico».
-- **Voces: ElevenLabs** (cuenta de Daniel). **Nunca clonar ni imitar la voz de Daniel.** Las voces de Chatterbox quedan como respaldo hasta que se reemplacen.
-- Técnica: HTML/PWA sin internet, tablet apaisada, MIDI + teclado espejo + piano Salamander. Push a `main` → publica solo en app.ecofamiliar.org/pruebas/mi-piano-3/.
+## 4. Lo que ya está decidido (resumen; el detalle en DECISIONES.md)
+- **La clase:** 15 min de piano puro + la Hora del lápiz aparte; una lección nueva por día; avance por dominio; escaletas de a 30 aprobadas por Daniel. Reglas fijas en `estudios/reglas-de-clase.md` y `estudios/lista-de-calidad-de-clase.md`.
+- **El acompañamiento sigue al niño** (Daniel, 9-dic): úsese en todas las obras.
+- **Personajes:** Bach (maestro principal), Mozart niño, Beethoven, Tic (robot-metrónomo de cobre que flota), Sarah y David con su parecido real. Ojos grandes en todos.
+- **Estilo fijado:** manuscrito iluminado con fondos pintados y personajes una pizca hacia caricatura (7-dic). Manual de marca v2: https://claude.ai/artifact/CJtFRrGmeawhSHRSGCUfvB. Arcoíris DO–SI solo para las notas; bolitas de dedos en azul.
+- **Voces: ElevenLabs** (cuenta de Daniel): Bach «Oslo – Grandpa Storyteller», Mozart «Charlee», Tic «Winki», Beethoven «Beethoven · Mi Piano». **Nunca clonar ni imitar la voz de Daniel.**
+- **Técnica:** HTML/PWA sin internet, tablet apaisada o PC, MIDI + teclado en pantalla + piano Salamander. Push a `main` → publica solo en app.ecofamiliar.org/pruebas/mi-piano-3/.
 
-## 5. Glosario
-- **Misión:** un paso del currículo; avanza la historia. **Momento (M8, M9…):** una entrega de construcción.
-- **Dominada:** sale bien en 2 días distintos (propuesta: 80 % sin ayuda).
-- **Parada / lugar:** edificio del día. **Rincón:** juego corto en la calle.
-- **Niño simulado:** prueba automática que juega como niño (`pruebas/sesion.js`, `recorrido-nino.js`).
+## 5. Cómo se produce (regla de Daniel, 19-dic: reestructuración FORGE)
+- **Una clase se escribe una sola vez, como datos** (`clase/datos/<id>.json`). El guion legible, la guía y la lista de voces se generan de ahí. No se escribe guion en prosa aparte; los guiones 3–60 de `guion/` son solo fuente de consulta y se archivan al construirse.
+- Línea: escaleta aprobada → JSON (Pedagogía, Opus) → fábrica genera → batería automática → voces en lote → revisor distinto (Sonnet) → PR → pruebas. Daniel juega 1 de cada 10 y firma partituras en lote.
+- Lo que no entra en los tipos de momento se agrega como tipo nuevo en código, una vez, con su prueba.
+- Nada de builds en git; ramas `claude/<tema>` que se borran al unirse.
+
+## 5b. Glosario
+- **Clase / lección:** un día de la app; id estable `uNN-lNNN` (Preludios de David `u00-pNNN`).
+- **Momento:** un bloque de la clase (bienvenida, repaso, lo nuevo, guía, dúo, cierre…). **Tipo de momento:** el código reutilizable que lo dibuja.
+- **Fase:** una entrega de la reestructuración (0 a 3).
+- **Dominada:** sale bien en 2 días distintos (80 % sin ayuda); el «dominado» de Daniel vale un pase.
+- **Niño simulado:** prueba automática que juega como niño (`pruebas/clase-nino.js`).
+- **Batería:** las pruebas automáticas de una clase (`pruebas/clase-lote.js`).
 - **Charla:** cuestionario de opción múltiple para que Daniel decida (skill `charla-cuestionario`).
 
 ## 6. Cómo trabaja el equipo
-- El **Cerebro** decide lo que cambia el producto o cruza áreas, guarda lo estudiado y **crea y mantiene las skills y los .md del equipo** (regla de Daniel, 7-dic). Los guardianes deciden en su área y proponen.
+- El **Cerebro** decide lo que cambia el producto o cruza áreas, guarda lo estudiado y **crea y mantiene las skills del equipo** (regla de Daniel, 7-dic). **Canon** mantiene CANON, DECISIONES, ABIERTO y MAPA al día y avisa contradicciones. Los guardianes deciden en su área y proponen.
 - Toda propuesta trae 3–5 opciones, una recomendada y por qué en una frase. Lo que es juicio y no evidencia, se dice.
 - Decisiones grandes → charla con Daniel. Decisiones chicas dentro de un área → el guardián decide, lo anota y avisa.
 - Ayudantes con el modelo justo (regla de Daniel, 7-dic): ver `MODELOS.md`.

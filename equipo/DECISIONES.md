@@ -86,3 +86,10 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - Ningún plan de clase sale sin: ≤15:00 de piano, manos en teclas ≥60 %, primer sonido <20 s, ≤1 concepto nuevo, 8–12 voces nuevas (resto del banco b-gen), una línea «Sorpresa:».
 
 - 14-dic (aprobado por Daniel el 15-dic): Beethoven. Voz = candidata A «Beethoven · Mi Piano» (pr0RR4Cux4r2ZAYhcdT6). Entra en la clase 16 (visita), vuelve en la 18 (portazo, «fuerte con cariño»), maestro principal en 37–40. Sus 7 hojas (charlas/clase-1-diseno/hojas/beethoven/) aprobadas: «me gustó». Frases be-c16-001…006 y be-c18-001…004 en voces/beethoven/.
+
+## 19-dic-2026 · Reestructuración FORGE (Daniel: «Sí a todo»)
+- Se reestructura la forma de producir, no el motor de la clase. Diagnóstico: https://claude.ai/artifact/HHqJoCtDXJM3gmU2qgQRSd (68 guiones escritos frente a 3 clases construidas; cuello = doble escritura).
+- **Mismo repo** `mi-piano-3`, limpio: el juego de la ciudad se archiva en la rama `archivo/ciudad-belen`; `web/` deja de guardarse en git (lo arma `node build.js`).
+- **La clase se escribe solo como JSON**; el guion legible, la guía y las voces se generan de ahí. Los guiones en prosa 3–60 quedan como fuente de consulta.
+- **El Nivel de Daniel sale a un proyecto aparte.**
+- Equipo: se suman Canon, constructor de la fábrica, revisor de clase y script de voces (`EQUIPO.md`). Plan por fases 0–3 hasta el 26-ene (`PLAN.md`).

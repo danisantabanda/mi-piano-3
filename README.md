@@ -1,8 +1,9 @@
-# Mi Piano 3 · El viaje de Bach
+# Mi Piano · El cuaderno de Bach
 
-Juego de piano para Sarah y David. Empieza por `EMPEZAR-AQUI.md`, luego `PROYECTO.md` (decisiones) y `ESTADO.md` (dónde vamos).
+Cada día, una lección de 15 minutos al piano con Bach como maestro, para Sarah y David. Música real de los grandes; la IA nunca compone lo que tocan.
 
-- Código: `src/` · Armar: `node build.js` → `MI-PIANO-3-M3.html` y `web/` (PWA).
-- Pruebas (Playwright): `node pruebas/humo.js`, `node pruebas/sesion.js --minutos 15`.
-- Voces publicadas: `voces-publicadas/` (copia en `web/voces/`).
-- Página de pruebas: https://app.ecofamiliar.org/pruebas/mi-piano-3/
+- **Empieza por:** `MAPA.md` (dónde está cada cosa) y `equipo/CANON.md` (la ley).
+- **Armar:** `node build.js` → `web/` (no se guarda en git). La clase vive en `clase/`.
+- **Probar:** `node pruebas/validar-clase.js <id>` y `node pruebas/clase-nino.js a,b,l2` (Playwright).
+- **Publicar:** cada push a `main` se sube solo a https://app.ecofamiliar.org/pruebas/mi-piano-3/
+- **El juego de la ciudad (noviembre):** archivado en la rama `archivo/ciudad-belen`.
