@@ -52,11 +52,12 @@ function informe(tag, nombre, r, d, errs, extra) {
 (async () => {
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
   const fecha = '2027-01-26';
-  for (const tipoF of ESC.filter(x => /^[lp]\d+$/.test(x))) { // lecciones de la fábrica (clase/datos/*.json): el niño 'bueno' del primer niño al que va dirigida; uso: node pruebas/clase-nino.js l2
-    const { pg, errs } = await abrir(b); await listo(pg); const quien = await pg.evaluate(t => (Fabrica.DATOS[t] || { para: ['sarah'] }).para[0], tipoF);
+  for (const escF of ESC.filter(x => /^[lp]\d+(@[a-z]+)?$/.test(x))) { // lecciones de la fábrica (clase/datos/*.json): el niño 'bueno' del primer niño al que va dirigida, o el que se nombre; uso: node pruebas/clase-nino.js l2  ·  l2@david
+    const [tipoF, forzado] = escF.split('@');
+    const { pg, errs } = await abrir(b); await listo(pg); const quien = forzado || await pg.evaluate(t => (Fabrica.DATOS[t] || { para: ['sarah'] }).para[0], tipoF);
     const previas = await pg.evaluate(([t, q]) => secuenciaDe(q).filter(x => x !== t && secuenciaDe(q).indexOf(x) < secuenciaDe(q).indexOf(t)), [tipoF, quien]);
     await pg.evaluate(([f, v, q, pv, t]) => { __clase.fecha(f); __clase.vel(v); __clase.hechas(q, pv); __clase.nino('bueno', q); }, [fecha, VEL, quien, previas, tipoF]);
-    const r = await correr(pg, tipoF + '-' + quien, st => cerrada(st, tipoF), 1500); await espera(3500); const d = await datos(pg); informe(tipoF, quien + ' · ' + tipoF + ' (bueno, fábrica)', r, d, errs); await pg.screenshot({ path: OUT + '/' + tipoF + '-' + quien + '-zz-final.png' }); await pg.context().close();
+    const r = await correr(pg, tipoF + '-' + quien, st => cerrada(st, tipoF), 1500); await espera(3500); const d = await datos(pg); informe(escF, quien + ' · ' + tipoF + ' (bueno, fábrica)', r, d, errs); await pg.screenshot({ path: OUT + '/' + tipoF + '-' + quien + '-zz-final.png' }); await pg.context().close();
   }
   if (ESC.includes('a')) { // a) Sarah, lección 1
     const { pg, errs } = await abrir(b); await listo(pg); await pg.evaluate(([f, v]) => { __clase.fecha(f); __clase.vel(v); __clase.nino('bueno', 'sarah'); }, [fecha, VEL]);
