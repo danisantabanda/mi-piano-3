@@ -52,11 +52,7 @@ const Recorrido = {
   },
   activarVoces() {
     try { KitSonido.reanudar(); } catch (e) { }
-<<<<<<< HEAD
     try { const a = new Audio('voces/b-gen-001.' + Voz.ext); a.volume = 0; a.play().then(() => { a.pause(); }).catch(() => { }); } catch (e) { }
-=======
-    try { const a = new Audio('voces/b-gen-001.ogg'); a.volume = 0; a.play().then(() => { a.pause(); }).catch(() => { }); } catch (e) { }
->>>>>>> origin/main
     Voz.falla = 0; const bt = Recorrido.hud.querySelector('[data-a=voz]'); bt.style.display = 'none'; Recorrido.hud.classList.remove('abierta');
   },
   marcar() { const b = Recorrido.hud; b.querySelector('.info').innerHTML = 'Lección <b>' + (Recorrido.i + 1) + '</b> de ' + Recorrido.cola.length; b.querySelector('select').value = String(Recorrido.i); },
