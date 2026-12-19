@@ -20,7 +20,9 @@ const Portada = {
     Portada.tim = setInterval(() => { const d = Portada.obj - a.volume, k = 1 - Math.exp(-.04 / (Portada.tau || .15)); let nv = a.volume + d * k; if (Math.abs(d) < .004) { nv = Portada.obj; clearInterval(Portada.tim); Portada.tim = null; if (nv <= .004 && Portada.alFin) { const f = Portada.alFin; Portada.alFin = null; f(); } } try { a.volume = Math.max(0, Math.min(1, nv)); } catch (e) { } }, 40);
   },
   duck(si) { A772.duck = !!si; if (A772.vivo) Portada.vol(si ? .15 : Portada.base, si ? .1 : .35); },
-  parar() { A772.vivo = false; A772.x.forEach(T.cancelar); A772.x = []; const a = Portada.a; if (!a) return; Portada.vol(0, .15, () => { if (!A772.vivo) { try { a.pause(); } catch (e) { } } }); },
+  parar() { A772.vivo = false; A772.x.forEach(T.cancelar); A772.x = []; const a = Portada.a; if (!a) return; Portada.vol(0, .15, () => { if (!A772.vivo) { try { a.pause(); } catch (e) { } } });
+    // iPhone/iPad ignoran audio.volume (siempre 1): el fundido nunca llega a 0 y la música quedaba pegada → pausa segura aunque el fundido no avance
+    setTimeout(() => { if (!A772.vivo) { try { a.pause(); } catch (e) { } if (Portada.tim) { clearInterval(Portada.tim); Portada.tim = null; } } }, 700); },
   empieza() {
     const a = Portada.audio(); try { a.currentTime = 0; } catch (e) { } A772.ok = false; Portada.vol(A772.duck ? .15 : Portada.base, .3);
     const pr = a.play(); if (pr && pr.then) pr.then(() => { A772.ok = true; lg('portada-musica', { ok: true }); }, () => { A772.ok = false; });
