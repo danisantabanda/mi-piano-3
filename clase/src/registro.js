@@ -149,12 +149,12 @@ const Registro = (() => {
   }
 
   // «Para avanzar» (progresion-musical.md §2.5 y §3): el criterio va en los datos de la clase (para_avanzar);
-  // {ej:[…], tocadas:N} = una vuelta de esas con ≥N notas tocadas · {ejercicios:N} = tocó algo en ≥N ejercicios. Sin criterio, basta terminarla.
+  // {ej:[…], aciertos:N} = la mejor de esas vueltas tiene ≥N notas acertadas (res ok, con o sin luz; aporrear no basta) · {ejercicios:N} = tocó algo en ≥N ejercicios. Sin criterio, basta terminarla.
   function cumple(nino, clase, crit) {
     if (!crit) return true;
     const filas = leer().filas.filter(f => f.nino === nino && f.clase === clase && f.fin !== 'saltado');
     const tocadas = f => f.notas.filter(n => n[2] != null).length;
-    if (crit.tocadas) return filas.some(f => (!crit.ej || crit.ej.includes(f.ej)) && tocadas(f) >= crit.tocadas);
+    if (crit.aciertos) return filas.some(f => (!crit.ej || crit.ej.includes(f.ej)) && f.notas.filter(n => n[5] === 'ok').length >= crit.aciertos);
     if (crit.ejercicios) return new Set(filas.filter(tocadas).map(f => f.ej)).size >= crit.ejercicios;
     return true;
   }

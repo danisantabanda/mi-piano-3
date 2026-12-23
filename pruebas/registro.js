@@ -28,11 +28,13 @@ f = fila({ nino: 'sarah' }); f.nota(62, 60, { avanza: true }); f.nota(62, 62); f
 assert.deepStrictEqual(R.leer().filas.at(-1).notas.map(x => x[0]), [1, 2]);
 
 // para avanzar: una vuelta de Estrellita tocada, o tres días terminándola
-const crit = { ej: ['final-tres'], tocadas: 3 };
+const crit = { ej: ['final-tres'], aciertos: 3 };
 f = fila({ nino: 'sarah', clase: 'u01-l001', ej: 'final-tres' }); f.nota(60, 60); f.omitida(60); f.cerrar('completo');
 assert.strictEqual(R.puedeAvanzar('sarah', 'u01-l001', crit, [hoy, hoy, hoy]), false, 'el mismo día cuenta una vez');
 assert.strictEqual(R.puedeAvanzar('sarah', 'u01-l001', crit, ['2026-01-01', '2026-01-02', '2026-01-03']), true);
-f = fila({ nino: 'sarah', clase: 'u01-l001', ej: 'final-tres' }); [60, 62, 64].forEach(n => f.nota(60, n)); f.cerrar('completo');
+f = fila({ nino: 'sarah', clase: 'u01-l001', ej: 'final-tres' }); [61, 62, 64].forEach(n => f.nota(60, n)); f.cerrar('completo');
+assert.strictEqual(R.puedeAvanzar('sarah', 'u01-l001', crit, [hoy]), false, 'tocar sin acertar no basta');
+f = fila({ nino: 'sarah', clase: 'u01-l001', ej: 'final-tres' }); [60, 62, 64].forEach(n => f.nota(n, n)); f.cerrar('completo');
 assert.strictEqual(R.puedeAvanzar('sarah', 'u01-l001', crit, [hoy]), true);
 
 // unir una copia dos veces no duplica
