@@ -25,3 +25,7 @@ El editor (TALLER) sigue en paralelo y debe poder producir escenas así.
 - Bach canta siempre con un instrumento.
 - Teclas (Daniel, 22-dic): la que **hay que tocar** brilla en **azul** (#5b8cf5, borde #1d3a8a); la que **se está tocando** se pone **dorada** (#eda915). Nunca dos tonos parecidos. Vale para todas las clases.
 - Estado y nota van separados (Pedagogía y Diseño): el **estado** pinta la tecla entera (azul que pulsa = tócala; dorada, hundida y quieta = la estás tocando). El **color de la nota** va solo en una bolita en la base de la tecla, con borde blanco y filo oscuro. El dedo, número blanco en bolita azul oscura, aparte.
+- «Ahora tú» fuera de todas las clases (Daniel, 22-dic): alarga. Las instrucciones son de dos o tres palabras.
+- Aplauso y elogio solo cuando el niño tocó algo de verdad; en la postura no van.
+- La postura es un momento de calma (Daniel, 22-dic): Bach invita a relajarse, se respira y luego espalda, pies con banquito y mano.
+- Antes de que aparezca alguien importante cabe un poco de suspenso: pasos suaves, ambiente y silencio.
