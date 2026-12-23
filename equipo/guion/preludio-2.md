@@ -18,7 +18,7 @@ Guardián de la pedagogía, 15-dic-2026 (v3). Marco común: `../estudios/preludi
 **Manos en teclas:** 0:35 + 0:50 + 0:40 + 2:20 + 2:30 + 2:10 + 0:10 = 9:15 de 13:15 (**≈70 %**). **Primer sonido:** ≈0:04. **Pausa más larga:** ≈10 s. **Se recorta primero:** el juego 3 de P2.6.
 
 ## P2.1 Primer sonido, bienvenida y postura · 0:00–1:00
-0:00 b-gen-021 → **primer sonido ≈0:04**, b-gen-022. 0:08 plantilla: b-gen-b147 «¿Te acuerdas de lo que te prometí?» + bp1-028 (el gancho de ayer, mismo audio) + b-gen-b148 «¡Hoy es el día!»: **Sansón entra trotando** y se echa junto al piano (ladrido corto, foley real). 0:16 cuatro gestos tocados (b-gen-p01, p02b, p03, p04 + b-gen-039). 0:52 b-gen-p05.
+0:00 b-gen-021 → **primer sonido ≈0:04**, b-gen-022. 0:08 plantilla: b-gen-b147 «¿Te acuerdas de lo que te prometí?» + bp1-028 (el gancho de ayer, mismo audio) + b-gen-b148 «¡Hoy es el día!»: **Sansón entra trotando** y se echa junto al piano (ladrido corto, foley real). 0:16 cuatro gestos tocados (b-gen-p01, p02b, p03, p04). 0:52 b-gen-p05.
 
 ## P2.2 Calentamiento: cinco dedos · 1:00–2:00 (ejercicio, no repertorio)
 1:00 b-gen-b022 «Cierra el puño y ábrelo despacio.» (2 veces, no se mide) · 1:10 b-gen-b020 «Sube con los cinco dedos, baja despacito.» (cinco blancas seguidas desde cualquier tecla; **imitar**: 5 subiendo y 5 bajando) · 1:35 b-gen-b021 (izquierda) · 1:55 b-gen-b066.
@@ -38,7 +38,7 @@ Zonas: grave (Sansón) < MIDI 48 ≤ medio < 72 ≤ agudo (Tic). Tic vuela arrib
 | 3:14 | b-gen-b145 · b-gen-b146 (cambia: alternan cada 2 notas) | el personaje se anima con cada nota | 2 + 2 + 2 + 2 notas en su zona ≥6 de 8 |
 | 3:32 | bp2-021: «Arriba suena agudo, como Tic. Abajo, grave, como Sansón.» (nombre después del sonido) | Tic arriba, Sansón abajo | Nada (5 s) |
 | 3:38 | **¿Tic o Sansón?** b-gen-b031 «Escucha primero, y luego tocas.» Bach toca un sonido grave o agudo al clave; el personaje aparece **después** de la respuesta | — | 6 llamadas: S, T, T, S, T, S. Zona correcta ≥4 de 6. Error: suena; se anima el personaje correcto; sin frase |
-| 4:25 | b-gen-b098 «¿Lo oíste? Ahora tú.» (cambia: dos o tres sonidos) | — | Ecos: S-T · T-S · S-T-S. Orden de zonas ≥2 de 3 |
+| 4:25 | b-gen-b098 «¿Lo oíste?» (cambia: dos o tres sonidos) | — | Ecos: S-T · T-S · S-T-S. Orden de zonas ≥2 de 3 |
 | 5:05 | b-c1-118 (cambia: quién toca) | Bach escucha con la mano en la oreja | David toca 2–3 sonidos; Bach los imita en las mismas zonas. 2 veces |
 | 5:35 | bp2-022: «Con Tic: cuatro arriba, cuatro abajo.» (cambia: con pulso) | Tic a 60 | 8 tics, zona correcta ≥6 |
 | 5:55–6:00 | — | — | Margen |

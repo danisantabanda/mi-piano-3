@@ -21,7 +21,7 @@ Guardián de la pedagogía, 15-dic-2026 (v3, tras la revisión externa y Juego: 
 |---|---|---|
 | 0:00 | b-c1-050: «Hola, David. Soy Johann Sebastian Bach, y voy a ser tu maestro.» (se agacha a su altura) | Nada (5 s) |
 | 0:05 | b-gen-021 (dibujo del piano con la estrellita en la tecla aguda) | **Pausa de control. PRIMER SONIDO ≈0:09.** b-gen-022 |
-| 0:14 | Cuatro gestos tocados: b-gen-p01 · p02b · p03 · p04, cada uno con b-gen-039 (dibujo de David haciendo lo mismo) | Una tecla por gesto; 6 s sin tecla: sigue. No se mide |
+| 0:14 | Cuatro gestos tocados: b-gen-p01 · p02b · p03 · p04, cada uno con el dibujo de David haciendo lo mismo | Una tecla por gesto; 6 s sin tecla: sigue. No se mide |
 | 0:52 | b-gen-p05 | Nada (5 s) |
 | 0:57–1:15 | — | Margen |
 

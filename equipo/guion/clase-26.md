@@ -47,7 +47,7 @@ Posiciones de los acordes: las que Daniel confirme (**Verificar**; en este guion
 |---|---|---|---|
 | 4:15 | Bach b-c26-007: «Escucha dos acordes, uno después del otro.» | Suenan DO y luego SOL | Nada |
 | 4:35 | Bach b-c26-008: «El primero descansa, como llegar a casa. El segundo pregunta, como una pregunta sin respuesta.» | Bach pone la mano en el pecho y luego la abre | Cuerpo: repetir los dos gestos |
-| 5:00 | Bach b-c26-009: «Ahora tú. Toca el acorde de DO y escucha cómo descansa.» | Brillan DO MI SOL | **Espera. DO** (tres notas juntas) |
+| 5:00 | Bach b-c26-009: «Toca el acorde de DO y escucha cómo descansa.» | Brillan DO MI SOL | **Espera. DO** (tres notas juntas) |
 | 5:25 | Bach b-c26-010: «Ahora, tres dedos aquí.» | Mano de Bach sobre SOL SI RE; brillan | **Espera. SOL SI RE** juntas |
 | 5:55 | Bach b-c26-011: «Este es el acorde de SOL. Suena a pregunta. Se escribe así: SOL.» | Aparece el cifrado «SOL» | Nada |
 | 6:15 | Bach b-c26-012: «DO, SOL, DO: casa, pregunta, casa.» | Brillan los acordes en orden | **Espera → a tu ritmo → a tempo**: DO — SOL — DO, un acorde en cada dos tics |

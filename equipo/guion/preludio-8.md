@@ -18,7 +18,7 @@ Guardián de la pedagogía, 15-dic-2026 (v3). Marco común: `../estudios/preludi
 **Manos en teclas:** 0:30 + 0:50 + 0:50 + 0:50 + 2:40 + 2:40 + 0:10 = 8:30 de 13:30 (**≈63 %**; el concierto lleva aplauso y la entrega del cuaderno, por eso es el más bajo; sigue ≥60 %). **Primer sonido:** ≈0:04. **Pausa más larga:** ≈14 s (el puño de la sorpresa). **Se recorta primero:** la 2.ª vuelta de cada obra en el ensayo (P8.6). **No se corta:** el concierto ni la entrega.
 
 ## P8.1 Primer sonido, bienvenida y postura corta · 0:00–0:45
-0:00 b-gen-021 → **primer sonido ≈0:04**, b-gen-022. 0:08 b-gen-b147 + bp7-025 (gancho de ayer) + b-gen-b148: Sansón entra con un lazo rojo al cuello. 0:16 b-gen-011 + b-gen-039. 0:28 b-gen-p05.
+0:00 b-gen-021 → **primer sonido ≈0:04**, b-gen-022. 0:08 b-gen-b147 + bp7-025 (gancho de ayer) + b-gen-b148: Sansón entra con un lazo rojo al cuello. 0:16 b-gen-011. 0:28 b-gen-p05.
 
 ## P8.2 Calentamiento: el gusanito · 0:45–1:45 (ejercicio, no repertorio)
 0:45 b-gen-b018 · 0:49 bp5-001 (tres blancas y de vuelta; **imitar**) · 1:10 b-gen-b053 «Ahora más suave.» · 1:25 b-gen-b047 · 1:42 b-gen-b066.

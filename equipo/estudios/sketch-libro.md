@@ -16,10 +16,10 @@ Idea única: **un sonido que dura dos pulsos** (la blanca de 2 pulsos que enseñ
 |---|---|---|---|---|
 | 0:00 | Bach sk-l2-001 «Un día, Friedemann subió conmigo al órgano.» (6 palabras) | una iglesia en penumbra, el órgano, Friedemann en el banco; una vela quieta | voz | Nada (4 s) |
 | 0:05 | Bach sk-l2-002 «Tocó una sola nota, y no la soltó.» (8) | la mano de Friedemann sobre una tecla | **órgano: un DO de 2 pulsos a 60**; Tic marca 2 tics | Nada (5 s) |
-| 0:11 | Bach b-gen-039 «Ahora tú.» (banco) | brilla el DO del medio; una barra se llena en 2 tics | órgano y piano juntos | **DO mantenido ≥1,4 s (primer toque ≈0:13).** Si suelta antes: b-gen-b149 «Sostén, que ese dura dos tics.» (banco) y otro intento |
+| 0:11 | — (sin frase) | brilla el DO del medio; una barra se llena en 2 tics | órgano y piano juntos | **DO mantenido ≥1,4 s (primer toque ≈0:13).** Si suelta antes: b-gen-b149 «Sostén, que ese dura dos tics.» (banco) y otro intento |
 | 0:20 | Bach sk-l2-003 «Esta nota tiene la cabeza vacía, para que el sonido quepa adentro.» (frase de Diseño, **confirmada**; 12 palabras, única excepción al tope de 9) | **después de oír y tocar la nota**: una blanca grande dibujada, sin nombre; el hueco de su cabeza se llena de luz mientras suena | voz | Nada (5 s) |
 | 0:26 | — (cambia: ahora con Tic y sin órgano) | brilla el DO | Tic a 60 | **DO ≥1,4 s**, otra vez |
 | 0:31 | Bach sk-l2-004 «Friedemann sonrió. Su nota llenó la iglesia.» (7) | Friedemann sonríe; la vela, quieta | voz | Nada (4 s) |
 | 0:36–0:40 | — | vuelve la sala con el clave | — | Margen; sigue «Lo nuevo» (b-c2-009) |
 
-**Voces nuevas (4):** sk-l2-001, sk-l2-002, sk-l2-003, sk-l2-004. **Banco:** b-gen-039, b-gen-b149. **Pausa más larga sin tocar:** ≈13 s (0:00–0:13). **Verificar:** que Friedemann (n. 1710, 10 años en 1720) tocara el órgano con su padre es un **recuerdo novelado** (J), no un dato: no se presenta con fecha ni lugar; muestra de órgano real y libre (Diseño).
+**Voces nuevas (4):** sk-l2-001, sk-l2-002, sk-l2-003, sk-l2-004. **Banco:** b-gen-b149. **Pausa más larga sin tocar:** ≈13 s (0:00–0:13). **Verificar:** que Friedemann (n. 1710, 10 años en 1720) tocara el órgano con su padre es un **recuerdo novelado** (J), no un dato: no se presenta con fecha ni lugar; muestra de órgano real y libre (Diseño).

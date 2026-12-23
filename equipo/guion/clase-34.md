@@ -42,7 +42,7 @@ Escucha guiada: el video dura 1–2 min en total y Bach no habla encima de la m�
 | 4:40 | Bach b-c34-008 «Mira el video y sigue con el dedo, en el aire, la voz de más arriba: la que se canta. Yo te aviso.» | Video incrustado de YouTube, «O Haupt voll Blut und Wunden» (BWV 244); la app lo pausa sola a los 0:30 y a los 1:00 | Nada: **mirar y escuchar** (no se mide; si hay teclas, no cuentan) |
 | 5:15 | Bach b-c34-009 «Vuelve a escuchar. La voz de arriba lleva la melodía; la de abajo, el bajo, sostiene.» | Se reanuda el video; se ilumina la línea de arriba y luego la de abajo (si la transcripción existe) | Nada |
 | 5:45 | Bach b-c34-010 «¿Cuántas voces cantan? Cuatro. La de arriba es la que se canta.» | El video termina y se cierra a negro (1–2 min en total) | Nada |
-| 6:00 | Bach b-c34-011 «Ahora tú. Primero la puerta con las dos manos, una detrás de otra: DO, FA, SOL, DO.» | Tic cuenta; el acorde lo baja primero la izquierda y la derecha repite el mismo acorde | **Cadencia por turnos** (izquierda, derecha), a tempo Tic 60; el acorde de bloque no es aporreo |
+| 6:00 | Bach b-c34-011 «Primero la puerta, una mano tras otra: DO, FA, SOL, DO.» | Tic cuenta; el acorde lo baja primero la izquierda y la derecha repite el mismo acorde | **Cadencia por turnos** (izquierda, derecha), a tempo Tic 60; el acorde de bloque no es aporreo |
 | 6:35 | Bach b-c34-012 «Y el comienzo de la melodía de arriba, con la derecha.» | Las primeras notas del coral brillan una a una (cuántas: **Verificar**) | **Arranque de la melodía**, derecha, a tu ritmo, brillo guía |
 | 7:10 | Bach b-c34-013 «Arriba la melodía, abajo el bajo. Así suena un coral.» | — | Nada (+0:20 margen) |
 

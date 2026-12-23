@@ -23,7 +23,7 @@ Guardián de la pedagogía, 8-dic-2026; **revisado el 15-dic** (revisión extern
 |---|---|---|---|
 | 0:00 | b-gen-021: «Si me oyes, toca la tecla más aguda del piano.» | piano con la estrellita | **PRIMER SONIDO ≈0:04.** b-gen-022 |
 | 0:08 | **Plantilla b-gen:** b-gen-b147 «¿Te acuerdas de lo que te prometí?» + **el gancho que sonó en el cierre de la L1** (mismo audio: b-c1-087 «En la próxima lección: la nota larga.»; o b-c1-131 «Mañana seguimos con el libro de Bach.» si fue ese) + b-gen-b148 «¡Hoy es el día!» | la página de la L1 en el cuaderno, con la línea «Próxima lección…» | Nada (≈7 s) |
-| 0:15 | Postura: **Sarah** (2.ª de sus 3 primeras lecciones) los 4 gestos tocados (b-gen-p01 · p02 · p03 · p04 + b-gen-039); **David**, corta (b-gen-011 + b-gen-039) | — | Una tecla por gesto |
+| 0:15 | Postura: **Sarah** (2.ª de sus 3 primeras lecciones) los 4 gestos tocados (b-gen-p01 · p02 · p03 · p04); **David**, corta (b-gen-011) | — | Una tecla por gesto |
 | 0:50 | b-gen-p05 | — | Nada (+0:05) |
 
 ## 2.2 Calentamiento: DO RE MI en tres alturas · 1:00–2:00 (ejercicio, no repertorio)

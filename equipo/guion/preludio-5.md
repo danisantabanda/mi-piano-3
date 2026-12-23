@@ -18,7 +18,7 @@ Guardián de la pedagogía, 15-dic-2026 (v3). Marco común: `../estudios/preludi
 **Manos en teclas:** 0:30 + 0:50 + 0:50 + 2:20 + 2:40 + 2:00 + 0:10 = 9:20 de 13:15 (**≈70 %**). **Primer sonido:** ≈0:04. **Pausa más larga:** ≈10 s. **Se recorta primero:** el juego 3 de P5.6, luego la pasada 3 de P5.7.
 
 ## P5.1 Primer sonido, bienvenida y postura corta · 0:00–0:45
-0:00 b-gen-021 → **primer sonido ≈0:04**, b-gen-022. 0:08 b-gen-b147 + bp4-025 (gancho de ayer) + b-gen-b148: Bach pone sobre el teclado dibujado una casita de papel con techo negro. 0:16 b-gen-011 + b-gen-039. 0:28 b-gen-p05.
+0:00 b-gen-021 → **primer sonido ≈0:04**, b-gen-022. 0:08 b-gen-b147 + bp4-025 (gancho de ayer) + b-gen-b148: Bach pone sobre el teclado dibujado una casita de papel con techo negro. 0:16 b-gen-011. 0:28 b-gen-p05.
 
 ## P5.2 Calentamiento: la araña en las negras · 0:45–1:45 (ejercicio, no repertorio)
 0:45 b-gen-b018 · 0:49 bp2-001 «La araña camina por las negras: dos patitas, tres patitas.» (dedos 2-3 en un grupo de 2, 2-3-4 en el de 3, subiendo; **imitar**: ≥8 negras en 15 s) · 1:10 b-gen-b021 (izquierda, bajando) · 1:27 b-gen-b053 «Ahora más suave.» · 1:42 b-gen-b066.

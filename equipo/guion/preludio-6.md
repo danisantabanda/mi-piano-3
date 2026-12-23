@@ -18,7 +18,7 @@ Guardián de la pedagogía, 15-dic-2026 (v3). Marco común: `../estudios/preludi
 **Manos en teclas:** 0:30 + 0:50 + 0:50 + 2:25 + 2:40 + 2:05 + 0:10 = 9:30 de 13:15 (**≈72 %**). **Primer sonido:** ≈0:04. **Pausa más larga:** ≈9 s. **Se recorta primero:** el juego 3 de P6.6.
 
 ## P6.1 Primer sonido, bienvenida y postura corta · 0:00–0:45
-0:00 b-gen-021 → **primer sonido ≈0:04**, b-gen-022. 0:08 b-gen-b147 + bp4-009 (gancho de ayer) + b-gen-b148: en la casita de DO se enciende la ventana de la vecina. 0:16 b-gen-011 + b-gen-039. 0:28 b-gen-p05.
+0:00 b-gen-021 → **primer sonido ≈0:04**, b-gen-022. 0:08 b-gen-b147 + bp4-009 (gancho de ayer) + b-gen-b148: en la casita de DO se enciende la ventana de la vecina. 0:16 b-gen-011. 0:28 b-gen-p05.
 
 ## P6.2 Calentamiento: lluvia suave · 0:45–1:45 (ejercicio, no repertorio)
 0:45 b-gen-b018 · 0:49 b-c1-125 (brazo de fideo, derecha y luego izquierda con b-gen-b021; **imitar**: una nota por caída, fuerza < 100) · 1:15 b-gen-b019 (≥6 notas en 10 s) · 1:28 b-gen-b063 «Otra vez, despacito.» · 1:42 b-gen-b066.

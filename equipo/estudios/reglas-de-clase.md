@@ -21,3 +21,5 @@ Guardián de la pedagogía. Salen de sus comentarios sobre la escaleta de las cl
 16. **Acompañamientos de piezas con banda** (p. ej. Cristo me ama acompañada, clase 36) se producen con el MCP de ECOSET y sincronizados con las notas de la app (intérprete). Un video incrustado de YouTube vale cuando haga falta (Kyrie, coral).
 
 17. **Fundamentos técnicos:** ver `fundamentos-tecnicos.md`; ninguna clase nueva los saca de lo sembrado.
+
+**Instrucciones cortas (Daniel, 22-dic).** No se dice «Ahora tú» en ninguna parte: la tecla brilla y Bach calla. Frases lo más cortas posible. No se celebra ni se dice «así suena un músico» si el niño todavía no ha tocado.

@@ -20,7 +20,7 @@ Guardián de la pedagogía, 15-dic-2026 (v3). Marco común: `../estudios/preludi
 Suave = fuerza < 55; fuerte = 80–115; > 115 = aporreo amable (b-gen-b070 «Tu mano ya sabe. Despacito.» y se repite una vez). Calibrable por piano.
 
 ## P4.1 Primer sonido, bienvenida y postura corta · 0:00–0:45
-0:00 b-gen-021 → **primer sonido ≈0:04**, b-gen-022. 0:08 b-gen-b147 + bp3-028 (gancho de ayer) + b-gen-b148. 0:16 b-gen-011 + b-gen-039 (una tecla con la mano redonda). 0:28 b-gen-p05. Margen.
+0:00 b-gen-021 → **primer sonido ≈0:04**, b-gen-022. 0:08 b-gen-b147 + bp3-028 (gancho de ayer) + b-gen-b148. 0:16 b-gen-011 (una tecla con la mano redonda). 0:28 b-gen-p05. Margen.
 
 ## P4.2 Calentamiento: el elefante y la hormiga · 0:45–1:45 (ejercicio, no repertorio)
 0:45 b-gen-b018 · 0:49 bp4-001 «El elefante cae abajo, como un fideo. La hormiga corre arriba, chiquita.» (**imitar**: 1 nota grave, fuerza < 100, y ≥5 agudas suaves en 6 s) · 1:10 b-gen-b021 · 1:27 b-gen-b064 · 1:42 b-gen-b066.

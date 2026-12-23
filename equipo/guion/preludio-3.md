@@ -18,7 +18,7 @@ Guardián de la pedagogía, 15-dic-2026 (v3). Marco común: `../estudios/preludi
 **Manos en teclas:** 0:35 + 0:50 + 0:50 + 2:25 + 2:40 + 2:00 + 0:10 = 9:30 de 13:15 (**≈72 %**). **Primer sonido:** ≈0:04. **Pausa más larga:** ≈9 s. **Se recorta primero:** el juego 3 de P3.6.
 
 ## P3.1 Primer sonido, bienvenida y postura · 0:00–1:00
-0:00 b-gen-021 → **primer sonido ≈0:04**, b-gen-022. 0:08 b-gen-b147 + bp2-029 (gancho de ayer) + b-gen-b148: un trencito de madera entra por el borde del teclado (pitido de tren, foley). 0:16 cuatro gestos tocados (b-gen-p01, p02b, p03, p04 + b-gen-039). 0:52 b-gen-p05. Desde P4: postura corta.
+0:00 b-gen-021 → **primer sonido ≈0:04**, b-gen-022. 0:08 b-gen-b147 + bp2-029 (gancho de ayer) + b-gen-b148: un trencito de madera entra por el borde del teclado (pitido de tren, foley). 0:16 cuatro gestos tocados (b-gen-p01, p02b, p03, p04). 0:52 b-gen-p05. Desde P4: postura corta.
 
 ## P3.2 Calentamiento: el gusanito · 1:00–2:00 (ejercicio, no repertorio)
 1:00 b-gen-b018 · 1:04 bp5-001 «El gusanito sube tres teclas y vuelve.» (tres blancas seguidas y de vuelta, dedos 1-2-3 sin nombrar; **imitar**: 3 + 3, de a una tecla) · 1:25 b-gen-b052 «Ahora un poquito más rápido.» · 1:40 b-gen-b047 «Tócalo con la mano izquierda.» · 1:55 b-gen-b066.

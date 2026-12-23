@@ -18,7 +18,7 @@ Guardián de la pedagogía, 15-dic-2026 (v3). Marco común: `../estudios/preludi
 **Manos en teclas:** 0:30 + 0:50 + 0:50 + 2:25 + 2:35 + 2:00 + 0:10 = 9:20 de 13:15 (**≈70 %**; los silencios de puño pedidos cuentan: son parte del juego y duran ≤14 s). **Primer sonido:** ≈0:04. **Pausa más larga:** ≈14 s (el puño de c. 9–15 en P7.7). **Se recorta primero:** el juego 3 de P7.6.
 
 ## P7.1 Primer sonido, bienvenida y postura corta · 0:00–0:45
-0:00 b-gen-021 → **primer sonido ≈0:04**, b-gen-022. 0:08 b-gen-b147 + bp6-025 (gancho de ayer) + b-gen-b148: Bach se pone la mano en la oreja. 0:16 b-gen-011 + b-gen-039. 0:28 b-gen-p05.
+0:00 b-gen-021 → **primer sonido ≈0:04**, b-gen-022. 0:08 b-gen-b147 + bp6-025 (gancho de ayer) + b-gen-b148: Bach se pone la mano en la oreja. 0:16 b-gen-011. 0:28 b-gen-p05.
 
 ## P7.2 Calentamiento: tambor y pluma · 0:45–1:45 (ejercicio, no repertorio)
 0:45 b-gen-b018 · 0:49 b-gen-b024 «Toca fuerte, como un tambor. Luego suave.» (Bach: cinco blancas subiendo fuerte, bajando suave; **imitar**: 5 a 80–115 y 5 < 60) · 1:15 b-gen-b021 · 1:35 b-gen-b066.

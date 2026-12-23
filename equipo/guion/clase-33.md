@@ -40,7 +40,7 @@ Postura corta (`clase-1.md` §2.1): Bach saluda (b-gen-035, con el nombre), b-ge
 | 4:15 | Bach b-c33-007 «Bach escribió cuadernos de música para su hijo y para su esposa Anna Magdalena. Su música servía a Dios y a su familia.» | Aparece el cuaderno de Bach con dos páginas que se pasan; la pluma firma «S.D.G.» | Nada |
 | 4:45 | Bach b-c33-008 «Servir es ayudar a otro. Hoy tú sirves a quien canta: él canta y tú sostienes.» | Bach canta con «la» la primera frase de la canción | Nada |
 | 5:15 | Bach b-c33-009 «Mírame cantar y pon el acorde al empezar cada frase. Tú me sirves a mí.» | Bach canta; los cifrados DO, FA y SOL aparecen bajo cada frase, uno a la vez | **Acorde de cada frase** de la canción, frases 1 a 4, a tempo (Tic 60); sin brillo en las teclas |
-| 5:55 | Bach b-c33-010 «Ahora tú cantas la melodía con la derecha y yo sostengo contigo.» | El niño toca la melodía con la derecha, por frases; la app baja el acorde de la partitura al empezar cada frase | **Melodía de cada frase**, derecha, a tu ritmo (de oído, brillo guía) |
+| 5:55 | Bach b-c33-010 «Canta la melodía con la derecha. Yo sostengo contigo.» | El niño toca la melodía con la derecha, por frases; la app baja el acorde de la partitura al empezar cada frase | **Melodía de cada frase**, derecha, a tu ritmo (de oído, brillo guía) |
 | 6:30 | Bach b-c33-011 «La canción entera: derecha y, al terminar cada frase, izquierda.» | Tic marca; las manos van por turnos | **Canción completa** por turnos, a tempo (Tic 72), sin ayuda |
 | 7:05 | Bach b-c33-012 «Cuando acompañas, la música de otro suena mejor. Eso es servir con música.» | — | Nada (+0:20 margen) |
 
