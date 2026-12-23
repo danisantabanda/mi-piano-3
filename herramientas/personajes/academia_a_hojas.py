@@ -62,11 +62,11 @@ def construir(ficha, raiz):
                 r = f.stem[len(po['pose']) + 1:]; ojos = 'cerrados' if r.endswith('-ojos-cerrados') else 'abiertos'; boca = r.replace('-ojos-cerrados', '')
                 vista = 'frente' if po['pose'] in ('frente', 'libro', 'escribe', 'rodillas') else po['pose'] if po['pose'] == 'tres-cuartos' else 'frente'
                 shutil.copy(f, sal / f.name); cuadros.append({'archivo': f.name, 'pose': 'de-pie' if po['pose'] == 'frente' else po['pose'], 'vista': vista, 'boca': boca if boca in ('cerrada', 'media', 'abierta') else 'cerrada', 'ojos': ojos, **({'variante': boca} if boca == 'sonrie' else {})})
-                if not alto: im0 = Image.open(f); ancho, alto = im0.size; ficha['_vis'] = max(ficha.get('_vis', 0), im0.getchannel('A').getbbox()[3] - im0.getchannel('A').getbbox()[1])
+                if not alto: im0 = Image.open(f); ancho, alto = im0.size; bb0 = im0.getchannel('A').getbbox(); ficha['_vis'] = max(ficha.get('_vis', 0), bb0[3] - bb0[1]); ficha['_anc'] = max(ficha.get('_anc', 0), bb0[2] - bb0[0])
             continue
         if po['fuente'] == 'piezas': raise SystemExit('fuente «piezas» pendiente (títere por capas, ver academia/personaje@1)')
         base = Image.open(raiz / po['archivo']).convert('RGBA') if po['fuente'] == 'cuadro' else croma(Image.open(raiz / po['archivo']))
-        ancho, alto = base.size; bb = base.getchannel('A').getbbox(); ficha['_vis'] = max(ficha.get('_vis', 0), bb[3] - bb[1])
+        ancho, alto = base.size; bb = base.getchannel('A').getbbox(); ficha['_vis'] = max(ficha.get('_vis', 0), bb[3] - bb[1]); ficha['_anc'] = max(ficha.get('_anc', 0), bb[2] - bb[0])
         variantes = []
         if po.get('frente') and po.get('boca'):
             bx, by, esc = po['boca']
@@ -80,7 +80,7 @@ def construir(ficha, raiz):
         for boca, ojos, im in variantes:
             nom = f"{po['pose']}-{boca}" + ('-ojoscerrados' if ojos == 'cerrados' else '') + '.webp'; im.save(sal / nom, quality=92)
             cuadros.append({'archivo': nom, 'pose': po['pose'], 'boca': boca.split('-')[0], 'ojos': ojos})
-    hj = {'id': ficha['id'], 'ancho': ancho, 'alto': alto, 'altoVisible': ficha['_vis'], 'anchoVisible': ancho, 'pie': ficha['pie'], 'base': {'vista': 'frente', 'pose': 'de-pie'}, 'cuadros': cuadros}
+    hj = {'id': ficha['id'], 'ancho': ancho, 'alto': alto, 'altoVisible': ficha['_vis'], 'anchoVisible': ficha.get('_anc', ancho), 'pie': ficha['pie'], 'base': {'vista': 'frente', 'pose': 'de-pie'}, 'cuadros': cuadros}
     (sal / 'hojas.json').write_text(json.dumps(hj, indent=1, ensure_ascii=False)); return hj
 
 if __name__ == '__main__':
