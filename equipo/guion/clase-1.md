@@ -694,6 +694,14 @@ Para: **S** = solo Sarah (ecos de entrada o primer día) · **D·L1** = solo Dav
 | b-c1-163 | los dos, 1.1.6 (`canta`) | Canta y toca, igual que yo. | [warm] [inviting] |
 | b-c1-164 | los dos, 2.5/1.1.8 (propuesta; antes de la música) | Toca con Mozart al final de cada frase. | [warm] |
 | b-c1-165 | los dos, 2.6/1.1.9 (propuesta; después de b-c1-126) | Toca tú la melodía. | [warm] [inviting] |
+| b-c1-166 | los dos, 1.1.7 (`lapiz`) | Hora del lápiz. Toma tu hoja y tus colores. | [warm] |
+| b-c1-167 | los dos, 1.1.7 (`dedos`) | Repasa los números de tus dedos. | [warm] |
+| b-c1-168 | los dos, 1.1.7 (`termina`) | Cuando termines, toca una tecla. | [warm] |
+| b-c1-169 | los dos, 1.1.7 (`colorea`) | Colorea DO de rojo… RE de naranja… y MI de amarillo. | [warm] |
+| b-c1-170 | los dos, 1.1.7 (`rellena`) | Rellena las cuatro negras. | [warm] |
+| b-c1-171 | los dos, 1.1.7 (`fin`) | ¿Terminaste? Toca cualquier tecla. | [warm] |
+| m-c1-005 | los dos, 1.1.7 (`yo`) | Yo también terminé. | [playful] |
+| m-c1-006 | los dos, 1.1.7 (`risa de Mozart`) | (risa) | [laughs] |
 | c-20 | los dos, 1.1.6 (`canta-c1`), canto con piano | DO RE MI | [sung] |
 | c-21 | los dos, 1.1.6 (`canta-c2`), canto con piano | MI RE DO | [sung] |
 | c-22 | los dos, 1.1.6 (`canta-c3`), canto con piano | DO RE MI RE DO | [sung] |
