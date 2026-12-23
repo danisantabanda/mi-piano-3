@@ -2,10 +2,10 @@
 """Une las diez escenas de la clase 1.1 en una sola clase de prueba, sin tocarlas.
 Cada escena queda tal cual, dentro de su propio espacio (Shadow DOM); la cáscara (cascara.html) las encadena,
 comparte un solo reloj de audio y mide cuánto dura cada momento.
-Uso: python3 armar.py [carpeta de salida]   (por defecto /tmp/clase-1-1)"""
+Uso: python3 armar.py [carpeta de salida]   (por defecto ~/c)"""
 import filecmp,re,json,os,shutil,sys
 C=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'
-O=(sys.argv[1] if len(sys.argv)>1 else '/tmp/clase-1-1')+'/'
+O=(sys.argv[1] if len(sys.argv)>1 else os.path.expanduser('~/c'))+'/'
 shutil.rmtree(O,ignore_errors=True);os.makedirs(O+'a')
 TIT=['Bienvenida','El eco','El libro','Estrellita','El pulso','DO, RE y MI','Hora del lápiz','Mozart','El final','El cierre']
 HJ=open(C+'escena-1-1-7/hoja.js').read()
