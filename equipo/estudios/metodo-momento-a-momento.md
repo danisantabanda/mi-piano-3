@@ -1,0 +1,25 @@
+---
+name: metodo-momento-a-momento
+description: Cómo se hace cada momento de una clase con Daniel (método aprobado el 22-dic con la 1.1.5)
+---
+# Método: momento a momento, con Daniel
+
+Daniel, 22-dic, sobre la escena 1.1.5: «quiero que este sea el método que usemos… quiero definir contigo cada momento de la clase».
+
+1. **Contar** el momento en pocas líneas: qué pasa, qué hace el niño, qué aprende. Daniel dice sí o cambia algo.
+2. **Hacerlo jugable** en una página aparte, con personajes, voces, luz y sonido finales. Usar primero lo que ya existe. No toca el motor ni main.
+3. **Probarlo** tocando bien, equivocándose y sin tocar nada.
+4. **Daniel lo juega** y comenta. Si dice «espera a que diga ya», se espera en silencio.
+5. **Arreglar todo y opinar** con franqueza: qué mejoró y qué preocupa.
+6. **Aprobado**: pasa al Cerebro (guion, tiempo total) y al constructor (se vuelve datos de la clase para el editor).
+
+El editor (TALLER) sigue en paralelo y debe poder producir escenas así.
+
+## Lo que Daniel ya fijó en la 1.1.5
+- Bach quieto: respira y pestañea, sin gestos que distraigan mientras el niño toca.
+- Zoom con el fondo desenfocado cuando Bach presenta una idea, con un pad agudo muy pasito.
+- Todo lo que el niño debe hacer lo **dice** Bach, y las teclas invitan con luz.
+- Bastante repetición con Tic (16 notas); «más rápido» se nota de verdad.
+- Celebrar solo lo que pasó: Tic grita y salta, y hay aplausos, cuando el niño lo logra.
+- El concepto nuevo cambia de lugar: se escribe con pluma en el cuaderno, de frente y con orla iluminada.
+- Bach canta siempre con un instrumento.

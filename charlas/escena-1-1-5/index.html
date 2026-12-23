@@ -109,7 +109,7 @@ const latido=at=>{tono('fx',72,at,.17,.95,'sine',46);tono('fx',62,at+.2,.15,.6,'
 const hola=at=>[1047,1319,1568].forEach((f,i)=>tono('fx',f,at+i*.12,.2,.35,'triangle'));
 /* colchón agudo y muy pasito (quinta abierta DO-SOL), del inicio hasta que llega Tic */
 let pad=null;
-function padEntra(){padSale(.05);const t=now(),g=ac.createGain(),f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=2200;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.022,t+3);f.connect(g);g.connect(bus.voz);
+function padEntra(){padSale(.05);const t=now(),g=ac.createGain(),f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=2200;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.009,t+3);f.connect(g);g.connect(bus.voz);
   const os=[523.25,783.99,1046.5].flatMap((q,i)=>[-4,4].map(c=>{const o=ac.createOscillator(),h=ac.createGain();o.type='triangle';o.frequency.value=q;o.detune.value=c;h.gain.value=[1,.7,.45][i];const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=.11+i*.05;lg.gain.value=.22;l.connect(lg);lg.connect(h.gain);o.connect(h);h.connect(f);o.start(t);l.start(t);return[o,l]})).flat();pad={g,os}}
 function padSale(d=2){if(!pad)return;const p=pad,t=now();pad=null;p.g.gain.cancelScheduledValues(t);p.g.gain.setTargetAtTime(0,t,d/4);p.os.forEach(o=>o.stop(t+d+.1))}
 const ZP=[54,57,60,63,66,69,72,75];
