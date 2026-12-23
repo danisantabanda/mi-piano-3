@@ -35,6 +35,8 @@ Una clase está terminada cuando **todo** esto se comprobó, no cuando corre sin
 ## 5. Pedagogía
 - [ ] Una sola cosa nueva. Lo de ayer se pide en frío, antes de cualquier luz.
 - [ ] Lo nuevo pasa por luz → eco → sola.
+- [ ] Hay más notas «solas» que en la clase anterior, y el total no baja del de la primera clase.
+- [ ] En las primeras clases está solo Tic: ni Bach ni su voz.
 - [ ] Las pulsaciones coinciden con `progresion-musical.md`.
 - [ ] Ninguna frase dice «ahora tú», «mal» ni «incorrecto».
 

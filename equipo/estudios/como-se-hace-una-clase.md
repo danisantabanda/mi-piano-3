@@ -35,6 +35,8 @@ Orden que funciona. Los momentos pueden cambiar de lugar o faltar; la curva no.
 
 - Nunca dos momentos seguidos con la misma mecánica: alterna escuchar, tocar, mirar y escribir.
 - Cambia de lugar cuando cambia el concepto. Así el niño nota que empezó algo nuevo **[D]**.
+- De una clase a otra crecen las notas que el niño toca **solo**. El total nunca baja del de la primera clase **[D]**.
+- En las primeras clases no aparece Bach, solo Tic **[D]**. Falta confirmar con Daniel si son todos los Preludios; la 0.1 se rehace así.
 - Tope: 15 minutos de piano **[D]**. En «Solo mirar» debe dar 10 a 12, porque un niño real tarda más.
 - Un preludio dura menos: la 0.1 da unos 4 minutos en «Solo mirar».
 
@@ -60,6 +62,7 @@ Orden que funciona. Los momentos pueden cambiar de lugar o faltar; la curva no.
 
 **Si se equivoca**
 - Una tecla que no era **suena**, y la azul sigue esperando. Ni rojo, ni sonido de error, ni frase.
+- Si no logra lo de la clase, se repite una vez y hasta dos; después avanza **[D]**.
 - Eco: dos intentos. En el segundo la luz guía, y después se avanza.
 
 **Si no toca**: 2 a 4 s, la tecla brilla; 4,5 s, brilla más; 9 s, «Cuando quieras, toca.» una vez; 22 s, la música sigue. La clase siempre termina.
