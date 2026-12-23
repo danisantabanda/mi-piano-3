@@ -94,3 +94,5 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - 22-dic (Daniel, tarjeta): BEETHOVEN = versión B, el nuevo de La Academia (más tierno, mismo trazo que el Bach nuevo; trae 9 bocas y ojos). Las 7 hojas del 15-dic quedan solo como referencia. Hay que rehacer sus poses de clase (visita en 2.4/clase 16 y portazo en 2.6/clase 18) en el estilo nuevo. Voz sin cambios (pr0RR4Cux4r2ZAYhcdT6).
 
 - 22-dic (Daniel, tarjeta): CLASE LABORATORIO del editor = 1.1 · El Cuaderno de Bach (la antigua «lección 1», hoy en código en lecciones.js). Pasa a datos v1 (equivalencia con la versión actual) y luego a v2, con los personajes nuevos de La Academia. Nada se sube a main hasta que Daniel selle.
+
+- 22-dic (Daniel, tarjeta): para 1.1 se queda la escena del libro de antes (5 planos del 8-dic). Los planos nuevos con Friedemann niño quedan guardados como alternativa (charlas/clase-1-diseno/libro-nuevo/); no se hacen hojas nuevas de posturas por ahora. Friedemann niño nuevo: rostro visto por el Cerebro, pendiente de uso.
