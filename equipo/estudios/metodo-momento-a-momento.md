@@ -39,3 +39,4 @@ El editor (TALLER) sigue en paralelo y debe poder producir escenas así.
 - 1.1.4 (Daniel, 22-dic): **no exagerar en gratificación**. Mientras el niño toca no hay premios ni animaciones: solo el piano y la luz azul. Lo lindo va una vez, al final, y corto (las 49 notas aparecen como estrellas). Sin aplauso.
 - El piano de la escena espera al niño: la mano izquierda (K. 265, sin cambios) entra con cada nota correcta y toma el pulso que él lleva.
 - En Estrellita el niño toca las 49 notas, también las semicorcheas (compases 7, 15 y 23), con la misma luz azul que las demás (Daniel, 22-dic).
+- 1.1.6 DO, RE y MI (Daniel, 22-dic): el paso de cantar y tocar lleva cuatro frases: DO RE MI · MI RE DO · DO RE MI RE DO · MI RE DO RE MI (la última nota de cada una, blanca; eso último es juicio de Diseño). Bach las canta siempre con el piano. El niño puede tocar desde que Bach empieza a hablar.
