@@ -102,3 +102,5 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - 22-dic (Daniel): BACH CANTA. Funciona el método de canto: ElevenLabs genera la voz, un proceso por código la afina a la partitura y alinea la vocal al pulso (muestra y propuesta en /mnt/project-files/bach-canta/). Falta pulir un poco y sumar tarareos y «tan». En el editor es el clip `canto` {texto, notas, bpm, voz_id, estado, archivo, ancla al pulso}; entra al plan del editor después de las claves condicionales.
 
 - 22-dic (Daniel): BACH CANTA, REGLA. Cuando Bach canta, siempre va acompañado de piano u otro instrumento. Aprobó la versión seca de los cantos, sin efecto de sala. En el editor, el clip `canto` exige un acompañamiento enlazado.
+
+- 22-dic (Daniel): aprobó el diseño de Friedemann niño («sí me gustó el muñequito») y que se termine una escena de 1.1 como vara de calidad. Diseño hizo la 1.1.5 jugable (https://claude.ai/artifact/M2WpH4B5aY4GGFLjVVb3kE, charlas/escena-1-1-5/, rama sjn5gw, 722b4ce): muestra aparte, sin tocar motor ni main; AÚN NO APROBADA.
