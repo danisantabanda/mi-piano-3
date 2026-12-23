@@ -44,3 +44,5 @@ El editor (TALLER) sigue en paralelo y debe poder producir escenas así.
 - La orden de tocar siempre se dice en voz («…ahora tócalas»), nunca queda solo en la luz.
 - 1.1.7 aprobada (Daniel, 23-dic: «genial!»), con sus dos ajustes: Bach dice «Escribe el número de cada dedo, como en la pantalla» y la negra tiene mejor proporción.
 - 1.1.8 (charlas/escena-1-1-8/): Mozart empieza cada frase y el niño toca el final (21 notas); marco dorado = maestro, azul = niño. La melodía de Estrellita es una canción francesa anónima: Mozart dice «la canción», nunca «mi canción».
+- 1.1.8 aprobada (Daniel, 23-dic: «de resto bien»), con la música de la puerta más lenta.
+- 1.1.9 (charlas/escena-1-1-9/), pedido de Daniel: la obra final va CON partitura completa, grande y quieta (solo se encienden las notas que se tocan), el piano un poco más pequeño, y Tic marcando el pulso. Pocas luces: la tecla se ilumina solo al empezar cada compás, y las demás a los 2 s de duda. Mozart dobla la melodía a la octava; no hay notas inventadas.
