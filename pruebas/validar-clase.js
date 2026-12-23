@@ -3,7 +3,7 @@
 // Falla (exit 1) si el esquema, las voces, las duraciones, la hoja o las reglas de la casa no se cumplen.
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), CLASE = path.join(ROOT, 'clase');
-const TIPOS = ['bienvenida', 'pasos', 'guia', 'duo', 'cierre'];
+const TIPOS = ['bienvenida', 'pasos', 'guia', 'duo', 'cierre', 'legado'];
 const PROHIBIDAS = /\b(pega|pegar|pegatina|recorta|recortar|tijera)/i; // regla 11: guías solo con lápiz y colores
 const dur = JSON.parse(fs.readFileSync(path.join(CLASE, 'src/duraciones.json'), 'utf8'));
 const hojas = fs.readFileSync(path.join(CLASE, 'guia/hojas.js'), 'utf8');

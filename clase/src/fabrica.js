@@ -154,6 +154,10 @@ const Fabrica = {
   async duoAntes(m) { for (const p of (m.antes || [])) await Fabrica.paso(p, m); },
   async pasos(m, D) { for (const p of m.pasos) { const r = await Fabrica.paso(p, D); if (r && r.ok === false && p.siFalla) await Fabrica.paso(p.siFalla, D); } },
   momento(m, D) {
+    if (m.tipo === 'legado') { // andamio de la migración: llama al momento escrito en código (lecciones.js) hasta que se reescriba como datos
+      const LEG = { mBienvenida, mRepaso, mLoNuevo, mVecinas, mEstrellita, mGuia, mPractica, mMozart, mCierre };
+      if (!LEG[m.fn]) throw new Error('momento legado desconocido: ' + m.fn); return LEG[m.fn];
+    }
     if (m.tipo === 'bienvenida') return mBienvenida;
     if (m.tipo === 'pasos') return async () => { if (m.escena) ES(m.escena); await Fabrica.pasos(m, D); };
     if (m.tipo === 'guia') return async () => {

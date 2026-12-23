@@ -1,0 +1,61 @@
+{
+ "id": "u01-l001",
+ "tipo": "l1",
+ "version": 1,
+ "unidad": "u01",
+ "nombre": "Lección 1",
+ "titulo": "El Cuaderno de Bach",
+ "para": [
+  "sarah",
+  "david"
+ ],
+ "preludio": false,
+ "textos": {},
+ "momentos": [
+  {
+   "tipo": "legado",
+   "nombre": "Bienvenida y postura",
+   "fn": "mBienvenida"
+  },
+  {
+   "tipo": "legado",
+   "nombre": "Repaso",
+   "fn": "mRepaso"
+  },
+  {
+   "tipo": "legado",
+   "nombre": "Estrellita en tres capas",
+   "fn": "mEstrellita"
+  },
+  {
+   "tipo": "legado",
+   "nombre": "Lo nuevo: el pulso y la negra «tan»",
+   "fn": "mLoNuevo"
+  },
+  {
+   "tipo": "legado",
+   "nombre": "Las vecinas de DO: RE y MI",
+   "fn": "mVecinas"
+  },
+  {
+   "tipo": "legado",
+   "nombre": "La guía en papel",
+   "fn": "mGuia"
+  },
+  {
+   "tipo": "legado",
+   "nombre": "Práctica dirigida",
+   "fn": "mPractica"
+  },
+  {
+   "tipo": "legado",
+   "nombre": "Música de verdad: dúo con Mozart",
+   "fn": "mMozart"
+  },
+  {
+   "tipo": "legado",
+   "nombre": "Cierre",
+   "fn": "mCierre"
+  }
+ ]
+}
