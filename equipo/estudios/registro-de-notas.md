@@ -59,7 +59,7 @@ Además: **tocadas** (todas), primer intento sin ayuda (`ayuda=0`) y **nuevas** 
 ### Repetir o avanzar (decisión de Daniel, 23-dic)
 `Registro.puedeAvanzar(nino, clase)` = cumple «Para avanzar» (`progresion-musical.md` §2.5 y §3) **o** ya hizo la clase 3 veces (la primera y 2 repeticiones). Ya no se exige «dominada» para abrir la siguiente; lo débil entra en `aReforzar` (máx. 2). «Dominada» sigue igual para el registro y el repaso.
 - Cuenta una vez por día: clases completas en días distintos. Repetir con DO el mismo día no suma (juicio de Juego).
-- **Como quedó en el motor (23-dic):** solo la 1.1 tiene criterio: una vuelta de Estrellita con 39 o más notas tocadas (el 39 lo fijó el constructor; **por confirmar con Pedagogía**) o 3 días terminándola. Las demás clases abren la siguiente al terminar.
+- **1.1 (confirmado por Pedagogía, 23-dic):** 39 de 49 notas **acertadas** (la tecla pedida, `res="ok"`), con o sin luz, en la mejor de las dos vueltas; o 3 días terminándola (la primera y 2 repeticiones). Las demás clases abren la siguiente al terminar mientras no estén construidas; después aplica «Para avanzar» de `progresion-musical.md` §3 (0.1–0.8 y 1.2).
 - Si aún no puede avanzar, la pantalla de después de la clase no ofrece RE (juicio de Juego).
 - En el panel, desde la 1.2, lo que debe crecer son las notas **solas**.
 
