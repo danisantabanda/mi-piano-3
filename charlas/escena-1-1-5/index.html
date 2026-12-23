@@ -268,7 +268,7 @@ const MOM=[
 ['Con la cuenta',async()=>{plano('hoja',1);tecl(true);hoja(true);await dice('018',.1);let r=await aTempo(60);if(r<4){await dice('bb070',.1);r=await aTempo(52)}
   if(r===4){S.ticPose='celebra';pose('aplaude');const ap=son('aplauso','voz',0,4.5);await dorm(2);ap.g.gain.setTargetAtTime(1.1,now(),.25);await dice('062');S.ticPose=null}else await dice('bb061')}],
 ['La negra',async()=>{plano('hoja',.6);tecl(false);S.ticPose=null;if(!$('#hoja').classList.contains('on'))hoja(true);for(let i=0;i<4;i++)llena(i);
-  await alLibro();await escribeNegra();await delLibro();son('arpa','fx',0,.9);son('aplauso','voz',0,3);pose('aplaude');S.ticPose='celebra';await dorm(2.6);S.ticPose=null;pose(null)}]
+  await alLibro();await escribeNegra();await dorm(.8)/* del cuaderno se pasa directo a DO, RE y MI (Daniel, 23-dic) */}]
 ];
 function limpia(){vuelta++;prog=[];for(const s of fuentes)try{s.stop()}catch(e){}fuentes.clear();Object.keys(viv).forEach(k=>{delete viv[k]});for(const k in tec)tec[k].classList.remove('abajo','pide');oye=null;padSale(.05);$('#kb').classList.remove('cual');S.habla=null;S.bpm=0;S.ticPose=null;pose(null);latidos(0);$('#cart').classList.remove('on');$('#hoja').className='';$('#hoja').innerHTML='';$('#num').getAnimations().forEach(a=>a.cancel());guarda()}
 async function corre(i){
