@@ -176,12 +176,12 @@ La app guarda al terminar cada paso.
 
 ---
 
-## 2. Lección 1 (los dos) (10:50 de piano nominal, tope 15:00 + la Hora del lápiz aparte) · versión del 15-dic
+## 2. Lección 1 (los dos) (≈12:10 de piano nominal, tope 15:00 + la Hora del lápiz aparte) · versión del 15-dic
 
 **Diagnóstico de Daniel (8-dic): «la clase debe ser música tocada, no explicación con música al final».** **Revisión externa del 15-dic:** Estrellita ocupaba ≈9 min y la simulación con el niño realista daba 17–19 min de piano. Esta versión baja Estrellita a **≤5 min totales**, deja las anclas de nombre para después de «Lo nuevo», acorta el dúo y baja el piano nominal a **10:10** para que la simulación quede **≤15:00** (lista de recortes abajo).
 
 ### Presupuesto de tiempo (nominal, para un niño que va bien)
-**Decisión de Daniel (7-dic, sigue vigente): 15 min de piano como tope; las guías aparte.** Piano nominal **10:50** (22-dic: la escena 1.1.5 suma 0:40; con el mismo factor, ≈13:50–15:30, sin volver a simular; si se pasa, se recorta el juego 3 y luego el 2). Antes, con 10:10, el factor de la simulación del 15-dic (13:15 nominal → 17–19 min, ×1,28–1,43) da **≈13:00–14:35 de piano simulado**. La Hora del lápiz (≈2:45) va aparte, encima. **Volver a correr `pruebas/clase-nino.js` cuando la app tenga esta versión** y anotar aquí el resultado.
+**Decisión de Daniel (7-dic, sigue vigente): 15 min de piano como tope; las guías aparte.** **Con la escena 1.1.2 (≈2:00 en vez de ≈0:40) el nominal sube a ≈12:10 (≈15:35–17:25 con el mismo factor): pasa del tope. Recorte propuesto a Daniel, sin aplicar: §2.3b baja de 1:50 a 0:50 (solo DO junto a las negras y subir DO RE MI) y 1.1.2 quita sus dos primeros ecos (≈0:20); quedaría ≈10:50.** Antes: **10:50** (22-dic: la escena 1.1.5 suma 0:40; con el mismo factor, ≈13:50–15:30, sin volver a simular; si se pasa, se recorta el juego 3 y luego el 2). Antes, con 10:10, el factor de la simulación del 15-dic (13:15 nominal → 17–19 min, ×1,28–1,43) da **≈13:00–14:35 de piano simulado**. La Hora del lápiz (≈2:45) va aparte, encima. **Volver a correr `pruebas/clase-nino.js` cuando la app tenga esta versión** y anotar aquí el resultado.
 
 | Momento (sello de la cinta) | Sección | Piano | Piano acumulado | De Estrellita |
 |---|---|---|---|---|
@@ -227,8 +227,17 @@ Lo nuevo: el pulso y la negra «tan» (nombrados después de tocarlos); DO, RE y
 | 0:45 | Bach b-c1-144 | banquito bajo los pies | Pies |
 | 0:50 | Bach b-c1-145 | la mano en el medallón | Mano redonda |
 | 0:56 | Bach b-c1-146 | medallón y destello | Nada |
-| 1:04 | Bach b-c1-003 y b-c1-117 | teclado espejo; «ECO» grande | **Tres ecos, un intento cada uno, sin corregir:** DO-RE-MI · alto y bajo · MI-RE-DO. Por eco: clave 4 s, niña 5 s. **No se nombran las notas.** Lo que pase sin ayuda entra a la caja 4 |
-| 1:40–1:45 | — | — | Margen |
+| 1:05 | **Escena 1.1.2 «El eco»** (≈2:00, abajo) | | |
+
+#### 1.1.2 El eco (los dos) · estructura de Daniel, 22-dic; muestra jugable pendiente de su comentario
+| Parte | Quién: línea | Qué pasa |
+|---|---|---|
+| 1 | Bach b-c1-147; después solo luces | Ecos: DO · DO DO · DO RE DO · DO RE MI · RE MI RE · RE MI FA · MI FA MI · MI FA SOL. FA y SOL suenan sin nombrarse |
+| 2 | Bach b-c1-148 | Al revés: el niño toca y Bach lo imita |
+| 3 | Bach b-c1-149 | Los ecos de 3 notas otra vez, con la partitura a la vista (sin nombrar notas) |
+| 4 | Bach b-c1-150 | El libro (entrada a la escena siguiente) |
+
+Sin error: si no toca, «Cuando quieras, toca» (banco) y sigue. Sin elogio si no tocó.
 
 **David (L1, después de P8):**
 | t | Quién: línea | Pantalla | Espera → qué hace |
@@ -660,6 +669,10 @@ Para: **S** = solo Sarah (ecos de entrada o primer día) · **D·L1** = solo Dav
 | b-c1-144 | los dos, 1.1.1 (`pies`) | Pies quietos. | [calm] |
 | b-c1-145 | los dos, 1.1.1 (`mano`) | Y la mano redonda, como una burbuja. | [calm] [warm] |
 | b-c1-146 | los dos, 1.1.1 (`listos`) | Ya estamos listos. | [warm] |
+| b-c1-147 | los dos, 1.1.2 (`mismo`) | Vamos a empezar así: toca lo mismo que yo. | [warm] [clear] |
+| b-c1-148 | los dos, 1.1.2 (`reves`) | Y al revés: toca lo que quieras, y yo te imito. | [playful] |
+| b-c1-149 | los dos, 1.1.2 (`escribe`) | Otra vez yo. Pero mira: así se escribe. | [warm] |
+| b-c1-150 | los dos, 1.1.2 (`libro`) | Ah… ese libro. | [tender] [wonder] |
 | b-c1-041 | los dos (entradas 1 y 3) | Te toca: MI, MI, RE, RE, DO. | [softly] [encouraging] |
 | b-c1-042-s | S | Hoy aprendiste el pulso, DO, RE y MI, Sarah. | [warm] [proud] |
 | b-c1-042-d | D·L1 (lo nuevo de ese día) | Hoy aprendiste MI y la negra, que dice tan, David. | [warm] [proud] |

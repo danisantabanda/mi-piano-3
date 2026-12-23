@@ -1,6 +1,8 @@
 # Momento 1.1.6 · DO, RE y MI (propuesta para definir con Daniel y Diseño)
 Guardián de la pedagogía · 22-dic. No parte de lo escrito en clase-1.md §2.3b: se decide de nuevo.
 
+**Actualización 22-dic:** la 1.1.2 ya hace los ecos de DO a SOL con partitura. Entonces A se acorta a ≈0:50: pasos 1 a 3, sin el paso 4 de ecos.
+
 ## Qué aprende
 1. DO vive a la izquierda de las dos teclas negras (lo encuentra solo).
 2. RE y MI son sus vecinas: suben de a un paso; el oído distingue sube, baja y repite.
