@@ -150,3 +150,6 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - 23-dic (Daniel, tarjeta): David conoce a Bach en la 1.1. Los ocho Preludios los lleva Tic, sin figura ni voz de Bach (queda sin efecto «Bach desde la 0.5»).
 
 - 23-dic (Daniel): la 0.1 se alarga (unas 120 notas): ejercicios más largos («lo mismo que yo» y «Tic te sigue», el doble), DO RE MI, MI-RE-DO en la música de la puerta y el pentagrama un par de veces (solo bolitas, sin compás ni nombres). Por su regla, ninguna clase siguiente queda por debajo de esa cantidad.
+
+- 23-dic (Daniel, sobre la 1.2; reglas para TODAS las clases): la clase no avanza si el niño no ha tocado (se espera); toda instrucción se anuncia antes («vamos a prepararnos para…»); la nota y la tecla se colorean antes de que toque; los dedos se recuerdan con números en las teclas; al repetir se dice «Otra vez». Si toca y no lo logra, sigue valiendo repetir una o dos veces y avanzar.
+- 23-dic (Daniel): 1.2 con más música antes de la Hora del lápiz (ahora unas 355 notas, 16 finales largos y «Mira, y toca» antes de la hoja).

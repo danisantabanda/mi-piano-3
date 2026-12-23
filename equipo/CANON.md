@@ -56,4 +56,5 @@ La app enseña y hace practicar de martes a jueves (15 min de piano puro para lo
 - Método: cada momento se define con Daniel, conversando con Diseño, y se le muestra jugable. Las clases se llaman `U.C · Nombre`.
 - Una sola clase para Sarah y David. Sin «ahora tú». Instrucciones cortas. La orden de tocar siempre en voz. Poca gratificación: sin animaciones mientras toca, una al final, elogio solo si tocó. Tecla indicada azul, tocada dorada. Sketches de 2 a 5 planos. El canto va acompañado.
 - Progresión: `equipo/estudios/progresion-musical.md` (tocada no es lograda). Registro de notas: `equipo/estudios/registro-de-notas.md`.
+- La clase no avanza si el niño no ha tocado. Toda instrucción se anuncia. La nota y la tecla se colorean antes de tocar. Al repetir, «Otra vez». (Detalle: como-se-hace-una-clase.md §3.)
 - Lo propio de una clase no es estándar: hay libertad creativa.
