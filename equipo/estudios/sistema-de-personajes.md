@@ -76,3 +76,10 @@ Un personaje de La Academia se adapta a esta regla. La regla no se cambia por é
 En la biblioteca, cada personaje aparece con su foto, su voz, cuántas hojas tiene, si es por cuadros o por piezas, y si está aprobado. En el inspector se ven las poses como fotos, y las expresiones y la boca («sigue a la voz» o «cerrada») como fichas.
 
 La maqueta está en `charlas/editor-maqueta/`.
+
+## 7. Estado al 23-dic (personajes nuevos del 22-dic)
+
+- **Decisión de Daniel:** el editor y las clases usan los personajes nuevos (hojas Gemini del 22-dic, en `personajes-academia/hojas-gemini/` de la carpeta del proyecto). Las piezas de `main` de La Academia son los dibujos anteriores.
+- **Decisión del Cerebro:** se empieza **por cuadros** (formato de La Academia: lienzo 1600×1536, pie en 800,1488, figura de pie de 1440 px, archivos `<pose>-<boca>.webp`). El mismo contrato sirve después para títeres por piezas.
+- **Qué cambió de verdad (comparaciones en `charlas/clase-1-diseno/comparar/`):** Bach igual de rostro, un poco más redondo y con puños anchos, 4 vistas con espalda. Sarah igual de rostro; vestido más saturado con ribetes dorados. David igual de rostro; traje nuevo de caballero, sin firmar. Mozart cambia más: más joven y delgado, peluca más clara. Tic pierde el péndulo a la vista y gana una perilla: el péndulo lo sigue dibujando el código. Beethoven tiene dos versiones (A del 15-dic, B «invitado»): Daniel elige.
+- **Bach nuevo, poses:** las 8 de su hoja (de pie, saluda, señala, dirige, escucha, piensa, asombro, aplaude) + `libro`, `escribe` y `rodillas` (23-dic, `charlas/clase-1-diseno/bach-nuevo/cuadros/`, id Gemini 2026-12-23-bach-nuevo-libro-escribe-rodillas-fa3c823c). «De rodillas» sale un poco más grande de cabeza: revisar al montar. Falta recortar «sentado» y las bocas media/abierta y ojos cerrados de cada pose (la hoja 5 trae las bocas).
