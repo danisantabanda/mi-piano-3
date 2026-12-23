@@ -56,6 +56,13 @@ def construir(ficha, raiz):
     caras = croma(Image.open(raiz / ficha['hoja_caras'])); hojo = croma(Image.open(raiz / ficha['hoja_ojos']))
     cuadros = []; alto = 0; ancho = 0
     for po in ficha['poses']:
+        if po['fuente'] == 'listos':  # cuadros ya hechos por Diseño: <pose>-<boca>[-ojos-cerrados].webp, se copian tal cual
+            import shutil
+            for f in sorted((raiz / po['dir']).glob(po['pose'] + '-*.webp')):
+                r = f.stem[len(po['pose']) + 1:]; ojos = 'cerrados' if r.endswith('-ojos-cerrados') else 'abiertos'; boca = r.replace('-ojos-cerrados', '')
+                shutil.copy(f, sal / f.name); cuadros.append({'archivo': f.name, 'pose': po['pose'], 'boca': boca if boca in ('cerrada', 'media', 'abierta') else 'cerrada', 'ojos': ojos, **({'variante': boca} if boca == 'sonrie' else {})})
+                if not alto: im0 = Image.open(f); ancho, alto = im0.size; ficha['_vis'] = max(ficha.get('_vis', 0), im0.getchannel('A').getbbox()[3] - im0.getchannel('A').getbbox()[1])
+            continue
         if po['fuente'] == 'piezas': raise SystemExit('fuente «piezas» pendiente (títere por capas, ver academia/personaje@1)')
         base = Image.open(raiz / po['archivo']).convert('RGBA') if po['fuente'] == 'cuadro' else croma(Image.open(raiz / po['archivo']))
         ancho, alto = base.size; bb = base.getchannel('A').getbbox(); ficha['_vis'] = max(ficha.get('_vis', 0), bb[3] - bb[1])

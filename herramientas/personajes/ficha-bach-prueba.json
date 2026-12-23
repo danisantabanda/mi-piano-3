@@ -1,4 +1,38 @@
-{"id":"bach","pie":[800,1488],"salida":"out","hoja_caras":"bach-5.jpg","hoja_ojos":"bach-4.jpg",
- "poses":[{"pose":"libro","fuente":"cuadro","archivo":"libro.webp","frente":true,"boca":[785,372,0.84],"ojos":[800,285,134]},
-          {"pose":"escribe","fuente":"cuadro","archivo":"escribe.webp"},
-          {"pose":"rodillas","fuente":"cuadro","archivo":"rodillas.webp"}]}
+{
+ "id": "bach",
+ "pie": [
+  800,
+  1488
+ ],
+ "salida": "out",
+ "hoja_caras": "bach-5.jpg",
+ "hoja_ojos": "bach-4.jpg",
+ "poses": [
+  {
+   "pose": "libro",
+   "fuente": "cuadro",
+   "archivo": "libro.webp",
+   "frente": true,
+   "boca": [
+    785,
+    372,
+    0.84
+   ],
+   "ojos": [
+    800,
+    285,
+    134
+   ]
+  },
+  {
+   "pose": "escribe",
+   "fuente": "listos",
+   "dir": "."
+  },
+  {
+   "pose": "rodillas",
+   "fuente": "listos",
+   "dir": "."
+  }
+ ]
+}
