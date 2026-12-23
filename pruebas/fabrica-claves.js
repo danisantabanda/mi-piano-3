@@ -13,7 +13,7 @@ const F = ctx.F;
 // el paso no se ejecuta de verdad: solo se anota
 F.paso = async p => { if (p.ej) { G.hechos.push(p.ej.tag); return G.resultado(p); } return undefined; };
 
-const practica = JSON.parse(fs.readFileSync(path.join(R, 'clase/datos/u01-l001.json'), 'utf8')).momentos.find(m => m.nombre === 'Práctica dirigida');
+const practica = JSON.parse(fs.readFileSync(path.join(R, 'clase/datos-aparte/u01-l001-momentos-viejos.json'), 'utf8')).momentos.find(m => m.nombre === 'Práctica dirigida');
 let mal = 0;
 const igual = (nombre, a, b) => { const ok = JSON.stringify(a) === JSON.stringify(b); console.log((ok ? 'OK  ' : 'MAL ') + nombre + (ok ? '' : ' · esperaba ' + JSON.stringify(b) + ' y salió ' + JSON.stringify(a))); if (!ok) mal++; };
 async function correr(min, res) {

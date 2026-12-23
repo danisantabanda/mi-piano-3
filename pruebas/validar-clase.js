@@ -63,6 +63,10 @@ function validarEscena(m, q, errs) {
     if (!num(m.minimo_ok, 0, 1)) errs.push(q + ': «minimo_ok» entre 0 y 1');
     if (!(m.planos || {}).dos) errs.push(q + ': falta el plano «dos»');
   }
+  if (m.ref === 'cierre') {
+    const TM = m.tiempos || {}; for (const k of ['ayuda_seg', 'cierra_solo_seg']) if (!num(TM[k], 1, 30)) errs.push(q + ': «tiempos.' + k + '» entre 1 y 30');
+    if (!m.paginas || !m.paginas.de || !m.paginas.figura || !m.paginas.cancion || !m.paginas.sello || !Array.isArray(m.paginas.notas)) errs.push(q + ': falta «paginas» (de, figura, notas, cancion, sello)');
+  }
   if (m.ref === 'lapiz') {
     const TM = m.tiempos || {}; for (const [k, a, b] of [['minimo_seg', .3, 10], ['aviso_seg', 30, 600], ['pausa_seg', 60, 900]]) if (!num(TM[k], a, b)) errs.push(q + ': «tiempos.' + k + '» entre ' + a + ' y ' + b);
     linea(m.voz_aviso, q);
@@ -84,6 +88,8 @@ function validarEscena(m, q, errs) {
 }
 const D_PARA = ['sarah', 'david'];
 ESCENAS.mozart = { puerta: { v: [] }, mozart: { p: ['plano_antes', 'plano'], v: ['voz_hola', 'voz_soy', 'voz_sabes'] }, duo: { v: ['voz', 'voz_aviso'] }, tres: { v: ['voz_bien', 'voz_tres'] } };
+// «El cierre» (1.1.10): el cuaderno, el último DO y la vela
+ESCENAS.cierre = { vela: { p: ['plano_antes', 'plano'], v: ['voz'] }, paginas: { p: [], v: ['voz'] }, ultimo_do: { p: [], v: ['voz'] }, hasta_pronto: { p: ['plano', 'plano_despues'], v: ['voz_hola', 'voz'] } };
 // «libro» (1.1.3): fotos fijas, sin planos de cámara; la voz del recuerdo y la del nombre vienen una por niño
 ESCENAS.libro = { recuerdo: { p: [], v: ['voz_sarah', 'voz_david'] }, nombre: { p: [], solo_seg: true, v: ['voz', 'nombre_sarah', 'nombre_david'] }, estrella: { p: [], v: [] } };
 // «final» (1.1.9): la partitura completa a su paso y a tempo; el «¡Bravo!» viene uno por niño
