@@ -181,7 +181,7 @@ La app guarda al terminar cada paso.
 **Diagnóstico de Daniel (8-dic): «la clase debe ser música tocada, no explicación con música al final».** **Revisión externa del 15-dic:** Estrellita ocupaba ≈9 min y la simulación con el niño realista daba 17–19 min de piano. Esta versión baja Estrellita a **≤5 min totales**, deja las anclas de nombre para después de «Lo nuevo», acorta el dúo y baja el piano nominal a **10:10** para que la simulación quede **≤15:00** (lista de recortes abajo).
 
 ### Presupuesto de tiempo (nominal, para un niño que va bien)
-**Decisión de Daniel (7-dic, sigue vigente): 15 min de piano como tope; las guías aparte.** **Con la 1.1.6 de Diseño (66 s, −0:44): ≈10:20 nominal (≈13:15–14:50), dentro del tope pero justo; reemplaza la cifra de la 1.1.6 corta.** **Al 22-dic, con la 1.1.4 de una vuelta (−1:05): ≈11:05; con la 1.1.6 corta (−1:00): ≈10:05 (≈12:55–14:25 con el mismo factor), dentro del tope. Sin volver a simular.** **Con la escena 1.1.2 (≈2:00 en vez de ≈0:40) el nominal sube a ≈12:10 (≈15:35–17:25 con el mismo factor): pasa del tope. Recorte propuesto a Daniel, sin aplicar: §2.3b baja de 1:50 a 0:50 (solo DO junto a las negras y subir DO RE MI) y 1.1.2 quita sus dos primeros ecos (≈0:20); quedaría ≈10:50.** Antes: **10:50** (22-dic: la escena 1.1.5 suma 0:40; con el mismo factor, ≈13:50–15:30, sin volver a simular; si se pasa, se recorta el juego 3 y luego el 2). Antes, con 10:10, el factor de la simulación del 15-dic (13:15 nominal → 17–19 min, ×1,28–1,43) da **≈13:00–14:35 de piano simulado**. La Hora del lápiz (≈2:45) va aparte, encima. **Volver a correr `pruebas/clase-nino.js` cuando la app tenga esta versión** y anotar aquí el resultado.
+**Decisión de Daniel (7-dic, sigue vigente): 15 min de piano como tope; las guías aparte.** **22-dic, con la 1.1.9 de dos vueltas (≈+1:00; 1.1.8 aprobada, 1.1.9 pendiente): ≈11:20 nominal (≈14:30–16:10 con el mismo factor): el extremo alto pasa de 15:00. Si la simulación lo confirma, recortar en 1.1.2 los dos primeros ecos (≈0:20) y la segunda pasada con partitura (≈0:30). Medir antes de recortar.** **Con la 1.1.6 de Diseño (66 s, −0:44): ≈10:20 nominal (≈13:15–14:50), dentro del tope pero justo; reemplaza la cifra de la 1.1.6 corta.** **Al 22-dic, con la 1.1.4 de una vuelta (−1:05): ≈11:05; con la 1.1.6 corta (−1:00): ≈10:05 (≈12:55–14:25 con el mismo factor), dentro del tope. Sin volver a simular.** **Con la escena 1.1.2 (≈2:00 en vez de ≈0:40) el nominal sube a ≈12:10 (≈15:35–17:25 con el mismo factor): pasa del tope. Recorte propuesto a Daniel, sin aplicar: §2.3b baja de 1:50 a 0:50 (solo DO junto a las negras y subir DO RE MI) y 1.1.2 quita sus dos primeros ecos (≈0:20); quedaría ≈10:50.** Antes: **10:50** (22-dic: la escena 1.1.5 suma 0:40; con el mismo factor, ≈13:50–15:30, sin volver a simular; si se pasa, se recorta el juego 3 y luego el 2). Antes, con 10:10, el factor de la simulación del 15-dic (13:15 nominal → 17–19 min, ×1,28–1,43) da **≈13:00–14:35 de piano simulado**. La Hora del lápiz (≈2:45) va aparte, encima. **Volver a correr `pruebas/clase-nino.js` cuando la app tenga esta versión** y anotar aquí el resultado.
 
 | Momento (sello de la cinta) | Sección | Piano | Piano acumulado | De Estrellita |
 |---|---|---|---|---|
@@ -336,6 +336,8 @@ b-c1-105-s y b-c1-105-d (la hoja 2 en una sola frase larga) **quedan sin uso**. 
 **Sin «Te toca: MI, MI, RE, RE, DO» después del dúo** (b-c1-041 sigue sin uso): si alguna vez hace falta avisar la entrada, se dice **antes** de que empiece la música, nunca después.
 
 ### 2.6 El final: Estrellita con pocas luces, con aplauso · 9:15–10:20 · sala con Mozart
+**22-dic (1.1.9, en muestra de Diseño, pendiente de Daniel):** dos vueltas de Estrellita: sin clic (b-c1-174) y a tempo con Tic (b-c1-175); «¡Bravo!» (176/177) solo si tocó. Cierre 1.1.10 con b-c1-178 a 183. La tabla de abajo ya no vale si Daniel la aprueba.
+
 La capa 3 se llama **«con pocas luces»** (§0.9). Al terminar, el aplauso (el «¡Bravo!» único) y **la única ancla de nombre de la lección**.
 | t | Quién: línea | Pantalla | Suena | Espera → qué hace |
 |---|---|---|---|---|
@@ -693,7 +695,7 @@ Para: **S** = solo Sarah (ecos de entrada o primer día) · **D·L1** = solo Dav
 | b-c1-162 | los dos, 1.1.6 (`mi`) | …y MI. | [warm] |
 | b-c1-163 | los dos, 1.1.6 (`canta`) | Canta y toca, igual que yo. | [warm] [inviting] |
 | b-c1-164 | (sin uso: la reemplaza m-c1-011) 2.5/1.1.8 | Toca con Mozart al final de cada frase. | [warm] |
-| b-c1-165 | los dos, 2.6/1.1.9 (propuesta; después de b-c1-126) | Toca tú la melodía. | [warm] [inviting] |
+| b-c1-165 | (sin uso: la reemplaza b-c1-174) 2.6/1.1.9 | Toca tú la melodía. | [warm] [inviting] |
 | b-c1-166 | los dos, 1.1.7 (`lapiz`) | Hora del lápiz. Toma tu hoja y tus colores. | [warm] |
 | b-c1-167 | los dos, 1.1.7 (`dedos`) | Escribe el número de cada dedo, como en la pantalla. | [warm] |
 | b-c1-168 | los dos, 1.1.7 (`termina`) | Cuando termines, toca una tecla. | [warm] |
@@ -709,6 +711,17 @@ Para: **S** = solo Sarah (ecos de entrada o primer día) · **D·L1** = solo Dav
 | m-c1-011 | los dos (`empiezo`; reemplaza a b-c1-164), 1.1.8 | Yo empiezo la frase… y tú tocas el final. | [warm] |
 | m-c1-012 | los dos (`bonito`), 1.1.8 | ¡Qué bonito terminaste la canción! | [warm] |
 | b-c1-173 | los dos, Bach (`tres`), 1.1.8 | Ahora… los tres. | [warm] |
+| b-c1-174 | los dos, 1.1.9; reemplaza a b-c1-165 | Para terminar, vamos a tocar la canción completa. Tú llevas la melodía, y nosotros te acompañamos. | [warm] |
+| b-c1-175 | los dos, 1.1.9 | ¡Muy bien! Ahora viene Tic, y la tocamos a tempo. Escucha su pulso, y entra con él. | [warm] |
+| b-c1-176 | S, 1.1.9/10 | ¡Bravo, Sarah! | [warm] |
+| b-c1-177 | D, 1.1.9/10 | ¡Bravo, David! | [warm] |
+| b-c1-178 | los dos, 1.1.10 | Mira todo lo que hiciste hoy. | [warm] |
+| b-c1-179 | los dos, 1.1.10 | Esta página ya es tuya. | [warm] |
+| b-c1-180 | los dos, 1.1.10 | Toca un DO, y cerramos el cuaderno. | [warm] |
+| b-c1-181 | S, 1.1.10 | Hasta pronto, Sarah. | [warm] |
+| b-c1-182 | D, 1.1.10 | Hasta pronto, David. | [warm] |
+| b-c1-183 | los dos, 1.1.10 | Te espera otra página. | [warm] |
+| t-gen-006 | Tic, 1.1.10 | (bostezo) | [warm] |
 | c-20 | los dos, 1.1.6 (`canta-c1`), canto con piano | DO RE MI | [sung] |
 | c-21 | los dos, 1.1.6 (`canta-c2`), canto con piano | MI RE DO | [sung] |
 | c-22 | los dos, 1.1.6 (`canta-c3`), canto con piano | DO RE MI RE DO | [sung] |
