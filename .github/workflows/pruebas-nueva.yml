@@ -1,0 +1,24 @@
+name: Subir a la ruta de ensayo (clase nueva)
+on:
+  push:
+    branches: [claude/project-thread-95xd5e]
+    paths: ['build.js', 'herramientas/subir-a-pruebas.js', 'herramientas/ruta-nueva.js', '.github/workflows/pruebas-nueva.yml', 'clase/**', 'voces/**']
+  workflow_dispatch:
+concurrency: { group: pruebas, cancel-in-progress: false }
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Armar el juego con llaves aparte
+        run: node build.js && node herramientas/ruta-nueva.js "$RUNNER_TEMP/web-nueva"
+      - name: Subir a la ruta de ensayo (la actual debe quedar idéntica)
+        env:
+          SUPABASE_ACCESS_TOKEN: '${{ secrets.SUPABASE_ACCESS_TOKEN }}'
+          PRUEBAS_RUTA: /pruebas/mi-piano-3-nueva/
+          PRUEBAS_INTACTA: /pruebas/mi-piano-3/
+          PRUEBAS_WEB: '${{ runner.temp }}/web-nueva'
+        run: node herramientas/subir-a-pruebas.js
+      - run: echo "Listo → https://app.ecofamiliar.org/pruebas/mi-piano-3-nueva/clase/" >> $GITHUB_STEP_SUMMARY
