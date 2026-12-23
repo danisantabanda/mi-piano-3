@@ -84,7 +84,8 @@
    "espera_max_seg": 8,
    "despues_de": "c2",
    "id": "c3",
-   "inicio_nominal": true
+   "inicio_nominal": true,
+   "dur_estimada_seg": 8
   },
   {
    "paso": 3,
@@ -154,7 +155,8 @@
    "espera_max_seg": 8,
    "despues_de": "c5",
    "id": "c6",
-   "inicio_nominal": true
+   "inicio_nominal": true,
+   "dur_estimada_seg": 8
   },
   {
    "paso": 6,
@@ -194,5 +196,6 @@
    "despues_de": "c8",
    "id": "c9"
   }
- ]
+ ],
+ "dur": 35.43
 }

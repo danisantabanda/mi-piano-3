@@ -71,7 +71,8 @@
    "tipo": "libre",
    "despues_de": "c3",
    "id": "c4",
-   "inicio_nominal": true
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
   },
   {
    "paso": 3,
@@ -103,7 +104,8 @@
    "tipo": "libre",
    "despues_de": "c5",
    "id": "c6",
-   "inicio_nominal": true
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
   },
   {
    "paso": 5,
@@ -135,7 +137,8 @@
    "tipo": "libre",
    "despues_de": "c7",
    "id": "c8",
-   "inicio_nominal": true
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
   },
   {
    "paso": 7,
@@ -167,7 +170,8 @@
    "tipo": "libre",
    "despues_de": "c9",
    "id": "c10",
-   "inicio_nominal": true
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
   },
   {
    "paso": 9,
@@ -212,7 +216,9 @@
    "tipo": "libre",
    "despues_de": "c12",
    "id": "c13",
-   "inicio_nominal": true
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
   }
- ]
+ ],
+ "dur": 32.15
 }

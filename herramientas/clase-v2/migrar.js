@@ -71,6 +71,22 @@ function clipsDePasos(pasos, esc, mas, nota, cur) {
   });
 }
 
+// Tiempos que el v1 no trae (pedido del editor, 23-dic): todo clip lleva `inicio` y `dur`; los que se calculan aquí van marcados `tiempo_estimado`
+// (voces: duración medida del audio; guía y títulos: la de la voz a la que acompañan; plantilla: toda la escena). Las actividades elásticas conservan `dur: null`
+// y suman `dur_estimada_seg` (número). La escena trae `dur` (nominal: sin contar lo que dura de más una actividad).
+function completarTiempos(esc) {
+  let cur = 0, vozIni = null, vozDur = 0;
+  const voces = c => c.voz ? [c.voz] : c.voces_por_nino ? [Object.values(c.voces_por_nino)[0]] : (c.v1 && c.v1.voces) ? (Array.isArray(c.v1.voces) ? c.v1.voces : Object.values(c.v1.voces)[0] || []) : [];
+  esc.clips.forEach(c => {
+    if (c.elastica) { c.dur_estimada_seg = c.espera_max_seg || 6; if (typeof c.inicio !== 'number') { c.inicio = +cur.toFixed(2); c.tiempo_estimado = true; } return; }
+    if (typeof c.inicio === 'number' && c.dur != null) { cur = Math.max(cur, c.inicio + c.dur); if (c.pista === 'voz') { vozIni = c.inicio; vozDur = c.dur; } return; }
+    if (c.pista === 'plantilla') { c.inicio = 0; c.cubre_escena = true; c.tiempo_estimado = true; return; }
+    if (c.pista === 'voz') { const ids = voces(c), d = ids.reduce((a, id) => a + (DUR[id] || 0), 0); c.inicio = +cur.toFixed(2); c.dur = +d.toFixed(2); c.tiempo_estimado = true; vozIni = c.inicio; vozDur = c.dur; cur += c.dur; return; }
+    c.inicio = vozIni != null ? vozIni : +cur.toFixed(2); c.dur = vozIni != null ? vozDur : 2; c.tiempo_estimado = true;
+  });
+  esc.dur = +Math.max(0, ...esc.clips.filter(c => !c.cubre_escena).map(c => (c.inicio || 0) + (c.dur != null ? c.dur : c.dur_estimada_seg || 0))).toFixed(2);
+  esc.clips.forEach(c => { if (c.cubre_escena) c.dur = esc.dur; });
+}
 function aV2(D) {
   const voces = {}, uso = new Set();
   const nota = id => { if (id) uso.add(id); };
@@ -93,11 +109,11 @@ function aV2(D) {
         if (k === 'hoy') { c.voces_por_nino = {}; (D.para || []).forEach(q => { const id = m.hoy + '-' + (q === 'david' ? 'd' : 's'); c.voces_por_nino[q] = id; nota(id); }); }
         if (k === 'voces') (Array.isArray(m.voces) ? m.voces : Object.values(m.voces || {}).flat()).forEach(nota);
       });
-      return { archivo: e2(i + 1), esc };
+      completarTiempos(esc); return { archivo: e2(i + 1), esc };
     }
     esc.clips = []; const cur = { t: 0 }; let n = 0; const mas = (clip) => { clip.id = 'c' + (++n); esc.clips.push(clip); return clip; };
     clipsDePasos(m.pasos || [], esc, mas, nota, cur);
-    return { archivo: e2(i + 1), esc };
+    completarTiempos(esc); return { archivo: e2(i + 1), esc };
   });
   Object.keys(D.textos || {}).forEach(id => { voces[id] = { texto: D.textos[id] }; });
   Object.keys(voces).concat([...uso]).forEach(id => {

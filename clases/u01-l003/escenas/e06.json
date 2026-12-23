@@ -57,7 +57,8 @@
    "tipo": "sil",
    "despues_de": "c1",
    "id": "c2",
-   "inicio_nominal": true
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
   },
   {
    "paso": 1,
@@ -122,7 +123,8 @@
    "tipo": "sil",
    "despues_de": "c4",
    "id": "c5",
-   "inicio_nominal": true
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
   },
   {
    "paso": 2,
@@ -199,7 +201,9 @@
    "tipo": "sil",
    "despues_de": "c7",
    "id": "c8",
-   "inicio_nominal": true
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
   }
- ]
+ ],
+ "dur": 31.55
 }

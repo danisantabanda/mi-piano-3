@@ -242,7 +242,8 @@
    "tipo": "sil",
    "despues_de": "c14",
    "id": "c15",
-   "inicio_nominal": true
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
   },
   {
    "paso": 6,
@@ -308,7 +309,8 @@
    "tipo": "sil",
    "despues_de": "c17",
    "id": "c18",
-   "inicio_nominal": true
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
   },
   {
    "paso": 7,
@@ -439,5 +441,6 @@
     "desfase": 0
    }
   }
- ]
+ ],
+ "dur": 66.03
 }

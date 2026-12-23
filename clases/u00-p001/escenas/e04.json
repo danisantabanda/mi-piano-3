@@ -7,14 +7,21 @@
    "pista": "plantilla",
    "plantilla": "guia",
    "v1": {},
-   "id": "c1"
+   "id": "c1",
+   "inicio": 0,
+   "cubre_escena": true,
+   "tiempo_estimado": true,
+   "dur": 19.88
   },
   {
    "pista": "texto_guia",
    "v1": {
     "hoja": "david-pre1"
    },
-   "id": "c2"
+   "id": "c2",
+   "inicio": 0,
+   "dur": 2,
+   "tiempo_estimado": true
   },
   {
    "pista": "voz",
@@ -26,7 +33,11 @@
      "bp1-032"
     ]
    },
-   "id": "c3"
+   "id": "c3",
+   "inicio": 0,
+   "dur": 19.88,
+   "tiempo_estimado": true
   }
- ]
+ ],
+ "dur": 19.88
 }

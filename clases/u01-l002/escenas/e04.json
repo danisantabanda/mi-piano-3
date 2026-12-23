@@ -136,7 +136,8 @@
    "tipo": "sost",
    "despues_de": "c7",
    "id": "c8",
-   "inicio_nominal": true
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
   },
   {
    "paso": 4,
@@ -231,7 +232,8 @@
    "tipo": "sost",
    "despues_de": "c13",
    "id": "c14",
-   "inicio_nominal": true
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
   },
   {
    "paso": 6,
@@ -246,5 +248,6 @@
    "despues_de": "c14",
    "id": "c15"
   }
- ]
+ ],
+ "dur": 51.19
 }

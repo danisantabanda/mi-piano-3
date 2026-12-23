@@ -7,14 +7,21 @@
    "pista": "plantilla",
    "plantilla": "cierre",
    "v1": {},
-   "id": "c1"
+   "id": "c1",
+   "inicio": 0,
+   "cubre_escena": true,
+   "tiempo_estimado": true,
+   "dur": 8.9
   },
   {
    "pista": "texto_guia",
    "v1": {
     "titulo": "Lección 2"
    },
-   "id": "c2"
+   "id": "c2",
+   "inicio": 0,
+   "dur": 2,
+   "tiempo_estimado": true
   },
   {
    "pista": "voz",
@@ -25,7 +32,10 @@
    "voces_por_nino": {
     "sarah": "b-c2-022-s",
     "david": "b-c2-022-d"
-   }
+   },
+   "inicio": 0,
+   "dur": 6.25,
+   "tiempo_estimado": true
   },
   {
    "pista": "voz",
@@ -33,28 +43,41 @@
     "prox": "b-c2-023"
    },
    "id": "c4",
-   "voz": "b-c2-023"
+   "voz": "b-c2-023",
+   "inicio": 6.25,
+   "dur": 2.65,
+   "tiempo_estimado": true
   },
   {
    "pista": "texto_guia",
    "v1": {
     "textoHoy": "Hoy: la blanca, que dice taaan."
    },
-   "id": "c5"
+   "id": "c5",
+   "inicio": 6.25,
+   "dur": 2.65,
+   "tiempo_estimado": true
   },
   {
    "pista": "texto_guia",
    "v1": {
     "textoProx": "Próxima lección: un silencio."
    },
-   "id": "c6"
+   "id": "c6",
+   "inicio": 6.25,
+   "dur": 2.65,
+   "tiempo_estimado": true
   },
   {
    "pista": "dibujo",
    "v1": {
     "dib": "blanca"
    },
-   "id": "c7"
+   "id": "c7",
+   "inicio": 6.25,
+   "dur": 2.65,
+   "tiempo_estimado": true
   }
- ]
+ ],
+ "dur": 8.9
 }

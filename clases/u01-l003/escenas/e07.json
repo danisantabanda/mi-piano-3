@@ -7,7 +7,11 @@
    "pista": "plantilla",
    "plantilla": "duo",
    "v1": {},
-   "id": "c1"
+   "id": "c1",
+   "inicio": 0,
+   "cubre_escena": true,
+   "tiempo_estimado": true,
+   "dur": 12.74
   },
   {
    "paso": 0,
@@ -57,7 +61,9 @@
    "tipo": "sost",
    "despues_de": "c3",
    "id": "c4",
-   "inicio_nominal": true
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
   }
- ]
+ ],
+ "dur": 12.74
 }

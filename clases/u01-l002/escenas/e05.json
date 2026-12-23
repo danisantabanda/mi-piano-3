@@ -7,14 +7,21 @@
    "pista": "plantilla",
    "plantilla": "guia",
    "v1": {},
-   "id": "c1"
+   "id": "c1",
+   "inicio": 0,
+   "cubre_escena": true,
+   "tiempo_estimado": true,
+   "dur": 14.36
   },
   {
    "pista": "texto_guia",
    "v1": {
     "hoja": "sarah-l2"
    },
-   "id": "c2"
+   "id": "c2",
+   "inicio": 0,
+   "dur": 2,
+   "tiempo_estimado": true
   },
   {
    "pista": "voz",
@@ -34,7 +41,11 @@
      ]
     }
    },
-   "id": "c3"
+   "id": "c3",
+   "inicio": 0,
+   "dur": 14.36,
+   "tiempo_estimado": true
   }
- ]
+ ],
+ "dur": 14.36
 }
