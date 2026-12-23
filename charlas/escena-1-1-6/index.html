@@ -94,7 +94,7 @@ html,body{margin:0;height:100%;background:var(--fd);color:var(--tinta);font-fami
 <script>
 'use strict';
 const $=s=>document.querySelector(s),el=(p,c)=>{const e=document.createElement('div');if(c)e.className=c;p.appendChild(e);return e};
-const TX={busca:'Busca dos negras juntas.',casa:'Aquí al lado vive DO.',otro:'Busca otro.',vecina:'Y sus vecinas: RE…',ymi:'…y MI.',canta:'Canta y toca, igual que yo.',bien:'Bien.',bb127:'Cuando quieras, toca.'};
+const TX={busca:'Busca dos negras juntas… ahora tócalas.',casa:'Aquí al lado vive DO.',otro:'Busca otro.',vecina:'Y sus vecinas: RE…',ymi:'…y MI.',canta:'Canta y toca, igual que yo.',bien:'Bien.',bb127:'Cuando quieras, toca.'};
 const GAN={};
 /* lo que canta Bach en cada frase, y cuánto antes del pulso empieza la grabación */
 const CANTO={c1:'DO, RE, MI',c2:'MI, RE, DO',c3:'DO, RE, MI, RE, DO',c4:'MI, RE, DO, RE, MI'},ANTES=.04;
@@ -223,7 +223,7 @@ const MOM=[
 ['Las dos negras',async()=>{
   cerca(false);await dorm(.4);tecl(true);await dorm(.6);
   /* valen juntas o una después de la otra */
-  let u=null;const o=await encuentra('busca',n=>{const p=PAR(n);if(!p){u=null;return 0}if(u&&u.p===p&&u.n!==n&&now()-u.t<3)return p;u={p,n,t:now()};return 0},[[7,[61,63]]],[61,63],3);
+  let u=null;const o=await encuentra('busca',n=>{const p=PAR(n);if(!p){u=null;return 0}if(u&&u.p===p&&u.n!==n&&now()-u.t<3)return p;u={p,n,t:now()};return 0},[[9,[61,63]]],[61,63],4.6);
   S.oct=o;S.oct=Math.max(4,Math.min(6,o));techo(S.oct);await dorm(.35)}],
 ['La casa de DO',async()=>{
   cerca(false);tecl(true);S.oct=S.oct||5;techo(S.oct);const d=S.oct*12;await dorm(.15);
