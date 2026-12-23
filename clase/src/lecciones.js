@@ -68,11 +68,11 @@ async function mBienvenida() {
     ES({ fondo: 'estudio-dia', tira: 1, kb: false, bach: null }); ninoPie(430);
   } else if (tipo === 'l1' && n === 'david') await dormir(.5);
   A.padOn(3.5); // un pad muy suave apoya la preparación y la respiración
-  // postura: cuatro gestos; Bach lo hace y lo dice, al lado el niño de la clase hace lo mismo, «Ahora tú.» y 3 s de silencio
+  // postura: cuatro gestos; Bach lo hace y lo dice, al lado el niño de la clase hace lo mismo, un silencio corto
   const parte = [['banco', 'banco', 'b-gen-p01'], ['pies', 'pies', n === 'david' ? 'b-gen-p02b' : 'b-gen-p02'], ['espalda', 'espalda', 'b-gen-p03'], ['mano', 'mano', 'b-gen-p04']];
   if (posturaCompleta(n, tipo)) {
     V.bach(null); V.limpiarPj();
-    for (let i = 0; i < parte.length; i++) { posturaVista(parte[i][0], n); V.chips(parte.map(p => [p[0], p[1]]), i); V.palabras(parte[i][1], null); await bach(parte[i][2]); await dormir(i === 0 ? 3 : 2.1); } // «Ahora tú.» solo en el primer gesto; en los demás basta la instrucción
+    for (let i = 0; i < parte.length; i++) { posturaVista(parte[i][0], n); V.chips(parte.map(p => [p[0], p[1]]), i); V.palabras(parte[i][1], null); await bach(parte[i][2]); await dormir(2.1); } // sin «Ahora tú» ni su pausa (pedido de Daniel): basta la instrucción
     quitaPostura(); V.bach('libro', 'g', 'der'); ninoPie(430);
   } else { V.bach('libro', 'g', 'der'); await bach('b-gen-011'); }
   V.chips(null); const pb5 = bach('b-gen-p05'); await respira(2); await pb5;
