@@ -943,19 +943,10 @@ const Hojas = (() => {
   };
   // la miniatura de un pentagrama con su clave (para unir cada mano con su clave)
   function miniClave(x, yy, k) { const s = 2.6, y0 = yy - 2 * s; let g = ''; for (let i = 0; i < 5; i++) g += L(x - 20, y0 + i * s, x + 20, y0 + i * s, .35); return g + (k === 'f' ? claveFa(x - 16, y0, s) : '<g transform="translate(' + (x - 12) + ' ' + (y0 + 2.9 * s) + ')" fill="none" stroke="' + TINTA + '" stroke-width=".4" stroke-linecap="round" stroke-linejoin="round"><path d="M.2 6.5L.2-6.9C.2-11 3.9-11 3.5-7.3C3.1-3.8-3.9-2.8-3.5 1.6C-3.1 4.7 1.9 4.8 2.4 1.2C3-2.5-1.2-3.3-1.4.4M.2 6.5C.2 9 -2.4 9.4-2.4 7.2"/></g>'); }
-  // 1.1.7: UNA sola hoja para Sarah y David (Daniel, 22-dic): solo colorear, con el arcoíris de las notas; dedos en azul
-  const NC = [['DO', '#ff5a5a'], ['RE', '#ff9a3c'], ['MI', '#ffd046']];
-  const muestra = (x, y) => NC.map(([n, c], i) => '<circle cx="' + (x + i * 24) + '" cy="' + (y - 1.3) + '" r="2.6" fill="' + c + '"/>' + TX(x + i * 24 + 4.5, y, n, { s: 4.4, a: 'start' })).join('');
-  const BU = {
-    uTeclas: (op, y) => encab(14, y, '1', 'DO, RE y MI', 'Colorea cada tecla de su color.') + muestra(128, y) + teclado(20, y + 13, 170, 50, 8, { dosNegras: true, etiquetas: { 0: 'DO', 1: 'RE', 2: 'MI' } }),
-    uMano: (op, y) => { const m = mano(op, 'der', 78, y + 18, 46, { 1: 'DO', 2: 'RE', 3: 'MI' }); return encab(14, y, '2', 'Mi mano', 'Colorea de azul los dedos de DO, RE y MI.') + m.svg; },
-    uNotas: (op, y) => { const P = pauta(16, y + 16, 178, 6); let g = encab(14, y, '3', 'Las notas', 'Colorea cada nota de su color.') + muestra(128, y) + P.svg; [0, 1, 2].forEach(i => { const x = 70 + i * 40; if (i === 0) g += adicional(x, P.y(0), 6); g += negra(x, P.y(i), 6, { traza: true }) + TX(x, P.y(0) + 10, NC[i][0], { s: 4.4 }); }); return g; },
-  };
   Object.assign(B2, BM);
   Object.assign(B2, BN);
   Object.assign(B2, BD, BR);
   const GUIAS = {
-    'clase-1-1': { nino: 'Sarah y David', titulo: 'Mi guía', leccion: 'Clase 1.1', tab: '1.1', cara: ['sarah', 'david'], bloques: ['uTeclas', 'uMano', 'uNotas'] },
     'sarah-l1': { nino: 'Sarah', leccion: 'Lección 1', tab: 'S1', cara: 'sarah', bloques: ['manos', 'teclado', 'negra'] },
     'david-preludio': { nino: 'David', leccion: 'Preludio', tab: 'Pre', cara: 'david', bloques: ['estrellas', 'doRe', 'palmas'] },
     'sarah-l2': { nino: 'Sarah', leccion: 'Lección 2', tab: 'S2', cara: 'sarah', bloques: ['figuras', 'cincoDedos', 'blanca'] },
@@ -1004,15 +995,14 @@ const Hojas = (() => {
   const CARAS = { sarah: [634, 653], david: [517, 649] }; // px de clase/arte/cara-<id>-color.png
   const BLOQUES = { manos: (op, y) => bloqueManos(op, y), negra: (op, y) => bloqueNegra(y), teclado: (op, y) => bloqueTeclado(y, op.nino), estrellas: (op, y) => bloqueEstrellas(y), doRe: (op, y) => bloqueDoRe(y), palmas: (op, y) => bloquePalmas(y), figuras: (op, y) => bloqueFiguras(y), cincoDedos: (op, y) => { BASE = op.base; return bloqueCincoDedos(y); }, blanca: (op, y) => bloqueBlanca(y) };
   Object.assign(BLOQUES, B2);
-  Object.assign(BLOQUES, BU);
   const MARCOS = [[44, 78], [128, 76], [210, 72]]; // [arriba, alto] de cada bloque (mm); 6 mm entre ellos
   // la hoja entera (210 × 297 mm)
   const hoja = (id, op) => {
     const G = GUIAS[id]; op = Object.assign({ base: 'arte/', nino: G.nino }, op || {});
     let g = '<rect x="0" y="0" width="210" height="297" fill="#fff"/>';
     // encabezado: sello a color, nombre grande, su cara en línea
-    g += sello(id, 24, 23, 10.5) + TX(40, 22, G.titulo || 'Guía de ' + G.nino, { s: 15, fam: SER, i: 1, a: 'start' }) + TX(40, 32, G.leccion + ' · Mi Piano · El cuaderno de Bach', { s: 4.6, a: 'start', c: GRIS, w: 400 });
-    let xc = 196; [].concat(G.cara).reverse().forEach(c => { const [cw, ch] = CARAS[c], hh = 34, ww = cw / ch * hh; xc -= ww; g += '<image href="' + op.base + 'cara-' + c + '-color.png" x="' + xc.toFixed(2) + '" y="5" width="' + ww.toFixed(2) + '" height="' + hh + '" preserveAspectRatio="none"/>'; });
+    g += sello(id, 24, 23, 10.5) + TX(40, 22, 'Guía de ' + G.nino, { s: 15, fam: SER, i: 1, a: 'start' }) + TX(40, 32, G.leccion + ' · Mi Piano · El cuaderno de Bach', { s: 4.6, a: 'start', c: GRIS, w: 400 });
+    const [cw, ch] = CARAS[G.cara], hh = 34, ww = cw / ch * hh; g += '<image href="' + op.base + 'cara-' + G.cara + '-color.png" x="' + (196 - ww).toFixed(2) + '" y="5" width="' + ww.toFixed(2) + '" height="' + hh + '" preserveAspectRatio="none"/>';
     g += L(14, 41, 196, 41, .8, ORO);
     G.bloques.forEach((b, i) => { const [t, a] = MARCOS[i]; g += '<rect x="10" y="' + t + '" width="190" height="' + a + '" rx="4" fill="none" stroke="' + TINTA + '" stroke-width=".6"/>' + BLOQUES[b](op, t + 9); });
     if (op.activo != null) G.bloques.forEach((b, i) => { const [t, a] = MARCOS[i]; g += i === op.activo ? '<rect x="8.5" y="' + (t - 1.5) + '" width="193" height="' + (a + 3) + '" rx="5" fill="none" stroke="' + ORO + '" stroke-width="1.6"/>' : '<rect x="9" y="' + (t - 1) + '" width="192" height="' + (a + 2) + '" rx="4" fill="#fff" fill-opacity=".62"/>'; });
