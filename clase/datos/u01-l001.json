@@ -13,6 +13,7 @@
  "textos": {
   "b-eco-001": "Ahora, un poquito más arriba."
  },
+ "para_avanzar": { "ej": ["final-tres", "final-tempo"], "tocadas": 39 },
  "momentos": [
   {
    "tipo": "escena",

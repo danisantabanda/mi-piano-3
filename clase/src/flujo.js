@@ -88,14 +88,16 @@ function respiran(p) {
 // ---------- ¿Quién toca hoy? ----------
 // el orden de las lecciones de cada niño: las de código (Preludio, L1) y, después, las que salen de la fábrica (clase/datos)
 function secuenciaDe(n) { const F = Object.values(Fabrica.DATOS).filter(d => (d.para || []).includes(n)).map(d => d.tipo).filter(t => t !== 'l1'), esP = t => /^p\d+$/.test(t), P = F.filter(esP).sort((a, b) => a.slice(1) - b.slice(1)); /* los Preludios de David van antes de la Lección 1 */ return (n === 'david' ? P.concat(['preludio', 'l1']) : ['l1']).concat(F.filter(t => !esP(t))); }
+// superada = terminada y puede avanzar (las de antes del registro no llevan «avanza» y cuentan)
+const superadas = n => G.d.ninos[n].hechas.filter(h => h.avanza !== false).map(h => h.id);
 function lecciónSiguiente(n) {
   const k = G.d.ninos[n], seq = secuenciaDe(n), hoy = Dia.hoy();
-  const hechas = k.hechas.map(h => h.id);
+  const hechas = superadas(n);
   if (k.ultima === hoy || k.cierreAmable === hoy) return { ya: true }; // cierreAmable: hoy se cerró con «mañana seguimos» (3.er aporreo)
   const s = seq.find(x => !hechas.includes(x)); return s ? { id: s } : { ninguna: true };
 }
 // la próxima lección que le toca a n (sin mirar si ya hizo hoy), o null si ya hizo todas las que existen
-function lecciónProxima(n) { const seq = secuenciaDe(n), hechas = G.d.ninos[n].hechas.map(h => h.id); return seq.find(x => !hechas.includes(x)) || null; }
+function lecciónProxima(n) { const seq = secuenciaDe(n), hechas = superadas(n); return seq.find(x => !hechas.includes(x)) || null; }
 async function quienToca(post) {
   const flujo = ++Flujo.activo; C.pantalla = 'quien'; C.quien = null; V.fondo('rincon-dia'); V.limpiarPj(); V.tira(0); V.btnPausa.style.display = 'none'; V.palabras(null);
   { const pp = V.pantallas.portada; if (pp) { pp.style.transition = 'none'; pp.style.opacity = 0; pp.classList.remove('on'); } const pc0 = V.pantallas.cuaderno; if (pc0) { pc0.classList.remove('on'); pc0.style.transition = 'opacity .8s'; pc0.style.opacity = 0; setTimeout(() => { if (C.pantalla === 'quien') pc0.innerHTML = ''; }, 900); } }
@@ -132,7 +134,7 @@ async function yaHizo(n) {
   C.pantalla = 'ya-hizo'; V.pantalla('quien', false); V.fondo('sala-tarde'); V.limpiarPj(); V.kb.mostrar(false); V.bach('libro', 'g', 'izq'); const k = G.d.ninos[n], h = k.hechas[k.hechas.length - 1] || { id: 'l1' };
   const P = paginaHTML(h.id, n), pc = V.pantalla('cuaderno', true); pc.style.opacity = ''; pc.style.transition = ''; pc.style.background = 'rgba(14,8,2,.35)'; pc.innerHTML = '<div class="pagina der">' + P.html + '<div class="sello-hoy">JSB</div></div>'; /* tarjeta al 46 % a la derecha, con el sello JSB de hoy */ plumaEn($('#l-hoy'), P.hoy, .1); plumaEn($('#l-prox'), P.prox, .1);
   // volver a entrar el mismo día: nunca se queda fuera → puede repetir la lección de hoy (DO del medio) o adelantar la de mañana (RE)
-  const hoyOk = k.ultima === Dia.hoy(), prox0 = lecciónProxima(n), rid = hoyOk ? h.id : (prox0 || h.id), prox = hoyOk ? prox0 : null, tarj = (tecla, txt) => '<div style="background:#fffdf3;border:4px solid #c9971a;border-radius:16px;padding:8px 16px;font:700 21px Andika,sans-serif;color:#2c1a0c;text-align:center;box-shadow:0 6px 14px rgba(0,0,0,.35)"><div style="font-size:17px;color:#1d3a8a">' + tecla + '</div>' + txt + '</div>';
+  const hoyOk = k.ultima === Dia.hoy(), prox0 = lecciónProxima(n), rid = hoyOk ? h.id : (prox0 || h.id), prox = hoyOk && prox0 !== h.id ? prox0 : null /* si aún no puede avanzar, no se ofrece RE */, tarj = (tecla, txt) => '<div style="background:#fffdf3;border:4px solid #c9971a;border-radius:16px;padding:8px 16px;font:700 21px Andika,sans-serif;color:#2c1a0c;text-align:center;box-shadow:0 6px 14px rgba(0,0,0,.35)"><div style="font-size:17px;color:#1d3a8a">' + tecla + '</div>' + txt + '</div>';
   const op = document.createElement('div'); op.id = 'ya-opciones'; op.style.cssText = 'position:absolute;left:0;right:0;bottom:176px;display:flex;gap:22px;justify-content:center;z-index:40;pointer-events:none';
   op.innerHTML = tarj('Toca DO del medio', hoyOk ? 'Hacer otra vez la lección de hoy' : 'Repasar mi última lección') + (prox ? tarj('Toca RE', 'Hacer la lección de mañana') : '') + tarj('Tecla más aguda', 'Escuchar a Mozart') + tarj('Tecla más grave', 'No soy yo · otro niño'); pc.appendChild(op); V.kb.mostrar(true, { lo: 48, hi: 72 }); V.kb.pista(prox ? [60, 62] : [60], true);
   if (prox0) { await Voz.decir('bach', 'b-gen-005'); await Voz.decir('bach', 'b-gen-036'); } else if (hoyOk) { await bachOTexto('b-fin-001'); } else { await bachOTexto('b-fin-002'); } await Voz.decir('bach', 'b-gen-030'); // solo oír su página o escuchar a Mozart (sin dúo libre, decisión de Daniel)
@@ -211,7 +213,8 @@ const Clase = {
     A.padOff(1); C.clase.enMomento = false; wakeLock(false); V.btnPausa.style.display = 'none'; Quieto.parar(); Quieto.alQuieto = null;
     if (fin === 'completa' && !op.prueba) {
       reg.dur = +(T.vt - reg.t0 + acum0).toFixed(1); { const pt = Math.max(1, (T.vt - reg.t0) - (reg.lapiz || 0)); reg.manosPct = Math.round(100 * Math.min(1, ((C.manos && C.manos.seg) || 0) / pt)); } reg.frases = (C.frases || []).length; reg.cnt = Object.assign({}, C.cnt);
-      k.hechas.push({ id: tipo, fecha: hoy }); k.ultima = hoy; k.parcial = null; k.reg[tipo] = reg; G.guardar();
+      const hecha = { id: tipo, fecha: hoy }, D = L.datos; k.hechas.push(hecha); k.ultima = hoy;
+      if (D && D.para_avanzar) hecha.avanza = Registro.puedeAvanzar(n, D.id, D.para_avanzar, k.hechas.filter(h => h.id === tipo).map(h => h.fecha)); k.parcial = null; k.reg[tipo] = reg; G.guardar();
     } else if (fin === 'terminada' && !op.prueba) { reg.incompleta = true; k.reg[tipo + '-incompleta'] = reg; G.guardar(); }
     if (!op.prueba && fin !== 'error' && fin !== 'otro') { try { Hist.registrar(n, tipo, reg, fin); } catch (e) { console.error(e); } } // historial para las gráficas del panel de papá
     lg('clase-fin', { fin, tipo, dur: +(T.vt - reg.t0).toFixed(1) }); C.ultimaClase = { fin, tipo, nino: n, dur: +(T.vt - reg.t0).toFixed(1) };
@@ -272,7 +275,7 @@ async function sesion() {
     if (rr.fin === 'completa' && G.d.ninos[otro].ultima === hoy) { // los dos ya hicieron su lección: el estudio de noche con una vela
       C.pantalla = 'reposo'; V.fondo('sala-velas'); V.limpiarPj(); V.kb.mostrar(false); V.bach(null); V.vela(true, 1160, 340).classList.add('ll'); await Voz.decir('bach', 'b-gen-027'); lg('reposo', {}); C.reposo = true; await dormirG(120); wakeLock(false); return;
     }
-    if (rr.fin === 'completa' && rr.despues) { const p = rr.despues === 'repetir' ? tipo : lecciónProxima(n); if (p) { encadena = { n, tipo: p, repite: rr.despues === 'repetir' }; continue; } }
+    if (rr.fin === 'completa' && rr.despues) { const p = rr.despues === 'repetir' ? tipo : lecciónProxima(n); if (p && !(rr.despues !== 'repetir' && p === tipo)) { encadena = { n, tipo: p, repite: rr.despues === 'repetir' }; continue; } }
     if (rr.fin === 'otro') { post = null; continue; }
     post = { n, hermanoPendiente: G.d.ninos[otro].ultima !== hoy, otro };
   }

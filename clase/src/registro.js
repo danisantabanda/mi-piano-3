@@ -148,6 +148,19 @@ const Registro = (() => {
     return { porNota, conocidas, aReforzar: flojas.sort((a, b) => a[0] - b[0]).slice(0, 2).map(f => f[1]) };
   }
 
+  // «Para avanzar» (progresion-musical.md §2.5 y §3): el criterio va en los datos de la clase (para_avanzar);
+  // {ej:[…], tocadas:N} = una vuelta de esas con ≥N notas tocadas · {ejercicios:N} = tocó algo en ≥N ejercicios. Sin criterio, basta terminarla.
+  function cumple(nino, clase, crit) {
+    if (!crit) return true;
+    const filas = leer().filas.filter(f => f.nino === nino && f.clase === clase && f.fin !== 'saltado');
+    const tocadas = f => f.notas.filter(n => n[2] != null).length;
+    if (crit.tocadas) return filas.some(f => (!crit.ej || crit.ej.includes(f.ej)) && tocadas(f) >= crit.tocadas);
+    if (crit.ejercicios) return new Set(filas.filter(tocadas).map(f => f.ej)).size >= crit.ejercicios;
+    return true;
+  }
+  // cumple el criterio, o ya la terminó en 3 días distintos (la primera y 2 repeticiones; dos veces el mismo día cuentan una)
+  const puedeAvanzar = (nino, clase, crit, fechas) => new Set(fechas || []).size >= 3 || cumple(nino, clase, crit);
+
   // «Esta semana»: los últimos 7 días, por niño
   function semana(nino) {
     const R = dias(leer(), nino), desde = new Date(Date.parse(hoy()) - 6 * 864e5).toISOString().slice(0, 10);
@@ -171,6 +184,6 @@ const Registro = (() => {
     escribir(d); return nuevas;
   }
 
-  return { LLAVE, abrir, suelta, guardarAbiertas, perfil, semana, copia, unir, casa, leer, ultima: null };
+  return { LLAVE, abrir, suelta, guardarAbiertas, perfil, puedeAvanzar, semana, copia, unir, casa, leer, ultima: null };
 })();
 if (typeof module !== 'undefined') module.exports = Registro;
