@@ -64,8 +64,8 @@ html,body{margin:0;height:100%;background:var(--fd);color:var(--tinta);font-fami
 #burb{position:absolute;left:0;top:0;width:124px;height:124px;margin:-62px;border-radius:50%;opacity:0;border:3px solid rgba(74,126,226,.85);background:radial-gradient(circle at 32% 28%,#fff 0 8%,rgba(255,255,255,.4) 16%,rgba(150,205,255,.3) 45%,rgba(105,160,255,.55) 76%,rgba(240,160,235,.85) 94%);box-shadow:0 0 26px 4px rgba(130,185,255,.95)}
 @media (prefers-reduced-motion:reduce){.bl.pide,.cual .bl:not(.abajo){animation-duration:2.4s}}
 #cP{transition:opacity .6s}#cP.va{opacity:0}
-.pl{position:absolute;inset:0;overflow:hidden;opacity:0;pointer-events:none;background:#000}.pl img{position:absolute;left:0;top:0;width:1600px;height:900px;will-change:transform}
-#negro{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.pl{position:absolute;inset:-6px;overflow:hidden;opacity:0;pointer-events:none;background:#000}.pl img{position:absolute;left:0;top:0;width:100%;height:100%;will-change:transform}
+#negro{position:absolute;inset:-6px;background:#000;opacity:0;pointer-events:none}
 #teclado{height:226px;bottom:12px;transform:translateY(270px)}
 .bl.abajo,.ng.abajo{transform:translateY(5px)}
 @keyframes cual{50%{box-shadow:inset 0 -80px 46px -20px rgba(70,125,255,.75)}}
@@ -82,10 +82,10 @@ html,body{margin:0;height:100%;background:var(--fd);color:var(--tinta);font-fami
 #cam svg{position:absolute;left:0;top:0;overflow:visible}
 #pluma{position:absolute;left:0;top:0;width:264px;height:229px;opacity:0;filter:drop-shadow(-8px 12px 7px rgba(70,30,0,.35))}
 #luz{position:absolute;inset:0;opacity:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle at 50% 38%,rgba(255,238,180,.9),rgba(255,205,100,.35) 40%,transparent 70%)}
-#esc{background:#e9cf9c url(a/1-estudio.webp) 0 0/1600px 900px}
+#esc{background:#000}#tapa::before{content:"";position:absolute;inset:-6px;z-index:-1;background:url(a/2-primer-plano.webp) 50%/cover}
 </style></head><body>
 <div id="marco"><div id="esc">
- <div class="pl" id="p1"><img src="a/1-estudio.webp" alt=""></div><div class="pl" id="p2"><img src="a/2-primer-plano.webp" alt=""></div><div class="pl" id="p3"><img src="a/3-friedemann.webp" alt=""></div><div class="pl" id="p4"><img src="a/4-pluma.webp" alt=""></div><div class="pl" id="p5"><img src="a/5-cuaderno-nuevo.webp" alt=""></div>
+ <div class="pl" id="p2"><img src="a/2-primer-plano.webp" alt=""></div><div class="pl" id="p3"><img src="a/3-friedemann.webp" alt=""></div><div class="pl" id="p4"><img src="a/4-pluma.webp" alt=""></div><div class="pl" id="p5"><img src="a/5-cuaderno-nuevo.webp" alt=""></div>
  <div id="libro"><div id="cam"><img class="bk" src="a/libro.webp" alt=""><svg id="sE" width="1600" height="900"></svg><div id="leaf"><div class="fr"><img src="a/libro.webp" alt=""><svg id="sN" width="592" height="900"></svg></div><div class="rv"><img src="a/libro.webp" alt=""></div></div><img id="pluma" src="a/pluma.webp" alt=""></div></div>
  <div id="luz"></div><canvas id="motas" width="800" height="450" style="position:absolute;width:1600px;height:900px"></canvas><div id="negro"></div>
  <div id="cart"><i></i><span></span></div>
@@ -101,7 +101,7 @@ const TX={sketch_s:'En 1720 empecé un cuaderno para mi hijo Friedemann. Hoy emp
 const GAN={};
 const NOMBRE={sarah:'Sarah',david:'David'};let quien='sarah';
 /* ---------- escala ---------- */
-function medir(){const m=$('#marco'),k=Math.min(m.clientWidth/1600,m.clientHeight/900);$('#esc').style.transform=`scale(${k}) translate(-50%,-50%)`}
+function medir(){const m=$('#marco'),W=m.clientWidth,H=m.clientHeight,k=Math.min(W/1600,H/900),w=Math.floor(1600*k),h=Math.floor(900*k),e=$('#esc').style;e.left=Math.round((W-w)/2)+'px';e.top=Math.round((H-h)/2)+'px';e.transform=`scale(${w/1600},${h/900})`}
 addEventListener('resize',medir);medir();
 /* ---------- audio: todo el tiempo sale del reloj de audio ---------- */
 let ac=null,bus={},buf={},niv={},fuentes=new Set();
@@ -166,20 +166,20 @@ let zi=1;
 function plano(n,z,seg,funde=.6){const e=$('#p'+n);e.style.zIndex=++zi;anim(e,[{opacity:0},{opacity:1}],{d:funde});anim(e.firstChild,[{transform:'scale(1)'},{transform:`scale(${z})`}],{d:seg,easing:'ease-out'})}
 const ponZ=q=>$(q).style.zIndex=++zi;
 /* ---------- el cierre nuevo: cada tecla escribe una letra ---------- */
-const CX=274,BASE=425,TAM=150;/* centro de la página derecha dentro de la hoja, renglón y tamaño del nombre */
+const CX=274,BASE=400,ANCHO=290;let TAM=110;/* centro de la página derecha dentro de la hoja, renglón y tamaño del nombre */
 let letras=[];
 const ORLA=(x,y)=>`<g transform="translate(${x} ${y})" fill="none" stroke="#c9971a" stroke-width="3" stroke-linecap="round"><path d="M-120 0C-80 -14 -50 14 -16 0M120 0C80 -14 50 14 16 0"/><path d="M0 -9L9 0L0 9L-9 0Z" fill="#a3283c" stroke="none"/></g>`;
-function pagina(){const N=NOMBRE[quien],sv=$('#sN');
-  sv.innerHTML=`<defs><radialGradient id="gA"><stop offset="0" stop-color="#ffd24a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient></defs><ellipse id="aura" cx="${CX}" cy="${BASE-46}" rx="250" ry="150" fill="url(#gA)" opacity="0"/><text x="${CX}" y="252" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-weight="700" font-size="46" fill="#1d3a8a">Cuaderno de</text>${ORLA(CX,286)}<text id="mide" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-weight="700" font-size="${TAM}" visibility="hidden">${N}</text>`;
-  const m=$('#mide'),w=m.getComputedTextLength(),x0=CX-w/2;letras=[];
+function pagina(){const N=NOMBRE[quien],sv=$('#sN');TAM=110;
+  sv.innerHTML=`<defs><radialGradient id="gA"><stop offset="0" stop-color="#ffd24a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient></defs><ellipse id="aura" cx="${CX}" cy="${BASE-34}" rx="205" ry="120" fill="url(#gA)" opacity="0"/><text x="${CX}" y="252" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-weight="700" font-size="34" fill="#1d3a8a">Cuaderno de</text>${ORLA(CX,286)}<text id="mide" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-weight="700" font-size="${TAM}" visibility="hidden">${N}</text>`;
+  const m=$('#mide');TAM=Math.min(110,110*ANCHO/m.getComputedTextLength());m.setAttribute('font-size',TAM);const w=m.getComputedTextLength(),x0=CX-w/2;letras=[];
   [...N].forEach((c,i)=>{const x=x0+m.getStartPositionOfChar(i).x,a=m.getSubStringLength(i,1);letras.push({x,a});sv.insertAdjacentHTML('beforeend',`<clipPath id="k${i}"><rect x="${x-24}" y="${BASE-150}" width="0" height="210"/></clipPath><g clip-path="url(#k${i})"><text class="le" x="${x}" y="${BASE}" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-weight="700" font-size="${TAM}" fill="#2c1a0c">${c}</text></g>`)});
-  sv.insertAdjacentHTML('beforeend',`<g id="orF" opacity="0">${ORLA(CX,BASE+72)}</g>`)}
+  sv.insertAdjacentHTML('beforeend',`<g id="orF" opacity="0">${ORLA(CX,BASE+58)}</g>`)}
 /* la pluma: punta en (x,y) de la hoja */
 let pun=[620,120];
 function pluma(pasos,d,op=1){const T=([x,y])=>`translate(${800+x-3}px,${y-226}px)`,k=[pun,...pasos];pun=k[k.length-1];anim('#pluma',k.map(p=>({transform:T(p)})),{d,easing:'linear'});$('#pluma').style.opacity=op}
 function letra(i){const {x,a}=letras[i],R=$(`#k${i} rect`),d=.5;son('pluma','fx',0,.75,1.25,.1+(i%3)*.35).stop(now()+.62);
-  const p=[];for(let j=0;j<=10;j++)p.push([x+a*j/10,BASE-(j%2?8:62+18*Math.sin(j))]);pluma(p,d);
-  anim(R,[{width:'0px'},{width:a+60+'px'}],{d,easing:'linear'})}
+  const p=[];for(let j=0;j<=10;j++)p.push([x+a*j/10,BASE-(j%2?6:46+13*Math.sin(j))]);pluma(p,d);
+  anim(R,[{width:'0px'},{width:a+44+'px'}],{d,easing:'linear'})}
 async function nombre(){
   const L=NOMBRE[quien].length,K=$('#kb');let i=0,ult=now(),libre=0;
   turno('nino');K.classList.add('cual');
@@ -189,12 +189,12 @@ async function nombre(){
   while(i<L){await cuando(()=>i>=L,.2);if(i<L&&now()-ult>8)otra()}/* si no toca, la pluma escribe una letra sola */
   oye=null;await dorm(.75);await cuando(()=>!Object.keys(viv).length,1.5);turno(null)}
 /* ---------- la escena, momento por momento ---------- */
-const CERCA='translate(-480px,-100px) scale(1.3)',ENTERO='translate(0px,0px) scale(1)';
+const CERCA='translate(-865px,-160px) scale(1.55)',ENTERO='translate(0px,0px) scale(1)';
 function abreLibro(){pagina();ponZ('#libro');$('#libro').style.opacity=1;$('#leaf').style.transform='rotateY(0deg)'}
 const MOM=[
 ['El recuerdo',async()=>{
   const k=quien==='sarah'?'sketch_s':'sketch_d',d=buf[k].duration;padEntra();
-  plano(1,1.08,3.4,.8);await dorm(2.9);plano(2,1.12,3.2);await dorm(2.6);
+  plano(2,1.12,4.2,.9);await dorm(3.4);
   /* 3 · entra desde negro, con vela */
   ponZ('#negro');anim('#negro',[{opacity:0},{opacity:1}],{d:.5});padSale(1.6);await dorm(.55);plano(3,1.08,1.8+d*.4+.6,.01);ponZ('#negro');anim('#negro',[{opacity:1},{opacity:0}],{d:2.6,easing:'ease-in'});
   const t=now()+.1;for(const [n,a,l] of [[38,0,7],[45,.9,6.5],[53,2,5.5],[52,3.2,4.5],[81,1.6,3],[76,4,3]])programa(t+a,at=>{const s=piano(n,n>70?.1:.17);s.g.gain.setTargetAtTime(0,at+l,.4);s.stop(at+l+2)});
@@ -221,7 +221,7 @@ const MOM=[
   /* la estrella se acerca y su luz abre Estrellita */
   anim('#cam',[{transform:CERCA},{transform:'translate(-1992px,-674px) scale(2.6)'}],{d:2.2,easing:'cubic-bezier(.5,0,.8,.6)'});ponZ('#luz');anim('#luz',[{opacity:0},{opacity:1}],{d:2.2,easing:'ease-in'});padSale(2.6);await dorm(2.3)}]
 ];
-function limpia(){vuelta++;prog=[];for(const s of fuentes)try{s.stop()}catch(e){}fuentes.clear();padSale(.05);Object.keys(viv).forEach(k=>{delete viv[k]});for(const k in tec)tec[k].classList.remove('abajo','pide');oye=oyeS=null;turno(null);$('#kb').classList.remove('cual');tecl(false);S.sigue=false;$('#esc').querySelectorAll('*').forEach(e=>{if(!$('#teclado').contains(e))e.getAnimations().forEach(a=>a instanceof CSSTransition||a.cancel())});zi=1;for(const q of ['#p1','#p2','#p3','#p4','#p5','#libro','#negro','#luz'])$(q).style.zIndex='';$('#libro').style.opacity=0;$('#pluma').style.opacity=0;$('#sE').innerHTML=$('#sN').innerHTML='';$('#cart').classList.remove('on','arriba')}
+function limpia(){vuelta++;prog=[];for(const s of fuentes)try{s.stop()}catch(e){}fuentes.clear();padSale(.05);Object.keys(viv).forEach(k=>{delete viv[k]});for(const k in tec)tec[k].classList.remove('abajo','pide');oye=oyeS=null;turno(null);$('#kb').classList.remove('cual');tecl(false);S.sigue=false;$('#esc').querySelectorAll('*').forEach(e=>{if(!$('#teclado').contains(e))e.getAnimations().forEach(a=>a instanceof CSSTransition||a.cancel())});zi=1;for(const q of ['#p2','#p3','#p4','#p5','#libro','#negro','#luz'])$(q).style.zIndex='';$('#libro').style.opacity=0;$('#pluma').style.opacity=0;$('#sE').innerHTML=$('#sN').innerHTML='';$('#cart').classList.remove('on','arriba')}
 async function corre(i){
   const mio=++pedido;await abrirAudio();if(mio!==pedido)return;pausa=false;pinta();limpia();$('#tapa').classList.add('no');await new Promise(r=>setTimeout(r,30));if(mio!==pedido)return;
   try{for(let k=i;k<MOM.length;k++){act=k;pinta();await MOM[k][1]();S.sigue=true}act=-1;pinta();$('#tapa h1').textContent='Fin de la escena';$('#tapa p').textContent='Sigue Estrellita.';$('#tapa').classList.remove('no')}catch(e){if(!(e instanceof Fuera))throw e}}
