@@ -124,9 +124,32 @@ const Fabrica = {
   DATOS: {},
   // convierte las notas de un paso: 64 | 'MI' | { n, b }
   nota(x) { return typeof x === 'number' ? { n: x, b: 1 } : { n: x.n, b: x.b || 1 }; },
+  // estado visual del paso (clase/datos: «estado»): lo que hoy se escribe a mano en cada momento de lecciones.js. null limpia lo que el estado ponía.
+  estado(e) {
+    if (!e) return;
+    if ('dedos' in e) V.kb.dedos(e.dedos); if (e.limpiar) V.kb.limpiar(e.limpiar); if ('palabras' in e) V.palabras(e.palabras);
+    if (e.teclado) V.kb.mostrar(true, e.teclado);
+    if ('partitura' in e) { const q = e.partitura; if (!q) V.partitura(null); else { V.partitura(q.datos, q.caja); if (q.dorado) { Part.dor = new Set(q.dorado); Part.dibujar(); } } }
+  },
+  // ¿este paso se hace? `para` (por niño) y `si_tiempo.salta_despues_de_min` (reloj de piano); devuelve 'si' | 'salta' | 'corta'
+  decide(p) {
+    if (p.para && !p.para.includes(S_())) return 'salta';
+    const t = p.si_tiempo; if (!t) return 'si';
+    if (t.corta_despues_de_min != null && pianoT() >= t.corta_despues_de_min * 60) return 'corta';
+    if (!t.nunca_salta && t.salta_despues_de_min != null && pianoT() >= t.salta_despues_de_min * 60) { if (t.registro) lg(t.registro, { paso: p.ej && p.ej.tag || '' }); return 'salta'; }
+    return 'si';
+  },
+  // elogio según el resultado del paso, una sola vez por indicador (hoy `bachDijo`)
+  async elogio(p, r, D) {
+    const e = p.elogio_si; if (!e || !r) return;
+    const cumple = e.cuando === 'falla' ? r.ok === false : e.cuando === 'ok_sin_fuerza_mala' ? r.ok && !r.fuerzaMala : !!r.ok;
+    Fabrica.dicho = Fabrica.dicho || {}; if (!cumple || (e.una_vez && Fabrica.dicho[e.una_vez])) return;
+    if (e.una_vez) Fabrica.dicho[e.una_vez] = true; await bach(e.voz);
+  },
   async paso(p, D) {
+    if (p.estado !== undefined) Fabrica.estado(p.estado);
     if (p.escena) ES(p.escena);
-    if (p.voz) { if (p.pausaAntes) await dormir(p.pausaAntes); if (p.texto) V.aviso(p.texto); await bach(p.voz); }
+    if (p.voz) { if (p.pausaAntes) await dormir(p.pausaAntes); if (p.texto) V.aviso(p.texto); await bach(p.voz, p.quedar === false ? { quedar: false } : undefined); }
     if (p.invencion) invencionSuena(p.invencion);
     if (p.tic) { try { V.tic(p.tic.pose, p.tic.x, p.tic.y, p.tic.esc); } catch (e) { } }
     if (p.moz) await moz(p.moz);
@@ -152,7 +175,14 @@ const Fabrica = {
     if (p.aviso === null) V.aviso(null);
   },
   async duoAntes(m) { for (const p of (m.antes || [])) await Fabrica.paso(p, m); },
-  async pasos(m, D) { for (const p of m.pasos) { const r = await Fabrica.paso(p, D); if (r && r.ok === false && p.siFalla) await Fabrica.paso(p.siFalla, D); } },
+  async pasos(m, D) {
+    Fabrica.dicho = {};
+    for (const p of m.pasos) {
+      const d = Fabrica.decide(p); if (d === 'corta') break; if (d === 'salta') continue;
+      const r = await Fabrica.paso(p, D); if (r && r.ok === false && p.siFalla) await Fabrica.paso(p.siFalla, D);
+      await Fabrica.elogio(p, r, D);
+    }
+  },
   momento(m, D) {
     if (m.tipo === 'legado') { // andamio de la migración: llama al momento escrito en código (lecciones.js) hasta que se reescriba como datos
       const LEG = { mBienvenida, mRepaso, mLoNuevo, mVecinas, mEstrellita, mGuia, mPractica, mMozart, mCierre };

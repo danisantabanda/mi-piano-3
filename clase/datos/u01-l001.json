@@ -43,9 +43,363 @@
    "fn": "mGuia"
   },
   {
-   "tipo": "legado",
+   "tipo": "pasos",
    "nombre": "Práctica dirigida",
-   "fn": "mPractica"
+   "escena": {
+    "fondo": "sala-tarde",
+    "tira": 5,
+    "kb": {
+     "lo": 48,
+     "hi": 84
+    },
+    "bach": null,
+    "tic": [
+     "posado",
+     690,
+     270,
+     0.6
+    ]
+   },
+   "pasos": [
+    {
+     "estado": {
+      "dedos": {
+       "60": 1
+      },
+      "limpiar": [
+       "piz",
+       "ten"
+      ],
+      "palabras": null,
+      "partitura": null,
+      "teclado": {
+       "lo": 48,
+       "hi": 84
+      }
+     },
+     "voz": "b-c1-032",
+     "quedar": false,
+     "ej": {
+      "tag": "r1 DO dedo 1",
+      "notas": [
+       60,
+       60,
+       60,
+       60
+      ],
+      "modo": "tempo",
+      "pal": "DO",
+      "dedos": {
+       "60": 1
+      },
+      "pista": "tenue",
+      "id": "b-c1-032"
+     }
+    },
+    {
+     "estado": {
+      "dedos": {
+       "62": 2
+      },
+      "limpiar": [
+       "piz",
+       "ten"
+      ],
+      "palabras": null,
+      "partitura": null,
+      "teclado": {
+       "lo": 48,
+       "hi": 84
+      }
+     },
+     "voz": "b-c1-082",
+     "quedar": false,
+     "ej": {
+      "tag": "r2 RE dedo 2",
+      "notas": [
+       62,
+       62,
+       62,
+       62
+      ],
+      "modo": "tempo",
+      "pal": "RE",
+      "dedos": {
+       "62": 2
+      },
+      "pista": "tenue",
+      "id": "b-c1-082"
+     },
+     "si_tiempo": {
+      "salta_despues_de_min": 9.5,
+      "registro": "practica-corta"
+     }
+    },
+    {
+     "estado": {
+      "dedos": {
+       "64": 3
+      },
+      "limpiar": [
+       "piz",
+       "ten"
+      ],
+      "palabras": null,
+      "partitura": null,
+      "teclado": {
+       "lo": 48,
+       "hi": 84
+      }
+     },
+     "voz": "b-c1-083",
+     "quedar": false,
+     "ej": {
+      "tag": "r3 MI suave",
+      "notas": [
+       64,
+       64,
+       64,
+       64
+      ],
+      "modo": "tempo",
+      "pal": "MI · p suave",
+      "dedos": {
+       "64": 3
+      },
+      "fuerza": {
+       "max": 55
+      },
+      "pista": "tenue",
+      "id": "b-c1-083"
+     },
+     "si_tiempo": {
+      "salta_despues_de_min": 9.5,
+      "registro": "practica-corta"
+     },
+     "elogio_si": {
+      "voz": "b-c1-061",
+      "cuando": "ok_sin_fuerza_mala",
+      "una_vez": "practica"
+     }
+    },
+    {
+     "estado": {
+      "dedos": null,
+      "limpiar": [
+       "piz",
+       "ten"
+      ],
+      "palabras": null,
+      "partitura": null,
+      "teclado": {
+       "lo": 48,
+       "hi": 84
+      }
+     },
+     "voz": "b-c1-084",
+     "quedar": false,
+     "ej": {
+      "tag": "r4 DO RE MI RE",
+      "notas": [
+       60,
+       62,
+       64,
+       62
+      ],
+      "modo": "ritmo",
+      "pal": [
+       "DO",
+       "RE",
+       "MI",
+       "RE"
+      ],
+      "pista": "sigue",
+      "id": "b-c1-084"
+     },
+     "si_tiempo": {
+      "salta_despues_de_min": 9.5,
+      "registro": "practica-corta"
+     }
+    },
+    {
+     "estado": {
+      "dedos": null,
+      "limpiar": [
+       "piz",
+       "ten"
+      ],
+      "palabras": null,
+      "partitura": {
+       "datos": {
+        "medidas": [
+         [
+          [
+           76,
+           1
+          ],
+          [
+           76,
+           1
+          ]
+         ],
+         [
+          [
+           74,
+           1
+          ],
+          [
+           74,
+           1
+          ]
+         ]
+        ],
+        "sinCompas": false,
+        "cuantos": 2,
+        "yIni": 70,
+        "titulo": "Mozart, K. 265 (ejercicio)",
+        "desde": 0
+       },
+       "caja": {
+        "top": 150,
+        "h": 190,
+        "w": 620
+       },
+       "dorado": [
+        "0:0",
+        "0:1",
+        "1:0",
+        "1:1"
+       ]
+      },
+      "teclado": {
+       "lo": 48,
+       "hi": 84
+      }
+     },
+     "voz": "b-c1-085",
+     "quedar": false,
+     "ej": {
+      "tag": "r5 MI MI RE RE (Mozart)",
+      "notas": [
+       64,
+       64,
+       62,
+       62
+      ],
+      "modo": "tempo",
+      "pal": [
+       "MI",
+       "MI",
+       "RE",
+       "RE"
+      ],
+      "part": true,
+      "pista": "tenue",
+      "id": "b-c1-085"
+     },
+     "si_tiempo": {
+      "nunca_salta": true
+     },
+     "elogio_si": {
+      "voz": "b-c1-062",
+      "cuando": "ok",
+      "una_vez": "practica"
+     }
+    },
+    {
+     "estado": {
+      "dedos": null,
+      "limpiar": [
+       "piz",
+       "ten"
+      ],
+      "palabras": null,
+      "partitura": null,
+      "teclado": {
+       "lo": 60,
+       "hi": 84
+      }
+     },
+     "voz": "b-c1-086",
+     "quedar": false,
+     "ej": {
+      "tag": "r6 MI MI RE RE agudos",
+      "notas": [
+       76,
+       76,
+       74,
+       74
+      ],
+      "modo": "tempo",
+      "pal": [
+       "MI",
+       "MI",
+       "RE",
+       "RE"
+      ],
+      "fuerza": {
+       "min": 80,
+       "max": 115
+      },
+      "alto": true,
+      "pista": "tenue",
+      "id": "b-c1-086"
+     },
+     "si_tiempo": {
+      "salta_despues_de_min": 10,
+      "registro": "practica-corta"
+     }
+    },
+    {
+     "estado": {
+      "dedos": null,
+      "limpiar": [
+       "piz",
+       "ten"
+      ],
+      "palabras": null,
+      "partitura": null,
+      "teclado": {
+       "lo": 48,
+       "hi": 84
+      }
+     },
+     "voz": "b-c1-035",
+     "quedar": false,
+     "ej": {
+      "tag": "r7 DO RE MI RE a 72",
+      "notas": [
+       60,
+       62,
+       64,
+       62
+      ],
+      "modo": "tempo",
+      "bpm": 72,
+      "pal": [
+       "DO",
+       "RE",
+       "MI",
+       "RE"
+      ],
+      "pista": "sigue",
+      "id": "b-c1-035"
+     },
+     "si_tiempo": {
+      "corta_despues_de_min": 10.5
+     }
+    },
+    {
+     "estado": {
+      "partitura": null,
+      "dedos": null,
+      "teclado": {
+       "lo": 48,
+       "hi": 84
+      }
+     }
+    }
+   ]
   },
   {
    "tipo": "legado",

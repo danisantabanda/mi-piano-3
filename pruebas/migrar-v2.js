@@ -12,6 +12,12 @@ for (const id of ids) {
   console.log((ok && !sinVoz.length ? 'OK  ' : 'MAL ') + id + ' · voces sin archivo: ' + sinVoz.length + (sinVoz.length ? ' (' + sinVoz.slice(0, 4).join(', ') + '…)' : ''));
   if (!ok || sinVoz.length) mal++; // un id de voz sin archivo hace fallar la prueba
 }
+// clip «canto» (hueco en el esquema, aún no soportado por el motor): {texto, notas, bpm, voz_id, estado, archivo, ancla, acompanamiento}. Regla de Daniel: Bach siempre canta
+// acompañado (piano u otro instrumento) y las voces van secas; `acompanamiento` = id de un clip de la pista musica_sfx o teclado de la misma escena. Obligatorio.
+function canto(escena) {
+  const ids = new Set(escena.clips.filter(c => c.pista === 'musica_sfx' || c.pista === 'teclado').map(c => c.id));
+  return escena.clips.filter(c => c.tipo === 'canto').flatMap(c => !c.acompanamiento ? ['canto ' + c.id + ' sin acompañamiento'] : !ids.has(c.acompanamiento) ? ['canto ' + c.id + ': «' + c.acompanamiento + '» no es un clip de música o teclado de la escena'] : []);
+}
 // reglas de la plantilla «sketch del libro» (equipo/estudios/sketch-libro.md): se aplican a cada escena con tipo sketch_libro
 function sketch(clase, escenas) {
   const R = require('../herramientas/clase-v2/plantillas/sketch-libro.json').reglas, errs = [], sk = Object.values(escenas).filter(e => e.tipo === 'sketch_libro');
@@ -32,5 +38,11 @@ function sketch(clase, escenas) {
   [1, 6].forEach(n => { const mal = Object.assign({}, ej, { planos: Array.from({ length: n }, (_, i) => ({ id: 'p' + i, desde: i, dur: 1 })) }), e = sketch('mal', { e1: mal }); console.log((e.some(x => /planos/.test(x)) ? 'OK  ' : 'MAL ') + 'sketch con ' + n + ' plano(s) debe fallar'); if (!e.some(x => /planos/.test(x))) process.exitCode = 1; });
   console.log((errs.length ? 'MAL ' : 'OK  ') + 'plantilla sketch_libro (ejemplo L2)' + (errs.length ? ': ' + errs.join('; ') : ''));
   if (errs.length) mal++;
+}
+{
+  const base = { clips: [{ id: 'm1', pista: 'musica_sfx' }, { id: 'v1', pista: 'voz' }] }, con = a => ({ clips: base.clips.concat([Object.assign({ id: 'k1', pista: 'voz', tipo: 'canto' }, a)]) });
+  [['canto con acompañamiento', con({ acompanamiento: 'm1' }), 0], ['canto sin acompañamiento', con({}), 1], ['canto acompañado por una voz', con({ acompanamiento: 'v1' }), 1]].forEach(([n, e, n_]) => { const ok = canto(e).length === n_; console.log((ok ? 'OK  ' : 'MAL ') + n + (n_ ? ' debe fallar' : ' pasa')); if (!ok) mal++; });
+  // y en las clases ya migradas, por si alguna trae un canto
+  require('fs').readdirSync(require('path').join(__dirname, '..', 'clases')).filter(x => !x.includes('.')).forEach(id => require('fs').readdirSync(require('path').join(__dirname, '..', 'clases', id, 'escenas')).forEach(f => canto(require('../clases/' + id + '/escenas/' + f)).forEach(x => { console.log('MAL ' + id + ' ' + f + ': ' + x); mal++; })));
 }
 process.exit(mal ? 1 : 0);
