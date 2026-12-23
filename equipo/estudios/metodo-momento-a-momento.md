@@ -36,5 +36,6 @@ El editor (TALLER) sigue en paralelo y debe poder producir escenas así.
 - 1.1.2 aprobada (Daniel, 22-dic: «Genial! la sentí muy bien»), con «Bien.» al terminar la partitura y el pad en la burbuja. Un sonido que sigue de una escena a la otra hace de puente.
 - Orden de trabajo (Daniel, 22-dic): al aprobar con ajustes, primero se le manda el texto del momento siguiente y después se corrige.
 - 1.1.3 (Daniel, 22-dic): el sketch del libro queda tal cual, con su misma voz y sus mismos cortes, pero **empieza en el primer plano de Bach** (sin el plano general). Solo cambia el cierre: cinco teclas cualesquiera escriben su nombre en el cuaderno, Bach lo lee, pasa la página y la pluma dibuja la estrella. Si el niño no toca, cada 8 s la pluma escribe una letra sola.
-- 1.1.4 (Daniel, 22-dic): **no exagerar en gratificación**. Mientras el niño toca no hay premios ni animaciones: solo el piano y la luz azul. Lo lindo va una vez, al final, y corto (las 46 notas aparecen como estrellas). Sin aplauso.
+- 1.1.4 (Daniel, 22-dic): **no exagerar en gratificación**. Mientras el niño toca no hay premios ni animaciones: solo el piano y la luz azul. Lo lindo va una vez, al final, y corto (las 49 notas aparecen como estrellas). Sin aplauso.
 - El piano de la escena espera al niño: la mano izquierda (K. 265, sin cambios) entra con cada nota correcta y toma el pulso que él lleva.
+- En Estrellita el niño toca las 49 notas, también las semicorcheas (compases 7, 15 y 23), con la misma luz azul que las demás (Daniel, 22-dic).

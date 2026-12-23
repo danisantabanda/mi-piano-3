@@ -175,19 +175,18 @@ const turno=q=>{const k=$('#teclado').classList;k.toggle('mio',q==='bach');k.tog
 const grave=(n,at,d,v)=>programa(at,t=>{const s=piano(n,v);s.g.gain.setTargetAtTime(0,t+d*.96,.12);s.stop(t+d+.9)});
 /* ---------- el niño toca la melodía entera; Bach lo sigue ---------- */
 async function cancion(){
-  /* las dos semicorcheas de la partitura (compases 7, 15 y 23) las toca Bach: quedan 46 notas para el niño */
-  const M=DER.filter(x=>x[2]>.3),FL=DER.filter(x=>x[2]<=.3),I=IZQ;let i=0,b=mirar?.62:.8,ant=0,ult=now(),avisos=0;S.fallos=0;
+  /* el niño toca las 49 notas, también las semicorcheas de los compases 7, 15 y 23 (Daniel, 22-dic) */
+  const M=DER,I=IZQ;let i=0,b=mirar?.62:.8,ant=0,ult=now(),avisos=0;S.fallos=0;
   turno('nino');brilla(M[0][0]);
   oye=(n,t,v)=>{ult=t;if(i>=M.length)return;if(n!==M[i][0]){S.fallos++;return}
-    const [,q,d]=M[i];if(ant){const x=(t-ant.t)/(q-ant.q);if(x<1.6)b=Math.max(.4,Math.min(1.1,b*.6+x*.4))}ant={t,q};
+    const [,q,d]=M[i];if(ant&&q-ant.q>.7){const x=(t-ant.t)/(q-ant.q);if(x<1.6)b=Math.max(.4,Math.min(1.1,b*.6+x*.4))}ant={t,q};
     const hasta_=i+1<M.length?M[i+1][1]:q+d;for(const [m,p,l] of I)if(p>=q&&p<hasta_)grave(m,t+(p-q)*b,l*b,.42);
-    const f=FL.find(x=>x[1]>q&&x[1]<hasta_);if(f)bach(f[0],t+(f[1]-q)*b,f[2]*b,.6);
-    i++;S.i=i;brilla(-1);if(i<M.length){const k=i;programa(t+.13,()=>{if(i===k&&oye)brilla(M[k][0])})}else oye=null};
+    i++;S.i=i;brilla(-1);if(i<M.length){const k=i;programa(t+(q%1?.06:.13),()=>{if(i===k&&oye)brilla(M[k][0])})}else oye=null};
   if(mirar)(async()=>{let t=now()+.5;for(const [n,q,d] of M){await dedo(n,t,d*.62*.86,.75);t+=(M[M.findIndex(x=>x[1]===q)+1]||[0,q+d])[1]*.62-q*.62}})().catch(()=>{});
   while(i<M.length){await cuando(()=>i>=M.length,.25);const z=now()-ult;if(z>4&&i<M.length)tec[M[i][0]].classList.add('fuerte');if(z>16+avisos*14&&avisos<2){avisos++;const o=oye;await dice('bb127',0);if(oye!==o)break}}
   oye=null;brilla(-1);await cuando(()=>!Object.keys(viv).length,2);turno(null)}
 /* ---------- las estrellas: una sola vez, al final ---------- */
-function cielo(){const M=DER.filter(x=>x[2]>.3),P=M.map(([n,q])=>[110+q/47*1380,560-(n-60)/9*360]);let h='<defs><radialGradient id="gE"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs>';
+function cielo(){const M=DER,P=M.map(([n,q])=>[110+q/47*1380,560-(n-60)/9*360]);let h='<defs><radialGradient id="gE"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs>';
   for(let k=0;k<70;k++){const x=(k*397)%1600,y=(k*211+k*k*7)%880;h+=`<circle cx="${x}" cy="${y}" r="${1+k%3*.6}" fill="#cfd8ff" opacity="${.18+k%4*.08}"/>`}
   h+=`<polyline id="hilo" points="${P.map(p=>p.map(v=>v.toFixed(1)).join()).join(' ')}" fill="none" stroke="#e8b93c" stroke-width="3" stroke-opacity=".6" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>`;
   P.forEach(([x,y])=>{let p='';for(let i=0;i<10;i++){const g=-Math.PI/2+i*Math.PI/5,R=i%2?6.2:14;p+=(x+Math.cos(g)*R).toFixed(1)+','+(y+Math.sin(g)*R).toFixed(1)+' '}h+=`<g class="es" opacity="0"><circle cx="${x}" cy="${y}" r="27" fill="url(#gE)"/><polygon points="${p}" fill="#ffd866" stroke="#c98c14" stroke-width="1.6" stroke-linejoin="round"/></g>`});
