@@ -839,6 +839,40 @@
    }
   },
   {
+    "tipo": "escena", "nombre": "DO, RE y MI", "ref": "doremi",
+    "figura": {"nombre": "la negra"},
+    "planos": {"fijo": [838, 470, 1.5]},
+    "tiempos": {"pulso_seg": 0.8, "antes_seg": 0.04, "juntas_seg": 3, "ayuda_seg": 4.5, "espera_seg": 22, "invita_seg": 16},
+    "voz_aviso": "b-banco-127",
+    "frases": [
+      {"voz": "b-116-c1", "notas": [[60, 1], [62, 1], [64, 2]]},
+      {"voz": "b-116-c2", "notas": [[64, 1], [62, 1], [60, 2]]},
+      {"voz": "b-116-c3", "notas": [[60, 1], [62, 1], [64, 1], [62, 1], [60, 2]]},
+      {"voz": "b-116-c4", "notas": [[64, 1], [62, 1], [60, 1], [62, 1], [64, 2]]}
+    ],
+    "momentos": [
+      {"id": "negras", "nombre": "Las dos negras", "plano": "fijo", "voz": "b-116-busca", "pistas": [[9, [61, 63]]]},
+      {"id": "casa", "nombre": "La casa de DO", "plano": "fijo", "voz": "b-116-casa", "pista_seg": 1.5, "voz_otro": "b-116-otro", "pista_otro_seg": 6, "pista_tecla_seg": 11},
+      {"id": "vecinas", "nombre": "Las vecinas", "plano": "fijo", "voz": "b-116-vecina", "pista_seg": 1.3, "voz_mi": "b-116-mi", "pista_mi_seg": 0.25},
+      {"id": "canta", "nombre": "Canta y toca", "plano": "fijo", "voz": "b-116-canta", "voz_bien": "b-112-bien"},
+      {"id": "cuaderno", "nombre": "Al cuaderno", "plano": "fijo", "estrellas": 4}
+    ],
+    "lineas": {
+      "b-116-busca": "Busca dos negras juntas… ahora tócalas.",
+      "b-116-casa": "Aquí al lado vive DO.",
+      "b-116-otro": "Busca otro.",
+      "b-116-vecina": "Y sus vecinas: RE…",
+      "b-116-mi": "…y MI.",
+      "b-116-canta": "Canta y toca, igual que yo.",
+      "b-116-c1": "DO, RE, MI",
+      "b-116-c2": "MI, RE, DO",
+      "b-116-c3": "DO, RE, MI, RE, DO",
+      "b-116-c4": "MI, RE, DO, RE, MI",
+      "b-112-bien": "Bien.",
+      "b-banco-127": "Cuando quieras, toca."
+    }
+  },
+  {
    "tipo": "legado",
    "nombre": "Las vecinas de DO: RE y MI",
    "fn": "mVecinas"

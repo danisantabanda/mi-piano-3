@@ -11,6 +11,8 @@ const ESCENAS = { pulso: { corazon: { latidos: [1, 16], v: ['voz'] }, con_tic: {
     relajarse: { p: ['plano_antes', 'plano'], respiraciones: [1, 6], respira_seg: [2, 8], v: ['voz', 'voz_sigue', 'voz_respira'] }, espalda: { p: ['plano'], v: ['voz'] }, pies: { p: ['plano'], v: ['voz'] }, mano: { p: ['plano'], v: ['voz'] }, listos: { p: ['plano', 'plano_despues'], v: ['voz'] } },
   eco: { mismo: { v: ['voz'] }, reves: { veces: [1, 8], v: ['voz', 'voz_aviso'] }, partitura: { v: ['voz', 'voz_bien'] }, libro: { v: ['voz'] } },
   estrellita: { conoces: { v: ['voz'] }, conmigo: { v: ['voz', 'voz_aviso'] }, estrellas: { v: ['voz'] } } };
+// «DO, RE y MI» (1.1.6)
+ESCENAS.doremi = { negras: { v: ['voz'] }, casa: { pista_seg: [0, 30], pista_otro_seg: [0, 30], pista_tecla_seg: [0, 60], v: ['voz', 'voz_otro'] }, vecinas: { pista_seg: [0, 30], pista_mi_seg: [0, 30], v: ['voz', 'voz_mi'] }, canta: { v: ['voz', 'voz_bien'] }, cuaderno: { estrellas: [0, 5], v: [] } };
 function validarEscena(m, q, errs) {
   const tipos = ESCENAS[m.ref]; if (!tipos) { errs.push(q + ': escena desconocida ' + m.ref); return; }
   const L = m.lineas || {}, num = (x, a, b) => typeof x === 'number' && x >= a && x <= b;
@@ -35,6 +37,16 @@ function validarEscena(m, q, errs) {
     const TM = m.tiempos || {}; for (const [k, a, b] of [['paso_seg', .3, 2], ['pulso_nino_seg', .3, 2], ['brilla_fuerte_seg', 2, 30], ['aviso_seg', 6, 60], ['repite_seg', 6, 60]]) if (!num(TM[k], a, b)) errs.push(q + ': «tiempos.' + k + '» entre ' + a + ' y ' + b);
     if (m.octava !== -12) errs.push(q + ': «octava» es -12 (el teclado de la escena es DO4–DO5)');
     (m.momentos || []).forEach(x => { if (x.id === 'conoces' && !num(x.negras, 1, 48)) errs.push(q + ': «conoces.negras» entre 1 y 48'); if (x.id === 'estrellas' && !num(x.estrellas, 1, 8)) errs.push(q + ': «estrellas.estrellas» entre 1 y 8 (pocas)'); });
+  }
+  if (m.ref === 'doremi') {
+    // lo cantado está grabado a 0,8 s por tiempo; los dedos y los nombres de la escena son de DO4 RE4 MI4
+    const TM = m.tiempos || {}; if (TM.pulso_seg !== .8) errs.push(q + ': el canto está grabado a 0,8 s por tiempo (tiempos.pulso_seg)');
+    for (const [k, a, b] of [['antes_seg', 0, .5], ['juntas_seg', 1, 10], ['ayuda_seg', 2, 20], ['espera_seg', 8, 60], ['invita_seg', 4, 60]]) if (!num(TM[k], a, b)) errs.push(q + ': «tiempos.' + k + '» entre ' + a + ' y ' + b);
+    if (!Array.isArray(m.frases) || !m.frases.length || !m.frases.every(f => Array.isArray(f.notas) && f.notas.length && f.notas.every(x => [60, 62, 64].includes(x[0]) && num(x[1], 1, 2)))) errs.push(q + ': «frases» son {voz, notas: [nota, tiempos]} con DO RE MI');
+    else m.frases.forEach(f => linea(f.voz, q));
+    linea(m.voz_aviso, q);
+    if (!m.figura || !m.figura.nombre) errs.push(q + ': falta «figura.nombre»');
+    (m.momentos || []).forEach(x => { if (x.id === 'negras' && !(Array.isArray(x.pistas) && x.pistas.length && x.pistas.every(p => num(p[0], 0, 60) && Array.isArray(p[1])))) errs.push(q + ': «negras.pistas» son [segundos, teclas]'); });
   }
   Object.entries(m.planos || {}).forEach(([k, p]) => { if (!Array.isArray(p) || p.length !== 3 || !num(p[0], 0, 1600) || !num(p[1], 0, 900) || !num(p[2], 1, 4)) errs.push(q + ': plano ' + k + ' debe ser [x, y, acercamiento]'); });
   (m.momentos || []).forEach(x => {
