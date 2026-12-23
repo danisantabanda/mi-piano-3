@@ -50,6 +50,13 @@ function validarEscena(m, q, errs) {
     if (!m.figura || !m.figura.nombre) errs.push(q + ': falta «figura.nombre»');
     (m.momentos || []).forEach(x => { if (x.id === 'negras' && !(Array.isArray(x.pistas) && x.pistas.length && x.pistas.every(p => num(p[0], 0, 60) && Array.isArray(p[1])))) errs.push(q + ': «negras.pistas» son [segundos, teclas]'); });
   }
+  if (m.ref === 'mozart') {
+    const TM = m.tiempos || {}; for (const [k, a, b] of [['paso_seg', .3, 2], ['puerta_paso_seg', .2, 2], ['brilla_fuerte_seg', 2, 30], ['aviso_seg', 6, 60], ['repite_seg', 6, 60]]) if (!num(TM[k], a, b)) errs.push(q + ': «tiempos.' + k + '» entre ' + a + ' y ' + b);
+    if (m.octava !== -12) errs.push(q + ': «octava» es -12 (el teclado de la escena es DO4–DO5)');
+    // cada frase del dúo: [empieza Mozart, entra el niño, termina], en negras del tema (48)
+    if (!Array.isArray(m.frases) || !m.frases.length || !m.frases.every(f => Array.isArray(f) && f.length === 3 && num(f[0], 0, 48) && num(f[1], f[0] + 1, 48) && num(f[2], f[1] + 1, 48))) errs.push(q + ': «frases» son [empieza Mozart, entra el niño, termina] en negras (0 a 48)');
+    (m.momentos || []).forEach(x => { if (x.id === 'puerta' && !num(x.negras, 1, 48)) errs.push(q + ': «puerta.negras» entre 1 y 48'); });
+  }
   if (m.ref === 'lapiz') {
     const TM = m.tiempos || {}; for (const [k, a, b] of [['minimo_seg', .3, 10], ['aviso_seg', 30, 600], ['pausa_seg', 60, 900]]) if (!num(TM[k], a, b)) errs.push(q + ': «tiempos.' + k + '» entre ' + a + ' y ' + b);
     linea(m.voz_aviso, q);
@@ -70,6 +77,7 @@ function validarEscena(m, q, errs) {
   Object.entries(L).forEach(([id, t]) => { if (!['clase-1/bach', 'clase-1/mozart', 'clase-1/tic', 'banco'].some(c => fs.existsSync(path.join(ROOT, 'voces', c, id + '.mp3')))) errs.push(q + ': línea sin audio mp3: ' + id); if (PROHIBIDAS.test(t)) errs.push(q + ': línea «' + id + '» con palabra prohibida'); });
 }
 const D_PARA = ['sarah', 'david'];
+ESCENAS.mozart = { puerta: { v: [] }, mozart: { p: ['plano_antes', 'plano'], v: ['voz_hola', 'voz_soy', 'voz_sabes'] }, duo: { v: ['voz', 'voz_aviso'] }, tres: { v: ['voz_bien', 'voz_tres'] } };
 // «libro» (1.1.3): fotos fijas, sin planos de cámara; la voz del recuerdo y la del nombre vienen una por niño
 ESCENAS.libro = { recuerdo: { p: [], v: ['voz_sarah', 'voz_david'] }, nombre: { p: [], solo_seg: true, v: ['voz', 'nombre_sarah', 'nombre_david'] }, estrella: { p: [], v: [] } };
 const PROHIBIDAS = /\b(pega|pegar|pegatina|recorta|recortar|tijera)/i; // regla 11: guías solo con lápiz y colores

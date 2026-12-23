@@ -200,6 +200,30 @@
    }
   },
   {
+    "tipo": "escena",
+    "nombre": "El dúo con Mozart",
+    "ref": "mozart",
+    "planos": { "lejos": [1040, 500, 1.25], "cerca": [1075, 430, 1.55], "piano": [838, 470, 1.5], "dos": [850, 470, 1.13] },
+    "tiempos": { "paso_seg": 0.6, "puerta_paso_seg": 0.36, "brilla_fuerte_seg": 4, "aviso_seg": 16, "repite_seg": 14 },
+    "octava": -12,
+    "frases": [[0, 10, 16], [16, 20, 24], [24, 28, 32], [32, 42, 48]],
+    "momentos": [
+      { "id": "puerta", "nombre": "La puerta", "plano": "lejos", "negras": 8 },
+      { "id": "mozart", "nombre": "Mozart", "plano_antes": "lejos", "plano": "cerca", "camara_seg": 8, "voz_hola": { "sarah": "m-118-hola-s", "david": "m-118-hola-d" }, "voz_soy": "m-118-soy", "voz_sabes": "m-118-sabes" },
+      { "id": "duo", "nombre": "El dúo", "plano": "piano", "camara_seg": 1.1, "voz": "m-118-final", "voz_aviso": "m-118-final" },
+      { "id": "tres", "nombre": "Los tres", "plano": "dos", "camara_seg": 2.2, "voz_bien": "m-118-bonito", "voz_tres": "b-118-tres" }
+    ],
+    "lineas": {
+      "m-118-hola-s": "¡Hola, Sarah!",
+      "m-118-hola-d": "¡Hola, David!",
+      "m-118-soy": "Soy Wolfgang Amadeus Mozart.",
+      "m-118-sabes": "Bach me contó que ya sabes DO, RE y MI. ¡Vamos a tocar juntos!",
+      "m-118-final": "Yo empiezo la frase… y tú tocas el final.",
+      "m-118-bonito": "¡Qué bonito terminaste la canción!",
+      "b-118-tres": "Ahora… los tres."
+    }
+  },
+  {
    "tipo": "pasos",
    "nombre": "Repaso",
    "reto": true,
