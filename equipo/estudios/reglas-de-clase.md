@@ -22,4 +22,4 @@ Guardián de la pedagogía. Salen de sus comentarios sobre la escaleta de las cl
 
 17. **Fundamentos técnicos:** ver `fundamentos-tecnicos.md`; ninguna clase nueva los saca de lo sembrado.
 
-**Instrucciones cortas (Daniel, 22-dic).** No se dice «Ahora tú» en ninguna parte: la tecla brilla y Bach calla. Frases lo más cortas posible. No se celebra ni se dice «así suena un músico» si el niño todavía no ha tocado.
+**Instrucciones cortas (Daniel, 22-dic).** No se dice «Ahora tú» en ninguna parte: la tecla brilla y Bach calla. Instrucciones de dos o tres palabras cuando se pida una acción. Elogio o aplauso solo si el niño tocó algo. No se celebra ni se dice «así suena un músico» si el niño todavía no ha tocado.

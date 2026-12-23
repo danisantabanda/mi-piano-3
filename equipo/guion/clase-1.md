@@ -217,14 +217,16 @@ Lo nuevo: el pulso y la negra «tan» (nombrados después de tocarlos); DO, RE y
 **Ritmo (los dos):** si a los 2 min de un bloque el niño no avanzó, la app pasa a un juego de otro tipo (b-gen-018 y un eco de Bach, 30 s) y vuelve.
 
 ### 2.1 Bienvenida, primer sonido, postura y repaso · 0:00–1:45 · estudio de Bach, de día
-**Sarah (primer día):**
+**Sarah (primer día), escena 1.1.1 (v2 de Diseño, 22-dic; falta el visto bueno de Daniel):**
 | t | Quién: línea | Pantalla | Espera → qué hace |
 |---|---|---|---|
-| 0:00 | Bach b-c1-001 | Bach grande; cinta: sello 1 | Nada (5 s) |
-| 0:05 | Bach b-c1-002 (abre el cuaderno y escribe «Sarah» en la portada) | el cuaderno; su nombre a pluma | Nada (9 s) |
-| 0:14 | Bach b-gen-021 | dibujo del piano con la estrellita | **Pausa de control. PRIMER SONIDO ≈0:18.** b-gen-022 |
-| 0:22 | Cuatro gestos tocados (b-gen-p01 · p02 · p03 · p04, cada uno con una tecla); en el 4.º, b-c1-125 (brazo de fideo, luego la mano redonda) | Bach y el cuadro de Sarah; la palabra del gesto grande | Una tecla por gesto; 6 s sin tecla: sigue. No se mide |
-| 1:00 | b-gen-p05 | — | Nada (4 s) |
+| 0:00 | Bach b-c1-134 (nombre suelto) · b-c1-139 | Sarah entra de puntillas; Bach se voltea | Nada |
+| 0:09 | Bach b-c1-136 | el teclado sube | **Primer sonido** (una tecla, la que quiera); luego b-c1-137 |
+| 0:20 | Bach b-c1-141 · b-c1-142 · b-gen-p05 | luz calma; respira con Bach | Respirar (no se mide) |
+| 0:40 | Bach b-c1-143 | Bach y el cuadro de la niña | Espalda |
+| 0:45 | Bach b-c1-144 | banquito bajo los pies | Pies |
+| 0:50 | Bach b-c1-145 | la mano en el medallón | Mano redonda |
+| 0:56 | Bach b-c1-146 | medallón y destello | Nada |
 | 1:04 | Bach b-c1-003 y b-c1-117 | teclado espejo; «ECO» grande | **Tres ecos, un intento cada uno, sin corregir:** DO-RE-MI · alto y bajo · MI-RE-DO. Por eco: clave 4 s, niña 5 s. **No se nombran las notas.** Lo que pase sin ayuda entra a la caja 4 |
 | 1:40–1:45 | — | — | Margen |
 
@@ -650,8 +652,14 @@ Para: **S** = solo Sarah (ecos de entrada o primer día) · **D·L1** = solo Dav
 | b-c1-135 | D, 1.1.1 (`hola-d`); nombre en grabación suelta | ¡Hola, David! | [warm] [joyful] |
 | b-c1-136 | los dos, 1.1.1 (`toca`) | Toca una tecla. La que quieras. | [warm] [inviting] |
 | b-c1-137 | S, 1.1.1 (`primer`); David no lo oye aquí | Ese es tu primer sonido. | [tender] |
-| b-c1-138 | los dos, 1.1.1 (`musico`) | ¡Así suena un músico! | [excited] [proud] |
+| b-c1-138 | (sin uso desde el 22-dic) los dos, 1.1.1 (`musico`) | ¡Así suena un músico! | [excited] [proud] |
 | b-c1-139 | S, 1.1.1 (`soy-bach`); David ya lo oyó en 0.1 | Soy Johann Sebastian Bach, y voy a ser tu maestro. | [warm] |
+| b-c1-141 | los dos, 1.1.1 (`relaja`) | Vamos a relajarnos, y a ponernos en buena posición. | [calm] [warm] |
+| b-c1-142 | los dos, 1.1.1 (`especial`) | Este momento va a hacer de tu día algo especial. | [tender] |
+| b-c1-143 | los dos, 1.1.1 (`espalda`) | Espalda alta. | [calm] |
+| b-c1-144 | los dos, 1.1.1 (`pies`) | Pies quietos. | [calm] |
+| b-c1-145 | los dos, 1.1.1 (`mano`) | Y la mano redonda, como una burbuja. | [calm] [warm] |
+| b-c1-146 | los dos, 1.1.1 (`listos`) | Ya estamos listos. | [warm] |
 | b-c1-041 | los dos (entradas 1 y 3) | Te toca: MI, MI, RE, RE, DO. | [softly] [encouraging] |
 | b-c1-042-s | S | Hoy aprendiste el pulso, DO, RE y MI, Sarah. | [warm] [proud] |
 | b-c1-042-d | D·L1 (lo nuevo de ese día) | Hoy aprendiste MI y la negra, que dice tan, David. | [warm] [proud] |
