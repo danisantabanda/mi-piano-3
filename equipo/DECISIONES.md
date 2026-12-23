@@ -109,3 +109,5 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - 22-dic (Daniel): MÉTODO DE TRABAJO. Cada momento de la clase se define con él, conversando con Diseño, y se le muestra jugable; una escena aprobada es la vara de calidad. El taller/editor sigue, para tenerlo listo, pero ya NO marca el paso. Las escenas aprobadas deben poder entrar a la clase como datos.
 
 - 22-dic (Daniel): COLORES DE TECLA, para todas las clases. La tecla que hay que tocar brilla en AZUL (#5b8cf5, borde #1d3a8a); la que se está tocando se pone DORADA (#eda915). El amarillo de antes no se distinguía.
+
+- 22-dic (Daniel): VOCES CON NOMBRE. El saludo con el nombre del niño va en una grabación suelta, separada de «Soy…», para no grabar cada frase completa dos veces y que sirva a Sarah y a David.
