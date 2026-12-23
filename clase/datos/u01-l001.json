@@ -176,6 +176,30 @@
     }
   },
   {
+   "tipo": "escena",
+   "nombre": "Hora del lápiz",
+   "ref": "lapiz",
+   "tiempos": {"minimo_seg": 0.8, "aviso_seg": 180, "pausa_seg": 240},
+   "voz_aviso": "b-gen-029",
+   "tema": [[72, 0], [72, 1], [79, 2], [79, 3], [81, 4], [81, 5], [79, 6], [79, 7], [77, 8], [77, 9], [76, 10], [76, 11], [74, 12], [74, 13], [76, 13.75], [72, 14], [79, 16], [79, 17], [77, 18], [77, 19], [76, 20], [76, 21], [74, 22], [74, 23], [79, 24], [79, 25], [77, 26], [77, 27], [76, 28], [76, 29], [77, 29.75], [76, 30], [74, 31]],
+   "momentos": [
+    {"id": "hora", "nombre": "Hora del lápiz", "voz": "b-117-lapiz"},
+    {"id": "manos", "nombre": "Tus manos", "voz": "b-117-dedos", "voz_sigue": "b-117-termina"},
+    {"id": "colores", "nombre": "DO, RE y MI", "voz": "b-117-colorea"},
+    {"id": "negra", "nombre": "La negra", "voz": "b-117-rellena"},
+    {"id": "mozart", "nombre": "Llega Mozart", "voz": "b-117-yo", "paso_seg": 0.19}
+   ],
+   "lineas": {
+    "b-117-lapiz": "Hora del lápiz. Toma tu hoja y tus colores.",
+    "b-117-dedos": "Escribe el número de cada dedo, como en la pantalla.",
+    "b-117-termina": "Cuando termines, toca una tecla.",
+    "b-117-colorea": "Colorea DO de rojo… RE de naranja… y MI de amarillo.",
+    "b-117-rellena": "Rellena las cuatro negras.",
+    "b-117-yo": "Yo también terminé.",
+    "b-gen-029": "¿Terminaste? Toca cualquier tecla."
+   }
+  },
+  {
    "tipo": "pasos",
    "nombre": "Repaso",
    "reto": true,

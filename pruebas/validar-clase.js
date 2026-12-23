@@ -13,6 +13,8 @@ const ESCENAS = { pulso: { corazon: { latidos: [1, 16], v: ['voz'] }, con_tic: {
   estrellita: { conoces: { v: ['voz'] }, conmigo: { v: ['voz', 'voz_aviso'] }, estrellas: { v: ['voz'] } } };
 // «DO, RE y MI» (1.1.6)
 ESCENAS.doremi = { negras: { v: ['voz'] }, casa: { pista_seg: [0, 30], pista_otro_seg: [0, 30], pista_tecla_seg: [0, 60], v: ['voz', 'voz_otro'] }, vecinas: { pista_seg: [0, 30], pista_mi_seg: [0, 30], v: ['voz', 'voz_mi'] }, canta: { v: ['voz', 'voz_bien'] }, cuaderno: { estrellas: [0, 5], v: [] } };
+// «Hora del lápiz» (1.1.7): el niño trabaja en su hoja de papel; sin planos de cámara
+ESCENAS.lapiz = { hora: { p: [], v: ['voz'] }, manos: { p: [], v: ['voz', 'voz_sigue'] }, colores: { p: [], v: ['voz'] }, negra: { p: [], v: ['voz'] }, mozart: { p: [], paso_seg: [.1, 1], v: ['voz'] } };
 function validarEscena(m, q, errs) {
   const tipos = ESCENAS[m.ref]; if (!tipos) { errs.push(q + ': escena desconocida ' + m.ref); return; }
   const L = m.lineas || {}, num = (x, a, b) => typeof x === 'number' && x >= a && x <= b;
@@ -48,13 +50,18 @@ function validarEscena(m, q, errs) {
     if (!m.figura || !m.figura.nombre) errs.push(q + ': falta «figura.nombre»');
     (m.momentos || []).forEach(x => { if (x.id === 'negras' && !(Array.isArray(x.pistas) && x.pistas.length && x.pistas.every(p => num(p[0], 0, 60) && Array.isArray(p[1])))) errs.push(q + ': «negras.pistas» son [segundos, teclas]'); });
   }
+  if (m.ref === 'lapiz') {
+    const TM = m.tiempos || {}; for (const [k, a, b] of [['minimo_seg', .3, 10], ['aviso_seg', 30, 600], ['pausa_seg', 60, 900]]) if (!num(TM[k], a, b)) errs.push(q + ': «tiempos.' + k + '» entre ' + a + ' y ' + b);
+    linea(m.voz_aviso, q);
+    if (!Array.isArray(m.tema) || !m.tema.every(x => Array.isArray(x) && num(x[0], 21, 108) && num(x[1], 0, 200))) errs.push(q + ': «tema» son [nota, pulso] del tema de Mozart');
+  }
   Object.entries(m.planos || {}).forEach(([k, p]) => { if (!Array.isArray(p) || p.length !== 3 || !num(p[0], 0, 1600) || !num(p[1], 0, 900) || !num(p[2], 1, 4)) errs.push(q + ': plano ' + k + ' debe ser [x, y, acercamiento]'); });
   (m.momentos || []).forEach(x => {
     const d = q + ', ' + (x.nombre || x.id), R = tipos[x.id]; if (!R) { errs.push(d + ': momento de escena desconocido «' + x.id + '»'); return; }
     for (const k of R.p || (x.id === 'tan' ? ['plano', 'plano_despues'] : ['plano'])) if (!(m.planos || {})[x[k]]) errs.push(d + ': «' + k + '» debe ser uno de los planos');
     if (R.bpm && !num(x.bpm, 30, 200)) errs.push(d + ': bpm entre 30 y 200');
     if (R.tics && !num(x.tics, 1, 64)) errs.push(d + ': tics entre 1 y 64');
-    for (const k of ['latidos', 'minimo', 'bpm_reintento', 'entrada_seg', 'silencio_seg', 'aviso_seg', 'respiraciones', 'respira_seg', 'veces']) if (R[k] && !num(x[k], R[k][0], R[k][1])) errs.push(d + ': «' + k + '» entre ' + R[k][0] + ' y ' + R[k][1]);
+    for (const k of ['latidos', 'minimo', 'bpm_reintento', 'entrada_seg', 'silencio_seg', 'aviso_seg', 'respiraciones', 'respira_seg', 'veces', 'paso_seg']) if (R[k] && !num(x[k], R[k][0], R[k][1])) errs.push(d + ': «' + k + '» entre ' + R[k][0] + ' y ' + R[k][1]);
     R.v.forEach(k => k === 'voz_hola' ? (D_PARA.forEach(n => linea((x[k] || {})[n], d + ' (' + n + ')'))) : linea(x[k], d));
     if (x.id === 'amanece' && !(Array.isArray(x.pasos) && x.pasos.every(t => num(t, 0, x.entrada_seg)))) errs.push(d + ': «pasos» son los instantes de cada pisada, dentro de la entrada');
     if (R.solo_seg && !num(x.solo_seg, 3, 60)) errs.push(d + ': «solo_seg» entre 3 y 60');
