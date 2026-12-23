@@ -99,7 +99,6 @@
 "F-otramano":"Con la otra mano.",
 "F-mismo":"Toca lo mismo que yo.",
 "F-luz":"Sigue la luz.",
-"F-cuatro":"Toca cuatro, a tu paso, y yo te sigo.",
 "F-segui":"¡Te seguí!",
 "F-untic":"Una tecla, un tic. Toca conmigo.",
 "F-otravez":"Otra vez.",
@@ -114,5 +113,10 @@
 "F-hoja":"Esta hoja es tuya. Toca una tecla, y la guardamos.",
 "F-sanson":"Pronto viene Sansón a jugar.",
 "F-pronto":"¡Hasta pronto, David!",
-"F-quieras":"Cuando quieras, toca."
+"F-quieras":"Cuando quieras, toca.",
+"F-tupaso":"Toca a tu paso, y yo te sigo.",
+"F-bolita":"Mira. Cada bolita es una tecla.",
+"F-arriba":"Toca más arriba. Yo empiezo, y tú tocas las azules.",
+"F-mas":"¡Más! Toca otra cosa.",
+"F-aquiestan":"Míralas aquí."
 }

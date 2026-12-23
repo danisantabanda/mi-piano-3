@@ -12,7 +12,7 @@ Carpeta `charlas/mi-piano/`. Una clase es **un archivo**, `c-<clase>.js`, con un
 | `ejercicios.js` | `E`: los ejercicios y la notación |
 | `registro.js` | `Registro`: qué tocó y qué logró cada niño |
 | `hojas.js` | `Hojas['0.1'](nombre)`: hojas A4 en SVG |
-| `inicio.js` | Entrada, cuaderno de páginas, costura, relevo |
+| `inicio.js` | Entrada, cuaderno de páginas, costura, vuelta al menú |
 | `app.js` | Une todo: piano MIDI, barra de revisión, panel de papá, y las diez escenas de la 1.1 |
 | `textos.json`, `voces/` | Lo que dice cada voz y su audio |
 | `armar.py` | Copia dibujos, iguala voces, hace un paquete de sonido por clase y revisa que no falte nada |

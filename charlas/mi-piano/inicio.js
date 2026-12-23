@@ -30,14 +30,15 @@ async function esperaTecla(ok,{dice:di,voz,cada=8,tope=2,auto,luz}={}){let r=nul
   if(S.habla)calla();M.oir(null);brilla(-1);turno(null);await M.suelto(1);return r.v}
 /* M en disolvencia, portada, y una sola tecla: dice quién toca y abre sus lecciones */
 async function portada(){
-  const e=lee();S.cara='b';escena(.01);if($('#logo').classList.contains('no'))await App.muestraM();const falta=1.7-App.desdeM/1000;if(falta>0)await dorm(falta);
+  const e=lee(),primera=!e.portada;S.cara='b';escena(.01);if($('#logo').classList.contains('no'))await App.muestraM();const falta=1.7-App.desdeM/1000;if(falta>0)await dorm(falta);
   musica(.28,2);cam(800,450,1);cam(800,455,1.055,10);App.quitaM();await dorm(.9);teclas(true,'chico');mitades(['david','sarah']);e.portada=hoy();guarda();
-  return entra(await quien('E-abajoarriba'))}
+  /* cómo se elige se explica una sola vez en cada tableta; después, solo la pregunta */
+  return entra(await quien(primera?'E-abajoarriba':'E-quientoca',primera?'E-abajoarriba':'E-quientoca'))}
 /* dos octavas: del DO central a la izquierda, David; del DO central a la derecha, Sarah */
 function mitades(v){const t=$('#kb');t.querySelectorAll('.medio,.centro').forEach(x=>x.remove());for(const n in M.tec)M.tec[n].classList.remove('cu');if(!v)return;M.el(t,'centro');
   [['david',0],['sarah',50]].forEach(([q,l])=>{if(!v.includes(q))return;const d=M.el(t,'medio '+q,`<div><i style="background-image:url(a/cara-${q}.webp)"></i>${q==='david'?'David':'Sarah'}</div>`);d.style.left=l+'%';d.style.width='50%';setTimeout(()=>d.classList.add('on'),30)});
   for(const n in M.tec)if(v.includes(+n<60?'david':'sarah'))M.tec[n].classList.add('cu')}
-async function quien(voz,espera='sarah'){const q=await esperaTecla(n=>n<60?'david':'sarah',{dice:voz,voz:'E-abajoarriba',cada:7,auto:(S.quien||espera)==='david'?55:64});
+async function quien(voz,otra){const q=await esperaTecla(n=>n<60?'david':'sarah',{dice:voz,voz:otra,cada:14,tope:otra?1:9,auto:(S.quien||'sarah')==='david'?55:64});
   S.quien=q;App.pinta();for(const n in M.tec)M.tec[n].classList.remove('cu');const m=$('#kb .medio.'+q);if(m)m.classList.add('fue');campanitas(now());callaMus(1.8);cam(q==='david'?560:1040,430,1.2,1.4);await dorm(.55);titulo(false,.5);return q}
 /* después de elegir: directo a la clase, seguir donde iban, o el cuaderno */
 async function entra(q){const n=lee().ninos[q],s=n.sigue,seguir=s&&s.dia===hoy()&&s.m>0&&LISTAS.includes(s.c)?s:null;return cuaderno(q,seguir)}
@@ -97,15 +98,13 @@ async function cuaderno(q,seguir){S.quien=q;const n=lee().ninos[q],R=RUTA[q],ult
     await cruza();return App.clase(R[p],0,{deInicio:true,repite:est==='hecha'})}}
 /* lo último que tocó en esa clase, con sus tiempos */
 let sonando=[];const callaTocado=()=>{for(const s of sonando)try{s.g.gain.setTargetAtTime(0,now(),.12);s.stop(now()+.6)}catch(e){}sonando=[]};
-function suena(q,c,fuera){const F=REG[c]?Registro.clase(q,REG[c]).filas.filter(f=>['obra','duo','melodia','eco'].includes(f.tipo)&&f.notas.length>=(c==='0.1'?1:3)):[];if(!F.length)return false;const f=[...F].reverse().find(f=>f.tipo==='obra')||F[F.length-1],N=f.notas.filter(n=>n[2]!==null&&n[5]!=='mal').slice(0,16);if(!N.length)return false;
+function suena(q,c,fuera){const F=REG[c]?Registro.clase(q,REG[c]).filas.filter(f=>['obra','duo','melodia','eco'].includes(f.tipo)&&f.notas.length>=(c==='0.1'?1:3)):[];if(!F.length)return false;const f=[...F].reverse().find(f=>f.tipo==='obra')||(c==='0.1'?F.reduce((a,b)=>b.notas.length>=a.notas.length?b:a):F[F.length-1]),N=f.notas.filter(n=>n[2]!==null&&n[5]!=='mal').slice(0,16);if(!N.length)return false;
   dice('E-escuchalo',.1).then(()=>{if(fuera())return;let t=now()+.2,a=N[0][3];for(const x of N){t+=Math.min(1.2,(x[3]-a)/1000);a=x[3];const s=M.piano(x[2],.55,t),d=Math.max(.2,Math.min(2,(x[7]||450)/1000));s.g.gain.setTargetAtTime(0,t+d,.14);s.stop(t+d+.9);sonando.push(s)}},()=>{});return true}
 /* Bach cose las ocho hojas y nace el cuaderno */
 async function cose(q){teclas(false);mano(q,false);if(libro)libro.remove();fondo('mesa',.6);const c=M.el($('#esc'),'suelto','<img class="h" src="a/hojas.webp" alt="" style="position:absolute;left:470px;top:170px;width:660px"><img class="k" src="a/cerrado.webp" alt="" style="position:absolute;inset:0;width:1600px;height:900px;opacity:0"><svg viewBox="0 0 1600 900" style="position:absolute;inset:0;width:1600px;height:900px"><path d="M615 150V760" stroke="#f3d9a0" stroke-width="9" stroke-linecap="round" stroke-dasharray="34 26" fill="none" style="clip-path:inset(0 0 100% 0)"/></svg>');c.style.cssText='inset:0;z-index:0';$('#esc').insertBefore(c,$('#sol'));
   anim(c,[{opacity:0},{opacity:1}],{d:.6});await dorm(1);const [h,k,s]=c.children;anim(h,[{transform:'none',opacity:1},{transform:'scale(.6)',opacity:0}],{d:.9});anim(k,[{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'none'}],{d:.9,delay:350,fill:'both'});await dorm(1.2);son('pluma','fx',0,.8);anim(s.firstChild,[{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)'}],{d:1.8,easing:'steps(9)'});await dorm(1.9);chispas(800,430,46);campanitas(now());await dice('E-cosidas',.7);c.style.opacity=1}
-/* al terminar la clase: le toca al hermano, o buenas noches */
-async function relevo(q){const o=otro(q),toca1=estado(o,sigue(o))==='hoy';S.quien=q;escena(.8);musica(.2,2);cam(800,450,1);cam(800,455,1.05,10);await dorm(.9);
-  if(!toca1){await dorm(1.6);callaMus(2);return App.reposo()}
-  S.quien=o;App.pinta();campanitas(now()+.2);teclas(true,'chico');mitades([o]);await dorm(.4);return entra(await quien(o==='david'?'E-david':'E-sarah',o))}
+/* al terminar la clase: otra vez el menú, en silencio. Cada niño puede tener su tableta, así que no se llama al hermano */
+async function vuelve(){escena(.8);musica(.2,2);cam(800,450,1);cam(800,455,1.05,10);await dorm(.9);teclas(true,'chico');mitades(['david','sarah']);programa(now()+45,()=>callaMus(4));return entra(await quien(null,null))}
 const DEMO={primera:()=>nuevo(),dia:()=>{const e=nuevo();e.portada='2000-01-01';e.ninos.sarah.hechas={'1.1':'2000-01-01'};e.ninos.david.hechas={'0.1':'2000-01-01'};e.ninos.sarah.cuaderno=true;return e},paginas:()=>{const e=DEMO.dia();e.ninos.sarah.cuaderno=false;return e},costura:()=>{const e=nuevo();for(const c of RUTA.david.slice(0,8))e.ninos.david.hechas[c]='2000-01-01';e.ninos.david.cuaderno=true;return e}};
 window.Inicio={lee,guarda,estado,sigue,otro,TIT,REG,RUTA,LISTAS,hoy,set demo(k){demo=k?DEMO[k]():null},get demo(){return demo},borrar(){real=nuevo();guarda()},
   hecha(q,c){const n=lee().ninos[q];if(!n.hechas[c])n.hechas[c]=hoy();n.sigue=null;guarda()},avanza(q,c,m){const n=lee().ninos[q];n.sigue={c,m,dia:hoy()};guarda()}};
@@ -117,5 +116,5 @@ CLASES.inicio={id:'inicio',tit:'Inicio',packs:['base','inicio'],fotos:['portada'
 ['Cada día',async()=>portada()],
 ['El cuaderno',async()=>{fondo('mesa',.1);return cuaderno(S.quien)}],
 ['La costura',async()=>{S.quien='david';fondo('mesa',.1);await cose('david');await cruza();return App.clase('1.1',0,{deInicio:true})}],
-['Le toca al otro',async()=>relevo(S.quien)]]};
+['De vuelta al menú',async()=>vuelve()]]};
 })();

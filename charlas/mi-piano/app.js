@@ -59,7 +59,7 @@ const mmss=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 /* ---------- panel de papá: sello de la esquina, tres segundos ---------- */
 let ap=null;const sl=$('#sello'),suelta=()=>{clearTimeout(ap);sl.classList.remove('apr')};sl.addEventListener('pointerdown',()=>{sl.classList.add('apr');ap=setTimeout(()=>{suelta();panel()},3000)});for(const x of ['pointerup','pointerleave','pointercancel'])sl.addEventListener(x,suelta);sl.addEventListener('keydown',e=>{if(e.key==='Enter')panel()});
 /* pulsaciones que pide cada clase, contadas sin repeticiones (equipo/estudios/progresion-musical.md) */
-const PIDE={'0.1':62,'0.2':75,'0.3':100,'0.4':125,'0.5':150,'0.6':180,'0.7':210,'0.8':240,'1.1':295,'1.2':305};
+const PIDE={'0.1':120,'0.2':75,'0.3':100,'0.4':125,'0.5':150,'0.6':180,'0.7':210,'0.8':240,'1.1':295,'1.2':305};
 function panel(aviso=''){const P=$('#panel'),nm=n=>`${E.nom(n)}${n>=72?' agudo':n<60?' grave':''}`;if(!pausa&&donde&&donde!=='reposo')bP.onclick();
   /* el camino: lo que cada clase pide (contorno) y lo que ha tocado (relleno) */
   const camino=q=>{const L=Inicio.RUTA[q].filter(c=>PIDE[c]),mx=360;return`<div class="cam">${L.map(c=>{const r=Inicio.REG[c]?Registro.clase(q,Inicio.REG[c]).tocadas:0;return`<div><b>${r||''}</b><i style="height:${PIDE[c]/mx*120}px"><u style="height:${Math.min(100,r/PIDE[c]*100)}%"></u></i><span>${c}</span><small>${PIDE[c]}</small></div>`}).join('')}</div><p class="ley">Cada barra es una clase. El número de abajo son las notas que pide; lo dorado y el número de arriba, las que ya tocó.</p>`};

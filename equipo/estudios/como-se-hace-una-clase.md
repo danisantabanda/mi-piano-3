@@ -112,7 +112,7 @@ Orden que funciona. Los momentos pueden cambiar de lugar o faltar; la curva no.
 | Reglas de la sección 3 | Estudio a oscuras que despierta | Puerta cerrada y golpes con las teclas | Órgano, iglesia y luz que crece |
 | Motor, ejercicios, registro, hojas | Libro de Friedemann | Brazo de fideo | La blanca escrita con pluma |
 | Eco, pulso, dúo, obra en dos vueltas | Nombre escrito en el cuaderno | Tic aprende el paso de David | Tecla que se llena mientras dura |
-| Entrada, cuaderno, relevo de hermano | DO, RE y MI en el teclado largo | Final de la Invención 1 con Tic | ¿Largo o corto? |
+| Entrada, cuaderno, vuelta al menú | DO, RE y MI en el teclado largo | Final de la Invención 1 con Tic | ¿Largo o corto? |
 | Mesa, pads, celebración, noche | Estrellita de noche con estrellas | Hoja suelta con cinta roja | Un DO largo cierra el cuaderno |
 
 **No copies la 1.1.** Copia sus reglas. Si dos clases se pueden confundir en una captura, a una le falta identidad.
