@@ -108,6 +108,7 @@ function aV2(D) {
         // «hoy» tiene una voz por niño (id-s, id-d); «prox» una sola
         if (k === 'prox') { c.voz = m.prox; nota(m.prox); }
         if (k === 'hoy') { c.voces_por_nino = {}; (D.para || []).forEach(q => { const id = m.hoy + '-' + (q === 'david' ? 'd' : 's'); c.voces_por_nino[q] = id; nota(id); }); }
+        if (k === 'lineas') { c.voces = Object.keys(m.lineas); c.voces.forEach(nota); } // escena jugable: sus frases son voces de la clase
         if (k === 'voces') (Array.isArray(m.voces) ? m.voces : Object.values(m.voces || {}).flat()).forEach(nota);
       });
       completarTiempos(esc); return { archivo: e2(i + 1), esc };

@@ -1,7 +1,7 @@
 // ---------- La fábrica de clases: una clase = un archivo de datos (clase/datos/*.json) ----------
 // build-clase.js mete los JSON en window.DATOS_CLASES; aquí cada «momento» del JSON se compila a una función
 // que reutiliza las piezas del motor (bach, ej, clave, ES, guiaVista, mMozart, mCierre…). Tipos de momento:
-//   bienvenida · pasos (voz, demo, ej, sost, brazos, tic, aviso, pausa) · guia · duo · cierre
+//   bienvenida · pasos (voz, demo, ej, sost, brazos, tic, aviso, pausa) · guia · duo · cierre · escena (jugable, con «ref»: clase/src/escena-<ref>.js)
 // Regla de la casa: ninguna instrucción al niño queda solo en texto (todo paso con voz lleva un id de voz).
 
 // Control del tiempo que una tecla se mantiene pulsada (para «sostén», la blanca)
@@ -224,6 +224,7 @@ const Fabrica = {
       if (!LEG[m.fn]) throw new Error('momento legado desconocido: ' + m.fn); return LEG[m.fn];
     }
     if (m.tipo === 'bienvenida') return mBienvenida;
+    if (m.tipo === 'escena') { if (!ESCENAS[m.ref]) throw new Error('escena desconocida: ' + m.ref); return () => ESCENAS[m.ref](Object.assign({ titulo: m.nombre }, m)); }
     if (m.tipo === 'pasos') return async () => { if (m.escena) ES(m.escena); await Fabrica.pasos(m, D); V.escribeFigura(null); };
     if (m.tipo === 'guia') return async () => {
       const n = S_(), id = Hojas.idDe(n, C.clase.tipo), t0 = T.vt; if (C.manos) C.manos.ult = null; ES({ fondo: 'rincon-dia', tira: 4, kb: false, bach: ['escribe', 'm', 'der'] });

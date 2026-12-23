@@ -722,6 +722,43 @@
    "fn": "mLoNuevo"
   },
   {
+   "tipo": "escena",
+   "nombre": "El pulso",
+   "ref": "pulso",
+   "melodia": [60, 62, 64, 62],
+   "figura": {"nombre": "la negra", "silaba": "tan"},
+   "planos": {"general": [800, 450, 1], "primer": [655, 372, 1.95], "dos": [760, 505, 1.22], "hoja": [960, 505, 1.2]},
+   "cuenta": ["t-gen-001", "t-gen-002", "t-gen-003", "t-gen-004"],
+   "momentos": [
+    {"id": "corazon", "nombre": "El corazón", "plano": "primer", "voz": "b-c1-009", "latidos": 5},
+    {"id": "con_tic", "nombre": "Con Tic", "plano": "dos", "voz": "b-c1-109", "bpm": 60, "tics": 16},
+    {"id": "despacio", "nombre": "Despacio", "plano": "dos", "voz": "b-c1-012", "bpm": 48, "tics": 8},
+    {"id": "rapido", "nombre": "Rápido", "plano": "dos", "voz": "b-c1-013", "bpm": 104, "tics": 16, "minimo": 8, "voz_mal": "b-banco-061"},
+    {"id": "tan", "nombre": "Tan", "plano": "primer", "plano_despues": "dos", "voz": "b-c1-132", "bpm": 60, "tics": 8, "canto": true},
+    {"id": "ritmo", "nombre": "A tu ritmo", "plano": "hoja", "voz": "b-c1-017", "voz_aviso": "b-banco-127"},
+    {"id": "cuenta", "nombre": "Con la cuenta", "plano": "hoja", "voz": "b-c1-018", "bpm": 60, "bpm_reintento": 52, "voz_reintento": "b-banco-070", "voz_bien": "b-c1-062", "voz_mal": "b-banco-061"},
+    {"id": "negra", "nombre": "La negra", "plano": "hoja", "voz": "b-c1-019"}
+   ],
+   "lineas": {
+    "b-c1-009": "Toda la música tiene un corazón que late. Se llama pulso.",
+    "b-c1-109": "Una tecla, un tic. Toca con Tic, con el dedo que quieras.",
+    "b-c1-012": "Ahora más despacio.",
+    "b-c1-013": "Ahora más rápido.",
+    "b-c1-132": "Cada latido es un tan. Toca una tecla en cada tan, ¡y canta conmigo!",
+    "b-c1-017": "Ahora a tu ritmo. Cuatro tan, parejitos.",
+    "b-c1-018": "Ahora con Tic. Él cuenta, y tú entras.",
+    "b-c1-062": "Tus cuatro tan quedaron parejitos, con Tic.",
+    "b-c1-019": "Se escribe así: la negra, y dice tan. Su cabeza va rellena, no hueca.",
+    "b-banco-070": "Otra vez, con Tic.",
+    "b-banco-061": "Así se aprende: probando.",
+    "b-banco-127": "Cuando quieras, toca.",
+    "t-gen-001": "un",
+    "t-gen-002": "dos",
+    "t-gen-003": "tres",
+    "t-gen-004": "cuá"
+   }
+  },
+  {
    "tipo": "legado",
    "nombre": "Las vecinas de DO: RE y MI",
    "fn": "mVecinas"
