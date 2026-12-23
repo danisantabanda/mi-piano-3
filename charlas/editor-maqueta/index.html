@@ -416,6 +416,9 @@ kbd{font-size:11px;background:var(--p3);border-color:var(--linea2);border-radius
 .guia h4{font:600 15px var(--ui);color:var(--papel)}
 .guia .x{color:var(--dim)}
 .guia small{color:var(--dim)}
+.gestos{position:fixed;z-index:90;width:460px;max-height:70vh;overflow:auto}.gestos dl{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;margin:8px 0 0;font-size:12px}.gestos dt{color:var(--texto,#f1f1f1);font-weight:600}.gestos dd{margin:0;color:var(--dim)}
+.lnk{background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:0}
+.clip .enl{width:100%;height:18px;background:#0f0f0f;color:#f1f1f1;border:1px solid #f1f1f1;border-radius:3px;font:600 11px var(--ui);padding:0 4px}
 </style>
 </head>
 <body>
@@ -442,6 +445,27 @@ kbd{font-size:11px;background:var(--p3);border-color:var(--linea2);border-radius
     <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg></button>
   <button class="btn oro" title="Sube esta versión a la página de pruebas">Publicar a pruebas</button>
 
+  <div class="pop gestos" id="popGestos" style="right:12px;bottom:30px;top:auto">
+    <h6>Gestos · los mismos de ECOSET</h6>
+    <dl>
+      <dt>Clic</dt><dd>elige el bloque (un solo marco blanco)</dd>
+      <dt>Doble clic</dt><dd>edita el nombre en el sitio · <kbd>Enter</kbd> confirma · <kbd>Esc</kbd> deshace</dd>
+      <dt>Arrastrar</dt><dd>mueve el bloque (empieza a los 4 px); con «Correr lo que sigue», lo de después se corre</dd>
+      <dt>Borde</dt><dd>estira o recorta el bloque, con imán a otros bordes y al cabezal</dd>
+      <dt><kbd>Alt</kbd> arrastrando</dt><dd>suelta el imán</dd>
+      <dt><kbd>Mayús</kbd> arrastrando</dt><dd>rejilla fina (0,1 s)</dd>
+      <dt><kbd>X</kbd></dt><dd>parte el bloque en el cabezal</dd>
+      <dt><kbd>Ctrl D</kbd></dt><dd>duplica el bloque</dd>
+      <dt><kbd>Supr</kbd></dt><dd>quita el bloque</dd>
+      <dt><kbd>Ctrl Z</kbd> · <kbd>Ctrl Mayús Z</kbd></dt><dd>deshace y rehace; un gesto = un paso</dd>
+      <dt><kbd>Ctrl</kbd> + rueda</dt><dd>zoom bajo el cursor</dd>
+      <dt><kbd>Mayús</kbd> + rueda</dt><dd>desplaza la línea de tiempo</dd>
+      <dt><kbd>Alt</kbd> + rueda</dt><dd>alto de la pista</dd>
+      <dt>Clic en la regla</dt><dd>mueve el cabezal (parado); sonando, no salta</dd>
+      <dt><kbd>← →</kbd> · <kbd>Inicio</kbd></dt><dd>mueve el cabezal 1 s (0,1 con Mayús) · al comienzo</dd>
+      <dt><kbd>Espacio</kbd></dt><dd>reproduce y para</dd>
+    </dl>
+  </div>
   <div class="pop" id="popVers" style="left:420px">
     <h6>Versiones de esta clase</h6>
     <button class="it"><span class="cuando">hace 5 s</span><span>Moví «Brazos: corto y largo» 2 s antes<small>Guardado automático</small></span></button>
@@ -527,7 +551,7 @@ kbd{font-size:11px;background:var(--p3);border-color:var(--linea2);border-radius
 
 <footer class="estado-b">
   <span><b>Seleccionado:</b> <span id="selTxt">Bach · De pie, alegre</span></span>
-  <span>Espacio reproducir · <kbd>X</kbd> partir · <kbd>Ctrl</kbd>+arrastrar duplica · <kbd>Supr</kbd> borra · <kbd>Ctrl Z</kbd> deshace</span>
+  <span><kbd>Espacio</kbd> reproducir · <kbd>X</kbd> partir · <kbd>Ctrl D</kbd> duplicar · <kbd>Supr</kbd> quitar · <kbd>Ctrl Z</kbd> deshacer · <button class="lnk" id="bGestos">Todos los gestos <kbd>?</kbd></button></span>
   <span class="sep" style="flex:1"></span>
   <span>Motor 2.4 · esquema de clase v2 · 0 avisos</span>
 </footer>
@@ -540,14 +564,14 @@ kbd{font-size:11px;background:var(--p3);border-color:var(--linea2);border-radius
     <li>Dale ▶: Bach habla, Tic cambia de tempo, la cámara se acerca a Tic y DO RE MI RE brillan.</li>
     <li>Toca cualquier bloque de la línea de tiempo (o a Bach en la vista previa): el inspector cambia.</li>
     <li>Toca el bloque rojo «Actividad» y luego «Ver ramas»: lo que pasa si el niño acierta, duda o se equivoca.</li>
-    <li>Arrastra un bloque: lo que sigue se corre solo.</li>
+    <li>Usa los gestos de ECOSET: arrastra, estira un borde, <kbd>X</kbd> parte, <kbd>Ctrl D</kbd> duplica, <kbd>Ctrl Z</kbd> deshace. <kbd>?</kbd> los muestra todos.</li>
     <li>Lo que aparece en gris («Aún no se ve en la clase») se guarda, pero el motor lo usará más adelante.</li>
   </ol>
   <small>Todavía no está construido. Lo marcado «después» no entra en la primera versión.</small>
 </div>
 
 <script>
-const PX=14; // píxeles por segundo
+let PX=14; // píxeles por segundo (Ctrl+rueda)
 const ESCENAS=[
  {n:'1.1.1',t:'Bienvenida, primer sonido y postura',d:'1:05',img:'t-estudio',tipo:'cine'},
  {n:'1.1.2',t:'Tres ecos',d:'0:40 + act.',img:'t-estudio',tipo:'act'},
@@ -716,22 +740,96 @@ function inspector(){
 }
 function marcarSel(){document.querySelectorAll('.clip').forEach(el=>el.classList.toggle('sel',+el.dataset.p===sel.p&&+el.dataset.c===sel.c));}
 
-// seleccionar y arrastrar
+// ===== Gestos de ECOSET (manual 22-dic) =====
+// clic elige · doble clic edita en el sitio (Enter confirma, Esc deshace) · arrastre desde 4 px
+// bordes estiran con imán · Alt suelta el imán · Mayús rejilla fina · X parte en el cabezal
+// Ctrl+D duplica · Supr quita · un gesto = un Ctrl+Z · Ctrl+rueda zoom bajo el cursor
+// Mayús+rueda lateral · Alt+rueda alto de pista · cabezal: parado, un clic lo mueve; sonando, no salta
+const pistasEl=document.getElementById('pistas');
+const HIST=[],REHACER=[];
+function foto(){return JSON.stringify(P.map(p=>({clips:p.clips,h:p.h})));}
+function guardarPaso(nombre){HIST.push({f:foto(),n:nombre});if(HIST.length>200)HIST.shift();REHACER.length=0;avisar('Guardado · '+nombre);}
+function restaurar(f){JSON.parse(f).forEach((x,i)=>{P[i].clips=x.clips;P[i].h=x.h});}
+function deshacer(){if(!HIST.length){avisar('Nada que deshacer');return;}const h=HIST.pop();REHACER.push({f:foto(),n:h.n});restaurar(h.f);sel.c=Math.min(sel.c,P[sel.p].clips.length-1);pintar();inspector();avisar('Deshecho · '+h.n);}
+function rehacer(){if(!REHACER.length)return;const h=REHACER.pop();HIST.push({f:foto(),n:h.n});restaurar(h.f);pintar();inspector();avisar('Rehecho · '+h.n);}
+function avisar(t){const g=document.querySelector('.guardado');g.innerHTML='<i></i>'+t;}
+function bordes(pi,ci){const xs=[0,t];P.forEach((p,i)=>p.clips.forEach((c,j)=>{if(i===pi&&j===ci)return;xs.push(c.a,c.b)}));return xs;}
+function iman(v,e,pi,ci){
+  if(e.altKey)return Math.max(0,v);
+  const fino=e.shiftKey, paso=fino?.1:.5;
+  const tol=8/PX; let mejor=null;
+  if(!fino)bordes(pi,ci).forEach(x=>{if(Math.abs(x-v)<tol&&(mejor===null||Math.abs(x-v)<Math.abs(mejor-v)))mejor=x});
+  return Math.max(0,mejor!==null?mejor:Math.round(v/paso)*paso);
+}
 let drag=null;
 lienzo.addEventListener('pointerdown',e=>{
+  if(e.button!==0)return;
   const el=e.target.closest('.clip');
-  if(!el){const r=lienzo.getBoundingClientRect();if(e.target.closest('.regla')){t=Math.max(0,Math.min(DUR,(e.clientX-r.left)/PX));actualizar();}return;}
+  if(!el){ // cabezal: parado, un clic lo mueve; sonando, no salta
+    if(e.target.closest('.regla')||e.target.closest('.pista')){
+      if(jugando){avisar('Sonando: el cabezal no salta (para con Espacio)');return;}
+      const r=lienzo.getBoundingClientRect();t=Math.max(0,Math.min(DUR,(e.clientX-r.left)/PX));actualizar();
+      if(e.target.closest('.regla'))drag={cab:true,x:e.clientX};
+    }
+    return;
+  }
   sel={p:+el.dataset.p,c:+el.dataset.c};marcarSel();inspector();
-  const c=P[sel.p].clips[sel.c];drag={x:e.clientX,a:c.a,b:c.b,el,moved:false};el.setPointerCapture(e.pointerId);
+  const c=P[sel.p].clips[sel.c],r=el.getBoundingClientRect();
+  const borde=e.clientX-r.left<6?'a':r.right-e.clientX<6?'b':null;
+  drag={x:e.clientX,a:c.a,b:c.b,el,moved:false,borde,antes:foto()};
+  el.setPointerCapture(e.pointerId);
 });
 lienzo.addEventListener('pointermove',e=>{
-  if(!drag)return;const dx=(e.clientX-drag.x)/PX;if(Math.abs(dx)<.15&&!drag.moved)return;drag.moved=true;
-  const p=P[sel.p],c=p.clips[sel.c];let na=Math.max(0,Math.round((drag.a+dx)*2)/2);const d=na-c.a;
-  // correr lo que sigue en la misma pista
-  p.clips.forEach((o,i)=>{if(i>=sel.c){o.a+=d;o.b+=d;}});
+  const el=e.target.closest('.clip');
+  if(!drag&&el){const r=el.getBoundingClientRect();el.style.cursor=(e.clientX-r.left<6||r.right-e.clientX<6)?'ew-resize':'grab';}
+  if(!drag)return;
+  if(drag.cab){if(!jugando){const r=lienzo.getBoundingClientRect();t=Math.max(0,Math.min(DUR,(e.clientX-r.left)/PX));actualizar();}return;}
+  if(!drag.moved&&Math.abs(e.clientX-drag.x)<4)return; // arrastre desde 4 px
+  drag.moved=true;
+  const dx=(e.clientX-drag.x)/PX,p=P[sel.p],c=p.clips[sel.c];
+  if(drag.borde==='a'){c.a=Math.min(iman(drag.a+dx,e,sel.p,sel.c),c.b-.5);}
+  else if(drag.borde==='b'){const nb=Math.max(iman(drag.b+dx,e,sel.p,sel.c),c.a+.5);const d=nb-c.b;c.b=nb;if(corre)p.clips.forEach((o,i)=>{if(i>sel.c){o.a+=d;o.b+=d}});}
+  else{const na=iman(drag.a+dx,e,sel.p,sel.c);const d=na-c.a;if(corre)p.clips.forEach((o,i)=>{if(i>=sel.c){o.a+=d;o.b+=d}});else{c.a+=d;c.b+=d}}
   pintar();
 });
-lienzo.addEventListener('pointerup',()=>{if(drag&&drag.moved)document.querySelector('.guardado').innerHTML='<i></i>Guardado';drag=null;});
+lienzo.addEventListener('pointerup',()=>{if(drag&&drag.moved){HIST.push({f:drag.antes,n:drag.borde?'Estiré «'+P[sel.p].clips[sel.c].t+'»':'Moví «'+P[sel.p].clips[sel.c].t+'»'});REHACER.length=0;avisar('Guardado · '+HIST[HIST.length-1].n);}drag=null;});
+// doble clic: editar en el sitio
+lienzo.addEventListener('dblclick',e=>{
+  const el=e.target.closest('.clip');if(!el)return;
+  const c=P[+el.dataset.p].clips[+el.dataset.c];const viejo=c.t;
+  el.innerHTML=`<input class="enl" value="${viejo.replace(/"/g,'&quot;')}">`;const inp=el.querySelector('input');inp.focus();inp.select();
+  const fin=ok=>{if(ok&&inp.value.trim()&&inp.value!==viejo){guardarPaso('Renombré «'+viejo+'»');c.t=inp.value.trim();}pintar();inspector();};
+  inp.onkeydown=k=>{k.stopPropagation();if(k.key==='Enter')fin(true);if(k.key==='Escape')fin(false);};
+  inp.onblur=()=>fin(true);
+});
+// ruedas
+pistasEl.addEventListener('wheel',e=>{
+  if(e.ctrlKey){e.preventDefault();const r=pistasEl.getBoundingClientRect();const x=e.clientX-r.left+pistasEl.scrollLeft;const seg=x/PX;
+    PX=Math.max(4,Math.min(60,PX*(e.deltaY<0?1.15:1/1.15)));document.documentElement.style.setProperty('--pxs',PX);pintar();pistasEl.scrollLeft=seg*PX-(e.clientX-r.left);avisar('Zoom · '+Math.round(PX/14*100)+' %');}
+  else if(e.shiftKey){e.preventDefault();pistasEl.scrollLeft+=e.deltaY;}
+  else if(e.altKey){e.preventDefault();const el=e.target.closest('.pista');if(!el)return;const i=[...lienzo.querySelectorAll('.pista')].indexOf(el);const p=P[i];p.h=Math.max(22,Math.min(80,(p.h||27)+(e.deltaY<0?4:-4)));pintar();}
+},{passive:false});
+// teclas
+function partir(){const p=P[sel.p],c=p.clips[sel.c];if(!(t>c.a+.2&&t<c.b-.2)){avisar('Pon el cabezal sobre el bloque elegido para partirlo');return;}guardarPaso('Partí «'+c.t+'»');const n={...c,a:t};c.b=t;p.clips.splice(sel.c+1,0,n);pintar();}
+function duplicar(){const p=P[sel.p],c=p.clips[sel.c];guardarPaso('Dupliqué «'+c.t+'»');const d=c.b-c.a,n={...c,a:c.b,b:c.b+d};p.clips.forEach((o,i)=>{if(i>sel.c&&corre){o.a+=d;o.b+=d}});p.clips.splice(sel.c+1,0,n);sel.c++;pintar();inspector();}
+function quitar(){const p=P[sel.p];if(p.clips.length<2){avisar('La pista necesita al menos un bloque');return;}const c=p.clips[sel.c];guardarPaso('Quité «'+c.t+'»');p.clips.splice(sel.c,1);sel.c=Math.max(0,sel.c-1);pintar();inspector();}
+let corre=true;
+document.querySelector('.lt-top .tog').onclick=e=>{corre=!corre;e.currentTarget.classList.toggle('on',corre);};
+document.querySelectorAll('.lt-top .tog')[2].onclick=partir;
+const zs=document.querySelectorAll('.lt-top .seg button');zs[0].onclick=()=>{PX=Math.max(4,PX/1.25);document.documentElement.style.setProperty('--pxs',PX);pintar();};zs[2].onclick=()=>{PX=Math.min(60,PX*1.25);document.documentElement.style.setProperty('--pxs',PX);pintar();};zs[1].onclick=()=>{PX=14;document.documentElement.style.setProperty('--pxs',PX);pintar();};
+document.addEventListener('keydown',e=>{
+  if(/TEXTAREA|INPUT|SELECT/.test(e.target.tagName))return;
+  const k=e.key.toLowerCase();
+  if((e.ctrlKey||e.metaKey)&&k==='z'){e.preventDefault();e.shiftKey?rehacer():deshacer();}
+  else if((e.ctrlKey||e.metaKey)&&k==='y'){e.preventDefault();rehacer();}
+  else if((e.ctrlKey||e.metaKey)&&k==='d'){e.preventDefault();duplicar();}
+  else if(k==='x'&&!e.ctrlKey){partir();}
+  else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();quitar();}
+  else if(e.key==='Home'){t=0;actualizar();}
+  else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();if(!jugando){t=Math.max(0,Math.min(DUR,t+(e.key==='ArrowLeft'?-1:1)*(e.shiftKey?.1:1)));actualizar();}}
+  else if(e.key==='Escape'){document.querySelectorAll('.pop').forEach(p=>p.classList.remove('abierto'));}
+  else if(e.key==='?'){document.getElementById('popGestos').classList.toggle('abierto');}
+});
 document.querySelectorAll('.actor').forEach(a=>a.onclick=()=>{const pi=P.findIndex(p=>p.id===a.dataset.pj);const ci=Math.max(0,P[pi].clips.findIndex(c=>t>=c.a&&t<c.b));sel={p:pi,c:ci};marcarSel();inspector();});
 
 // reproducción
@@ -755,6 +853,7 @@ function paso(now){if(!jugando)return;t=tt0+(now-t0)/1000;if(t>=DUR){t=DUR;parar
 function parar(){jugando=false;document.getElementById('icPlay').innerHTML='<path d="M4 2l10 6-10 6z"/>';actualizar();}
 document.getElementById('bPlay').onclick=()=>{if(jugando){parar();return;}if(t>=DUR)t=0;jugando=true;t0=performance.now();tt0=t;document.getElementById('icPlay').innerHTML='<path d="M3 2h4v12H3zM9 2h4v12H9z"/>';requestAnimationFrame(paso);};
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/TEXTAREA|INPUT/.test(e.target.tagName)){e.preventDefault();document.getElementById('bPlay').click();}});
+document.getElementById('bGestos').onclick=e=>{e.stopPropagation();document.getElementById('popGestos').classList.toggle('abierto');};
 
 // popovers
 function pop(b,id){const el=document.getElementById(id);document.getElementById(b).onclick=e=>{e.stopPropagation();document.querySelectorAll('.pop').forEach(p=>p!==el&&p.classList.remove('abierto'));el.classList.toggle('abierto');};}
