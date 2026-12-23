@@ -114,3 +114,6 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 
 - 22-dic (Daniel): quitar el «ahora tú» en todas las partes (alarga mucho). La tecla que hay que tocar va en azul; la que se está tocando, dorada.
 - 22-dic (criterio, dicho sobre la 1.1.1): instrucciones más cortas, y no aplaudir ni decir «así suena un músico» cuando el niño todavía no ha tocado nada.
+
+- 22-dic (Daniel): APROBADA la escena 1.1.1 («Perfect!»): la cámara entra ya en marcha y sin arpa al final (que no sea tanto premio).
+- 22-dic (Daniel): 1.1.2 «El eco», estructura suya para Sarah y David (reemplaza los tres ecos del guion). Sin cambios de cámara, enfocado en el piano; Bach dice «Vamos a empezar así: toca lo mismo que yo» y después sin animación, solo las luces. Bach toca: DO · DO DO · DO RE DO · DO RE MI · RE MI RE · RE MI FA · MI FA MI · MI FA SOL (las de 3 notas: 2 negras y una blanca). Luego al revés (Bach imita al niño) y luego otra vez Bach con las partituras a la vista.
