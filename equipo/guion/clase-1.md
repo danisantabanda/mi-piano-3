@@ -229,7 +229,7 @@ Lo nuevo: el pulso y la negra «tan» (nombrados después de tocarlos); DO, RE y
 | 0:56 | Bach b-c1-146 | medallón y destello | Nada |
 | 1:05 | **Escena 1.1.2 «El eco»** (≈2:00, abajo) | | |
 
-#### 1.1.2 El eco (los dos) · estructura de Daniel, 22-dic; muestra jugable pendiente de su comentario
+#### 1.1.2 El eco (los dos) · estructura de Daniel, 22-dic; aprobada por Daniel
 | Parte | Quién: línea | Qué pasa |
 |---|---|---|
 | 1 | Bach b-c1-147; después solo luces | Ecos: DO · DO DO · DO RE DO · DO RE MI · RE MI RE · RE MI FA · MI FA MI · MI FA SOL. FA y SOL suenan sin nombrarse |
@@ -238,6 +238,8 @@ Lo nuevo: el pulso y la negra «tan» (nombrados después de tocarlos); DO, RE y
 | 4 | Bach b-c1-150 | El libro (entrada a la escena siguiente) |
 
 Sin error: si no toca, «Cuando quieras, toca» (banco) y sigue. Sin elogio si no tocó.
+
+**1.1.2 aprobada por Daniel el 22-dic.** Cierra con b-c1-151. **1.1.3, el libro:** b-c1-152, la escena del libro y el texto completo (b-c1-002 con Sarah, b-c1-051 con David) queda como está; nombre suelto b-c1-153 / b-c1-154.
 
 **David (L1, después de P8):**
 | t | Quién: línea | Pantalla | Espera → qué hace |
@@ -673,6 +675,10 @@ Para: **S** = solo Sarah (ecos de entrada o primer día) · **D·L1** = solo Dav
 | b-c1-148 | los dos, 1.1.2 (`reves`) | Y al revés: toca lo que quieras, y yo te imito. | [playful] |
 | b-c1-149 | los dos, 1.1.2 (`escribe`) | Otra vez yo. Pero mira: así se escribe. | [warm] |
 | b-c1-150 | los dos, 1.1.2 (`libro`) | Ah… ese libro. | [tender] [wonder] |
+| b-c1-151 | los dos, cierre de 1.1.2 (`bien`) | Bien. | [warm] |
+| b-c1-152 | los dos, 1.1.3 (`mira`) | Toca, y mira. | [warm] [inviting] |
+| b-c1-153 | S, nombre suelto (`n_s`) | Sarah. | [tender] |
+| b-c1-154 | D, nombre suelto (`n_d`) | David. | [tender] |
 | b-c1-041 | los dos (entradas 1 y 3) | Te toca: MI, MI, RE, RE, DO. | [softly] [encouraging] |
 | b-c1-042-s | S | Hoy aprendiste el pulso, DO, RE y MI, Sarah. | [warm] [proud] |
 | b-c1-042-d | D·L1 (lo nuevo de ese día) | Hoy aprendiste MI y la negra, que dice tan, David. | [warm] [proud] |
