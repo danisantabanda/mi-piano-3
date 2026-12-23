@@ -204,7 +204,7 @@ async function eco(seq,k){
     oye=n=>{ult=now();const e=seq[got.length][0];if((guia||S.pista)&&n!==e)return;if(n!==e)bien=false;const i=got.length;got.push(n);S.ultima=n;S.pista=false;brilla(-1);if(got.length===seq.length)oye=null;else if(guia)sig()};
     if(guia)sig();
     if(mirar){let q=now()+.35;for(const [n,d] of seq){dedo(n,q,d*T*.9).catch(()=>{});q+=d*T}}
-    while(got.length<seq.length&&now()-ult<22){await cuando(()=>got.length===seq.length||(!S.pista&&!guia&&now()-ult>4.5),1);if(got.length<seq.length&&!guia&&!S.pista&&now()-ult>4.5){S.pista=true;sig()}}
+    let inv=0;/* espera al niño: nunca avanza sin él */while(got.length<seq.length){if(!mirar&&inv<2&&now()-ult>(inv?35:9)){inv++;await dice('bb127',0);continue}await cuando(()=>got.length===seq.length||(!S.pista&&!guia&&now()-ult>4.5),1);if(got.length<seq.length&&!guia&&!S.pista&&now()-ult>4.5){S.pista=true;sig()}}
     oye=null;S.pista=false;brilla(-1);await cuando(()=>!Object.keys(viv).length,1.6);turno(null);await dorm(.35);if(bien)return}
 }
 /* ---------- el cuaderno: la negra, y ahora DO, RE y MI ---------- */

@@ -185,7 +185,7 @@ async function eco(seq,conHoja){
     oye=n=>{ult=now();const e=seq[got.length][0];if((guia||S.pista)&&n!==e)return;if(n!==e)bien=false;const i=got.length;got.push(n);S.ultima=n;S.pista=false;brilla(-1);if(conHoja){marca(i,'tuya');programa(now()+.55,()=>marca(i,''))}if(got.length===seq.length)oye=null;else if(guia)sig()};
     if(guia)sig();
     if(mirar){let q=now()+.35;for(const [n,d] of seq){dedo(n,q,d*T*.9).catch(()=>{});q+=d*T}}
-    while(got.length<seq.length&&now()-ult<22){await cuando(()=>got.length===seq.length||(!S.pista&&!guia&&now()-ult>4.5),1);if(got.length<seq.length&&!guia&&!S.pista&&now()-ult>4.5){S.pista=true;sig()}}
+    let inv=0;/* espera al niño: nunca avanza sin él */while(got.length<seq.length){if(!mirar&&inv<2&&now()-ult>(inv?35:9)){inv++;await dice('bb127',0);continue}await cuando(()=>got.length===seq.length||(!S.pista&&!guia&&now()-ult>4.5),1);if(got.length<seq.length&&!guia&&!S.pista&&now()-ult>4.5){S.pista=true;sig()}}
     oye=null;S.pista=false;brilla(-1);await cuando(()=>!Object.keys(viv).length,1.6);turno(null);await dorm(.35);if(bien)return}
 }
 /* ---------- al revés: el niño inventa y Bach lo repite igual, con su mismo ritmo ---------- */
@@ -193,7 +193,7 @@ async function imita(k){
   const N=[],K=$('#kb');turno('nino');K.classList.add('cual');let ult=now(),dichos=0;
   oye=(n,t,v)=>{K.classList.remove('cual');ult=t;if(N.length<8)N.push({n,t,v,d:null})};oyeS=(n,t)=>{ult=t;const x=[...N].reverse().find(x=>x.n===n&&x.d===null);if(x)x.d=t-x.t};
   if(mirar){const D=[[[67,.4],[64,.4],[67,.8]],[[60,.3],[62,.3],[64,.3],[65,.3],[67,.9]],[[72,.5],[60,1]]][k];let q=now()+.8;for(const [n,d] of D){dedo(n,q,d*.9).catch(()=>{});q+=d}}
-  const t0=now();while(!(N.length&&!Object.keys(viv).length&&now()-ult>1.05)&&!(N.length>=8&&now()-ult>.35)){await cuando(()=>false,.1);if(!N.length&&now()-t0>9+dichos*11){if(dichos++>1)break;oye=null;const o=(n,t,v)=>{K.classList.remove('cual');ult=t;N.push({n,t,v,d:null})};oye=o;await dice('bb127',0)}}
+  const t0=now();while(!(N.length&&!Object.keys(viv).length&&now()-ult>1.05)&&!(N.length>=8&&now()-ult>.35)){await cuando(()=>false,.1);if(!N.length&&dichos<2&&now()-t0>(dichos?35:9)){dichos++;oye=null;const o=(n,t,v)=>{K.classList.remove('cual');ult=t;N.push({n,t,v,d:null})};oye=o;await dice('bb127',0)}}
   oye=oyeS=null;K.classList.remove('cual');if(!N.length){turno(null);return}
   turno('bach');await dorm(.35);const a=now()+.05,z=N[0].t;let f=a;for(const x of N){const d=Math.max(.16,Math.min(3,x.d||.4));bach(x.n,a+x.t-z,d,x.v*.92,-1);f=Math.max(f,a+x.t-z+d)}await hasta(f+.35);turno(null);await dorm(.3)}
 /* ---------- la escena, momento por momento ---------- */
