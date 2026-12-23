@@ -148,3 +148,5 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - 23-dic (Daniel): en las primeras clases (Preludios) no aparece Bach, solo Tic.
 
 - 23-dic (Daniel, tarjeta): David conoce a Bach en la 1.1. Los ocho Preludios los lleva Tic, sin figura ni voz de Bach (queda sin efecto «Bach desde la 0.5»).
+
+- 23-dic (Daniel): la 0.1 se alarga (unas 120 notas): ejercicios más largos («lo mismo que yo» y «Tic te sigue», el doble), DO RE MI, MI-RE-DO en la música de la puerta y el pentagrama un par de veces (solo bolitas, sin compás ni nombres). Por su regla, ninguna clase siguiente queda por debajo de esa cantidad.
