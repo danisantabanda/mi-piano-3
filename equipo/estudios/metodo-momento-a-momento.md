@@ -33,3 +33,4 @@ El editor (TALLER) sigue en paralelo y debe poder producir escenas así.
 - 1.1.1 aprobada por Daniel el 22-dic («Perfect!»), con esos dos ajustes hechos.
 - 1.1.2 (Daniel, 22-dic): para tocar, cámara quieta y piano grande; la instrucción de Bach clara y corta; después nada se anima, solo las luces del piano. Marco dorado = toca Bach, marco azul = toca el niño.
 - Frases del eco escritas por Daniel: DO · DO DO · DO RE DO · DO RE MI · RE MI RE · RE MI FA · MI FA MI · MI FA SOL (las de tres notas: dos negras y una blanca).
+- 1.1.2 aprobada (Daniel, 22-dic: «Genial! la sentí muy bien»), con «Bien.» al terminar la partitura y el pad en la burbuja. Un sonido que sigue de una escena a la otra hace de puente.

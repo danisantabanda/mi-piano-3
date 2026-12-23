@@ -81,8 +81,8 @@ html,body{margin:0;height:100%;background:var(--fd);color:var(--tinta);font-fami
 <script>
 'use strict';
 const $=s=>document.querySelector(s),el=(p,c)=>{const e=document.createElement('div');if(c)e.className=c;p.appendChild(e);return e};
-const TX={mismo:'Vamos a empezar así: toca lo mismo que yo.',reves:'Y al revés: toca lo que quieras, y yo te imito.',escribe:'Otra vez yo. Pero mira: así se escribe.',libro:'Ah… ese libro.',bb127:'Cuando quieras, toca.'};
-const GAN={mismo:.85,reves:.85,escribe:.85,libro:1.25};
+const TX={mismo:'Vamos a empezar así: toca lo mismo que yo.',reves:'Y al revés: toca lo que quieras, y yo te imito.',escribe:'Otra vez yo. Pero mira: así se escribe.',libro:'Ah… ese libro.',bien:'Bien.',bb127:'Cuando quieras, toca.'};
+const GAN={mismo:.85,reves:.85,escribe:.85,libro:1.25,bien:1};
 /* ---------- lo que toca Bach (Daniel, 22-dic). Cada nota: [tecla, tiempos]; 1 = negra, 2 = blanca ---------- */
 const DO=60,RE=62,MI=64,FA=65,SOL=67,T=.8;
 const ECOS=[[[DO,2]],[[DO,1],[DO,2]],[[DO,1],[RE,1],[DO,2]],[[DO,1],[RE,1],[MI,2]],[[RE,1],[MI,1],[RE,2]],[[RE,1],[MI,1],[FA,2]],[[MI,1],[FA,1],[MI,2]],[[MI,1],[FA,1],[SOL,2]]];
@@ -106,6 +106,10 @@ async function cargarAudio(){
 }
 function son(k,b,at,vol=1,rate=1,off=0){const s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf[k];s.playbackRate.value=rate;g.gain.value=vol;s.connect(g);g.connect(bus[b]);s.start(Math.max(at||0,now()),off);fuentes.add(s);s.onended=()=>fuentes.delete(s);s.g=g;return s}
 function tono(b,f,at,d,v,tipo='sine',f2){const o=ac.createOscillator(),g=ac.createGain();o.type=tipo;o.frequency.setValueAtTime(f,at);if(f2)o.frequency.exponentialRampToValueAtTime(f2,at+d);g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v,at+.002);g.gain.exponentialRampToValueAtTime(.0001,at+d);o.connect(g);g.connect(bus[b]);o.start(at);o.stop(at+d+.02);fuentes.add(o);o.onended=()=>fuentes.delete(o)}
+/* el sonido de la burbuja: el mismo pad de la bienvenida; se abre mientras sube y sigue sonando hacia la escena del libro */
+let pad=null;
+function padEntra(){padSale(.05);const t=now(),g=ac.createGain(),f=ac.createBiquadFilter(),s=ac.createBufferSource();s.buffer=buf.pad;s.loop=true;s.loopStart=.2;s.loopEnd=4.7;f.type='lowpass';f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(9000,t+2.4);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.24,t+1.4);g.gain.linearRampToValueAtTime(.12,t+4.6);s.connect(f);f.connect(g);g.connect(bus.voz);s.start(t,.2);pad={g,s}}
+function padSale(d=2){if(!pad)return;const p=pad,t=now();pad=null;const v=p.g.gain.value;p.g.gain.cancelScheduledValues(t);p.g.gain.setValueAtTime(v,t);p.g.gain.setTargetAtTime(0,t,d/4);p.s.stop(t+d+.1)}
 const ZP=[54,57,60,63,66,69,72,75];
 function piano(n,v=.85){const z=ZP.reduce((a,b)=>Math.abs(b-n)<Math.abs(a-n)?b:a);return son('p'+z,'piano',0,v,2**((n-z)/12))}
 /* ---------- esperas cancelables ---------- */
@@ -194,11 +198,11 @@ async function imita(k){
 const MOM=[
 ['Toca lo mismo',async()=>{await dorm(.4);tecl(true);await dorm(.6);await dice('mismo',.1);for(const e of ECOS)await eco(e,false)}],
 ['Al revés',async()=>{tecl(true);await dorm(.3);await dice('reves',.1);for(let k=0;k<IMITA;k++)await imita(k)}],
-['Con partitura',async()=>{tecl(true);await dorm(.3);escribe(ECOS[ESCRITOS[0]]);$('#cart').classList.add('sobre');await dice('escribe',.2);for(const i of ESCRITOS){escribe(ECOS[i]);await dorm(.25);await eco(ECOS[i],true)}}],
+['Con partitura',async()=>{tecl(true);await dorm(.3);escribe(ECOS[ESCRITOS[0]]);$('#cart').classList.add('sobre');await dice('escribe',.2);for(const i of ESCRITOS){escribe(ECOS[i]);await dorm(.25);await eco(ECOS[i],true)}if(S.ultima)await dice('bien',.15)}],
 ['Ese libro',async()=>{tecl(true);const e=tec[S.ultima||67],x=e?42+e.offsetLeft+e.offsetWidth/2:800,t=now();S.z=0;
-  S.bur={x,y:760,x1:800,y1:500,z:.5,z1:1.25,t,n:t,d:3.6,alto:330};await dorm(.7);$('#hoja').classList.remove('on');turno(null);S.libB=1;await dorm(1.5);tecl(false);await dorm(1.3);S.bur.fin=now()+.6;S.briB=1.5;await dorm(1.3);S.bur=null;S.briB=.8;$('#cart').classList.remove('sobre');await dice('libro',1.6)}]
+  S.bur={x,y:760,x1:800,y1:500,z:.5,z1:1.25,t,n:t,d:3.6,alto:330};padEntra();await dorm(.7);$('#hoja').classList.remove('on');turno(null);S.libB=1;await dorm(1.5);tecl(false);await dorm(1.3);S.bur.fin=now()+.6;S.briB=1.5;await dorm(1.3);S.bur=null;S.briB=.8;$('#cart').classList.remove('sobre');await dice('libro',1.2);padSale(2.4);await dorm(1.6)}]
 ];
-function limpia(){vuelta++;prog=[];for(const s of fuentes)try{s.stop()}catch(e){}fuentes.clear();Object.keys(viv).forEach(k=>{delete viv[k]});for(const k in tec)tec[k].classList.remove('abajo','pide');oye=oyeS=null;turno(null);$('#kb').classList.remove('cual');S.habla=null;S.bur=null;S.pista=false;S.lib=S.libB=S.bri=S.briB=0;pose(null);$('#cart').classList.remove('on');$('#hoja').classList.remove('on');$('#cart').classList.remove('sobre')}
+function limpia(){vuelta++;prog=[];for(const s of fuentes)try{s.stop()}catch(e){}fuentes.clear();padSale(.05);Object.keys(viv).forEach(k=>{delete viv[k]});for(const k in tec)tec[k].classList.remove('abajo','pide');oye=oyeS=null;turno(null);$('#kb').classList.remove('cual');S.habla=null;S.bur=null;S.pista=false;S.ultima=0;S.lib=S.libB=S.bri=S.briB=0;pose(null);$('#cart').classList.remove('on');$('#hoja').classList.remove('on');$('#cart').classList.remove('sobre')}
 async function corre(i){
   const mio=++pedido;await abrirAudio();if(mio!==pedido)return;pausa=false;pinta();limpia();$('#tapa').classList.add('no');await new Promise(r=>setTimeout(r,30));if(mio!==pedido)return;
   try{for(let k=i;k<MOM.length;k++){act=k;pinta();await MOM[k][1]()}act=-1;pinta();$('#tapa h1').textContent='Fin de la escena';$('#tapa p').textContent='Sigue el libro de Friedemann.';$('#tapa').classList.remove('no')}catch(e){if(!(e instanceof Fuera))throw e}}
