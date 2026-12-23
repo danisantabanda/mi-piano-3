@@ -47,6 +47,29 @@
    "volumen": {"b-111-primer": 1.7, "b-111-toca": 1.35, "b-111-hola-s": 0.9, "b-111-hola-d": 0.85, "b-111-relaja": 1.1, "b-111-especial": 1.1, "b-gen-p05": 1.7, "b-111-espalda": 1.1, "b-111-pies": 1.1, "b-111-mano": 1.1, "b-111-listos": 1.5}
   },
   {
+   "tipo": "escena",
+   "nombre": "El eco",
+   "ref": "eco",
+   "planos": {"fijo": [838, 470, 1.5]},
+   "tiempos": {"pulso_seg": 0.8, "ayuda_seg": 4.5, "espera_seg": 22, "silencio_seg": 1.05, "invita_seg": 9, "repite_seg": 11},
+   "ecos": [[[60, 2]], [[60, 1], [60, 2]], [[60, 1], [62, 1], [60, 2]], [[60, 1], [62, 1], [64, 2]], [[62, 1], [64, 1], [62, 2]], [[62, 1], [64, 1], [65, 2]], [[64, 1], [65, 1], [64, 2]], [[64, 1], [65, 1], [67, 2]]],
+   "momentos": [
+    {"id": "mismo", "nombre": "Toca lo mismo", "plano": "fijo", "voz": "b-112-mismo"},
+    {"id": "reves", "nombre": "Al revés", "plano": "fijo", "voz": "b-112-reves", "voz_aviso": "b-banco-127", "veces": 3, "ejemplos": [[67, 64, 67], [60, 62, 64, 65, 67], [72, 60]]},
+    {"id": "partitura", "nombre": "Con partitura", "plano": "fijo", "voz": "b-112-escribe", "ecos": [2, 3, 5, 7], "voz_bien": "b-112-bien"},
+    {"id": "libro", "nombre": "Ese libro", "plano": "fijo", "voz": "b-112-libro"}
+   ],
+   "lineas": {
+    "b-112-mismo": "Vamos a empezar así: toca lo mismo que yo.",
+    "b-112-reves": "Y al revés: toca lo que quieras, y yo te imito.",
+    "b-banco-127": "Cuando quieras, toca.",
+    "b-112-escribe": "Otra vez yo. Pero mira: así se escribe.",
+    "b-112-bien": "Bien.",
+    "b-112-libro": "Ah… ese libro."
+   },
+   "volumen": {"b-112-mismo": 0.85, "b-112-reves": 0.85, "b-112-escribe": 0.85, "b-112-libro": 1.25, "b-112-bien": 1}
+  },
+  {
    "tipo": "pasos",
    "nombre": "Repaso",
    "reto": true,

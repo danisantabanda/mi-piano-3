@@ -8,7 +8,8 @@ const TIPOS = ['bienvenida', 'pasos', 'guia', 'duo', 'cierre', 'legado', 'escena
 const ESCENAS = { pulso: { corazon: { latidos: [1, 16], v: ['voz'] }, con_tic: { bpm: 1, tics: 1, v: ['voz'] }, despacio: { bpm: 1, tics: 1, v: ['voz'] }, rapido: { bpm: 1, tics: 1, minimo: [1, 64], v: ['voz', 'voz_mal'] }, tan: { bpm: 1, tics: 1, v: ['voz'] },
   ritmo: { v: ['voz', 'voz_aviso'] }, cuenta: { bpm: 1, bpm_reintento: [30, 200], v: ['voz', 'voz_reintento', 'voz_bien', 'voz_mal'] }, negra: { v: ['voz'] } },
   bienvenida: { amanece: { p: ['plano_inicio', 'plano', 'plano_habla'], entrada_seg: [2, 20], silencio_seg: [0, 10], v: ['voz_hola', 'voz'] }, su_sonido: { p: ['plano', 'plano_luz', 'plano_despues'], aviso_seg: [3, 60], v: ['voz', 'voz_aviso', 'voz_despues'] },
-    relajarse: { p: ['plano_antes', 'plano'], respiraciones: [1, 6], respira_seg: [2, 8], v: ['voz', 'voz_sigue', 'voz_respira'] }, espalda: { p: ['plano'], v: ['voz'] }, pies: { p: ['plano'], v: ['voz'] }, mano: { p: ['plano'], v: ['voz'] }, listos: { p: ['plano', 'plano_despues'], v: ['voz'] } } };
+    relajarse: { p: ['plano_antes', 'plano'], respiraciones: [1, 6], respira_seg: [2, 8], v: ['voz', 'voz_sigue', 'voz_respira'] }, espalda: { p: ['plano'], v: ['voz'] }, pies: { p: ['plano'], v: ['voz'] }, mano: { p: ['plano'], v: ['voz'] }, listos: { p: ['plano', 'plano_despues'], v: ['voz'] } },
+  eco: { mismo: { v: ['voz'] }, reves: { veces: [1, 8], v: ['voz', 'voz_aviso'] }, partitura: { v: ['voz', 'voz_bien'] }, libro: { v: ['voz'] } } };
 function validarEscena(m, q, errs) {
   const tipos = ESCENAS[m.ref]; if (!tipos) { errs.push(q + ': escena desconocida ' + m.ref); return; }
   const L = m.lineas || {}, num = (x, a, b) => typeof x === 'number' && x >= a && x <= b;
@@ -19,13 +20,23 @@ function validarEscena(m, q, errs) {
   if (!m.figura || !m.figura.nombre || !m.figura.silaba) errs.push(q + ': falta «figura» (nombre y sílaba)');
   if (!Array.isArray(m.cuenta) || m.cuenta.length !== 4) errs.push(q + ': «cuenta» son 4 líneas de Tic'); else m.cuenta.forEach(id => linea(id, q));
   }
+  if (m.ref === 'eco') {
+    // la partitura de la escena solo sabe escribir DO RE MI FA SOL; el teclado de la escena es DO4–DO5
+    const frase = s => Array.isArray(s) && s.length >= 1 && s.length <= 4 && s.every(x => Array.isArray(x) && [60, 62, 64, 65, 67].includes(x[0]) && num(x[1], 1, 2));
+    if (!Array.isArray(m.ecos) || !m.ecos.length || !m.ecos.every(frase)) errs.push(q + ': «ecos» son frases de 1 a 4 notas [nota, tiempos] con DO RE MI FA SOL y 1 o 2 tiempos');
+    const TM = m.tiempos || {}; for (const [k, a, b] of [['pulso_seg', .3, 2], ['ayuda_seg', 2, 20], ['espera_seg', 8, 60], ['silencio_seg', .6, 5], ['invita_seg', 4, 60], ['repite_seg', 4, 60]]) if (!num(TM[k], a, b)) errs.push(q + ': «tiempos.' + k + '» entre ' + a + ' y ' + b);
+    (m.momentos || []).forEach(x => {
+      if (x.id === 'partitura' && !(Array.isArray(x.ecos) && x.ecos.length && x.ecos.every(i => (m.ecos || [])[i]))) errs.push(q + ': «partitura.ecos» son posiciones de «ecos» (desde 0)');
+      if (x.id === 'reves' && !(Array.isArray(x.ejemplos) && x.ejemplos.length && x.ejemplos.every(e => Array.isArray(e) && e.length && e.length <= 8 && e.every(n => num(n, 60, 72))))) errs.push(q + ': «reves.ejemplos» son frases de 1 a 8 notas entre 60 y 72');
+    });
+  }
   Object.entries(m.planos || {}).forEach(([k, p]) => { if (!Array.isArray(p) || p.length !== 3 || !num(p[0], 0, 1600) || !num(p[1], 0, 900) || !num(p[2], 1, 4)) errs.push(q + ': plano ' + k + ' debe ser [x, y, acercamiento]'); });
   (m.momentos || []).forEach(x => {
     const d = q + ', ' + (x.nombre || x.id), R = tipos[x.id]; if (!R) { errs.push(d + ': momento de escena desconocido «' + x.id + '»'); return; }
     for (const k of R.p || (x.id === 'tan' ? ['plano', 'plano_despues'] : ['plano'])) if (!(m.planos || {})[x[k]]) errs.push(d + ': «' + k + '» debe ser uno de los planos');
     if (R.bpm && !num(x.bpm, 30, 200)) errs.push(d + ': bpm entre 30 y 200');
     if (R.tics && !num(x.tics, 1, 64)) errs.push(d + ': tics entre 1 y 64');
-    for (const k of ['latidos', 'minimo', 'bpm_reintento', 'entrada_seg', 'silencio_seg', 'aviso_seg', 'respiraciones', 'respira_seg']) if (R[k] && !num(x[k], R[k][0], R[k][1])) errs.push(d + ': «' + k + '» entre ' + R[k][0] + ' y ' + R[k][1]);
+    for (const k of ['latidos', 'minimo', 'bpm_reintento', 'entrada_seg', 'silencio_seg', 'aviso_seg', 'respiraciones', 'respira_seg', 'veces']) if (R[k] && !num(x[k], R[k][0], R[k][1])) errs.push(d + ': «' + k + '» entre ' + R[k][0] + ' y ' + R[k][1]);
     R.v.forEach(k => k === 'voz_hola' ? (D_PARA.forEach(n => linea((x[k] || {})[n], d + ' (' + n + ')'))) : linea(x[k], d));
     if (x.id === 'amanece' && !(Array.isArray(x.pasos) && x.pasos.every(t => num(t, 0, x.entrada_seg)))) errs.push(d + ': «pasos» son los instantes de cada pisada, dentro de la entrada');
     if (x.canto && x.bpm !== 60) errs.push(d + ': el canto está grabado a 60 (bpm debe ser 60)');
