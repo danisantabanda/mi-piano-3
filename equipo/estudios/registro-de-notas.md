@@ -20,7 +20,10 @@ Llave `localStorage`: `mi-piano-registro-v1` = `{v:1, disp:"<id aleatorio del ap
 - `ayuda` (lo extra que necesitó): 0 ninguna · 1 pista tras fallar · 2 Bach lo demuestra · 3 Bach toca con él.
 - `notas`: `[p, pedida, tocada, ms, desfase, res, luz, dur, fuerza]`.
   - `p`: número del pedido dentro de la fila. **Primer intento** = la primera entrada de ese `p`.
-  - `pedida`: MIDI (60 = DO del medio) o texto: `"cualquier:DO"` (cualquier octava), `"zona:grave"`, `"zona:aguda"`, `"grupo:2"`, `"grupo:3"`, `"fuerte"`, `"suave"`, `"corto"`, `"largo"`, `"silencio"`.
+    - Comparten `p` **solo** los reintentos: la app sigue esperando ese mismo pedido. Si la app avanza aunque haya fallado (a tempo, ecos sin luz), lo siguiente es `p` nuevo aunque sea la misma nota: se pasa `{avanza:true}` en `f.nota`.
+  - `pedida`: MIDI (60 = DO del medio) o texto: `"cualquier:DO"` (cualquier octava), `"zona:grave"`, `"zona:aguda"`, `"grupo:2"`, `"grupo:3"`, `"fuerte"`, `"suave"`, `"corto"`, `"largo"`, `"silencio"`, `"cualquier"`.
+    - `"cualquier"` = pulso libre: vale cualquier tecla y `ok` significa que cayó en el tic. Cuenta para el pulso y como tocada; **nunca** como prueba de una nota.
+    - `"cualquier:DO"` sí prueba esa nota (cuenta como DO, en cualquier octava).
   - `ms` desde el inicio · `desfase` con el clic en ms o `null` · `res`: `ok | mal | omitida (tocada=null) | extra (pedida=null)`.
   - `luz`: 1 si **esa nota** tenía pista encendida al tocarla (incluida la de Bach en un eco, o la que aparece a los 4,5 s); 0 si no.
   - `dur` en ms hasta soltar · `fuerza` 1–127 (`null` en teclado de pantalla).
@@ -34,7 +37,7 @@ Llave `localStorage`: `mi-piano-registro-v1` = `{v:1, disp:"<id aleatorio del ap
 ## 2. Interfaz (la misma en motor y escenas)
 ```js
 const f = Registro.abrir({nino, clase, escena, ej, tipo, guia, intento});
-f.nota(pedida, tocada, {desfase, luz, fuerza}); // el registro pone p y res
+f.nota(pedida, tocada, {desfase, luz, fuerza, avanza}); // el registro pone p y res
 f.suelta(tocada);                   // completa dur
 f.omitida(pedida);
 f.silencio();                       // abre un hueco; lo que suene dentro es mal
