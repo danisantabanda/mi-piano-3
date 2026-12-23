@@ -123,3 +123,5 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 
 - 22-dic (Daniel): REGLA para toda la clase: lindo, pero sin exagerar en gratificación, para que se concentren. Mientras el niño toca no hay animaciones; una sola, al final (estrellitas, pocas).
 - 22-dic (Daniel): 1.1.3 «De resto está bien» con ajustes: un solo primer plano (sin el zoom), sin parpadeo en los bordes, el nombre con letra más pequeña en página más grande.
+
+- 22-dic (Daniel): APROBADA la 1.1.4 (Estrellita, una vuelta): el niño toca también las semicorcheas (49 notas); Bach solo hace la izquierda.
