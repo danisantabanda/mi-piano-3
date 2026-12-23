@@ -53,11 +53,11 @@ async function escenaLapiz(dat) {
   function son(c, b, at, vol = 1, rate = 1, off = 0) { if (!ac || !buf[c]) return null; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = buf[c]; s.playbackRate.value = rate; g.gain.value = vol; s.connect(g); g.connect(bus[b]); s.start(aud(at), off); fuentes.add(s); s.onended = () => fuentes.delete(s); s.g = g; return s; }
   /* el colchón de la bienvenida, muy suave, mientras el niño trabaja */
   let pad = null;
-  function padEntra(v) { padSale(.05); if (!ac || !buf.pad) return; const t = ac.currentTime, g = ac.createGain(), f = ac.createBiquadFilter(), s = ac.createBufferSource(); s.buffer = buf.pad; s.loop = true; s.loopStart = .2; s.loopEnd = 4.7; f.type = 'lowpass'; f.frequency.setValueAtTime(900, t); f.frequency.exponentialRampToValueAtTime(9000, t + 2.4); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 1.8); s.connect(f); f.connect(g); g.connect(bus.voz); s.start(t, .2); fuentes.add(s); s.onended = () => fuentes.delete(s); pad = { g, s }; }
+  function padEntra(v) { padSale(.05); if (!ac || !buf.pad) return; const t = ac.currentTime, g = ac.createGain(), f = ac.createBiquadFilter(), s = ac.createBufferSource(); s.buffer = buf.pad; s.loop = true; s.loopStart = .2; s.loopEnd = 25.2; f.type = 'lowpass'; f.frequency.setValueAtTime(900, t); f.frequency.exponentialRampToValueAtTime(9000, t + 2.4); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 1.8); s.connect(f); f.connect(g); g.connect(bus.voz); s.start(t, .2); fuentes.add(s); s.onended = () => fuentes.delete(s); pad = { g, s }; }
   function padSale(d = 2) { if (!pad) return; const p = pad, t = ac.currentTime; pad = null; const v = p.g.gain.value; p.g.gain.cancelScheduledValues(t); p.g.gain.setValueAtTime(v, t); p.g.gain.setTargetAtTime(0, t, d / 4); p.s.stop(t + d + .1); }
   /* el tema de Mozart (K. 265, compases 1 a 16; viene en los datos), a toda carrera y al otro lado de la puerta */
   function correMozart(t, paso) {
-    for (const [n, b] of dat.tema) { const z = Math.abs(n - 72) <= Math.abs(n - 75) ? 72 : 75, s = son('p' + z, 'lejos', t + b * paso, .75, 2 ** ((n - z) / 12)); if (s) { s.g.gain.setTargetAtTime(0, aud(t + b * paso + paso * 1.2), .12); s.stop(aud(t + b * paso) + 1); } }
+    for (const [n, b] of dat.tema) if (b < 16) { const z = Math.abs(n - 72) <= Math.abs(n - 75) ? 72 : 75, s = son('p' + z, 'lejos', t + b * paso, .75, 2 ** ((n - z) / 12)); if (s) { s.g.gain.setTargetAtTime(0, aud(t + b * paso + paso * 1.2), .12); s.stop(aud(t + b * paso) + 1); } }
   }
 
   /* ---------- esperas cancelables (M.cancelar las corta) ---------- */

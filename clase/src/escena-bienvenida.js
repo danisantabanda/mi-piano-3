@@ -58,7 +58,7 @@ async function escenaBienvenida(dat) {
   function apaga(x, d) { if (!x) return; const t = ac.currentTime, v = x.g.gain.value; x.g.gain.cancelScheduledValues(t); x.g.gain.setValueAtTime(v, t); x.g.gain.setTargetAtTime(0, t, d / 4); x.s.stop(t + d + .1); }
   let pad = null, amb = null;
   const padSale = d => { apaga(pad, d); pad = null; }, ambSale = d => { apaga(amb, d); amb = null; };
-  const padEntra = (rate = 1, sube = 3) => { padSale(.05); pad = bucle('pad', .2, 4.7, .1, sube, rate); };
+  const padEntra = (rate = 1, sube = 3) => { padSale(.05); pad = bucle('pad', .2, 24.2, .1, sube, rate); };
   const ambEntra = () => { ambSale(.05); amb = bucle('ambiente', .1, -.1, 1.5, .8); };
 
   /* ---------- esperas cancelables (M.cancelar las corta) ---------- */

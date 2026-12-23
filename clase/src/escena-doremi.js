@@ -14,7 +14,7 @@ const ER_SFX = ['pagina', 'pluma']; // efectos que ya están en clase/sfx/
 
 async function escenaDoremi(dat) {
   const L = dat.lineas, PL = dat.planos, VOL = dat.volumen || {}, FRASES = dat.frases, TM = dat.tiempos, BEAT = TM.pulso_seg, FIG = dat.figura;
-  const COLOR = { 0: '#ff6b63', 2: '#ff9f45', 4: '#ffd046' }, NOM = { 0: 'DO', 2: 'RE', 4: 'MI' }, DEDO = { 60: 1, 62: 2, 64: 3 };
+  const COLOR = { 0: '#ff5a5a', 2: '#ff9a3c', 4: '#ffd046' }, NOM = { 0: 'DO', 2: 'RE', 4: 'MI' }, DEDO = { 60: 1, 62: 2, 64: 3 };
   const activa = { vivo: true };
   /* ---------- montaje ---------- */
   ES({ fondo: 'estudio-dia', tira: 1, kb: false, bach: null });
@@ -48,7 +48,7 @@ async function escenaDoremi(dat) {
   function son(c, b, at, vol = 1, rate = 1, off = 0) { if (!ac || !buf[c]) return null; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = buf[c]; s.playbackRate.value = rate; g.gain.value = vol; s.connect(g); g.connect(bus[b]); s.start(aud(at), off); fuentes.add(s); s.onended = () => fuentes.delete(s); s.g = g; return s; }
   /* el colchón de la bienvenida, suave, mientras se abre el cuaderno */
   let pad = null;
-  function padEntra(v) { padSale(.05); if (!ac || !buf.pad) return; const t = ac.currentTime, g = ac.createGain(), f = ac.createBiquadFilter(), s = ac.createBufferSource(); s.buffer = buf.pad; s.loop = true; s.loopStart = .2; s.loopEnd = 4.7; f.type = 'lowpass'; f.frequency.setValueAtTime(900, t); f.frequency.exponentialRampToValueAtTime(9000, t + 2.4); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 1.8); s.connect(f); f.connect(g); g.connect(bus.voz); s.start(t, .2); fuentes.add(s); s.onended = () => fuentes.delete(s); pad = { g, s }; }
+  function padEntra(v) { padSale(.05); if (!ac || !buf.pad) return; const t = ac.currentTime, g = ac.createGain(), f = ac.createBiquadFilter(), s = ac.createBufferSource(); s.buffer = buf.pad; s.loop = true; s.loopStart = .2; s.loopEnd = 25.2; f.type = 'lowpass'; f.frequency.setValueAtTime(900, t); f.frequency.exponentialRampToValueAtTime(9000, t + 2.4); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 1.8); s.connect(f); f.connect(g); g.connect(bus.voz); s.start(t, .2); fuentes.add(s); s.onended = () => fuentes.delete(s); pad = { g, s }; }
   function padSale(d = 2) { if (!pad) return; const p = pad, t = ac.currentTime; pad = null; const v = p.g.gain.value; p.g.gain.cancelScheduledValues(t); p.g.gain.setValueAtTime(v, t); p.g.gain.setTargetAtTime(0, t, d / 4); p.s.stop(t + d + .1); }
   // la música que toca la app: en la tablet con las muestras de la escena, o en el piano del niño si papá eligió «Mi piano»
   const ZP = [48, 54, 57, 60, 63, 66, 69, 72, 75];

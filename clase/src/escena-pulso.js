@@ -57,7 +57,7 @@ async function escenaPulso(dat) {
   /* colchón agudo y muy pasito (quinta abierta DO-SOL), del inicio hasta que llega Tic. Pad worship (ElevenLabs): bucle sin costura de 4.500 s */
   let pad = null;
   const PAD_VOL = .1;
-  function padEntra() { padSale(.05); if (!ac || !buf.pad) return; const t = ac.currentTime, g = ac.createGain(), s = ac.createBufferSource(); s.buffer = buf.pad; s.loop = true; s.loopStart = .2; s.loopEnd = 4.7; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(PAD_VOL, t + 3); s.connect(g); g.connect(bus.voz); s.start(t, .2); pad = { g, os: [s] }; }
+  function padEntra() { padSale(.05); if (!ac || !buf.pad) return; const t = ac.currentTime, g = ac.createGain(), s = ac.createBufferSource(); s.buffer = buf.pad; s.loop = true; s.loopStart = .2; s.loopEnd = 24.2; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(PAD_VOL, t + 3); s.connect(g); g.connect(bus.voz); s.start(t, .2); pad = { g, os: [s] }; }
   function padSale(d = 2) { if (!pad) return; const p = pad, t = ac.currentTime; pad = null; const v = p.g.gain.value; p.g.gain.cancelScheduledValues(t); p.g.gain.setValueAtTime(v, t); p.g.gain.setTargetAtTime(0, t, d / 4); p.os.forEach(o => o.stop(t + d + .1)); }
   // la música que toca la app: en la tablet con las muestras de la escena, o en el piano del niño si papá eligió «Mi piano»
   const ZP = [54, 57, 60, 63, 66, 69, 72, 75];
@@ -267,7 +267,7 @@ async function escenaPulso(dat) {
     },
     async negra(m) {
       plano(m.plano, .6); tecl(false); S.ticPose = null; if (!$e('#ep-hoja').classList.contains('on')) hoja(true); for (let i = 0; i < MEL.length; i++) llena(i);
-      await alLibro(); await escribeNegra(m.voz); await delLibro(); son('arpa-cierre', 'fx', 0, .9); son('aplauso-sala', 'voz', 0, 3); pose('aplaude'); S.ticPose = 'celebra'; await dorm(2.6); S.ticPose = null; pose(null);
+      await alLibro(); await escribeNegra(m.voz); await dorm(.8); // del cuaderno se pasa directo a DO, RE y MI, sin aplauso (Daniel, 23-dic)
     },
   };
 

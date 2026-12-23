@@ -42,3 +42,4 @@
 #ec #ec-burb{position:absolute;left:0;top:0;width:124px;height:124px;margin:-62px;border-radius:50%;opacity:0;border:3px solid rgba(74,126,226,.85);background:radial-gradient(circle at 32% 28%,#fff 0 8%,rgba(255,255,255,.4) 16%,rgba(150,205,255,.3) 45%,rgba(105,160,255,.55) 76%,rgba(240,160,235,.85) 94%);box-shadow:0 0 26px 4px rgba(130,185,255,.95)}
 #ec #ec-cP{transition:opacity .6s} #ec #ec-cP.va{opacity:0}
 @media (prefers-reduced-motion:reduce){#ec .ec-bl.pide,#ec .cual .ec-bl:not(.abajo){animation-duration:2.4s}}
+#ec-teclado{isolation:isolate} /* las negras no se salen por encima de otras capas */

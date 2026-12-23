@@ -35,3 +35,4 @@
 #el .cual .el-bl:not(.abajo){animation:el-cual 1s ease-in-out infinite}
 @keyframes el-cual{50%{box-shadow:inset 0 -80px 46px -20px rgba(70,125,255,.75)}}
 @media (prefers-reduced-motion:reduce){#el .cual .el-bl:not(.abajo){animation-duration:2.4s}}
+#el-teclado{isolation:isolate} /* las negras no se salen por encima de otras capas */

@@ -178,11 +178,11 @@ async function escenaMozart(dat) {
       $e('#em-puerta').classList.add('on'); tecl(false); anim('#em-pz', [{ transform: 'scale(1.28)' }, { transform: 'scale(1.8)' }], 6.2);
       const p = TM.puerta_paso_seg, t = now() + .15;
       for (const [n, q, d] of [...DER, ...IZQ]) if (q < m.negras) piano(n, t + q * p, d * p * 1.1, n < 60 ? .3 : .55, .1);
-      await hasta(t + (m.negras - 1) * p + .45); son('risa', 'voz', now() + .05, .8);
+      await hasta(t + (m.negras - 1) * p + .45); { const ri = son('risa', 'voz', now() + .05, .8); if (ri) { ri.g.gain.setTargetAtTime(0, aud(now() + 2.2), .12); ri.stop(aud(now() + 3)); } } /* la risa termina antes de «¡Hola!» */
       anim('#em-asoma', [{ opacity: 1, transform: 'translateX(270px)' }, { opacity: 1, transform: 'translateX(-14px)', offset: .8 }, { opacity: 1, transform: 'none' }], .9); await dorm(1.9);
     },
     async mozart(m) {
-      tecl(false); $e('#em-puerta').classList.remove('on'); await dorm(.55); cam(m.plano, m.camara_seg);
+      tecl(false); $e('#em-puerta').classList.remove('on'); await dorm(.9); cam(m.plano, m.camara_seg);
       await dice(m.voz_hola[S_()], .12); await dice(m.voz_soy, .45); await dice(m.voz_sabes, .3);
     },
     async duo(m) { cam(m.plano, m.camara_seg); tecl(true); await dorm(.7); await dice(m.voz, .25); await duo(m); await dorm(.5); },

@@ -45,3 +45,4 @@
 #ep #ep-libro #ep-pluma{left:0;top:0;width:330px;height:286px;opacity:0;filter:drop-shadow(-10px 14px 8px rgba(70,30,0,.35))}
 #ep #ep-brillo{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 55%,#fff4cf,rgba(255,214,120,.85) 40%,rgba(255,190,80,.5))}
 #ep #ep-num{position:absolute;left:960px;right:40px;top:372px;text-align:center;font-size:150px;font-weight:700;color:#fff6dc;-webkit-text-stroke:5px var(--tinta);paint-order:stroke fill;opacity:0}
+#ep-teclado{isolation:isolate} /* las negras no se salen por encima de otras capas */

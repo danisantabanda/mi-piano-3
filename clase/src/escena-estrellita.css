@@ -36,3 +36,4 @@
 #ee #ee-cielo.on{opacity:1}
 #ee #ee-cielo svg{position:absolute;left:4px;top:4px;width:1600px;height:900px}
 #ee #ee-velo{position:absolute;inset:-4px;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 42%,#fff6d2,#ffd977 45%,#e9a93a)}
+#ee-teclado{isolation:isolate} /* las negras no se salen por encima de otras capas */

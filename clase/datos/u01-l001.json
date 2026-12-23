@@ -187,7 +187,7 @@
     {"id": "manos", "nombre": "Tus manos", "voz": "b-117-dedos", "voz_sigue": "b-117-termina"},
     {"id": "colores", "nombre": "DO, RE y MI", "voz": "b-117-colorea"},
     {"id": "negra", "nombre": "La negra", "voz": "b-117-rellena"},
-    {"id": "mozart", "nombre": "Llega Mozart", "voz": "b-117-yo", "paso_seg": 0.19}
+    {"id": "mozart", "nombre": "Llega Mozart", "voz": "b-117-yo", "paso_seg": 0.36}
    ],
    "lineas": {
     "b-117-lapiz": "Hora del lápiz. Toma tu hoja y tus colores.",

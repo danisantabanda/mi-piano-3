@@ -37,3 +37,4 @@
 #em #em-pz>img{position:absolute;left:0;top:0;width:1600px;height:900px;object-fit:cover}
 #em #em-vano{position:absolute;left:640px;top:180px;width:322px;height:640px;overflow:hidden}
 #em #em-asoma{position:absolute;left:-85px;top:262px;width:396px;height:380px;opacity:0}
+#em-teclado{isolation:isolate} /* las negras no se salen por encima de otras capas */
