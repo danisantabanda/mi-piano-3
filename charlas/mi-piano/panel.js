@@ -30,10 +30,17 @@ function lecciones(){const U=UNIDADES[st.uni],c=st.lec,q=st.quien;
   <aside>${lista(c)?`<h3>${c} · ${TIT[c]}</h3><div class="q" role="group" aria-label="Quién toca">${['sarah','david'].map(x=>`<button data-q="${x}" class="${x===q?'on':''}"><img src="a/cara-${x}.webp" alt="">${NOMBRE[x]}</button>`).join('')}</div><button class="pri" data-mom="0">Empezar la lección</button>
   <h4>O empieza en un momento</h4><ol>${momentos(c).map((t,i)=>`<li><button data-mom="${i}"><b>${i+1}</b>${t}</button></li>`).join('')}</ol>
   <label class="g"><input type="checkbox" ${st.guarda?'checked':''}>Guardar lo que toque como clase de ${NOMBRE[q]}</label>`:''}</aside></div>`}
+/* ---------- la tableta: instalar, pantalla completa, y cómo cerrarla para los niños ---------- */
+const tableta=()=>`<div class="tab"><section><h3>En esta tableta</h3>
+  <p>${Casa.instalada?'Mi Piano ya está instalada y abierta como app.':Casa.puedeInstalar?'Instálala: queda con su ícono y se abre a pantalla completa, sin la barra de Chrome.':'Para instalarla, ábrela en Chrome, toca los tres puntos y elige «Instalar app» o «Agregar a la pantalla principal».'}</p>
+  ${!Casa.instalada&&Casa.puedeInstalar?'<button class="pri" data-a="instala">Instalar Mi Piano</button>':''}${Casa.instalada?'':'<button data-a="completa">Pantalla completa</button>'}
+  <label class="g"><input type="checkbox" data-b ${Casa.barra?'checked':''}>Mostrar la barra de revisión de abajo</label></section>
+  <section><h3>Para que no salgan de aquí</h3><p>Ninguna página puede impedir del todo que un niño vuelva al inicio de la tableta. Android sí, con «Fijar app»:</p>
+  <ol><li>En Ajustes, busca «fijar» y activa «Fijar app» (o «Fijar pantalla»).</li><li>Activa también «Pedir PIN antes de dejar de fijar».</li><li>Abre Mi Piano, entra a las apps recientes, toca su ícono y elige «Fijar».</li></ol><p>Para salir se hace el gesto que muestra Android y se pone el PIN.</p></section></div>`;
 /* ---------- pintar y escuchar ---------- */
-function pinta(){P.innerHTML=`<div class="papa"><div class="cab"><div role="tablist">${[['tocado','Lo que han tocado'],['lecciones','Lecciones']].map(([k,t])=>`<button role="tab" aria-selected="${st.tab===k}" data-tab="${k}">${t}</button>`).join('')}</div><button class="pri" data-a="cierra">Volver</button></div>${st.tab==='tocado'?tocado():lecciones()}</div>`;P.classList.add('ve');
+function pinta(){P.innerHTML=`<div class="papa"><div class="cab"><div role="tablist">${[['tocado','Lo que han tocado'],['lecciones','Lecciones'],['tableta','Tableta']].map(([k,t])=>`<button role="tab" aria-selected="${st.tab===k}" data-tab="${k}">${t}</button>`).join('')}</div><button class="pri" data-a="cierra">Volver</button></div>${st.tab==='tocado'?tocado():st.tab==='lecciones'?lecciones():tableta()}</div>`;P.classList.add('ve');
   const f=P.querySelector('input[type=file]');if(f)f.onchange=async e=>{try{const n=Registro.unir(await e.target.files[0].text());st.aviso=`Se unieron ${n} ejercicios.`}catch(x){st.aviso=x.message}pinta()};
-  const g=P.querySelector('input[type=checkbox]');if(g)g.onchange=()=>{st.guarda=g.checked}}
+  const g=P.querySelector('input[type=checkbox]');if(g)g.onchange=()=>{if('b'in g.dataset)Casa.barra=g.checked;else st.guarda=g.checked}}
 const cierra=()=>{P.classList.remove('ve');P.innerHTML=''};
 P.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
   if(d.tab){st.tab=d.tab;st.aviso='';return pinta()}
@@ -43,6 +50,8 @@ P.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disab
   if(d.q){st.quien=d.q;return pinta()}
   if(d.mom){cierra();return entrar(st.lec,+d.mom,st.quien,st.guarda)}
   if(d.a==='cierra'){cierra();return cerrar()}
+  if(d.a==='instala')return void Casa.instala().then(()=>pinta());
+  if(d.a==='completa')return Casa.completa();
   if(d.a==='hojas')return void open('imprimir.html','_blank');
   if(d.a==='copia'){const u=URL.createObjectURL(new Blob([Registro.copia()],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download=`mi-piano-${I.hoy()}.json`;l.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
   if(d.a==='borra'){if(d.si){Registro.borrar();I.borrar();st.aviso='Listo. Todo quedó como el primer día.';pinta()}else{d.si=1;b.textContent='Sí, borrar todo lo tocado'}}});

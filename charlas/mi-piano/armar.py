@@ -68,9 +68,11 @@ if not os.path.exists(inv):
 SON['invencion']=b64(inv)
 # todas las voces a la misma sonoridad: se mide solo donde hay voz
 def fuerza(b):
-  import array,math
+  import array,hashlib,math
+  k=TMP+'f-'+hashlib.md5(b.encode()).hexdigest()+'.json'# medir es lento: cada voz se mide una sola vez
+  if os.path.exists(k):return json.load(open(k))
   r=subprocess.run(['ffmpeg','-v','error','-i','pipe:0','-ac','1','-ar','16000','-f','s16le','-'],input=base64.b64decode(b),capture_output=True,check=True).stdout
-  a=array.array('h',r);v=[math.sqrt(sum(x*x for x in a[i:i+800])/800)/32768 for i in range(0,len(a)-800,800)];m=max(v);v=[x for x in v if x>m*.2];return math.sqrt(sum(x*x for x in v)/len(v)),max(abs(x)for x in a)/32768
+  a=array.array('h',r);v=[math.sqrt(sum(x*x for x in a[i:i+800])/800)/32768 for i in range(0,len(a)-800,800)];m=max(v);v=[x for x in v if x>m*.2];z=math.sqrt(sum(x*x for x in v)/len(v)),max(abs(x)for x in a)/32768;json.dump(z,open(k,'w'));return z
 # ---------- un paquete por clase, y lo común aparte ----------
 SIEMPRE={'base':['hola-s','hola-d','bravo-s','bravo-d','pronto-s','pronto-d','t1','t2'],'1-2':['mz-hola-s','mz-hola-d','G-pdo','G-pre','G-pmi','C-todavia']}
 def nombra(f):
@@ -90,6 +92,7 @@ open(O+'voces.js','w').write('Object.assign(M.TX,'+json.dumps({k:TX[k]for k in s
 # ---------- el código ----------
 for f in[os.path.basename(x)for x in glob.glob(AQ+'*.js')+glob.glob(AQ+'*.css')]:shutil.copy(AQ+f,O+f)
 shutil.copy(AQ+'imprimir.html',O)
+for f in glob.glob(AQ+'app/*'):shutil.copy(f,O)# ícono y ficha para instalarla
 open(O+'index.html','w').write(cambia(open(AQ+'index.html').read(),'/*PADS*/',json.dumps({'pad-'+k:v['vuelta']for k,v in PADS.items()})))
 for f in glob.glob(O+'*.js'):
   r=subprocess.run(['node','--check',f],capture_output=True,text=True)
