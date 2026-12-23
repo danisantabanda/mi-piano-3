@@ -181,7 +181,7 @@ La app guarda al terminar cada paso.
 **Diagnóstico de Daniel (8-dic): «la clase debe ser música tocada, no explicación con música al final».** **Revisión externa del 15-dic:** Estrellita ocupaba ≈9 min y la simulación con el niño realista daba 17–19 min de piano. Esta versión baja Estrellita a **≤5 min totales**, deja las anclas de nombre para después de «Lo nuevo», acorta el dúo y baja el piano nominal a **10:10** para que la simulación quede **≤15:00** (lista de recortes abajo).
 
 ### Presupuesto de tiempo (nominal, para un niño que va bien)
-**Decisión de Daniel (7-dic, sigue vigente): 15 min de piano como tope; las guías aparte.** **Al 22-dic, con la 1.1.4 de una vuelta (−1:05): ≈11:05; con la 1.1.6 corta (−1:00): ≈10:05 (≈12:55–14:25 con el mismo factor), dentro del tope. Sin volver a simular.** **Con la escena 1.1.2 (≈2:00 en vez de ≈0:40) el nominal sube a ≈12:10 (≈15:35–17:25 con el mismo factor): pasa del tope. Recorte propuesto a Daniel, sin aplicar: §2.3b baja de 1:50 a 0:50 (solo DO junto a las negras y subir DO RE MI) y 1.1.2 quita sus dos primeros ecos (≈0:20); quedaría ≈10:50.** Antes: **10:50** (22-dic: la escena 1.1.5 suma 0:40; con el mismo factor, ≈13:50–15:30, sin volver a simular; si se pasa, se recorta el juego 3 y luego el 2). Antes, con 10:10, el factor de la simulación del 15-dic (13:15 nominal → 17–19 min, ×1,28–1,43) da **≈13:00–14:35 de piano simulado**. La Hora del lápiz (≈2:45) va aparte, encima. **Volver a correr `pruebas/clase-nino.js` cuando la app tenga esta versión** y anotar aquí el resultado.
+**Decisión de Daniel (7-dic, sigue vigente): 15 min de piano como tope; las guías aparte.** **Con la 1.1.6 de Diseño (66 s, −0:44): ≈10:20 nominal (≈13:15–14:50), dentro del tope pero justo; reemplaza la cifra de la 1.1.6 corta.** **Al 22-dic, con la 1.1.4 de una vuelta (−1:05): ≈11:05; con la 1.1.6 corta (−1:00): ≈10:05 (≈12:55–14:25 con el mismo factor), dentro del tope. Sin volver a simular.** **Con la escena 1.1.2 (≈2:00 en vez de ≈0:40) el nominal sube a ≈12:10 (≈15:35–17:25 con el mismo factor): pasa del tope. Recorte propuesto a Daniel, sin aplicar: §2.3b baja de 1:50 a 0:50 (solo DO junto a las negras y subir DO RE MI) y 1.1.2 quita sus dos primeros ecos (≈0:20); quedaría ≈10:50.** Antes: **10:50** (22-dic: la escena 1.1.5 suma 0:40; con el mismo factor, ≈13:50–15:30, sin volver a simular; si se pasa, se recorta el juego 3 y luego el 2). Antes, con 10:10, el factor de la simulación del 15-dic (13:15 nominal → 17–19 min, ×1,28–1,43) da **≈13:00–14:35 de piano simulado**. La Hora del lápiz (≈2:45) va aparte, encima. **Volver a correr `pruebas/clase-nino.js` cuando la app tenga esta versión** y anotar aquí el resultado.
 
 | Momento (sello de la cinta) | Sección | Piano | Piano acumulado | De Estrellita |
 |---|---|---|---|---|
@@ -291,6 +291,8 @@ Sin error: si no toca, «Cuando quieras, toca» (banco) y sigue. Sin elogio si n
 | 6:05–6:10 | — | — | — | Margen |
 
 ### 2.3b Las vecinas de DO: RE y MI, y tres juegos · 6:10–8:00 · sala con el clave
+**22-dic (1.1.6, en muestra de Diseño, pendiente de Daniel):** encontrar DO junto a las dos negras (b-c1-158 a 160), RE y MI (161, 162) y cantar y tocar (163, cantos c-10 a c-13): DO RE MI · MI RE DO · DO RE MI RE DO · MI RE DO RE MI (la última termina en blanca). ≈66 s. La tabla de abajo ya no vale si Daniel la aprueba.
+
 **Aquí se enseñan los nombres:** DO, RE y MI ya sonaron en 2.2 y 2.3. David: en vez de letras, las teclas del color de su dedo (rojo, azul, verde); el nombre grande solo después de tocarla.
 | t | Quién: línea | Pantalla | Suena | Espera → qué hace |
 |---|---|---|---|---|
@@ -684,6 +686,16 @@ Para: **S** = solo Sarah (ecos de entrada o primer día) · **D·L1** = solo Dav
 | b-c1-155 | los dos, 1.1.4 (`conoces`) | Esta la conoces. | [warm] |
 | b-c1-156 | los dos, 1.1.4 (`conmigo`) | Ahora tócala conmigo. Sigue la luz. | [warm] [inviting] |
 | b-c1-157 | los dos, 1.1.4 (`completa`) | Tocaste una canción completa. | [proud] |
+| b-c1-158 | los dos, 1.1.6 (`negras`) | Busca dos negras juntas. | [warm] |
+| b-c1-159 | los dos, 1.1.6 (`do`) | Aquí al lado vive DO. | [warm] |
+| b-c1-160 | los dos, 1.1.6 (`otro`) | Busca otro. | [playful] |
+| b-c1-161 | los dos, 1.1.6 (`re`) | Y sus vecinas: RE… | [warm] |
+| b-c1-162 | los dos, 1.1.6 (`mi`) | …y MI. | [warm] |
+| b-c1-163 | los dos, 1.1.6 (`canta`) | Canta y toca, igual que yo. | [warm] [inviting] |
+| c-10 | los dos, 1.1.6 (`canta-c1`), canto con piano | DO RE MI | [sung] |
+| c-11 | los dos, 1.1.6 (`canta-c2`), canto con piano | MI RE DO | [sung] |
+| c-12 | los dos, 1.1.6 (`canta-c3`), canto con piano | DO RE MI RE DO | [sung] |
+| c-13 | los dos, 1.1.6 (`canta-c4`), canto con piano | MI RE DO RE MI | [sung] |
 | b-c1-041 | los dos (entradas 1 y 3) | Te toca: MI, MI, RE, RE, DO. | [softly] [encouraging] |
 | b-c1-042-s | S | Hoy aprendiste el pulso, DO, RE y MI, Sarah. | [warm] [proud] |
 | b-c1-042-d | D·L1 (lo nuevo de ese día) | Hoy aprendiste MI y la negra, que dice tan, David. | [warm] [proud] |
