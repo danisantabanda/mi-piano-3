@@ -35,11 +35,17 @@ html,body{margin:0;height:100%;background:var(--fd);color:var(--tinta);font-fami
 #lat div{width:74px;height:74px;border-radius:50%;border:5px solid var(--oro);background:rgba(248,236,203,.86);display:grid;place-items:center;font-weight:700;font-size:27px;color:var(--tinta);box-shadow:0 4px 10px rgba(60,30,0,.25);transition:background .15s}
 #lat div.si{background:var(--oro2)} #lat div.casi{background:#fffdf3;border-style:dashed}
 #cart{position:absolute;left:84px;bottom:212px;max-width:760px;padding:16px 34px 18px 108px;background:linear-gradient(#faf0d0,#ecdcac);border:4px solid var(--oro);border-radius:18px;font-size:31px;line-height:1.28;box-shadow:0 8px 20px rgba(40,20,0,.35);opacity:0;transform:translateY(14px);transition:opacity .3s,transform .3s,bottom .5s}
-#cart.on{opacity:1;transform:none} #cart.bajo{bottom:44px}
+#cart.on{opacity:1;transform:none} #cart.bajo{bottom:44px} #cart.alto{bottom:auto;top:54px}
 #cart i{position:absolute;left:-34px;top:50%;width:122px;height:122px;margin-top:-61px;border-radius:50%;border:5px solid var(--oro);background:#d9b36c url(a/b-cerrada.webp) 50% 5%/372px auto no-repeat}
 #hoja{position:absolute;left:850px;top:36px;width:710px;height:290px;border-radius:10px 18px 18px 10px;background:radial-gradient(ellipse at 50% 40%,#fbf1d4,#ecdba8);border:4px solid var(--oro);box-shadow:0 14px 30px rgba(50,25,0,.4);opacity:0;transform:translateY(-26px) rotate(-1deg);transition:opacity .5s,transform .6s cubic-bezier(.2,.9,.3,1.2),height .7s;overflow:hidden}
-#hoja.on{opacity:1;transform:none} #hoja.alta{height:600px}
+#hoja.on{opacity:1;transform:none} 
 #hoja svg{position:absolute;left:0;top:0;width:702px;height:582px}
+#libro{position:absolute;inset:0;opacity:0;pointer-events:none;transform-origin:50% 66%;will-change:transform,opacity}
+#libro.on{opacity:1}
+#libro>img{position:absolute;left:0;top:0;width:1600px;height:900px;object-fit:fill}
+#libro svg.pag{position:absolute;left:0;top:0;transform-origin:0 0;overflow:visible}
+#libro #pluma{left:0;top:0;width:330px;height:286px;opacity:0;filter:drop-shadow(-10px 14px 8px rgba(70,30,0,.35))}
+#brillo{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 55%,#fff4cf,rgba(255,214,120,.85) 40%,rgba(255,190,80,.5))}
 #num{position:absolute;left:960px;right:40px;top:372px;text-align:center;font-size:150px;font-weight:700;color:#fff6dc;-webkit-text-stroke:5px var(--tinta);paint-order:stroke fill;opacity:0}
 #tapa{position:absolute;inset:0;display:grid;place-items:center;background:rgba(40,20,6,.46);transition:opacity .5s;z-index:9}
 #tapa.no{opacity:0;pointer-events:none}
@@ -65,6 +71,7 @@ html,body{margin:0;height:100%;background:var(--fd);color:var(--tinta);font-fami
   <div class="pj" id="tic" style="left:0;top:0;width:292px;height:280px;transform-origin:50% 50%"></div>
  </div>
  <div id="rayos"></div><canvas id="motas" width="800" height="450" style="width:1600px;height:900px"></canvas><div id="vin"></div>
+ <div id="libro"><img src="a/libro.webp" alt=""><svg class="pag" id="pI" width="762" height="410"></svg><svg class="pag" id="pD" width="700" height="410"></svg><img id="pluma" src="a/pluma.webp" alt=""></div><div id="brillo"></div>
  <div id="lat"></div><div id="num"></div>
  <div id="hoja"></div>
  <div id="cart"><i></i><span></span></div>
@@ -135,7 +142,7 @@ function cuadro(){
   /* Bach */
   if(rt>ojB[1])ojB=[rt+2.2+Math.random()*3,0],ojB[1]=ojB[0]+.14;
   let n;if(S.habla&&t<S.habla.t0+buf[S.habla.k].duration){const a=niv[S.habla.k][Math.floor((t-S.habla.t0)/.05)]||0;n=a>.5?'abierta':a>.16?'media':'cerrada'}else{S.habla=null;n=S.pose||'cerrada'}
-  if(/cerrada|media|abierta/.test(n)&&rt>ojB[0])n+='-ojos-cerrados';poner('b',n);
+  if(/cerrada|media|abierta/.test(n)&&rt>ojB[0])n+='-ojos-cerrados';poner('b',n);if(n!==S.ret&&/cerrada|media|abierta/.test(n)){S.ret=n;$('#cart i').style.backgroundImage=`url(a/b-${n}.webp)`}
   const pt=t-S.poseT,ap=pt<.3?Math.sin(pt/.3*Math.PI)*.022:0,hab=S.habla?Math.sin(t*5.2)*.35:0;
   B.style.transform=`rotate(${Math.sin(rt*.8)*.45+hab}deg) scale(${1+ap*.6},${1+Math.sin(rt*1.7)*.006-ap-gol*.014})`;
   /* Tic: vuelo en arco, péndulo con el pulso */
@@ -173,13 +180,54 @@ async function dice(k,extra=.25){pose(null);S.habla={k,t0:now()+.05};son(k,'voz'
 function latidos(n,txt=''){const l=$('#lat');l.innerHTML='';for(let i=0;i<n;i++)el(l).textContent=txt;l.classList.toggle('on',n>0);return [...l.children]}
 const SVG={k:20,x0:44,y:190};/* y = primera línea */
 const yN=n=>SVG.y-({60:-2,62:-1,64:0}[n])*SVG.k/2;
-function hoja(n){const s=SVG.k,yG=SVG.y-s;let h='<svg viewBox="0 0 762 632">';for(let i=0;i<5;i++)h+=`<line x1="34" x2="728" y1="${SVG.y-i*s}" y2="${SVG.y-i*s}" stroke="#4a3220" stroke-width="2.4"/>`;
+function penta(){const s=SVG.k,yG=SVG.y-s;let h='';for(let i=0;i<5;i++)h+=`<line x1="34" x2="728" y1="${SVG.y-i*s}" y2="${SVG.y-i*s}" stroke="#4a3220" stroke-width="2.4"/>`;
  const p=a=>a.map(v=>(v*s).toFixed(1)).join(' ');
  h+=`<g transform="translate(86 ${yG})" fill="none" stroke="#2c1a0c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M${p([.1,3.2])}L${p([.1,-3.4])}C${p([.1,-5.6,1.9,-5.6,1.7,-3.6])}C${p([1.5,-1.9,-1.9,-1.4,-1.7,.8])}C${p([-1.5,2.3,.9,2.4,1.2,.6])}C${p([1.5,-1.2,-.6,-1.6,-.7,.2])}"/><path d="M${p([.1,3.2])}C${p([.1,4.4,-1.2,4.6,-1.2,3.5])}"/><circle cx="${-1.2*s}" cy="${3.5*s}" r="${.35*s}" fill="#2c1a0c" stroke="none"/></g>`;
  [60,62,64,62].forEach((m,i)=>{const x=226+i*142,y=yN(m);h+=`<g class="nt" data-i="${i}">${m===60?`<line x1="${x-24}" x2="${x+24}" y1="${y}" y2="${y}" stroke="#4a3220" stroke-width="2.4"/>`:''}<ellipse class="hu" cx="${x}" cy="${y}" rx="13.5" ry="10" transform="rotate(-20 ${x} ${y})" fill="#fffdf3" fill-opacity=".9" stroke="#8a6420" stroke-width="3.4" stroke-dasharray="4 4"/><g class="ll" opacity="0"><ellipse cx="${x}" cy="${y}" rx="13.5" ry="10" transform="rotate(-20 ${x} ${y})" fill="#1b1626"/><line x1="${x+12.4}" x2="${x+12.4}" y1="${y-3}" y2="${y-70}" stroke="#1b1626" stroke-width="3.6"/></g><text x="${x}" y="266" text-anchor="middle" font-size="26" font-weight="700" fill="#3b2412" class="tn" opacity="0">tan</text></g>`});
- h+=`<g id="gran" opacity="0"><ellipse cx="300" cy="510" rx="58" ry="42" transform="rotate(-20 300 510)" fill="#1b1626" id="cab"/><line x1="353" x2="353" y1="496" y2="312" stroke="#1b1626" stroke-width="13" stroke-linecap="round"/><text x="430" y="440" font-size="52" font-weight="700" fill="#3b2412">la negra</text><text x="430" y="510" font-size="60" font-weight="700" fill="#a5700b">tan</text></g></svg>`;
- $('#hoja').innerHTML=h;$('#hoja').classList.toggle('on',n)}
-const llena=(i,v=1)=>{const g=$(`.nt[data-i="${i}"]`);if(g){g.querySelector('.ll').setAttribute('opacity',v);g.querySelector('.tn').setAttribute('opacity',v)}};
+ return h}
+function hoja(n){$('#hoja').innerHTML='<svg viewBox="0 0 762 632">'+penta()+'</svg>';$('#hoja').classList.toggle('on',n)}
+const llena=(i,v=1)=>{const g=$(`#hoja .nt[data-i="${i}"]`);if(g){g.querySelector('.ll').setAttribute('opacity',v);g.querySelector('.tn').setAttribute('opacity',v)}};
+/* ---------- el cuaderno: dos páginas en perspectiva ---------- */
+function persp(w,h,[a,b,c,d]){/* rectángulo w×h → cuadrilátero (arriba izq, arriba der, abajo der, abajo izq) */
+  const dx1=b[0]-c[0],dx2=d[0]-c[0],sx=a[0]-b[0]+c[0]-d[0],dy1=b[1]-c[1],dy2=d[1]-c[1],sy=a[1]-b[1]+c[1]-d[1],q=dx1*dy2-dx2*dy1,g=(sx*dy2-dx2*sy)/q,k=(dx1*sy-sx*dy1)/q;
+  return [(b[0]-a[0]+g*b[0])/w,(d[0]-a[0]+k*d[0])/h,a[0],(b[1]-a[1]+g*b[1])/w,(d[1]-a[1]+k*d[1])/h,a[1],g/w,k/h]}
+const css3=m=>`matrix3d(${[m[0],m[3],0,m[6],m[1],m[4],0,m[7],0,0,1,0,m[2],m[5],0,1]})`,punto=(m,x,y)=>{const z=m[6]*x+m[7]*y+1;return[(m[0]*x+m[1]*y+m[2])/z,(m[3]*x+m[4]*y+m[5])/z]};
+const HI=persp(762,410,[[388,440],[786,440],[784,745],[222,762]]),HD=persp(700,410,[[826,440],[1216,440],[1396,762],[826,745]]);
+$('#pI').style.transform=css3(HI);$('#pD').style.transform=css3(HD);
+function paginas(){
+  $('#pI').innerHTML='<g transform="translate(0 52)">'+penta().replaceAll('class="ll" opacity="0"','class="ll"').replaceAll('class="tn" opacity="0"','class="tn"').replaceAll('class="hu"','class="hu" display="none"')+'</g>';
+  $('#pD').innerHTML='<g id="cab" opacity="0"><ellipse cx="190" cy="312" rx="66" ry="40" transform="rotate(-20 190 312)" fill="#1b1626"/></g><line id="pal" x1="250" x2="288" y1="294" y2="50" stroke="#1b1626" stroke-width="14" stroke-linecap="round" stroke-dasharray="250" stroke-dashoffset="250" opacity="0"/><text id="tN" x="345" y="180" font-size="72" font-weight="700" fill="#3b2412" opacity="0">la negra</text><text id="tT" x="345" y="290" font-size="94" font-weight="700" fill="#a5700b" opacity="0">tan</text>'}
+const PZ={x:196,y:404};/* punta de la pluma, en pantalla */
+const plumaEn=(x,y)=>`translate(${x-4}px,${y-282}px)`;
+function pluma(pasos,dur){$('#pluma').animate(pasos.map(([p,x,y,o=1])=>({offset:p,transform:plumaEn(x,y),opacity:o})),{duration:dur*1000,fill:'forwards',easing:'linear'})}
+const sale=(q,d=350)=>{const e=$(q);e.setAttribute('opacity',1);e.animate([{opacity:0},{opacity:1}],{duration:d})};
+async function alLibro(){
+  /* 1. la sala se detiene: Bach señala lo que el niño tocó */
+  const t=now();pose('senala');son('arpa-seccion','fx',t+.35,.8);await dorm(1.15);
+  /* 2. la hoja vuela al cuaderno y todo cambia de lugar */
+  son('pagina','fx',0,1.6);paginas();$('#libro').classList.add('on');
+  $('#brillo').animate([{opacity:0},{opacity:.95,offset:.35},{opacity:0}],{duration:1500,easing:'ease-in-out'});
+  $('#libro').animate([{opacity:0},{opacity:0,offset:.3},{opacity:1,offset:.42},{opacity:1}],{duration:1500});
+  $('#libro').animate([{transform:'scale(1.5) translateY(-60px)'},{transform:'scale(1.06)'}],{duration:3200,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'});
+  $('#hoja').animate([{transform:'none',opacity:1},{transform:'translate(-660px,340px) scale(.62) rotate(-3deg)',opacity:1,offset:.75},{transform:'translate(-690px,390px) scale(.56)',opacity:0}],{duration:1500,easing:'ease-in-out',fill:'forwards'});
+  await dorm(2.2)}
+async function escribeNegra(){
+  const c=punto(HD,190,312),a=punto(HD,249,296),z=punto(HD,288,50),f=punto(HD,560,330);
+  pluma([[0,PZ.x+260,PZ.y-120,0],[.3,PZ.x,PZ.y],[.45,PZ.x,PZ.y+10],[1,c[0]-30,c[1]]],1.5);await dorm(1.35);
+  const T=now()+.05,v=dice('019',.5);
+  programa(T+.45,()=>{son('pluma','fx',0,.7);sale('#cab',500);const p=[];for(let i=0;i<=16;i++){const g=i/16*Math.PI*4,r=1-i/20;p.push([i/24,c[0]+Math.cos(g)*34*r,c[1]+Math.sin(g)*20*r])}p.push([.72,a[0],a[1]],[.95,z[0],z[1]],[1,z[0]+10,z[1]-14]);pluma(p,1.75);$('#pal').animate([{strokeDashoffset:250},{strokeDashoffset:250,offset:.72},{strokeDashoffset:0,offset:.95},{strokeDashoffset:0}],{duration:1750,fill:'forwards'})});
+  programa(T+.45+1.27,()=>$('#pal').setAttribute('opacity',1));
+  programa(T+2.34,()=>{sale('#tN');pluma([[0,z[0]+10,z[1]-14],[1,f[0],f[1]]],.9)});programa(T+4.05,at=>{sale('#tT',150);$('#tT').animate([{fontSize:'94px'},{fontSize:'112px'},{fontSize:'94px'}],{duration:500});clic(at,false)});
+  programa(T+4.6,()=>pluma([[0,f[0],f[1]],[1,c[0]+20,c[1]]],.4));
+  programa(T+4.95,()=>{const p=[];for(let i=0;i<=20;i++){const g=i/20*Math.PI*6;p.push([i/20,c[0]+Math.cos(g)*30,c[1]+Math.sin(g)*17])}pluma(p,1.3);$('#cab ellipse').animate([{fill:'#1b1626'},{fill:'#d9a21c'},{fill:'#1b1626'}],{duration:1500})});
+  programa(T+6.6,()=>pluma([[0,c[0]+30,c[1]],[1,PZ.x+220,PZ.y-160,0]],.9));
+  await v;
+  /* lo que tocó, ahora escrito: suena y cada negra se enciende */
+  const t=now()+.3;MEL.forEach((n,i)=>programa(t+i,at=>{piano(n,.8);clic(at,i===0);const g=$(`#pI .nt[data-i="${i}"]`);g.querySelectorAll('.ll ellipse,.ll line').forEach(e=>e.animate([{fill:'#e0a21a',stroke:'#e0a21a'},{fill:'#1b1626',stroke:'#1b1626'}],{duration:950,easing:'ease-in'}));$('#cab ellipse').animate([{fill:'#d9a21c'},{fill:'#1b1626'}],{duration:800})}));
+  await hasta(t+4.4)}
+async function delLibro(){son('pagina','fx',0,1.6);$('#hoja').className='';plano('general',.01);S.tic=S.ticA=S.ticB={x:900,y:560};
+  $('#brillo').animate([{opacity:0},{opacity:.9,offset:.4},{opacity:0}],{duration:1100});await dorm(.45);guarda();await dorm(.5)}
+function guarda(){for(const q of ['#libro','#hoja','#pluma','#brillo'])$(q).getAnimations().forEach(a=>a.cancel());$('#libro').className='';$('#pI').innerHTML=$('#pD').innerHTML=''}
 /* ---------- actividades ---------- */
 const lag=()=>Math.min(.12,ac.outputLatency||ac.baseLatency||.02);
 async function conTic(bpm,n,txt,canto){/* cualquier tecla, una por pulso; no hay error */
@@ -192,7 +240,7 @@ async function conTic(bpm,n,txt,canto){/* cualquier tecla, una por pulso; no hay
   await cuando(()=>c>=n,max*per);if(canto)await hasta(tc+8.1);await dorm(.55);oye=null;S.bpm=0;corta();latidos(0);
 }
 let prog=[];const programa=(at,f)=>prog.push({at,f,v:vuelta});const corta=()=>prog=[];
-setInterval(()=>{if(!ac)return;const t=now();for(const p of [...prog])if(p.v!==vuelta)prog.splice(prog.indexOf(p),1);else if(p.at<t+.1){prog.splice(prog.indexOf(p),1);p.f(Math.max(p.at,t))}},25);
+setInterval(()=>{if(!ac||pausa)return;const t=now();for(const p of [...prog])if(p.v!==vuelta)prog.splice(prog.indexOf(p),1);else if(p.at<t+.1){prog.splice(prog.indexOf(p),1);p.f(Math.max(p.at,t))}},25);
 const MEL=[60,62,64,62];
 async function aTuRitmo(){
   hoja(true);let i=0,ult=now();brilla(MEL[0]);
@@ -217,16 +265,17 @@ const MOM=[
 ['A tu ritmo',async()=>{plano('hoja',1.6);tecl(true);await dice('017',.1);await aTuRitmo()}],
 ['Con la cuenta',async()=>{plano('hoja',1);tecl(true);hoja(true);await dice('018',.1);let r=await aTempo(60);if(r<4){await dice('bb070',.1);r=await aTempo(52)}
   if(r===4){S.ticPose='celebra';pose('aplaude');await dorm(.9);await dice('062');S.ticPose=null}else await dice('bb061')}],
-['La negra',async()=>{plano('hoja',.8);tecl(false);volar(858,560,1);if(!$('#hoja').classList.contains('on'))hoja(true);S.ticPose=null;pose('senala');await dorm(.9);const t=now();son('pluma','fx',t+.1,.8);for(let i=0;i<4;i++)programa(t+.4+i*.28,()=>llena(i));programa(t+1.9,()=>{$('#hoja').classList.add('alta');const g=$('#gran');g.setAttribute('opacity',1);g.animate([{opacity:0},{opacity:1}],{duration:700})});programa(t+4.9,()=>$('#cab').animate([{fill:'#1b1626'},{fill:'#c9971a'},{fill:'#1b1626'}],{duration:1300}));await dice('019',.2);pose('senala');await dorm(1.6);son('arpa','fx',0,.9);plano('general',2.6);$('#hoja').classList.remove('on');pose('aplaude');S.ticPose='celebra';await dorm(2.8);S.ticPose=null;pose(null)}]
+['La negra',async()=>{plano('hoja',.6);tecl(false);S.ticPose=null;if(!$('#hoja').classList.contains('on'))hoja(true);for(let i=0;i<4;i++)llena(i);$('#cart').classList.add('alto');
+  await alLibro();await escribeNegra();await delLibro();$('#cart').classList.remove('alto');son('arpa','fx',0,.9);pose('aplaude');S.ticPose='celebra';await dorm(2.6);S.ticPose=null;pose(null)}]
 ];
-function limpia(){vuelta++;prog=[];for(const s of fuentes)try{s.stop()}catch(e){}fuentes.clear();Object.keys(viv).forEach(k=>{delete viv[k]});for(const k in tec)tec[k].classList.remove('abajo','pide');oye=null;S.habla=null;S.bpm=0;S.ticPose=null;pose(null);latidos(0);$('#cart').classList.remove('on');$('#hoja').className='';$('#hoja').innerHTML='';$('#num').getAnimations().forEach(a=>a.cancel())}
+function limpia(){vuelta++;prog=[];for(const s of fuentes)try{s.stop()}catch(e){}fuentes.clear();Object.keys(viv).forEach(k=>{delete viv[k]});for(const k in tec)tec[k].classList.remove('abajo','pide');oye=null;S.habla=null;S.bpm=0;S.ticPose=null;pose(null);latidos(0);$('#cart').classList.remove('on');$('#hoja').className='';$('#hoja').innerHTML='';$('#num').getAnimations().forEach(a=>a.cancel());guarda();$('#cart').classList.remove('alto')}
 async function corre(i){
   const mio=++pedido;await abrirAudio();if(mio!==pedido)return;pausa=false;pinta();limpia();$('#tapa').classList.add('no');await new Promise(r=>setTimeout(r,30));if(mio!==pedido)return;
   if(i>0){S.tic=S.ticA=S.ticB={x:930,y:560}}
   try{for(let k=i;k<MOM.length;k++){act=k;pinta();await MOM[k][1]();if(k<5)hoja(false)}act=-1;pinta();$('#tapa h1').textContent='Fin de la escena';$('#bJ').textContent='Jugar otra vez';$('#tapa').classList.remove('no')}catch(e){if(!(e instanceof Fuera))throw e}}
 /* ---------- barra ---------- */
 let act=-1;const bar=$('#barra');const bt=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{f();b.blur()};bar.appendChild(b);return b};
-const bP=bt('Pausa',async()=>{if(!ac||act<0)return;pausa=!pausa;if(pausa)await ac.suspend();else await ac.resume();pinta()}),bV=bt('Solo mirar',()=>{mirar=!mirar;const a=Math.max(0,act);corre(a)});el(bar,'sep');
+const bP=bt('Pausa',async()=>{if(!ac||act<0)return;pausa=!pausa;document.getAnimations().forEach(a=>pausa?a.playState==='running'&&(a.pause(),a.p=1):a.p&&(a.p=0,a.play()));if(pausa)await ac.suspend();else await ac.resume();pinta()}),bV=bt('Solo mirar',()=>{mirar=!mirar;const a=Math.max(0,act);corre(a)});el(bar,'sep');
 const bm=MOM.map((m,i)=>bt(`${i+1}. ${m[0]}`,()=>corre(i)));
 function pinta(){bP.textContent=pausa?'Seguir':'Pausa';bV.classList.toggle('on',mirar);bm.forEach((b,i)=>b.classList.toggle('on',i===act))}
 $('#bJ').onclick=()=>{mirar=false;corre(0)};$('#bM').onclick=()=>{mirar=true;corre(0)};
