@@ -74,6 +74,9 @@ function gente(o={},d=.9){for(const q in GENTE){const g=GENTE[q],a=o[q];if(a&&g.
     g.de={...g.a};g.t=now();g.d=a&&a.d||d;g.z=a?{x:a.x??g.z.x,y:a.y??830,s:a.s??.76,o:1}:{...g.a,o:0};g.pose=a&&a.pose||null;g.flip=!!(a&&a.flip);if(d===0)Object.assign(g.a,g.z,g.de=null)}}
 const K={x:-250,y:200,z:.9,de:null,a:{x:-250,y:200,z:.9},t:0,d:1,pose:null,habla:-9,lat:-9,per:.72,n:0,oj:[2,2.12],on:false,estela:0,alto:60};
 const volar=(x,y,z=.9,d=1.5,alto=60)=>{K.on=true;if(d){K.de={x:K.x,y:K.y,z:K.z};K.a={x,y,z};K.t=now();K.d=d;K.alto=alto}else Object.assign(K,{x,y,z,de:null,a:{x,y,z}})};
+/* Tic salta a una tecla y la hace sonar; K.casa es donde espera, quieto, mientras toca el niño */
+const salta=(n,at)=>{if(!K.casa||!tec[n])return;programa(at-.2,()=>{const e=$('#esc').getBoundingClientRect(),r=tec[n].getBoundingClientRect(),z=e.width/1600;volar((r.left+r.width/2-e.left)/z,(r.top-e.top)/z+44,.6,.2,46)});programa(at,t=>late(t,.45))};
+const aCasa=(d=.35)=>{if(K.casa&&(K.a.x!==K.casa[0]||K.a.y!==K.casa[1]))volar(...K.casa,d,40)};
 const late=(at,per)=>{K.lat=at;K.per=per;K.n++};
 const clic=(at,uno)=>{tono('tic',uno?1568:1175,at,.07,uno?.5:.38,'triangle');tono('tic',2800,at,.018,.3)};
 const campanitas=at=>[1047,1319,1568].forEach((f,i)=>tono('fx',f,at+i*.12,.2,.35,'triangle'));
@@ -95,7 +98,7 @@ function cuadro(){requestAnimationFrame(cuadro);if(!host.classList.contains('ve'
     if(n!==g.n){g.n=n;for(const k in g.img)g.img[k].classList.toggle('on',k===n);if(!g.pose&&S.cara===q)$('#cart i').style.backgroundImage=`url(a/${q}-${n}.webp)`}
     g.el.style.transform=`translate(${g.a.x-500}px,${g.a.y-930}px) scale(${g.flip?-g.a.s:g.a.s},${g.a.s*(1+Math.sin(rt*1.7+(q==='b'?1:0))*.004)})`}
   if(K.de){const u=suave((t-K.t)/K.d),A=K.de,Z=K.a;K.x=A.x+(Z.x-A.x)*u;K.y=A.y+(Z.y-A.y)*u-Math.sin(u*Math.PI)*K.alto;K.z=A.z+(Z.z-A.z)*u;if(K.estela&&Math.random()<.9)for(let i=0;i<3;i++)chis.push({x:K.x/2+(Math.random()-.5)*24,y:K.y/2+(Math.random()-.5)*24,vx:(Math.random()-.5)*20,vy:14+Math.random()*24,r:.8+Math.random()*2.2,t:0,d:.6+Math.random()*.8});if(u>=1){K.x=Z.x;K.y=Z.y;K.de=null}}
-  T.style.opacity=K.on?1:0;
+  T.style.opacity=K.on?1:0;T.style.zIndex=S.salta?3:'';
   if(K.on){if(rt>K.oj[1]){const z=rt+1.8+Math.random()*3;K.oj=[z,z+.12]}
     const fa=(t-K.lat)/K.per,vivo=fa>=0&&fa<1.6,gol=fa>=0?Math.exp(-fa*6):0;let m=K.pose;if(!m){if(S.habla&&S.habla.q==='t'){const a=nivel(S.habla.k)[Math.max(0,Math.floor((t-S.habla.t0)/.05))]||0;m=a>.5?'abierta':a>.16?'media':'cerrada'}else m=t>=K.habla&&t-K.habla<.3?'abierta':gol>.55?'media':'cerrada'}
     if(m!=='celebra'&&rt>K.oj[0])m+='-ojos-cerrados';if(m!==K.m){K.m=m;for(const k in timg)timg[k].classList.toggle('on',k===m)}
@@ -124,7 +127,7 @@ addEventListener('keyup',e=>{const n=PC[e.key.toLowerCase()];if(n&&!S.mirar)sube
 const brilla=(n,f)=>{for(const k in tec){tec[k].classList.toggle('pide',Array.isArray(n)?n.includes(+k):+k===n);tec[k].classList.toggle('fuerte',!!f&&+k===n);tec[k].classList.remove('leve')}};
 const pide=n=>!!(tec[n]&&tec[n].classList.contains('pide'));
 const cual=v=>kb.classList.toggle('cual',v);
-const turno=q=>{const k=$('#teclado').classList;k.toggle('mio',q==='maestro');k.toggle('tuyo',q==='nino')};
+const turno=q=>{const k=$('#teclado').classList;k.toggle('mio',q==='maestro');k.toggle('tuyo',q==='nino');if(q!=='maestro')aCasa()};
 /* teclado: false, 'medio' (con partitura) o 'grande' */
 function teclas(v,g='medio'){const k=$('#teclado').classList;k.toggle('on',!!v);k.toggle('grande',v&&g==='grande');k.toggle('chico',v?g==='chico':k.contains('chico'));$('#cart').classList.toggle('mini',!!v&&g==='chico');$('#cart').classList.toggle('bajo',!v);$('#cart').classList.toggle('alto',!!v&&g==='grande')}
 /* la barra que dura en una tecla */
@@ -134,7 +137,7 @@ function vacia(){if(barra){const b=barra;barra=null;b.e.classList.remove('on','y
 async function dedo(n,t,d=.5,v=.75){await hasta(t);baja(n,v);await hasta(t+d);sube(n)}
 const solo=f=>{if(S.mirar)f().catch(e=>{if(!(e instanceof Fuera))console.error(e)})};
 /* el maestro toca: la tecla se enciende dorada con el sonido */
-function toca(n,at,d,v=.8,luz=true){programa(at,t=>{const s=S.organo?organo(n):piano(n,v);if(s.corta)programa(t+d,()=>s.corta());else{s.g.gain.setTargetAtTime(0,t+d,.14);s.stop(t+d+.9)}if(luz&&tec[n])tec[n].classList.add('abajo')});if(luz)programa(at+d-.07,()=>{if(tec[n]&&!viv[n])tec[n].classList.remove('abajo')})}
+function toca(n,at,d,v=.8,luz=true){if(luz&&S.salta)salta(n,at);programa(at,t=>{const s=S.organo?organo(n):piano(n,v);if(s.corta)programa(t+d,()=>s.corta());else{s.g.gain.setTargetAtTime(0,t+d,.14);s.stop(t+d+.9)}if(luz&&tec[n])tec[n].classList.add('abajo')});if(luz)programa(at+d-.07,()=>{if(tec[n]&&!viv[n])tec[n].classList.remove('abajo')})}
 /* ---------- voces ---------- */
 const TX={},GAN={};let turnoVoz=0;
 async function dice(k,extra=.25,q){q=q||(k[0]==='F'&&k[1]==='-'||k==='yuju'?'t':k.startsWith('mz-')?'m':'b');S.cara=q;const i=$('#cart i');i.className=q==='t'?'t':'';i.style.backgroundImage=`url(a/${q}-cerrada.webp)`;const h=S.habla={k,q,t0:now()+.05,n:++turnoVoz};h.s=son(k,'voz',h.t0,GAN[k]||1);if(TX[k]){$('#cart span').textContent=TX[k];$('#cart').classList.add('on')}await hasta(h.t0+buf[k].duration+extra);if(h.n===turnoVoz)$('#cart').classList.remove('on')}
@@ -147,7 +150,7 @@ const cierraFila=(f='completo')=>{if(fila)fila.cerrar(f);fila=null};
 /* ---------- limpiar ---------- */
 function limpia(){vuelta++;prog=[];cierraFila('cortado');for(const s of fuentes)try{s.stop()}catch(e){}fuentes.clear();padSale(.05);for(const k in viv)delete viv[k];vacia();oye=oyeS=null;S.habla=null;S.organo=false;S.alTocar=null;for(const k in tec)tec[k].classList.remove('abajo','pide','fuerte');cual(false);turno(null);$('#cart').classList.remove('on');
   for(const q of ['#plano','#libro','#guia','#sol','#noche','#velo','#negro','#marcaM','#cam','#pluma'])$(q).getAnimations().forEach(a=>a.cancel());$('#plano').innerHTML='';$('#sL').innerHTML='';$('#cam').querySelectorAll('.bk,.ex').forEach(e=>e.remove());$('#papel').classList.remove('on');$('#med').classList.remove('on');$('#papel').dataset.k='';
-  K.pose=null;K.lat=-9;K.on=false;K.estela=0;K.de=null;K.x=-250;gente({},0);document.querySelectorAll('#esc .suelto').forEach(e=>e.remove());chis=[];CAM={x:800,y:450,z:1};viaje=null;rango(60,72)}
+  S.tic=S.salta=false;K.casa=null;K.pose=null;K.lat=-9;K.on=false;K.estela=0;K.de=null;K.x=-250;gente({},0);document.querySelectorAll('#esc .suelto').forEach(e=>e.remove());chis=[];CAM={x:800,y:450,z:1};viaje=null;rango(60,72)}
 /* ---------- correr una clase ---------- */
 let pedido=0;
 async function prepara(c){await Promise.all([carga(c.packs),...(c.fotos||[]).map(foto),...(c.gente||[]).map(viste)]);Object.assign(TX,c.tx||{})}

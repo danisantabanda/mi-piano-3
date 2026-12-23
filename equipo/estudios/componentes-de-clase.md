@@ -57,6 +57,7 @@ La orden se dice **antes**, con `dice`. Todos ayudan, cancelan y registran solos
 - `gente({b:{x,y,s,pose}},d)`: b Bach, m Mozart, s Sarah, d David. **Quien no se nombra se va.** El pie va en `y`.
 - `volar(x,y,tamaño,d)` mueve a Tic; `K.pose='celebra'`.
 - `teclas(false|true,'medio'|'grande')`, `rango(60,84)`, `brilla(tecla)`, `turno('maestro'|'nino')`.
+- Clase llevada por Tic: `S.tic=true` en `limpia()` (la ayuda hablada pasa a su voz), `K.casa=[x,y,z]` (donde espera quieto) y `S.salta=true` (salta a cada tecla que toca el maestro).
 - `dice(clave,pausa)`: voz, boca y globo. Prefijo `F-` = Tic, `mz-` = Mozart, lo demás = Bach.
 - `padEntra('pad-vela',.1)`, `padSale(2)`, `son(clave,canal)`, `toca(tecla,cuándo,dura)`.
 - `await dorm(s)`, `hasta(t)`, `cuando(f,tope)`: **nunca `setTimeout`** dentro de un momento.

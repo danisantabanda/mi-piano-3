@@ -15,7 +15,7 @@ const Hojas=(()=>{
     for(let i=0;i<8;i++)b+=corazon(75+(i%4)*32,88+(i>>2)*38,13.5);
     g+=caja(44,108,b,0);
     const cam='M52 262C40 226 64 196 84 212S72 262 100 262S118 196 138 206S124 250 158 240';
-    let c=cab(156,2,'El camino de Tic','Traza el camino hasta la puerta de Bach.')+`<path d="${cam}" fill="none" stroke="#e9e3f0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path class="cam" d="${cam}" fill="none" stroke="#8f8798" stroke-width="1.5" stroke-dasharray=".1 4.6" stroke-linecap="round"/><image href="a/t-cerrada.webp" x="17" y="243" width="36" height="34"/>`;
+    let c=cab(156,2,'El camino de Tic','Traza el camino hasta la puerta azul.')+`<path d="${cam}" fill="none" stroke="#e9e3f0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path class="cam" d="${cam}" fill="none" stroke="#8f8798" stroke-width="1.5" stroke-dasharray=".1 4.6" stroke-linecap="round"/><image href="a/t-cerrada.webp" x="17" y="243" width="36" height="34"/>`;
     c+=`<g transform="translate(163 206)"><path d="M0 68V17A15 15 0 0 1 30 17V68Z" fill="#fff" stroke="${T}" stroke-width="1.1"/><path d="M15 2V68M3.6 66V24H11.8V66ZM18.2 66V24H26.4V66Z" fill="none" stroke="${T}" stroke-width=".7"/><circle cx="12.6" cy="42" r="1.1" fill="${O}"/><circle cx="17.4" cy="42" r="1.1" fill="${O}"/></g>`;
     g+=caja(156,126,c,1);return cierra(g+fin('Un lápiz y tus colores.'))}
   const cabeza=(x,y,s,llena,p)=>`<ellipse cx="${x}" cy="${y}" rx="${s*.64}" ry="${s*.45}" transform="rotate(-20 ${x} ${y})" fill="${llena?T:'#fff'}" stroke="${p?'#8f8798':T}" stroke-width="${llena?.6:1}"${p?' stroke-dasharray="1.4 1.1"':''}/>`;

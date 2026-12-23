@@ -54,7 +54,7 @@
 #cart.on{opacity:1;transform:none}#cart.alto{bottom:436px}#cart.bajo{bottom:44px}
 #cart i{position:absolute;left:-34px;top:50%;width:122px;height:122px;margin-top:-61px;border-radius:50%;border:5px solid var(--oro);background:#d9b36c 50% 5%/372px auto no-repeat}
 #cart i.t{background-size:150px auto;background-position:50% 30%}
-#tic{left:0;top:0;width:292px;height:280px;opacity:0}#tic img{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0}#tic img.on{opacity:1}
+#tic{pointer-events:none;left:0;top:0;width:292px;height:280px;opacity:0}#tic img{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0}#tic img.on{opacity:1}
 #estela{left:0;top:0;width:1600px;height:900px;pointer-events:none}
 #noche{inset:0;opacity:0;pointer-events:none;background:radial-gradient(circle at 800px 520px,rgba(150,80,20,.75),rgba(40,18,14,.94) 34%,#0c0710 68%),#0c0710}
 #velo{inset:-4px;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 42%,#fff6d2,#ffd977 45%,#e9a93a)}

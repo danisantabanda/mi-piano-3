@@ -5,12 +5,14 @@ const E=(()=>{
 const {$,S,now,hasta,dorm,cuando,programa,anim,ve,brilla,cual,turno,toca,piano,dice,abreFila,cierraFila,suelto,dedo,solo,llena,vacia,clic,late,K}=M;
 const NOM={0:'DO',2:'RE',4:'MI',5:'FA',7:'SOL',9:'LA',11:'SI'},COL={DO:'#ff5a5a',RE:'#ff9a3c',MI:'#ffd046',FA:'#5fc36b',SOL:'#4fb3e8',LA:'#5a6be0',SI:'#a867d8'};
 const nom=n=>NOM[n%12];
+/* la ayuda hablada la dice quien lleva la clase: Tic en los Preludios, Bach desde la 1.1 */
+const pideYa=()=>dice(S.tic?'F-quieras':'bb127',0);
 const espera=()=>({n:0,t:now(),dijo:false});
 /* cualquier tecla, n veces. Devuelve lo tocado: [{n,t,v,d}] */
-async function libres(n,{ej,hab=null,tope=22,voz='bb127',cada}={}){const f=abreFila({ej,tipo:'libre',hab,guia:'voz'}),L=[];let ult=now(),dijo=false;turno('nino');cual(true);
+async function libres(n,{ej,hab=null,tope=22,voz=true,cada}={}){const f=abreFila({ej,tipo:'libre',hab,guia:'voz'}),L=[];let ult=now(),dijo=false;turno('nino');cual(true);
   M.oir((k,t,v,fz)=>{if(L.length>=n)return;ult=t;f.nota(null,k,{fuerza:fz});L.push({n:k,t,v,d:null});cada&&cada(L.length,k,t);if(L.length>=n){cual(false)}},(k,t)=>{const x=[...L].reverse().find(x=>x.n===k&&x.d===null);if(x)x.d=t-x.t});
   solo(async()=>{const q=[60,64,67,72,65,62,69,60];for(let i=0;i<n;i++){const t=now()+.5;await dedo(q[i%8],t,.4)}});
-  while(L.length<n&&now()-ult<tope){await cuando(()=>L.length>=n,.5);if(!dijo&&!L.length&&now()-ult>9&&voz){dijo=true;await dice(voz,0)}else if(L.length&&now()-ult>6)break}
+  while(L.length<n&&now()-ult<tope){await cuando(()=>L.length>=n,.5);if(!dijo&&!L.length&&now()-ult>9&&voz){dijo=true;await pideYa()}else if(L.length&&now()-ult>6)break}
   await suelto(1.4);cual(false);M.oir(null);turno(null);cierraFila();return L}
 /* sigue una secuencia, sin prisa. luz: 'todas' | 'primera' | 'compas' | 'no'. Con 'no' es una prueba de verdad: la luz solo llega de ayuda */
 async function sigue(seq,{ej,hab=null,tipo='melodia',guia,luz='todas',alTocar,ayuda=[2,4.5],intento=1,marca,fuera=22,dur}={}){
@@ -21,7 +23,7 @@ async function sigue(seq,{ej,hab=null,tipo='melodia',guia,luz='todas',alTocar,ay
     marca&&marca(i,'ya');alTocar&&alTocar(i,t);brilla(-1);i++;ult=t;if(i<seq.length){const h=i;programa(t+.12,()=>{if(i===h)pon()})}});
   pon();solo(async()=>{for(let k=0;k<seq.length;k++){await cuando(()=>i===k,8);await dedo(N(k),now()+.34,Array.isArray(seq[k])?seq[k][1]*.5:.4)}});
   while(i<seq.length){await cuando(()=>i>=seq.length,.15);const z=now()-ult;if(i>=seq.length)break;const e=N(i);
-    if(z>ayuda[0]&&!M.pide(e)){brilla(e);ayudas++;f.ayuda(1)}if(z>ayuda[1])brilla(e,true);if(z>9&&!dijo){dijo=true;await dice('bb127',0)}
+    if(z>ayuda[0]&&!M.pide(e)){brilla(e);ayudas++;f.ayuda(1)}if(z>ayuda[1])brilla(e,true);if(z>9&&!dijo){dijo=true;await pideYa()}
     if(z>fuera){f.omitida(e);marca&&marca(i,'');i++;pon();if(i>=seq.length)break;ult=now()-fuera+8}}
   M.oir(null);brilla(-1);await suelto();turno(null);cierraFila();return{mal,ayudas,solas:prim.filter(Boolean).length,todo:!mal&&!ayudas}}
 /* eco: el maestro toca con la tecla encendida, el niño repite. Dos intentos; en el segundo la luz guía */
@@ -33,7 +35,7 @@ async function eco(seq,{ej,hab,T=.52,v=.8,luz=false,muestra=true,largo=false,mar
     M.oir((k,t,vv,fz)=>{if(i>=seq.length)return;ult=t;const e=seq[i][0],l=M.pide(e);if(k!==e&&pista){f.nota(e,k,{luz:1,fuerza:fz});return}f.nota(e,k,{luz:l,fuerza:fz,avanza:true});if(k!==e)bien=false;marca&&marca(i,k===e?'ya':'');
       if(largo&&seq[i][1]>=2){t0=t;larga=false;const kk=k;llena(kk,seq[i][1]*T*.95,()=>{larga=true})}i++;if(!(luz||vez===1))pista=false;sig()},(k,t,d)=>{if(largo&&t0&&!larga){vacia()}});
     sig();solo(async()=>{let q=now()+.35;for(const [n,d] of seq){await dedo(n,q,d*T*(d>=2?1.02:.85));q+=d*T}});
-    while(i<seq.length&&now()-ult<22){await cuando(()=>i>=seq.length,.2);const z=now()-ult;if(i<seq.length){if(z>4.5&&!pista){pista=true;f.ayuda(1);sig()}if(z>9&&!dijo){dijo=true;await dice('bb127',0)}}}
+    while(i<seq.length&&now()-ult<22){await cuando(()=>i>=seq.length,.2);const z=now()-ult;if(i<seq.length){if(z>4.5&&!pista){pista=true;f.ayuda(1);sig()}if(z>9&&!dijo){dijo=true;await pideYa()}}}
     while(i<seq.length)f.omitida(seq[i++][0]);
     await suelto(largo?3.2:1.6);M.oir(null);brilla(-1);vacia();turno(null);cierraFila();await dorm(.25);if(bien)return true}
   return false}
@@ -42,13 +44,13 @@ async function imita({ej}={}){const L=await libresHasta(ej);if(!L.length)return;
 async function libresHasta(ej,max=8){const f=abreFila({ej,tipo:'libre',hab:'al-reves',guia:'voz'}),L=[];let ult=now(),dijo=0;const t0=now();turno('nino');cual(true);
   M.oir((n,t,v,fz)=>{cual(false);ult=t;if(L.length<max){L.push({n,t,v,d:null});f.nota(null,n,{fuerza:fz})}},(n,t)=>{ult=t;const x=[...L].reverse().find(x=>x.n===n&&x.d===null);if(x)x.d=t-x.t});
   solo(async()=>{let q=now()+.7;for(const [n,d] of S.vezLibre++%2?[[67,.3],[67,.3],[64,.3],[60,.6]]:[[60,.35],[64,.35],[67,.6]]){await dedo(n,q,d*.85);q+=d}});
-  while(!(L.length&&!Object.keys(M.viv).length&&now()-ult>1.05)&&!(L.length>=max&&now()-ult>.35)){await cuando(()=>false,.1);if(!L.length&&now()-t0>9+dijo*11){if(dijo++)break;await dice('bb127',0)}}
+  while(!(L.length&&!Object.keys(M.viv).length&&now()-ult>1.05)&&!(L.length>=max&&now()-ult>.35)){await cuando(()=>false,.1);if(!L.length&&now()-t0>9+dijo*11){if(dijo++)break;await pideYa()}}
   M.oir(null);cual(false);turno(null);cierraFila();return L}
 /* Tic aprende el paso del niño: devuelve los segundos por golpe */
 async function ticSigue(n,{ej}={}){const f=abreFila({ej,tipo:'libre',hab:'paso-propio',guia:'voz'}),T=[];let ult=now(),dijo=false;turno('nino');cual(true);
   M.oir((k,t,v,fz)=>{if(T.length>=n)return;cual(false);ult=t;T.push(t);f.nota(null,k,{fuerza:fz});const p=T.length>1?t-T[T.length-2]:.55;clic(t+.005,T.length%2===1);late(t,Math.max(.3,Math.min(1,p)))});
   solo(async()=>{for(let i=0;i<n;i++)await dedo([60,62,64,62][i%4],now()+.2,.32)});
-  while(T.length<n&&now()-ult<22){await cuando(()=>T.length>=n,.3);if(!dijo&&!T.length&&now()-ult>9){dijo=true;await dice('bb127',0)}if(T.length&&now()-ult>2.5)cual(true);if(T.length>=4&&now()-ult>5||T.length&&now()-ult>11)break}
+  while(T.length<n&&now()-ult<22){await cuando(()=>T.length>=n,.3);if(!dijo&&!T.length&&now()-ult>9){dijo=true;await pideYa()}if(T.length&&now()-ult>2.5)cual(true);if(T.length>=4&&now()-ult>5||T.length&&now()-ult>11)break}
   await suelto();M.oir(null);cual(false);turno(null);cierraFila();const d=T.slice(1).map((t,i)=>t-T[i]).filter(x=>x>.25&&x<1.6).sort((a,b)=>a-b);const m=d.length?d[d.length>>1]:.56;return Math.max(60/130,Math.min(60/80,m))}
 /* pulso: Tic va delante cuatro golpes y el niño toca con él. No hay error: se guarda el desfase */
 async function pulso(n,per,{ej,seq=null,luz='primera',cuenta=4,alDar}={}){const f=abreFila({ej,tipo:'pulso',hab:'pulso',guia:seq?(luz==='no'?'voz':'tecla'):'voz'}),lag=(M.ac.outputLatency||0)+.015,t0=now()+.4+cuenta*per,ya=new Set;let dados=0;
@@ -63,7 +65,7 @@ async function sosten(n,seg,{ej,barra=true,luz=true,guia='tecla',intentos=2,alSo
   for(let v=0;v<intentos;v++){const f=abreFila({ej,tipo:'eco',hab:'blanca',guia:barra?guia:guia==='tecla'?'voz':guia,intento:v+1});let t0=0,fin=0,cumple=false,ult=now(),dijo=false;turno('nino');if(luz)brilla(n);
     M.oir((k,t,vv,fz)=>{if(t0&&!fin)return;f.nota(n,k,{luz:M.pide(n),fuerza:fz});if(k!==n)return;ult=t0=t;brilla(-1);alSonar&&alSonar(t);if(barra)llena(n,seg);cumple=false;programa(t+seg*(barra?1:.7),()=>{if(M.viv[n]&&t0===t)cumple=true})},(k,t)=>{if(k!==n||!t0||fin)return;fin=t;alSoltar&&alSoltar(t-t0)});
     solo(async()=>dedo(n,now()+.5,seg+.25));
-    while(!fin&&now()-ult<(t0?9:22)){await cuando(()=>!!fin,.2);const z=now()-ult;if(!t0){if(z>4.5)brilla(n,true);if(z>9&&!dijo){dijo=true;await dice('bb127',0)}}}
+    while(!fin&&now()-ult<(t0?9:22)){await cuando(()=>!!fin,.2);const z=now()-ult;if(!t0){if(z>4.5)brilla(n,true);if(z>9&&!dijo){dijo=true;await pideYa()}}}
     M.oir(null);brilla(-1);if(!fin)await suelto(.3);await dorm(.15);vacia();turno(null);cierraFila();if(cumple||!t0||v===intentos-1)return{cumple,seg:fin-t0};await dice(voz,.1)}}
 /* frase con Tic: cuenta cuatro y el pulso no espera */
 async function fraseTic(seq,per,{ej,luz='no',marca}={}){const f=abreFila({ej,tipo:'melodia',hab:'frase-pulso',guia:'partitura'}),lag=(M.ac.outputLatency||0)+.015,t0=now()+.35+4*per,P=[];let q=0;for(const [n,d] of seq){P.push([n,q,d]);q+=d}const ya=new Set;
@@ -111,7 +113,7 @@ async function cancion(i0,i1,{ej,b0=.72,luz='compas',hoja=true,doble=.2,dura=fal
     if(dura&&d>=2)M.llena(n,d*b*.9);if(hoja){marca(i,'suena');const h=i;programa(t+Math.max(.22,d*b*.85),()=>marca(h,'ya'))}
     i++;brilla(-1);if(i<i1){if(hoja){marca(i,'tuya');if(L[i][1]===24)programa(t+.3,()=>pagina(1))}if(da(i)){const k=i;programa(t+.13,()=>{if(i===k)brilla(L[k][0])})}}},(n,t)=>{if(dura&&M.barra&&M.barra.n===n)M.vacia()});
   solo(async()=>{let u=now()+.5;for(let k=i0;k<i1;k++){const [n,q,d]=L[k];await dedo(n,u,d*b0*.88,.75);u+=((k+1<L.length?L[k+1][1]:q+d)-q)*b0}});
-  let dijo=false;while(i<i1){await cuando(()=>i>=i1,.1);const z=now()-ult;if(i>=i1)break;const e=L[i][0];if(z>2&&!M.pide(e)){brilla(e);f.ayuda(1)}if(z>4.5)brilla(e,true);if(z>9&&!dijo){dijo=true;await dice('bb127',0)}if(z>25){f.omitida(e);if(hoja)marca(i,'');i++;if(i<i1)brilla(L[i][0]);ult=now()-17}}
+  let dijo=false;while(i<i1){await cuando(()=>i>=i1,.1);const z=now()-ult;if(i>=i1)break;const e=L[i][0];if(z>2&&!M.pide(e)){brilla(e);f.ayuda(1)}if(z>4.5)brilla(e,true);if(z>9&&!dijo){dijo=true;await pideYa()}if(z>25){f.omitida(e);if(hoja)marca(i,'');i++;if(i<i1)brilla(L[i][0]);ult=now()-17}}
   brilla(-1);await cuando(()=>!Object.keys(M.viv).length,Math.max(1.2,2*b));M.vacia();M.oir(null);turno(null);cierraFila();if(cierra)await dorm(.3);dt.sort((x,y)=>x-y);return dt[dt.length>>1]||b0}
 /* a tempo con Tic: el pulso no espera; el niño se vuelve a subir cuando pueda */
 async function aTempo(b,{ej,doble=.22,dura=false}={}){const f=abreFila({ej,tipo:'obra',hab:'estrellita-pulso',guia:'partitura'}),L=DER,hecho=new Set,fuera=new Set,VO=[0,.168,.175];let seg=0;limpiaPartitura();pagina(0);turno('nino');marca(0,'tuya');const c=now()+.7,t0=c+4*b;

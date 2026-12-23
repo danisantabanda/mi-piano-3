@@ -6,10 +6,12 @@ description: Qué toca, qué logra y cuánto toca el niño de la 0.1 a la 1.2; c
 Pedagogía, 23-dic-2026. Versión del criterio: **`prog-1`**. **[E]** = evidencia, **[C]** = contado en las escenas, **[J]** = juicio nuestro, se ajusta al ver tocar a los niños.
 Manda sobre los números de `preludio-*.md` y `clase-2.md`. No cambia la 1.1 aprobada.
 
+**Daniel, 23-dic:** (1) lo que crece son las notas **tocadas solas**, y el total nunca baja del de la primera clase (leído como la 1.1, ≈295; aplica desde la 1.2); (2) si no logra, repite **una o hasta dos veces** y avanza; (3) en las primeras clases **no aparece Bach, solo Tic**. Propuesta de Pedagogía: **Bach entra en la 0.5**, con el primer nombre (DO).
+
 ## 1. Criterio de progresión: siete preguntas por clase
 | Qué se mira | Regla [J] |
 |---|---|
-| Notas tocadas | El total sube en cada clase. Se cuenta la pulsación pedida, sin repeticiones por error ni teclas de control |
+| Notas tocadas | En los Preludios sube el total. **Desde la 1.2 suben las notas solas** y el total no baja de ≈295 (Daniel). Se cuenta la pulsación pedida, sin repeticiones por error ni teclas de control |
 | Notas nuevas | Máx. 1 nota **con nombre** por clase. Se toca varias clases antes de nombrarla |
 | Conocidas reforzadas | Al empezar, 1 o 2 cosas de ayer **sin luz ni muestra**. Al menos la mitad de la clase usa material conocido |
 | Coordinación y continuidad | La **cadena**: notas seguidas correctas sin parar más de 4 s. 4 en la 0.1, 24 en la 0.8, 49 en la 1.1 |
@@ -58,32 +60,33 @@ Manda sobre los números de `preludio-*.md` y `clase-2.md`. No cambia la 1.1 apr
 ### 2.5 Avanzar y terminar
 - **La clase siempre termina**, con su música y su cierre, aunque no acierte nada. Se cuenta igual lo que tocó.
 - **Avanza** si cumple la última columna de §3. Eso abre la clase siguiente; **no** significa «dominada».
-- **Salida amable [J]:** si no llega, la clase se repite **una sola vez**, más corta y con algo nuevo. Después **avanza de todos modos** y lo débil entra al repaso (máx. 2 cosas). Nunca queda atascado.
+- **Salida amable [J]:** si no llega, la clase se repite **una vez y, si hace falta, otra** (máx. dos, Daniel), más corta y con algo nuevo cada vez. Después **avanza de todos modos** y lo débil entra al repaso (máx. 2 cosas). Nunca queda atascado.
 
 ## 3. La progresión
 Pulsaciones **aproximadas**, sin repeticiones. Azul = tócala; dorada = está sonando. «—» = nota larga.
 
 ### 3.1 Clase 0.1 · «Llega Tic» (≈50 pulsaciones, 7–9 min [J])
+**Sin Bach (ni figura ni voz): habla y toca Tic.** La música de Bach puede sonar, sin presentarlo.
 Nuevo: una tecla hace un sonido, y azul quiere decir «tócala». **Sin nombres de notas, sin dedos, sin mano obligada, sin cambios de velocidad.** Las notas de la tabla son para Diseño; no se dicen.
 
 | # | Ejercicio | Voz (orden) | Notas exactas | Puls. |
 |---|---|---|---|---|
 | 1 | Su primer sonido | «Toca una tecla. La que quieras.» (b-c1-136); después «Otra.», 3 veces | Cualquiera | 4 |
-| 2 | Lo mismo que yo, una nota | «Toca lo mismo que yo.» | Bach toca una; queda azul: DO · MI · DO · SOL · MI · SOL · DO · MI | 8 |
+| 2 | Lo mismo que yo, una nota | «Toca lo mismo que yo.» | Suena una (Tic la marca); queda azul: DO · MI · DO · SOL · MI · SOL · DO · MI | 8 |
 | 3 | Dos veces | «Dos veces.» | SOL SOL · DO DO · MI MI, azul | 6 |
 | 4 | Sigue la luz | «Sigue la luz.» | Sin muestra: DO MI DO MI · SOL MI SOL MI. La luz espera | 8 |
-| 5 | Al revés | «Toca lo que quieras, y yo te imito.» | Libre, 2 turnos; Bach repite con su mismo ritmo | ≈6 |
+| 5 | Al revés | «Toca lo que quieras, y yo te imito.» | Libre, 2 turnos; Tic repite con su mismo ritmo | ≈6 |
 | 6a | Tic lo sigue | «Toca, y Tic te sigue.» | Cualquiera; Tic aprende su velocidad | 8 |
 | 6b | Con Tic | «Una tecla, un tic. Toca con Tic.» | Cualquiera; Tic va a la velocidad de 6a (entre 80 y 130) | 8 |
-| 7 | Música de verdad | «Yo empiezo. Tú tocas el final.» | Bach toca los c. 21–22 de su Invención 1 (BWV 772); David pone el último DO: DO del medio · DO agudo · DO del medio | 3 |
+| 7 | Música de verdad | «Yo empiezo. Tú tocas el final.» | Suenan los c. 21–22 de la Invención 1 (BWV 772); David pone el último DO: DO del medio · DO agudo · DO del medio | 3 |
 | 8 | Cierre | «Toca una tecla, y cerramos.» | Cualquiera | 1 |
 | | | | **Total** | **≈52** |
 
-- **La obra:** el c. 22 es un acorde final de DO mayor, visto en `bach-bwv772-bga-1853.pdf`. **Falta transcribir los c. 21–22 y comprobarlos nota a nota.** Bach espera el DO de David para cerrar.
+- **La obra:** el c. 22 es un acorde final de DO mayor, visto en `bach-bwv772-bga-1853.pdf`. **Falta transcribir los c. 21–22 y comprobarlos nota a nota.** La música espera el DO de David para cerrar.
 - **Si no toca:** a los 4 s la tecla azul brilla más; a los 9 s, «Cuando quieras, toca.»; a los 20 s sigue. **Si toca otra:** suena, y la azul espera. Sin frase.
-- **Elogio:** solo «Bien.» después del 7, si tocó. Postura: una línea («La mano redonda, como una burbuja.»), sin los cuatro gestos.
+- **Elogio:** solo «Bien.» (voz de Tic) después del 7, si tocó. Postura: una línea («La mano redonda, como una burbuja.»), sin los cuatro gestos.
 - **Se registra:** tocadas, con luz, libres, cadena y su velocidad natural. **Nada puede quedar «lograda» hoy.**
-- **Para avanzar:** tocó algo en 5 de los 8 ejercicios. **Si no:** otro día empieza por el 5.
+- **Para avanzar:** tocó algo en 5 de los 8 ejercicios. **Si no:** repite (máx. dos veces) empezando por el 5, y avanza.
 - **Si se alarga, se quita primero:** el 3 y luego la segunda cadena del 4.
 
 ### 3.2 Clase 1.2 · «El sonido largo» (≈305 pulsaciones)
@@ -110,8 +113,9 @@ Nuevo: la **blanca**. En la 1.1 ya tocaron finales largos sin nombre; hoy la sos
 
 - **La blanca:** ≥1,4 s a 60. Si suelta antes, la barra queda a medias y Bach dice «Sostén.» No corta la música ni se repite más de una vez. En la 14 a otro tempo: 70 % de dos pulsos.
 - **Medir los nombres:** 2 + 12 dan 4 pedidos «sola» por nota, el mínimo de §2.2.
-- **Para avanzar:** ≥4 de las blancas del 10 bien sostenidas, y terminó Estrellita con luz o sin ella. **Si no:** repite una vez, con la blanca en RE y otra variación de K. 265 para oír; después avanza con la blanca en el repaso.
-- **Tiempo [J, sin medir]:** ≈13 min para un niño que va bien. Con el factor de la simulación del 15-dic (×1,28–1,43) pasaría de 15. **Se quita en este orden:** c. 9–16 del 13 (−17) · la vuelta «suave» del 3 (−9) · la 2.ª vuelta del 10 (−12, sin tocar 2, 9, 12 ni 14). Con todo quitado quedan ≈268, **menos que la 1.1**.
+- **Para avanzar:** ≥4 de las blancas del 10 bien sostenidas, y terminó Estrellita con luz o sin ella. **Si no:** repite (hasta dos veces), con la blanca en RE y otra variación de K. 265 para oír; después avanza con la blanca en el repaso.
+- **Tiempo [J, sin medir]:** ≈13 min para un niño que va bien; con el factor de la simulación del 15-dic (×1,28–1,43) pasaría de 15. El total no baja de ≈295, así que solo se quita **c. 9–16 del 13** (−17, queda ≈289) o, mejor, la vuelta «suave» del 3 (−9, queda ≈297). Si aún se pasa, se acortan las voces y las esperas, no las notas.
+- **Notas solas:** 2, 4, 9 (final), 10 (2.ª y 3.ª vuelta) y 12 suman ≈50; en la 1.1 casi no había. Cada clase siguiente sube esta cifra.
 
 ### 3.3 Clases 0.2 a 0.8
 | Clase | Nuevo | Notas y ejercicios | Tic | Cadena | Puls. | Para avanzar |
@@ -154,6 +158,7 @@ Nuevo: la **blanca**. En la 1.1 ya tocaron finales largos sin nombre; hoy la sos
 9. **Pase:** reemplazar los umbrales por §2.5 y la última columna de §3.
 
 ### 4.2 Preludio por Preludio
+- **P1–P4: solo Tic.** Toda voz de Bach pasa a Tic, en frases de 2 a 6 palabras; no hay presentación, cuaderno ni sello con su figura. **P5:** entra Bach, se presenta y enseña la casita del DO.
 - **P1:** reescribir con §3.1; hoy pide unas 235 pulsaciones, casi como la 1.1. Salen: manos alternadas, 48 y 76, «Tic se esconde» (a P3), zonas (a P2), «Tic cambia» (a P4) y las tres pasadas de pulso sobre la Invención. Sale b-c1-009 («…se llama pulso»): se nombra en la 1.1.5.
 - **P2:** quitar «Al revés» (contestar en la zona contraria): pide inhibir y distinguir a la vez. «¿Sube o baja?» pasa a P3. El Minueto, 2 pasadas en vez de 3.
 - **P3:** entra el eco de dos notas vecinas. «Todos los trenes» baja de 4 grupos a 3.
@@ -174,9 +179,8 @@ Nuevo: la **blanca**. En la 1.1 ya tocaron finales largos sin nombre; hoy la sos
 7. **2.5:** seguir la hoja 1.1.7 (los dos escriben, colorean y trazan lo mismo; DO rojo, RE naranja, MI amarillo). **2.6:** tres patrones de 4 repeticiones → cuatro patrones de 3 vueltas distintas.
 8. **2.7:** m-c2-001 «**Mi** final también tiene sonido largo» → «El final también es largo.» Mozart no llama suya a la canción. Dos vueltas, como la 1.1.9. Quitar b-gen-b149 al final de la frase: no se corrige con voz mientras toca la obra. Pocas luces como en la 1.1.9 (la primera de cada compás; las demás, a los 2 s de duda).
 
-## 5. Por decidir o comprobar
-- **Más notas en cada clase choca con los 15 minutos.** La 1.1 ya tiene ≈295 y dura 12:43 en «Solo mirar». Recomendado desde la 1.2: que lo que suba sea **notas tocadas solas**, y el total se quede cerca de 300. Decide Daniel.
-- **Salida amable** (avanzar tras una repetición) cambia la regla «una lección abre solo si la anterior quedó dominada». Decide Daniel.
-- **La 1.1 para David:** Bach se presenta y dice «Ese es tu primer sonido», pero David ya lo vivió en la 0.1. Decide Daniel: que la 0.1 no use esas dos frases, o que la 1.1.1 las cambie para él.
+## 5. Por comprobar
+- **Regla de apertura:** la siguiente clase abre al cumplir «Para avanzar», o tras dos repeticiones; ya no exige «dominada» (cambiar en `CANON.md`).
+- **Bach desde la 0.5:** su presentación ahí es corta y **sin** «Ese es tu primer sonido»; así la 1.1.1 no repite lo de David.
 - **La 0.1 de 7–9 min** es más corta que los 13 del guion. Daniel fijó un máximo, no un mínimo.
 - **Medir** con el niño simulado y con David: pulsaciones, minutos, y si 80 % es justo a los 4 años.

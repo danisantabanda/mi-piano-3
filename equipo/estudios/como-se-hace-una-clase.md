@@ -36,7 +36,7 @@ Orden que funciona. Los momentos pueden cambiar de lugar o faltar; la curva no.
 - Nunca dos momentos seguidos con la misma mecánica: alterna escuchar, tocar, mirar y escribir.
 - Cambia de lugar cuando cambia el concepto. Así el niño nota que empezó algo nuevo **[D]**.
 - De una clase a otra crecen las notas que el niño toca **solo**. El total nunca baja del de la primera clase **[D]**.
-- En las primeras clases no aparece Bach, solo Tic **[D]**. Falta confirmar con Daniel si son todos los Preludios; la 0.1 se rehace así.
+- En los ocho Preludios (0.1 a 0.8) no aparece Bach ni su voz, solo Tic **[D]**. David lo conoce en la 1.1 **[D]**. La 0.1 ya está hecha así: Tic salta a las teclas cuando enseña y espera quieto mientras toca David.
 - Tope: 15 minutos de piano **[D]**. En «Solo mirar» debe dar 10 a 12, porque un niño real tarda más.
 - Un preludio dura menos: la 0.1 da unos 4 minutos en «Solo mirar».
 
@@ -112,7 +112,7 @@ Orden que funciona. Los momentos pueden cambiar de lugar o faltar; la curva no.
 | Reglas de la sección 3 | Estudio a oscuras que despierta | Puerta cerrada y golpes con las teclas | Órgano, iglesia y luz que crece |
 | Motor, ejercicios, registro, hojas | Libro de Friedemann | Brazo de fideo | La blanca escrita con pluma |
 | Eco, pulso, dúo, obra en dos vueltas | Nombre escrito en el cuaderno | Tic aprende el paso de David | Tecla que se llena mientras dura |
-| Entrada, cuaderno, relevo de hermano | DO, RE y MI en el teclado largo | Final de la Invención 1 con Bach | ¿Largo o corto? |
+| Entrada, cuaderno, relevo de hermano | DO, RE y MI en el teclado largo | Final de la Invención 1 con Tic | ¿Largo o corto? |
 | Mesa, pads, celebración, noche | Estrellita de noche con estrellas | Hoja suelta con cinta roja | Un DO largo cierra el cuaderno |
 
 **No copies la 1.1.** Copia sus reglas. Si dos clases se pueden confundir en una captura, a una le falta identidad.
