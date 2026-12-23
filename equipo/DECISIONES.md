@@ -120,3 +120,6 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 
 - 22-dic (Daniel): APROBADA la 1.1.2 «El eco», con «Bien.» tras la partitura y el pad acompañando la burbuja como transición.
 - 22-dic (Daniel): en la 1.1.3 el sketch de Friedemann queda tal cual como estaba (con sus frases completas), con cierre nuevo.
+
+- 22-dic (Daniel): REGLA para toda la clase: lindo, pero sin exagerar en gratificación, para que se concentren. Mientras el niño toca no hay animaciones; una sola, al final (estrellitas, pocas).
+- 22-dic (Daniel): 1.1.3 «De resto está bien» con ajustes: un solo primer plano (sin el zoom), sin parpadeo en los bordes, el nombre con letra más pequeña en página más grande.
