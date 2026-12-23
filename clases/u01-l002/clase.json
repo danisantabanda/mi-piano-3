@@ -1,0 +1,49 @@
+{
+ "esquema": 2,
+ "motor_min": 1,
+ "codigo": null,
+ "id": "u01-l002",
+ "tipo": "l2",
+ "version": 2,
+ "unidad": "u01",
+ "nombre": "Lección 2",
+ "titulo": "El sonido largo",
+ "para": [
+  "sarah",
+  "david"
+ ],
+ "preludio": false,
+ "obra": {
+  "id": "k265-tema"
+ },
+ "topes": {
+  "total_min": 20,
+  "piano_min": 15
+ },
+ "entrega_al_repaso": [
+  "hab.blanca-taaan",
+  "hab.cinco-dedos"
+ ],
+ "marca_dominado": {
+  "hab.blanca-taaan": {
+   "ejercicio": "ronda 1: MI RE DO largo",
+   "min": 0.75
+  }
+ },
+ "arte": [
+  "sala-dia",
+  "rincon-dia",
+  "sala-velas"
+ ],
+ "guia": "sarah-l2",
+ "escenas": [
+  "e01",
+  "e02",
+  "e03",
+  "e04",
+  "e05",
+  "e06",
+  "e07",
+  "e08"
+ ]
+}

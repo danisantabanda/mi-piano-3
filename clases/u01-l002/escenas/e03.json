@@ -1,0 +1,176 @@
+{
+ "nombre": "Repaso",
+ "tipo": "pasos",
+ "escenario": {
+  "fondo": "sala-dia",
+  "tira": 2,
+  "kb": {
+   "grande": true,
+   "lo": 48,
+   "hi": 84
+  },
+  "bach": [
+   "rodillas",
+   "m",
+   "der"
+  ]
+ },
+ "clips": [
+  {
+   "id": "c1",
+   "paso": 0,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-004"
+   },
+   "voz": "b-c2-004",
+   "inicio": 0,
+   "dur": 4.17
+  },
+  {
+   "id": "c2",
+   "paso": 1,
+   "pista": "actividad",
+   "v1": {
+    "ej": {
+     "tag": "repaso DO-RE-MI",
+     "notas": [
+      60,
+      62,
+      64
+     ],
+     "diag": true,
+     "espMax": 8
+    }
+   },
+   "elastica": true,
+   "inicio": 4.17,
+   "tipo": "ej"
+  },
+  {
+   "id": "c3",
+   "paso": 2,
+   "pista": "actividad",
+   "v1": {
+    "ej": {
+     "tag": "repaso MI-RE-DO",
+     "notas": [
+      64,
+      62,
+      60
+     ],
+     "diag": true,
+     "espMax": 8
+    }
+   },
+   "elastica": true,
+   "inicio": 4.17,
+   "tipo": "ej"
+  },
+  {
+   "id": "c4",
+   "paso": 3,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-005"
+   },
+   "voz": "b-c2-005",
+   "inicio": 4.17,
+   "dur": 4.33
+  },
+  {
+   "id": "c5",
+   "paso": 3,
+   "pista": "personaje",
+   "v1": {
+    "tic": {
+     "pose": "posado",
+     "x": 690,
+     "y": 270,
+     "esc": 0.6
+    }
+   },
+   "inicio": 8.5
+  },
+  {
+   "id": "c6",
+   "paso": 4,
+   "pista": "actividad",
+   "v1": {
+    "ej": {
+     "tag": "repaso 4 negras a tempo",
+     "notas": [
+      60,
+      60,
+      60,
+      60
+     ],
+     "modo": "tempo",
+     "bpm": 66,
+     "diag": true,
+     "pal": "DO"
+    }
+   },
+   "elastica": true,
+   "inicio": 8.5,
+   "tipo": "ej"
+  },
+  {
+   "id": "c7",
+   "paso": 5,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-006"
+   },
+   "voz": "b-c2-006",
+   "inicio": 8.5,
+   "dur": 3.69
+  },
+  {
+   "id": "c8",
+   "paso": 6,
+   "pista": "actividad",
+   "v1": {
+    "ej": {
+     "tag": "repaso frase de Mozart",
+     "notas": [
+      64,
+      64,
+      62,
+      62,
+      60
+     ],
+     "diag": true,
+     "espMax": 8
+    },
+    "siFalla": {
+     "demo": {
+      "notas": [
+       64,
+       64,
+       62,
+       62,
+       60
+      ],
+      "bpm": 66
+     },
+     "ej": {
+      "tag": "repaso frase de Mozart (eco)",
+      "notas": [
+       64,
+       64,
+       62,
+       62,
+       60
+      ],
+      "diag": true,
+      "espMax": 8
+     }
+    }
+   },
+   "elastica": true,
+   "inicio": 12.19,
+   "tipo": "ej"
+  }
+ ]
+}

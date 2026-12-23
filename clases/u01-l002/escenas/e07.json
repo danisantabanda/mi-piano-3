@@ -1,0 +1,35 @@
+{
+ "nombre": "Música de verdad: dúo con Mozart",
+ "tipo": "duo",
+ "clips": [
+  {
+   "id": "c1",
+   "pista": "plantilla",
+   "plantilla": "duo",
+   "v1": {
+    "antes": [
+     {
+      "voz": "b-c2-021"
+     },
+     {
+      "moz": "m-c2-001"
+     },
+     {
+      "voz": "b-c2-010",
+      "sost": {
+       "tag": "DO largo del final de Mozart",
+       "bpm": 66,
+       "notas": [
+        {
+         "n": 60,
+         "b": 2
+        }
+       ]
+      },
+      "reps": 1
+     }
+    ]
+   }
+  }
+ ]
+}

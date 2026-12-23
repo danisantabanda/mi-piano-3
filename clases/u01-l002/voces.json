@@ -1,0 +1,212 @@
+{
+ "b-c2-001": {
+  "texto": "Primero despertamos los dedos. Tócame esto, igual que yo.",
+  "personaje": "bach",
+  "hash_texto": "ce47c3b6",
+  "dur": 5.13,
+  "estado": "generada"
+ },
+ "b-c2-002": {
+  "texto": "Otra vez, un poquito más rápido.",
+  "personaje": "bach",
+  "hash_texto": "f2663dee",
+  "dur": 3.85,
+  "estado": "generada"
+ },
+ "b-c2-003": {
+  "texto": "Así.",
+  "personaje": "bach",
+  "hash_texto": "846ec110",
+  "dur": 1.61,
+  "estado": "generada"
+ },
+ "b-c2-004": {
+  "texto": "¿Te acuerdas de DO, RE y MI? Tócalos.",
+  "personaje": "bach",
+  "hash_texto": "4f770429",
+  "dur": 4.17,
+  "estado": "generada"
+ },
+ "b-c2-005": {
+  "texto": "Ahora cuéntalas con Tic: tan, tan, tan, tan.",
+  "personaje": "bach",
+  "hash_texto": "29cd3856",
+  "dur": 4.33,
+  "estado": "generada"
+ },
+ "b-c2-006": {
+  "texto": "Esta es la frase de Mozart. Tócala.",
+  "personaje": "bach",
+  "hash_texto": "7e6943fe",
+  "dur": 3.69,
+  "estado": "generada"
+ },
+ "b-c2-007": {
+  "texto": "Mira a Tic. Se queda quieto… ¿cuánto dura un tic que no se acaba?",
+  "personaje": "bach",
+  "hash_texto": "384d093a",
+  "dur": 5.93,
+  "estado": "generada"
+ },
+ "b-c2-008": {
+  "texto": "Hay sonidos cortos: tan. Y sonidos largos: taaan. Ahora tú, con los brazos.",
+  "personaje": "bach",
+  "hash_texto": "1196a23f",
+  "dur": 8.01,
+  "estado": "generada"
+ },
+ "b-c2-009": {
+  "texto": "El sonido largo dura dos tics. Escucha: taaan.",
+  "personaje": "bach",
+  "hash_texto": "9bfe4c9d",
+  "dur": 5.61,
+  "estado": "generada"
+ },
+ "b-c2-010": {
+  "texto": "Tócame un DO, y espera dos tics.",
+  "personaje": "bach",
+  "hash_texto": "d2b58859",
+  "dur": 3.61,
+  "estado": "generada"
+ },
+ "b-c2-011": {
+  "texto": "Mira: la cabeza de la blanca va hueca. La negra va rellena.",
+  "personaje": "bach",
+  "hash_texto": "910ed88d",
+  "dur": 5.53,
+  "estado": "generada"
+ },
+ "b-c2-012": {
+  "texto": "Tan, tan, taaan. Tócalo: MI, RE, DO largo.",
+  "personaje": "bach",
+  "hash_texto": "b69b45a7",
+  "dur": 5.85,
+  "estado": "generada"
+ },
+ "b-c2-013": {
+  "texto": "Bien. El sonido largo canta.",
+  "personaje": "bach",
+  "hash_texto": "bea59d32",
+  "dur": 3.69,
+  "estado": "generada"
+ },
+ "b-c2-014": {
+  "texto": "Toma tu lápiz; hoy hay tres cosas en tu hoja.",
+  "personaje": "bach",
+  "hash_texto": "a59db658",
+  "dur": 4.17,
+  "estado": "generada"
+ },
+ "b-c2-015": {
+  "texto": "Primero, une cada figura con su sonido.",
+  "personaje": "bach",
+  "hash_texto": "f0aa22e1",
+  "dur": 3.85,
+  "estado": "generada"
+ },
+ "b-c2-016": {
+  "texto": "Ahora, cada dedo con su tecla.",
+  "personaje": "bach",
+  "hash_texto": "3fb956a2",
+  "dur": 3.37,
+  "estado": "generada"
+ },
+ "b-c2-017": {
+  "texto": "Y calca la frase en el pentagrama.",
+  "personaje": "bach",
+  "hash_texto": "30042f8e",
+  "dur": 2.97,
+  "estado": "generada"
+ },
+ "b-c2-018": {
+  "texto": "MI, RE, DO largo.",
+  "personaje": "bach",
+  "hash_texto": "c042567c",
+  "dur": 3.05,
+  "estado": "generada"
+ },
+ "b-c2-019": {
+  "texto": "Ahora DO, RE, MI, y MI largo.",
+  "personaje": "bach",
+  "hash_texto": "1550e11a",
+  "dur": 4.33,
+  "estado": "generada"
+ },
+ "b-c2-020": {
+  "texto": "Cinco dedos, con tan y taaan, como yo.",
+  "personaje": "bach",
+  "hash_texto": "d01db3f7",
+  "dur": 4.73,
+  "estado": "generada"
+ },
+ "b-c2-021": {
+  "texto": "Mozart te espera. Ahora el final es largo.",
+  "personaje": "bach",
+  "hash_texto": "7d0bc1b2",
+  "dur": 4.73,
+  "estado": "generada"
+ },
+ "b-c2-022-s": {
+  "texto": "Sarah, hoy aprendiste que hay sonidos largos, y tu mano ya sabe esperar.",
+  "personaje": "bach",
+  "hash_texto": "3f35edc3",
+  "dur": 6.25,
+  "estado": "generada"
+ },
+ "b-c2-022-d": {
+  "texto": "David, hoy aprendiste que hay sonidos largos, y tu mano ya sabe esperar.",
+  "personaje": "bach",
+  "hash_texto": "cd2c5392",
+  "dur": 6.65,
+  "estado": "generada"
+ },
+ "b-c2-023": {
+  "texto": "Mañana, un silencio.",
+  "personaje": "bach",
+  "hash_texto": "d2412aaa",
+  "dur": 2.65,
+  "estado": "generada"
+ },
+ "b-c2-024": {
+  "texto": "Brazo de fideo. Y ahora la mano redonda encima.",
+  "personaje": "bach",
+  "hash_texto": "feadc498",
+  "dur": 4.73,
+  "estado": "generada"
+ },
+ "m-c2-001": {
+  "texto": "Mi final también tiene sonido largo.",
+  "personaje": "mozart",
+  "hash_texto": "8bfb67c1",
+  "dur": 2.89,
+  "estado": "generada"
+ },
+ "b-c2-025": {
+  "texto": "Ahora la blanca va primero: DO largo, RE, MI.",
+  "personaje": "bach",
+  "hash_texto": "c5101839",
+  "dur": 5.37,
+  "estado": "generada"
+ },
+ "b-c2-026": {
+  "texto": "Primero, une cada nota con su camino.",
+  "personaje": "bach",
+  "hash_texto": "414fab0f",
+  "dur": 3.29,
+  "estado": "generada"
+ },
+ "b-c2-027": {
+  "texto": "Ahora, colorea DO, RE y MI.",
+  "personaje": "bach",
+  "hash_texto": "f0b59401",
+  "dur": 3.37,
+  "estado": "generada"
+ },
+ "b-c2-028": {
+  "texto": "Y calca la blanca al final.",
+  "personaje": "bach",
+  "hash_texto": "16dc0fd0",
+  "dur": 2.17,
+  "estado": "generada"
+ }
+}

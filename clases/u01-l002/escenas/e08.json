@@ -1,0 +1,19 @@
+{
+ "nombre": "Cierre",
+ "tipo": "cierre",
+ "clips": [
+  {
+   "id": "c1",
+   "pista": "plantilla",
+   "plantilla": "cierre",
+   "v1": {
+    "titulo": "Lección 2",
+    "hoy": "b-c2-022",
+    "prox": "b-c2-023",
+    "textoHoy": "Hoy: la blanca, que dice taaan.",
+    "textoProx": "Próxima lección: un silencio.",
+    "dib": "blanca"
+   }
+  }
+ ]
+}

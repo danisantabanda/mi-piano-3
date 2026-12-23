@@ -1,0 +1,170 @@
+{
+ "nombre": "Calentamiento: cinco dedos",
+ "tipo": "pasos",
+ "escenario": {
+  "fondo": "sala-dia",
+  "tira": 2,
+  "kb": {
+   "grande": true,
+   "lo": 48,
+   "hi": 84
+  },
+  "bach": [
+   "rodillas",
+   "m",
+   "der"
+  ]
+ },
+ "clips": [
+  {
+   "id": "c1",
+   "paso": 0,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-001"
+   },
+   "voz": "b-c2-001",
+   "inicio": 0,
+   "dur": 5.13
+  },
+  {
+   "id": "c2",
+   "paso": 1,
+   "pista": "teclado",
+   "v1": {
+    "demo": {
+     "notas": [
+      60,
+      62,
+      64,
+      65,
+      67,
+      65,
+      64,
+      62,
+      60
+     ],
+     "bpm": 60
+    }
+   },
+   "inicio": 5.13
+  },
+  {
+   "id": "c3",
+   "paso": 2,
+   "pista": "actividad",
+   "v1": {
+    "ej": {
+     "tag": "cinco dedos, imitando",
+     "notas": [
+      60,
+      62,
+      64,
+      65,
+      67,
+      65,
+      64,
+      62,
+      60
+     ],
+     "diag": true,
+     "espMax": 8
+    }
+   },
+   "elastica": true,
+   "inicio": 5.13,
+   "tipo": "ej"
+  },
+  {
+   "id": "c4",
+   "paso": 3,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-002"
+   },
+   "voz": "b-c2-002",
+   "inicio": 5.13,
+   "dur": 3.85
+  },
+  {
+   "id": "c5",
+   "paso": 4,
+   "pista": "teclado",
+   "v1": {
+    "demo": {
+     "notas": [
+      60,
+      62,
+      64,
+      65,
+      67,
+      65,
+      64,
+      62,
+      60
+     ],
+     "bpm": 76
+    }
+   },
+   "inicio": 8.98
+  },
+  {
+   "id": "c6",
+   "paso": 5,
+   "pista": "actividad",
+   "v1": {
+    "ej": {
+     "tag": "cinco dedos, más rápido",
+     "notas": [
+      60,
+      62,
+      64,
+      65,
+      67,
+      65,
+      64,
+      62,
+      60
+     ],
+     "diag": true,
+     "espMax": 8
+    }
+   },
+   "elastica": true,
+   "inicio": 8.98,
+   "tipo": "ej"
+  },
+  {
+   "id": "c7",
+   "paso": 6,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-003"
+   },
+   "voz": "b-c2-003",
+   "inicio": 8.98,
+   "dur": 1.61
+  },
+  {
+   "id": "c8",
+   "paso": 7,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-024"
+   },
+   "voz": "b-c2-024",
+   "inicio": 10.59,
+   "dur": 4.73
+  },
+  {
+   "id": "c9",
+   "paso": 7,
+   "pista": "espera",
+   "v1": {
+    "brazos": 4
+   },
+   "inicio": 15.32,
+   "dur": 4
+  }
+ ]
+}

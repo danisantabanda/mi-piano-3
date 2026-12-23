@@ -1,0 +1,194 @@
+{
+ "nombre": "Lo nuevo: la blanca «taaan»",
+ "tipo": "pasos",
+ "escenario": {
+  "fondo": "sala-dia",
+  "tira": 2,
+  "kb": {
+   "grande": true,
+   "lo": 48,
+   "hi": 84
+  },
+  "bach": [
+   "rodillas",
+   "m",
+   "der"
+  ]
+ },
+ "clips": [
+  {
+   "id": "c1",
+   "paso": 0,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-007"
+   },
+   "voz": "b-c2-007",
+   "inicio": 0,
+   "dur": 5.93
+  },
+  {
+   "id": "c2",
+   "paso": 0,
+   "pista": "personaje",
+   "v1": {
+    "tic": {
+     "pose": "posado",
+     "x": 690,
+     "y": 270,
+     "esc": 0.6
+    }
+   },
+   "inicio": 5.93
+  },
+  {
+   "id": "c3",
+   "paso": 1,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-008"
+   },
+   "voz": "b-c2-008",
+   "inicio": 5.93,
+   "dur": 8.01
+  },
+  {
+   "id": "c4",
+   "paso": 1,
+   "pista": "espera",
+   "v1": {
+    "brazos": 5
+   },
+   "inicio": 13.94,
+   "dur": 5
+  },
+  {
+   "id": "c5",
+   "paso": 2,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-009"
+   },
+   "voz": "b-c2-009",
+   "inicio": 18.94,
+   "dur": 5.61
+  },
+  {
+   "id": "c6",
+   "paso": 2,
+   "pista": "teclado",
+   "v1": {
+    "demoLargo": 60
+   },
+   "inicio": 24.55
+  },
+  {
+   "id": "c7",
+   "paso": 3,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-010"
+   },
+   "voz": "b-c2-010",
+   "inicio": 24.55,
+   "dur": 3.61
+  },
+  {
+   "id": "c8",
+   "paso": 3,
+   "pista": "actividad",
+   "v1": {
+    "sost": {
+     "tag": "DO largo (blanca)",
+     "bpm": 66,
+     "notas": [
+      {
+       "n": 60,
+       "b": 2
+      }
+     ]
+    },
+    "reps": 1
+   },
+   "elastica": true,
+   "inicio": 28.16,
+   "tipo": "sost"
+  },
+  {
+   "id": "c9",
+   "paso": 4,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-011"
+   },
+   "voz": "b-c2-011",
+   "inicio": 28.16,
+   "dur": 5.53
+  },
+  {
+   "id": "c10",
+   "paso": 4,
+   "pista": "texto_guia",
+   "v1": {
+    "hojaHtml": "figuras",
+    "quitaHoja": true
+   },
+   "inicio": 33.69
+  },
+  {
+   "id": "c11",
+   "paso": 4,
+   "pista": "espera",
+   "v1": {
+    "pausa": 3
+   },
+   "inicio": 33.69,
+   "dur": 3
+  },
+  {
+   "id": "c12",
+   "paso": 5,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-012"
+   },
+   "voz": "b-c2-012",
+   "inicio": 36.69,
+   "dur": 5.85
+  },
+  {
+   "id": "c13",
+   "paso": 5,
+   "pista": "actividad",
+   "v1": {
+    "sost": {
+     "tag": "MI RE DO largo",
+     "bpm": 66,
+     "notas": [
+      64,
+      62,
+      {
+       "n": 60,
+       "b": 2
+      }
+     ]
+    },
+    "reps": 3
+   },
+   "elastica": true,
+   "inicio": 42.54,
+   "tipo": "sost"
+  },
+  {
+   "id": "c14",
+   "paso": 6,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-013"
+   },
+   "voz": "b-c2-013",
+   "inicio": 42.54,
+   "dur": 3.69
+  }
+ ]
+}

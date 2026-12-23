@@ -1,0 +1,192 @@
+{
+ "nombre": "Práctica dirigida",
+ "tipo": "pasos",
+ "escenario": {
+  "fondo": "sala-dia",
+  "tira": 2,
+  "kb": {
+   "grande": true,
+   "lo": 48,
+   "hi": 84
+  },
+  "bach": [
+   "rodillas",
+   "m",
+   "der"
+  ]
+ },
+ "clips": [
+  {
+   "id": "c1",
+   "paso": 0,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-018"
+   },
+   "voz": "b-c2-018",
+   "inicio": 0,
+   "dur": 3.05
+  },
+  {
+   "id": "c2",
+   "paso": 0,
+   "pista": "actividad",
+   "v1": {
+    "sost": {
+     "tag": "ronda 1: MI RE DO largo",
+     "bpm": 66,
+     "notas": [
+      64,
+      62,
+      {
+       "n": 60,
+       "b": 2
+      }
+     ]
+    },
+    "reps": 4
+   },
+   "elastica": true,
+   "inicio": 3.05,
+   "tipo": "sost"
+  },
+  {
+   "id": "c3",
+   "paso": 1,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-019"
+   },
+   "voz": "b-c2-019",
+   "inicio": 3.05,
+   "dur": 4.33
+  },
+  {
+   "id": "c4",
+   "paso": 1,
+   "pista": "actividad",
+   "v1": {
+    "sost": {
+     "tag": "ronda 2: DO RE MI largo",
+     "bpm": 66,
+     "notas": [
+      60,
+      62,
+      {
+       "n": 64,
+       "b": 2
+      }
+     ]
+    },
+    "reps": 2
+   },
+   "elastica": true,
+   "inicio": 7.38,
+   "tipo": "sost"
+  },
+  {
+   "id": "c5",
+   "paso": 2,
+   "pista": "actividad",
+   "v1": {
+    "sost": {
+     "tag": "ronda 2: blanca al principio",
+     "bpm": 66,
+     "notas": [
+      {
+       "n": 60,
+       "b": 2
+      },
+      62,
+      64
+     ]
+    },
+    "reps": 2
+   },
+   "elastica": true,
+   "inicio": 7.38,
+   "tipo": "sost"
+  },
+  {
+   "id": "c6",
+   "paso": 2,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-025"
+   },
+   "voz": "b-c2-025",
+   "inicio": 7.38,
+   "dur": 5.37
+  },
+  {
+   "id": "c7",
+   "paso": 2,
+   "pista": "teclado",
+   "v1": {
+    "demo": {
+     "notas": [
+      60,
+      62,
+      64
+     ],
+     "bpm": 66
+    }
+   },
+   "inicio": 12.75
+  },
+  {
+   "id": "c8",
+   "paso": 3,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-020"
+   },
+   "voz": "b-c2-020",
+   "inicio": 12.75,
+   "dur": 4.73
+  },
+  {
+   "id": "c9",
+   "paso": 3,
+   "pista": "teclado",
+   "v1": {
+    "demo": {
+     "notas": [
+      60,
+      62,
+      64,
+      65,
+      67
+     ],
+     "bpm": 66
+    }
+   },
+   "inicio": 17.48
+  },
+  {
+   "id": "c10",
+   "paso": 3,
+   "pista": "actividad",
+   "v1": {
+    "sost": {
+     "tag": "ronda 3: cinco dedos tan y taaan",
+     "bpm": 66,
+     "notas": [
+      60,
+      62,
+      64,
+      65,
+      {
+       "n": 67,
+       "b": 2
+      }
+     ]
+    },
+    "reps": 3
+   },
+   "elastica": true,
+   "inicio": 17.48,
+   "tipo": "sost"
+  }
+ ]
+}
