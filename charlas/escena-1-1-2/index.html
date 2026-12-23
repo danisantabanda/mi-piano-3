@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1.1.2 · El eco</title>
+<meta name="claude:search" content="Escena jugable de una clase de piano para niños: Bach toca ocho frases cortas y el niño las repite de oído, luego el niño toca lo que quiera y Bach lo imita, y al final las frases se ven en partitura.">
+<style>
+:root{--perg:#f8eccb;--tinta:#3b2412;--oro:#c9971a;--oro2:#e8b93c;--fd:#120c08}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--fd);color:var(--tinta);font-family:Andika,"Trebuchet MS",Verdana,sans-serif;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#marco{position:absolute;left:0;right:0;top:0;bottom:56px;overflow:hidden}
+#esc{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;background:#e9cf9c}
+.capa{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;will-change:transform}
+.capa img{position:absolute;display:block;-webkit-user-drag:none;pointer-events:none}
+.bg{left:0;top:0;width:1600px;height:900px;object-fit:cover}
+.pj{position:absolute;transform-origin:50% 96.9%;will-change:transform}
+.pj img{left:0;top:0;width:100%;height:100%;opacity:0}
+.pj img.on{opacity:1}
+.som{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(60,30,8,.5),rgba(60,30,8,.22) 55%,transparent)}
+#rayos{position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none;background:linear-gradient(118deg,transparent 24%,rgba(255,214,130,.30) 31%,transparent 38%,rgba(255,214,130,.20) 44%,transparent 52%)}
+#motas{position:absolute;inset:0;pointer-events:none}
+#vin{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 52%,rgba(70,32,6,.42) 100%),linear-gradient(rgba(255,180,70,.10),rgba(120,56,10,.12))}
+#teclado{position:absolute;left:40px;right:40px;bottom:14px;height:166px;background:#3b2412;border-radius:10px;padding:8px 8px 0;box-shadow:0 0 0 4px var(--oro),0 10px 24px rgba(0,0,0,.5);transition:transform .7s cubic-bezier(.2,.8,.2,1);transform:translateY(230px)}
+#teclado.on{transform:none}
+#kb{position:relative;width:100%;height:100%}
+.bl,.ng{position:absolute;top:0;cursor:pointer;touch-action:none}
+.bl{bottom:0;background:linear-gradient(#fffdf3,#f1e6c8);border:1px solid #8a7550;border-radius:0 0 8px 8px}
+.ng{height:61%;background:linear-gradient(#3a2c20,#17100a);border-radius:0 0 6px 6px;z-index:2}
+.bl.pide{background:linear-gradient(#cfe0ff,#5b8cf5 55%,#2f62dc);box-shadow:inset 0 0 0 3px #1d3a8a,0 0 20px 6px rgba(70,125,255,.85);animation:pide 1.1s ease-in-out infinite}
+.bl.abajo,.bl.pide.abajo{background:linear-gradient(#ffdf7a,#eda915);box-shadow:inset 0 0 0 3px #a86f08,0 0 18px 4px rgba(255,190,40,.7);transform:translateY(3px);animation:none}
+.cual .bl:not(.abajo){animation:cual 1s ease-in-out infinite}
+@keyframes cual{50%{box-shadow:inset 0 -58px 34px -14px rgba(70,125,255,.8)}}
+.ng.abajo{background:linear-gradient(#e8b93c,#9a6e10);transform:translateY(3px)}
+@keyframes pide{50%{filter:brightness(1.12);box-shadow:inset 0 0 0 3px #1d3a8a,0 0 32px 12px rgba(70,125,255,.95)}}
+#cart{position:absolute;left:84px;bottom:212px;max-width:1000px;padding:16px 34px 18px 108px;background:linear-gradient(#faf0d0,#ecdcac);border:4px solid var(--oro);border-radius:18px;font-size:31px;line-height:1.28;box-shadow:0 8px 20px rgba(40,20,0,.35);opacity:0;transform:translateY(14px);transition:opacity .3s,transform .3s,bottom .5s}
+#cart.on{opacity:1;transform:none} #cart.bajo{bottom:44px}
+#cart i{position:absolute;left:-34px;top:50%;width:122px;height:122px;margin-top:-61px;border-radius:50%;border:5px solid var(--oro);background:#d9b36c url(a/b-cerrada.webp) 50% 5%/372px auto no-repeat}
+#tapa{position:absolute;inset:0;display:grid;place-items:center;background:rgba(40,20,6,.46);transition:opacity .5s;z-index:9}
+#tapa.no{opacity:0;pointer-events:none}
+#tapa>div{text-align:center;background:var(--perg);border:5px solid var(--oro);border-radius:22px;padding:40px 60px 44px;box-shadow:0 20px 50px rgba(0,0,0,.45);max-width:900px}
+#tapa h1{font:700 60px/1.1 Georgia,serif;margin:0 0 12px}
+#tapa p{font-size:28px;line-height:1.4;margin:0 0 28px}
+#tapa button{font:700 32px Andika,"Trebuchet MS",sans-serif;padding:18px 42px;border-radius:16px;border:4px solid var(--tinta);margin:0 10px;cursor:pointer;background:#fffdf3;color:var(--tinta)}
+#tapa button.pri{background:var(--oro2)}
+#barra{position:absolute;left:0;right:0;bottom:0;height:56px;background:#161616;color:#f1f1f1;display:flex;align-items:center;gap:6px;padding:0 12px;overflow-x:auto;font:14px "Segoe UI",Inter,sans-serif;white-space:nowrap}
+#barra button{height:40px;padding:0 13px;border:0;border-radius:4px;background:#272727;color:#f1f1f1;font:inherit;cursor:pointer;flex:none}
+#barra button:hover{background:#333} #barra button.on{box-shadow:inset 0 0 0 2px #f1f1f1}
+#barra button:focus-visible,#tapa button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#barra .sep{width:1px;height:26px;background:#3a3a3a;margin:0 6px;flex:none}
+
+#teclado{left:30px;right:30px;height:388px;border-radius:16px;padding:12px 12px 0;transform:translateY(460px);transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+#teclado.mio{box-shadow:0 0 0 5px var(--oro2),0 0 34px 8px rgba(255,190,50,.55),0 10px 24px rgba(0,0,0,.5)}
+#teclado.tuyo{box-shadow:0 0 0 6px #5b8cf5,0 0 40px 12px rgba(80,135,255,.8),0 10px 24px rgba(0,0,0,.5)}
+.bl{border-radius:0 0 14px 14px}
+.bl.abajo,.ng.abajo{transform:translateY(6px)}
+@keyframes cual{50%{box-shadow:inset 0 -110px 60px -30px rgba(70,125,255,.7)}}
+#cart{bottom:436px;left:110px;max-width:900px}
+#cart.sobre{left:880px;max-width:680px}
+#hoja{position:absolute;left:64px;top:40px;width:830px;height:410px;border-radius:16px;background:linear-gradient(#fdf6e0,#f1e2b8);border:6px solid var(--oro);box-shadow:0 0 0 4px #7c1f2e,0 14px 34px rgba(50,25,0,.4);opacity:0;transform:translateY(-18px);transition:opacity .5s,transform .5s}
+#hoja.on{opacity:1;transform:none}
+#hoja svg{width:100%;height:100%;display:block}
+.nt{transition:color .12s;color:#1b1626}.nt .br{opacity:0;transition:opacity .18s}.nt.suena{color:#b06c00}.nt.suena .br{opacity:1}.nt.tuya{color:#1f49b8}.nt.tuya .br{opacity:1;fill:#5b8cf5}
+#lib{position:absolute;inset:0;opacity:0;pointer-events:none;overflow:hidden}#lib img{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0}
+#lib::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(60,26,6,.5) 100%)}
+#brillo{position:absolute;left:800px;top:520px;width:1000px;height:560px;margin:-280px -500px;opacity:0;mix-blend-mode:screen;background:radial-gradient(closest-side,rgba(255,236,170,.95),rgba(255,205,90,.5) 45%,transparent)}
+#burb{position:absolute;left:0;top:0;width:124px;height:124px;margin:-62px;border-radius:50%;opacity:0;border:3px solid rgba(74,126,226,.85);background:radial-gradient(circle at 32% 28%,#fff 0 8%,rgba(255,255,255,.4) 16%,rgba(150,205,255,.3) 45%,rgba(105,160,255,.55) 76%,rgba(240,160,235,.85) 94%);box-shadow:0 0 26px 4px rgba(130,185,255,.95)}
+@media (prefers-reduced-motion:reduce){.bl.pide,.cual .bl:not(.abajo){animation-duration:2.4s}}
+</style></head><body>
+<div id="marco"><div id="esc">
+ <div class="capa" id="cF"><img class="bg" src="a/dia-blur.webp" alt=""></div>
+ <div class="capa" id="cP"><div class="pj" id="bach" style="left:779px;top:205px;width:622px;height:597px"></div></div>
+ <div id="rayos"></div><div id="vin"></div>
+ <canvas id="motas" width="800" height="450" style="position:absolute;width:1600px;height:900px"></canvas>
+ <div id="hoja"></div>
+ <div id="cart"><i></i><span></span></div>
+ <div id="teclado"><div id="kb"></div></div>
+ <div id="lib"><img src="a/estudio-libro.webp" alt=""><div id="brillo"></div></div>
+ <div id="burb"></div>
+ <div id="tapa"><div><h1>El eco</h1><p>Toca con las teclas de la pantalla, con el teclado del computador o con tu piano conectado. Súbele al sonido.</p><button class="pri" id="bJ">Tocar</button><button id="bM">Solo mirar</button></div></div>
+</div></div>
+<div id="barra"></div>
+<script src="audio.js"></script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),el=(p,c)=>{const e=document.createElement('div');if(c)e.className=c;p.appendChild(e);return e};
+const TX={mismo:'Vamos a empezar así: toca lo mismo que yo.',reves:'Y al revés: toca lo que quieras, y yo te imito.',escribe:'Otra vez yo. Pero mira: así se escribe.',libro:'Ah… ese libro.',bb127:'Cuando quieras, toca.'};
+const GAN={mismo:.85,reves:.85,escribe:.85,libro:1.25};
+/* ---------- lo que toca Bach (Daniel, 22-dic). Cada nota: [tecla, tiempos]; 1 = negra, 2 = blanca ---------- */
+const DO=60,RE=62,MI=64,FA=65,SOL=67,T=.8;
+const ECOS=[[[DO,2]],[[DO,1],[DO,2]],[[DO,1],[RE,1],[DO,2]],[[DO,1],[RE,1],[MI,2]],[[RE,1],[MI,1],[RE,2]],[[RE,1],[MI,1],[FA,2]],[[MI,1],[FA,1],[MI,2]],[[MI,1],[FA,1],[SOL,2]]];
+const ESCRITOS=[2,3,5,7];/* cuáles se repiten con partitura */
+const IMITA=3;/* cuántas veces imita Bach al niño */
+/* ---------- escala ---------- */
+function medir(){const m=$('#marco'),k=Math.min(m.clientWidth/1600,m.clientHeight/900);$('#esc').style.transform=`scale(${k}) translate(-50%,-50%)`}
+addEventListener('resize',medir);medir();
+/* ---------- audio: todo el tiempo sale del reloj de audio ---------- */
+let ac=null,bus={},buf={},niv={},fuentes=new Set();
+const now=()=>ac?ac.currentTime:0;
+let listo=null,pedido=0;
+async function abrirAudio(){await (listo||(listo=cargarAudio()));await ac.resume()}
+async function cargarAudio(){
+  ac=new (window.AudioContext||webkitAudioContext)();
+  const fin=ac.createDynamicsCompressor();fin.connect(ac.destination);
+  for(const [n,g] of [['voz',1],['piano',.85],['tic',.9],['fx',.45]]){bus[n]=ac.createGain();bus[n].gain.value=g;bus[n].connect(fin)}
+  await Promise.all(Object.entries(AUDIO).map(async([k,b])=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);buf[k]=await ac.decodeAudioData(u.buffer)}));
+  for(const k of Object.keys(TX)){const d=buf[k].getChannelData(0),p=Math.floor(buf[k].sampleRate*.05),a=[];let mx=0;for(let i=0;i<d.length;i+=p){let s=0;for(let j=i;j<Math.min(d.length,i+p);j++)s+=d[j]*d[j];const r=Math.sqrt(s/p);a.push(r);mx=Math.max(mx,r)}niv[k]=a.map(x=>x/mx)}
+  await ac.resume();
+}
+function son(k,b,at,vol=1,rate=1,off=0){const s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf[k];s.playbackRate.value=rate;g.gain.value=vol;s.connect(g);g.connect(bus[b]);s.start(Math.max(at||0,now()),off);fuentes.add(s);s.onended=()=>fuentes.delete(s);s.g=g;return s}
+function tono(b,f,at,d,v,tipo='sine',f2){const o=ac.createOscillator(),g=ac.createGain();o.type=tipo;o.frequency.setValueAtTime(f,at);if(f2)o.frequency.exponentialRampToValueAtTime(f2,at+d);g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v,at+.002);g.gain.exponentialRampToValueAtTime(.0001,at+d);o.connect(g);g.connect(bus[b]);o.start(at);o.stop(at+d+.02);fuentes.add(o);o.onended=()=>fuentes.delete(o)}
+const ZP=[54,57,60,63,66,69,72,75];
+function piano(n,v=.85){const z=ZP.reduce((a,b)=>Math.abs(b-n)<Math.abs(a-n)?b:a);return son('p'+z,'piano',0,v,2**((n-z)/12))}
+/* ---------- esperas cancelables ---------- */
+let vuelta=0,esp=[],pausa=false;
+class Fuera extends Error{}
+const hasta=t=>new Promise((ok,no)=>esp.push({t,ok,no,v:vuelta}));
+const dorm=s=>hasta(now()+s);
+setInterval(()=>{const t=now();for(const e of [...esp])if(e.v!==vuelta){esp.splice(esp.indexOf(e),1);e.no(new Fuera)}else if(e.f?e.f():t>=e.t){esp.splice(esp.indexOf(e),1);e.ok()}},12);
+const cuando=(f,tope=1e9)=>new Promise((ok,no)=>{const fin=now()+tope;esp.push({f:()=>f()||now()>=fin,ok,no,v:vuelta})});
+/* ---------- personajes ---------- */
+const B=$('#bach'),img={};
+const bocas=['cerrada','media','abierta'].flatMap(b=>[b,b+'-ojos-cerrados']);
+[...bocas,'escucha'].forEach(n=>{const i=new Image;i.src=`a/b-${n}.webp`;i.alt='';B.appendChild(i);img[n]=i});
+const S={pose:null,poseT:-9,habla:null,bur:null,lib:0,libB:0,bri:0,briB:0,z:0};
+let ojB=[3,3.14];
+const poner=n=>{for(const k in img)img[k].classList.toggle('on',k===n)};
+const pose=p=>{if(S.pose!==p){S.pose=p;S.poseT=now()}};
+/* encuadre fijo: el piano manda; Bach, de medio cuerpo, a la derecha */
+const CAM={x:838,y:470,z:1.5};
+const suave=u=>u<=0?0:u>=1?1:u*u*u*(u*(u*6-15)+10);
+/* ---------- dibujo ---------- */
+const cx=$('#motas').getContext('2d'),motas=[...Array(46)].map(()=>({x:Math.random()*800,y:Math.random()*450,r:.6+Math.random()*1.7,v:3+Math.random()*7,f:Math.random()*6}));
+function capa(q,d){const c=CAM,z=1+(c.z-1)*d,x=800+(c.x-800)*d,y=450+(c.y-450)*d;let tx=800-x*z,ty=450-y*z;tx=Math.min(0,Math.max(1600-1600*z,tx));ty=Math.min(0,Math.max(900-900*z,ty));$(q).style.transform=`translate(${tx}px,${ty}px) scale(${z})`;return{x:tx,y:ty,z}}
+let prev=0;
+function cuadro(){
+  requestAnimationFrame(cuadro);const r=performance.now()/1000,t=ac?now():0,rt=ac?t:r,dt=Math.min(.05,Math.max(0,t-prev));prev=t;
+  if(rt>ojB[1])ojB=[rt+2.4+Math.random()*3,0],ojB[1]=ojB[0]+.14;
+  let n;if(S.habla&&t<S.habla.t0+buf[S.habla.k].duration){const a=niv[S.habla.k][Math.max(0,Math.floor((t-S.habla.t0)/.05))]||0;n=a>.5?'abierta':a>.16?'media':'cerrada'}else{S.habla=null;n=S.pose||'cerrada'}
+  if(/^(cerrada|media|abierta)$/.test(n)&&rt>ojB[0])n+='-ojos-cerrados';poner(n);if(n!==S.ret&&/^(cerrada|media|abierta)/.test(n)){S.ret=n;$('#cart i').style.backgroundImage=`url(a/b-${n}.webp)`}
+  B.style.transform=`scale(1,${1+Math.sin(rt*1.7)*.004})`;
+  S.lib+=(S.libB-S.lib)*Math.min(1,dt*3.2);S.bri+=(S.briB-S.bri)*Math.min(1,dt*2);S.z+=dt*(S.libB?.022:0);
+  $('#lib').style.opacity=S.lib;$('#brillo').style.opacity=S.bri*(.85+Math.sin(rt*2)*.12);const z=2.1+S.z;$('#lib img').style.transform=`translate(${800-732*z}px,${520-718*z}px) scale(${z})`;
+  const b=S.bur,be=$('#burb');if(!b)be.style.opacity=0;else{const k=b.d?suave((t-b.t)/b.d):1,x=b.x+(b.x1-b.x)*k+Math.sin(k*6.28)*34,y=b.y+(b.y1-b.y)*k-Math.sin(k*3.14)*(b.alto||0),e=b.z+(b.z1-b.z)*k;be.style.opacity=Math.min(1,(t-b.n)/.4)*(b.fin?Math.max(0,Math.min(1,(b.fin-t)/.5)):1);be.style.transform=`translate(${x}px,${y+Math.sin(rt*2.2)*4}px) scale(${e})`}
+  cx.clearRect(0,0,800,450);for(const p of motas){p.y-=p.v/60;p.x+=Math.sin(rt*.5+p.f)*.12;if(p.y<-5){p.y=455;p.x=Math.random()*800}cx.globalAlpha=.22+.3*(.5+.5*Math.sin(rt+p.f));cx.fillStyle='#fff0c0';cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}
+}
+/* ---------- teclado ---------- */
+const kb=$('#kb'),tec={};(()=>{const bl=[];for(let n=60;n<=72;n++)if(![1,3,6,8,10].includes(n%12))bl.push(n);const w=100/bl.length;bl.forEach((n,i)=>{const e=el(kb,'bl');e.style.left=i*w+'%';e.style.width=w+'%';tec[n]=e;if([0,2,5,7,9].includes(n%12)&&n<72){const g=el(kb,'ng');g.style.left=(i+1)*w-w*.3+'%';g.style.width=w*.6+'%';tec[n+1]=g}})})();
+let oye=null,oyeS=null;const viv={};
+function baja(n,v=.85){if(!ac||pausa||viv[n])return;viv[n]=piano(n,v);if(tec[n])tec[n].classList.add('abajo');if(oye)oye(n,now(),v)}
+function sube(n){const s=viv[n];if(!s)return;delete viv[n];if(tec[n])tec[n].classList.remove('abajo');if(oyeS)oyeS(n,now());s.g.gain.setTargetAtTime(0,now(),.14);s.stop(now()+.9)}
+/* una nota de Bach: suena en el reloj de audio y la tecla se enciende con ella */
+function bach(n,at,d,v,i){programa(at,t=>{const s=piano(n,v);s.g.gain.setTargetAtTime(0,t+d,.14);s.stop(t+d+.9);if(tec[n])tec[n].classList.add('abajo');marca(i,'suena')});programa(at+d-.07,()=>{if(tec[n])tec[n].classList.remove('abajo');marca(i,'')})}
+for(const n in tec){const e=tec[n];e.addEventListener('pointerdown',ev=>{ev.preventDefault();e.setPointerCapture(ev.pointerId);if(!mirar)baja(+n)});for(const x of ['pointerup','pointercancel','lostpointercapture'])e.addEventListener(x,()=>sube(+n))}
+const PC={a:60,w:61,s:62,e:63,d:64,f:65,t:66,g:67,y:68,h:69,u:70,j:71,k:72};
+addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const n=PC[e.key.toLowerCase()];if(n&&!mirar)baja(n)});
+addEventListener('keyup',e=>{const n=PC[e.key.toLowerCase()];if(n)sube(n)});addEventListener('blur',()=>Object.keys(viv).forEach(sube));
+if(navigator.requestMIDIAccess)navigator.requestMIDIAccess().then(m=>{const c=()=>m.inputs.forEach(i=>i.onmidimessage=e=>{const [s,n,v]=e.data;if(mirar)return;if((s&240)===144&&v)baja(n,.35+v/127*.65);else if((s&240)===128||(s&240)===144)sube(n)});c();m.onstatechange=c}).catch(()=>{});
+const brilla=n=>{for(const k in tec)tec[k].classList.toggle('pide',+k===n)};
+/* el que toca solo en «Solo mirar» */
+let mirar=false;
+async function dedo(n,t,d=.5,v=.75){await hasta(t);baja(n,v);await hasta(t+d);sube(n)}
+/* ---------- piezas de pantalla ---------- */
+const tecl=v=>{$('#teclado').classList.toggle('on',v);$('#cart').classList.toggle('bajo',!v)};
+async function dice(k,extra=.25){pose(null);S.habla={k,t0:now()+.05};son(k,'voz',S.habla.t0,GAN[k]||1);$('#cart span').textContent=TX[k];$('#cart').classList.add('on');await hasta(S.habla.t0+buf[k].duration+extra);$('#cart').classList.remove('on')}
+let prog=[];const programa=(at,f)=>prog.push({at,f,v:vuelta});
+setInterval(()=>{if(!ac||pausa)return;const t=now();for(const p of [...prog])if(p.v!==vuelta)prog.splice(prog.indexOf(p),1);else if(p.at<t+.03){prog.splice(prog.indexOf(p),1);p.f(Math.max(p.at,t))}},20);
+const turno=q=>{const k=$('#teclado').classList;k.toggle('mio',q==='bach');k.toggle('tuyo',q==='nino')};
+/* ---------- la partitura ---------- */
+function escribe(seq){const s=40,y=262,yG=y-s,x1=36,x2=782,a=s/20;let h='';for(let i=0;i<5;i++)h+=`<line x1="${x1}" x2="${x2}" y1="${y-i*s}" y2="${y-i*s}" stroke="#4a3220" stroke-width="3.4"/>`;
+  const p=v=>v.map(q=>(q*s).toFixed(1)).join(' ');
+  h+=`<g transform="translate(116 ${yG})" fill="none" stroke="#2c1a0c" stroke-width="${5*a}" stroke-linecap="round" stroke-linejoin="round"><path d="M${p([.1,3.2])}L${p([.1,-3.4])}C${p([.1,-5.6,1.9,-5.6,1.7,-3.6])}C${p([1.5,-1.9,-1.9,-1.4,-1.7,.8])}C${p([-1.5,2.3,.9,2.4,1.2,.6])}C${p([1.5,-1.2,-.6,-1.6,-.7,.2])}"/><path d="M${p([.1,3.2])}C${p([.1,4.4,-1.2,4.6,-1.2,3.5])}"/><circle cx="${-1.2*s}" cy="${3.5*s}" r="${.35*s}" fill="#2c1a0c" stroke="none"/></g>`;
+  const paso={60:-2,62:-1,64:0,65:1,67:2};let x=300;
+  seq.forEach(([n,d],i)=>{const yy=y-paso[n]*s/2;h+=`<g class="nt" data-i="${i}"><circle class="br" cx="${x}" cy="${yy}" r="${s*1.25}" fill="#ffc84a" fill-opacity=".55"/>${n===60?`<line x1="${x-s*1.15}" x2="${x+s*1.15}" y1="${yy}" y2="${yy}" stroke="#4a3220" stroke-width="3.4"/>`:''}<ellipse cx="${x}" cy="${yy}" rx="${s*.66}" ry="${s*.46}" transform="rotate(-20 ${x} ${yy})" ${d>1?`fill="#fffaf0" stroke="currentColor" stroke-width="7"`:`fill="currentColor"`}/><line x1="${x+s*.62}" x2="${x+s*.62}" y1="${yy-5}" y2="${yy-s*3.3}" stroke="currentColor" stroke-width="6.5"/></g>`;x+=d>1?200:160});
+  $('#hoja').innerHTML=`<svg viewBox="0 0 818 398">${h}<line x1="${x2}" x2="${x2}" y1="${y-4*s}" y2="${y}" stroke="#4a3220" stroke-width="6"/></svg>`;$('#hoja').classList.add('on')}
+const marca=(i,c)=>{const g=$(`#hoja .nt[data-i="${i}"]`);if(g)g.setAttribute('class','nt '+c)};
+/* ---------- un eco: toca Bach, responde el niño ---------- */
+async function eco(seq,conHoja){
+  for(let vez=0;vez<2;vez++){
+    turno('bach');brilla(-1);await dorm(.3);let t=now()+.05;seq.forEach(([n,d],i)=>{bach(n,t,d*T,.8,i);t+=d*T});await hasta(t-.12);
+    turno('nino');const got=[];let bien=true,ult=now();const guia=vez===1,sig=()=>brilla(seq[got.length]?seq[got.length][0]:-1);
+    oye=n=>{ult=now();const e=seq[got.length][0];if((guia||S.pista)&&n!==e)return;if(n!==e)bien=false;const i=got.length;got.push(n);S.ultima=n;S.pista=false;brilla(-1);if(conHoja){marca(i,'tuya');programa(now()+.55,()=>marca(i,''))}if(got.length===seq.length)oye=null;else if(guia)sig()};
+    if(guia)sig();
+    if(mirar){let q=now()+.35;for(const [n,d] of seq){dedo(n,q,d*T*.9).catch(()=>{});q+=d*T}}
+    while(got.length<seq.length&&now()-ult<22){await cuando(()=>got.length===seq.length||(!S.pista&&!guia&&now()-ult>4.5),1);if(got.length<seq.length&&!guia&&!S.pista&&now()-ult>4.5){S.pista=true;sig()}}
+    oye=null;S.pista=false;brilla(-1);await cuando(()=>!Object.keys(viv).length,1.6);turno(null);await dorm(.35);if(bien)return}
+}
+/* ---------- al revés: el niño inventa y Bach lo repite igual, con su mismo ritmo ---------- */
+async function imita(k){
+  const N=[],K=$('#kb');turno('nino');K.classList.add('cual');let ult=now(),dichos=0;
+  oye=(n,t,v)=>{K.classList.remove('cual');ult=t;if(N.length<8)N.push({n,t,v,d:null})};oyeS=(n,t)=>{ult=t;const x=[...N].reverse().find(x=>x.n===n&&x.d===null);if(x)x.d=t-x.t};
+  if(mirar){const D=[[[67,.4],[64,.4],[67,.8]],[[60,.3],[62,.3],[64,.3],[65,.3],[67,.9]],[[72,.5],[60,1]]][k];let q=now()+.8;for(const [n,d] of D){dedo(n,q,d*.9).catch(()=>{});q+=d}}
+  const t0=now();while(!(N.length&&!Object.keys(viv).length&&now()-ult>1.05)&&!(N.length>=8&&now()-ult>.35)){await cuando(()=>false,.1);if(!N.length&&now()-t0>9+dichos*11){if(dichos++>1)break;oye=null;const o=(n,t,v)=>{K.classList.remove('cual');ult=t;N.push({n,t,v,d:null})};oye=o;await dice('bb127',0)}}
+  oye=oyeS=null;K.classList.remove('cual');if(!N.length){turno(null);return}
+  turno('bach');await dorm(.35);const a=now()+.05,z=N[0].t;let f=a;for(const x of N){const d=Math.max(.16,Math.min(3,x.d||.4));bach(x.n,a+x.t-z,d,x.v*.92,-1);f=Math.max(f,a+x.t-z+d)}await hasta(f+.35);turno(null);await dorm(.3)}
+/* ---------- la escena, momento por momento ---------- */
+const MOM=[
+['Toca lo mismo',async()=>{await dorm(.4);tecl(true);await dorm(.6);await dice('mismo',.1);for(const e of ECOS)await eco(e,false)}],
+['Al revés',async()=>{tecl(true);await dorm(.3);await dice('reves',.1);for(let k=0;k<IMITA;k++)await imita(k)}],
+['Con partitura',async()=>{tecl(true);await dorm(.3);escribe(ECOS[ESCRITOS[0]]);$('#cart').classList.add('sobre');await dice('escribe',.2);for(const i of ESCRITOS){escribe(ECOS[i]);await dorm(.25);await eco(ECOS[i],true)}}],
+['Ese libro',async()=>{tecl(true);const e=tec[S.ultima||67],x=e?42+e.offsetLeft+e.offsetWidth/2:800,t=now();S.z=0;
+  S.bur={x,y:760,x1:800,y1:500,z:.5,z1:1.25,t,n:t,d:3.6,alto:330};await dorm(.7);$('#hoja').classList.remove('on');turno(null);S.libB=1;await dorm(1.5);tecl(false);await dorm(1.3);S.bur.fin=now()+.6;S.briB=1.5;await dorm(1.3);S.bur=null;S.briB=.8;$('#cart').classList.remove('sobre');await dice('libro',1.6)}]
+];
+function limpia(){vuelta++;prog=[];for(const s of fuentes)try{s.stop()}catch(e){}fuentes.clear();Object.keys(viv).forEach(k=>{delete viv[k]});for(const k in tec)tec[k].classList.remove('abajo','pide');oye=oyeS=null;turno(null);$('#kb').classList.remove('cual');S.habla=null;S.bur=null;S.pista=false;S.lib=S.libB=S.bri=S.briB=0;pose(null);$('#cart').classList.remove('on');$('#hoja').classList.remove('on');$('#cart').classList.remove('sobre')}
+async function corre(i){
+  const mio=++pedido;await abrirAudio();if(mio!==pedido)return;pausa=false;pinta();limpia();$('#tapa').classList.add('no');await new Promise(r=>setTimeout(r,30));if(mio!==pedido)return;
+  try{for(let k=i;k<MOM.length;k++){act=k;pinta();await MOM[k][1]()}act=-1;pinta();$('#tapa h1').textContent='Fin de la escena';$('#tapa p').textContent='Sigue el libro de Friedemann.';$('#tapa').classList.remove('no')}catch(e){if(!(e instanceof Fuera))throw e}}
+/* ---------- barra ---------- */
+let act=-1;const bar=$('#barra');const bt=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{f();b.blur()};bar.appendChild(b);return b};
+const bP=bt('Pausa',async()=>{if(!ac||act<0)return;pausa=!pausa;document.getAnimations().forEach(a=>pausa?a.playState==='running'&&(a.pause(),a.p=1):a.p&&(a.p=0,a.play()));if(pausa)await ac.suspend();else await ac.resume();pinta()}),bV=bt('Solo mirar',()=>{mirar=!mirar;corre(Math.max(0,act))});el(bar,'sep');
+const bm=MOM.map((m,i)=>bt(`${i+1}. ${m[0]}`,()=>corre(i)));
+function pinta(){bP.textContent=pausa?'Seguir':'Pausa';bV.classList.toggle('on',mirar);bm.forEach((b,i)=>b.classList.toggle('on',i===act))}
+$('#bJ').onclick=()=>{mirar=false;corre(0)};$('#bM').onclick=()=>{mirar=true;corre(0)};
+window.__e={S,get act(){return act},get fuentes(){return fuentes.size},corre};
+capa('#cF',.86);capa('#cP',1);pinta();cuadro();
+</script></body></html>

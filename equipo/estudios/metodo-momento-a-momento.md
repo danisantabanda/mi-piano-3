@@ -31,3 +31,5 @@ El editor (TALLER) sigue en paralelo y debe poder producir escenas así.
 - Antes de que aparezca alguien importante cabe un poco de suspenso: pasos suaves, ambiente y silencio.
 - El arpa es premio: no va si el niño no ha logrado algo. Al entrar a una escena la cámara ya viene en marcha, nunca se nota dónde arranca (Daniel, 22-dic).
 - 1.1.1 aprobada por Daniel el 22-dic («Perfect!»), con esos dos ajustes hechos.
+- 1.1.2 (Daniel, 22-dic): para tocar, cámara quieta y piano grande; la instrucción de Bach clara y corta; después nada se anima, solo las luces del piano. Marco dorado = toca Bach, marco azul = toca el niño.
+- Frases del eco escritas por Daniel: DO · DO DO · DO RE DO · DO RE MI · RE MI RE · RE MI FA · MI FA MI · MI FA SOL (las de tres notas: dos negras y una blanca).
