@@ -686,12 +686,14 @@ Para: **S** = solo Sarah (ecos de entrada o primer día) · **D·L1** = solo Dav
 | b-c1-155 | los dos, 1.1.4 (`conoces`) | Esta la conoces. | [warm] |
 | b-c1-156 | los dos, 1.1.4 (`conmigo`) | Ahora tócala conmigo. Sigue la luz. | [warm] [inviting] |
 | b-c1-157 | los dos, 1.1.4 (`completa`) | Tocaste una canción completa. | [proud] |
-| b-c1-158 | los dos, 1.1.6 (`negras`) | Busca dos negras juntas. | [warm] |
+| b-c1-158 | los dos, 1.1.6 (`negras`) | Busca dos negras juntas… ahora tócalas. | [warm] |
 | b-c1-159 | los dos, 1.1.6 (`do`) | Aquí al lado vive DO. | [warm] |
 | b-c1-160 | los dos, 1.1.6 (`otro`) | Busca otro. | [playful] |
 | b-c1-161 | los dos, 1.1.6 (`re`) | Y sus vecinas: RE… | [warm] |
 | b-c1-162 | los dos, 1.1.6 (`mi`) | …y MI. | [warm] |
 | b-c1-163 | los dos, 1.1.6 (`canta`) | Canta y toca, igual que yo. | [warm] [inviting] |
+| b-c1-164 | los dos, 2.5/1.1.8 (propuesta; antes de la música) | Toca con Mozart al final de cada frase. | [warm] |
+| b-c1-165 | los dos, 2.6/1.1.9 (propuesta; después de b-c1-126) | Toca tú la melodía. | [warm] [inviting] |
 | c-20 | los dos, 1.1.6 (`canta-c1`), canto con piano | DO RE MI | [sung] |
 | c-21 | los dos, 1.1.6 (`canta-c2`), canto con piano | MI RE DO | [sung] |
 | c-22 | los dos, 1.1.6 (`canta-c3`), canto con piano | DO RE MI RE DO | [sung] |
