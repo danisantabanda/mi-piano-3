@@ -96,3 +96,5 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - 22-dic (Daniel, tarjeta): CLASE LABORATORIO del editor = 1.1 · El Cuaderno de Bach (la antigua «lección 1», hoy en código en lecciones.js). Pasa a datos v1 (equivalencia con la versión actual) y luego a v2, con los personajes nuevos de La Academia. Nada se sube a main hasta que Daniel selle.
 
 - 22-dic (Daniel, tarjeta): para 1.1 se queda la escena del libro de antes (5 planos del 8-dic). Los planos nuevos con Friedemann niño quedan guardados como alternativa (charlas/clase-1-diseno/libro-nuevo/); no se hacen hojas nuevas de posturas por ahora. Friedemann niño nuevo: rostro visto por el Cerebro, pendiente de uso.
+
+- 22-dic (Daniel): REGLA DE SKETCHES. Cada sketch lleva de 2 a 5 planos como máximo. Los sketches nuevos mantienen la misma «fotografía» (encuadre, luz, grano, zoom) de los viejos del libro, aunque incorporen los personajes nuevos. El Guardián del diseño define y documenta esa fotografía; la plantilla `sketch_libro` del editor valida 2–5 planos.
