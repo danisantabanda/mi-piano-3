@@ -21,8 +21,9 @@ function abre(ctx){if(ac)return;ac=ctx;const fin=ac.createDynamicsCompressor();f
   eco=ac.createConvolver();eco.buffer=b;const g=ac.createGain();g.gain.value=.9;bus.organo.connect(eco);eco.connect(g);g.connect(fin)}
 const packs={};
 /* un paquete de sonidos es un archivo au-<nombre>.js con AUDIO[nombre]={clave:base64} */
-function trae(src){return packs[src]||(packs[src]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete packs[src];no(Error('No cargó '+src))};document.head.appendChild(s)}))}
-async function carga(lista){await Promise.all(lista.map(async p=>{await trae(`au-${p}.js`);await Promise.all(Object.entries(AUDIO[p]).map(async([k,b])=>{if(buf[k])return;const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);buf[k]=await ac.decodeAudioData(u.buffer)}))}))}
+/* pide un archivo y comprueba que llegó de verdad: si la red falla o contesta otra cosa, lo pide otra vez, hasta cuatro */
+function trae(src,llego=()=>true){const pide=k=>new Promise((ok,no)=>{const s=document.createElement('script'),mal=()=>{s.remove();if(k<3)setTimeout(()=>pide(k+1).then(ok,no),500*(k+1));else{delete packs[src];no(Error('No cargó '+src))}};s.src=src+(k?'?otra='+k:'');s.onload=()=>llego()?ok():mal();s.onerror=mal;document.head.appendChild(s)});return packs[src]||(packs[src]=pide(0))}
+async function carga(lista){await Promise.all(lista.map(async p=>{await trae(`au-${p}.js`,()=>AUDIO[p]);await Promise.all(Object.entries(AUDIO[p]).map(async([k,b])=>{if(buf[k])return;const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);buf[k]=await ac.decodeAudioData(u.buffer)}))}))}
 const fotos={};
 const foto=f=>fotos[f]||(fotos[f]=new Promise(ok=>{const i=new Image;i.onload=()=>{(i.decode?i.decode():Promise.resolve()).then(()=>ok(i),()=>ok(i))};i.onerror=()=>{console.error('No cargó',f);ok(i)};i.src=`a/${f}.webp`}));
 function nivel(k){if(niv[k])return niv[k];const d=buf[k].getChannelData(0),p=Math.floor(buf[k].sampleRate*.05),a=[];let mx=1e-6;for(let i=0;i<d.length;i+=p){let s=0;for(let j=i;j<Math.min(d.length,i+p);j++)s+=d[j]*d[j];const r=Math.sqrt(s/p);a.push(r);mx=Math.max(mx,r)}return niv[k]=a.map(x=>x/mx)}

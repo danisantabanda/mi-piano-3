@@ -5,7 +5,7 @@ const $=q=>document.querySelector(q),S=M.S;let AC=null,cur=null,lista=null,turno
 const ac=()=>{if(!AC){AC=new (window.AudioContext||webkitAudioContext)();M.abre(AC);M.pads=PADS}return AC};
 /* ---------- la 1.1: sus diez escenas aprobadas, tal cual ---------- */
 const T11=['Bienvenida','El eco','El libro','Estrellita','El pulso','DO, RE y MI','Hora del lápiz','Mozart','El final','El cierre'];
-const guion={},trae=n=>guion[n]||(guion[n]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=`e${n}.js`;s.onload=ok;s.onerror=()=>{delete guion[n];no(Error('No cargó el momento '+n))};document.head.appendChild(s)}));
+const trae=n=>M.trae(`e${n}.js`,()=>CLASE.escena[n]);
 let fila=null,filaK='',filaT=0;const cierraFila=f=>{if(fila)fila.cerrar(f||'completo');fila=null;filaK=''};
 /* lo que tocan en una escena de la 1.1: {ped,n,luz,ej,tipo,guia,intento} */
 function anota(num,r){if(S.mirar||S.prueba)return;const k=`${num}|${r.ej}|${r.intento||1}`;if(k!==filaK||performance.now()-filaT>30000){cierraFila();filaK=k;fila=Registro.abrir({nino:S.quien,clase:'u01-l001',escena:`1.1.${num}`,ej:r.ej,tipo:r.tipo||'libre',hab:r.hab||null,guia:r.guia||'voz',intento:r.intento||1})}filaT=performance.now();fila.nota(r.ped??null,r.n,{luz:r.luz,avanza:r.avanza,desfase:r.desfase,ok:r.ok})}
