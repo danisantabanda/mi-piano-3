@@ -294,7 +294,7 @@ body{background:var(--tinta);font-size:12px}
 .pop .it:hover{background:var(--p4)}
 .pop .cuando{font-size:11px}
 /* tira de escenas */
-.tira{background:var(--p1)}
+.tira{background:var(--p1);min-width:0;max-width:100vw}
 .esc{border-radius:4px;background:var(--p2);border-color:var(--linea)}
 .esc img{filter:none}
 .esc .n{font:600 11px var(--num);background:rgba(15,15,15,.85);color:var(--papel)}
@@ -424,7 +424,7 @@ kbd{font-size:11px;background:var(--p3);border-color:var(--linea2);border-radius
 <!-- BARRA SUPERIOR -->
 <header class="top">
   <div class="marca"><svg class="sello" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="6.5" fill="#e8b33c"/><g fill="#0f0f0f"><rect x="7" y="8" width="11" height="4" rx="1"/><rect x="12" y="14" width="13" height="4" rx="1"/><rect x="7" y="20" width="8" height="4" rx="1"/></g><rect x="20" y="5" width="1.6" height="22" rx=".8" fill="#0f0f0f"/></svg><b>TALLER</b><span class="tema" title="Tema de la app: Mi Piano · El cuaderno de Bach"><span class="m">M</span>Mi Piano</span></div>
-  <button class="clase" id="bClase" title="Abrir otra clase"><span class="cod">1.2</span><b>El sonido largo</b><span class="ver">u01-l002 · v8</span>
+  <button class="clase" id="bClase" title="Abrir otra clase"><span class="cod">1.1</span><b>El Cuaderno de Bach</b><span class="ver">u01-l001</span>
     <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg></button>
   <div class="grupo">
     <button class="btn fant" title="Deshacer (Ctrl+Z)"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4L2 7l3 3"/><path d="M2 7h8a4 4 0 010 8H7"/></svg></button>
@@ -445,8 +445,8 @@ kbd{font-size:11px;background:var(--p3);border-color:var(--linea2);border-radius
   <div class="pop" id="popVers" style="left:420px">
     <h6>Versiones de esta clase</h6>
     <button class="it"><span class="cuando">hace 5 s</span><span>Moví «Brazos: corto y largo» 2 s antes<small>Guardado automático</small></span></button>
-    <button class="it"><span class="cuando">hace 4 min</span><span>Cambié la frase b-c2-008 y regeneré su voz<small>Toma A aprobada</small></span></button>
-    <button class="it"><span class="cuando">hace 22 min</span><span>Tic queda quieto 8 s, no 5<small>Guardado automático</small></span></button>
+    <button class="it"><span class="cuando">hace 4 min</span><span>Cambié la frase b-c1-109 y regeneré su voz<small>Toma A aprobada</small></span></button>
+    <button class="it"><span class="cuando">hace 22 min</span><span>Tic baja a 48 en la segunda ronda<small>Guardado automático</small></span></button>
     <button class="it"><span class="cuando">ayer</span><span>v7 · publicada en pruebas<small>Se puede volver a ella sin perder lo de hoy</small></span></button>
     <button class="it"><span class="cuando">19 dic</span><span>v6 · la clase pasó a datos<small>Primera versión editable</small></span></button>
   </div>
@@ -476,7 +476,7 @@ kbd{font-size:11px;background:var(--p3);border-color:var(--linea2);border-radius
 
   <!-- vista previa -->
   <div class="vp">
-    <div class="ptit">Vista previa <b style="margin-left:4px">· Lo nuevo: la blanca «taaan»</b><span class="sep"></span><span style="text-transform:none;letter-spacing:0">Es el motor real de la clase</span></div>
+    <div class="ptit">Vista previa <b style="margin-left:4px">· Lo nuevo: el pulso y la negra «tan»</b><span class="sep"></span><span style="text-transform:none;letter-spacing:0">Es el motor real de la clase</span></div>
     <div class="escenario">
       <div class="marco" id="marco">
         <div class="cam" id="cam">
@@ -484,7 +484,7 @@ kbd{font-size:11px;background:var(--p3);border-color:var(--linea2);border-radius
           <div class="actor" id="aTic" data-pj="tic"><img src="a/tic.webp" alt="Tic"></div>
           <div class="actor" id="aSarah" data-pj="nino"><img src="a/sarah.webp" alt="Sarah"></div>
           <div class="actor sel" id="aBach" data-pj="bach"><img id="bachImg" src="a/bach-base.webp" alt="Bach"></div>
-          <div class="palabra" id="palabra">taaan</div>
+          <div class="palabra" id="palabra">tan</div>
         </div>
         <div class="teclado" id="teclado"></div>
         <div class="hud"><span id="hudCam">Plano medio · 100 %</span><span>1280 × 800 · tablet</span></div>
@@ -493,7 +493,7 @@ kbd{font-size:11px;background:var(--p3);border-color:var(--linea2);border-radius
     <div class="ctrl">
       <button class="btn fant" title="Al comienzo de la escena (Inicio)"><svg class="ico" viewBox="0 0 16 16" fill="currentColor"><path d="M3 3h2v10H3zM13 3L6 8l7 5z"/></svg></button>
       <button class="play" id="bPlay" title="Reproducir (Espacio)"><svg id="icPlay" width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg></button>
-      <div class="tc" id="tc">0:00.0 <small>/ 1:08 + actividad</small></div>
+      <div class="tc" id="tc">0:00.0 <small>/ 1:30 + actividades</small></div>
       <div class="seg" id="segAlc"><button class="on">Esta escena</button><button>Clase completa</button></div>
       <span class="sep"></span>
       <div class="seg"><button>½×</button><button class="on">1×</button><button>2×</button><button>4×</button></div>
@@ -511,7 +511,7 @@ kbd{font-size:11px;background:var(--p3);border-color:var(--linea2);border-radius
 <!-- LÍNEA DE TIEMPO -->
 <section class="lt">
   <div class="lt-top">
-    <span class="nom">Escena 1.2.5 · Lo nuevo: la blanca «taaan»<small>7 pasos · 1:08 fijos + 1 actividad</small></span>
+    <span class="nom">Escena 1.1.5 · Lo nuevo: el pulso y la negra «tan»<small>9 frases · 1:30 con 6 actividades</small></span>
     <span class="sep"></span>
     <button class="tog on" title="Al cambiar un clip, todo lo que sigue se corre (como en Premiere)">↦ Correr lo que sigue</button>
     <button class="tog on" title="Imán a la rejilla y a los bordes de otros clips">⌖ Imán</button>
@@ -537,7 +537,7 @@ kbd{font-size:11px;background:var(--p3);border-color:var(--linea2);border-radius
   <button class="x" onclick="this.parentNode.remove()">×</button>
   <h4>Maqueta para mirar y opinar</h4>
   <ol>
-    <li>Dale ▶: Bach habla, Tic se queda quieto, la cámara se acerca y el DO brilla.</li>
+    <li>Dale ▶: Bach habla, Tic cambia de tempo, la cámara se acerca a Tic y DO RE MI RE brillan.</li>
     <li>Toca cualquier bloque de la línea de tiempo (o a Bach en la vista previa): el inspector cambia.</li>
     <li>Toca el bloque rojo «Actividad» y luego «Ver ramas»: lo que pasa si el niño acierta, duda o se equivoca.</li>
     <li>Arrastra un bloque: lo que sigue se corre solo.</li>
@@ -549,32 +549,33 @@ kbd{font-size:11px;background:var(--p3);border-color:var(--linea2);border-radius
 <script>
 const PX=14; // píxeles por segundo
 const ESCENAS=[
- {n:'1.2.1',t:'Bienvenida y postura',d:'0:48',img:'t-estudio',tipo:'cine'},
- {n:'1.2.2',t:'Calentamiento: cinco dedos',d:'1:20 + act.',img:'t-sala',tipo:'act'},
- {n:'1.2.3',t:'Repaso',d:'1:05 + act.',img:'t-sala',tipo:'act'},
- {n:'1.2.4',t:'Sketch del libro',d:'0:30',img:'t-organo',tipo:'cine',nueva:1},
- {n:'1.2.5',t:'Lo nuevo: la blanca «taaan»',d:'1:08 + act.',img:'t-sala',tipo:'act',aqui:1},
- {n:'1.2.6',t:'La guía en papel',d:'2:45',img:'t-pluma',tipo:'guia'},
- {n:'1.2.7',t:'Práctica dirigida',d:'0:52 + act.',img:'t-rincon',tipo:'act'},
- {n:'1.2.8',t:'Música de verdad: dúo con Mozart',d:'1:30 + act.',img:'t-tarde',tipo:'act'},
- {n:'1.2.9',t:'Cierre',d:'0:40',img:'t-velas',tipo:'cine'}];
+ {n:'1.1.1',t:'Bienvenida, primer sonido y postura',d:'1:05',img:'t-estudio',tipo:'cine'},
+ {n:'1.1.2',t:'Tres ecos',d:'0:40 + act.',img:'t-estudio',tipo:'act'},
+ {n:'1.1.3',t:'El libro de Friedemann',d:'0:30',img:'t-organo',tipo:'cine',nueva:1},
+ {n:'1.1.4',t:'Estrellita: luz y una luz por frase',d:'2:15 + act.',img:'t-sala',tipo:'act'},
+ {n:'1.1.5',t:'Lo nuevo: el pulso y la negra «tan»',d:'1:30 + act.',img:'t-sala',tipo:'act',aqui:1},
+ {n:'1.1.6',t:'DO, RE y MI · tres juegos',d:'1:50 + act.',img:'t-sala',tipo:'act'},
+ {n:'1.1.7',t:'Hora del lápiz',d:'2:45',img:'t-pluma',tipo:'guia'},
+ {n:'1.1.8',t:'Mozart: el dúo',d:'1:15 + act.',img:'t-tarde',tipo:'act'},
+ {n:'1.1.9',t:'El final: Estrellita con pocas luces',d:'1:05 + act.',img:'t-tarde',tipo:'act'},
+ {n:'1.1.10',t:'Cierre',d:'0:30',img:'t-velas',tipo:'cine'}];
 const IC={cine:'<svg viewBox="0 0 16 16" fill="#e3b64c"><path d="M2 4h9v8H2zM11 7l4-2v6l-4-2z"/></svg>',act:'<svg viewBox="0 0 16 16" fill="#ff9aab"><path d="M2 12V4l3 2 3-2 3 2 3-2v8z"/></svg>',guia:'<svg viewBox="0 0 16 16" fill="#cfc2a5"><path d="M3 2h7l3 3v9H3z"/></svg>'};
 document.getElementById('tira').innerHTML=ESCENAS.map(e=>`<button class="esc${e.aqui?' aqui':''}${e.nueva?' nueva':''}" title="${e.t}"><img src="a/${e.img}.webp" alt=""><span class="n">${e.n}</span><span class="tipo">${IC[e.tipo]}</span><span class="txt"><b>${e.t}</b><small>${e.d}</small></span></button>`).join('')+'<button class="esc mas" title="Agregar escena">+</button>';
 
 // pistas y clips (segundos)
 const P=[
- {id:'cam',n:'Cámara',c:'#3a3a3a',clips:[{a:0,b:14,t:'Plano medio',k:'cam'},{a:14,b:22,t:'Acercamiento a Tic · 115 %',k:'cam',z:1.18},{a:22,b:68,t:'Plano medio',k:'cam'}]},
- {id:'esc',n:'Escenario',c:'#a4aaf3',clips:[{a:0,b:68,t:'Sala de día',k:'esc'}]},
- {id:'bach',n:'Bach',img:'p-bach',c:'#7fc48e',clips:[{a:0,b:1.4,t:'Entra',k:'bach',trans:1},{a:1.4,b:22,t:'De pie · alegre',k:'bach'},{a:22,b:34,t:'Brazos: corto y largo',k:'bach'},{a:34,b:58,t:'Escucha · mano en la oreja',k:'bach'},{a:58,b:68,t:'Sonríe',k:'bach'}]},
- {id:'tic',n:'Tic',img:'p-tic',c:'#7fc48e',clips:[{a:0,b:14,t:'Péndulo · 60',k:'tic'},{a:14,b:22,t:'Quieto',k:'tic',quieto:1},{a:22,b:68,t:'Péndulo · 60',k:'tic'}]},
- {id:'nino',n:'Niño de la clase',img:'p-sarah',c:'#7fc48e',clips:[{a:31,b:33,t:'Entra',k:'nino',trans:1},{a:33,b:68,t:'Al piano · de espalda',k:'nino'}]},
- {id:'voz',n:'Voz',c:'#76b8f0',h:31,clips:[{a:1.5,b:8.4,t:'b-c2-007 · Mira a Tic…',k:'voz',id:'b-c2-007'},{a:9,b:16.6,t:'b-c2-008 · Hay sonidos cortos…',k:'voz',id:'b-c2-008'},{a:22.5,b:27.6,t:'b-c2-009 · El sonido largo dura…',k:'voz',id:'b-c2-009'},{a:28.4,b:31.4,t:'b-c2-010 · Tócame un DO…',k:'voz',id:'b-c2-010'},{a:58,b:63.5,t:'b-c2-011 · La cabeza de la blanca…',k:'voz',id:'b-c2-011',pend:1}]},
- {id:'son',n:'Música y sonidos',c:'#c69ee3',clips:[{a:0,b:22,t:'Pad muy suave',k:'mus'},{a:24,b:26.2,t:'DO largo · piano',k:'sfx'},{a:63.6,b:65,t:'Sello',k:'sfx'}]},
- {id:'txt',n:'Texto en pantalla',c:'#a4a4a4',clips:[{a:10,b:16.6,t:'tan · taaan',k:'txt',w:'tan · taaan'},{a:23,b:27.6,t:'taaan',k:'txt',w:'taaan'}]},
- {id:'tec',n:'Teclado',c:'#a8bb6d',clips:[{a:24,b:26.2,t:'Bach toca DO',k:'tec',toca:1},{a:29,b:58,t:'DO brilla',k:'tec',brilla:1}]},
- {id:'act',n:'Actividad',c:'#e695b4',h:31,clips:[{a:33,b:58,t:'Tócame un DO y espera dos tics',k:'act'}]}
+ {id:'cam',n:'Cámara',c:'#3a3a3a',clips:[{a:0,b:40,t:'Plano medio',k:'cam'},{a:40,b:51,t:'Acercamiento a Tic · 115 %',k:'cam',z:1.18},{a:51,b:90,t:'Plano medio',k:'cam'}]},
+ {id:'esc',n:'Escenario',c:'#a4aaf3',clips:[{a:0,b:90,t:'Sala con el clave · de día',k:'esc'}]},
+ {id:'bach',n:'Bach',img:'p-bach',c:'#7fc48e',clips:[{a:0,b:1.4,t:'Entra',k:'bach',trans:1},{a:1.4,b:16,t:'De pie · habla',k:'bach'},{a:16,b:51,t:'Escucha · mano en la oreja',k:'bach'},{a:51,b:78,t:'Señala el teclado',k:'bach'},{a:78,b:90,t:'Sonríe',k:'bach'}]},
+ {id:'tic',n:'Tic',img:'p-tic',c:'#7fc48e',clips:[{a:0,b:16,t:'Péndulo · 60',k:'tic'},{a:16,b:30,t:'Péndulo · 48',k:'tic'},{a:30,b:40,t:'Péndulo · 76',k:'tic'},{a:40,b:90,t:'Péndulo · 60',k:'tic'}]},
+ {id:'nino',n:'Niño de la clase',img:'p-sarah',c:'#7fc48e',clips:[{a:2,b:4,t:'Entra',k:'nino',trans:1},{a:4,b:90,t:'Al piano · de espalda',k:'nino'}]},
+ {id:'voz',n:'Voz',c:'#76b8f0',h:31,clips:[{a:0.3,b:4,t:'b-c1-009 · Toda la música tiene un corazón…',k:'voz',id:'b-c1-009'},{a:4.2,b:8.6,t:'b-c1-109 · Una tecla, un tic…',k:'voz',id:'b-c1-109'},{a:16.2,b:17.8,t:'b-c1-012 · Más despacio',k:'voz',id:'b-c1-012'},{a:30.2,b:31.8,t:'b-c1-013 · Más rápido',k:'voz',id:'b-c1-013'},{a:40.2,b:43.6,t:'b-c1-014 · Cada latido es un tan…',k:'voz',id:'b-c1-014'},{a:51.2,b:54.6,t:'b-c1-017 · A tu ritmo…',k:'voz',id:'b-c1-017'},{a:64.2,b:67.4,t:'b-c1-018 · Ahora con Tic…',k:'voz',id:'b-c1-018'},{a:75.2,b:78,t:'b-c1-062 · Tus cuatro tan…',k:'voz',id:'b-c1-062'},{a:78.4,b:85.6,t:'b-c1-019 · Se escribe así: la negra…',k:'voz',id:'b-c1-019',pend:1}]},
+ {id:'son',n:'Música y sonidos',c:'#c69ee3',clips:[{a:44,b:51,t:'Canto c-01 · «tan» (Bach)',k:'mus'},{a:86,b:87.4,t:'Sello',k:'sfx'}]},
+ {id:'txt',n:'Texto en pantalla',c:'#a4a4a4',clips:[{a:44,b:51,t:'tan',k:'txt',w:'tan'},{a:78.4,b:86,t:'la negra · tan',k:'txt',w:'la negra · tan'}]},
+ {id:'tec',n:'Teclado',c:'#a8bb6d',clips:[{a:8.6,b:51,t:'Cada tecla del niño se enciende',k:'tec',brilla:1,n:[]},{a:54.6,b:75,t:'DO RE MI RE brillan en orden',k:'tec',brilla:1,n:[0,1,2,1]}]},
+ {id:'act',n:'Actividad',c:'#e695b4',h:31,clips:[{a:8.6,b:16,t:'Una tecla, un tic · 60',k:'act'},{a:17.8,b:30,t:'Igual · a 48',k:'act'},{a:31.8,b:40,t:'Igual · a 76',k:'act'},{a:44,b:51,t:'Una tecla en cada «tan»',k:'act'},{a:54.6,b:64,t:'A tu ritmo: DO RE MI RE',k:'act'},{a:67.4,b:75,t:'Con Tic: DO RE MI RE',k:'act'}]}
 ];
-const DUR=68;
+const DUR=90;
 const cabs=document.getElementById('cabs'),lienzo=document.getElementById('lienzo');
 function pintar(){
   let h='<div class="cab regla">segundos</div>';
@@ -595,11 +596,11 @@ function pintar(){
     });
     r+='</div>';
     if(p.id==='act'&&ramas){
-      const x=33*PX;
+      const x=54.6*PX;
       r+=`<div class="ramas" style="width:${W}px">
-        <span class="rama ok" style="left:${x}px;top:6px">✓ toca DO y espera → «Bien. El sonido largo canta.» (b-c2-013)</span>
-        <span class="rama casi" style="left:${x+372}px;top:6px">~ suelta antes → «Espera a Tic: dos tics» · otra vez</span>
-        <span class="rama no" style="left:${x}px;top:38px">○ otra tecla → DO brilla más · máx. 4 intentos</span>
+        <span class="rama ok" style="left:${x}px;top:6px">✓ DO RE MI RE parejito → «Tus cuatro tan quedaron parejitos» (b-c1-062)</span>
+        <span class="rama casi" style="left:${x+372}px;top:6px">~ se apura → «Despacito.» · otra vez</span>
+        <span class="rama no" style="left:${x}px;top:38px">○ otra tecla → la que toca brilla más · máx. 4 intentos</span>
         <span class="rama gen" style="left:${x+300}px;top:38px">20 s quieto → «Te espero.» (banco)</span>
         <span class="rama gen" style="left:${x+514}px;top:38px">aporreo → regla general</span>
       </div>`;
@@ -633,13 +634,13 @@ const BIB={
  pj:`
   <div class="sub">Personajes nuevos · 22-dic</div>${[['p-bach','Bach','Oslo · 4 vistas · 8 poses'],['p-sarah','Sarah','6 años · 8 poses'],['p-david','David','4 años · 4 vistas'],['p-mozart','Mozart','Charlee · 8 poses'],['p-tic','Tic','Winki · 8 poses']].map(x=>`<div class="pj" draggable="true"><img src="a/${x[0]}.webp" alt=""><div><b>${x[1]}</b><small>${x[2]}</small><span class="chip ${x[1].includes('caballero')?'ac':''}">${x[1].includes('caballero')?'sin firmar':'por cuadros'}</span></div></div>`).join('')}<div class="pj" draggable="true"><img src="a/p-beethoven.webp" alt=""><div><b>Beethoven</b><small>su voz · el nuevo, elegido</small><span class="chip">por cuadros</span></div></div>`,
  esc:`<div class="sub">Escenarios</div><div class="grid2">${[['t-sala','Sala de día'],['t-tarde','Sala de tarde'],['t-velas','Sala con velas'],['t-rincon','Rincón de día'],['t-estudio','Estudio (libro)'],['t-portada','Salón de la portada'],['t-organo','Órgano · sepia'],['t-vela','Tecla y vela']].map(x=>`<div class="fondo" draggable="true"><img src="a/${x[0]}.webp" alt=""><span>${x[1]}</span></div>`).join('')}</div>`,
- voz:`<div class="sub">De esta clase · 31 frases</div>
-  ${[['b-c2-007','Mira a Tic. Se queda quieto…','#5f9a62'],['b-c2-008','Hay sonidos cortos: tan. Y sonidos largos…','#5f9a62'],['b-c2-009','El sonido largo dura dos tics…','#5f9a62'],['b-c2-010','Tócame un DO, y espera dos tics.','#5f9a62'],['b-c2-011','Mira: la cabeza de la blanca va hueca…','#e0a326'],['b-c2-013','Bien. El sonido largo canta.','#5f9a62']].map(x=>`<div class="voz" draggable="true"><i class="pt" style="background:${x[2]}"></i><div><code>${x[0]}</code><span>${x[1]}</span></div></div>`).join('')}
+ voz:`<div class="sub">De esta clase · 146 frases</div>
+  ${[['b-c1-009','Toda la música tiene un corazón que late…','#5f9a62'],['b-c1-109','Una tecla, un tic. Toca con Tic…','#5f9a62'],['b-c1-014','Cada latido es un tan. Canta conmigo.','#5f9a62'],['b-c1-017','Ahora a tu ritmo. Cuatro tan, parejitos.','#5f9a62'],['b-c1-018','Ahora con Tic. Él cuenta, y tú entras.','#5f9a62'],['b-c1-019','Se escribe así: la negra, y dice tan…','#e0a326']].map(x=>`<div class="voz" draggable="true"><i class="pt" style="background:${x[2]}"></i><div><code>${x[0]}</code><span>${x[1]}</span></div></div>`).join('')}
   <div class="sub">Banco de Bach · 267 frases</div>
   ${[['b-banco-074','Escucha…'],['b-banco-126','Te espero.'],['b-banco-044','Casi. Vamos otra vez.'],['b-banco-021','¡Eso es!']].map(x=>`<div class="voz" draggable="true"><i class="pt" style="background:#5f9a62"></i><div><code>${x[0]}</code><span>${x[1]}</span></div></div>`).join('')}
   <div class="nota">Verde: voz generada. Ámbar: el texto cambió y la voz está por generar.</div>`,
  son:`<div class="sub">Música (con firma de Daniel)</div>${['K. 265 · tema (Mozart)','Invención 1 BWV 772 (Bach)','Pad muy suave'].map(x=>`<div class="voz"><i class="pt" style="background:#6aa46f"></i><span>${x}</span></div>`).join('')}<div class="sub">Efectos</div>${['Tic · clic','Sello','Pluma','Puerta','Aplauso de sala'].map(x=>`<div class="voz"><i class="pt" style="background:#56624a"></i><span>${x}</span></div>`).join('')}<div class="nota">La pista de música solo acepta obras firmadas o de dominio público: la IA nunca compone.</div>`,
- obj:`<div class="sub">Objetos</div><div class="grid2">${[['t-pluma','Pluma y cuaderno'],['t-vela','Vela']].map(x=>`<div class="fondo"><img src="a/${x[0]}.webp" alt=""><span>${x[1]}</span></div>`).join('')}</div><div class="sub">Dibujados por el código</div>${['Sello JSB','Blanca «taaan»','Negra «tan»','Pentagrama','Teclado con pista'].map(x=>`<div class="voz"><i class="pt" style="background:#b0a27f"></i><span>${x}</span></div>`).join('')}`,
+ obj:`<div class="sub">Objetos</div><div class="grid2">${[['t-pluma','Pluma y cuaderno'],['t-vela','Vela']].map(x=>`<div class="fondo"><img src="a/${x[0]}.webp" alt=""><span>${x[1]}</span></div>`).join('')}</div><div class="sub">Dibujados por el código</div>${['Sello JSB','Negra «tan»','Pentagrama','Teclado con pista'].map(x=>`<div class="voz"><i class="pt" style="background:#b0a27f"></i><span>${x}</span></div>`).join('')}`,
  act:`<div class="sub">Catálogo de actividades</div>${[['Tocar notas','una o varias notas, con o sin tiempo'],['Sostener','tocar y esperar N tics'],['Imitar','Bach toca, el niño repite'],['Pulso con Tic','tocar en cada tic'],['Silencio con el puño','cerrar la mano en el silencio'],['Dúo','el niño toca una voz y la app el resto']].map(x=>`<div class="pj"><div style="width:30px;height:30px;border-radius:5px;background:#7c1f30;display:grid;place-items:center;flex:none">${IC.act}</div><div><b>${x[0]}</b><small>${x[1]}</small></div></div>`).join('')}<div class="nota">En la primera versión se ajustan los parámetros de cada actividad. Las actividades nuevas las programa el equipo.</div>`
 };
 const bib=document.getElementById('bib');
@@ -667,7 +668,7 @@ function inspector(){
     ${p.id!=='tic'?gris(`<div class="campo"><label>Expresión</label><div class="chips">${['alegre','tierno','asombrado','escucha','serio'].map((x,i)=>`<button class="${i===(c.t.includes('Escucha')?3:0)?'on':''}">${x}</button>`).join('')}</div></div><div class="campo"><label>Mirada</label><select class="inp"><option>al niño</option><option>a Tic</option><option>al teclado</option></select></div>`,2):''}
     <div class="nota">La clase pide <b>${nom.toLowerCase()} · ${c.t.toLowerCase()}</b>, no un archivo. Si mañana llega un ${nom} mejor de La Academia, esta escena se actualiza sola.</div>`;
   } else if(p.id==='voz'){
-    const txt={'b-c2-007':'Mira a Tic. Se queda quieto… ¿cuánto dura un tic que no se acaba?','b-c2-008':'Hay sonidos cortos: tan. Y sonidos largos: taaan. Ahora tú, con los brazos.','b-c2-009':'El sonido largo dura dos tics. Escucha: taaan.','b-c2-010':'Tócame un DO, y espera dos tics.','b-c2-011':'Mira: la cabeza de la blanca va hueca, para que el sonido quepa adentro.'}[c.id];
+    const txt={'b-c1-009':'Toda la música tiene un corazón que late. Se llama pulso.','b-c1-109':'Una tecla, un tic. Toca con Tic, con el dedo que quieras.','b-c1-012':'Ahora más despacio.','b-c1-013':'Ahora más rápido.','b-c1-014':'Cada latido es un tan. Canta conmigo.','b-c1-017':'Ahora a tu ritmo. Cuatro tan, parejitos.','b-c1-018':'Ahora con Tic. Él cuenta, y tú entras.','b-c1-062':'Tus cuatro tan quedaron parejitos, con Tic.','b-c1-019':'Se escribe así: la negra, y dice tan. Su cabeza va rellena, no hueca.'}[c.id];
     h=`<h3>Voz de Bach</h3><div class="que">${c.id} · Oslo – Grandpa Storyteller</div>
     <div class="campo"><label>Lo que dice</label><textarea class="inp">${txt}</textarea></div>
     ${c.pend?`<div class="estado"><i style="background:var(--ambar)"></i><div><b>Por generar.</b> Cambiaste el texto: la voz vieja ya no coincide.</div></div><button class="btn oro" style="width:100%;justify-content:center;margin-bottom:12px">Generar con ElevenLabs · ≈ 100 créditos</button>`:`<div class="estado"><i style="background:var(--verde)"></i><div><b>Generada y aprobada</b> · toma A · ${(c.b-c.a).toFixed(1)} s</div></div>`}
@@ -677,18 +678,18 @@ function inspector(){
     <div class="campo"><label>Emoción</label><div class="chips"><button class="on">tranquilo</button><button>alegre</button><button>misterioso</button></div></div>
     <div class="nota">Reemplazar la voz no mueve nada más: si la toma nueva dura distinto, lo que sigue se corre solo.</div>`;
   } else if(p.id==='act'){
-    h=`<h3>Actividad · Sostener</h3><div class="que">«Tócame un DO y espera dos tics»</div>
+    h=`<h3>Actividad · Tocar notas</h3><div class="que">«${c.t}»</div>
     <div class="campo"><label>Qué nota (toca para cambiar)</label><div class="mini">${['DO','RE','MI','FA','SOL','LA','SI','DO'].map((n,i)=>`<i class="${i===0?'on':''}"><b>${n}</b></i>`).join('')}</div></div>
     <div class="fila campo"><div><label>Esperar</label><div class="inp">2<em>tics</em></div></div><div><label>Tempo de Tic</label><div class="inp">60<em>tics/min</em></div></div></div>
     <div class="campo"><label>Si el niño… <span class="candado">🔒 solo lectura · se cambia la frase</span></label><div class="reac">
-      <div><span style="color:#7fc48e">✓</span><span>toca DO y espera</span><select><option>b-c2-013 · Bien. El sonido largo canta.</option><option>b-banco-021 · ¡Eso es!</option><option>b-banco-030 · Así, con calma.</option></select></div>
-      <div><span style="color:#a8bb6d">~</span><span>suelta antes de 2 tics</span><select><option>b-banco-044 · Casi. Vamos otra vez.</option><option>b-banco-053 · Despacito.</option></select></div>
+      <div><span style="color:#7fc48e">✓</span><span>toca parejito</span><select><option>b-c1-062 · Tus cuatro tan quedaron parejitos.</option><option>b-banco-021 · ¡Eso es!</option><option>b-banco-030 · Así, con calma.</option></select></div>
+      <div><span style="color:#a8bb6d">~</span><span>se apura</span><select><option>b-banco-044 · Casi. Vamos otra vez.</option><option>b-banco-053 · Despacito.</option></select></div>
       <div><span style="color:#c69ee3">○</span><span>toca otra tecla</span><select><option>b-banco-047 · Mira cuál brilla…</option></select></div>
       <div><span style="color:var(--dim)">…</span><span>quieto 20 s</span><select><option>b-banco-126 · Te espero.</option></select></div>
       <div><span style="color:var(--dim)">!</span><span>aporrea</span><small>regla general</small></div>
     </div></div>
     ${gris(`<div class="fila campo"><div><label>Intentos</label><div class="inp">4<em>máx.</em></div></div><div><label>Tope</label><div class="inp">40<em>s</em></div></div></div>
-    <div class="fila campo"><div><label>Tolerancia</label><div class="inp">±120<em>ms</em></div></div><div><label>Cuenta para</label><div class="inp" style="font-family:var(--ui)">blanca «taaan»</div></div></div>`,4)}
+    <div class="fila campo"><div><label>Tolerancia</label><div class="inp">±120<em>ms</em></div></div><div><label>Cuenta para</label><div class="inp" style="font-family:var(--ui)">negra «tan»</div></div></div>`,4)}
     <div class="nota">Una actividad no dura lo mismo para todos: dura hasta que el niño lo logra, con tope. Por eso se dibuja con corchetes.</div>`;
   } else if(p.id==='cam'){
     h=`<h3>Cámara</h3><div class="que">${c.t}</div>${tiempo}
@@ -739,7 +740,7 @@ const bocas=['a','o','e','base','a','e'];let bi=0,ultimo=0;
 function en(id){return P.find(p=>p.id===id).clips.find(c=>t>=c.a&&t<c.b)}
 function actualizar(){
   document.getElementById('cabezal').style.left=t*PX+'px';
-  tc.innerHTML=fmt(t)+' <small>/ 1:08 + actividad</small>';
+  tc.innerHTML=fmt(t)+' <small>/ 1:30 + actividades</small>';
   const v=en('voz');
   if(v&&jugando){if(performance.now()-ultimo>110){bi=(bi+1)%bocas.length;bachImg.src='a/bach-'+bocas[bi]+'.webp';ultimo=performance.now();}}
   else bachImg.src=(Math.floor(t*10)%37===0)?'a/bach-cerrados.webp':'a/bach-base.webp';
@@ -747,7 +748,7 @@ function actualizar(){
   const n=en('nino');aSarah.classList.toggle('dentro',!!n);
   const cm=en('cam');cam.style.transform=cm&&cm.z?`scale(${cm.z})`:'scale(1)';hud.textContent=cm&&cm.z?'Acercamiento a Tic · 118 %':'Plano medio · 100 %';
   const tx=en('txt');if(tx){pal.textContent=tx.w;pal.classList.add('on')}else pal.classList.remove('on');
-  const k=en('tec');tec.querySelectorAll('i').forEach((el,i)=>{el.classList.toggle('brilla',!!(k&&k.brilla&&i===0));el.classList.toggle('toca',!!(k&&k.toca&&i===0));});
+  const k=en('tec');const kn=k&&k.n&&k.n.length?k.n[Math.floor((t-k.a)/2.5)%k.n.length]:0;tec.querySelectorAll('i').forEach((el,i)=>{el.classList.toggle('brilla',!!(k&&k.brilla&&(k.n&&!k.n.length?false:i===kn)));el.classList.toggle('toca',!!(k&&k.toca&&i===0));});
 }
 let t0=0,tt0=0;
 function paso(now){if(!jugando)return;t=tt0+(now-t0)/1000;if(t>=DUR){t=DUR;parar();}actualizar();requestAnimationFrame(paso);}
