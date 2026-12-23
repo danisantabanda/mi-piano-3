@@ -131,6 +131,8 @@ const cual=v=>kb.classList.toggle('cual',v);
 const turno=q=>{const k=$('#teclado').classList;k.toggle('mio',q==='maestro');k.toggle('tuyo',q==='nino');if(q!=='maestro')aCasa()};
 /* teclado: false, 'medio' (con partitura) o 'grande' */
 function teclas(v,g='medio'){const k=$('#teclado').classList;k.toggle('on',!!v);k.toggle('grande',v&&g==='grande');k.toggle('chico',v?g==='chico':k.contains('chico'));$('#cart').classList.toggle('mini',!!v&&g==='chico');$('#cart').classList.toggle('bajo',!v);$('#cart').classList.toggle('alto',!!v&&g==='grande')}
+/* los números de los dedos sobre las teclas: {nota:dedo}. Sin nada, se quitan */
+function numeros(o={}){for(const n in tec){let e=tec[n].querySelector('.ded');if(o[n]){if(!e){e=el(tec[n],'ded');void e.offsetWidth}e.textContent=o[n]}if(e)e.classList.toggle('on',!!o[n])}}
 /* la barra que dura en una tecla */
 function llena(n,d,lista){vacia();if(!tec[n])return;const e=tec[n].querySelector('.dura');if(!e)return;e.classList.add('on');barra={e,i:e.querySelector('i'),t:now(),d,lista,n}}
 function vacia(){if(barra){const b=barra;barra=null;b.e.classList.remove('on','ya');b.i.style.height=0}}
@@ -151,7 +153,7 @@ const cierraFila=(f='completo')=>{if(fila)fila.cerrar(f);fila=null};
 /* ---------- limpiar ---------- */
 function limpia(){vuelta++;prog=[];cierraFila('cortado');for(const s of fuentes)try{s.stop()}catch(e){}fuentes.clear();padSale(.05);for(const k in viv)delete viv[k];vacia();oye=oyeS=null;S.habla=null;S.organo=false;S.alTocar=null;for(const k in tec)tec[k].classList.remove('abajo','pide','fuerte');cual(false);turno(null);$('#cart').classList.remove('on');
   for(const q of ['#plano','#libro','#guia','#sol','#noche','#velo','#negro','#marcaM','#cam','#pluma'])$(q).getAnimations().forEach(a=>a.cancel());$('#plano').innerHTML='';$('#sL').innerHTML='';$('#cam').querySelectorAll('.bk,.ex').forEach(e=>e.remove());$('#papel').classList.remove('on');$('#med').classList.remove('on');$('#papel').dataset.k='';
-  S.tic=S.salta=false;K.casa=null;K.pose=null;K.lat=-9;K.on=false;K.estela=0;K.de=null;K.x=-250;gente({},0);document.querySelectorAll('#esc .suelto').forEach(e=>e.remove());chis=[];CAM={x:800,y:450,z:1};viaje=null;rango(60,72)}
+  S.tic=S.salta=false;K.casa=null;K.pose=null;K.lat=-9;K.on=false;K.estela=0;K.de=null;K.x=-250;gente({},0);document.querySelectorAll('#esc .suelto').forEach(e=>e.remove());chis=[];CAM={x:800,y:450,z:1};viaje=null;numeros();rango(60,72)}
 /* ---------- correr una clase ---------- */
 let pedido=0;
 async function prepara(c){await Promise.all([carga(c.packs),...(c.fotos||[]).map(foto),...(c.gente||[]).map(viste)]);Object.assign(TX,c.tx||{})}
@@ -160,5 +162,5 @@ async function corre(c,i=0,{alMomento,fin}={}){const mio=++pedido;S.clase=c;awai
 function para(){pedido++;limpia();S.act=-1;S.clase=null}
 async function pausar(v=!S.pausa){if(!ac)return;S.pausa=v;host.getAnimations({subtree:true}).forEach(a=>v?a.playState==='running'&&(a.pause(),a.p=1):a.p&&(a.p=0,a.play()));if(v)await ac.suspend();else await ac.resume()}
 rango();medir();cuadro();
-return{$,el,S,K,GENTE,TX,GAN,buf,bus,viv,host,medir,abre,carga,trae,foto,viste,son,tono,piano,padEntra,padSale,get pad(){return pad},set pads(p){PADS=p},Fuera,hasta,dorm,cuando,programa,anim,ve,fondo,cam,plano,sinPlano,gente,volar,late,clic,campanitas,chispas,rango,baja,sube,suelto,brilla,pide,cual,turno,teclas,llena,vacia,dedo,solo,toca,dice,calla,abreFila,cierraFila,limpia,prepara,corre,para,pausar,now,
+return{numeros,$,el,S,K,GENTE,TX,GAN,buf,bus,viv,host,medir,abre,carga,trae,foto,viste,son,tono,piano,padEntra,padSale,get pad(){return pad},set pads(p){PADS=p},Fuera,hasta,dorm,cuando,programa,anim,ve,fondo,cam,plano,sinPlano,gente,volar,late,clic,campanitas,chispas,rango,baja,sube,suelto,brilla,pide,cual,turno,teclas,llena,vacia,dedo,solo,toca,dice,calla,abreFila,cierraFila,limpia,prepara,corre,para,pausar,now,
   get ac(){return ac},get tec(){return tec},get fila(){return fila},oir(f,g){oye=f;oyeS=g||null},get barra(){return barra},get oye(){return oye}}})();

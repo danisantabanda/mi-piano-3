@@ -65,7 +65,11 @@ Orden que funciona. Los momentos pueden cambiar de lugar o faltar; la curva no.
 - Si no logra lo de la clase, se repite una vez y hasta dos; después avanza **[D]**.
 - Eco: dos intentos. En el segundo la luz guía, y después se avanza.
 
-**Si no toca**: 2 a 4 s, la tecla brilla; 4,5 s, brilla más; 9 s, «Cuando quieras, toca.» una vez; 22 s, la música sigue. La clase siempre termina.
+**Si no toca, la clase espera** (Daniel, 23-dic): 2 a 4 s, la tecla brilla; 4,5 s, brilla más; 9 s, «Cuando quieras, toca.», y una vez más a los 35 s. En un eco, el maestro lo muestra otra vez, hasta dos. Nunca avanza sin que haya tocado. Con Tic, si no tocó nada se espera y se empieza de nuevo; si entró menos de la mitad, se repite una o dos veces.
+
+**Toda instrucción se anuncia** (Daniel, 23-dic): primero qué vamos a hacer («Vamos a prepararnos para tocar», «Vamos a despertar los dedos») y después la orden. Si el maestro va a mostrar algo, lo dice con «así» («Más suave, así»), para que el niño no empiece antes. Si se repite, se dice «Otra vez». Un cambio de octava se explica con una frase, no con una palabra. En una fila de notas, «Toca DO» solo la primera vez; después, el nombre y ya.
+
+**Los dedos se recuerdan** con su número sobre la tecla (`M.numeros`). **La nota que viene se colorea antes**, en la partitura y en la tecla a la vez. **La duración se ve** en la tecla también cuando toca el maestro. Sin teclado en pantalla, los maestros van cerca de la cámara: nunca con los pies en el aire. Una canción nunca se corta antes de su final.
 
 **Si aporrea** (5 teclas en un tercio de segundo): suena suave, se cuenta aparte y no avanza el ejercicio.
 

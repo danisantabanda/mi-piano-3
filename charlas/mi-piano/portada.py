@@ -31,8 +31,11 @@ g=Image.linear_gradient('L').rotate(90).resize((W,H));claro=Image.blend(al.conve
 rgb=Image.composite(claro,al.convert('RGB'),g);ruido=Image.effect_noise((W//3,H//6),34).resize((W,H)).filter(ImageFilter.GaussianBlur(2))
 rgb=Image.blend(rgb,ImageChops.overlay(rgb,Image.merge('RGB',[ruido]*3)),.5)
 f.paste(rgb,(0,0),al.split()[3])
-def pon(n,x,pie,esc,patas):
-  i=Image.open(A+n+'.webp').convert('RGBA');w,h=p(1000*esc),p(960*esc);i=i.resize((w,h),Image.LANCZOS);X,Y=p(x)-w//2,p(pie)-p(930*esc);al=i.split()[3]
+# la pata de atrás del piano de David quedaba en el aire: se alarga solo su madera, para que la rueda pise la alfombra
+def alarga(i,x0,x1,y0,y1,fin,d):
+  madera=i.crop((x0,y0,x1,y1)).resize((x1-x0,y1-y0+d),Image.LANCZOS);rueda=i.crop((x0,y1,x1,fin));i.paste(madera,(x0,y0));i.paste(rueda,(x0,y1+d));return i
+def pon(n,x,pie,esc,patas,arregla=None):
+  i=Image.open(A+n+'.webp').convert('RGBA');i=arregla(i)if arregla else i;w,h=p(1000*esc),p(960*esc);i=i.resize((w,h),Image.LANCZOS);X,Y=p(x)-w//2,p(pie)-p(930*esc);al=i.split()[3]
   # sombra larga: la misma silueta acostada en el piso, hacia la izquierda (la luz entra por la derecha)
   bajo=al.crop((0,int(h*.55),w,p(934*esc)));q=int(bajo.height*.24);t=bajo.resize((w,q));m=Image.new('L',(W,H),0);y1=p(pie)
   t=t.transform((w+q*2,q),Image.AFFINE,(1,-1.6,-q*.4,0,1,0));m.paste(t,(X-q*2+p(14),y1-q+p(3)));sombra(f,m.filter(ImageFilter.GaussianBlur(p(5))),.42)
@@ -40,9 +43,9 @@ def pon(n,x,pie,esc,patas):
   for px,py,r in patas:
     a,b=x+(px-500)*esc,pie+(py-930)*esc;sombra(f,elipse((a-r*1.5,b-r*.34,a+r*1.1,b+r*.34),3),.8)
   f.paste(i,(X,Y),i)
-DAV=[(223,807,16),(355,926,18),(459,856,18),(495,858,16),(547,900,34),(610,905,34),(639,909,14),(731,929,18),(807,871,14)]
+DAV=[(223,863,16),(355,926,18),(459,856,18),(495,858,16),(547,900,34),(610,905,34),(639,909,14),(731,929,18),(807,871,14)]
 SAR=[(278,915,18),(318,882,14),(386,927,18),(470,921,34),(520,929,34),(658,913,20)]
-pon('david-piano-7',412,676,.625,DAV);pon('sarah-piano-7',1196,676,.625,SAR)
+pon('david-piano-7',412,676,.625,DAV,lambda i:alarga(i,194,250,682,754,812,56));pon('sarah-piano-7',1196,676,.625,SAR)
 # un velo cálido que une todo, y el cielo despejado para el título
 v=Image.new('L',(W,H),0);ImageDraw.Draw(v).ellipse([p(270),p(-150),p(1330),p(250)],fill=165);f.paste(Image.new('RGB',(W,H),(255,246,220)),(0,0),v.filter(ImageFilter.GaussianBlur(p(60))))
 o=Image.new('L',(W,H),0);ImageDraw.Draw(o).rectangle([0,p(760),W,H],fill=150);f.paste(Image.new('RGB',(W,H),(60,26,10)),(0,0),o.filter(ImageFilter.GaussianBlur(p(60))))
