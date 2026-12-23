@@ -643,6 +643,7 @@ Para: **S** = solo Sarah (ecos de entrada o primer día) · **D·L1** = solo Dav
 | b-c1-038 | los dos | Escuchemos su canción. | [softly] [wonder] |
 | b-c1-039 | los dos | Cantemos el comienzo con la, la, la. | [cheerful] [warm] |
 | b-c1-040 | los dos | Tus notas brillan en dorado: MI, MI, RE, RE, DO. | [excited] [encouraging] |
+| b-c1-133 | los dos (propuesta; sin voz hasta revisar ese momento) | Sigue las teclas que brillan: MI, MI, RE, RE, DO. | [excited] [encouraging] |
 | b-c1-041 | los dos (entradas 1 y 3) | Te toca: MI, MI, RE, RE, DO. | [softly] [encouraging] |
 | b-c1-042-s | S | Hoy aprendiste el pulso, DO, RE y MI, Sarah. | [warm] [proud] |
 | b-c1-042-d | D·L1 (lo nuevo de ese día) | Hoy aprendiste MI y la negra, que dice tan, David. | [warm] [proud] |
