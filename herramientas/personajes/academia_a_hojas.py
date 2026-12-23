@@ -35,6 +35,48 @@ def main(cuadro, caras, salida, pose, bx, by, esc):
         cuadros.append({'archivo': nombre, 'pose': pose, 'boca': boca.split('-')[0], 'ojos': 'abiertos'})
     return cuadros
 
+
+# ---- ojos cerrados (hoja de ojos, celda «cerrados»): centro entre los ojos y separación en px de la hoja
+OJOS = {'hoja': 'bach-4.jpg', 'centro': (1720, 318), 'sep': 115}
+
+def parche_ojos(hoja, rx=100, ar=36, ab=32):
+    cx, cy = OJOS['centro']; p = hoja.crop((cx - rx, cy - ar, cx + rx, cy + ab))
+    m = Image.new('L', p.size, 0); ImageDraw.Draw(m).rounded_rectangle((3, 3, 2 * rx - 3, ar + ab - 3), radius=22, fill=255)
+    p.putalpha(m.filter(ImageFilter.GaussianBlur(2.5))); return p
+
+def con_ojos_cerrados(base, hoja_ojos, ex, ey, sep):
+    esc = sep / OJOS['sep']; p = parche_ojos(hoja_ojos); p = p.resize((round(p.width * esc), round(p.height * esc)), Image.LANCZOS)
+    im = base.copy(); im.alpha_composite(p, (round(ex - 100 * esc), round(ey - 36 * esc))); return im
+
+# ---- construcción de hojas.json desde una ficha de fuentes
+def construir(ficha, raiz):
+    """ficha: {id, pie:[x,y], salida, poses:[{pose, fuente:'cuadro'|'hoja'|'piezas', archivo, frente:bool, boca:[x,y,esc], ojos:[x,y,sep]}]}
+    Fuentes: 'cuadro' = lámina ya cortada (webp con alfa); 'hoja' = jpg sobre verde (croma + recorte a lienzo); 'piezas' = pendiente."""
+    raiz = Path(raiz); sal = raiz / ficha['salida']; sal.mkdir(parents=True, exist_ok=True)
+    caras = croma(Image.open(raiz / ficha['hoja_caras'])); hojo = croma(Image.open(raiz / ficha['hoja_ojos']))
+    cuadros = []; alto = 0; ancho = 0
+    for po in ficha['poses']:
+        if po['fuente'] == 'piezas': raise SystemExit('fuente «piezas» pendiente (títere por capas, ver academia/personaje@1)')
+        base = Image.open(raiz / po['archivo']).convert('RGBA') if po['fuente'] == 'cuadro' else croma(Image.open(raiz / po['archivo']))
+        ancho, alto = base.size; bb = base.getchannel('A').getbbox(); ficha['_vis'] = max(ficha.get('_vis', 0), bb[3] - bb[1])
+        variantes = []
+        if po.get('frente') and po.get('boca'):
+            bx, by, esc = po['boca']
+            for boca, v in MAPA.items():
+                im = base.copy(); q = parche(caras, CELDAS[v]); q = q.resize((round(q.width * esc), round(q.height * esc)), Image.LANCZOS)
+                im.alpha_composite(q, (round(bx - 95 * esc), round(by - 40 * esc))); variantes.append((boca, 'abiertos', im))
+            if po.get('ojos'):
+                ex, ey, sep = po['ojos']; variantes.append(('cerrada', 'cerrados', con_ojos_cerrados(variantes[0][2], hojo, ex, ey, sep)))
+        else:
+            variantes.append(('cerrada', 'abiertos', base))  # sin boca por código: la hoja de bocas por Gemini la da Diseño
+        for boca, ojos, im in variantes:
+            nom = f"{po['pose']}-{boca}" + ('-ojoscerrados' if ojos == 'cerrados' else '') + '.webp'; im.save(sal / nom, quality=92)
+            cuadros.append({'archivo': nom, 'pose': po['pose'], 'boca': boca.split('-')[0], 'ojos': ojos})
+    hj = {'id': ficha['id'], 'ancho': ancho, 'alto': alto, 'altoVisible': ficha['_vis'], 'anchoVisible': ancho, 'pie': ficha['pie'], 'cuadros': cuadros}
+    (sal / 'hojas.json').write_text(json.dumps(hj, indent=1, ensure_ascii=False)); return hj
+
 if __name__ == '__main__':
-    c, h, s, pose, bx, by, esc = sys.argv[1:8]
-    print(json.dumps(main(c, h, s, pose, float(bx), float(by), float(esc)), indent=1))
+    if len(sys.argv) == 3 and sys.argv[1] == '--ficha':
+        f = json.loads(Path(sys.argv[2]).read_text()); h = construir(f, Path(sys.argv[2]).parent); print(len(h['cuadros']), 'cuadros en', f['salida'])
+    else:
+        c, h, s2, pose, bx, by, esc = sys.argv[1:8]; print(json.dumps(main(c, h, s2, pose, float(bx), float(by), float(esc)), indent=1))
