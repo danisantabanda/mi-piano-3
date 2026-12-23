@@ -38,9 +38,82 @@
    "fn": "mVecinas"
   },
   {
-   "tipo": "legado",
+   "tipo": "guia",
    "nombre": "La guía en papel",
-   "fn": "mGuia"
+   "voces": {
+    "sarah": [
+     "b-c1-103",
+     "b-c1-104-s",
+     "b-gui-003",
+     "b-gui-005"
+    ],
+    "david": [
+     "b-c1-103",
+     "b-c1-104-d",
+     "b-gui-004",
+     "b-gui-005"
+    ]
+   },
+   "despues": [
+    {
+     "estado": {
+      "bach": [
+       "libro",
+       "m",
+       "der"
+      ]
+     },
+     "voz": "b-c1-081"
+    },
+    {
+     "hojaHtml": "mano123"
+    },
+    {
+     "estado": {
+      "teclado": {
+       "lo": 48,
+       "hi": 84
+      },
+      "dedos": {
+       "60": 1,
+       "62": 2,
+       "64": 3
+      }
+     },
+     "ej": {
+      "tag": "DO RE MI con los dedos 1-2-3",
+      "notas": [
+       60,
+       62,
+       64
+      ],
+      "pal": [
+       "DO",
+       "RE",
+       "MI"
+      ],
+      "pista": "sigue",
+      "quieto": [
+       [
+        20,
+        1
+       ],
+       [
+        60,
+        2
+       ],
+       [
+        180,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "quitaHoja": true
+    }
+   ],
+   "hoja": "sarah-l1"
   },
   {
    "tipo": "pasos",

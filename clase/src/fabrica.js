@@ -127,7 +127,7 @@ const Fabrica = {
   // estado visual del paso (clase/datos: «estado»): lo que hoy se escribe a mano en cada momento de lecciones.js. null limpia lo que el estado ponía.
   estado(e) {
     if (!e) return;
-    if ('dedos' in e) V.kb.dedos(e.dedos); if (e.limpiar) V.kb.limpiar(e.limpiar); if ('palabras' in e) V.palabras(e.palabras);
+    if (e.bach) V.bach(...e.bach); if ('dedos' in e) V.kb.dedos(e.dedos); if (e.limpiar) V.kb.limpiar(e.limpiar); if ('palabras' in e) V.palabras(e.palabras);
     if (e.teclado) V.kb.mostrar(true, e.teclado);
     if ('partitura' in e) { const q = e.partitura; if (!q) V.partitura(null); else { V.partitura(q.datos, q.caja); if (q.dorado) { Part.dor = new Set(q.dorado); Part.dibujar(); } } }
   },
@@ -156,6 +156,7 @@ const Fabrica = {
     if (p.brazos) await dormir(p.brazos); // gesto con el cuerpo: Bach lo pide con voz y se espera sin medir
     if (p.demo) await clave(p.demo.notas, { bpm: p.demo.bpm || 60, tic: !!p.demo.tic, paso: p.demo.paso });
     if (p.demoLargo) { const b = 60 / p.demoLargo; T.enAudio(T.vt + .15, at => A.clave(60, at, 2 * b * .95, .85)); T.en(.15, () => V.kb.pista([60], true)); await dormir(2 * b + .5); V.kb.pista([]); }
+    if (p.hojaHtml === 'mano123') V.hoja('<div style="width:240px;height:230px;margin:10px auto">' + SVG.manoHoja([1, 2, 3]) + '</div>', { w: 300, h: 270, top: 110, left: '32%' });
     if (p.hojaHtml === 'silencio') V.hoja('<div style="width:320px;height:230px;margin:10px auto;display:flex;gap:56px;justify-content:center;align-items:flex-end"><div style="text-align:center"><svg viewBox="0 0 60 80" style="height:130px"><ellipse cx="22" cy="62" rx="16" ry="11" fill="#1b1626" transform="rotate(-20 22 62)"/><line x1="37" y1="58" x2="37" y2="8" stroke="#1b1626" stroke-width="4"/></svg><div style="font:700 30px Andika,sans-serif">tan</div></div><div style="text-align:center"><div style="height:130px;display:flex;align-items:center;justify-content:center"><div style="height:110px;width:50px">' + SVGS.silencio + '</div></div><div style="font:700 30px Andika,sans-serif">silencio</div></div></div>', { w: 380, h: 270, top: 110, left: '28%' });
     if (p.hojaHtml === 'salmo') V.hoja('<div style="width:440px;margin:18px auto;text-align:center;font:italic 600 34px/1.3 \'Cormorant Garamond\',serif;color:#3b2412">«Estad quietos, y conoced que yo soy Dios.»<div style="margin-top:14px;font:700 24px Andika,sans-serif;color:#8a1414">Salmo 46:10</div></div>', { w: 500, h: 250, top: 120, left: '26%' });
     if (p.hojaHtml === 'figuras') V.hoja('<div style="width:300px;height:230px;margin:10px auto;display:flex;gap:46px;justify-content:center;align-items:flex-end"><div style="text-align:center"><svg viewBox="0 0 60 80" style="height:130px"><ellipse cx="22" cy="62" rx="16" ry="11" fill="#1b1626" transform="rotate(-20 22 62)"/><line x1="37" y1="58" x2="37" y2="8" stroke="#1b1626" stroke-width="4"/></svg><div style="font:700 30px Andika,sans-serif">tan</div></div><div style="text-align:center"><svg viewBox="0 0 60 80" style="height:130px"><ellipse cx="22" cy="62" rx="16" ry="11" fill="#fffdf3" stroke="#1b1626" stroke-width="4" transform="rotate(-20 22 62)"/><line x1="37" y1="58" x2="37" y2="8" stroke="#1b1626" stroke-width="4"/></svg><div style="font:700 30px Andika,sans-serif">taaan</div></div></div>', { w: 360, h: 270, top: 110, left: '28%' });
@@ -193,7 +194,7 @@ const Fabrica = {
     if (m.tipo === 'guia') return async () => {
       const n = S_(), id = Hojas.idDe(n, C.clase.tipo), t0 = T.vt; if (C.manos) C.manos.ult = null; ES({ fondo: 'rincon-dia', tira: 4, kb: false, bach: ['escribe', 'm', 'der'] });
       const vs = Array.isArray(m.voces) ? m.voces : (m.voces[n] || m.voces.sarah); /* cada niño puede tener sus voces de la hoja (sus bloques son otros) */ await bach(vs[0]); for (let i = 0; i < vs.length - 1; i++) { guiaVista(id, i); await decirBloque(vs[i + 1]); await esperaHoja(); }
-      reg().lapiz = (reg().lapiz || 0) + (T.vt - t0); guiaQuita(); V.hoja(null);
+      reg().lapiz = (reg().lapiz || 0) + (T.vt - t0); guiaQuita(); V.hoja(null); for (const q of (m.despues || [])) await Fabrica.paso(q, D); // pasos tras la hoja (L1: los dedos 1-2-3)
     };
     if (m.tipo === 'duo') return async () => { C.cierreDatos = null; C.duoDatos = m; C.clase.atajo = true; try { await mMozart(); } finally { C.duoDatos = null; } };
     if (m.tipo === 'cierre') return async () => { C.cierreDatos = m; await mCierre(); };
