@@ -108,7 +108,7 @@ async function escenaMozart(dat) {
     for (const x of ['pointerup', 'pointercancel', 'lostpointercapture']) e.addEventListener(x, () => { if (abajo.delete(+n)) Entrada._nota(+n, 0, false, performance.now(), 'pantalla'); });
   }
   let oye = null; const viv = new Set(); // teclas que el niño tiene oprimidas
-  Esc.libre = e => { viv.add(e.n); if (tec[e.n]) tec[e.n].classList.add('abajo'); if (oye) oye(e.n, e.tv); };
+  Esc.libre = e => { viv.add(e.n); if (tec[e.n]) tec[e.n].classList.add('abajo'); if (oye) oye(e.n, e.tv, e); };
   EscenaMozart.suelta = n => { if (!viv.delete(n)) return; if (tec[n]) tec[n].classList.remove('abajo'); };
   const brilla = n => { for (const k in tec) { tec[k].classList.toggle('pide', +k === n); tec[k].classList.remove('fuerte'); } };
   // lo que se espera del niño (el simulado de las pruebas lee C.arr)
@@ -150,9 +150,12 @@ async function escenaMozart(dat) {
       const Mn = delNino(f); let i = 0, ant = null, ult = now(), avisos = 0; total += Mn.length;
       turno('nino'); brilla(Mn[0][0]); pide(m.id, Mn.map(x => x[0]));
       Quieto.poner([[180, 3]]); // tres minutos sin tocar: la pausa de siempre
+      /* registro de notas: una fila por frase del niño */
+      const reg_ = Registro.abrir({ ej: dat.ref + '-' + m.id + '-' + (FRASES.indexOf(f) + 1), tipo: 'duo', hab: 'estrellita', guia: 'tecla' });
+      try {
       /* la izquierda de Mozart va detrás de cada nota del niño: si él espera, la música espera */
-      oye = (n, ta) => {
-        ult = ta; if (i >= Mn.length) return; if (n !== Mn[i][0]) { fallos++; mal = true; return; }
+      oye = (n, ta, e) => {
+        ult = ta; if (i >= Mn.length) return; reg_.nota(Mn[i][0], n, { luz: !!tec[n] && tec[n].classList.contains('pide'), fuerza: e.fuente === 'midi' || e.fuente === 'simulado' ? e.fuerza : null }); if (n !== Mn[i][0]) { fallos++; mal = true; return; }
         const [, q, d] = Mn[i]; if (ant && q - ant.q > .7) { const x = (ta - ant.t) / (q - ant.q); if (x < 1.6) b = Math.max(.42, Math.min(.95, b * .6 + x * .4)); } ant = { t: ta, q };
         const sig = i + 1 < Mn.length ? Mn[i + 1][1] : q + d; for (const [n2, p, l] of IZQ) if (p >= q && p < sig) grave(n2, ta + (p - q) * b, l * b, .42);
         if (!mal) limpias++; mal = false; i++; C.arr.idx = i; brilla(-1);
@@ -163,6 +166,8 @@ async function escenaMozart(dat) {
         if (z > TM.brilla_fuerte_seg && i < Mn.length && tec[Mn[i][0]].classList.contains('pide')) tec[Mn[i][0]].classList.add('fuerte');
         if (i < Mn.length && z > TM.aviso_seg + avisos * TM.repite_seg && avisos < 2) { avisos++; await dice(m.voz_aviso, 0); }
       }
+      reg_.cerrar('completo');
+      } finally { reg_.cerrar('cortado'); }
       nada(); Quieto.parar(); brilla(-1); b = Math.max(.5, Math.min(.8, b));
     }
     await hasta(t); await cuando(() => !viv.size, 2); turno(null);

@@ -126,7 +126,7 @@ async function escenaCierre(dat) {
     for (const x of ['pointerup', 'pointercancel', 'lostpointercapture']) e.addEventListener(x, () => { if (abajo.delete(+n)) Entrada._nota(+n, 0, false, performance.now(), 'pantalla'); });
   }
   let oye = null; const viv = new Set(); // teclas que el niño tiene oprimidas
-  Esc.libre = e => { viv.add(e.n); if (tec[e.n]) tec[e.n].classList.add('abajo'); if (oye) oye(e.n); };
+  Esc.libre = e => { viv.add(e.n); if (tec[e.n]) tec[e.n].classList.add('abajo'); if (oye) oye(e.n, e); };
   EscenaCierre.suelta = n => { if (!viv.delete(n)) return; if (tec[n]) tec[n].classList.remove('abajo'); };
   const brilla = n => { for (const k in tec) { tec[k].classList.toggle('pide', +k === n); tec[k].classList.remove('fuerte'); } };
   const nada = () => { C.arr.esperando = []; C.arr.modo = null; };
@@ -176,11 +176,16 @@ async function escenaCierre(dat) {
     // el último DO cierra el cuaderno; si no lo toca, se cierra igual (sin sonido de premio)
     async ultimo_do(m) {
       padEntra(); if (!S.libro) { abreEn(2); pon('#ci-libro', 'opacity', 1); pon('#ci-sello', 'opacity', 1); pon('#ci-brillo', 'opacity', .42); S.libro = true; await dorm(.5); }
-      let ok = false, fallos = 0; oye = n => { if (n % 12 === 0) { ok = true; oye = null; nada(); } else fallos++; };
+      let ok = false, fallos = 0, v; const reg_ = Registro.abrir({ ej: dat.ref + '-' + m.id, tipo: 'melodia', hab: 'nota-do', guia: 'tecla' });
+      try {
+      oye = (n, e) => { reg_.nota('cualquier:DO', n, { luz: !!tec[n] && tec[n].classList.contains('pide'), fuerza: e.fuente === 'midi' || e.fuente === 'simulado' ? e.fuerza : null }); if (n % 12 === 0) { ok = true; oye = null; nada(); } else fallos++; };
       tecl(true); await dorm(.5); turno('nino'); brilla(60);
       Object.assign(C.arr, { paso: 'escena ultimo_do', serial: (C.arr.serial || 0) + 1, modo: 'espera', esperando: [60], pulsos: null, idx: 0, diag: false, fuerza: null, control: null, sostSeg: 0 });
-      const t0 = now() + dur(m.voz) + .3, v = dice(m.voz, .1).catch(e => { if (e !== CANCELA) console.error(e); });
+      const t0 = now() + dur(m.voz) + .3; v = dice(m.voz, .1).catch(e => { if (e !== CANCELA) console.error(e); });
       await cuando(() => ok, t0 + TM.ayuda_seg - now()); if (!ok) { tec[60].classList.add('fuerte'); await cuando(() => ok, TM.cierra_solo_seg); }
+      if (!ok) reg_.omitida('cualquier:DO');
+      reg_.cerrar('completo');
+      } finally { reg_.cerrar('cortado'); }
       oye = null; nada(); brilla(-1); turno(null);
       cierraEj({ tag: dat.titulo + ' · ' + m.nombre, modo: 'espera', total: 1, aciertos: ok ? 1 : 0, fallos, ok, intentos: 1, demos: 0 });
       /* el DO se queda sonando, se lleva el brillo y cierra el cuaderno */

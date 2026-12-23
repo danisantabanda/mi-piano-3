@@ -102,7 +102,7 @@ async function escenaDoremi(dat) {
     for (const x of ['pointerup', 'pointercancel', 'lostpointercapture']) e.addEventListener(x, () => { if (abajo.delete(+n)) Entrada._nota(+n, 0, false, performance.now(), 'pantalla'); });
   }
   let oye = null; const viv = new Set(); // teclas que el niño tiene oprimidas
-  Esc.libre = e => { viv.add(e.n); if (tec[e.n]) tec[e.n].classList.add('abajo'); if (oye) oye(e.n); };
+  Esc.libre = e => { viv.add(e.n); if (tec[e.n]) tec[e.n].classList.add('abajo'); if (oye) oye(e.n, e); };
   EscenaDoremi.suelta = n => { if (!viv.delete(n)) return; if (tec[n]) tec[n].classList.remove('abajo'); };
   const brilla = (...n) => { for (const k in tec) tec[k].classList.toggle('pide', n.includes(+k)); };
   // lo que se espera del niño (el simulado de las pruebas lee C.arr)
@@ -134,14 +134,20 @@ async function escenaDoremi(dat) {
   const PAR = n => [1, 3].includes(n % 12) ? Math.floor(n / 12) : 0; // ¿es una de las dos negras juntas? → su octava
   function techo(o) { for (const n in tec) tec[n].classList.toggle('techo', !!o && PAR(+n) === o); }
 
+  /* registro de notas: lo que el niño toca cuando se le pide (luz = esa tecla estaba encendida) */
+  const apunta = (f, pedida, n, e, ok) => f.nota(pedida, n, { ok, luz: !!tec[n] && tec[n].classList.contains('pide'), fuerza: e.fuente === 'midi' || e.fuente === 'simulado' ? e.fuerza : null });
   /* espera a que el niño encuentre algo. ok(nota) dice si acertó; pistas = [[segundos, teclas], …]. Se puede tocar desde que Bach empieza a
      hablar; la luz y las pistas cuentan desde ahí */
   let malas = 0;
-  async function busca(paso, ok, pistas, esperando) {
+  async function busca(paso, ok, pistas, esperando, [id, pedida, hab, vale]) {
+    const reg_ = Registro.abrir({ ej: dat.ref + '-' + id, tipo: 'busca', hab, guia: 'voz' });
+    try {
     let ya = null, ult = now(), avisado = false; const luz = pistas.map(p => [...p]); turno('nino'); pide(paso, esperando);
-    oye = n => { if (ya) return; const z = ok(n); if (z) { ya = z; oye = null; C.arr.idx = C.arr.esperando.length; } };
+    oye = (n, e) => { if (ya) return; apunta(reg_, pedida, n, e, vale && vale(n)); const z = ok(n); if (z) { ya = z; oye = null; C.arr.idx = C.arr.esperando.length; } };
     while (!ya) { await cuando(() => !!ya, .1); if (ya) break; const z = now() - ult; while (luz.length && z > luz[0][0]) brilla(...luz.shift()[1]); if (z > TM.invita_seg && !avisado) { avisado = true; await dice(dat.voz_aviso, 0); } }
+    reg_.cerrar('completo');
     nada(); brilla(); await cuando(() => !viv.size, 1.2); turno(null); return ya;
+    } finally { reg_.cerrar('cortado'); }
   }
   const encuentra = async (voz, ...a) => (await Promise.all([dice(voz, 0), busca(...a)]))[1];
   /* ---------- un eco: toca Bach, responde el niño (con una segunda vuelta guiada si falló) ---------- */
@@ -151,9 +157,14 @@ async function escenaDoremi(dat) {
       turno('bach'); brilla(); await dorm(.3); let t = now() + .05; canta(f.voz, t); seq.forEach(([n, d]) => { bach(n, t, d * BEAT, .62); t += d * BEAT; }); await hasta(t - .12); $e('#er-cart').classList.remove('on');
       turno('nino'); const got = []; let bien = true, ult = now(); const guia = vez === 1, sig = () => brilla(seq[got.length] ? seq[got.length][0] : -1);
       pide(paso, seq.map(x => x[0]));
-      oye = n => { ult = now(); const e = seq[got.length][0]; if ((guia || S.pista) && n !== e) return; if (n !== e) { bien = false; malas++; } got.push(n); C.arr.idx = got.length; S.ultima = n; S.pista = false; brilla(); if (got.length === seq.length) oye = null; else if (guia) sig(); };
+      const reg_ = Registro.abrir({ ej: dat.ref + '-' + paso + '-' + (FRASES.indexOf(f) + 1), tipo: 'eco', hab: 'eco-' + seq.length, intento: vez + 1, guia: guia ? 'tecla' : 'eco' }); if (guia) reg_.ayuda(1);
+      try {
+      oye = (n, ev) => { ult = now(); const e = seq[got.length][0]; apunta(reg_, e, n, ev); if ((guia || S.pista) && n !== e) return; if (n !== e) { bien = false; malas++; } got.push(n); C.arr.idx = got.length; S.ultima = n; S.pista = false; brilla(); if (got.length === seq.length) oye = null; else if (guia) sig(); };
       if (guia) sig();
       while (got.length < seq.length && now() - ult < TM.espera_seg) { await cuando(() => got.length === seq.length || (!S.pista && !guia && now() - ult > TM.ayuda_seg), 1); if (got.length < seq.length && !guia && !S.pista && now() - ult > TM.ayuda_seg) { S.pista = true; sig(); } }
+      for (const [n] of seq.slice(got.length)) reg_.omitida(n);
+      reg_.cerrar('completo');
+      } finally { reg_.cerrar('cortado'); }
       oye = null; nada(); S.pista = false; brilla(); await cuando(() => !viv.size, 1.6); turno(null); await dorm(.35);
       const completo = got.length === seq.length;
       r = { completo, limpio: vez === 0 && bien && completo, vueltas: vez + 1 };
@@ -191,20 +202,20 @@ async function escenaDoremi(dat) {
         const p = PAR(n); if (!p) { u = null; mal++; C.arr.idx = 0; return 0; }
         if (u && u.p === p && u.n !== n && now() - u.t < TM.juntas_seg) return p;
         u = { p, n, t: now() }; C.arr.esperando = [n, n % 12 === 1 ? n + 2 : n - 2]; C.arr.idx = 1; return 0;
-      }, m.pistas, m.pistas[0][1].slice());
+      }, m.pistas, m.pistas[0][1].slice(), [m.id, 'grupo:2', 'grupo-2']);
       S.oct = Math.max(4, Math.min(6, o)); techo(S.oct); anota(m, 1, mal ? 0 : 1, mal, true); await dorm(.35);
     },
     async casa(m) {
       cerca(false); tecl(true); S.oct = S.oct || 5; techo(S.oct); const d = S.oct * 12; await dorm(.15); let mal = 0;
-      await encuentra(m.voz, 'casa', n => n === d ? 1 : (mal++, 0), [[m.pista_seg, [d]]], [d]); nombra(d); await dorm(.55);
+      await encuentra(m.voz, 'casa', n => n === d ? 1 : (mal++, 0), [[m.pista_seg, [d]]], [d], [m.id, d, 'nota-do']); nombra(d); await dorm(.55);
       techo(0); const x = d === 60 ? 72 : 60;
-      const e = await encuentra(m.voz_otro, 'otro DO', n => n % 12 === 0 && n !== d ? n : (mal++, 0), [[m.pista_otro_seg, [x + 1, x + 3]], [m.pista_tecla_seg, [x]]], [x]); if (tec[e]) nombra(e);
+      const e = await encuentra(m.voz_otro, 'otro DO', n => n % 12 === 0 && n !== d ? n : (mal++, 0), [[m.pista_otro_seg, [x + 1, x + 3]], [m.pista_tecla_seg, [x]]], [x], [m.id + '-otro-do', 'cualquier:DO', 'nota-do', n => n % 12 === 0 && n !== d]); if (tec[e]) nombra(e);
       anota(m, 2, Math.max(0, 2 - mal), mal, true); await dorm(.9);
     },
     async vecinas(m) {
       tecl(true); techo(0); cerca(true); nombra(60); await dorm(1.1); let mal = 0;
-      await encuentra(m.voz, 'RE', n => n === 62 ? 1 : (mal++, 0), [[m.pista_seg, [62]]], [62]); nombra(62); await dorm(.3);
-      await encuentra(m.voz_mi, 'MI', n => n === 64 ? 1 : (mal++, 0), [[m.pista_mi_seg, [64]]], [64]); nombra(64);
+      await encuentra(m.voz, 'RE', n => n === 62 ? 1 : (mal++, 0), [[m.pista_seg, [62]]], [62], [m.id + '-re', 62, 'nota-re']); nombra(62); await dorm(.3);
+      await encuentra(m.voz_mi, 'MI', n => n === 64 ? 1 : (mal++, 0), [[m.pista_mi_seg, [64]]], [64], [m.id + '-mi', 64, 'nota-mi']); nombra(64);
       anota(m, 2, Math.max(0, 2 - mal), mal, true); await dorm(.7);
     },
     async canta(m) {

@@ -183,14 +183,19 @@ async function escenaFinal(dat) {
   // queda anotado en el registro de la clase, como los demás ejercicios
   const anota = (m, modo, aciertos, fallos) => cierraEj({ tag: dat.titulo + ' · ' + m.nombre, modo, total: DER.length, aciertos, fallos, ok: aciertos >= DER.length * dat.minimo_ok, intentos: 1, demos: 0 });
 
+  /* registro de notas: una fila por vuelta; se lee en la partitura (luz = además esa tecla estaba encendida) */
+  const abre = (m, tipo) => Registro.abrir({ ej: dat.ref + '-' + m.id, tipo, hab: 'estrellita', guia: 'partitura' });
+  const apunta = (f, pedida, e, o) => f.nota(pedida, e.n, Object.assign({ luz: !!tec[e.n] && pideTecla(e.n), fuerza: e.fuente === 'midi' || e.fuente === 'simulado' ? e.fuerza : null }, o));
   /* ---------- primera vuelta: el niño lleva la melodía a su paso; Bach (izquierda) y Mozart (la misma melodía, una octava arriba) lo siguen. Sin clic ---------- */
   let paso = TM.tempo_min_seg;
   async function aSuPaso(m) {
     let i = 0, b = PASO, ant = null, mal = false, limpias = 0, fallos = 0; const dt = [], M0 = DER; limpiaHoja();
     const t0 = now() + .3; turno('nino'); marca(0, 'tuya'); brilla(M0[0][0]); pide(m.id, 'espera', M0.map(x => x[0])); let ult = t0;
     Quieto.poner([[180, 3]]); // tres minutos sin tocar: la pausa de siempre
+    const reg_ = abre(m, 'obra');
+    try {
     oye = e => {
-      const n = e.n, t = e.tv; if (i >= M0.length) return; if (n !== M0[i][0]) { fallos++; mal = true; return; } ult = t;
+      const n = e.n, t = e.tv; if (i >= M0.length) return; apunta(reg_, M0[i][0], e); if (n !== M0[i][0]) { fallos++; mal = true; return; } ult = t;
       const [, q, d] = M0[i]; if (ant && q - ant.q > .7) { const x = (t - ant.t) / (q - ant.q); dt.push(x); if (x < 1.6) b = Math.max(.42, Math.min(1.1, b * .6 + x * .4)); } ant = { t, q };
       const sig = i + 1 < M0.length ? M0[i + 1][1] : q + d; for (const [n2, p, l] of IZQ) if (p >= q && p < sig) grave(n2, t + (p - q) * b, l * b, .4);
       grave(n + 12, t, d * b, .2);
@@ -202,6 +207,8 @@ async function escenaFinal(dat) {
       } else oye = null;
     };
     while (i < M0.length) { await cuando(() => i >= M0.length, .1); const z = now() - ult; if (i < M0.length) { const k = M0[i][0]; if (z > TM.brilla_seg && !pideTecla(k)) brilla(k); if (z > TM.brilla_fuerte_seg) tec[k].classList.add('fuerte'); } }
+    reg_.cerrar('completo');
+    } finally { reg_.cerrar('cortado'); }
     nada(); Quieto.parar();
     /* el tempo de la segunda vuelta sale de la primera: su paso del medio, un poco más despacio (Daniel, 23-dic): entre 52 y 68 negras por minuto */
     dt.sort((a, c) => a - c); paso = Math.max(TM.tempo_min_seg, Math.min(TM.tempo_max_seg, (dt[dt.length >> 1] || PASO) * TM.tempo_factor));
@@ -223,11 +230,21 @@ async function escenaFinal(dat) {
       despues(t0 + (q + Math.min(.5, d * .8)) * b, () => { if (!hecho.has(k)) { marca(k, ''); seg++; if (pideTecla(n) && !(k + 1 < M0.length && M0[k + 1][0] === n)) brilla(-1); } });
     });
     despues(t0 + 23.55 * b, () => pagina(1));
+    const reg_ = abre(m, 'pulso');
+    try {
     oye = e => {
-      const t = e.t; let j = -1, mejor = .5; M0.forEach(([p, q], k) => { const x = Math.abs((t - t0) / b - q); if (p === e.n && !hecho.has(k) && x < mejor) { mejor = x; j = k; } }); if (j < 0) { fallos++; return; }
+      const t = e.t; let j = -1, mejor = .5; M0.forEach(([p, q], k) => { const x = Math.abs((t - t0) / b - q); if (p === e.n && !hecho.has(k) && x < mejor) { mejor = x; j = k; } }); if (j < 0) {
+        /* otra tecla: se anota contra la nota que tocaba en ese momento; si no tocaba ninguna, es una de más */
+        let k = -1, cerca = .5; M0.forEach(([, q], i) => { const x = Math.abs((t - t0) / b - q); if (!hecho.has(i) && x < cerca) { cerca = x; k = i; } });
+        apunta(reg_, k < 0 ? null : M0[k][0], e, { ok: false, desfase: k < 0 ? null : (t - t0 - M0[k][1] * b) * 1000 }); fallos++; return;
+      }
+      apunta(reg_, M0[j][0], e, { ok: true, desfase: (t - t0 - M0[j][1] * b) * 1000 });
       hecho.add(j); S.toco = true; C.arr.idx = hecho.size; seg = 0; marca(j, 'suena'); brilla(-1); despues(now() + Math.max(.22, M0[j][2] * b * .8), () => marca(j, 'ya'));
     };
-    await hasta(t0 + FIN * b + .1); oye = null; nada(); brilla(-1); await cuando(() => !viv.size, 2); turno(null);
+    await hasta(t0 + FIN * b + .1);
+    M0.forEach(([n], k) => { if (!hecho.has(k)) reg_.omitida(n); }); reg_.cerrar('completo');
+    } finally { reg_.cerrar('cortado'); }
+    oye = null; nada(); brilla(-1); await cuando(() => !viv.size, 2); turno(null);
     anota(m, 'tempo', hecho.size, fallos);
   }
 
