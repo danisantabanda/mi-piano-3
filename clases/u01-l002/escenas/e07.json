@@ -3,33 +3,64 @@
  "tipo": "duo",
  "clips": [
   {
-   "id": "c1",
    "pista": "plantilla",
    "plantilla": "duo",
+   "v1": {},
+   "id": "c1"
+  },
+  {
+   "paso": 0,
+   "pista": "voz",
    "v1": {
-    "antes": [
-     {
-      "voz": "b-c2-021"
-     },
-     {
-      "moz": "m-c2-001"
-     },
-     {
-      "voz": "b-c2-010",
-      "sost": {
-       "tag": "DO largo del final de Mozart",
-       "bpm": 66,
-       "notas": [
-        {
-         "n": 60,
-         "b": 2
-        }
-       ]
-      },
-      "reps": 1
-     }
-    ]
-   }
+    "voz": "b-c2-021"
+   },
+   "voz": "b-c2-021",
+   "inicio": 0,
+   "dur": 4.73,
+   "id": "c2"
+  },
+  {
+   "paso": 1,
+   "pista": "voz",
+   "v1": {
+    "moz": "m-c2-001"
+   },
+   "voz": "m-c2-001",
+   "inicio": 4.73,
+   "dur": 2.89,
+   "id": "c3"
+  },
+  {
+   "paso": 2,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-010"
+   },
+   "voz": "b-c2-010",
+   "inicio": 7.62,
+   "dur": 3.61,
+   "id": "c4"
+  },
+  {
+   "paso": 2,
+   "pista": "actividad",
+   "v1": {
+    "sost": {
+     "tag": "DO largo del final de Mozart",
+     "bpm": 66,
+     "notas": [
+      {
+       "n": 60,
+       "b": 2
+      }
+     ]
+    },
+    "reps": 1
+   },
+   "elastica": true,
+   "inicio": 11.23,
+   "tipo": "sost",
+   "id": "c5"
   }
  ]
 }

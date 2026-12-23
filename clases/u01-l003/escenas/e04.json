@@ -1,0 +1,315 @@
+{
+ "nombre": "Lo nuevo: el silencio",
+ "tipo": "pasos",
+ "escenario": {
+  "fondo": "sala-dia",
+  "tira": 2,
+  "kb": {
+   "grande": true,
+   "lo": 48,
+   "hi": 84
+  },
+  "bach": [
+   "rodillas",
+   "m",
+   "der"
+  ]
+ },
+ "clips": [
+  {
+   "paso": 0,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-007"
+   },
+   "voz": "b-c3-007",
+   "inicio": 0,
+   "dur": 5.13,
+   "id": "c1"
+  },
+  {
+   "paso": 0,
+   "pista": "personaje",
+   "v1": {
+    "tic": {
+     "pose": "posado",
+     "x": 690,
+     "y": 270,
+     "esc": 0.6
+    }
+   },
+   "inicio": 5.13,
+   "id": "c2"
+  },
+  {
+   "paso": 1,
+   "pista": "teclado",
+   "v1": {
+    "demo": {
+     "notas": [
+      60,
+      62,
+      64,
+      "p"
+     ],
+     "bpm": 60,
+     "tic": true
+    }
+   },
+   "inicio": 5.13,
+   "id": "c3"
+  },
+  {
+   "paso": 2,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-008"
+   },
+   "voz": "b-c3-008",
+   "inicio": 5.13,
+   "dur": 5.69,
+   "id": "c4"
+  },
+  {
+   "paso": 2,
+   "pista": "texto_guia",
+   "v1": {
+    "puno": true
+   },
+   "inicio": 10.82,
+   "id": "c5"
+  },
+  {
+   "paso": 2,
+   "pista": "espera",
+   "v1": {
+    "pausa": 1.5
+   },
+   "inicio": 10.82,
+   "dur": 1.5,
+   "id": "c6"
+  },
+  {
+   "paso": 3,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-009"
+   },
+   "voz": "b-c3-009",
+   "inicio": 12.32,
+   "dur": 4.09,
+   "id": "c7"
+  },
+  {
+   "paso": 3,
+   "pista": "espera",
+   "v1": {
+    "brazos": 6
+   },
+   "inicio": 16.41,
+   "dur": 6,
+   "id": "c8"
+  },
+  {
+   "paso": 4,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-010"
+   },
+   "voz": "b-c3-010",
+   "inicio": 22.41,
+   "dur": 4.33,
+   "id": "c9"
+  },
+  {
+   "paso": 4,
+   "pista": "texto_guia",
+   "v1": {
+    "puno": false,
+    "hojaHtml": "silencio",
+    "quitaHoja": true
+   },
+   "inicio": 26.74,
+   "id": "c10"
+  },
+  {
+   "paso": 4,
+   "pista": "espera",
+   "v1": {
+    "pausa": 3
+   },
+   "inicio": 26.74,
+   "dur": 3,
+   "id": "c11"
+  },
+  {
+   "paso": 5,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-011"
+   },
+   "voz": "b-c3-011",
+   "inicio": 29.74,
+   "dur": 3.21,
+   "id": "c12"
+  },
+  {
+   "paso": 5,
+   "pista": "actividad",
+   "v1": {
+    "sil": {
+     "tag": "DO y un silencio",
+     "notas": [
+      60,
+      "p",
+      60,
+      "p"
+     ],
+     "bpm": 56,
+     "min": 0.75
+    }
+   },
+   "elastica": true,
+   "inicio": 32.95,
+   "tipo": "sil",
+   "id": "c13"
+  },
+  {
+   "paso": 6,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-012"
+   },
+   "voz": "b-c3-012",
+   "inicio": 32.95,
+   "dur": 5.13,
+   "id": "c14"
+  },
+  {
+   "paso": 6,
+   "pista": "teclado",
+   "v1": {
+    "demo": {
+     "notas": [
+      60,
+      62,
+      64,
+      "p"
+     ],
+     "bpm": 60,
+     "tic": true
+    }
+   },
+   "inicio": 38.08,
+   "id": "c15"
+  },
+  {
+   "paso": 6,
+   "pista": "actividad",
+   "v1": {
+    "sil": {
+     "tag": "DO RE MI y silencio",
+     "notas": [
+      60,
+      62,
+      64,
+      "p"
+     ],
+     "bpm": 50,
+     "bpmRep": [
+      50,
+      56,
+      63
+     ],
+     "min": 0.75
+    },
+    "reps": 3
+   },
+   "elastica": true,
+   "inicio": 38.08,
+   "tipo": "sil",
+   "id": "c16"
+  },
+  {
+   "paso": 7,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-013"
+   },
+   "voz": "b-c3-013",
+   "inicio": 38.08,
+   "dur": 4.09,
+   "id": "c17"
+  },
+  {
+   "paso": 7,
+   "pista": "teclado",
+   "v1": {
+    "demo": {
+     "notas": [
+      "p",
+      "p",
+      "p",
+      "p"
+     ],
+     "bpm": 60,
+     "tic": true
+    }
+   },
+   "inicio": 42.17,
+   "id": "c18"
+  },
+  {
+   "paso": 8,
+   "pista": "texto_guia",
+   "v1": {
+    "hojaHtml": "salmo",
+    "puno": true
+   },
+   "inicio": 42.17,
+   "id": "c19"
+  },
+  {
+   "paso": 9,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-014"
+   },
+   "voz": "b-c3-014",
+   "inicio": 42.17,
+   "dur": 4.09,
+   "id": "c20"
+  },
+  {
+   "paso": 9,
+   "pista": "espera",
+   "v1": {
+    "pausa": 4
+   },
+   "inicio": 46.26,
+   "dur": 4,
+   "id": "c21"
+  },
+  {
+   "paso": 10,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-015"
+   },
+   "voz": "b-c3-015",
+   "inicio": 50.26,
+   "dur": 3.77,
+   "id": "c22"
+  },
+  {
+   "paso": 10,
+   "pista": "texto_guia",
+   "v1": {
+    "puno": false,
+    "quitaHoja": true
+   },
+   "inicio": 54.03,
+   "id": "c23"
+  }
+ ]
+}

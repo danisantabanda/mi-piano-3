@@ -17,7 +17,6 @@
  },
  "clips": [
   {
-   "id": "c1",
    "paso": 0,
    "pista": "voz",
    "v1": {
@@ -25,10 +24,10 @@
    },
    "voz": "b-c2-018",
    "inicio": 0,
-   "dur": 3.05
+   "dur": 3.05,
+   "id": "c1"
   },
   {
-   "id": "c2",
    "paso": 0,
    "pista": "actividad",
    "v1": {
@@ -48,10 +47,10 @@
    },
    "elastica": true,
    "inicio": 3.05,
-   "tipo": "sost"
+   "tipo": "sost",
+   "id": "c2"
   },
   {
-   "id": "c3",
    "paso": 1,
    "pista": "voz",
    "v1": {
@@ -59,10 +58,10 @@
    },
    "voz": "b-c2-019",
    "inicio": 3.05,
-   "dur": 4.33
+   "dur": 4.33,
+   "id": "c3"
   },
   {
-   "id": "c4",
    "paso": 1,
    "pista": "actividad",
    "v1": {
@@ -82,10 +81,10 @@
    },
    "elastica": true,
    "inicio": 7.38,
-   "tipo": "sost"
+   "tipo": "sost",
+   "id": "c4"
   },
   {
-   "id": "c5",
    "paso": 2,
    "pista": "actividad",
    "v1": {
@@ -105,10 +104,10 @@
    },
    "elastica": true,
    "inicio": 7.38,
-   "tipo": "sost"
+   "tipo": "sost",
+   "id": "c5"
   },
   {
-   "id": "c6",
    "paso": 2,
    "pista": "voz",
    "v1": {
@@ -116,10 +115,10 @@
    },
    "voz": "b-c2-025",
    "inicio": 7.38,
-   "dur": 5.37
+   "dur": 5.37,
+   "id": "c6"
   },
   {
-   "id": "c7",
    "paso": 2,
    "pista": "teclado",
    "v1": {
@@ -132,10 +131,10 @@
      "bpm": 66
     }
    },
-   "inicio": 12.75
+   "inicio": 12.75,
+   "id": "c7"
   },
   {
-   "id": "c8",
    "paso": 3,
    "pista": "voz",
    "v1": {
@@ -143,10 +142,10 @@
    },
    "voz": "b-c2-020",
    "inicio": 12.75,
-   "dur": 4.73
+   "dur": 4.73,
+   "id": "c8"
   },
   {
-   "id": "c9",
    "paso": 3,
    "pista": "teclado",
    "v1": {
@@ -161,10 +160,10 @@
      "bpm": 66
     }
    },
-   "inicio": 17.48
+   "inicio": 17.48,
+   "id": "c9"
   },
   {
-   "id": "c10",
    "paso": 3,
    "pista": "actividad",
    "v1": {
@@ -186,7 +185,8 @@
    },
    "elastica": true,
    "inicio": 17.48,
-   "tipo": "sost"
+   "tipo": "sost",
+   "id": "c10"
   }
  ]
 }

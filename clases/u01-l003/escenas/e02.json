@@ -1,0 +1,158 @@
+{
+ "nombre": "Calentamiento: cinco dedos con silencio",
+ "tipo": "pasos",
+ "escenario": {
+  "fondo": "sala-dia",
+  "tira": 2,
+  "kb": {
+   "grande": true,
+   "lo": 48,
+   "hi": 84
+  },
+  "bach": [
+   "rodillas",
+   "m",
+   "der"
+  ]
+ },
+ "clips": [
+  {
+   "paso": 0,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-001"
+   },
+   "voz": "b-c3-001",
+   "inicio": 0,
+   "dur": 5.13,
+   "id": "c1"
+  },
+  {
+   "paso": 0,
+   "pista": "teclado",
+   "v1": {
+    "demo": {
+     "notas": [
+      60,
+      62,
+      64,
+      "p",
+      65,
+      67,
+      65,
+      "p",
+      64,
+      62,
+      60,
+      "p"
+     ],
+     "bpm": 60,
+     "tic": true
+    }
+   },
+   "inicio": 5.13,
+   "id": "c2"
+  },
+  {
+   "paso": 1,
+   "pista": "actividad",
+   "v1": {
+    "sil": {
+     "tag": "cinco dedos con silencio, imitando",
+     "notas": [
+      60,
+      62,
+      64,
+      "p",
+      65,
+      67,
+      65,
+      "p",
+      64,
+      62,
+      60,
+      "p"
+     ],
+     "bpm": 60,
+     "min": 0.6
+    }
+   },
+   "elastica": true,
+   "inicio": 5.13,
+   "tipo": "sil",
+   "id": "c3"
+  },
+  {
+   "paso": 2,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-002"
+   },
+   "voz": "b-c3-002",
+   "inicio": 5.13,
+   "dur": 3.21,
+   "id": "c4"
+  },
+  {
+   "paso": 2,
+   "pista": "actividad",
+   "v1": {
+    "sil": {
+     "tag": "cinco dedos con silencio, más rápido",
+     "notas": [
+      60,
+      62,
+      64,
+      "p",
+      65,
+      67,
+      65,
+      "p",
+      64,
+      62,
+      60,
+      "p"
+     ],
+     "bpm": 66,
+     "min": 0.6
+    }
+   },
+   "elastica": true,
+   "inicio": 8.34,
+   "tipo": "sil",
+   "id": "c5"
+  },
+  {
+   "paso": 3,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-003"
+   },
+   "voz": "b-c3-003",
+   "inicio": 8.34,
+   "dur": 0.81,
+   "id": "c6"
+  },
+  {
+   "paso": 4,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-027"
+   },
+   "voz": "b-c3-027",
+   "inicio": 9.15,
+   "dur": 4.09,
+   "id": "c7"
+  },
+  {
+   "paso": 4,
+   "pista": "espera",
+   "v1": {
+    "brazos": 4
+   },
+   "inicio": 13.24,
+   "dur": 4,
+   "id": "c8"
+  }
+ ]
+}

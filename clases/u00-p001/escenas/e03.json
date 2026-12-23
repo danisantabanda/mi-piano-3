@@ -1,0 +1,351 @@
+{
+ "nombre": "Lo nuevo: llega Tic, una tecla en cada tic",
+ "tipo": "pasos",
+ "escenario": {
+  "fondo": "sala-dia",
+  "tira": 2,
+  "kb": {
+   "grande": true,
+   "lo": 48,
+   "hi": 84
+  },
+  "bach": [
+   "rodillas",
+   "m",
+   "der"
+  ]
+ },
+ "clips": [
+  {
+   "paso": 0,
+   "pista": "voz",
+   "v1": {
+    "voz": "bp3-001"
+   },
+   "voz": "bp3-001",
+   "inicio": 0,
+   "dur": 3.21,
+   "id": "c1"
+  },
+  {
+   "paso": 0,
+   "pista": "personaje",
+   "v1": {
+    "tic": {
+     "pose": "vuela",
+     "x": 560,
+     "y": 110,
+     "esc": 0.7
+    }
+   },
+   "inicio": 3.21,
+   "id": "c2"
+  },
+  {
+   "paso": 0,
+   "pista": "espera",
+   "v1": {
+    "pausa": 1
+   },
+   "inicio": 3.21,
+   "dur": 1,
+   "id": "c3"
+  },
+  {
+   "paso": 1,
+   "pista": "voz",
+   "v1": {
+    "voz": "bp3-002"
+   },
+   "voz": "bp3-002",
+   "inicio": 4.21,
+   "dur": 3.61,
+   "id": "c4"
+  },
+  {
+   "paso": 1,
+   "pista": "personaje",
+   "v1": {
+    "tic": {
+     "pose": "posado",
+     "x": 690,
+     "y": 270,
+     "esc": 0.6
+    }
+   },
+   "inicio": 7.82,
+   "id": "c5"
+  },
+  {
+   "paso": 2,
+   "pista": "voz",
+   "v1": {
+    "voz": "bp1-021"
+   },
+   "voz": "bp1-021",
+   "inicio": 7.82,
+   "dur": 4.01,
+   "id": "c6"
+  },
+  {
+   "paso": 2,
+   "pista": "actividad",
+   "v1": {
+    "pulso": {
+     "tag": "una tecla en cada tic",
+     "bpm": 60,
+     "ticks": 12,
+     "min": 0.6
+    }
+   },
+   "elastica": true,
+   "inicio": 11.83,
+   "tipo": "pulso",
+   "id": "c7"
+  },
+  {
+   "paso": 3,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c1-012"
+   },
+   "voz": "b-c1-012",
+   "inicio": 11.83,
+   "dur": 2.33,
+   "id": "c8"
+  },
+  {
+   "paso": 3,
+   "pista": "actividad",
+   "v1": {
+    "pulso": {
+     "tag": "más despacio",
+     "bpm": 48,
+     "ticks": 6,
+     "min": 0.6
+    }
+   },
+   "elastica": true,
+   "inicio": 14.16,
+   "tipo": "pulso",
+   "id": "c9"
+  },
+  {
+   "paso": 4,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c1-013"
+   },
+   "voz": "b-c1-013",
+   "inicio": 14.16,
+   "dur": 1.77,
+   "id": "c10"
+  },
+  {
+   "paso": 4,
+   "pista": "actividad",
+   "v1": {
+    "pulso": {
+     "tag": "más rápido",
+     "bpm": 76,
+     "ticks": 12,
+     "min": 0.6
+    }
+   },
+   "elastica": true,
+   "inicio": 15.93,
+   "tipo": "pulso",
+   "id": "c11"
+  },
+  {
+   "paso": 5,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-gen-b021"
+   },
+   "voz": "b-gen-b021",
+   "inicio": 15.93,
+   "dur": 2.49,
+   "id": "c12"
+  },
+  {
+   "paso": 5,
+   "pista": "actividad",
+   "v1": {
+    "pulso": {
+     "tag": "la otra mano",
+     "bpm": 60,
+     "ticks": 12,
+     "min": 0.6
+    }
+   },
+   "elastica": true,
+   "inicio": 18.42,
+   "tipo": "pulso",
+   "id": "c13"
+  },
+  {
+   "paso": 6,
+   "pista": "voz",
+   "v1": {
+    "voz": "bp1-022"
+   },
+   "voz": "bp1-022",
+   "inicio": 18.42,
+   "dur": 4.49,
+   "id": "c14"
+  },
+  {
+   "paso": 6,
+   "pista": "actividad",
+   "v1": {
+    "pulso": {
+     "tag": "como un tambor",
+     "bpm": 60,
+     "ticks": 12,
+     "min": 0.6
+    }
+   },
+   "elastica": true,
+   "inicio": 22.91,
+   "tipo": "pulso",
+   "id": "c15"
+  },
+  {
+   "paso": 7,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c1-009"
+   },
+   "voz": "b-c1-009",
+   "inicio": 22.91,
+   "dur": 4.81,
+   "id": "c16"
+  },
+  {
+   "paso": 7,
+   "pista": "espera",
+   "v1": {
+    "pausa": 1.5
+   },
+   "inicio": 27.72,
+   "dur": 1.5,
+   "id": "c17"
+  },
+  {
+   "paso": 8,
+   "pista": "voz",
+   "v1": {
+    "voz": "bp1-023"
+   },
+   "voz": "bp1-023",
+   "inicio": 29.22,
+   "dur": 4.01,
+   "id": "c18"
+  },
+  {
+   "paso": 8,
+   "pista": "actividad",
+   "v1": {
+    "pulso": {
+     "tag": "Tic se esconde",
+     "bpm": 60,
+     "bpmRep": [
+      60,
+      66,
+      60,
+      72
+     ],
+     "ticks": 12,
+     "esconde": 4,
+     "escondeRep": [
+      4,
+      4,
+      2,
+      2
+     ],
+     "min": 0.5
+    },
+    "reps": 4
+   },
+   "elastica": true,
+   "inicio": 33.23,
+   "tipo": "pulso",
+   "id": "c19"
+  },
+  {
+   "paso": 9,
+   "pista": "voz",
+   "v1": {
+    "voz": "bp1-024"
+   },
+   "voz": "bp1-024",
+   "inicio": 33.23,
+   "dur": 4.25,
+   "id": "c20"
+  },
+  {
+   "paso": 9,
+   "pista": "actividad",
+   "v1": {
+    "pulso": {
+     "tag": "arriba y abajo",
+     "bpm": 60,
+     "ticks": 8,
+     "zonas": [
+      "a",
+      "a",
+      "a",
+      "a",
+      "g",
+      "g",
+      "g",
+      "g"
+     ],
+     "min": 0.6
+    }
+   },
+   "elastica": true,
+   "inicio": 37.48,
+   "tipo": "pulso",
+   "id": "c21"
+  },
+  {
+   "paso": 10,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c1-118"
+   },
+   "voz": "b-c1-118",
+   "inicio": 37.48,
+   "dur": 2.93,
+   "id": "c22"
+  },
+  {
+   "paso": 10,
+   "pista": "actividad",
+   "v1": {
+    "lleva": {
+     "tag": "David manda",
+     "notas": 4
+    },
+    "reps": 3
+   },
+   "elastica": true,
+   "inicio": 40.41,
+   "tipo": "lleva",
+   "id": "c23"
+  },
+  {
+   "paso": 11,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-gen-b067"
+   },
+   "voz": "b-gen-b067",
+   "inicio": 40.41,
+   "dur": 2.65,
+   "id": "c24"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "nombre": "La guía en papel",
+ "tipo": "guia",
+ "clips": [
+  {
+   "pista": "plantilla",
+   "plantilla": "guia",
+   "v1": {},
+   "id": "c1"
+  },
+  {
+   "pista": "texto_guia",
+   "v1": {
+    "hoja": "sarah-l3"
+   },
+   "id": "c2"
+  },
+  {
+   "pista": "voz",
+   "v1": {
+    "voces": [
+     "b-c3-016",
+     "b-c3-017",
+     "b-c3-018",
+     "b-c3-019"
+    ]
+   },
+   "id": "c3"
+  }
+ ]
+}

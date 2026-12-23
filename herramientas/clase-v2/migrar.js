@@ -20,7 +20,28 @@ const ACTIVIDAD = ['ej', 'sost', 'pulso', 'sil', 'lleva', 'libre'];
 const personajeDe = id => /^m-/.test(id) ? 'mozart' : /^t-/.test(id) ? 'tic' : 'bach';
 const hash = t => crypto.createHash('sha1').update(String(t)).digest('hex').slice(0, 8);
 const e2 = n => 'e' + String(n).padStart(2, '0');
-const existeVoz = (id) => ['bach', 'mozart', 'tic'].some(c => ['mp3', 'ogg'].some(x => fs.existsSync(path.join(ROOT, 'voces/clase-1', c, id + '.' + x))));
+const CARPETAS_VOZ = ['clase-1/bach', 'clase-1/mozart', 'clase-1/tic', 'banco', 'beethoven'];
+const existeVoz = (id) => CARPETAS_VOZ.some(c => ['mp3', 'ogg'].some(x => fs.existsSync(path.join(ROOT, 'voces', c, id + '.' + x))));
+
+// Convierte una lista de pasos v1 en clips (compartido por «pasos» y por el `antes` del dúo). cur.t = reloj del ripple.
+function clipsDePasos(pasos, esc, mas, nota, cur) {
+  pasos.forEach((p, j) => {
+    const porPista = {};
+    Object.keys(p).forEach(k => { const pi = PISTA_DE[k] || 'otros'; (porPista[pi] = porPista[pi] || {})[k] = p[k]; });
+    const claves = Object.keys(p);
+    // reps/demoCada/siFalla acompañan a la actividad aunque no la nombren; si no hay actividad, pasan a «espera»
+    if (!claves.some(k => ACTIVIDAD.includes(k)) && porPista.actividad) { Object.keys(porPista.actividad).forEach(k => { (porPista.espera = porPista.espera || {})[k] = porPista.actividad[k]; }); delete porPista.actividad; }
+    Object.keys(porPista).forEach(pi => {
+      const frag = porPista[pi], clip = { paso: j, pista: pi, v1: frag };
+      const idv = frag.voz || frag.moz;
+      if (pi === 'voz') { nota(idv); clip.voz = idv; clip.inicio = +cur.t.toFixed(2); clip.dur = DUR[idv] != null ? DUR[idv] : null; if (clip.dur != null) cur.t += clip.dur; }
+      else if (pi === 'actividad') { clip.elastica = true; clip.inicio = +cur.t.toFixed(2); clip.tipo = ACTIVIDAD.find(k => frag[k]) || 'ej'; }
+      else if (pi === 'espera') { const s = frag.pausa || frag.brazos || frag.pausaAntes || 0; clip.inicio = +cur.t.toFixed(2); clip.dur = s; cur.t += s; }
+      else clip.inicio = +cur.t.toFixed(2);
+      mas(clip);
+    });
+  });
+}
 
 function aV2(D) {
   const voces = {}, uso = new Set();
@@ -29,30 +50,25 @@ function aV2(D) {
     const esc = { nombre: m.nombre, tipo: m.tipo };
     if (m.escena) esc.escenario = m.escena;
     if (m.tipo !== 'pasos') {
-      // bienvenida, guía, dúo y cierre: por ahora una plantilla con sus datos tal cual (pasan a clips en una vuelta siguiente)
-      const props = Object.assign({}, m); delete props.nombre; delete props.tipo; delete props.escena;
-      esc.clips = [{ id: 'c1', pista: 'plantilla', plantilla: m.tipo, v1: props }];
-      JSON.stringify(m, (k, v) => { if (k === 'voz' || k === 'moz') nota(v); return v; });
-      (Array.isArray(m.voces) ? m.voces : Object.values(m.voces || {}).flat()).forEach(nota);
+      // bienvenida, guía, dúo y cierre: cada dato del momento es un clip en su pista (el fragmento v1 va dentro del clip).
+      // En el dúo, `antes` son pasos como los de «pasos». Lo que ningún clip nombra queda en un clip «plantilla».
+      esc.clips = []; let n = 0, t = 0;
+      const PISTA_M = { titulo: 'texto_guia', hoy: 'voz', prox: 'voz', textoHoy: 'texto_guia', textoProx: 'texto_guia', dib: 'dibujo', hoja: 'texto_guia', voces: 'voz' };
+      const mas = (clip) => { clip.id = 'c' + (++n); esc.clips.push(clip); return clip; };
+      mas({ pista: 'plantilla', plantilla: m.tipo, v1: {} });
+      Object.keys(m).forEach(k => {
+        if (k === 'nombre' || k === 'tipo' || k === 'escena') return;
+        if (k === 'antes' && Array.isArray(m.antes) && m.antes.length) { clipsDePasos(m.antes, esc, mas, nota, { t }); return; }
+        const pi = PISTA_M[k] || 'otros', c = mas({ pista: pi, v1: { [k]: m[k] } });
+        // «hoy» tiene una voz por niño (id-s, id-d); «prox» una sola
+        if (k === 'prox') { c.voz = m.prox; nota(m.prox); }
+        if (k === 'hoy') { c.voces_por_nino = {}; (D.para || []).forEach(q => { const id = m.hoy + '-' + (q === 'david' ? 'd' : 's'); c.voces_por_nino[q] = id; nota(id); }); }
+        if (k === 'voces') (Array.isArray(m.voces) ? m.voces : Object.values(m.voces || {}).flat()).forEach(nota);
+      });
       return { archivo: e2(i + 1), esc };
     }
-    esc.clips = []; let t = 0, n = 0;
-    (m.pasos || []).forEach((p, j) => {
-      const porPista = {};
-      Object.keys(p).forEach(k => { const pi = PISTA_DE[k] || 'otros'; (porPista[pi] = porPista[pi] || {})[k] = p[k]; });
-      const claves = Object.keys(p);
-      // reps/demoCada/siFalla acompañan a la actividad aunque no la nombren; si no hay actividad, quedan donde estén
-      if (!claves.some(k => ACTIVIDAD.includes(k)) && porPista.actividad) { Object.keys(porPista.actividad).forEach(k => { (porPista.espera = porPista.espera || {})[k] = porPista.actividad[k]; }); delete porPista.actividad; }
-      Object.keys(porPista).forEach(pi => {
-        const frag = porPista[pi], clip = { id: 'c' + (++n), paso: j, pista: pi, v1: frag };
-        const idv = frag.voz || frag.moz;
-        if (pi === 'voz') { nota(idv); clip.voz = idv; clip.inicio = +t.toFixed(2); clip.dur = DUR[idv] != null ? DUR[idv] : null; if (clip.dur != null) t += clip.dur; }
-        else if (pi === 'actividad') { clip.elastica = true; clip.inicio = +t.toFixed(2); clip.tipo = ACTIVIDAD.find(k => frag[k]) || 'ej'; }
-        else if (pi === 'espera') { const s = frag.pausa || frag.brazos || frag.pausaAntes || 0; clip.inicio = +t.toFixed(2); clip.dur = s; t += s; }
-        else clip.inicio = +t.toFixed(2);
-        esc.clips.push(clip);
-      });
-    });
+    esc.clips = []; const cur = { t: 0 }; let n = 0; const mas = (clip) => { clip.id = 'c' + (++n); esc.clips.push(clip); return clip; };
+    clipsDePasos(m.pasos || [], esc, mas, nota, cur);
     return { archivo: e2(i + 1), esc };
   });
   Object.keys(D.textos || {}).forEach(id => { voces[id] = { texto: D.textos[id] }; });
@@ -72,7 +88,12 @@ function aV1(V2) {
   D.momentos = V2.clase.escenas.map(a => {
     const e = V2.escenas[a], m = { nombre: e.nombre, tipo: e.tipo };
     if (e.escenario) m.escena = e.escenario;
-    if (e.tipo !== 'pasos') { Object.assign(m, e.clips[0].v1); return m; }
+    if (e.tipo !== 'pasos') {
+      const antes = []; let hay = false;
+      e.clips.forEach(c => { if (c.paso != null) { hay = true; antes[c.paso] = Object.assign(antes[c.paso] || {}, c.v1); } else Object.assign(m, c.v1); });
+      if (hay) m.antes = antes;
+      return m;
+    }
     const pasos = []; e.clips.forEach(c => { pasos[c.paso] = Object.assign(pasos[c.paso] || {}, c.v1); });
     m.pasos = pasos; return m;
   });

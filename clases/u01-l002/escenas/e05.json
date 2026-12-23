@@ -3,11 +3,21 @@
  "tipo": "guia",
  "clips": [
   {
-   "id": "c1",
    "pista": "plantilla",
    "plantilla": "guia",
+   "v1": {},
+   "id": "c1"
+  },
+  {
+   "pista": "texto_guia",
    "v1": {
-    "hoja": "sarah-l2",
+    "hoja": "sarah-l2"
+   },
+   "id": "c2"
+  },
+  {
+   "pista": "voz",
+   "v1": {
     "voces": {
      "sarah": [
       "b-c2-014",
@@ -22,7 +32,8 @@
       "b-c2-028"
      ]
     }
-   }
+   },
+   "id": "c3"
   }
  ]
 }

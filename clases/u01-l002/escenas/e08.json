@@ -3,17 +3,57 @@
  "tipo": "cierre",
  "clips": [
   {
-   "id": "c1",
    "pista": "plantilla",
    "plantilla": "cierre",
+   "v1": {},
+   "id": "c1"
+  },
+  {
+   "pista": "texto_guia",
    "v1": {
-    "titulo": "Lección 2",
-    "hoy": "b-c2-022",
-    "prox": "b-c2-023",
-    "textoHoy": "Hoy: la blanca, que dice taaan.",
-    "textoProx": "Próxima lección: un silencio.",
-    "dib": "blanca"
+    "titulo": "Lección 2"
+   },
+   "id": "c2"
+  },
+  {
+   "pista": "voz",
+   "v1": {
+    "hoy": "b-c2-022"
+   },
+   "id": "c3",
+   "voces_por_nino": {
+    "sarah": "b-c2-022-s",
+    "david": "b-c2-022-d"
    }
+  },
+  {
+   "pista": "voz",
+   "v1": {
+    "prox": "b-c2-023"
+   },
+   "id": "c4",
+   "voz": "b-c2-023"
+  },
+  {
+   "pista": "texto_guia",
+   "v1": {
+    "textoHoy": "Hoy: la blanca, que dice taaan."
+   },
+   "id": "c5"
+  },
+  {
+   "pista": "texto_guia",
+   "v1": {
+    "textoProx": "Próxima lección: un silencio."
+   },
+   "id": "c6"
+  },
+  {
+   "pista": "dibujo",
+   "v1": {
+    "dib": "blanca"
+   },
+   "id": "c7"
   }
  ]
 }

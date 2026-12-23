@@ -1,0 +1,317 @@
+{
+ "nombre": "Juegos con Tic",
+ "tipo": "pasos",
+ "escenario": {
+  "fondo": "sala-dia",
+  "tira": 2,
+  "kb": {
+   "grande": true,
+   "lo": 48,
+   "hi": 84
+  },
+  "bach": [
+   "rodillas",
+   "m",
+   "der"
+  ]
+ },
+ "clips": [
+  {
+   "paso": 0,
+   "pista": "voz",
+   "v1": {
+    "voz": "bp3-005"
+   },
+   "voz": "bp3-005",
+   "inicio": 0,
+   "dur": 3.45,
+   "id": "c1"
+  },
+  {
+   "paso": 0,
+   "pista": "personaje",
+   "v1": {
+    "tic": {
+     "pose": "posado",
+     "x": 690,
+     "y": 270,
+     "esc": 0.6
+    }
+   },
+   "inicio": 3.45,
+   "id": "c2"
+  },
+  {
+   "paso": 0,
+   "pista": "actividad",
+   "v1": {
+    "pulso": {
+     "tag": "Tic cambia",
+     "bpm": 60,
+     "bpmRep": [
+      60,
+      76,
+      48
+     ],
+     "ticks": 12,
+     "min": 0.6
+    },
+    "reps": 3
+   },
+   "elastica": true,
+   "inicio": 3.45,
+   "tipo": "pulso",
+   "id": "c3"
+  },
+  {
+   "paso": 1,
+   "pista": "voz",
+   "v1": {
+    "voz": "bp1-025"
+   },
+   "voz": "bp1-025",
+   "inicio": 3.45,
+   "dur": 3.85,
+   "id": "c4"
+  },
+  {
+   "paso": 1,
+   "pista": "actividad",
+   "v1": {
+    "pulso": {
+     "tag": "sigue la luz",
+     "bpm": 60,
+     "ticks": 16,
+     "zonas": [
+      "m",
+      "m",
+      "m",
+      "m",
+      "a",
+      "a",
+      "a",
+      "a",
+      "g",
+      "g",
+      "g",
+      "g",
+      "m",
+      "m",
+      "m",
+      "m"
+     ],
+     "min": 0.6
+    }
+   },
+   "elastica": true,
+   "inicio": 7.3,
+   "tipo": "pulso",
+   "id": "c5"
+  },
+  {
+   "paso": 2,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-gen-b021"
+   },
+   "voz": "b-gen-b021",
+   "inicio": 7.3,
+   "dur": 2.49,
+   "id": "c6"
+  },
+  {
+   "paso": 2,
+   "pista": "actividad",
+   "v1": {
+    "pulso": {
+     "tag": "sigue la luz, otra mano",
+     "bpm": 66,
+     "ticks": 16,
+     "zonas": [
+      "m",
+      "m",
+      "m",
+      "m",
+      "g",
+      "g",
+      "g",
+      "g",
+      "a",
+      "a",
+      "a",
+      "a",
+      "m",
+      "m",
+      "m",
+      "m"
+     ],
+     "min": 0.6
+    }
+   },
+   "elastica": true,
+   "inicio": 9.79,
+   "tipo": "pulso",
+   "id": "c7"
+  },
+  {
+   "paso": 3,
+   "pista": "voz",
+   "v1": {
+    "voz": "bp1-025"
+   },
+   "voz": "bp1-025",
+   "inicio": 9.79,
+   "dur": 3.85,
+   "id": "c8"
+  },
+  {
+   "paso": 3,
+   "pista": "actividad",
+   "v1": {
+    "pulso": {
+     "tag": "sigue la luz, de nuevo",
+     "bpm": 72,
+     "ticks": 16,
+     "zonas": [
+      "g",
+      "g",
+      "g",
+      "g",
+      "m",
+      "m",
+      "m",
+      "m",
+      "a",
+      "a",
+      "a",
+      "a",
+      "m",
+      "m",
+      "m",
+      "m"
+     ],
+     "min": 0.6
+    }
+   },
+   "elastica": true,
+   "inicio": 13.64,
+   "tipo": "pulso",
+   "id": "c9"
+  },
+  {
+   "paso": 4,
+   "pista": "voz",
+   "v1": {
+    "voz": "bp3-005"
+   },
+   "voz": "bp3-005",
+   "inicio": 13.64,
+   "dur": 3.45,
+   "id": "c10"
+  },
+  {
+   "paso": 4,
+   "pista": "actividad",
+   "v1": {
+    "pulso": {
+     "tag": "Tic cambia otra vez",
+     "bpm": 66,
+     "bpmRep": [
+      66,
+      52,
+      80
+     ],
+     "ticks": 12,
+     "min": 0.6
+    },
+    "reps": 3
+   },
+   "elastica": true,
+   "inicio": 17.09,
+   "tipo": "pulso",
+   "id": "c11"
+  },
+  {
+   "paso": 5,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-gen-b021"
+   },
+   "voz": "b-gen-b021",
+   "inicio": 17.09,
+   "dur": 2.49,
+   "id": "c12"
+  },
+  {
+   "paso": 5,
+   "pista": "actividad",
+   "v1": {
+    "pulso": {
+     "tag": "sigue la luz, arriba y abajo",
+     "bpm": 60,
+     "ticks": 16,
+     "zonas": [
+      "a",
+      "a",
+      "a",
+      "a",
+      "g",
+      "g",
+      "g",
+      "g",
+      "a",
+      "a",
+      "a",
+      "a",
+      "m",
+      "m",
+      "m",
+      "m"
+     ],
+     "min": 0.6
+    }
+   },
+   "elastica": true,
+   "inicio": 19.58,
+   "tipo": "pulso",
+   "id": "c13"
+  },
+  {
+   "paso": 6,
+   "pista": "voz",
+   "v1": {
+    "voz": "bp1-026"
+   },
+   "voz": "bp1-026",
+   "inicio": 19.58,
+   "dur": 4.33,
+   "id": "c14"
+  },
+  {
+   "paso": 6,
+   "pista": "actividad",
+   "v1": {
+    "lleva": {
+     "tag": "despierta a Tic",
+     "notas": 4
+    },
+    "reps": 3
+   },
+   "elastica": true,
+   "inicio": 23.91,
+   "tipo": "lleva",
+   "id": "c15"
+  },
+  {
+   "paso": 7,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-gen-b073"
+   },
+   "voz": "b-gen-b073",
+   "inicio": 23.91,
+   "dur": 2.57,
+   "id": "c16"
+  }
+ ]
+}

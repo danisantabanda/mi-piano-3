@@ -9,7 +9,26 @@ for (const id of ids) {
   const v2disco = JSON.parse(JSON.stringify(V2));
   const ok = M.canon(M.aV1(v2disco)) === M.canon(D);
   const sinVoz = Object.keys(V2.voces).filter(v => V2.voces[v].estado === 'sin_generar');
-  console.log((ok ? 'OK  ' : 'MAL ') + id + ' · voces sin archivo: ' + sinVoz.length + (sinVoz.length ? ' (' + sinVoz.slice(0, 4).join(', ') + '…)' : ''));
-  if (!ok) mal++;
+  console.log((ok && !sinVoz.length ? 'OK  ' : 'MAL ') + id + ' · voces sin archivo: ' + sinVoz.length + (sinVoz.length ? ' (' + sinVoz.slice(0, 4).join(', ') + '…)' : ''));
+  if (!ok || sinVoz.length) mal++; // un id de voz sin archivo hace fallar la prueba
+}
+// reglas de la plantilla «sketch del libro» (equipo/estudios/sketch-libro.md): se aplican a cada escena con tipo sketch_libro
+function sketch(clase, escenas) {
+  const R = require('../herramientas/clase-v2/plantillas/sketch-libro.json').reglas, errs = [], sk = Object.values(escenas).filter(e => e.tipo === 'sketch_libro');
+  if (sk.length > R.max_por_clase) errs.push('más de ' + R.max_por_clase + ' sketch');
+  sk.forEach(e => {
+    const fin = Math.max(0, ...e.clips.filter(c => c.dur != null).map(c => c.inicio + c.dur));
+    if (fin > R.dur_max_seg) errs.push(e.nombre + ': dura ' + fin + ' s (máx. ' + R.dur_max_seg + ')');
+    const toque = e.clips.filter(c => c.pista === 'actividad').map(c => c.inicio);
+    if (!toque.length || Math.min(...toque) > R.primer_toque_max_seg) errs.push(e.nombre + ': el primer toque debe llegar antes de ' + R.primer_toque_max_seg + ' s');
+    if (e.clips.some(c => c.pista === 'texto_guia')) errs.push(e.nombre + ': sin texto en pantalla');
+    e.clips.filter(c => c.pista === 'voz' && c.palabras > R.palabras_max_por_frase && !c.excepcion_palabras).forEach(c => errs.push(e.nombre + ': ' + c.voz + ' tiene ' + c.palabras + ' palabras (máx. ' + R.palabras_max_por_frase + ')'));
+  });
+  return errs;
+}
+{
+  const ej = require('../herramientas/clase-v2/plantillas/sketch-libro.json').ejemplo_l2, errs = sketch('ejemplo', { e1: ej });
+  console.log((errs.length ? 'MAL ' : 'OK  ') + 'plantilla sketch_libro (ejemplo L2)' + (errs.length ? ': ' + errs.join('; ') : ''));
+  if (errs.length) mal++;
 }
 process.exit(mal ? 1 : 0);

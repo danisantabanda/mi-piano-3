@@ -1,0 +1,58 @@
+{
+ "nombre": "Cierre",
+ "tipo": "cierre",
+ "clips": [
+  {
+   "pista": "plantilla",
+   "plantilla": "cierre",
+   "v1": {},
+   "id": "c1"
+  },
+  {
+   "pista": "texto_guia",
+   "v1": {
+    "titulo": "Preludio 1"
+   },
+   "id": "c2"
+  },
+  {
+   "pista": "voz",
+   "v1": {
+    "hoy": "bp3-007"
+   },
+   "id": "c3",
+   "voces_por_nino": {
+    "david": "bp3-007-d"
+   }
+  },
+  {
+   "pista": "voz",
+   "v1": {
+    "prox": "bp1-028"
+   },
+   "id": "c4",
+   "voz": "bp1-028"
+  },
+  {
+   "pista": "texto_guia",
+   "v1": {
+    "textoHoy": "Hoy: el corazón de la música."
+   },
+   "id": "c5"
+  },
+  {
+   "pista": "texto_guia",
+   "v1": {
+    "textoProx": "Mañana: viene Sansón."
+   },
+   "id": "c6"
+  },
+  {
+   "pista": "dibujo",
+   "v1": {
+    "dib": "corazon"
+   },
+   "id": "c7"
+  }
+ ]
+}

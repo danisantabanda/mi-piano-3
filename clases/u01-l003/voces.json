@@ -1,0 +1,198 @@
+{
+ "b-c3-001": {
+  "texto": "Despertamos los dedos. Tócame esto, igual que yo. Mira mi puño.",
+  "personaje": "bach",
+  "hash_texto": "5c2c8e21",
+  "dur": 5.13,
+  "estado": "generada"
+ },
+ "b-c3-002": {
+  "texto": "Otra vez, y el cuarto tic, quieto.",
+  "personaje": "bach",
+  "hash_texto": "4e17b5a1",
+  "dur": 3.21,
+  "estado": "generada"
+ },
+ "b-c3-003": {
+  "texto": "Así.",
+  "personaje": "bach",
+  "hash_texto": "846ec110",
+  "dur": 0.81,
+  "estado": "generada"
+ },
+ "b-c3-004": {
+  "texto": "¿Te acuerdas del sonido largo? Tócame MI, RE y DO largo.",
+  "personaje": "bach",
+  "hash_texto": "acb6f467",
+  "dur": 4.97,
+  "estado": "generada"
+ },
+ "b-c3-005": {
+  "texto": "Ahora con Tic: DO, RE, MI, MI, RE, DO.",
+  "personaje": "bach",
+  "hash_texto": "8a5f29cc",
+  "dur": 4.49,
+  "estado": "generada"
+ },
+ "b-c3-006": {
+  "texto": "Esta es la frase de Mozart. Tócala con su final largo.",
+  "personaje": "bach",
+  "hash_texto": "d267f1ed",
+  "dur": 4.17,
+  "estado": "generada"
+ },
+ "b-c3-007": {
+  "texto": "Mira a Tic. Tan, tan, tan… y ahora, mira mi puño.",
+  "personaje": "bach",
+  "hash_texto": "73ffd1e1",
+  "dur": 5.13,
+  "estado": "generada"
+ },
+ "b-c3-008": {
+  "texto": "Cuando el puño se cierra, la música descansa. Eso es un silencio.",
+  "personaje": "bach",
+  "hash_texto": "88cfe41a",
+  "dur": 5.69,
+  "estado": "generada"
+ },
+ "b-c3-009": {
+  "texto": "Ahora tú: palma, palma, palma, y puño.",
+  "personaje": "bach",
+  "hash_texto": "c02953b5",
+  "dur": 4.09,
+  "estado": "generada"
+ },
+ "b-c3-010": {
+  "texto": "El silencio dura lo mismo que una nota: un tic.",
+  "personaje": "bach",
+  "hash_texto": "53c784d6",
+  "dur": 4.33,
+  "estado": "generada"
+ },
+ "b-c3-011": {
+  "texto": "Toca un DO y espera un tic con el puño.",
+  "personaje": "bach",
+  "hash_texto": "db495ea2",
+  "dur": 3.21,
+  "estado": "generada"
+ },
+ "b-c3-012": {
+  "texto": "Tres notas y un silencio: DO, RE, MI, puño.",
+  "personaje": "bach",
+  "hash_texto": "d1ad528a",
+  "dur": 5.13,
+  "estado": "generada"
+ },
+ "b-c3-013": {
+  "texto": "Escucha: Tic sigue, aunque tú descanses.",
+  "personaje": "bach",
+  "hash_texto": "82b5724e",
+  "dur": 4.09,
+  "estado": "generada"
+ },
+ "b-c3-014": {
+  "texto": "Estad quietos, y conoced que yo soy Dios.",
+  "personaje": "bach",
+  "hash_texto": "80099f74",
+  "dur": 4.09,
+  "estado": "generada"
+ },
+ "b-c3-015": {
+  "texto": "La quietud también es una forma de escuchar a Dios.",
+  "personaje": "bach",
+  "hash_texto": "da480651",
+  "dur": 3.77,
+  "estado": "generada"
+ },
+ "b-c3-016": {
+  "texto": "Toma tu lápiz; hoy hay tres cosas en tu hoja.",
+  "personaje": "bach",
+  "hash_texto": "a59db658",
+  "dur": 3.69,
+  "estado": "generada"
+ },
+ "b-c3-017": {
+  "texto": "Primero, encierra cada silencio.",
+  "personaje": "bach",
+  "hash_texto": "f295f362",
+  "dur": 2.97,
+  "estado": "generada"
+ },
+ "b-c3-018": {
+  "texto": "Ahora, el cuadro del medio.",
+  "personaje": "bach",
+  "hash_texto": "339f8748",
+  "dur": 2.33,
+  "estado": "generada"
+ },
+ "b-c3-019": {
+  "texto": "Y dibuja un silencio en el pentagrama.",
+  "personaje": "bach",
+  "hash_texto": "95edf9e9",
+  "dur": 2.65,
+  "estado": "generada"
+ },
+ "b-c3-020": {
+  "texto": "DO, RE, MI, puño.",
+  "personaje": "bach",
+  "hash_texto": "9b8bb07f",
+  "dur": 2.65,
+  "estado": "generada"
+ },
+ "b-c3-021": {
+  "texto": "Ahora: DO, puño, MI, RE.",
+  "personaje": "bach",
+  "hash_texto": "ffedd471",
+  "dur": 3.85,
+  "estado": "generada"
+ },
+ "b-c3-022": {
+  "texto": "Cinco dedos con silencios, como yo.",
+  "personaje": "bach",
+  "hash_texto": "82baebb1",
+  "dur": 3.05,
+  "estado": "generada"
+ },
+ "b-c3-024": {
+  "texto": "Ahora el dúo con Mozart, igual que ayer.",
+  "personaje": "bach",
+  "hash_texto": "71021877",
+  "dur": 3.13,
+  "estado": "generada"
+ },
+ "b-c3-025-s": {
+  "texto": "Sarah, hoy aprendiste que el silencio también es música, y tu mano ya sabe descansar.",
+  "personaje": "bach",
+  "hash_texto": "47145a29",
+  "dur": 7.37,
+  "estado": "generada"
+ },
+ "b-c3-025-d": {
+  "texto": "David, hoy aprendiste que el silencio también es música, y tu mano ya sabe descansar.",
+  "personaje": "bach",
+  "hash_texto": "80fc8345",
+  "dur": 7.45,
+  "estado": "generada"
+ },
+ "b-c3-026": {
+  "texto": "Mañana, dos dedos tienen nombre nuevo.",
+  "personaje": "bach",
+  "hash_texto": "109b258c",
+  "dur": 3.21,
+  "estado": "generada"
+ },
+ "b-c3-027": {
+  "texto": "Brazo de fideo. Y la mano redonda, como siempre.",
+  "personaje": "bach",
+  "hash_texto": "7e534328",
+  "dur": 4.09,
+  "estado": "generada"
+ },
+ "b-c2-010": {
+  "texto": "Tócame un DO, y espera dos tics.",
+  "personaje": "bach",
+  "hash_texto": "d2b58859",
+  "dur": 3.61,
+  "estado": "generada"
+ }
+}

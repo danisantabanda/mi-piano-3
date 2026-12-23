@@ -1,0 +1,200 @@
+{
+ "bp3-001": {
+  "texto": "Escucha. Algo viene volando.",
+  "personaje": "bach",
+  "hash_texto": "4fc323e0",
+  "dur": 3.21,
+  "estado": "generada"
+ },
+ "bp3-002": {
+  "texto": "Es Tic. Hace tic, tic, tic.",
+  "personaje": "bach",
+  "hash_texto": "8cbe6f34",
+  "dur": 3.61,
+  "estado": "generada"
+ },
+ "bp3-005": {
+  "texto": "Tic va a cambiar. ¡Síguelo!",
+  "personaje": "bach",
+  "hash_texto": "a4842a0d",
+  "dur": 3.45,
+  "estado": "generada"
+ },
+ "bp3-007-d": {
+  "texto": "Hoy tu tambor tocó con el corazón de la música, David.",
+  "personaje": "bach",
+  "hash_texto": "7fc79ca5",
+  "dur": 4.97,
+  "estado": "generada"
+ },
+ "bp1-021": {
+  "texto": "Toca una tecla con cada tic. La que quieras.",
+  "personaje": "bach",
+  "hash_texto": "04cefc3d",
+  "dur": 4.01,
+  "estado": "generada"
+ },
+ "bp1-022": {
+  "texto": "Una mano, otra mano, como un tambor.",
+  "personaje": "bach",
+  "hash_texto": "bcba6757",
+  "dur": 4.49,
+  "estado": "generada"
+ },
+ "bp1-023": {
+  "texto": "Tic se esconde. Tú sigues solito.",
+  "personaje": "bach",
+  "hash_texto": "c24d3ef2",
+  "dur": 4.01,
+  "estado": "generada"
+ },
+ "bp1-024": {
+  "texto": "Ahora arriba… y ahora abajo.",
+  "personaje": "bach",
+  "hash_texto": "82f9f7fd",
+  "dur": 4.25,
+  "estado": "generada"
+ },
+ "bp1-025": {
+  "texto": "Sigue la luz, sin perder a Tic.",
+  "personaje": "bach",
+  "hash_texto": "118a6de2",
+  "dur": 3.85,
+  "estado": "generada"
+ },
+ "bp1-026": {
+  "texto": "Tic duerme. Toca parejito y se despierta.",
+  "personaje": "bach",
+  "hash_texto": "7e17906c",
+  "dur": 4.33,
+  "estado": "generada"
+ },
+ "bp1-027": {
+  "texto": "Esta es mi música. Tú tocas su corazón.",
+  "personaje": "bach",
+  "hash_texto": "a77bde4a",
+  "dur": 4.65,
+  "estado": "generada"
+ },
+ "bp1-028": {
+  "texto": "Mañana viene Sansón a jugar con Tic.",
+  "personaje": "bach",
+  "hash_texto": "94a944e7",
+  "dur": 3.45,
+  "estado": "generada"
+ },
+ "bp1-029": {
+  "texto": "Ahora, la hora del lápiz.",
+  "personaje": "bach",
+  "hash_texto": "24d223ef",
+  "dur": 3.13,
+  "estado": "generada"
+ },
+ "bp1-030": {
+  "texto": "Primera hojita. Colorea los ocho corazones, uno por cada tic.",
+  "personaje": "bach",
+  "hash_texto": "511132fd",
+  "dur": 6.33,
+  "estado": "generada"
+ },
+ "bp1-031": {
+  "texto": "Segunda hojita. Colorea la mano redonda.",
+  "personaje": "bach",
+  "hash_texto": "ffa3290c",
+  "dur": 4.41,
+  "estado": "generada"
+ },
+ "bp1-032": {
+  "texto": "Tercera hojita. Traza los puntos, uno tras otro, parejitos.",
+  "personaje": "bach",
+  "hash_texto": "5c51f782",
+  "dur": 6.01,
+  "estado": "generada"
+ },
+ "b-gen-b018": {
+  "texto": "Despertamos las manos. Hazlo igual que yo.",
+  "personaje": "bach",
+  "hash_texto": "9cd9eb4a",
+  "dur": 3.85,
+  "estado": "generada"
+ },
+ "b-gen-b019": {
+  "texto": "Los dedos dan un paseo por las teclas.",
+  "personaje": "bach",
+  "hash_texto": "300a6614",
+  "dur": 3.45,
+  "estado": "generada"
+ },
+ "b-gen-b021": {
+  "texto": "Ahora la otra mano.",
+  "personaje": "bach",
+  "hash_texto": "b2922432",
+  "dur": 2.49,
+  "estado": "generada"
+ },
+ "b-gen-b023": {
+  "texto": "Toca suave, como una pluma.",
+  "personaje": "bach",
+  "hash_texto": "17c3b25a",
+  "dur": 3.45,
+  "estado": "generada"
+ },
+ "b-gen-b066": {
+  "texto": "Así.",
+  "personaje": "bach",
+  "hash_texto": "846ec110",
+  "dur": 1.61,
+  "estado": "generada"
+ },
+ "b-gen-b067": {
+  "texto": "Lo oí clarito.",
+  "personaje": "bach",
+  "hash_texto": "e9590946",
+  "dur": 2.65,
+  "estado": "generada"
+ },
+ "b-gen-b073": {
+  "texto": "Escuché cada nota.",
+  "personaje": "bach",
+  "hash_texto": "d4cceaf9",
+  "dur": 2.57,
+  "estado": "generada"
+ },
+ "b-c2-024": {
+  "texto": "Brazo de fideo. Y ahora la mano redonda encima.",
+  "personaje": "bach",
+  "hash_texto": "feadc498",
+  "dur": 4.73,
+  "estado": "generada"
+ },
+ "b-c1-012": {
+  "personaje": "bach",
+  "banco": true,
+  "dur": 2.33,
+  "estado": "generada"
+ },
+ "b-c1-013": {
+  "personaje": "bach",
+  "banco": true,
+  "dur": 1.77,
+  "estado": "generada"
+ },
+ "b-c1-009": {
+  "personaje": "bach",
+  "banco": true,
+  "dur": 4.81,
+  "estado": "generada"
+ },
+ "b-c1-118": {
+  "personaje": "bach",
+  "banco": true,
+  "dur": 2.93,
+  "estado": "generada"
+ },
+ "b-gen-037": {
+  "personaje": "bach",
+  "banco": true,
+  "dur": 2.49,
+  "estado": "generada"
+ }
+}

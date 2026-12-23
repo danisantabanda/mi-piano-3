@@ -1,0 +1,58 @@
+{
+ "nombre": "Cierre",
+ "tipo": "cierre",
+ "clips": [
+  {
+   "pista": "plantilla",
+   "plantilla": "cierre",
+   "v1": {},
+   "id": "c1"
+  },
+  {
+   "pista": "texto_guia",
+   "v1": {
+    "titulo": "Lección 3"
+   },
+   "id": "c2"
+  },
+  {
+   "pista": "voz",
+   "v1": {
+    "hoy": "b-c3-025"
+   },
+   "id": "c3",
+   "voces_por_nino": {
+    "sarah": "b-c3-025-s"
+   }
+  },
+  {
+   "pista": "voz",
+   "v1": {
+    "prox": "b-c3-026"
+   },
+   "id": "c4",
+   "voz": "b-c3-026"
+  },
+  {
+   "pista": "texto_guia",
+   "v1": {
+    "textoHoy": "Hoy: el silencio, con el puño cerrado."
+   },
+   "id": "c5"
+  },
+  {
+   "pista": "texto_guia",
+   "v1": {
+    "textoProx": "Próxima lección: dos dedos con nombre nuevo."
+   },
+   "id": "c6"
+  },
+  {
+   "pista": "dibujo",
+   "v1": {
+    "dib": "silencio"
+   },
+   "id": "c7"
+  }
+ ]
+}

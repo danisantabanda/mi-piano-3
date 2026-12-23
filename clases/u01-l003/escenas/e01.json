@@ -1,0 +1,12 @@
+{
+ "nombre": "Bienvenida y postura",
+ "tipo": "bienvenida",
+ "clips": [
+  {
+   "pista": "plantilla",
+   "plantilla": "bienvenida",
+   "v1": {},
+   "id": "c1"
+  }
+ ]
+}

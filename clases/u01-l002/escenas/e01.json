@@ -3,10 +3,10 @@
  "tipo": "bienvenida",
  "clips": [
   {
-   "id": "c1",
    "pista": "plantilla",
    "plantilla": "bienvenida",
-   "v1": {}
+   "v1": {},
+   "id": "c1"
   }
  ]
 }

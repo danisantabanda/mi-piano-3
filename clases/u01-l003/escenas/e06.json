@@ -1,0 +1,179 @@
+{
+ "nombre": "Práctica dirigida",
+ "tipo": "pasos",
+ "escenario": {
+  "fondo": "sala-dia",
+  "tira": 2,
+  "kb": {
+   "grande": true,
+   "lo": 48,
+   "hi": 84
+  },
+  "bach": [
+   "rodillas",
+   "m",
+   "der"
+  ]
+ },
+ "clips": [
+  {
+   "paso": 0,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-020"
+   },
+   "voz": "b-c3-020",
+   "inicio": 0,
+   "dur": 2.65,
+   "id": "c1"
+  },
+  {
+   "paso": 0,
+   "pista": "actividad",
+   "v1": {
+    "sil": {
+     "tag": "ronda 1: DO RE MI y puño",
+     "notas": [
+      60,
+      62,
+      64,
+      "p",
+      60,
+      62,
+      64,
+      "p"
+     ],
+     "bpm": 56,
+     "min": 0.8
+    },
+    "reps": 2
+   },
+   "elastica": true,
+   "inicio": 2.65,
+   "tipo": "sil",
+   "id": "c2"
+  },
+  {
+   "paso": 1,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-021"
+   },
+   "voz": "b-c3-021",
+   "inicio": 2.65,
+   "dur": 3.85,
+   "id": "c3"
+  },
+  {
+   "paso": 1,
+   "pista": "teclado",
+   "v1": {
+    "demo": {
+     "notas": [
+      60,
+      "p",
+      64,
+      62
+     ],
+     "bpm": 60,
+     "tic": true
+    }
+   },
+   "inicio": 6.5,
+   "id": "c4"
+  },
+  {
+   "paso": 1,
+   "pista": "actividad",
+   "v1": {
+    "sil": {
+     "tag": "ronda 2: DO puño MI RE",
+     "notas": [
+      60,
+      "p",
+      64,
+      62,
+      60,
+      "p",
+      64,
+      62
+     ],
+     "bpm": 60,
+     "min": 0.8
+    },
+    "reps": 2
+   },
+   "elastica": true,
+   "inicio": 6.5,
+   "tipo": "sil",
+   "id": "c5"
+  },
+  {
+   "paso": 2,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-022"
+   },
+   "voz": "b-c3-022",
+   "inicio": 6.5,
+   "dur": 3.05,
+   "id": "c6"
+  },
+  {
+   "paso": 2,
+   "pista": "teclado",
+   "v1": {
+    "demo": {
+     "notas": [
+      60,
+      62,
+      "p",
+      64,
+      65,
+      "p",
+      67,
+      65,
+      "p",
+      64,
+      62,
+      "p"
+     ],
+     "bpm": 60,
+     "tic": true
+    }
+   },
+   "inicio": 9.55,
+   "id": "c7"
+  },
+  {
+   "paso": 2,
+   "pista": "actividad",
+   "v1": {
+    "sil": {
+     "tag": "ronda 3: cinco dedos con silencios",
+     "notas": [
+      60,
+      62,
+      "p",
+      64,
+      65,
+      "p",
+      67,
+      65,
+      "p",
+      64,
+      62,
+      "p"
+     ],
+     "bpm": 60,
+     "min": 0.75
+    },
+    "reps": 2
+   },
+   "elastica": true,
+   "inicio": 9.55,
+   "tipo": "sil",
+   "id": "c8"
+  }
+ ]
+}

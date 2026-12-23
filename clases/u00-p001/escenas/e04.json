@@ -1,0 +1,31 @@
+{
+ "nombre": "Hora del lápiz",
+ "tipo": "guia",
+ "clips": [
+  {
+   "pista": "plantilla",
+   "plantilla": "guia",
+   "v1": {},
+   "id": "c1"
+  },
+  {
+   "pista": "texto_guia",
+   "v1": {
+    "hoja": "david-pre1"
+   },
+   "id": "c2"
+  },
+  {
+   "pista": "voz",
+   "v1": {
+    "voces": [
+     "bp1-029",
+     "bp1-030",
+     "bp1-031",
+     "bp1-032"
+    ]
+   },
+   "id": "c3"
+  }
+ ]
+}

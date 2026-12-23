@@ -1,0 +1,48 @@
+{
+ "esquema": 2,
+ "motor_min": 1,
+ "codigo": null,
+ "id": "u01-l003",
+ "tipo": "l3",
+ "version": 1,
+ "unidad": "u01",
+ "nombre": "Lección 3",
+ "titulo": "El silencio que también suena",
+ "para": [
+  "sarah"
+ ],
+ "preludio": false,
+ "obra": {
+  "id": "k265-tema"
+ },
+ "topes": {
+  "total_min": 20,
+  "piano_min": 15
+ },
+ "entrega_al_repaso": [
+  "hab.silencio-negra",
+  "hab.cinco-dedos"
+ ],
+ "marca_dominado": {
+  "hab.silencio-negra": {
+   "ejercicio": "ronda 1: DO RE MI y puño",
+   "min": 0.8
+  }
+ },
+ "arte": [
+  "sala-dia",
+  "rincon-dia",
+  "sala-velas"
+ ],
+ "guia": "sarah-l3",
+ "escenas": [
+  "e01",
+  "e02",
+  "e03",
+  "e04",
+  "e05",
+  "e06",
+  "e07",
+  "e08"
+ ]
+}

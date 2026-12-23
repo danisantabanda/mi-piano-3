@@ -1,0 +1,248 @@
+{
+ "nombre": "Música de verdad: el pulso de la Invención",
+ "tipo": "pasos",
+ "escenario": {
+  "fondo": "sala-dia",
+  "tira": 2,
+  "kb": {
+   "grande": true,
+   "lo": 48,
+   "hi": 84
+  },
+  "bach": [
+   "rodillas",
+   "m",
+   "der"
+  ]
+ },
+ "clips": [
+  {
+   "paso": 0,
+   "pista": "voz",
+   "v1": {
+    "voz": "bp1-027"
+   },
+   "voz": "bp1-027",
+   "inicio": 0,
+   "dur": 4.65,
+   "id": "c1"
+  },
+  {
+   "paso": 0,
+   "pista": "espera",
+   "v1": {
+    "pausa": 1
+   },
+   "inicio": 4.65,
+   "dur": 1,
+   "id": "c2"
+  },
+  {
+   "paso": 1,
+   "pista": "musica_sfx",
+   "v1": {
+    "invencion": 22
+   },
+   "inicio": 5.65,
+   "id": "c3"
+  },
+  {
+   "paso": 1,
+   "pista": "actividad",
+   "v1": {
+    "pulso": {
+     "tag": "Invención: pasada 1",
+     "bpm": 38,
+     "ticks": 10,
+     "zonas": [
+      "g",
+      "g",
+      "g",
+      "g",
+      "g",
+      "g",
+      "g",
+      "g",
+      "g",
+      "g"
+     ],
+     "min": 0.6,
+     "entrada": 1.5
+    }
+   },
+   "elastica": true,
+   "inicio": 5.65,
+   "tipo": "pulso",
+   "id": "c4"
+  },
+  {
+   "paso": 2,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-gen-b021"
+   },
+   "voz": "b-gen-b021",
+   "inicio": 5.65,
+   "dur": 2.49,
+   "id": "c5"
+  },
+  {
+   "paso": 2,
+   "pista": "musica_sfx",
+   "v1": {
+    "invencion": 22
+   },
+   "inicio": 8.14,
+   "id": "c6"
+  },
+  {
+   "paso": 2,
+   "pista": "actividad",
+   "v1": {
+    "pulso": {
+     "tag": "Invención: pasada 2",
+     "bpm": 38,
+     "ticks": 10,
+     "zonas": [
+      "m",
+      "m",
+      "m",
+      "m",
+      "m",
+      "m",
+      "m",
+      "m",
+      "m",
+      "m"
+     ],
+     "min": 0.6,
+     "entrada": 1.5
+    }
+   },
+   "elastica": true,
+   "inicio": 8.14,
+   "tipo": "pulso",
+   "id": "c7"
+  },
+  {
+   "paso": 3,
+   "pista": "voz",
+   "v1": {
+    "voz": "bp1-023"
+   },
+   "voz": "bp1-023",
+   "inicio": 8.14,
+   "dur": 4.01,
+   "id": "c8"
+  },
+  {
+   "paso": 3,
+   "pista": "musica_sfx",
+   "v1": {
+    "invencion": 22
+   },
+   "inicio": 12.15,
+   "id": "c9"
+  },
+  {
+   "paso": 3,
+   "pista": "actividad",
+   "v1": {
+    "pulso": {
+     "tag": "Invención: pasada 3, sin Tic",
+     "bpm": 38,
+     "ticks": 10,
+     "zonas": [
+      "g",
+      "g",
+      "g",
+      "g",
+      "g",
+      "g",
+      "g",
+      "g",
+      "g",
+      "g"
+     ],
+     "esconde": 0,
+     "min": 0.5,
+     "entrada": 1.5
+    }
+   },
+   "elastica": true,
+   "inicio": 12.15,
+   "tipo": "pulso",
+   "id": "c10"
+  },
+  {
+   "paso": 4,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-gen-b021"
+   },
+   "voz": "b-gen-b021",
+   "inicio": 12.15,
+   "dur": 2.49,
+   "id": "c11"
+  },
+  {
+   "paso": 4,
+   "pista": "musica_sfx",
+   "v1": {
+    "invencion": 22
+   },
+   "inicio": 14.64,
+   "id": "c12"
+  },
+  {
+   "paso": 4,
+   "pista": "actividad",
+   "v1": {
+    "pulso": {
+     "tag": "Invención: pasada 2 bis",
+     "bpm": 38,
+     "ticks": 10,
+     "zonas": [
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a"
+     ],
+     "min": 0.6,
+     "entrada": 1.5
+    }
+   },
+   "elastica": true,
+   "inicio": 14.64,
+   "tipo": "pulso",
+   "id": "c13"
+  },
+  {
+   "paso": 5,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-gen-037"
+   },
+   "voz": "b-gen-037",
+   "inicio": 14.64,
+   "dur": 2.49,
+   "id": "c14"
+  },
+  {
+   "paso": 5,
+   "pista": "espera",
+   "v1": {
+    "pausa": 1
+   },
+   "inicio": 17.13,
+   "dur": 1,
+   "id": "c15"
+  }
+ ]
+}
