@@ -146,3 +146,5 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - 23-dic (Daniel): PROGRESIÓN. De una clase a otra crecen las notas que el niño toca solo, y el total nunca baja de la cantidad de la primera clase.
 - 23-dic (Daniel): si no logra algo, repite una vez y hasta dos; luego avanza (con repaso). Reemplaza «la siguiente abre solo si está dominada».
 - 23-dic (Daniel): en las primeras clases (Preludios) no aparece Bach, solo Tic.
+
+- 23-dic (Daniel, tarjeta): David conoce a Bach en la 1.1. Los ocho Preludios los lleva Tic, sin figura ni voz de Bach (queda sin efecto «Bach desde la 0.5»).
