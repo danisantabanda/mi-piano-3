@@ -219,7 +219,7 @@ const marca=(i,c)=>{const g=$(`#hoja .nt[data-i="${i}"]`);if(g)g.setAttribute('c
 let hojaN=-1;const pagina=n=>{if(n===hojaN)return;if(n===1&&hojaN===0&&$('#hoja').classList.contains('on'))son('pagina','fx',0,.55);hojaN=n;for(const k of [0,1])$('#pag'+k).classList.toggle('on',k===n)};
 const limpiaHoja=()=>{for(let i=0;i<49;i++)marca(i,'');pagina(0)};
 /* ---------- primera vuelta: el niño lleva la melodía a su paso; Bach (izquierda) y Mozart (la misma melodía, una octava arriba) lo siguen. Sin clic ---------- */
-let paso=PASO;
+let paso=.88;
 async function aSuPaso(){
   const M=DER;let i=0,b=PASO,ant=null,dt=[];S.i=0;S.fallos=0;S.vuelta=1;limpiaHoja();
   const t0=now()+.3;turno('nino');marca(0,'tuya');brilla(M[0][0]);let ult=t0;
@@ -232,8 +232,8 @@ async function aSuPaso(){
       /* pocas luces: solo la primera tecla de cada compás */if(M[i][1]%2===0){const k=i;programa(t+.13,()=>{if(i===k&&oye)brilla(M[k][0])})}}else oye=null};
   if(mirar)(async()=>{let u=t0+.4;for(let k=0;k<M.length;k++){const [n,q,d]=M[k];await dedo(n,u,d*PASO*.85,.75);u+=((k+1<M.length?M[k+1][1]:q+d)-q)*PASO}})().catch(()=>{});
   while(i<M.length){await cuando(()=>i>=M.length,.1);const z=now()-ult;if(i<M.length){const e=tec[M[i][0]];if(z>2&&!e.classList.contains('pide'))brilla(M[i][0]);if(z>4.5)e.classList.add('fuerte')}}
-  /* el tempo de la segunda vuelta sale de la primera: su paso del medio, entre 60 y 92 negras por minuto */
-  dt.sort((a,c)=>a-c);paso=Math.max(.65,Math.min(1,dt[dt.length>>1]||PASO));
+  /* el tempo de la segunda vuelta sale de la primera: su paso del medio, un poco más despacio (Daniel, 23-dic): entre 52 y 68 negras por minuto */
+  dt.sort((a,c)=>a-c);paso=Math.max(.88,Math.min(1.15,(dt[dt.length>>1]||PASO)*1.2));
   oye=null;brilla(-1);await dorm(2*b);await cuando(()=>!Object.keys(viv).length,2.5);turno(null)}
 /* ---------- segunda vuelta: a tempo con Tic. El pulso no espera; Mozart y Bach siguen, y el niño se vuelve a subir cuando pueda ---------- */
 const VO=[0,.168,.175];/* dónde cae la vocal de «un» y de «dos»: esa es la que va con el clic */
