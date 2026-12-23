@@ -20,11 +20,10 @@ let mus=null;
 const musica=(v,d=1.6)=>{if(!mus){mus=son('invencion','voz',0,.0001);mus.loop=true}mus.g.gain.cancelScheduledValues(now());mus.g.gain.setTargetAtTime(v,now(),d/3)};
 const callaMus=(d=1.6)=>{if(!mus)return;const m=mus;mus=null;m.g.gain.cancelScheduledValues(now());m.g.gain.setTargetAtTime(0,now(),d/3);m.stop(now()+d*1.7)};
 /* la portada: un cuadro quieto (a/portada.webp, lo pinta portada.py), Bach vivo en el centro y el título arriba */
-const TITULO=`<svg viewBox="0 0 1600 190"><defs><linearGradient id="oroT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3283c"/><stop offset="1" stop-color="#6d1222"/></linearGradient></defs>
-<g text-anchor="middle" font-family="Georgia,serif" font-weight="700" stroke-linejoin="round" paint-order="stroke"><text x="800" y="84" font-size="88" fill="url(#oroT)" stroke="#fff8e2" stroke-width="14">Mi Piano</text><text x="800" y="156" font-size="56" font-style="italic" fill="#1d3a8a" stroke="#fff8e2" stroke-width="12">El Cuaderno de Bach</text></g>
-<g fill="none" stroke-linecap="round" stroke="#fff8e2" stroke-width="10"><path id="rizo" d="M594 60C552 38 520 74 484 58c-26-12-14-42 6-34 14 6 6 22-4 18"/><use href="#rizo" transform="matrix(-1 0 0 1 1600 0)"/></g><g fill="none" stroke-linecap="round" stroke="#c9971a" stroke-width="4.5"><path id="riz2" d="M594 60C552 38 520 74 484 58c-26-12-14-42 6-34 14 6 6 22-4 18"/><use href="#riz2" transform="matrix(-1 0 0 1 1600 0)"/></g></svg>`;
+/* la marca aprobada (marca/marca.html): la M iluminada, «i Piano» y «El cuaderno de Bach» */
+const TITULO='<img src="a/marca.webp" alt="Mi Piano, El cuaderno de Bach">';
 const titulo=(v,d=.8)=>{let t=$('#titulo');$('#esc').classList.toggle('port',v);if(!t){if(!v)return;t=M.el($('#esc'),'suelto',TITULO);t.id='titulo';$('#esc').insertBefore(t,$('#sol'))}ve(t,v?1:0,d)};
-const escena=(d=.8)=>{rango(48,71);fondo('portada',d);gente({b:{x:800,y:655,s:.5}},d);titulo(true,d)};
+const escena=(d=.8)=>{rango(48,71);fondo('portada',d);gente({b:{x:800,y:655,s:.45}},d);titulo(true,d)};
 /* escucha desde ya, aunque Bach siga hablando: si el niño contesta, la voz se retira */
 async function esperaTecla(ok,{dice:di,voz,cada=8,tope=2,auto,luz}={}){let r=null,ult=now(),d=0;turno('nino');luz&&luz();if(di)dice(di,.1).then(()=>ult=now(),()=>{});M.oir(n=>{ult=now();const z=ok(n);if(z!==false&&z!==undefined&&z!==null)r={v:z}});M.solo(async()=>M.dedo(auto,now()+1,.4));
   while(!r){await cuando(()=>r,1);if(!r&&!S.habla&&now()-ult>cada&&voz&&d<tope){d++;ult=now();dice(voz,0).catch(()=>{})}if(!r&&now()-ult>18&&d>=tope&&!M.midi&&!S.mirar&&!S.avisoCable&&M.hayMidi){S.avisoCable=true;dice('E-conecta',0).catch(()=>{})}}
@@ -32,14 +31,14 @@ async function esperaTecla(ok,{dice:di,voz,cada=8,tope=2,auto,luz}={}){let r=nul
 /* M en disolvencia, portada, y una sola tecla: dice quién toca y abre sus lecciones */
 async function portada(){
   const e=lee();S.cara='b';escena(.01);if($('#logo').classList.contains('no'))await App.muestraM();const falta=1.7-App.desdeM/1000;if(falta>0)await dorm(falta);
-  musica(.28,2);App.quitaM();await dorm(.9);teclas(true,'chico');mitades(['david','sarah']);e.portada=hoy();guarda();
+  musica(.28,2);cam(800,450,1);cam(800,455,1.055,10);App.quitaM();await dorm(.9);teclas(true,'chico');mitades(['david','sarah']);e.portada=hoy();guarda();
   return entra(await quien('E-abajoarriba'))}
 /* dos octavas: del DO central a la izquierda, David; del DO central a la derecha, Sarah */
 function mitades(v){const t=$('#kb');t.querySelectorAll('.medio,.centro').forEach(x=>x.remove());for(const n in M.tec)M.tec[n].classList.remove('cu');if(!v)return;M.el(t,'centro');
   [['david',0],['sarah',50]].forEach(([q,l])=>{if(!v.includes(q))return;const d=M.el(t,'medio '+q,`<div><i style="background-image:url(a/cara-${q}.webp)"></i>${q==='david'?'David':'Sarah'}</div>`);d.style.left=l+'%';d.style.width='50%';setTimeout(()=>d.classList.add('on'),30)});
   for(const n in M.tec)if(v.includes(+n<60?'david':'sarah'))M.tec[n].classList.add('cu')}
 async function quien(voz,espera='sarah'){const q=await esperaTecla(n=>n<60?'david':'sarah',{dice:voz,voz:'E-abajoarriba',cada:7,auto:(S.quien||espera)==='david'?55:64});
-  S.quien=q;App.pinta();for(const n in M.tec)M.tec[n].classList.remove('cu');const m=$('#kb .medio.'+q);if(m)m.classList.add('fue');campanitas(now());callaMus(1.8);cam(q==='david'?560:1040,430,1.16,1.3);await dorm(.55);titulo(false,.5);return q}
+  S.quien=q;App.pinta();for(const n in M.tec)M.tec[n].classList.remove('cu');const m=$('#kb .medio.'+q);if(m)m.classList.add('fue');campanitas(now());callaMus(1.8);cam(q==='david'?560:1040,430,1.2,1.4);await dorm(.55);titulo(false,.5);return q}
 /* después de elegir: directo a la clase, seguir donde iban, o el cuaderno */
 async function entra(q){const n=lee().ninos[q],s=n.sigue,seguir=s&&s.dia===hoy()&&s.m>0&&LISTAS.includes(s.c)?s:null;return cuaderno(q,seguir)}
 const cruza=async()=>{teclas(false);mano(S.quien,false);anim('#velo',[{opacity:0},{opacity:1}],{d:.7});await dorm(.75);App.velo=true};
@@ -104,7 +103,7 @@ function suena(q,c,fuera){const F=REG[c]?Registro.clase(q,REG[c]).filas.filter(f
 async function cose(q){teclas(false);mano(q,false);if(libro)libro.remove();fondo('mesa',.6);const c=M.el($('#esc'),'suelto','<img class="h" src="a/hojas.webp" alt="" style="position:absolute;left:470px;top:170px;width:660px"><img class="k" src="a/cerrado.webp" alt="" style="position:absolute;inset:0;width:1600px;height:900px;opacity:0"><svg viewBox="0 0 1600 900" style="position:absolute;inset:0;width:1600px;height:900px"><path d="M615 150V760" stroke="#f3d9a0" stroke-width="9" stroke-linecap="round" stroke-dasharray="34 26" fill="none" style="clip-path:inset(0 0 100% 0)"/></svg>');c.style.cssText='inset:0;z-index:0';$('#esc').insertBefore(c,$('#sol'));
   anim(c,[{opacity:0},{opacity:1}],{d:.6});await dorm(1);const [h,k,s]=c.children;anim(h,[{transform:'none',opacity:1},{transform:'scale(.6)',opacity:0}],{d:.9});anim(k,[{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'none'}],{d:.9,delay:350,fill:'both'});await dorm(1.2);son('pluma','fx',0,.8);anim(s.firstChild,[{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)'}],{d:1.8,easing:'steps(9)'});await dorm(1.9);chispas(800,430,46);campanitas(now());await dice('E-cosidas',.7);c.style.opacity=1}
 /* al terminar la clase: le toca al hermano, o buenas noches */
-async function relevo(q){const o=otro(q),toca1=estado(o,sigue(o))==='hoy';S.quien=q;escena(.8);musica(.2,2);await dorm(.9);
+async function relevo(q){const o=otro(q),toca1=estado(o,sigue(o))==='hoy';S.quien=q;escena(.8);musica(.2,2);cam(800,450,1);cam(800,455,1.05,10);await dorm(.9);
   if(!toca1){await dorm(1.6);callaMus(2);return App.reposo()}
   S.quien=o;App.pinta();campanitas(now()+.2);teclas(true,'chico');mitades([o]);await dorm(.4);return entra(await quien(o==='david'?'E-david':'E-sarah',o))}
 const DEMO={primera:()=>nuevo(),dia:()=>{const e=nuevo();e.portada='2000-01-01';e.ninos.sarah.hechas={'1.1':'2000-01-01'};e.ninos.david.hechas={'0.1':'2000-01-01'};e.ninos.sarah.cuaderno=true;return e},paginas:()=>{const e=DEMO.dia();e.ninos.sarah.cuaderno=false;return e},costura:()=>{const e=nuevo();for(const c of RUTA.david.slice(0,8))e.ninos.david.hechas[c]='2000-01-01';e.ninos.david.cuaderno=true;return e}};
@@ -112,7 +111,7 @@ window.Inicio={lee,guarda,estado,sigue,otro,TIT,REG,RUTA,LISTAS,hoy,set demo(k){
   hecha(q,c){const n=lee().ninos[q];if(!n.hechas[c])n.hechas[c]=hoy();n.sigue=null;guarda()},avanza(q,c,m){const n=lee().ninos[q];n.sigue={c,m,dia:hoy()};guarda()}};
 window.CLASES=window.CLASES||{};
 const corta=()=>{mus=null;$('#esc').classList.remove('port');mitades(false);flechas(false);libro=null;sonando=[]};
-CLASES.inicio={id:'inicio',tit:'Inicio',packs:['base','inicio'],fotos:['portada','mesa','abierto','cerrado','hojas','logo-m','cara-sarah','cara-david','puerta-abierta','organo-1','4-pluma'],gente:['b'],limpia:corta,moms:[
+CLASES.inicio={id:'inicio',tit:'Inicio',packs:['base','inicio'],fotos:['portada','marca','mesa','abierto','cerrado','hojas','logo-m','cara-sarah','cara-david','puerta-abierta','organo-1','4-pluma'],gente:['b'],limpia:corta,moms:[
 ['La entrada',async()=>portada()],
 ['Primera vez',async()=>portada()],
 ['Cada día',async()=>portada()],

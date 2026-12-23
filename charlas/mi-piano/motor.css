@@ -67,7 +67,7 @@
 /* la entrada: teclado pequeño de dos octavas, título, mitades y hojas */
 #teclado.chico{left:210px;right:210px;height:176px;transform:translateY(240px)}#teclado.chico.on{transform:none}
 #cart.mini{bottom:214px;left:250px;font-size:29px}
-#titulo{left:0;top:20px;width:1600px;height:190px;opacity:0;pointer-events:none}#titulo svg{width:100%;height:100%;display:block}
+#titulo{left:0;top:20px;width:1600px;height:190px;opacity:0;pointer-events:none}#titulo img{position:absolute;left:50%;top:0;height:222px;transform:translateX(-50%)}
 .medio{padding-bottom:12px}
 .medio div{display:flex;align-items:center;gap:10px;height:66px;padding:0 24px 0 6px;border-radius:40px;border:4px solid #1d3a8a;background:#f4f8ff;box-shadow:0 0 22px 7px rgba(70,125,255,.75);font:700 31px/1 Georgia,serif;font-style:italic;color:#1d3a8a}
 .medio div i{width:66px;height:66px;margin:-4px 0 -4px -8px;border-width:4px;box-shadow:none}
