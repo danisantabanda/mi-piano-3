@@ -104,3 +104,6 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - 22-dic (Daniel): BACH CANTA, REGLA. Cuando Bach canta, siempre va acompañado de piano u otro instrumento. Aprobó la versión seca de los cantos, sin efecto de sala. En el editor, el clip `canto` exige un acompañamiento enlazado.
 
 - 22-dic (Daniel): aprobó el diseño de Friedemann niño («sí me gustó el muñequito») y que se termine una escena de 1.1 como vara de calidad. Diseño hizo la 1.1.5 jugable (https://claude.ai/artifact/M2WpH4B5aY4GGFLjVVb3kE, charlas/escena-1-1-5/, rama sjn5gw, 722b4ce): muestra aparte, sin tocar motor ni main; AÚN NO APROBADA.
+
+- 22-dic (Daniel): APROBADA la escena 1.1.5 (el pulso, https://claude.ai/artifact/M2WpH4B5aY4GGFLjVVb3kE; «la sentí espectacular»). Ajustes pendientes: el pad inicial se hace en ECOSET con un EW pad de worship (por el MCP) y más pasito; Bach se queda quieto y solo parpadea, sin distraer.
+- 22-dic (Daniel): MÉTODO DE TRABAJO. Cada momento de la clase se define con él, conversando con Diseño, y se le muestra jugable; una escena aprobada es la vara de calidad. El taller/editor sigue, para tenerlo listo, pero ya NO marca el paso. Las escenas aprobadas deben poder entrar a la clase como datos.
