@@ -40,3 +40,5 @@ El editor (TALLER) sigue en paralelo y debe poder producir escenas así.
 - El piano de la escena espera al niño: la mano izquierda (K. 265, sin cambios) entra con cada nota correcta y toma el pulso que él lleva.
 - En Estrellita el niño toca las 49 notas, también las semicorcheas (compases 7, 15 y 23), con la misma luz azul que las demás (Daniel, 22-dic).
 - 1.1.6 DO, RE y MI (Daniel, 22-dic): el paso de cantar y tocar lleva cuatro frases: DO RE MI · MI RE DO · DO RE MI RE DO · MI RE DO RE MI (la última nota de cada una, blanca; eso último es juicio de Diseño). Bach las canta siempre con el piano. El niño puede tocar desde que Bach empieza a hablar.
+- 1.1.7 Hora del lápiz (Daniel, 23-dic): UNA sola clase para los dos; Sarah y David reciben la misma hoja y las mismas frases, y los dos colorean. DO rojo, RE naranja, MI amarillo. Solo cambian el nombre y la cara de la hoja.
+- La orden de tocar siempre se dice en voz («…ahora tócalas»), nunca queda solo en la luz.
