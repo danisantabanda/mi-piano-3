@@ -135,7 +135,8 @@ async function escenaBienvenida(dat) {
     for (const x of ['pointerup', 'pointercancel', 'lostpointercapture']) e.addEventListener(x, () => { if (abajo.delete(+n)) Entrada._nota(+n, 0, false, performance.now(), 'pantalla'); });
   }
   let oye = null;
-  Esc.libre = e => { if (tec[e.n]) tec[e.n].classList.add('abajo'); if (oye) oye(e.n); };
+  Esc.libre = e => { if (tec[e.n]) tec[e.n].classList.add('abajo'); if (oye) oye(e.n, e); };
+  const fz = e => e.fuente === 'midi' || e.fuente === 'simulado' ? e.fuerza : null; // para el registro: la pantalla y el computador no miden fuerza
   EscenaBienvenida.suelta = n => { if (tec[n]) tec[n].classList.remove('abajo'); };
 
   /* ---------- piezas de pantalla ---------- */
@@ -158,9 +159,13 @@ async function escenaBienvenida(dat) {
   async function tecla(m, alTocar) {
     let n = null; kb.classList.add('cual');
     Object.assign(C.arr, { paso: 'escena ' + m.id, serial: (C.arr.serial || 0) + 1, modo: 'espera', esperando: [67], pulsos: null, idx: 0, diag: true, fuerza: null, control: null, sostSeg: 0 });
-    oye = x => { if (n !== null) return; n = x; kb.classList.remove('cual', 'mas'); oye = null; C.arr.idx = 1; alTocar(x); };
+    const F = Registro.abrir({ ej: dat.ref + '-' + m.id, tipo: 'libre', hab: 'primer-sonido', guia: 'voz' });
+    oye = (x, ev) => { if (n !== null) return; F.nota(null, x, { fuerza: fz(ev) }); n = x; kb.classList.remove('cual', 'mas'); oye = null; C.arr.idx = 1; alTocar(x); };
     Quieto.poner([[180, 3]]);
-    let a = 0; while (n === null) { await cuando(() => n !== null, m.aviso_seg); if (n === null) { kb.classList.add('mas'); if (a++ % 2 === 0) pose('escucha'); else await dice(m.voz_aviso); } }
+    try {
+      let a = 0; while (n === null) { await cuando(() => n !== null, m.aviso_seg); if (n === null) { kb.classList.add('mas'); if (a++ % 2 === 0) pose('escucha'); else await dice(m.voz_aviso); } }
+      F.cerrar('completo');
+    } finally { F.cerrar('cortado'); }
     Quieto.parar(); oye = null; C.arr.esperando = []; C.arr.modo = null; kb.classList.remove('cual', 'mas');
   }
 

@@ -104,7 +104,8 @@ async function escenaEstrellita(dat) {
     for (const x of ['pointerup', 'pointercancel', 'lostpointercapture']) e.addEventListener(x, () => { if (abajo.delete(+n)) Entrada._nota(+n, 0, false, performance.now(), 'pantalla'); });
   }
   let oye = null; const viv = new Set(); // teclas que el niño tiene oprimidas
-  Esc.libre = e => { viv.add(e.n); if (tec[e.n]) tec[e.n].classList.add('abajo'); if (oye) oye(e.n, e.tv); };
+  Esc.libre = e => { viv.add(e.n); if (tec[e.n]) tec[e.n].classList.add('abajo'); if (oye) oye(e.n, e.tv, e); };
+  const fz = e => e.fuente === 'midi' || e.fuente === 'simulado' ? e.fuerza : null; // para el registro: la pantalla y el computador no miden fuerza
   EscenaEstrellita.suelta = n => { if (!viv.delete(n)) return; if (tec[n]) tec[n].classList.remove('abajo'); };
   const brilla = n => { for (const k in tec) { tec[k].classList.toggle('pide', +k === n); tec[k].classList.remove('fuerte'); } };
   // lo que se espera del niño (el simulado de las pruebas lee C.arr)
@@ -139,17 +140,21 @@ async function escenaEstrellita(dat) {
     const N = DER.length; let i = 0, b = TM.pulso_nino_seg, ant = null, ult = now(), avisos = 0, mal = false, limpias = 0, fallos = 0;
     turno('nino'); brilla(DER[0][0]); pide(m.id, 'espera', DER.map(x => x[0]));
     Quieto.poner([[180, 3]]); // tres minutos sin tocar: la pausa de siempre
-    oye = (n, t) => {
-      ult = t; if (i >= N) return; if (n !== DER[i][0]) { fallos++; mal = true; return; }
+    const F = Registro.abrir({ ej: dat.ref + '-' + m.id, tipo: 'obra', hab: 'estrellita', guia: 'tecla' });
+    oye = (n, t, ev) => {
+      ult = t; if (i >= N) return; F.nota(DER[i][0], n, { luz: !!tec[DER[i][0]] && tec[DER[i][0]].classList.contains('pide'), fuerza: fz(ev) }); if (n !== DER[i][0]) { fallos++; mal = true; return; }
       const [, q, d] = DER[i]; if (ant && q - ant.q > .7) { const x = (t - ant.t) / (q - ant.q); if (x < 1.6) b = Math.max(.4, Math.min(1.1, b * .6 + x * .4)); } ant = { t, q };
       const sig = i + 1 < N ? DER[i + 1][1] : q + d; for (const [n2, p, l] of IZQ) if (p >= q && p < sig) grave(n2, t + (p - q) * b, l * b, .42);
       if (!mal) limpias++; mal = false; i++; C.arr.idx = i; brilla(-1); if (i < N) { const k = i; luego(q % 1 ? .06 : .13, () => { if (i === k && oye) brilla(DER[k][0]); }); } else oye = null;
     };
-    while (i < N) {
-      await cuando(() => i >= N, .25); const z = now() - ult;
-      if (z > TM.brilla_fuerte_seg && i < N && tec[DER[i][0]].classList.contains('pide')) tec[DER[i][0]].classList.add('fuerte');
-      if (i < N && z > TM.aviso_seg + avisos * TM.repite_seg && avisos < 2) { avisos++; await dice(m.voz_aviso, 0); }
-    }
+    try {
+      while (i < N) {
+        await cuando(() => i >= N, .25); const z = now() - ult;
+        if (z > TM.brilla_fuerte_seg && i < N && tec[DER[i][0]].classList.contains('pide')) { tec[DER[i][0]].classList.add('fuerte'); F.ayuda(1); }
+        if (i < N && z > TM.aviso_seg + avisos * TM.repite_seg && avisos < 2) { avisos++; await dice(m.voz_aviso, 0); }
+      }
+      F.cerrar('completo');
+    } finally { F.cerrar('cortado'); }
     oye = null; nada(); brilla(-1); Quieto.parar(); await cuando(() => !viv.size, 2); turno(null);
     // queda anotada en el registro de la clase, como los demás ejercicios: «aciertos» = notas sin ninguna tecla equivocada antes
     cierraEj({ tag: dat.titulo + ' · ' + m.nombre, modo: 'espera', total: N, aciertos: limpias, fallos, ok: true, intentos: 1, demos: 0 });

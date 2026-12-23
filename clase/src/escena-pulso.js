@@ -137,7 +137,9 @@ async function escenaPulso(dat) {
     for (const x of ['pointerup', 'pointercancel', 'lostpointercapture']) e.addEventListener(x, () => { if (abajo.delete(+n)) Entrada._nota(+n, 0, false, performance.now(), 'pantalla'); });
   }
   let oye = null;
-  Esc.libre = e => { if (tec[e.n]) tec[e.n].classList.add('abajo'); if (oye) oye(e.n, e.t); };
+  Esc.libre = e => { if (tec[e.n]) tec[e.n].classList.add('abajo'); if (oye) oye(e.n, e.t, e); };
+  const fz = e => e.fuente === 'midi' || e.fuente === 'simulado' ? e.fuerza : null; // para el registro: la pantalla y el computador no miden fuerza
+  const encendida = n => !!tec[n] && tec[n].classList.contains('pide');
   EscenaPulso.suelta = n => { if (tec[n]) tec[n].classList.remove('abajo'); };
   const brilla = n => { for (const k in tec) tec[k].classList.toggle('pide', +k === n); };
   // lo que se espera del niño (el simulado de las pruebas lee C.arr)
@@ -217,18 +219,27 @@ async function escenaPulso(dat) {
     /* Bach canta desde el quinto tic, siempre con el piano doblando su DO (regla de Daniel) */
     const tc = t0 + 4 * per; if (m.canto) programa(tc - .05, () => { S.habla = { k: 'canto', t0: tc - .04 }; son('canto', 'voz', tc - .04, .8); for (let i = 0; i < 8; i++) for (const q of [48, 60]) piano(q, .34, tc + i * per); });
     pide(m.id, 'tempo', Array.from({ length: n }, (_, i) => MEL[i % MEL.length]), Array.from({ length: n }, (_, i) => t0 + (i + 4) * per), true);
-    oye = (nt, t) => { kb.classList.remove('cual'); if (c >= n) return; const b = (t - t0) / per, q = Math.round(b), bien = Math.abs(b - q) <= .25 && q !== ult && q >= 0; l[c].classList.add(bien ? 'si' : 'casi'); if (bien) si++; ult = q; c++; C.arr.idx = c; };
-    await cuando(() => c >= n, max * per); nada(); if (m.canto) await hasta(tc + 8.1); await dorm(.55); oye = null; S.bpm = 0; corta(); latidos(0); kb.classList.remove('cual');
+    const F = Registro.abrir({ ej: dat.ref + '-' + m.id, tipo: 'pulso', hab: 'pulso', guia: 'voz' }); // vale cualquier tecla: «ok» = cayó en el tic
+    oye = (nt, t, ev) => { kb.classList.remove('cual'); const b = (t - t0) / per, q = Math.round(b), bien = Math.abs(b - q) <= .25 && q !== ult && q >= 0; F.nota(c < n ? 'cualquier' : null, nt, { ok: bien, desfase: (b - q) * per * 1000, fuerza: fz(ev) }); if (c >= n) return; l[c].classList.add(bien ? 'si' : 'casi'); if (bien) si++; ult = q; c++; C.arr.idx = c; };
+    try {
+      await cuando(() => c >= n, max * per); nada(); if (m.canto) await hasta(tc + 8.1); await dorm(.55); oye = null; S.bpm = 0; corta(); latidos(0); kb.classList.remove('cual');
+      for (let i = c; i < n; i++) F.omitida('cualquier');
+      F.cerrar('completo');
+    } finally { F.cerrar('cortado'); }
     anota(m, 'pulso', n, si, c - si, c >= (m.minimo || Math.ceil(n / 2))); return c;
   }
   async function aTuRitmo(m) {
     hoja(true); let i = 0, ult = now(), mal = 0; brilla(MEL[0]); pide(m.id, 'espera', MEL.slice());
-    oye = (n, t) => { ult = now(); if (i >= MEL.length) return; if (n === MEL[i]) { llena(i); clic(now() + .01, false); S.latT = -9; i++; C.arr.idx = i; brilla(MEL[i]); } else mal++; };
+    const F = Registro.abrir({ ej: dat.ref + '-' + m.id, tipo: 'melodia', hab: 'ritmo-tan', guia: 'tecla' });
+    oye = (n, t, ev) => { ult = now(); F.nota(i < MEL.length ? MEL[i] : null, n, { luz: encendida(MEL[i]), fuerza: fz(ev) }); if (i >= MEL.length) return; if (n === MEL[i]) { llena(i); clic(now() + .01, false); S.latT = -9; i++; C.arr.idx = i; brilla(MEL[i]); } else mal++; };
     Quieto.poner([[180, 3]]); // tres minutos sin tocar: la pausa de siempre
-    let aviso = 0; while (i < MEL.length) { await cuando(() => i >= MEL.length || now() - ult > 9); if (i < MEL.length) { ult = now(); if (aviso++ < 2) { await dice(m.voz_aviso); ult = now(); } } }
+    try {
+      let aviso = 0; while (i < MEL.length) { await cuando(() => i >= MEL.length || now() - ult > 9); if (i < MEL.length) { ult = now(); if (aviso++ < 2) { await dice(m.voz_aviso); ult = now(); } } }
+      F.cerrar('completo');
+    } finally { F.cerrar('cortado'); }
     Quieto.parar(); oye = null; nada(); anota(m, 'espera', MEL.length, i, mal, true); await dorm(1);
   }
-  async function aTempo(m, bpm) {
+  async function aTempo(m, bpm, intento = 1) {
     hoja(true); const per = 60 / bpm, t0 = now() + .6; S.bpm = bpm; S.t0 = t0;
     for (let i = 0; i < 8; i++) {
       programa(t0 + i * per, at => clic(at, i % 4 === 0));
@@ -236,8 +247,14 @@ async function escenaPulso(dat) {
     }
     MEL.forEach((n, i) => programa(t0 + (3.55 + i) * per, () => brilla(n)));
     const ok = [0, 0, 0, 0]; let mal = 0; pide(m.id, 'tempo', MEL.slice(), MEL.map((_, i) => t0 + (4 + i) * per));
-    oye = (n, t) => { const x = (t - t0) / per - 4, q = Math.round(x); if (q >= 0 && q < 4 && n === MEL[q] && Math.abs(x - q) * per <= .22 && !ok[q]) { ok[q] = 1; llena(q); } else mal++; };
-    await hasta(t0 + 8 * per - .1); oye = null; nada(); brilla(-1); S.bpm = 0; corta(); await dorm(.35); return { r: ok.reduce((a, b) => a + b), mal };
+    const F = Registro.abrir({ ej: dat.ref + '-' + m.id, tipo: 'pulso', hab: 'pulso', intento, guia: 'tecla' }); if (intento > 1) F.ayuda(1);
+    oye = (n, t, ev) => { const x = (t - t0) / per - 4, q = Math.round(x), cerca = q >= 0 && q < 4 && Math.abs(x - q) * per <= .22 && !ok[q]; F.nota(cerca ? MEL[q] : null, n, { luz: cerca && encendida(MEL[q]), desfase: cerca ? (x - q) * per * 1000 : null, fuerza: fz(ev) }); if (cerca && n === MEL[q]) { ok[q] = 1; llena(q); } else mal++; };
+    try {
+      await hasta(t0 + 8 * per - .1); oye = null; nada(); brilla(-1);
+      for (let q = 0; q < 4; q++) if (!ok[q]) F.omitida(MEL[q]);
+      F.cerrar('completo');
+    } finally { F.cerrar('cortado'); }
+    S.bpm = 0; corta(); await dorm(.35); return { r: ok.reduce((a, b) => a + b), mal };
   }
 
   /* ---------- la escena, momento por momento ---------- */
@@ -261,7 +278,7 @@ async function escenaPulso(dat) {
     async ritmo(m) { plano(m.plano, 1.6); tecl(true); await dice(m.voz, .1); await aTuRitmo(m); },
     async cuenta(m) {
       plano(m.plano, 1); tecl(true); hoja(true); await dice(m.voz, .1);
-      let x = await aTempo(m, m.bpm), intentos = 1; if (x.r < 4) { await dice(m.voz_reintento, .1); x = await aTempo(m, m.bpm_reintento); intentos = 2; }
+      let x = await aTempo(m, m.bpm), intentos = 1; if (x.r < 4) { await dice(m.voz_reintento, .1); x = await aTempo(m, m.bpm_reintento, 2); intentos = 2; }
       anota(m, 'tempo', 4, x.r, x.mal, x.r === 4, intentos);
       if (x.r === 4) { S.ticPose = 'celebra'; pose('aplaude'); const ap = son('aplauso-sala', 'voz', 0, 4.5); await dorm(2); if (ap) ap.g.gain.setTargetAtTime(1.1, ac.currentTime, .25); await dice(m.voz_bien); S.ticPose = null; } else await dice(m.voz_mal);
     },

@@ -104,7 +104,8 @@ async function escenaEco(dat) {
     for (const x of ['pointerup', 'pointercancel', 'lostpointercapture']) e.addEventListener(x, () => { if (abajo.delete(+n)) Entrada._nota(+n, 0, false, performance.now(), 'pantalla'); });
   }
   let oye = null, oyeS = null; const viv = new Set(); // teclas que el niño tiene oprimidas
-  Esc.libre = e => { viv.add(e.n); if (tec[e.n]) tec[e.n].classList.add('abajo'); if (oye) oye(e.n, e.tv, e.fuerza); };
+  Esc.libre = e => { viv.add(e.n); if (tec[e.n]) tec[e.n].classList.add('abajo'); if (oye) oye(e.n, e.tv, e.fuerza, e); };
+  const fz = e => e.fuente === 'midi' || e.fuente === 'simulado' ? e.fuerza : null; // para el registro: la pantalla y el computador no miden fuerza
   EscenaEco.suelta = n => { if (!viv.delete(n)) return; if (tec[n]) tec[n].classList.remove('abajo'); if (oyeS) oyeS(n, T.vt); };
   const brilla = n => { for (const k in tec) tec[k].classList.toggle('pide', +k === n); };
   // lo que se espera del niño (el simulado de las pruebas lee C.arr)
@@ -149,9 +150,15 @@ async function escenaEco(dat) {
       turno('bach'); brilla(-1); await dorm(.3); let t = now() + .05; seq.forEach(([n, d], i) => { bach(n, t, d * BEAT, .8, i); t += d * BEAT; }); await hasta(t - .12);
       turno('nino'); const got = []; let bien = true, ult = now(); const guia = vez === 1, sig = () => brilla(seq[got.length] ? seq[got.length][0] : -1);
       pide(paso, 'espera', seq.map(x => x[0]));
-      oye = n => { ult = now(); const e = seq[got.length][0]; if ((guia || S.pista) && n !== e) return; if (n !== e) bien = false; const i = got.length; got.push(n); C.arr.idx = got.length; S.ultima = n; S.pista = false; brilla(-1); if (conHoja) { marca(i, 'tuya'); programa(now() + .55, () => marca(i, '')); } if (got.length === seq.length) oye = null; else if (guia) sig(); };
+      /* registro de notas: una fila por vuelta */
+      const F = Registro.abrir({ ej: dat.ref + '-' + paso, tipo: 'eco', hab: 'eco-' + seq.length, intento: vez + 1, guia: guia ? 'tecla' : 'eco' }); if (guia) F.ayuda(1);
+      oye = (n, t, v, ev) => { ult = now(); const e = seq[got.length][0]; F.nota(e, n, { luz: guia || S.pista, fuerza: fz(ev) }); if ((guia || S.pista) && n !== e) return; if (n !== e) bien = false; const i = got.length; got.push(n); C.arr.idx = got.length; S.ultima = n; S.pista = false; brilla(-1); if (conHoja) { marca(i, 'tuya'); programa(now() + .55, () => marca(i, '')); } if (got.length === seq.length) oye = null; else if (guia) sig(); };
       if (guia) sig();
-      while (got.length < seq.length && now() - ult < TM.espera_seg) { await cuando(() => got.length === seq.length || (!S.pista && !guia && now() - ult > TM.ayuda_seg), 1); if (got.length < seq.length && !guia && !S.pista && now() - ult > TM.ayuda_seg) { S.pista = true; sig(); } }
+      try {
+        while (got.length < seq.length && now() - ult < TM.espera_seg) { await cuando(() => got.length === seq.length || (!S.pista && !guia && now() - ult > TM.ayuda_seg), 1); if (got.length < seq.length && !guia && !S.pista && now() - ult > TM.ayuda_seg) { S.pista = true; F.ayuda(1); sig(); } }
+        for (const [p] of seq.slice(got.length)) F.omitida(p);
+        F.cerrar('completo');
+      } finally { F.cerrar('cortado'); }
       oye = null; nada(); S.pista = false; brilla(-1); await cuando(() => !viv.size, 1.6); turno(null); await dorm(.35);
       const completo = got.length === seq.length;
       r = { completo, limpio: vez === 0 && bien && completo, malas: (r ? r.malas : 0) + seq.reduce((a, x, i) => a + (i < got.length && got[i] !== x[0] ? 1 : 0), 0), vueltas: vez + 1 };
@@ -162,14 +169,18 @@ async function escenaEco(dat) {
   /* ---------- al revés: el niño inventa y Bach lo repite igual, con su mismo ritmo ---------- */
   async function imita(m, k) {
     const N = [], K = kb; turno('nino'); K.classList.add('cual'); let ult = now(), dichos = 0;
-    const toca = (n, t, v) => { K.classList.remove('cual'); ult = t; if (N.length < 8) N.push({ n, t, v: (v || 90) / 127, d: null }); C.arr.idx = N.length; };
+    const F = Registro.abrir({ ej: dat.ref + '-' + m.id, tipo: 'libre', hab: 'inventa', guia: 'voz' });
+    const toca = (n, t, v, ev) => { F.nota(null, n, { fuerza: fz(ev) }); K.classList.remove('cual'); ult = t; if (N.length < 8) N.push({ n, t, v: (v || 90) / 127, d: null }); C.arr.idx = N.length; };
     oye = toca; oyeS = (n, t) => { ult = t; const x = [...N].reverse().find(x => x.n === n && x.d === null); if (x) x.d = t - x.t; };
     pide(m.id, 'ritmo', m.ejemplos[k % m.ejemplos.length]); // cualquier cosa vale; el niño simulado toca este ejemplo
     const t0 = now();
-    while (!(N.length && !viv.size && now() - ult > TM.silencio_seg) && !(N.length >= 8 && now() - ult > .35)) {
-      await cuando(() => false, .1);
-      if (!N.length && now() - t0 > TM.invita_seg + dichos * TM.repite_seg) { if (dichos++ > 1) break; await dice(m.voz_aviso, 0); }
-    }
+    try {
+      while (!(N.length && !viv.size && now() - ult > TM.silencio_seg) && !(N.length >= 8 && now() - ult > .35)) {
+        await cuando(() => false, .1);
+        if (!N.length && now() - t0 > TM.invita_seg + dichos * TM.repite_seg) { if (dichos++ > 1) break; await dice(m.voz_aviso, 0); }
+      }
+      F.cerrar('completo');
+    } finally { F.cerrar('cortado'); }
     oye = oyeS = null; nada(); K.classList.remove('cual'); if (!N.length) { turno(null); return false; }
     turno('bach'); await dorm(.35); const a = now() + .05, z = N[0].t; let f = a; for (const x of N) { const d = Math.max(.16, Math.min(3, x.d || .4)), v = .35 + x.v * .65; bach(x.n, a + x.t - z, d, v * .92, -1); f = Math.max(f, a + x.t - z + d); } await hasta(f + .35); turno(null); await dorm(.3);
     return true;

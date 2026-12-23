@@ -84,7 +84,8 @@ async function escenaLibro(dat) {
     for (const x of ['pointerup', 'pointercancel', 'lostpointercapture']) e.addEventListener(x, () => { if (abajo.delete(+n)) Entrada._nota(+n, 0, false, performance.now(), 'pantalla'); });
   }
   let oye = null; const viv = new Set(); // teclas que el niño tiene oprimidas
-  Esc.libre = e => { viv.add(e.n); if (tec[e.n]) tec[e.n].classList.add('abajo'); if (oye) oye(e.n); };
+  Esc.libre = e => { viv.add(e.n); if (tec[e.n]) tec[e.n].classList.add('abajo'); if (oye) oye(e.n, e); };
+  const fz = e => e.fuente === 'midi' || e.fuente === 'simulado' ? e.fuerza : null; // para el registro: la pantalla y el computador no miden fuerza
   EscenaLibro.suelta = n => { if (viv.delete(n) && tec[n]) tec[n].classList.remove('abajo'); };
   const nada = () => { C.arr.esperando = []; C.arr.modo = null; };
 
@@ -128,8 +129,12 @@ async function escenaLibro(dat) {
     const pide = () => Object.assign(C.arr, { paso: 'escena ' + m.id, modo: 'espera', esperando: Array(n).fill(60), pulsos: null, idx: i, diag: true, fuerza: null, control: null, sostSeg: 0 });
     C.arr.serial = (C.arr.serial || 0) + 1; turno('nino'); kb.classList.add('cual'); pide();
     const otra = () => { if (i >= n) return; ult = now(); letra(i++); C.arr.idx = i; if (i >= n) { kb.classList.remove('cual'); oye = null; } };
-    oye = () => { if (now() < libre) return; libre = now() + .16; tuyas++; otra(); };
-    while (i < n) { await cuando(() => i >= n, .2); if (i < n && now() - ult > m.solo_seg) otra(); }
+    const F = Registro.abrir({ ej: dat.ref + '-' + m.id, tipo: 'libre', hab: 'nombre', guia: 'voz' });
+    oye = (x, ev) => { F.nota(null, x, { fuerza: fz(ev) }); if (now() < libre) return; libre = now() + .16; tuyas++; otra(); };
+    try {
+      while (i < n) { await cuando(() => i >= n, .2); if (i < n && now() - ult > m.solo_seg) otra(); }
+      F.cerrar('completo');
+    } finally { F.cerrar('cortado'); }
     oye = null; nada(); await dorm(.75); await cuando(() => !viv.size, 1.5); turno(null);
     cierraEj({ tag: dat.titulo + ' · ' + m.nombre, modo: 'libre', total: n, aciertos: tuyas, fallos: 0, ok: tuyas > 0, intentos: 1, demos: 0 }); // queda anotado como los demás ejercicios
   }
