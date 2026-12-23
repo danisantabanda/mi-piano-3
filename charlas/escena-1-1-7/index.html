@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>1.1.7 · Hora del lápiz</title>
-<meta name="claude:search" content="Escena jugable de una clase de piano para niños: la hora del lápiz. El niño repasa, colorea DO, RE y MI y rellena la negra en su hoja mientras Bach escribe en la suya.">
+<meta name="claude:search" content="Escena jugable de una clase de piano para niños: la hora del lápiz. El niño escribe los números de sus dedos, colorea DO, RE y MI y rellena la negra en su hoja mientras Bach escribe en la suya.">
 <style>
 :root{--perg:#f8eccb;--tinta:#3b2412;--oro:#c9971a;--oro2:#e8b93c;--fd:#120c08}
 *{box-sizing:border-box}
@@ -91,7 +91,7 @@ html,body{margin:0;height:100%;background:var(--fd);color:var(--tinta);font-fami
 <script>
 'use strict';
 const $=s=>document.querySelector(s),el=(p,c)=>{const e=document.createElement('div');if(c)e.className=c;p.appendChild(e);return e};
-const TX={lapiz:'Hora del lápiz. Toma tu hoja y tus colores.',dedos:'Repasa los números de tus dedos.',termina:'Cuando termines, toca una tecla.',colorea:'Colorea DO de rojo… RE de naranja… y MI de amarillo.',rellena:'Rellena las cuatro negras.',yo:'Yo también terminé.',fin:'¿Terminaste? Toca cualquier tecla.'};
+const TX={lapiz:'Hora del lápiz. Toma tu hoja y tus colores.',dedos:'Escribe el número de cada dedo, como en la pantalla.',termina:'Cuando termines, toca una tecla.',colorea:'Colorea DO de rojo… RE de naranja… y MI de amarillo.',rellena:'Rellena las cuatro negras.',yo:'Yo también terminé.',fin:'¿Terminaste? Toca cualquier tecla.'};
 const GAN={};
 /* ---------- escala ---------- */
 function medir(){const m=$('#marco'),W=m.clientWidth,H=m.clientHeight,k=Math.min(W/1600,H/900),w=Math.floor(1600*k),h=Math.floor(900*k),e=$('#esc').style;e.left=Math.round((W-w)/2)+'px';e.top=Math.round((H-h)/2)+'px';e.transform=`scale(${w/1600},${h/900})`}
@@ -196,7 +196,7 @@ const MOM=[
 ['Hora del lápiz',async()=>{
   Q.style.transition='none';entera();void Q.offsetWidth;Q.style.transition='';padEntra(.1);await dorm(.5);son('pagina','fx',0,.9);Q.classList.add('on');await dorm(.7);await dice('lapiz',.5)}],
 ['Tus manos',async()=>{
-  prepara(0);await dorm(1);programa(now()+1,()=>{muestra('.uno');roce(.6)});await dice('dedos',.5);await dice('termina',.1);await trabaja()}],
+  prepara(0);await dorm(1);document.querySelectorAll('.uno').forEach((e,i)=>programa(now()+.5+i*.3,()=>{e.classList.add('si');if(i%2<1)roce(.3)}));await dice('dedos',.5);await dice('termina',.1);await trabaja()}],
 ['DO, RE y MI',async()=>{
   prepara(1);await dorm(1);const c=document.querySelectorAll('.col');[.7,3.1,5].forEach((d,i)=>programa(now()+d,()=>{c[i].classList.add('si');roce(.8)}));await dice('colorea',.2);await trabaja()}],
 ['La negra',async()=>{
