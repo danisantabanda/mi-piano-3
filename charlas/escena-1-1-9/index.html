@@ -76,7 +76,7 @@ html,body{margin:0;height:100%;background:var(--fd);color:var(--tinta);font-fami
 #tic{position:absolute;left:0;top:0;width:292px;height:280px;transform-origin:50% 50%}#tic img{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0}#tic img.on{opacity:1}
 #tarde{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(rgba(70,44,96,.5),rgba(120,58,24,.42));mix-blend-mode:multiply}
 .luz{position:absolute;pointer-events:none;opacity:0;mix-blend-mode:screen;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,120,.85),rgba(255,170,60,.32) 45%,transparent)}
-#noche{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(circle at 800px 520px,rgba(150,80,20,.75),rgba(40,18,14,.94) 34%,#0c0710 68%)}
+#noche{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(circle at 800px 520px,rgba(150,80,20,.75),rgba(40,18,14,.94) 34%,#0c0710 68%),#0c0710}
 #noche svg{position:absolute;left:700px;top:330px;width:200px;height:480px}
 #llama{transform-origin:100px 118px;animation:llama 1.7s ease-in-out infinite}@keyframes llama{30%{transform:scale(.95,1.05) rotate(-1.5deg)}65%{transform:scale(1.04,.96) rotate(1.5deg)}}
 #velo{position:absolute;inset:-4px;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 42%,#fff6d2,#ffd977 45%,#e9a93a)}
@@ -128,7 +128,7 @@ function son(k,b,at,vol=1,rate=1,off=0){const s=ac.createBufferSource(),g=ac.cre
 function tono(b,f,at,d,v,tipo='sine',f2){const o=ac.createOscillator(),g=ac.createGain();o.type=tipo;o.frequency.setValueAtTime(f,at);if(f2)o.frequency.exponentialRampToValueAtTime(f2,at+d);g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v,at+.002);g.gain.exponentialRampToValueAtTime(.0001,at+d);o.connect(g);g.connect(bus[b]);o.start(at);o.stop(at+d+.02);fuentes.add(o);o.onended=()=>fuentes.delete(o)}
 /* el sonido de la burbuja: el mismo pad de la bienvenida; se abre mientras sube y sigue sonando hacia la escena del libro */
 let pad=null;
-function padEntra(v=.2){padSale(.05);const t=now(),g=ac.createGain(),f=ac.createBiquadFilter(),s=ac.createBufferSource();s.buffer=buf.pad;s.loop=true;s.loopStart=.2;s.loopEnd=4.7;f.type='lowpass';f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(9000,t+2.4);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+1.8);s.connect(f);f.connect(g);g.connect(bus.voz);s.start(t,.2);pad={g,s}}
+function padEntra(v=.2){padSale(.05);const t=now(),g=ac.createGain(),f=ac.createBiquadFilter(),s=ac.createBufferSource();s.buffer=buf.pad;s.loop=true;s.loopStart=.2;s.loopEnd=28.2;/* pad «organo», charlas/pads */f.type='lowpass';f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(9000,t+2.4);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+1.8);s.connect(f);f.connect(g);g.connect(bus.voz);s.start(t,.2);pad={g,s}}
 function padSale(d=2){if(!pad)return;const p=pad,t=now();pad=null;const v=p.g.gain.value;p.g.gain.cancelScheduledValues(t);p.g.gain.setValueAtTime(v,t);p.g.gain.setTargetAtTime(0,t,d/4);p.s.stop(t+d+.1)}
 const ZP=[36,39,42,45,48,51,54,57,60,63,66,69,72,75];
 function piano(n,v=.85){const z=ZP.reduce((a,b)=>Math.abs(b-n)<Math.abs(a-n)?b:a);return son('p'+z,'piano',0,v,2**((n-z)/12))}
@@ -269,7 +269,7 @@ const MOM=[
   ap.g.gain.setTargetAtTime(1.3,now(),.25);await dice(quien==='david'?'bravo-d':'bravo-s',.1);ap.g.gain.setTargetAtTime(3.6,now(),.3);await dorm(1.5);ap.g.gain.setTargetAtTime(0,now(),.7)}],
 ['La venia',async()=>{
   tarde(0);if(K.x<0)volar(812,250,.86,0);sala(true);K.pose=null;GENTE.b.pose=null;GENTE.b.ciego=true;GENTE.m.pose='venia';S.veniaB=1;padEntra(.1);await dorm(1.9);S.veniaB=0;GENTE.m.pose=null;GENTE.b.ciego=false;await dorm(1);
-  anim($('#noche'),[{opacity:0},{opacity:1}],{d:2.8});await dorm(1.2);volar(812,-260,.86,1.4);await dorm(4);padSale(2);await dorm(1.6)}]
+  anim($('#noche'),[{opacity:0},{opacity:1}],{d:2.8});await dorm(1.2);volar(812,-260,.86,1.4);await dorm(1.7);padSale(3)}]
 ];
 function limpia(){vuelta++;prog=[];for(const s of fuentes)try{s.stop()}catch(e){}fuentes.clear();padSale(.05);Object.keys(viv).forEach(k=>{delete viv[k]});for(const k in tec)tec[k].classList.remove('abajo','pide','fuerte');oye=oyeS=null;turno(null);S.habla=null;S.i=0;for(const q of ['#tarde','#l1','#noche'])$(q).getAnimations().forEach(a=>a.cancel());for(const q in GENTE){GENTE[q].pose=null;GENTE[q].ciego=false}K.pose=null;K.lat=-9;S.veniaB=S.venia=0;volar(-250,200,.86,0);limpiaHoja();CAM={...DOS};viaje=null;$('#cP').classList.remove('va');$('#hoja').classList.remove('on');$('#grupo').classList.remove('on');$('#cart').classList.remove('on')}
 async function corre(i){

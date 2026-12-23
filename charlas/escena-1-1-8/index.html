@@ -200,10 +200,10 @@ const anim=(e,k,o)=>e.animate(k,{fill:'forwards',easing:'ease-in-out',...o,durat
 const MOM=[
 ['La puerta',async()=>{
   $('#puerta').classList.add('on');tecl(false);cam(LEJOS);anim($('#pz'),[{transform:'scale(1.28)'},{transform:'scale(1.8)'}],{d:6.2});
-  const f=corriendo(now()+.15);await hasta(f+.45);son('risa','voz',now()+.05,.8);
+  const f=corriendo(now()+.15);await hasta(f+.45);const ri=son('risa','voz',now()+.05,.8);ri.g.gain.setTargetAtTime(0,now()+2.2,.12);ri.stop(now()+3);/* la risa termina antes de «¡Hola!» (Daniel, 23-dic) */
   anim($('#asoma'),[{opacity:1,transform:'translateX(270px)'},{opacity:1,transform:'translateX(-14px)',offset:.8},{opacity:1,transform:'none'}],{d:.9});await dorm(1.9)}],
 ['Mozart',async()=>{
-  tecl(false);cam(LEJOS);$('#puerta').classList.remove('on');await dorm(.55);cam(CERCA,8);await dice(quien==='david'?'hola-d':'hola-s',.12);await dice('soy',.45);await dice('sabes',.3)}],
+  tecl(false);cam(LEJOS);$('#puerta').classList.remove('on');await dorm(.9);cam(CERCA,8);await dice(quien==='david'?'hola-d':'hola-s',.12);await dice('soy',.45);await dice('sabes',.3)}],
 ['El dúo',async()=>{cam(PIANO,1.1);tecl(true);await dorm(.7);await dice('final',.25);await duo();await dorm(.5)}],
 ['Los tres',async()=>{
   tecl(false);cam(DOS,2.2);await dorm(.5);await dice('bonito',0);
