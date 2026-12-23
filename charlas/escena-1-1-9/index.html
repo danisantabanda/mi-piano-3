@@ -52,7 +52,7 @@ html,body{margin:0;height:100%;background:var(--fd);color:var(--tinta);font-fami
 .bl{border-radius:0 0 14px 14px}
 .bl.abajo,.ng.abajo{transform:translateY(6px)}
 @keyframes cual{50%{box-shadow:inset 0 -110px 60px -30px rgba(70,125,255,.7)}}
-#cart{bottom:436px;left:110px;max-width:900px}
+#cart{bottom:436px;left:110px;max-width:1080px}
 #cart.sobre{left:880px;max-width:680px}
 #hoja{position:absolute;left:64px;top:40px;width:830px;height:410px;border-radius:16px;background:linear-gradient(#fdf6e0,#f1e2b8);border:6px solid var(--oro);box-shadow:0 0 0 4px #7c1f2e,0 14px 34px rgba(50,25,0,.4);opacity:0;transform:translateY(-18px);transition:opacity .5s,transform .5s}
 #hoja.on{opacity:1;transform:none}
@@ -69,6 +69,7 @@ html,body{margin:0;height:100%;background:var(--fd);color:var(--tinta);font-fami
 #teclado{height:262px;padding-top:10px}
 #hoja{left:22px;top:16px;width:1374px;height:584px;border-width:5px}
 .nt{color:#1b1626;transition:none}.nt.ya{color:#a86400}.nt.suena{color:#c27800}.nt.suena .br{opacity:1}
+#hoja .pag{opacity:0;transition:opacity .22s}#hoja .pag.on{opacity:1}
 #grupo{position:absolute;right:0;top:0;width:200px;height:610px;opacity:0;transition:opacity .6s}#grupo.on{opacity:1}
 #grupo i{position:absolute;left:25px;width:146px;height:146px;border-radius:50%;border:5px solid var(--oro);background:#d9b36c 50% 5%/430px auto no-repeat;box-shadow:0 6px 16px rgba(40,20,0,.4)}
 #tic{position:absolute;left:0;top:0;width:292px;height:280px;transform-origin:50% 50%}#tic img{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0}#tic img.on{opacity:1}
@@ -98,7 +99,7 @@ html,body{margin:0;height:100%;background:var(--fd);color:var(--tinta);font-fami
 <script>
 'use strict';
 const $=s=>document.querySelector(s),el=(p,c)=>{const e=document.createElement('div');if(c)e.className=c;p.appendChild(e);return e};
-const TX={toca:'Toca tú la melodía. Nosotros te acompañamos.','bravo-s':'¡Bravo, Sarah!','bravo-d':'¡Bravo, David!'};
+const TX={terminar:'Para terminar, vamos a tocar la canción completa. Tú llevas la melodía, y nosotros te acompañamos.',tempo:'¡Muy bien! Ahora viene Tic, y la tocamos a tempo. Escucha su pulso, y entra con él.','bravo-s':'¡Bravo, Sarah!','bravo-d':'¡Bravo, David!'};
 const GAN={};
 let quien='sarah';
 /* ---------- Mozart, tema de las variaciones K. 265 (Breitkopf 1878), completo y sin cambios, una octava abajo.
@@ -201,54 +202,75 @@ setInterval(()=>{if(!ac||pausa)return;const t=now();for(const p of [...prog])if(
 const turno=q=>{const k=$('#teclado').classList;k.toggle('mio',q==='mozart');k.toggle('tuyo',q==='nino')};
 /* la izquierda de Mozart: suena, pero no mueve las teclas del niño */
 const grave=(n,at,d,v)=>programa(at,t=>{const s=piano(n,v);s.g.gain.setTargetAtTime(0,t+d*.96,.12);s.stop(t+d+.9)});
-/* ---------- la partitura completa: tres renglones de ocho compases; no se mueve, solo se encienden las notas ---------- */
-(()=>{const s=19,X0=34,X1=1336,XN=176,W=(X1-XN)/8,TI='#4a3220';let h='',id=0;const pie=[124,314,504];
+/* ---------- la partitura completa: dos páginas, una frase de cuatro compases en cada renglón; no se mueve, solo se encienden las notas ---------- */
+(()=>{const s=23,X0=34,X1=1330,XN=200,W=(X1-XN)/4,TI='#4a3220';let h='',id=0;const pie=[128,316,504];
   const p=v=>v.map(q=>(q*s).toFixed(1)).join(' ');
-  pie.forEach((y,k)=>{for(let i=0;i<5;i++)h+=`<line x1="${X0}" x2="${X1}" y1="${y-i*s}" y2="${y-i*s}" stroke="${TI}" stroke-width="2"/>`;
-    h+=`<g transform="translate(74 ${y-s})" fill="none" stroke="#2c1a0c" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"><path d="M${p([.1,3.2])}L${p([.1,-3.4])}C${p([.1,-5.6,1.9,-5.6,1.7,-3.6])}C${p([1.5,-1.9,-1.9,-1.4,-1.7,.8])}C${p([-1.5,2.3,.9,2.4,1.2,.6])}C${p([1.5,-1.2,-.6,-1.6,-.7,.2])}"/><path d="M${p([.1,3.2])}C${p([.1,4.4,-1.2,4.6,-1.2,3.5])}"/><circle cx="${-1.2*s}" cy="${3.5*s}" r="${.35*s}" fill="#2c1a0c" stroke="none"/></g>`;
-    if(!k)h+=`<g font-family="Georgia,serif" font-weight="700" font-size="${s*2.7}" text-anchor="middle" fill="#2c1a0c"><text x="136" y="${y-2.05*s}">2</text><text x="136" y="${y-.05*s}">4</text></g>`;
-    for(let c=1;c<=8;c++){const x=XN+c*W;if(c===8&&k===2)h+=`<line x1="${x-10}" x2="${x-10}" y1="${y-4*s}" y2="${y}" stroke="${TI}" stroke-width="2.4"/><line x1="${x-2}" x2="${x-2}" y1="${y-4*s}" y2="${y}" stroke="${TI}" stroke-width="7"/>`;else h+=`<line x1="${x}" x2="${x}" y1="${y-4*s}" y2="${y}" stroke="${TI}" stroke-width="2.4"/>`}
-    for(let c=0;c<8;c++){const N=DER.filter(n=>n[1]>=k*16+c*2&&n[1]<k*16+c*2+2),pos=[[],[.34],[.26,.7],[.18,.5,.79]][N.length];const cab=[];
+  for(let k=0;k<6;k++){const y=pie[k%3];if(k%3===0)h+=`${k?'</g>':''}<g class="pag" id="pag${k/3}"><text x="1330" y="560" text-anchor="end" font-family="Georgia,serif" font-size="26" fill="#7a5a30">${k/3+1} de 2</text>`;for(let i=0;i<5;i++)h+=`<line x1="${X0}" x2="${X1}" y1="${y-i*s}" y2="${y-i*s}" stroke="${TI}" stroke-width="2"/>`;
+    h+=`<g transform="translate(80 ${y-s}) scale(.8)" fill="none" stroke="#2c1a0c" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"><path d="M${p([.1,3.2])}L${p([.1,-3.4])}C${p([.1,-5.6,1.9,-5.6,1.7,-3.6])}C${p([1.5,-1.9,-1.9,-1.4,-1.7,.8])}C${p([-1.5,2.3,.9,2.4,1.2,.6])}C${p([1.5,-1.2,-.6,-1.6,-.7,.2])}"/><path d="M${p([.1,3.2])}C${p([.1,4.4,-1.2,4.6,-1.2,3.5])}"/><circle cx="${-1.2*s}" cy="${3.5*s}" r="${.35*s}" fill="#2c1a0c" stroke="none"/></g>`;
+    if(!k)h+=`<g font-family="Georgia,serif" font-weight="700" font-size="${s*2.7}" text-anchor="middle" fill="#2c1a0c"><text x="150" y="${y-2.05*s}">2</text><text x="150" y="${y-.05*s}">4</text></g>`;
+    for(let c=1;c<=4;c++){const x=XN+c*W;if(c===4&&k===5)h+=`<line x1="${x-10}" x2="${x-10}" y1="${y-4*s}" y2="${y}" stroke="${TI}" stroke-width="2.4"/><line x1="${x-2}" x2="${x-2}" y1="${y-4*s}" y2="${y}" stroke="${TI}" stroke-width="7"/>`;else h+=`<line x1="${x}" x2="${x}" y1="${y-4*s}" y2="${y}" stroke="${TI}" stroke-width="2.4"/>`}
+    for(let c=0;c<4;c++){const N=DER.filter(n=>n[1]>=k*8+c*2&&n[1]<k*8+c*2+2),pos=[[],[.3],[.27,.72],[.2,.55,.8]][N.length];const cab=[];
       N.forEach(([n,q,d],i)=>{const paso={60:-2,62:-1,64:0,65:1,67:2,69:3}[n],x=XN+(c+pos[i])*W,yy=y-paso*s/2;cab.push({x:x+s*.6,yy,d});
-        const haz=N.length===3&&i>0,top=haz?y-s*3.9:yy-s*3.4;
-        h+=`<g class="nt" data-i="${id++}"><circle class="br" cx="${x}" cy="${yy}" r="${s*1.3}" fill="#ffc84a" fill-opacity=".6"/>${n===60?`<line x1="${x-s*1.15}" x2="${x+s*1.15}" y1="${yy}" y2="${yy}" stroke="${TI}" stroke-width="2.2"/>`:''}<ellipse cx="${x}" cy="${yy}" rx="${s*.66}" ry="${s*.46}" transform="rotate(-20 ${x} ${yy})" ${d>1?'fill="#fffaf0" stroke="currentColor" stroke-width="3.6"':'fill="currentColor"'}/><line x1="${x+s*.6}" x2="${x+s*.6}" y1="${yy-3}" y2="${top}" stroke="currentColor" stroke-width="3.4"/>${d===.75?`<circle cx="${x+s*1.15}" cy="${yy-(paso%2?0:s/2)}" r="3.6" fill="currentColor"/>`:''}</g>`});
-      if(N.length===3){const [,a,b]=cab,t=y-s*3.9;h+=`<path d="M${a.x-1.7} ${t}H${b.x+1.7}V${t+8.5}H${a.x-1.7}ZM${b.x-s*.9} ${t+13}H${b.x+1.7}V${t+20}H${b.x-s*.9}Z" fill="#1b1626"/>`}}});
+        const haz=N.length===3&&i>0,top=haz?y-s*3.8:yy-s*3.2;
+        h+=`<g class="nt" data-i="${id++}"><circle class="br" cx="${x}" cy="${yy}" r="${s*1.3}" fill="#ffc84a" fill-opacity=".6"/>${n===60?`<line x1="${x-s*1.15}" x2="${x+s*1.15}" y1="${yy}" y2="${yy}" stroke="${TI}" stroke-width="2.2"/>`:''}<ellipse cx="${x}" cy="${yy}" rx="${s*.66}" ry="${s*.46}" transform="rotate(-20 ${x} ${yy})" ${d>1?'fill="#fffaf0" stroke="currentColor" stroke-width="4.4"':'fill="currentColor"'}/><line x1="${x+s*.6}" x2="${x+s*.6}" y1="${yy-3}" y2="${top}" stroke="currentColor" stroke-width="4"/>${d===.75?`<circle cx="${x+s*1.15}" cy="${yy-(paso%2?0:s/2)}" r="4.4" fill="currentColor"/>`:''}</g>`});
+      if(N.length===3){const [,a,b]=cab,t=y-s*3.8;h+=`<path d="M${a.x-1.7} ${t}H${b.x+1.7}V${t+8.5}H${a.x-1.7}ZM${b.x-s*.9} ${t+13}H${b.x+1.7}V${t+20}H${b.x-s*.9}Z" fill="#1b1626"/>`}}}h+='</g>';
   $('#hoja').innerHTML=`<svg viewBox="0 0 1364 574">${h}</svg>`})();
 const marca=(i,c)=>{const g=$(`#hoja .nt[data-i="${i}"]`);if(g)g.setAttribute('class','nt '+c)};
-/* ---------- Estrellita completa: el niño lleva la melodía; Bach (izquierda), Mozart (la misma melodía, una octava arriba) y Tic (el pulso) lo siguen ---------- */
-async function juntos(){
-  const M=DER;let i=0,b=PASO,ant=null;S.i=0;S.fallos=0;
-  /* Tic cuenta dos compases */
-  const c=now()+.35;for(let k=0;k<4;k++)programa(c+k*PASO,at=>{clic(at,k%2===0);son('t'+(k%2+1),'tic',at,1.5);late(at,PASO);K.habla=at});
-  const t0=c+4*PASO;await hasta(t0-.3);turno('nino');marca(0,'tuya');brilla(M[0][0]);let ult=t0;
+let hojaN=-1;const pagina=n=>{if(n===hojaN)return;if(n===1&&hojaN===0&&$('#hoja').classList.contains('on'))son('pagina','fx',0,.55);hojaN=n;for(const k of [0,1])$('#pag'+k).classList.toggle('on',k===n)};
+const limpiaHoja=()=>{for(let i=0;i<49;i++)marca(i,'');pagina(0)};
+/* ---------- primera vuelta: el niño lleva la melodía a su paso; Bach (izquierda) y Mozart (la misma melodía, una octava arriba) lo siguen. Sin clic ---------- */
+let paso=PASO;
+async function aSuPaso(){
+  const M=DER;let i=0,b=PASO,ant=null,dt=[];S.i=0;S.fallos=0;S.vuelta=1;limpiaHoja();
+  const t0=now()+.3;turno('nino');marca(0,'tuya');brilla(M[0][0]);let ult=t0;
   oye=(n,t)=>{if(i>=M.length)return;if(n!==M[i][0]){S.fallos++;return}ult=t;
-    const [,q,d]=M[i];if(ant&&q-ant.q>.7){const x=(t-ant.t)/(q-ant.q);if(x<1.6)b=Math.max(.42,Math.min(1.1,b*.6+x*.4))}ant={t,q};
+    const [,q,d]=M[i];if(ant&&q-ant.q>.7){const x=(t-ant.t)/(q-ant.q);dt.push(x);if(x<1.6)b=Math.max(.42,Math.min(1.1,b*.6+x*.4))}ant={t,q};
     const sig=i+1<M.length?M[i+1][1]:q+d;for(const [m,p,l] of IZQ)if(p>=q&&p<sig)grave(m,t+(p-q)*b,l*b,.4);
     grave(n+12,t,d*b,.2);
-    if(q%1===0){clic(t,q%2===0);late(t,b);if(d>1)programa(t+b,at=>{clic(at);late(at,b)})}
     marca(i,'suena');const h=i;programa(t+Math.max(.22,d*b*.85),()=>marca(h,'ya'));
-    i++;S.i=i;brilla(-1);if(i<M.length){marca(i,'tuya');/* pocas luces: solo la primera tecla de cada compás */if(M[i][1]%2===0){const k=i;programa(t+.13,()=>{if(i===k&&oye)brilla(M[k][0])})}}else oye=null};
-  if(mirar)(async()=>{let u=t0;for(let k=0;k<M.length;k++){const [n,q,d]=M[k];await dedo(n,u,d*PASO*.85,.75);u+=((k+1<M.length?M[k+1][1]:q+d)-q)*PASO}})().catch(()=>{});
+    i++;S.i=i;brilla(-1);if(i<M.length){marca(i,'tuya');if(M[i][1]===24)programa(t+.3,()=>pagina(1));
+      /* pocas luces: solo la primera tecla de cada compás */if(M[i][1]%2===0){const k=i;programa(t+.13,()=>{if(i===k&&oye)brilla(M[k][0])})}}else oye=null};
+  if(mirar)(async()=>{let u=t0+.4;for(let k=0;k<M.length;k++){const [n,q,d]=M[k];await dedo(n,u,d*PASO*.85,.75);u+=((k+1<M.length?M[k+1][1]:q+d)-q)*PASO}})().catch(()=>{});
   while(i<M.length){await cuando(()=>i>=M.length,.1);const z=now()-ult;if(i<M.length){const e=tec[M[i][0]];if(z>2&&!e.classList.contains('pide'))brilla(M[i][0]);if(z>4.5)e.classList.add('fuerte')}}
+  /* el tempo de la segunda vuelta sale de la primera: su paso del medio, entre 60 y 92 negras por minuto */
+  dt.sort((a,c)=>a-c);paso=Math.max(.65,Math.min(1,dt[dt.length>>1]||PASO));
   oye=null;brilla(-1);await dorm(2*b);await cuando(()=>!Object.keys(viv).length,2.5);turno(null)}
+/* ---------- segunda vuelta: a tempo con Tic. El pulso no espera; Mozart y Bach siguen, y el niño se vuelve a subir cuando pueda ---------- */
+const VO=[0,.168,.175];/* dónde cae la vocal de «un» y de «dos»: esa es la que va con el clic */
+async function aTempo(){
+  const M=DER,b=paso,hecho=new Set;let seg=0;S.i=0;S.fallos=0;S.vuelta=2;S.paso=b;limpiaHoja();turno('nino');marca(0,'tuya');
+  const c=now()+.7,t0=c+4*b;
+  for(let k=0;k<4;k++){son('t'+(k%2+1),'tic',c+k*b-VO[k%2+1],1.5);programa(c+k*b,at=>{K.habla=at})}
+  for(let k=0;k<52;k++)programa(c+k*b,at=>{clic(at,k%2===0);late(at,b)});
+  for(const [n,q,d] of IZQ)grave(n,t0+q*b,d*b,.4);for(const [n,q,d] of M)grave(n+12,t0+q*b,d*b,.22);
+  M.forEach(([n,q,d],k)=>{const antes=Math.min(.45*b,k?(q-M[k-1][1])*b*.5:.45*b);
+    programa(t0+q*b-antes,()=>{if(hecho.has(k))return;marca(k,'tuya');if(q%2===0||seg>=2)brilla(n)});
+    /* se pasó su momento: queda en tinta, sin ningún aviso */
+    programa(t0+(q+Math.min(.5,d*.8))*b,()=>{if(!hecho.has(k)){marca(k,'');seg++;if(tec[n].classList.contains('pide')&&!(k+1<M.length&&M[k+1][0]===n))brilla(-1)}})});
+  programa(t0+23.55*b,()=>pagina(1));
+  oye=(n,t)=>{let m=-1,mejor=.5;M.forEach(([p,q,d],k)=>{const x=Math.abs((t-t0)/b-q);if(p===n&&!hecho.has(k)&&x<mejor){mejor=x;m=k}});if(m<0){S.fallos++;return}
+    hecho.add(m);S.i=hecho.size;seg=0;marca(m,'suena');brilla(-1);programa(t+Math.max(.22,M[m][2]*b*.8),()=>marca(m,'ya'))};
+  if(mirar)(async()=>{for(const [n,q,d] of M)await dedo(n,t0+q*b,d*b*.85,.75)})().catch(()=>{});
+  await hasta(t0+48*b+.1);oye=null;brilla(-1);await cuando(()=>!Object.keys(viv).length,2);turno(null)}
 const anim=(e,k,o)=>e.animate(k,{fill:'forwards',easing:'ease-in-out',...o,duration:o.d*1000});
 /* ---------- la escena, momento por momento ---------- */
 const sala=v=>{$('#cP').classList.toggle('va',!v);$('#hoja').classList.toggle('on',!v);$('#grupo').classList.toggle('on',!v);tecl(!v)};
 const tarde=d=>{anim($('#tarde'),[{opacity:d?0:1},{opacity:1}],{d:d||.01});anim($('#l1'),[{opacity:d?0:.8},{opacity:.8}],{d:d||.01})};
 const MOM=[
-['Los tres',async()=>{
-  sala(true);padEntra(.1);await dorm(.5);tarde(3.2);await dorm(.7);volar(812,250,.86,1.7);hola(now()+.9);await dorm(2);await dice('toca',.3);padSale(1.6)}],
-['Estrellita',async()=>{
-  if(K.x<0)tarde(0);sala(false);volar(1498,128,.6,1.3);await dorm(1.5);await juntos();await dorm(1)}],
+['Para terminar',async()=>{
+  sala(true);padEntra(.1);await dorm(.5);tarde(3.2);await dorm(1);await dice('terminar',.3);padSale(1.6)}],
+['Los tres',async()=>{tarde(0);limpiaHoja();sala(false);await dorm(1);await aSuPaso();await dorm(.9)}],
+['Con Tic, a tempo',async()=>{
+  tarde(0);sala(true);volar(812,250,.86,1.6);hola(now()+.9);await dorm(.5);await dice('tempo',.2);limpiaHoja();sala(false);volar(1498,128,.6,1.1);await dorm(1.1);await aTempo();await dorm(1)}],
 ['El aplauso',async()=>{
-  if(K.x<0){tarde(0);volar(812,250,.86,0)}else volar(812,250,.86,1);
+  tarde(0);if(K.x<0)volar(812,250,.86,0);else volar(812,250,.86,1);
   sala(true);await dorm(.45);GENTE.m.pose='celebra';GENTE.b.pose='aplaude';K.pose='celebra';const ap=son('aplauso','voz',0,4.5);son('yuju','voz',now()+.25,.7);await dorm(1.9);
   ap.g.gain.setTargetAtTime(1.3,now(),.25);await dice(quien==='david'?'bravo-d':'bravo-s',.1);ap.g.gain.setTargetAtTime(3.6,now(),.3);await dorm(1.5);ap.g.gain.setTargetAtTime(0,now(),.7)}],
 ['La venia',async()=>{
-  if(K.x<0){tarde(0);volar(812,250,.86,0)}sala(true);K.pose=null;GENTE.b.pose=null;GENTE.b.ciego=true;GENTE.m.pose='venia';S.veniaB=1;padEntra(.1);await dorm(1.9);S.veniaB=0;GENTE.m.pose=null;GENTE.b.ciego=false;await dorm(1);
+  tarde(0);if(K.x<0)volar(812,250,.86,0);sala(true);K.pose=null;GENTE.b.pose=null;GENTE.b.ciego=true;GENTE.m.pose='venia';S.veniaB=1;padEntra(.1);await dorm(1.9);S.veniaB=0;GENTE.m.pose=null;GENTE.b.ciego=false;await dorm(1);
   anim($('#noche'),[{opacity:0},{opacity:1}],{d:2.8});await dorm(1.2);volar(812,-260,.86,1.4);await dorm(4);padSale(2);await dorm(1.6)}]
 ];
-function limpia(){vuelta++;prog=[];for(const s of fuentes)try{s.stop()}catch(e){}fuentes.clear();padSale(.05);Object.keys(viv).forEach(k=>{delete viv[k]});for(const k in tec)tec[k].classList.remove('abajo','pide','fuerte');oye=oyeS=null;turno(null);S.habla=null;S.i=0;for(const q of ['#tarde','#l1','#noche'])$(q).getAnimations().forEach(a=>a.cancel());for(const q in GENTE){GENTE[q].pose=null;GENTE[q].ciego=false}K.pose=null;K.lat=-9;S.veniaB=S.venia=0;volar(-250,200,.86,0);for(let i=0;i<49;i++)marca(i,'');CAM={...DOS};viaje=null;$('#cP').classList.remove('va');$('#hoja').classList.remove('on');$('#grupo').classList.remove('on');$('#cart').classList.remove('on')}
+function limpia(){vuelta++;prog=[];for(const s of fuentes)try{s.stop()}catch(e){}fuentes.clear();padSale(.05);Object.keys(viv).forEach(k=>{delete viv[k]});for(const k in tec)tec[k].classList.remove('abajo','pide','fuerte');oye=oyeS=null;turno(null);S.habla=null;S.i=0;for(const q of ['#tarde','#l1','#noche'])$(q).getAnimations().forEach(a=>a.cancel());for(const q in GENTE){GENTE[q].pose=null;GENTE[q].ciego=false}K.pose=null;K.lat=-9;S.veniaB=S.venia=0;volar(-250,200,.86,0);limpiaHoja();CAM={...DOS};viaje=null;$('#cP').classList.remove('va');$('#hoja').classList.remove('on');$('#grupo').classList.remove('on');$('#cart').classList.remove('on')}
 async function corre(i){
   const mio=++pedido;await abrirAudio();if(mio!==pedido)return;pausa=false;pinta();limpia();$('#tapa').classList.add('no');await new Promise(r=>setTimeout(r,30));if(mio!==pedido)return;
   try{for(let k=i;k<MOM.length;k++){act=k;pinta();await MOM[k][1]()}act=-1;pinta();$('#tapa h1').textContent='Fin de la escena';$('#tapa p').textContent='Sigue el cierre, a la luz de la vela.';$('#tapa').classList.remove('no')}catch(e){if(!(e instanceof Fuera))throw e}}
