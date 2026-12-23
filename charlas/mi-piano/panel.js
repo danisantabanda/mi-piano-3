@@ -26,7 +26,7 @@ const tocado=()=>`<div class="dos">${nino('sarah')}${nino('david')}</div><p clas
 const estado=(q,c)=>!lista(c)?'En preparación':I.lee().ninos[q].hechas[c]?'Hecha':'Lista';
 function lecciones(){const U=UNIDADES[st.uni],c=st.lec,q=st.quien;
   return`<div class="lec"><nav aria-label="Unidades">${UNIDADES.map((u,i)=>`<button data-uni="${i}" class="${i===st.uni?'on':''}"><b>${u[0]}</b><span>${u[1]}</span></button>`).join('')}</nav>
-  <div class="rej">${U[2].map(k=>{const e=estado(q,k);return`<button data-lec="${k}" ${lista(k)?'':'disabled'} class="${k===c?'on':''}">${I.FOTO[k]?`<img src="a/${I.FOTO[k]}.webp" alt="">`:'<i>♪</i>'}<b>${k}</b><span>${TIT[k]}</span><small>${e}</small></button>`}).join('')}</div>
+  <div class="rej">${U[2].map(k=>{const e=estado(q,k);return`<button data-lec="${k}" ${lista(k)?'':'disabled'} class="${k===c?'on':''}">${I.FOTO[k]?`<img src="${ruta(`a/${I.FOTO[k]}.webp`)}" alt="">`:'<i>♪</i>'}<b>${k}</b><span>${TIT[k]}</span><small>${e}</small></button>`}).join('')}</div>
   <aside>${lista(c)?`<h3>${c} · ${TIT[c]}</h3><div class="q" role="group" aria-label="Quién toca">${['sarah','david'].map(x=>`<button data-q="${x}" class="${x===q?'on':''}"><img src="a/cara-${x}.webp" alt="">${NOMBRE[x]}</button>`).join('')}</div><button class="pri" data-mom="0">Empezar la lección</button>
   <h4>O empieza en un momento</h4><ol>${momentos(c).map((t,i)=>`<li><button data-mom="${i}"><b>${i+1}</b>${t}</button></li>`).join('')}</ol>
   <label class="g"><input type="checkbox" ${st.guarda?'checked':''}>Guardar lo que toque como clase de ${NOMBRE[q]}</label>`:''}</aside></div>`}

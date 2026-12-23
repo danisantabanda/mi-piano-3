@@ -97,6 +97,11 @@ open(O+'index.html','w').write(cambia(open(AQ+'index.html').read(),'/*PADS*/',js
 for f in glob.glob(O+'*.js'):
   r=subprocess.run(['node','--check',f],capture_output=True,text=True)
   if r.returncode:raise SystemExit(f+' '+r.stderr[-300:])
+# ---------- la huella de cada archivo, para que nunca salga uno viejo guardado ----------
+import hashlib
+hu={os.path.relpath(f,O):hashlib.sha1(open(f,'rb').read()).hexdigest()[:8]for f in glob.glob(O+'*.js')+glob.glob(O+'*.css')+glob.glob(O+'a/*')if not f.endswith('/sw.js')}
+h=cambia(open(O+'index.html').read(),'/*HUELLA*/{}',json.dumps(hu,separators=(',',':')))
+h=re.sub(r'(src|href)="([\w./-]+)"',lambda m:f'{m[1]}="{m[2]}?h={hu[m[2]]}"'if m[2]in hu else m[0],h);open(O+'index.html','w').write(h)
 F=sorted(os.path.relpath(os.path.join(d,f),O)for d,_,fs in os.walk(O)for f in fs)
 json.dump([{'as':f,'path':O+f}for f in F],open('/tmp/mi-piano-lista.json','w'))
 # todo dibujo que el código nombra tiene que existir

@@ -29,4 +29,6 @@ let pide=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();pide
 const instala=async()=>{if(!pide)return false;const p=pide;pide=null;await p.prompt();return(await p.userChoice).outcome==='accepted'};
 if(location.protocol==='https:'&&location.pathname.startsWith('/pruebas/')&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});
 pinta();
+/* si la ventana cambia de tamaño sin avisar (barra lateral, zoom), el dibujo se vuelve a centrar */
+if(window.ResizeObserver)new ResizeObserver(()=>dispatchEvent(new Event('resize'))).observe(document.documentElement);
 return{completa,instala,get puedeInstalar(){return!!pide},get instalada(){return instalada()},get barra(){return barra()},set barra(v){ponBarra(v)},set papa(v){papa=v}}})();

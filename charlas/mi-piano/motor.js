@@ -22,10 +22,10 @@ function abre(ctx){if(ac)return;ac=ctx;const fin=ac.createDynamicsCompressor();f
 const packs={};
 /* un paquete de sonidos es un archivo au-<nombre>.js con AUDIO[nombre]={clave:base64} */
 /* pide un archivo y comprueba que llegó de verdad: si la red falla o contesta otra cosa, lo pide otra vez, hasta cuatro */
-function trae(src,llego=()=>true){const pide=k=>new Promise((ok,no)=>{const s=document.createElement('script'),mal=()=>{s.remove();if(k<3)setTimeout(()=>pide(k+1).then(ok,no),500*(k+1));else{delete packs[src];no(Error('No cargó '+src))}};s.src=src+(k?'?otra='+k:'');s.onload=()=>llego()?ok():mal();s.onerror=mal;document.head.appendChild(s)});return packs[src]||(packs[src]=pide(0))}
+function trae(src,llego=()=>true){const pide=k=>new Promise((ok,no)=>{const s=document.createElement('script'),mal=()=>{s.remove();if(k<3)setTimeout(()=>pide(k+1).then(ok,no),500*(k+1));else{delete packs[src];no(Error('No cargó '+src))}};{const u=ruta(src);s.src=u+(k?(u.includes('?')?'&':'?')+'otra='+k:'')};s.onload=()=>llego()?ok():mal();s.onerror=mal;document.head.appendChild(s)});return packs[src]||(packs[src]=pide(0))}
 async function carga(lista){await Promise.all(lista.map(async p=>{await trae(`au-${p}.js`,()=>AUDIO[p]);await Promise.all(Object.entries(AUDIO[p]).map(async([k,b])=>{if(buf[k])return;const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);buf[k]=await ac.decodeAudioData(u.buffer)}))}))}
 const fotos={};
-const foto=f=>fotos[f]||(fotos[f]=new Promise(ok=>{const i=new Image;i.onload=()=>{(i.decode?i.decode():Promise.resolve()).then(()=>ok(i),()=>ok(i))};i.onerror=()=>{console.error('No cargó',f);ok(i)};i.src=`a/${f}.webp`}));
+const foto=f=>fotos[f]||(fotos[f]=new Promise(ok=>{const i=new Image;i.onload=()=>{(i.decode?i.decode():Promise.resolve()).then(()=>ok(i),()=>ok(i))};i.onerror=()=>{console.error('No cargó',f);ok(i)};i.src=ruta(`a/${f}.webp`)}));
 function nivel(k){if(niv[k])return niv[k];const d=buf[k].getChannelData(0),p=Math.floor(buf[k].sampleRate*.05),a=[];let mx=1e-6;for(let i=0;i<d.length;i+=p){let s=0;for(let j=i;j<Math.min(d.length,i+p);j++)s+=d[j]*d[j];const r=Math.sqrt(s/p);a.push(r);mx=Math.max(mx,r)}return niv[k]=a.map(x=>x/mx)}
 function son(k,b,at,vol=1,rate=1,off=0){const s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf[k];s.playbackRate.value=rate;g.gain.value=vol;s.connect(g);g.connect(bus[b]);s.start(Math.max(at||0,now()),off);fuentes.add(s);s.onended=()=>fuentes.delete(s);s.g=g;return s}
 function tono(b,f,at,d,v,tipo='sine',f2){const o=ac.createOscillator(),g=ac.createGain();o.type=tipo;o.frequency.setValueAtTime(f,at);if(f2)o.frequency.exponentialRampToValueAtTime(f2,at+d);g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v,at+.002);g.gain.exponentialRampToValueAtTime(.0001,at+d);o.connect(g);g.connect(bus[b]);o.start(at);o.stop(at+d+.02);fuentes.add(o);o.onended=()=>fuentes.delete(o)}
@@ -53,12 +53,12 @@ const anim=(e,k,o)=>(typeof e==='string'?$(e):e).animate(k,{fill:'forwards',easi
 const ve=(e,a,d=.5)=>anim(e,[{opacity:a}],{d});
 /* ---------- fondos y cámara ---------- */
 let fondoN=null;const bgs={};
-function fondo(k,d=.8){if(fondoN===k)return;const a=fondoN&&bgs[fondoN];fondoN=k;let b=bgs[k];if(!b){b=new Image;b.className='bg';b.src=`a/${k}.webp`;b.alt='';bgs[k]=b}$('#cF').appendChild(b);b.getAnimations().forEach(x=>x.cancel());anim(b,[{opacity:0},{opacity:1}],{d});if(a)programaR(()=>{if(fondoN!==k)return;for(const q in bgs)if(q!==k)bgs[q].remove()},d)}
+function fondo(k,d=.8){if(fondoN===k)return;const a=fondoN&&bgs[fondoN];fondoN=k;let b=bgs[k];if(!b){b=new Image;b.className='bg';b.src=ruta(`a/${k}.webp`);b.alt='';bgs[k]=b}$('#cF').appendChild(b);b.getAnimations().forEach(x=>x.cancel());anim(b,[{opacity:0},{opacity:1}],{d});if(a)programaR(()=>{if(fondoN!==k)return;for(const q in bgs)if(q!==k)bgs[q].remove()},d)}
 const programaR=(f,d)=>setTimeout(f,d*1000+60);
 let CAM={x:800,y:450,z:1},viaje=null;
 const cam=(x,y,z,d=0)=>{const a={x,y,z};if(!d){CAM=a;viaje=null}else viaje={de:{...CAM},a,t:now(),d}};
 /* plano de cine a pantalla completa: de y a = [x%, y%, escala] */
-function plano(k,{de=[0,0,1.04],a=[0,0,1.12],d=6,funde=.9}={}){const i=new Image;i.src=`a/${k}.webp`;i.alt='';$('#plano').appendChild(i);ve('#plano',1,.01);const t=q=>`translate(${q[0]}%,${q[1]}%) scale(${q[2]})`;anim(i,[{opacity:0},{opacity:1}],{d:funde});anim(i,[{transform:t(de)},{transform:t(a)}],{d,easing:'cubic-bezier(.3,.1,.4,1)'});const v=[...$('#plano').children].slice(0,-1);programaR(()=>v.forEach(x=>x.remove()),funde)}
+function plano(k,{de=[0,0,1.04],a=[0,0,1.12],d=6,funde=.9}={}){const i=new Image;i.src=ruta(`a/${k}.webp`);i.alt='';$('#plano').appendChild(i);ve('#plano',1,.01);const t=q=>`translate(${q[0]}%,${q[1]}%) scale(${q[2]})`;anim(i,[{opacity:0},{opacity:1}],{d:funde});anim(i,[{transform:t(de)},{transform:t(a)}],{d,easing:'cubic-bezier(.3,.1,.4,1)'});const v=[...$('#plano').children].slice(0,-1);programaR(()=>v.forEach(x=>x.remove()),funde)}
 const sinPlano=(d=.8)=>{ve('#plano',0,d);const v=[...$('#plano').children];programaR(()=>v.forEach(x=>x.remove()),d)};
 /* ---------- personajes: la caja mide 1000×960 y el pie cae en (500,930) ---------- */
 const BOCAS=['cerrada','media','abierta'].flatMap(b=>[b,b+'-ojos-cerrados']);
@@ -68,8 +68,8 @@ actor('b',[...BOCAS.map(n=>[n,'b-'+n]),...['aplaude','escucha','senala','perfil'
 actor('m',[...BOCAS.map(n=>[n,'m-'+n]),['celebra','m-celebra'],['venia','m-venia']]);
 for(const [q,k] of [['s','sarah'],['d','david']])actor(q,[...[1,2,3,4,5,6,7,8].map(n=>['p'+n,`${k}-piano-${n}`]),['saluda',k+'-saluda'],['celebra',k+'-celebra']]);
 /* los dibujos se piden cuando el personaje va a salir */
-const viste=q=>Promise.all(Object.values(GENTE[q].img).map(async i=>{if(i.src)return;await foto(i.dataset.f);i.src=`a/${i.dataset.f}.webp`}));
-for(const n of [...BOCAS,'celebra']){const i=new Image;i.src=`a/t-${n}.webp`;i.alt='';T.appendChild(i);timg[n]=i}
+const viste=q=>Promise.all(Object.values(GENTE[q].img).map(async i=>{if(i.src)return;await foto(i.dataset.f);i.src=ruta(`a/${i.dataset.f}.webp`)}));
+for(const n of [...BOCAS,'celebra']){const i=new Image;i.src=ruta(`a/t-${n}.webp`);i.alt='';T.appendChild(i);timg[n]=i}
 /* quién está y dónde. Si no se nombra, se va */
 function gente(o={},d=.9){for(const q in GENTE){const g=GENTE[q],a=o[q];if(a&&g.a.o<.02&&!a.desde){Object.assign(g.a,{x:a.x??g.z.x,y:a.y??830,s:a.s??.76})}if(a&&a.desde){Object.assign(g.a,{x:a.desde,y:a.y??830,s:a.s??.76,o:1})}
     g.de={...g.a};g.t=now();g.d=a&&a.d||d;g.z=a?{x:a.x??g.z.x,y:a.y??830,s:a.s??.76,o:1}:{...g.a,o:0};g.pose=a&&a.pose||null;g.flip=!!(a&&a.flip);if(d===0)Object.assign(g.a,g.z,g.de=null)}}
