@@ -1,6 +1,7 @@
 {
  "nombre": "Cierre",
  "tipo": "cierre",
+ "rol": "cierre",
  "clips": [
   {
    "pista": "plantilla",

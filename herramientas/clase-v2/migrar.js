@@ -19,7 +19,10 @@ const PISTA_DE = { voz: 'voz', moz: 'voz', pausaAntes: 'espera', texto: 'texto_g
   pausa: 'espera', aviso: 'texto_guia' };
 const ACTIVIDAD = ['ej', 'sost', 'pulso', 'sil', 'lleva', 'libre'];
 const personajeDe = id => /^m-/.test(id) ? 'mozart' : /^t-/.test(id) ? 'tic' : 'bach';
-const hash = t => crypto.createHash('sha1').update(String(t)).digest('hex').slice(0, 8);
+const hash = t => { let h = 0x811c9dc5; const b = Buffer.from(String(t), 'utf8'); for (const x of b) { h ^= x; h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); }; // fnv1a de 32 bits, como en Números
+const PIANO = ['obra', 'topes', 'entrega_al_repaso', 'marca_dominado', 'tipo', 'preludio', 'arte']; // lo propio de Mi Piano va en ext_piano
+const ROL = n => /^repaso/i.test(n) ? 'repaso' : /^(lo nuevo|m[uú]sica de verdad)/i.test(n) ? 'nuevo' : /^pr[aá]ctica/i.test(n) ? 'practica' : /^calentamiento/i.test(n) ? 'bienvenida' : null;
+const RUTA_VOZ = id => { for (const c of CARPETAS_VOZ) for (const x of ['mp3', 'ogg']) if (fs.existsSync(path.join(ROOT, 'voces', c, id + '.' + x))) return 'voces/' + c + '/' + id + '.' + x; return null; };
 const e2 = n => 'e' + String(n).padStart(2, '0');
 const CARPETAS_VOZ = ['clase-1/bach', 'clase-1/mozart', 'clase-1/tic', 'banco', 'beethoven'];
 const existeVoz = (id) => CARPETAS_VOZ.some(c => ['mp3', 'ogg'].some(x => fs.existsSync(path.join(ROOT, 'voces', c, id + '.' + x))));
@@ -72,7 +75,7 @@ function aV2(D) {
   const voces = {}, uso = new Set();
   const nota = id => { if (id) uso.add(id); };
   const escenas = D.momentos.map((m, i) => {
-    const esc = { nombre: m.nombre, tipo: m.tipo };
+    const esc = { nombre: m.nombre, tipo: m.tipo, rol: m.tipo === 'pasos' ? ROL(m.nombre) : (m.tipo === 'duo' ? 'nuevo' : m.tipo) };
     if (m.escena) esc.escenario = m.escena;
     if (m.tipo !== 'pasos') {
       // bienvenida, guía, dúo y cierre: cada dato del momento es un clip en su pista (el fragmento v1 va dentro del clip).
@@ -99,20 +102,22 @@ function aV2(D) {
   Object.keys(D.textos || {}).forEach(id => { voces[id] = { texto: D.textos[id] }; });
   Object.keys(voces).concat([...uso]).forEach(id => {
     const v = voces[id] = voces[id] || {};
-    v.personaje = personajeDe(id); if (v.texto != null) v.hash_texto = hash(v.texto); else v.banco = true;
+    v.quien = personajeDe(id); v.toma = v.toma || null; if (v.texto != null) { v.hash = hash(v.texto); v.hash_generado = v.hash; } else v.banco = true; // hash_generado = texto con el que se hizo el audio; si difiere de hash, solo se avisa «desactualizada»
     if (DUR[id] != null) v.dur = DUR[id];
-    v.estado = existeVoz(id) ? 'generada' : 'sin_generar';
+    v.archivo = RUTA_VOZ(id); v.estado = v.archivo ? 'generada' : 'sin_generar';
   });
-  const cabeza = {}; Object.keys(D).forEach(k => { if (k !== 'momentos' && k !== 'textos') cabeza[k] = D[k]; });
+  const cabeza = {}, ext = {}; Object.keys(D).forEach(k => { if (k === 'momentos' || k === 'textos') return; (PIANO.includes(k) ? ext : cabeza)[k] = D[k]; });
   const ix = INDICE[D.id] || {};
-  const clase = Object.assign({ esquema: 2, motor_min: 1, codigo: ix.codigo || null, nombre_visible: ix.codigo ? ix.codigo + ' · ' + ix.nombre : null }, cabeza, { escenas: escenas.map(e => e.archivo) });
+  const clase = Object.assign({ esquema: 2, motor_min: 1, codigo: ix.codigo || null, nombre_visible: ix.codigo ? ix.codigo + ' · ' + ix.nombre : null }, cabeza, { ext_piano: ext, escenas: escenas.map(e => e.archivo) });
   return { clase, voces, escenas: escenas.reduce((o, e) => (o[e.archivo] = e.esc, o), {}) };
 }
 
 function aV1(V2) {
-  const D = {}; Object.keys(V2.clase).forEach(k => { if (!['esquema', 'motor_min', 'codigo', 'nombre_visible', 'escenas'].includes(k)) D[k] = V2.clase[k]; });
+  const D = {}; Object.keys(V2.clase).forEach(k => { if (!['esquema', 'motor_min', 'codigo', 'nombre_visible', 'escenas', 'ext_piano'].includes(k)) D[k] = V2.clase[k];
+  });
+  Object.keys(V2.clase.ext_piano || {}).forEach(k => { D[k] = V2.clase.ext_piano[k]; });
   D.momentos = V2.clase.escenas.map(a => {
-    const e = V2.escenas[a], m = { nombre: e.nombre, tipo: e.tipo };
+    const e = V2.escenas[a], m = { nombre: e.nombre, tipo: e.tipo }; // «rol» es solo del v2
     if (e.escenario) m.escena = e.escenario;
     if (e.tipo !== 'pasos') {
       const antes = []; let hay = false;

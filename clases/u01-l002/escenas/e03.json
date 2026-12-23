@@ -1,6 +1,7 @@
 {
  "nombre": "Repaso",
  "tipo": "pasos",
+ "rol": "repaso",
  "escenario": {
   "fondo": "sala-dia",
   "tira": 2,

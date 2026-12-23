@@ -1,6 +1,7 @@
 {
  "nombre": "Hora del lápiz",
  "tipo": "guia",
+ "rol": "guia",
  "clips": [
   {
    "pista": "plantilla",

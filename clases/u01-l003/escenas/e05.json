@@ -1,6 +1,7 @@
 {
  "nombre": "La guía en papel",
  "tipo": "guia",
+ "rol": "guia",
  "clips": [
   {
    "pista": "plantilla",

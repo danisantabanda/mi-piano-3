@@ -1,6 +1,7 @@
 {
  "nombre": "Bienvenida y postura",
  "tipo": "bienvenida",
+ "rol": "bienvenida",
  "clips": [
   {
    "pista": "plantilla",

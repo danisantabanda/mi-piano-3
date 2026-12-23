@@ -1,6 +1,7 @@
 {
  "nombre": "Música de verdad: dúo con Mozart",
  "tipo": "duo",
+ "rol": "nuevo",
  "clips": [
   {
    "pista": "plantilla",

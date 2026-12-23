@@ -4,7 +4,6 @@
  "codigo": "0.1",
  "nombre_visible": "0.1 · Llega Tic",
  "id": "u00-p001",
- "tipo": "p1",
  "version": 1,
  "unidad": "u00",
  "nombre": "Preludio 1",
@@ -12,25 +11,28 @@
  "para": [
   "david"
  ],
- "preludio": true,
  "lee": "poco",
- "obra": {
-  "id": "bach-bwv772"
- },
- "topes": {
-  "total_min": 20,
-  "piano_min": 15
- },
- "entrega_al_repaso": [
-  "hab.pulso-tic"
- ],
- "marca_dominado": {},
- "arte": [
-  "sala-dia",
-  "rincon-dia",
-  "sala-velas"
- ],
  "guia": "david-pre1",
+ "ext_piano": {
+  "tipo": "p1",
+  "preludio": true,
+  "obra": {
+   "id": "bach-bwv772"
+  },
+  "topes": {
+   "total_min": 20,
+   "piano_min": 15
+  },
+  "entrega_al_repaso": [
+   "hab.pulso-tic"
+  ],
+  "marca_dominado": {},
+  "arte": [
+   "sala-dia",
+   "rincon-dia",
+   "sala-velas"
+  ]
+ },
  "escenas": [
   "e01",
   "e02",

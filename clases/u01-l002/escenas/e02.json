@@ -1,6 +1,7 @@
 {
  "nombre": "Calentamiento: cinco dedos",
  "tipo": "pasos",
+ "rol": "bienvenida",
  "escenario": {
   "fondo": "sala-dia",
   "tira": 2,
