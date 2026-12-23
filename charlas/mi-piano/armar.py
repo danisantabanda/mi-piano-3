@@ -42,6 +42,7 @@ for f in glob.glob(AQ+'a/*.webp'):copia(f,os.path.basename(f)[:-5])
 shutil.copy(O+'a/puerta.webp',O+'a/puerta-abierta.webp')
 for q in('sarah','david'):
   for n in[f'piano-{i}'for i in range(1,9)]+['saluda','celebra']:copia(f'{C}clase-1-diseno/cuadros-academia/{q}/{n}-cerrada.webp',f'{q}-{n}',1000)
+subprocess.run([sys.executable,AQ+'portada.py',O+'a'],check=True)
 # ---------- sonidos ----------
 def b64(p):return base64.b64encode(open(p,'rb').read()).decode()
 def escena(n):

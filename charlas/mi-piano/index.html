@@ -9,10 +9,10 @@ html,body{margin:0;height:100%;background:#0c0710;overflow:hidden;font-family:An
 #todo{position:absolute;left:0;right:0;top:0;bottom:56px;overflow:hidden}
 #sala{position:absolute;inset:0;overflow:hidden;pointer-events:none}#sala.ve{pointer-events:auto}
 .esc{position:absolute;inset:0;visibility:hidden}.esc.ve{visibility:visible}
-#logo{position:absolute;inset:0;display:grid;place-items:center;background:#0c0710;z-index:20;border:0;width:100%;cursor:pointer;font:inherit;transition:opacity .7s}
+#logo{position:absolute;inset:0;display:grid;place-items:center;background:#0c0710;z-index:20;border:0;width:100%;cursor:pointer;font:inherit;transition:opacity 1.2s ease-in-out}
 #logo.no{opacity:0;pointer-events:none}
-#logo img{height:min(56vh,520px);filter:brightness(.35);animation:prende 1.9s ease-out forwards}
-@keyframes prende{0%{opacity:0;filter:brightness(.1)}100%{opacity:1;filter:brightness(1) drop-shadow(0 0 46px rgba(255,200,90,.55))}}
+#logo img{height:min(56vh,520px);opacity:0;transition:opacity 1.5s ease-in-out;filter:drop-shadow(0 0 46px rgba(255,200,90,.45))}
+#logo.hay img{opacity:1}
 #logo span{position:absolute;left:0;right:0;bottom:9%;color:#f3d9a0;font-size:clamp(20px,2.4vw,30px);opacity:0;transition:opacity .8s}#logo.pide span{opacity:1}
 #sello{position:absolute;left:14px;top:14px;width:58px;height:58px;border-radius:50%;border:0;padding:0;background:none;z-index:15;cursor:pointer;opacity:.75;touch-action:none}
 #sello circle.p{stroke-dasharray:176;stroke-dashoffset:176}#sello.apr circle.p{stroke-dashoffset:0;transition:stroke-dashoffset 3s linear}

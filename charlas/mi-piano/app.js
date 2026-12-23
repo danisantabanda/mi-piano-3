@@ -39,14 +39,14 @@ function fin(id){const q=S.quien;App.fin={id,q,seg:ac().currentTime-t0};if(deIni
 const DE=[null,'primera','dia','paginas','costura','dia'];
 async function inicio(i=0,q,suelta){App.velo=false;if(cur)quita11();modo='motor';donde='inicio';deInicio=false;if(q)S.quien=q;const real=i===0||(i===5&&!suelta&&!S.revisa);S.prueba=!real;Inicio.demo=real?null:DE[i];if(!real&&i===5){const e=Inicio.lee();e.ninos.sarah.hechas={'1.1':Inicio.hoy()};if(S.quien==='david'){e.ninos.sarah.hechas={'1.1':'2000-01-01'};e.ninos.david.hechas={'0.1':Inicio.hoy()}}}
   t0=ac().currentTime;S.muestra=i;const c={...CLASES.inicio,moms:CLASES.inicio.moms.slice(0,i+1)};M.corre(c,i);pinta()}
-function reposo(){M.para();M.host.classList.remove('ve');$('#logo').classList.remove('no');$('#logo').classList.add('pide');donde='reposo';pinta()}
+function reposo(){M.para();M.host.classList.remove('ve');muestraM().then(()=>{if(donde==='reposo')$('#logo').classList.add('pide')});donde='reposo';pinta()}
 /* ---------- el piano de verdad ---------- */
 M.midi=false;M.hayMidi=!!navigator.requestMIDIAccess;
 const cable=()=>$('#cable').classList.toggle('ve',M.hayMidi&&!M.midi&&donde==='inicio');
 if(M.hayMidi)navigator.requestMIDIAccess().then(m=>{const c=()=>{let k=0;m.inputs.forEach(i=>{k++;i.onmidimessage=e=>{const [s,n,v]=e.data,t=s&240;if(t!==144&&t!==128)return;const on=t===144&&v>0;if(donde==='reposo'||donde===null){if(on)despierta();return}if(modo==='1.1'){if(cur)cur.midi(n,on?v:0)}else if(!S.mirar){if(on)M.baja(n,.35+v/127*.65,v);else M.sube(n)}}});M.midi=k>0;cable()};c();m.onstatechange=c}).catch(()=>{M.hayMidi=false;cable()});
 /* ---------- barra de papá, para revisar ---------- */
 const bar=$('#barra'),bt=(t,f,p=bar)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{b.blur();if(AC)AC.resume();f()};p.appendChild(b);return b},sep=(p=bar)=>{const e=document.createElement('div');e.className='sep';p.appendChild(e)};
-let pausa=false;const abre=f=>{despertado=true;$('#logo').classList.add('no');ac().resume();pausa=false;S.pausa=false;f()};
+let pausa=false;const abre=f=>{despertado=true;$('#logo').classList.add('no');$('#logo').classList.remove('pide');ac().resume();pausa=false;S.pausa=false;f()};
 const repite=()=>{if(donde==='inicio')inicio(S.muestra||0);else if(donde==='1.1')clase('1.1',cur?cur.num-1:0);else if(donde&&donde!=='reposo')clase(donde,Math.max(0,S.act))};
 const bP=bt('Pausa',()=>{if(!donde||donde==='reposo')return;pausa=!pausa;if(modo==='1.1')cur&&cur.pausa();else M.pausar(pausa);pinta()}),bV=bt('Solo mirar',()=>{S.mirar=!S.mirar;abre(repite)});sep();
 const bS=bt('Sarah',()=>{S.quien='sarah';abre(repite)}),bD=bt('David',()=>{S.quien='david';abre(repite)});sep();
@@ -73,9 +73,12 @@ function panel(aviso=''){const P=$('#panel'),nm=n=>`${E.nom(n)}${n>=72?' agudo':
   P.querySelector('input').onchange=async e=>{try{const n=Registro.unir(await e.target.files[0].text());panel(`Se unieron ${n} ejercicios.`)}catch(x){panel(x.message)}}}
 /* ---------- el logo ---------- */
 let despertado=false;
-async function despierta(){if(despertado&&donde!=='reposo')return;despertado=true;await ac().resume();$('#logo').classList.add('no');inicio(0)}
+/* la M aparece y se va siempre en disolvencia; nunca antes de que el dibujo esté cargado */
+let desdeM=0;async function muestraM(){const l=$('#logo'),i=l.querySelector('img');if(l.classList.contains('no'))l.classList.remove('hay');l.classList.remove('no');await i.decode().catch(()=>{});if(l.classList.contains('hay'))return;void i.offsetWidth;l.classList.add('hay');desdeM=performance.now();await new Promise(r=>setTimeout(r,1500))}
+function quitaM(){$('#logo').classList.add('no')}muestraM();
+async function despierta(){if(despertado&&donde!=='reposo')return;despertado=true;$('#logo').classList.remove('pide');await ac().resume();inicio(0)}
 $('#logo').onclick=despierta;ac();M.prepara(CLASES.inicio).then(()=>trae(1)).catch(e=>console.error(e));
 /* si el navegador deja sonar sin gesto (la app instalada), entra solo a los dos segundos */
 setTimeout(()=>{if(despertado)return;if(AC.state==='running')despierta();else $('#logo').classList.add('pide')},2100);
 pinta();window.__a={abre,get cur(){return cur},get donde(){return donde},get t(){return AC.currentTime-t0},M,S,clase,inicio,panel,get lista(){return lista}};
-return{clase,inicio,pinta,reposo,panel,velo:false,fin:null}})();
+return{clase,inicio,pinta,reposo,panel,muestraM,quitaM,get desdeM(){return performance.now()-desdeM},velo:false,fin:null}})();
