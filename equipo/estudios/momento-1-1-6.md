@@ -30,3 +30,11 @@ Encuentra DO sin luz (2 de 3) y toca 2 de 3 ecos. Si no: la tecla brilla suave y
 1. ¿A, B o C?
 2. ¿La mano se enseña con la mano de Bach en primer plano o con la mano del niño dibujada?
 3. ¿Suave y fuerte salen de este momento? (recomiendo que sí; vuelven más adelante)
+
+## Teclas: estado y color de nota (22-dic)
+Daniel: tecla indicada en azul #5b8cf5, tocada en dorado #eda915. Chocan con el arcoíris: el azul es casi igual a LA (#5a7dff) y se parece a SOL (#3fc7f0); el dorado se acerca a MI (#ffd046).
+Propuesta: **el estado usa la tecla entera; la nota usa solo una bolita** en la base de la tecla, con borde blanco y filo oscuro.
+- Indicada: tecla azul **que pulsa** (late con Tic).
+- Tocada: tecla dorada **hundida y quieta**.
+- Nota: bolita del arcoíris. Dedo: número blanco en bolita azul oscura, aparte.
+Así se distinguen por forma y movimiento, no solo por color.
