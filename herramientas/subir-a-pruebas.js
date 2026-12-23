@@ -13,8 +13,9 @@ async function sql(query) {
       body: JSON.stringify({ query }) });
     if (r.ok) return r.json();
     const t = await r.text();
-    if (i >= 4) throw new Error(r.status + ' ' + t.slice(0, 300));
-    await new Promise(s => setTimeout(s, 2000 * i));
+    // 429 = Supabase pide ir más despacio (pasa al subir cientos de archivos de una vez): se espera y se insiste
+    if (i >= (r.status === 429 ? 12 : 4)) throw new Error(r.status + ' ' + t.slice(0, 300));
+    await new Promise(s => setTimeout(s, r.status === 429 ? Math.min(60000, 5000 * i) : 2000 * i));
   }
 }
 const lit = s => "'" + s.replace(/'/g, "''") + "'";
