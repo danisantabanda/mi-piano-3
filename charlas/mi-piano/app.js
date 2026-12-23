@@ -57,6 +57,8 @@ function pinta(){bP.textContent=pausa?'Seguir':'Pausa';bV.classList.toggle('on',
   const a=donde==='inicio'?(S.muestra||0)-1:donde==='1.1'?(cur?cur.num-1:0):S.act;[...cm.children].forEach((b,i)=>{b.classList.toggle('on',i===a);if(i===a)b.scrollIntoView({block:'nearest',inline:'nearest'})})}
 const mmss=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;setInterval(()=>{rel.textContent=AC&&donde&&donde!=='reposo'?mmss(AC.currentTime-t0):''},500);
 /* ---------- panel de papá: sello de la esquina, tres segundos ---------- */
+/* en la tableta, dejar apretado abre el menú del navegador y corta la espera: aquí no sale, ni en el sello ni en las teclas */
+addEventListener('contextmenu',e=>e.preventDefault());
 let ap=null;const sl=$('#sello'),suelta=()=>{clearTimeout(ap);sl.classList.remove('apr')};sl.addEventListener('pointerdown',()=>{sl.classList.add('apr');ap=setTimeout(()=>{suelta();panel()},3000)});for(const x of ['pointerup','pointerleave','pointercancel'])sl.addEventListener(x,suelta);sl.addEventListener('keydown',e=>{if(e.key==='Enter')panel()});
 /* pulsaciones que pide cada clase, contadas sin repeticiones (equipo/estudios/progresion-musical.md) */
 const PIDE={'0.1':120,'0.2':75,'0.3':100,'0.4':125,'0.5':150,'0.6':180,'0.7':210,'0.8':240,'1.1':295,'1.2':305};
