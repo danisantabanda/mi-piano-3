@@ -10,6 +10,7 @@
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '..', '..');
 const DATOS = path.join(ROOT, 'clase/datos'), SALIDA = path.join(ROOT, 'clases');
+const INDICE = (() => { try { return JSON.parse(fs.readFileSync(path.join(SALIDA, 'indice.json'), 'utf8')); } catch (e) { return {}; } })(); // código visible U.C · Nombre (aprobado por Daniel el 22-dic); el id interno no cambia
 const DUR = JSON.parse(fs.readFileSync(path.join(ROOT, 'clase/src/duraciones.json'), 'utf8'));
 
 const PISTA_DE = { voz: 'voz', moz: 'voz', pausaAntes: 'espera', texto: 'texto_guia', invencion: 'musica_sfx', tic: 'personaje', brazos: 'espera',
@@ -79,12 +80,13 @@ function aV2(D) {
     v.estado = existeVoz(id) ? 'generada' : 'sin_generar';
   });
   const cabeza = {}; Object.keys(D).forEach(k => { if (k !== 'momentos' && k !== 'textos') cabeza[k] = D[k]; });
-  const clase = Object.assign({ esquema: 2, motor_min: 1, codigo: null }, cabeza, { escenas: escenas.map(e => e.archivo) });
+  const ix = INDICE[D.id] || {};
+  const clase = Object.assign({ esquema: 2, motor_min: 1, codigo: ix.codigo || null, nombre_visible: ix.codigo ? ix.codigo + ' · ' + ix.nombre : null }, cabeza, { escenas: escenas.map(e => e.archivo) });
   return { clase, voces, escenas: escenas.reduce((o, e) => (o[e.archivo] = e.esc, o), {}) };
 }
 
 function aV1(V2) {
-  const D = {}; Object.keys(V2.clase).forEach(k => { if (!['esquema', 'motor_min', 'codigo', 'escenas'].includes(k)) D[k] = V2.clase[k]; });
+  const D = {}; Object.keys(V2.clase).forEach(k => { if (!['esquema', 'motor_min', 'codigo', 'nombre_visible', 'escenas'].includes(k)) D[k] = V2.clase[k]; });
   D.momentos = V2.clase.escenas.map(a => {
     const e = V2.escenas[a], m = { nombre: e.nombre, tipo: e.tipo };
     if (e.escenario) m.escena = e.escenario;

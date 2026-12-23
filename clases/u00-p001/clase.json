@@ -1,7 +1,8 @@
 {
  "esquema": 2,
  "motor_min": 1,
- "codigo": null,
+ "codigo": "0.1",
+ "nombre_visible": "0.1 · Llega Tic",
  "id": "u00-p001",
  "tipo": "p1",
  "version": 1,
