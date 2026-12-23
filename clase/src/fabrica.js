@@ -224,7 +224,7 @@ const Fabrica = {
       if (!LEG[m.fn]) throw new Error('momento legado desconocido: ' + m.fn); return LEG[m.fn];
     }
     if (m.tipo === 'bienvenida') return mBienvenida;
-    if (m.tipo === 'escena') { if (!ESCENAS[m.ref]) throw new Error('escena desconocida: ' + m.ref); return () => ESCENAS[m.ref](Object.assign({ titulo: m.nombre }, m)); }
+    if (m.tipo === 'escena') { if (!ESCENAS[m.ref]) throw new Error('escena desconocida: ' + m.ref); return Object.assign(() => ESCENAS[m.ref](Object.assign({ titulo: m.nombre }, m)), { sinArpaDespues: !!m.sin_arpa_despues }); }
     if (m.tipo === 'pasos') return async () => { if (m.escena) ES(m.escena); await Fabrica.pasos(m, D); V.escribeFigura(null); };
     if (m.tipo === 'guia') return async () => {
       const n = S_(), id = Hojas.idDe(n, C.clase.tipo), t0 = T.vt; if (C.manos) C.manos.ult = null; ES({ fondo: 'rincon-dia', tira: 4, kb: false, bach: ['escribe', 'm', 'der'] });

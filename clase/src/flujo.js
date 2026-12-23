@@ -179,7 +179,7 @@ const Clase = {
     Grab.activa = false; let fin = 'completa';
     reg.saltados = []; C.clase.ej0s = []; let salto = null;
     for (let idx = inicio; idx < L.momentos.length; idx++) {
-      C.clase.idx = idx; C.clase.momento = L.momentos[idx][0]; C.clase.tMom = T.vt; C.clase.ej0 = (reg.medido || []).length; if (C.clase.ej0s[idx] == null) C.clase.ej0s[idx] = C.clase.ej0; lg('momento', { tipo, idx, nombre: C.clase.momento }); if (idx > inicio) A.seccion(); // arpa de cambio de sección
+      C.clase.idx = idx; C.clase.momento = L.momentos[idx][0]; C.clase.tMom = T.vt; C.clase.ej0 = (reg.medido || []).length; if (C.clase.ej0s[idx] == null) C.clase.ej0s[idx] = C.clase.ej0; lg('momento', { tipo, idx, nombre: C.clase.momento }); if (idx > inicio && !L.momentos[idx - 1][1].sinArpaDespues) A.seccion(); // arpa de cambio de sección (una escena puede pedir que no suene al terminar)
       reg.saltados = reg.saltados.filter(x => x.idx !== idx); try { V.padres.refrescar(); } catch (e) { } // volver a un momento saltado lo «des-salta»
       if (!op.prueba) { k.parcial = { tipo, idx, fecha: hoy, ms: Dia.ms(), acum: +(acum0 + T.vt - reg.t0).toFixed(1) }; G.guardar(); }
       for (;;) {

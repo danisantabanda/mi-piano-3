@@ -15,9 +15,36 @@
  },
  "momentos": [
   {
-   "tipo": "legado",
-   "nombre": "Bienvenida y postura",
-   "fn": "mBienvenida"
+   "tipo": "escena",
+   "nombre": "Bienvenida y primer sonido",
+   "ref": "bienvenida",
+   "sin_arpa_despues": true,
+   "planos": {"inicio": [900, 450, 1.03], "detras": [1085, 405, 1.62], "calma": [1010, 440, 1.34], "general": [800, 450, 1], "primer": [1090, 392, 1.9], "invita": [1010, 505, 1.24], "medio": [1060, 420, 1.45]},
+   "momentos": [
+    {"id": "amanece", "nombre": "Amanece", "plano_inicio": "inicio", "plano": "detras", "plano_habla": "primer", "entrada_seg": 7.6, "pasos": [0.5, 1.4, 2.3, 3.3, 4.3, 5.2, 6.4], "silencio_seg": 1.3, "voz_hola": {"sarah": "b-111-hola-s", "david": "b-111-hola-d"}, "voz": "b-111-soy"},
+    {"id": "su_sonido", "nombre": "Su primer sonido", "plano": "invita", "plano_luz": "general", "plano_despues": "medio", "voz": "b-111-toca", "voz_aviso": "b-banco-127", "aviso_seg": 8, "voz_despues": "b-111-primer"},
+    {"id": "relajarse", "nombre": "A relajarse", "plano_antes": "medio", "plano": "calma", "voz": "b-111-relaja", "voz_sigue": "b-111-especial", "voz_respira": "b-gen-p05", "respiraciones": 2, "respira_seg": 3},
+    {"id": "espalda", "nombre": "La espalda", "plano": "calma", "voz": "b-111-espalda"},
+    {"id": "pies", "nombre": "Los pies", "plano": "calma", "voz": "b-111-pies"},
+    {"id": "mano", "nombre": "La mano", "plano": "calma", "voz": "b-111-mano"},
+    {"id": "listos", "nombre": "Listos", "plano": "calma", "plano_despues": "general", "voz": "b-111-listos"}
+   ],
+   "lineas": {
+    "b-111-hola-s": "¡Hola, Sarah!",
+    "b-111-hola-d": "¡Hola, David!",
+    "b-111-soy": "Soy Johann Sebastian Bach, y voy a ser tu maestro.",
+    "b-111-toca": "Toca una tecla. La que quieras.",
+    "b-banco-127": "Cuando quieras, toca.",
+    "b-111-primer": "Ese es tu primer sonido.",
+    "b-111-relaja": "Vamos a relajarnos, y a ponernos en buena posición.",
+    "b-111-especial": "Este momento va a hacer de tu día algo especial.",
+    "b-gen-p05": "Respira conmigo.",
+    "b-111-espalda": "Espalda alta.",
+    "b-111-pies": "Pies quietos.",
+    "b-111-mano": "Y la mano redonda, como una burbuja.",
+    "b-111-listos": "Ya estamos listos."
+   },
+   "volumen": {"b-111-primer": 1.7, "b-111-toca": 1.35, "b-111-hola-s": 0.9, "b-111-hola-d": 0.85, "b-111-relaja": 1.1, "b-111-especial": 1.1, "b-gen-p05": 1.7, "b-111-espalda": 1.1, "b-111-pies": 1.1, "b-111-mano": 1.1, "b-111-listos": 1.5}
   },
   {
    "tipo": "pasos",

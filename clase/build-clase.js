@@ -65,15 +65,15 @@ const escArchivos = [], escDir = path.join(__dirname, 'escenas');
     const dst = path.join(WEB, 'escenas', m.ref); fs.mkdirSync(dst, { recursive: true });
     const poner = (origen, nombre) => { fs.copyFileSync(origen, path.join(dst, nombre)); const u = 'escenas/' + m.ref + '/' + nombre; if (!escArchivos.includes(u)) escArchivos.push(u); };
     fs.readdirSync(path.join(escDir, m.ref)).forEach(x => poner(path.join(escDir, m.ref, x), x));
-    const extra = /const EP_SFX = \[([^\]]*)\]/.exec(rd(SRC, 'escena-' + m.ref + '.js'))[1].match(/[\w-]+/g);
+    const extra = /const E[A-Z]_SFX = \[([^\]]*)\]/.exec(rd(SRC, 'escena-' + m.ref + '.js'))[1].match(/[\w-]+/g);
     extra.concat(Object.keys(m.lineas)).forEach(id => { const o = buscar(id); if (!o) throw new Error('escena ' + m.ref + ': falta el audio de ' + id); poner(o, id + '.mp3'); });
   }));
 }
 
 // ---- el código ----
 const DATOS = {}; (fs.existsSync(path.join(__dirname, 'datos')) ? fs.readdirSync(path.join(__dirname, 'datos')).filter(f => /^u\d+-[lp]\d+\.json$/.test(f)) : []).forEach(f => { const D = JSON.parse(rd(path.join(__dirname, 'datos'), f)); DATOS[D.id] = D; Object.assign(txt, D.textos || {}); });
-const app = 'window.DATOS_CLASES = ' + JSON.stringify(DATOS) + ';\nwindow.INDICE_CLASES = ' + rd(ROOT, 'clases/indice.json').trim() + ';\nwindow.VOZ = ' + JSON.stringify({ txt, dur }) + ';\nwindow.SFX_LISTA = ' + JSON.stringify(sfx) + ';\nwindow.PERSONAJES = ' + JSON.stringify(PERS) + ';\n' + '/* ---- guia/hojas.js ---- */\n' + hojasJs + '\n' + ['nucleo', 'vistas', 'personaje', 'partitura', 'motor', 'lecciones', 'escena-pulso', 'fabrica', 'flujo', 'panel', 'daniel', 'recorrido', 'gancho'].map(f => '/* ---- ' + f + '.js ---- */\n' + rd(SRC, f + '.js')).join('\n');
-let html = rd(SRC, 'index.html').replace('/*@css*/', () => rd(SRC, 'estilos.css') + '\n' + rd(SRC, 'panel.css') + '\n' + rd(SRC, 'daniel.css') + '\n' + rd(SRC, 'escena-pulso.css')).replace('/*@entrada*/', () => rd(SRC, 'entrada.js')).replace('/*@kit*/', () => rd(SRC, 'kit-sonido.js')).replace('/*@app*/', () => app.replace(/<\/script/gi, '<\\/script'));
+const app = 'window.DATOS_CLASES = ' + JSON.stringify(DATOS) + ';\nwindow.INDICE_CLASES = ' + rd(ROOT, 'clases/indice.json').trim() + ';\nwindow.VOZ = ' + JSON.stringify({ txt, dur }) + ';\nwindow.SFX_LISTA = ' + JSON.stringify(sfx) + ';\nwindow.PERSONAJES = ' + JSON.stringify(PERS) + ';\n' + '/* ---- guia/hojas.js ---- */\n' + hojasJs + '\n' + ['nucleo', 'vistas', 'personaje', 'partitura', 'motor', 'lecciones', 'escena-pulso', 'escena-bienvenida', 'fabrica', 'flujo', 'panel', 'daniel', 'recorrido', 'gancho'].map(f => '/* ---- ' + f + '.js ---- */\n' + rd(SRC, f + '.js')).join('\n');
+let html = rd(SRC, 'index.html').replace('/*@css*/', () => rd(SRC, 'estilos.css') + '\n' + rd(SRC, 'panel.css') + '\n' + rd(SRC, 'daniel.css') + '\n' + rd(SRC, 'escena-pulso.css') + '\n' + rd(SRC, 'escena-bienvenida.css')).replace('/*@entrada*/', () => rd(SRC, 'entrada.js')).replace('/*@kit*/', () => rd(SRC, 'kit-sonido.js')).replace('/*@app*/', () => app.replace(/<\/script/gi, '<\\/script'));
 fs.writeFileSync(path.join(WEB, 'index.html'), html);
 fs.mkdirSync(path.join(WEB, 'guia'), { recursive: true });
 fs.writeFileSync(path.join(WEB, 'guia', 'index.html'), rd(__dirname, 'guia', 'index.html').replace('/*@hojas*/', () => hojasJs));

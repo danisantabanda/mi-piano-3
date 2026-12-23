@@ -6,27 +6,33 @@ const ROOT = path.join(__dirname, '..'), CLASE = path.join(ROOT, 'clase');
 const TIPOS = ['bienvenida', 'pasos', 'guia', 'duo', 'cierre', 'legado', 'escena'];
 // escenas jugables: qué momentos sabe correr cada una y qué datos pide cada momento (n = número entre mínimo y máximo, v = id de una línea)
 const ESCENAS = { pulso: { corazon: { latidos: [1, 16], v: ['voz'] }, con_tic: { bpm: 1, tics: 1, v: ['voz'] }, despacio: { bpm: 1, tics: 1, v: ['voz'] }, rapido: { bpm: 1, tics: 1, minimo: [1, 64], v: ['voz', 'voz_mal'] }, tan: { bpm: 1, tics: 1, v: ['voz'] },
-  ritmo: { v: ['voz', 'voz_aviso'] }, cuenta: { bpm: 1, bpm_reintento: [30, 200], v: ['voz', 'voz_reintento', 'voz_bien', 'voz_mal'] }, negra: { v: ['voz'] } } };
+  ritmo: { v: ['voz', 'voz_aviso'] }, cuenta: { bpm: 1, bpm_reintento: [30, 200], v: ['voz', 'voz_reintento', 'voz_bien', 'voz_mal'] }, negra: { v: ['voz'] } },
+  bienvenida: { amanece: { p: ['plano_inicio', 'plano', 'plano_habla'], entrada_seg: [2, 20], silencio_seg: [0, 10], v: ['voz_hola', 'voz'] }, su_sonido: { p: ['plano', 'plano_luz', 'plano_despues'], aviso_seg: [3, 60], v: ['voz', 'voz_aviso', 'voz_despues'] },
+    relajarse: { p: ['plano_antes', 'plano'], respiraciones: [1, 6], respira_seg: [2, 8], v: ['voz', 'voz_sigue', 'voz_respira'] }, espalda: { p: ['plano'], v: ['voz'] }, pies: { p: ['plano'], v: ['voz'] }, mano: { p: ['plano'], v: ['voz'] }, listos: { p: ['plano', 'plano_despues'], v: ['voz'] } } };
 function validarEscena(m, q, errs) {
   const tipos = ESCENAS[m.ref]; if (!tipos) { errs.push(q + ': escena desconocida ' + m.ref); return; }
   const L = m.lineas || {}, num = (x, a, b) => typeof x === 'number' && x >= a && x <= b;
   const linea = (id, donde) => { if (!L[id]) { errs.push(donde + ': la línea ' + id + ' no está en «lineas»'); return; } };
   if (!Array.isArray(m.momentos) || !m.momentos.length) errs.push(q + ': la escena no tiene momentos');
+  if (m.ref === 'pulso') {
   if (!Array.isArray(m.melodia) || m.melodia.length !== 4 || !m.melodia.every(n => num(n, 60, 84))) errs.push(q + ': «melodia» son 4 notas entre 60 y 84 (la cuenta de Tic es de cuatro)');
   if (!m.figura || !m.figura.nombre || !m.figura.silaba) errs.push(q + ': falta «figura» (nombre y sílaba)');
   if (!Array.isArray(m.cuenta) || m.cuenta.length !== 4) errs.push(q + ': «cuenta» son 4 líneas de Tic'); else m.cuenta.forEach(id => linea(id, q));
+  }
   Object.entries(m.planos || {}).forEach(([k, p]) => { if (!Array.isArray(p) || p.length !== 3 || !num(p[0], 0, 1600) || !num(p[1], 0, 900) || !num(p[2], 1, 4)) errs.push(q + ': plano ' + k + ' debe ser [x, y, acercamiento]'); });
   (m.momentos || []).forEach(x => {
     const d = q + ', ' + (x.nombre || x.id), R = tipos[x.id]; if (!R) { errs.push(d + ': momento de escena desconocido «' + x.id + '»'); return; }
-    for (const k of ['plano', 'plano_despues']) if ((k === 'plano' || x.id === 'tan') && !(m.planos || {})[x[k]]) errs.push(d + ': «' + k + '» debe ser uno de los planos');
+    for (const k of R.p || (x.id === 'tan' ? ['plano', 'plano_despues'] : ['plano'])) if (!(m.planos || {})[x[k]]) errs.push(d + ': «' + k + '» debe ser uno de los planos');
     if (R.bpm && !num(x.bpm, 30, 200)) errs.push(d + ': bpm entre 30 y 200');
     if (R.tics && !num(x.tics, 1, 64)) errs.push(d + ': tics entre 1 y 64');
-    for (const k of ['latidos', 'minimo', 'bpm_reintento']) if (R[k] && !num(x[k], R[k][0], R[k][1])) errs.push(d + ': «' + k + '» entre ' + R[k][0] + ' y ' + R[k][1]);
-    R.v.forEach(k => linea(x[k], d));
+    for (const k of ['latidos', 'minimo', 'bpm_reintento', 'entrada_seg', 'silencio_seg', 'aviso_seg', 'respiraciones', 'respira_seg']) if (R[k] && !num(x[k], R[k][0], R[k][1])) errs.push(d + ': «' + k + '» entre ' + R[k][0] + ' y ' + R[k][1]);
+    R.v.forEach(k => k === 'voz_hola' ? (D_PARA.forEach(n => linea((x[k] || {})[n], d + ' (' + n + ')'))) : linea(x[k], d));
+    if (x.id === 'amanece' && !(Array.isArray(x.pasos) && x.pasos.every(t => num(t, 0, x.entrada_seg)))) errs.push(d + ': «pasos» son los instantes de cada pisada, dentro de la entrada');
     if (x.canto && x.bpm !== 60) errs.push(d + ': el canto está grabado a 60 (bpm debe ser 60)');
   });
   Object.entries(L).forEach(([id, t]) => { if (!['clase-1/bach', 'clase-1/mozart', 'clase-1/tic', 'banco'].some(c => fs.existsSync(path.join(ROOT, 'voces', c, id + '.mp3')))) errs.push(q + ': línea sin audio mp3: ' + id); if (PROHIBIDAS.test(t)) errs.push(q + ': línea «' + id + '» con palabra prohibida'); });
 }
+const D_PARA = ['sarah', 'david'];
 const PROHIBIDAS = /\b(pega|pegar|pegatina|recorta|recortar|tijera)/i; // regla 11: guías solo con lápiz y colores
 const dur = JSON.parse(fs.readFileSync(path.join(CLASE, 'src/duraciones.json'), 'utf8'));
 const hojas = fs.readFileSync(path.join(CLASE, 'guia/hojas.js'), 'utf8');
