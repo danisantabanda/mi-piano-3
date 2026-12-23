@@ -21,6 +21,12 @@ f = fila(); for (let i = 0; i < 4; i++) { f.nota(69, 69); } f.cerrar('completo')
 p = R.perfil('david').porNota[69]; assert.deepStrictEqual([p.solas, p.solasOk, p.diasLograda, p.dominada], [4, 4, 1, false]);
 assert.strictEqual(R.semana('david').solasOk >= 4, true);
 
+// «cualquier:DO» prueba el DO; «cualquier» (pulso libre) solo cuenta como tocada; si la app avanza, es un pedido nuevo
+f = fila({ nino: 'sarah' }); f.nota('cualquier:DO', 72); f.nota('cualquier', 65, { ok: true }); f.cerrar('completo');
+let q = R.perfil('sarah').porNota; assert.deepStrictEqual([q[60].tocadas, q[60].solas, q[60].solasOk, q[65].tocadas, q[65].solas], [1, 1, 1, 1, 0]);
+f = fila({ nino: 'sarah' }); f.nota(62, 60, { avanza: true }); f.nota(62, 62); f.cerrar('completo');
+assert.deepStrictEqual(R.leer().filas.at(-1).notas.map(x => x[0]), [1, 2]);
+
 // unir una copia dos veces no duplica
 const copia = JSON.parse(JSON.stringify(R.copia())), antes = copia.filas.length;
 assert.strictEqual(R.unir(copia), 0); delete mem[R.LLAVE];

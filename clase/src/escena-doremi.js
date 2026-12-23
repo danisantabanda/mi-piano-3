@@ -135,7 +135,7 @@ async function escenaDoremi(dat) {
   function techo(o) { for (const n in tec) tec[n].classList.toggle('techo', !!o && PAR(+n) === o); }
 
   /* registro de notas: lo que el niño toca cuando se le pide (luz = esa tecla estaba encendida) */
-  const apunta = (f, pedida, n, e, ok) => f.nota(pedida, n, { ok, luz: !!tec[n] && tec[n].classList.contains('pide'), fuerza: e.fuente === 'midi' || e.fuente === 'simulado' ? e.fuerza : null });
+  const apunta = (f, pedida, n, e, ok, avanza) => f.nota(pedida, n, { ok, avanza, luz: !!tec[n] && tec[n].classList.contains('pide'), fuerza: e.fuente === 'midi' || e.fuente === 'simulado' ? e.fuerza : null });
   /* espera a que el niño encuentre algo. ok(nota) dice si acertó; pistas = [[segundos, teclas], …]. Se puede tocar desde que Bach empieza a
      hablar; la luz y las pistas cuentan desde ahí */
   let malas = 0;
@@ -159,7 +159,7 @@ async function escenaDoremi(dat) {
       pide(paso, seq.map(x => x[0]));
       const reg_ = Registro.abrir({ ej: dat.ref + '-' + paso + '-' + (FRASES.indexOf(f) + 1), tipo: 'eco', hab: 'eco-' + seq.length, intento: vez + 1, guia: guia ? 'tecla' : 'eco' }); if (guia) reg_.ayuda(1);
       try {
-      oye = (n, ev) => { ult = now(); const e = seq[got.length][0]; apunta(reg_, e, n, ev); if ((guia || S.pista) && n !== e) return; if (n !== e) { bien = false; malas++; } got.push(n); C.arr.idx = got.length; S.ultima = n; S.pista = false; brilla(); if (got.length === seq.length) oye = null; else if (guia) sig(); };
+      oye = (n, ev) => { ult = now(); const e = seq[got.length][0]; apunta(reg_, e, n, ev, undefined, !(guia || S.pista)); if ((guia || S.pista) && n !== e) return; if (n !== e) { bien = false; malas++; } got.push(n); C.arr.idx = got.length; S.ultima = n; S.pista = false; brilla(); if (got.length === seq.length) oye = null; else if (guia) sig(); };
       if (guia) sig();
       while (got.length < seq.length && now() - ult < TM.espera_seg) { await cuando(() => got.length === seq.length || (!S.pista && !guia && now() - ult > TM.ayuda_seg), 1); if (got.length < seq.length && !guia && !S.pista && now() - ult > TM.ayuda_seg) { S.pista = true; sig(); } }
       for (const [n] of seq.slice(got.length)) reg_.omitida(n);

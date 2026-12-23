@@ -152,7 +152,7 @@ async function escenaEco(dat) {
       pide(paso, 'espera', seq.map(x => x[0]));
       /* registro de notas: una fila por vuelta */
       const F = Registro.abrir({ ej: dat.ref + '-' + paso, tipo: 'eco', hab: 'eco-' + seq.length, intento: vez + 1, guia: guia ? 'tecla' : 'eco' }); if (guia) F.ayuda(1);
-      oye = (n, t, v, ev) => { ult = now(); const e = seq[got.length][0]; F.nota(e, n, { luz: guia || S.pista, fuerza: fz(ev) }); if ((guia || S.pista) && n !== e) return; if (n !== e) bien = false; const i = got.length; got.push(n); C.arr.idx = got.length; S.ultima = n; S.pista = false; brilla(-1); if (conHoja) { marca(i, 'tuya'); programa(now() + .55, () => marca(i, '')); } if (got.length === seq.length) oye = null; else if (guia) sig(); };
+      oye = (n, t, v, ev) => { ult = now(); const e = seq[got.length][0]; F.nota(e, n, { luz: guia || S.pista, fuerza: fz(ev), avanza: !(guia || S.pista) }); if ((guia || S.pista) && n !== e) return; if (n !== e) bien = false; const i = got.length; got.push(n); C.arr.idx = got.length; S.ultima = n; S.pista = false; brilla(-1); if (conHoja) { marca(i, 'tuya'); programa(now() + .55, () => marca(i, '')); } if (got.length === seq.length) oye = null; else if (guia) sig(); };
       if (guia) sig();
       try {
         while (got.length < seq.length && now() - ult < TM.espera_seg) { await cuando(() => got.length === seq.length || (!S.pista && !guia && now() - ult > TM.ayuda_seg), 1); if (got.length < seq.length && !guia && !S.pista && now() - ult > TM.ayuda_seg) { S.pista = true; F.ayuda(1); sig(); } }

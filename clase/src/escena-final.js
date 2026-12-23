@@ -236,7 +236,7 @@ async function escenaFinal(dat) {
       const t = e.t; let j = -1, mejor = .5; M0.forEach(([p, q], k) => { const x = Math.abs((t - t0) / b - q); if (p === e.n && !hecho.has(k) && x < mejor) { mejor = x; j = k; } }); if (j < 0) {
         /* otra tecla: se anota contra la nota que tocaba en ese momento; si no tocaba ninguna, es una de más */
         let k = -1, cerca = .5; M0.forEach(([, q], i) => { const x = Math.abs((t - t0) / b - q); if (!hecho.has(i) && x < cerca) { cerca = x; k = i; } });
-        apunta(reg_, k < 0 ? null : M0[k][0], e, { ok: false, desfase: k < 0 ? null : (t - t0 - M0[k][1] * b) * 1000 }); fallos++; return;
+        apunta(reg_, k < 0 ? null : M0[k][0], e, { ok: false, avanza: true, desfase: k < 0 ? null : (t - t0 - M0[k][1] * b) * 1000 }); fallos++; return;
       }
       apunta(reg_, M0[j][0], e, { ok: true, desfase: (t - t0 - M0[j][1] * b) * 1000 });
       hecho.add(j); S.toco = true; C.arr.idx = hecho.size; seg = 0; marca(j, 'suena'); brilla(-1); despues(now() + Math.max(.22, M0[j][2] * b * .8), () => marca(j, 'ya'));

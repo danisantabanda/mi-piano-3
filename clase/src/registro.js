@@ -56,7 +56,7 @@ const Registro = (() => {
         if (pedida == null) { fila.notas.push([++p, null, tocada, ms, des, 'extra', luz, null, fz]); pend = null; return; }
         const bien = o.ok != null ? o.ok : casa(pedida, tocada);
         fila.notas.push([pedido(pedida), pedida, tocada, ms, des, bien ? 'ok' : 'mal', luz, null, fz]);
-        pend = bien ? null : String(pedida);
+        pend = bien || o.avanza ? null : String(pedida); // avanza: la app sigue aunque haya fallado → lo siguiente es un pedido nuevo
       },
       suelta(tocada) {
         for (let i = fila.notas.length - 1; i >= 0; i--) { const n = fila.notas[i]; if (n[2] === tocada && n[7] == null) { n[7] = Math.max(0, Math.round(reloj() - t0 - n[3])); if (!abiertas.has(h)) guardarFila(fila); return; } }
@@ -81,18 +81,21 @@ const Registro = (() => {
   const columna = (f, n) => n[6] || f.guia === 'tecla' ? 'conLuz' : f.guia === 'eco' ? 'eco' : SOLAS.includes(f.guia) ? 'solas' : 'conLuz';
   const nuevaDia = () => ({ tocadas: 0, solas: 0, solasOk: 0, eco: 0, ecoOk: 0, conLuz: 0, ayudadas: 0, frio: null });
 
+  // qué nota prueba un pedido: la MIDI, o «cualquier:DO» (cuenta como DO, 60). Lo demás («cualquier», zonas, grupos) no prueba ninguna
+  const prueba = p => typeof p === 'number' ? p : /^cualquier:/.test(p) && NOMBRES.includes(p.slice(10)) ? 60 + NOMBRES.indexOf(p.slice(10)) : null;
+
   // suma las filas por niño, nota y día: { "david|60|2026-12-23": {…} }
   function porDia(filas) {
     const R = {}, vistos = new Set();
     for (const f of filas.slice().sort((a, b) => a.t - b.t)) {
       if (f.fin === 'saltado') continue;
       for (const n of f.notas) {
-        const [p, pedida, tocada, , , res, luz] = n, nota = typeof pedida === 'number' ? pedida : tocada;
+        const [p, pedida, tocada, , , res, luz] = n, probada = pedida == null ? null : prueba(pedida), nota = probada != null ? probada : tocada;
         if (nota == null) continue;
         const k = f.nino + '|' + nota + '|' + f.fecha, d = R[k] || (R[k] = nuevaDia());
         if (tocada != null) { d.tocadas++; if (f.ayuda > 0) d.ayudadas++; }
         const primero = !vistos.has(f.id + '|' + p); vistos.add(f.id + '|' + p);
-        if (typeof pedida !== 'number' || res === 'omitida') continue;
+        if (probada == null || res === 'omitida') continue;
         const col = columna(f, n);
         if (col === 'conLuz') { d.conLuz++; if (d.frio == null) d.frio = 'visto'; continue; } // ya la vio con luz: hoy no hay pedido en frío
         if (!primero || f.intento > 1 || f.ayuda > 0) continue;

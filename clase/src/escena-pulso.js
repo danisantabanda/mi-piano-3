@@ -220,7 +220,7 @@ async function escenaPulso(dat) {
     const tc = t0 + 4 * per; if (m.canto) programa(tc - .05, () => { S.habla = { k: 'canto', t0: tc - .04 }; son('canto', 'voz', tc - .04, .8); for (let i = 0; i < 8; i++) for (const q of [48, 60]) piano(q, .34, tc + i * per); });
     pide(m.id, 'tempo', Array.from({ length: n }, (_, i) => MEL[i % MEL.length]), Array.from({ length: n }, (_, i) => t0 + (i + 4) * per), true);
     const F = Registro.abrir({ ej: dat.ref + '-' + m.id, tipo: 'pulso', hab: 'pulso', guia: 'voz' }); // vale cualquier tecla: «ok» = cayó en el tic
-    oye = (nt, t, ev) => { kb.classList.remove('cual'); const b = (t - t0) / per, q = Math.round(b), bien = Math.abs(b - q) <= .25 && q !== ult && q >= 0; F.nota(c < n ? 'cualquier' : null, nt, { ok: bien, desfase: (b - q) * per * 1000, fuerza: fz(ev) }); if (c >= n) return; l[c].classList.add(bien ? 'si' : 'casi'); if (bien) si++; ult = q; c++; C.arr.idx = c; };
+    oye = (nt, t, ev) => { kb.classList.remove('cual'); const b = (t - t0) / per, q = Math.round(b), bien = Math.abs(b - q) <= .25 && q !== ult && q >= 0; F.nota(c < n ? 'cualquier' : null, nt, { ok: bien, avanza: true, desfase: (b - q) * per * 1000, fuerza: fz(ev) }); if (c >= n) return; l[c].classList.add(bien ? 'si' : 'casi'); if (bien) si++; ult = q; c++; C.arr.idx = c; };
     try {
       await cuando(() => c >= n, max * per); nada(); if (m.canto) await hasta(tc + 8.1); await dorm(.55); oye = null; S.bpm = 0; corta(); latidos(0); kb.classList.remove('cual');
       for (let i = c; i < n; i++) F.omitida('cualquier');
@@ -248,7 +248,7 @@ async function escenaPulso(dat) {
     MEL.forEach((n, i) => programa(t0 + (3.55 + i) * per, () => brilla(n)));
     const ok = [0, 0, 0, 0]; let mal = 0; pide(m.id, 'tempo', MEL.slice(), MEL.map((_, i) => t0 + (4 + i) * per));
     const F = Registro.abrir({ ej: dat.ref + '-' + m.id, tipo: 'pulso', hab: 'pulso', intento, guia: 'tecla' }); if (intento > 1) F.ayuda(1);
-    oye = (n, t, ev) => { const x = (t - t0) / per - 4, q = Math.round(x), cerca = q >= 0 && q < 4 && Math.abs(x - q) * per <= .22 && !ok[q]; F.nota(cerca ? MEL[q] : null, n, { luz: cerca && encendida(MEL[q]), desfase: cerca ? (x - q) * per * 1000 : null, fuerza: fz(ev) }); if (cerca && n === MEL[q]) { ok[q] = 1; llena(q); } else mal++; };
+    oye = (n, t, ev) => { const x = (t - t0) / per - 4, q = Math.round(x), cerca = q >= 0 && q < 4 && Math.abs(x - q) * per <= .22 && !ok[q]; F.nota(cerca ? MEL[q] : null, n, { avanza: true, luz: cerca && encendida(MEL[q]), desfase: cerca ? (x - q) * per * 1000 : null, fuerza: fz(ev) }); if (cerca && n === MEL[q]) { ok[q] = 1; llena(q); } else mal++; };
     try {
       await hasta(t0 + 8 * per - .1); oye = null; nada(); brilla(-1);
       for (let q = 0; q < 4; q++) if (!ok[q]) F.omitida(MEL[q]);
