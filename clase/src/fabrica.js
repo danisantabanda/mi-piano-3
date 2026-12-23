@@ -168,6 +168,7 @@ const Fabrica = {
     if (p.invencion) invencionSuena(p.invencion);
     if (p.tic === null) V.tic(null);
     if (p.pluma) A.pluma();
+    if (p.camara) V.plano(p.camara); // 'general' | 'primer' | 'dos' | 'hoja' | {plano,x,y,z,seg}
     if (p.sfx) Sfx.juega(p.sfx.nombre, p.sfx.vol); // sonidos de clase/sfx/ (los de la lista SFX_IDS de build-clase.js)
     // «pad» ('entra' | 'sale'): hueco del colchón que llegará de ECOSET; hoy la escena suena sin él
     if (p.tic_vuela) { const t = p.tic_vuela, sg = t.seg || 1.4; try { V.tic('vuela', t.x, t.y, t.esc); } catch (e) { } await dormir(sg); try { V.tic('posado', t.x, t.y, t.esc); } catch (e) { } }
