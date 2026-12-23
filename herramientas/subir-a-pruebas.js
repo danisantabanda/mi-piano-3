@@ -1,7 +1,7 @@
 // Sube web/ a app.ecofamiliar.org/pruebas/mi-piano-3/ (tabla pruebas_archivo de Supabase).
 // Solo sube lo que cambió (compara sha256). Necesita SUPABASE_ACCESS_TOKEN.
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
-const REF = 'udwkoxoxuzydufoeteeh', BASE = '/pruebas/mi-piano-3/', WEB = path.join(__dirname, '..', 'web');
+const REF = 'udwkoxoxuzydufoeteeh', BASE = process.env.PRUEBAS_BASE || '/pruebas/mi-piano-3/', WEB = process.env.PRUEBAS_WEB || path.join(__dirname, '..', 'web');
 const TOKEN = process.env.SUPABASE_ACCESS_TOKEN, PARTE = 1024 * 1024;
 if (!TOKEN) { console.error('Falta SUPABASE_ACCESS_TOKEN'); process.exit(1); }
 async function sql(query) {

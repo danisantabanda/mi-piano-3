@@ -1,0 +1,29 @@
+name: Subir Mi Piano nuevo a pruebas
+# Muestra aparte, para tocarla con el teclado MIDI (Daniel la aprobó el 23-dic): no toca /pruebas/mi-piano-3/
+on:
+  push:
+    branches: ['claude/project-thread-sjn5gw']
+    paths: ['charlas/mi-piano/**', 'charlas/clase-1-1/**', 'charlas/escena-1-1-*/**', 'charlas/pads/**', 'herramientas/subir-a-pruebas.js', '.github/workflows/mi-piano-nuevo.yml']
+permissions: { contents: read }
+concurrency: { group: mi-piano-nuevo, cancel-in-progress: false }
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: git fetch --depth 1 origin main:refs/remotes/origin/main
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Armar
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q --break-system-packages pillow numpy
+          python3 charlas/mi-piano/armar.py "$RUNNER_TEMP/mp"
+      - name: Subir lo que cambió
+        env:
+          SUPABASE_ACCESS_TOKEN: '${{ secrets.SUPABASE_ACCESS_TOKEN }}'
+          PRUEBAS_BASE: /pruebas/mi-piano-nuevo/
+          PRUEBAS_WEB: ${{ runner.temp }}/mp
+        run: node herramientas/subir-a-pruebas.js
+      - run: echo "Listo → https://app.ecofamiliar.org/pruebas/mi-piano-nuevo/" >> $GITHUB_STEP_SUMMARY
