@@ -9,16 +9,22 @@ Juego, 23-dic. Lo usan el motor (constructor) y las escenas (`charlas/`, Diseño
 Llave `localStorage`: `mi-piano-registro-v1` = `{v:1, disp:"<id aleatorio del aparato>", filas:[], resumen:{}}`
 ```json
 {"id":"k3f9-1766470000000-1","nino":"david","clase":"u00-p001","escena":"0.1.3","ej":"eco-1",
- "tipo":"eco","fecha":"2026-12-23","t":1766470000000,"intento":1,
- "guia":"tecla","ayuda":0,"aporreos":0,"fin":"completo",
- "notas":[[60,60,850,null,"ok"],[62,64,1900,null,"mal"],[62,62,2600,null,"ok"]],
+ "tipo":"eco","hab":"eco-3","fecha":"2026-12-23","t":1766470000000,"intento":1,
+ "guia":"eco","ayuda":0,"aporreos":0,"fin":"completo",
+ "notas":[[0,60,60,850,null,"ok",0,420,72],[1,62,64,1900,null,"mal",0,300,70],[1,62,62,2600,null,"ok",1,380,68]],
  "lograda":null,"criterio":null}
 ```
 - `nino` `sarah|david` · `clase` id estable `uNN-lNNN` / `u00-pNNN` · `escena` «U.C.E» · `ej` id estable dentro de la escena (no cambia entre versiones).
-- `tipo`: `eco | melodia | obra | duo | pulso | libre`.
-- `guia` (lo que veía/oía): `tecla` (tecla azul) | `partitura` | `oido`.
+- `tipo`: `eco | melodia | obra | duo | pulso | busca | libre`. `hab`: qué se prueba (id estable, p. ej. `nota-do`, `pulso`, `eco-3`, `silencio`).
+- `guia` (cómo se pidió): `tecla` (tecla azul) | `eco` (Bach la toca a la vista) | `voz` («Toca RE») | `casita` | `partitura` | `oido` (solo oyó, sin verla).
 - `ayuda` (lo extra que necesitó): 0 ninguna · 1 pista tras fallar · 2 Bach lo demuestra · 3 Bach toca con él.
-- `notas`: `[pedida, tocada, ms desde el inicio, desfase con el clic en ms o null, res]`. MIDI (60 = DO del medio). `res`: `ok | mal | omitida (tocada=null) | extra (pedida=null)`.
+- `notas`: `[p, pedida, tocada, ms, desfase, res, luz, dur, fuerza]`.
+  - `p`: número del pedido dentro de la fila. **Primer intento** = la primera entrada de ese `p`.
+  - `pedida`: MIDI (60 = DO del medio) o texto: `"cualquier:DO"` (cualquier octava), `"zona:grave"`, `"zona:aguda"`, `"grupo:2"`, `"grupo:3"`, `"fuerte"`, `"suave"`, `"corto"`, `"largo"`, `"silencio"`.
+  - `ms` desde el inicio · `desfase` con el clic en ms o `null` · `res`: `ok | mal | omitida (tocada=null) | extra (pedida=null)`.
+  - `luz`: 1 si **esa nota** tenía pista encendida al tocarla (incluida la de Bach en un eco, o la que aparece a los 4,5 s); 0 si no.
+  - `dur` en ms hasta soltar · `fuerza` 1–127 (`null` en teclado de pantalla).
+  - Silencio: una entrada por hueco; `ok` con `tocada=null`, `mal` con la nota que sonó.
 - En `libre`, `pedida=null` y `res="extra"`: cuentan como tocadas, nunca como fallos.
 - `fin`: `completo | saltado | cortado`. Un momento saltado por papá no cuenta.
 - `lograda` y `criterio`: quedan en `null` hasta el criterio de Pedagogía (`progresion-musical.md`); `criterio` guardará su versión, para poder recalcular desde `notas`.
@@ -28,17 +34,24 @@ Llave `localStorage`: `mi-piano-registro-v1` = `{v:1, disp:"<id aleatorio del ap
 ## 2. Interfaz (la misma en motor y escenas)
 ```js
 const f = Registro.abrir({nino, clase, escena, ej, tipo, guia, intento});
-f.nota(pedida, tocada, desfaseMs);   // el res lo pone el registro
+f.nota(pedida, tocada, {desfase, luz, fuerza}); // el registro pone p y res
+f.suelta(tocada);                   // completa dur
 f.omitida(pedida);
+f.silencio();                       // abre un hueco; lo que suene dentro es mal
 f.ayuda(2);                          // guarda el máximo
 f.cerrar('completo');                // guarda la fila
 ```
 Vive en `clase/src/registro.js` (constructor); las escenas copian ese archivo tal cual. Guardar al cerrar cada fila y también en `visibilitychange`.
 
 ## 3. Lo que se calcula (no se guarda suelto)
-Por niño y por clase, y acumulado: **tocadas** (todas), **correctas al primer intento** (`ok`, `intento=1`, `ayuda=0`), **correctas con ayuda** (`ok` con `intento>1` o `ayuda>0`), **nuevas** (primera vez que esa nota sale `ok` en su historia).
+Por niño y por clase, y acumulado, siempre en **tres columnas separadas** (criterio `prog-1`, `progresion-musical.md` §2):
+- **Solas:** `luz=0` y `guia` = `voz | casita | partitura`. Solo estas prueban una nota.
+- **Eco:** `guia="eco"`. Prueba la habilidad eco, nunca el nombre.
+- **Con luz:** `luz=1` o `guia="tecla"`. Cuenta como tocada, no prueba nada.
 
-`Registro.perfil(nino)` → `{porNota:{"60":{tocadas,ok1,okAyuda,ultima,dias}}, conocidas:[], aReforzar:[]}`. La clase siguiente toma de `aReforzar` (máx. 2) para el repaso; nunca cambia la lección ni la frena sin el criterio de Pedagogía.
+Además: **tocadas** (todas), primer intento sin ayuda (`ayuda=0`) y **nuevas** (primera vez que esa nota sale `ok` sola en su historia). `lograda` y `criterio="prog-1"` se calculan desde `notas` según esa tabla. Dedo, mano, postura y canto no se miden.
+
+`Registro.perfil(nino)` → `{porNota:{"60":{tocadas,solas,solasOk,eco,conLuz,ultima,diasLograda,frio}}, conocidas:[], aReforzar:[]}`. La clase siguiente toma de `aReforzar` (máx. 2) para el repaso; nunca cambia la lección ni la frena sin el criterio de Pedagogía.
 
 ## 4. Dónde se ve
 - **Panel de papá, «Esta semana»:** por niño, tocadas, solas, con ayuda, nuevas y «a reforzar».
@@ -46,7 +59,7 @@ Por niño y por clase, y acumulado: **tocadas** (todas), **correctas al primer i
 
 ## 5. Sobrevivir sesiones y aparatos
 - Vive en el aparato, sin internet, aparte de `mi-piano-clase-v1`.
-- Filas de más de 90 días se compactan en `resumen["nino|clase|disp"]` (mismos conteos por nota).
+- Filas de más de 90 días se compactan en `resumen["nino|clase|disp"]` por nota y día: pedidos solos, aciertos solos, **primer pedido en frío** (el primero del día, antes de cualquier luz o muestra: acertado o no) y los conteos de eco y con luz.
 - Entre aparatos: en el panel, **Guardar copia** (archivo JSON) y **Unir copia**. Unir = sumar filas por `id` y resúmenes por llave; repetir la unión no duplica.
 - Las escenas sueltas (artifacts) guardan en su propia página: sirve para probar, no pasa solo a la app.
 - **Pendiente de Daniel:** sincronizar solo por internet (guardaría datos de los niños en la nube). No se hace sin su sí.
