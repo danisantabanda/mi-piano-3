@@ -178,6 +178,15 @@ select.inp{font-family:var(--ui)}
 .mini i b{position:absolute;bottom:2px;left:0;right:0;text-align:center;font:600 8.5px var(--ui);color:#6b5a3f}
 .nota{font-size:11.5px;color:var(--dim);background:var(--p2);border-left:2px solid var(--oro);padding:7px 9px;border-radius:0 4px 4px 0;margin:4px 0 10px}
 
+.gris{margin:14px 0 0;border:1px dashed var(--linea2);border-radius:6px;background:rgba(255,255,255,.02)}
+.gris summary{cursor:pointer;padding:8px 10px;font-size:11.5px;color:var(--dim2);list-style:none;display:flex;align-items:center;gap:6px}
+.gris summary::-webkit-details-marker{display:none}
+.gris summary::before{content:"▸";font-size:10px}
+.gris[open] summary::before{content:"▾"}
+.gris .dentro{padding:2px 10px 10px;opacity:.5;pointer-events:none;filter:grayscale(.6)}
+.gris .dentro .nota{opacity:1}
+.candado{font-size:10px;color:var(--dim2);margin-left:auto}
+.reac select{background:var(--tinta);border:1px solid var(--linea2);border-radius:4px;height:24px;font:11px var(--num);color:var(--papel);max-width:118px}
 /* línea de tiempo */
 .lt{display:grid;grid-template-rows:34px minmax(0,1fr);grid-template-columns:minmax(0,1fr);background:var(--p1);border-top:1px solid var(--linea2);min-height:0}
 .lt-top{white-space:nowrap;overflow:hidden;display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--linea)}
@@ -362,6 +371,7 @@ kbd{font:10.5px var(--num);background:var(--p3);border:1px solid var(--linea2);b
     <li>Toca cualquier bloque de la línea de tiempo (o a Bach en la vista previa): el inspector cambia.</li>
     <li>Toca el bloque rojo «Actividad» y luego «Ver ramas»: lo que pasa si el niño acierta, duda o se equivoca.</li>
     <li>Arrastra un bloque: lo que sigue se corre solo.</li>
+    <li>Lo que aparece en gris («Aún no se ve en la clase») se guarda, pero el motor lo usará más adelante.</li>
   </ol>
   <small>Todavía no está construido. Lo marcado «después» no entra en la primera versión.</small>
 </div>
@@ -398,7 +408,7 @@ const DUR=68;
 const cabs=document.getElementById('cabs'),lienzo=document.getElementById('lienzo');
 function pintar(){
   let h='<div class="cab regla">segundos</div>';
-  P.forEach(p=>{h+=`<div class="cab" style="--h:${p.h||27}px"><i class="c" style="background:${p.c}"></i>${p.img?`<img src="a/${p.img}.webp" alt="">`:''}${p.n}${p.id==='voz'?'<small>Oslo</small>':''}${p.id==='act'?'<small>elástica</small>':''}</div>`; if(p.id==='act'&&ramas)h+='<div class="cab" style="--h:68px;color:var(--dim);font-size:11px;padding-left:22px">↳ si el niño…</div>';});
+  P.forEach(p=>{h+=`<div class="cab" style="--h:${p.h||27}px"><i class="c" style="background:${p.c}"></i>${p.img?`<img src="a/${p.img}.webp" alt="">`:''}${p.n}${p.id==='voz'?'<small>Oslo</small>':''}${p.id==='act'?'<small>elástica</small>':''}</div>`; if(p.id==='act'&&ramas)h+='<div class="cab" style="--h:68px;color:var(--dim);font-size:11px;padding-left:22px">↳ si el niño…<br><span style="color:var(--dim2);font-size:10px">🔒 solo lectura</span></div>';});
   cabs.innerHTML=h;
   const W=(DUR+12)*PX;
   let r=`<div class="regla" style="width:${W}px">`;
@@ -460,6 +470,7 @@ bib.innerHTML=BIB.pj;
 
 // inspector
 const insp=document.getElementById('insp');
+const gris=(h,n)=>`<details class="gris"><summary>Aún no se ve en la clase · ${n}</summary><div class="dentro">${h}<div class="nota">Se guarda, pero el motor todavía no lo usa. Se enciende cuando el reproductor lo lea.</div></div></details>`;
 function fmt(s){return Math.floor(s/60)+':'+(s%60).toFixed(1).padStart(4,'0')}
 function inspector(){
   const p=P[sel.p],c=p.clips[sel.c];
@@ -470,11 +481,12 @@ function inspector(){
     const nom={bach:'Bach',tic:'Tic',nino:'Niño de la clase'}[p.id];
     h=`<h3>${nom}</h3><div class="que">${c.t} · ${p.id==='nino'?'Sarah o David, según quién juegue':'personaje'}</div>${tiempo}
     <div class="campo"><label>Pose · de sus 7 hojas</label><div class="poses">${p.id==='bach'?[['pose-pie','de pie'],['pose-arriba','¡arriba!'],['pose-senala','señala'],['pose-pecho','al pecho'],['pose-saluda','saluda'],['pose-cuaderno','cuaderno'],['pose-dirige','dirige'],['pose-escucha','escucha']].map((x,i)=>`<div class="pose ${i===0&&c.t.includes('alegre')||i===7&&c.t.includes('Escucha')||i===1&&c.t.includes('Brazos')||i===4&&(c.t.includes('Entra')||c.t.includes('Sonr'))?'on':''}" style="background-image:url(a/${x[0]}.webp)"><span>${x[1]}</span></div>`).join(''):`<div class="pose on" style="background-image:url(a/${p.img}.webp)"><span>${p.id==='tic'?'péndulo':'al piano'}</span></div><div class="pose" style="background-image:url(a/${p.img}.webp)"><span>${p.id==='tic'?'quieto':'de pie'}</span></div>`}</div></div>
-    ${p.id!=='tic'?`<div class="campo"><label>Expresión</label><div class="chips">${['alegre','tierno','asombrado','escucha','serio'].map((x,i)=>`<button class="${i===(c.t.includes('Escucha')?3:0)?'on':''}">${x}</button>`).join('')}</div></div>`:`<div class="campo"><label>Péndulo</label><div class="chips"><button class="${c.quieto?'':'on'}">se mueve</button><button class="${c.quieto?'on':''}">quieto</button></div></div><div class="fila campo"><div><label>Tempo</label><div class="inp">60<em>tics/min</em></div></div><div><label>Clic</label><div class="inp">suena<em></em></div></div></div>`}
+    ${p.id!=='tic'?``:`<div class="campo"><label>Péndulo</label><div class="chips"><button class="${c.quieto?'':'on'}">se mueve</button><button class="${c.quieto?'on':''}">quieto</button></div></div><div class="fila campo"><div><label>Tempo</label><div class="inp">60<em>tics/min</em></div></div><div><label>Clic</label><div class="inp">suena<em></em></div></div></div>`}
     <div class="fila campo"><div><label>Posición X</label><div class="inp">${p.id==='bach'?'69':p.id==='tic'?'30':'6'}<em>%</em></div></div><div><label>Posición Y</label><div class="inp">${p.id==='bach'?'85':p.id==='tic'?'13':'88'}<em>%</em></div></div></div>
-    <div class="fila campo"><div><label>Escala</label><div class="inp">100<em>%</em></div></div><div><label>Mirada</label><select class="inp"><option>al niño</option><option>a Tic</option><option>al teclado</option></select></div></div>
+    <div class="fila campo"><div><label>Escala</label><div class="inp">100<em>%</em></div></div><div></div></div>
     <div class="fila campo"><div><label>Entra desde</label><select class="inp"><option>la derecha</option><option>fundido</option><option>ya está</option></select></div><div><label>Sale hacia</label><select class="inp"><option>se queda</option><option>la derecha</option><option>fundido</option></select></div></div>
     <div class="campo"><label>Boca</label><div class="chips"><button class="on">sigue a la voz</button><button>cerrada</button></div></div>
+    ${p.id!=='tic'?gris(`<div class="campo"><label>Expresión</label><div class="chips">${['alegre','tierno','asombrado','escucha','serio'].map((x,i)=>`<button class="${i===(c.t.includes('Escucha')?3:0)?'on':''}">${x}</button>`).join('')}</div></div><div class="campo"><label>Mirada</label><select class="inp"><option>al niño</option><option>a Tic</option><option>al teclado</option></select></div>`,2):''}
     <div class="nota">La clase pide <b>${nom.toLowerCase()} · ${c.t.toLowerCase()}</b>, no un archivo. Si mañana llega un ${nom} mejor de La Academia, esta escena se actualiza sola.</div>`;
   } else if(p.id==='voz'){
     const txt={'b-c2-007':'Mira a Tic. Se queda quieto… ¿cuánto dura un tic que no se acaba?','b-c2-008':'Hay sonidos cortos: tan. Y sonidos largos: taaan. Ahora tú, con los brazos.','b-c2-009':'El sonido largo dura dos tics. Escucha: taaan.','b-c2-010':'Tócame un DO, y espera dos tics.','b-c2-011':'Mira: la cabeza de la blanca va hueca, para que el sonido quepa adentro.'}[c.id];
@@ -490,15 +502,15 @@ function inspector(){
     h=`<h3>Actividad · Sostener</h3><div class="que">«Tócame un DO y espera dos tics»</div>
     <div class="campo"><label>Qué nota (toca para cambiar)</label><div class="mini">${['DO','RE','MI','FA','SOL','LA','SI','DO'].map((n,i)=>`<i class="${i===0?'on':''}"><b>${n}</b></i>`).join('')}</div></div>
     <div class="fila campo"><div><label>Esperar</label><div class="inp">2<em>tics</em></div></div><div><label>Tempo de Tic</label><div class="inp">60<em>tics/min</em></div></div></div>
-    <div class="fila campo"><div><label>Intentos</label><div class="inp">4<em>máx.</em></div></div><div><label>Tope</label><div class="inp">40<em>s</em></div></div></div>
-    <div class="fila campo"><div><label>Tolerancia</label><div class="inp">±120<em>ms</em></div></div><div><label>Cuenta para</label><div class="inp" style="font-family:var(--ui)">blanca «taaan»</div></div></div>
-    <div class="campo"><label>Si el niño…</label><div class="reac">
-      <div><span style="color:#9fd3a2">✓</span><span>toca DO y espera</span><small>b-c2-013</small></div>
-      <div><span style="color:var(--ambar)">~</span><span>suelta antes de 2 tics</span><small>otra vez</small></div>
-      <div><span style="color:#c9b6ef">○</span><span>toca otra tecla</span><small>DO brilla más</small></div>
-      <div><span style="color:var(--dim)">…</span><span>se queda quieto 20 s</span><small>b-banco-126</small></div>
+    <div class="campo"><label>Si el niño… <span class="candado">🔒 solo lectura · se cambia la frase</span></label><div class="reac">
+      <div><span style="color:#9fd3a2">✓</span><span>toca DO y espera</span><select><option>b-c2-013 · Bien. El sonido largo canta.</option><option>b-banco-021 · ¡Eso es!</option><option>b-banco-030 · Así, con calma.</option></select></div>
+      <div><span style="color:var(--ambar)">~</span><span>suelta antes de 2 tics</span><select><option>b-banco-044 · Casi. Vamos otra vez.</option><option>b-banco-053 · Despacito.</option></select></div>
+      <div><span style="color:#c9b6ef">○</span><span>toca otra tecla</span><select><option>b-banco-047 · Mira cuál brilla…</option></select></div>
+      <div><span style="color:var(--dim)">…</span><span>quieto 20 s</span><select><option>b-banco-126 · Te espero.</option></select></div>
       <div><span style="color:var(--dim)">!</span><span>aporrea</span><small>regla general</small></div>
     </div></div>
+    ${gris(`<div class="fila campo"><div><label>Intentos</label><div class="inp">4<em>máx.</em></div></div><div><label>Tope</label><div class="inp">40<em>s</em></div></div></div>
+    <div class="fila campo"><div><label>Tolerancia</label><div class="inp">±120<em>ms</em></div></div><div><label>Cuenta para</label><div class="inp" style="font-family:var(--ui)">blanca «taaan»</div></div></div>`,4)}
     <div class="nota">Una actividad no dura lo mismo para todos: dura hasta que el niño lo logra, con tope. Por eso se dibuja con corchetes.</div>`;
   } else if(p.id==='cam'){
     h=`<h3>Cámara</h3><div class="que">${c.t}</div>${tiempo}
@@ -513,6 +525,7 @@ function inspector(){
   }
   insp.innerHTML=h;
   insp.querySelectorAll('.chips').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))));
+  insp.querySelectorAll('select').forEach(x=>x.addEventListener('click',e=>e.stopPropagation()));
   insp.querySelectorAll('.mini i').forEach(k=>k.onclick=()=>k.classList.toggle('on'));
   document.querySelectorAll('.actor').forEach(a=>a.classList.toggle('sel',a.dataset.pj===p.id));
 }
