@@ -278,7 +278,7 @@ async function rondaCapa(capa, id, hasta) {
     } else { if (!fallo.has(i)) { fallo.add(i); if (capa > 1) R.ayuda++; } V.kb.mal(ev.n); await dormir(.5); V.kb.pista([d.n - 12], true); }
   }
   Quieto.parar(); V.kb.pista([]); V.aviso(null); await dormir(1.3);
-  V.palabras(S_() === 'sarah' ? R.aciertos + ' de ' + R.total : '¡Muy bien!'); await dormir(1.8); V.palabras(null);
+  if (S_() === 'sarah') { V.palabras(R.aciertos + ' de ' + R.total); await dormir(1.8); V.palabras(null); }
   return R;
 }
 async function ancla(id, nota, nombre) {

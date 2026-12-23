@@ -114,8 +114,8 @@ async function ej(c) {
     if (k < max) { if (modo === 'tempo' && r.octava && r.octava >= r.fallos - (r.fuera || 0)) { /* solo falló de octava: no se frena el tempo; se avisa dónde tocar */ c.avisoOctava = true; } else if (modo === 'tempo') { bpm = Math.max(48, Math.round(bpm * .85)); if (k === 1) await bach('b-c1-034'); else await bachOTexto('b-gen-040'); } else { pista = 'sigue'; if (k >= 2 || c.pal) await bachOTexto('b-gen-040'); } if (c.fuerza && r.fuerzaMala) await bach(c.fuerza.max && c.fuerza.max <= 60 ? 'b-c1-033' : 'b-c1-031'); }
   }
   V.kb.pista([]); C.arr.esperando = []; C.arr.fuerza = null; Quieto.parar(); V.aviso(null); if (c.diag) await dormir(1.3); // el niño reacciona antes de que Bach hable
-  // refuerzo: cada ejercicio logrado se celebra (campanita + «¡Muy bien!»); cada 4.º, además, la voz de Bach: «¡Bravo! Lo lograste.»
-  if (R.ok && !c.diag && !c.sinFiesta) { C.cnt.logros = (C.cnt.logros || 0) + 1; A.pito([88, 95]); V.palabras('¡Muy bien!'); if (C.cnt.logros % 4 === 3) await bach('b-gen-037'); else await dormir(1.5); V.palabras(null); await dormir(.8); }
+  // elogio solo con voz y solo si tocó (pedido de Daniel): sin pito ni «¡Muy bien!»; cada 4.º logro, Bach dice «¡Bravo! Lo lograste.»
+  if (R.ok && !c.diag && !c.sinFiesta) { C.cnt.logros = (C.cnt.logros || 0) + 1; if (C.cnt.logros % 4 === 3) await bach('b-gen-037'); else await dormir(.8); }
   (reg().medido = reg().medido || []).push({ tag: R.tag, modo: R.modo, ok: R.ok, aciertos: R.aciertos, total: R.total, intentos: R.intentos, fallos: R.fallos, demos: R.demos });
   lg('ej', R); C.cnt.demos = (C.cnt.demos || 0) + R.demos; C.cnt.tic = (C.cnt.tic || 0) + R.tic;
   return R;
