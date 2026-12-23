@@ -238,7 +238,7 @@ async function conTic(bpm,n,txt,canto){/* cualquier tecla, una por pulso; no hay
   const tc=t0+4*per;if(canto)programa(tc-.05,()=>{S.habla={k:'canto',t0:tc-.04};son('canto','voz',tc-.04,.8);for(let i=0;i<8;i++)for(const q of [48,60])son('p'+(q<54?54:q),'piano',tc+i*per,.34,q<54?2**((q-54)/12):1)});
   oye=(nt,t)=>{$('#kb').classList.remove('cual');if(c>=n)return;const b=(t-lag()-t0)/per,q=Math.round(b);l[c].classList.add(Math.abs(b-q)<=.25&&q!==ult&&q>=0?'si':'casi');ult=q;c++};
   if(mirar)for(let i=0;i<n;i++)dedo([60,62,64,62][i%4],t0+(i+4)*per+(Math.random()-.5)*.05).catch(()=>{});
-  await cuando(()=>c>=n,max*per);if(canto)await hasta(tc+8.1);await dorm(.55);oye=null;S.bpm=0;corta();latidos(0);$('#kb').classList.remove('cual');
+  await cuando(()=>c>=n,max*per);if(canto)await hasta(tc+8.1);await dorm(.55);oye=null;S.bpm=0;corta();latidos(0);$('#kb').classList.remove('cual');return c;
 }
 let prog=[];const programa=(at,f)=>prog.push({at,f,v:vuelta});const corta=()=>prog=[];
 setInterval(()=>{if(!ac||pausa)return;const t=now();for(const p of [...prog])if(p.v!==vuelta)prog.splice(prog.indexOf(p),1);else if(p.at<t+.1){prog.splice(prog.indexOf(p),1);p.f(Math.max(p.at,t))}},25);
@@ -261,7 +261,7 @@ const MOM=[
 ['El corazón',async()=>{tecl(false);plano('general',.01);S.tic=S.ticA=S.ticB={x:-200,y:170};padEntra();await dorm(1.1);plano('primer',3.4);await dorm(.7);const t=now();for(let i=0;i<5;i++)programa(t+1.6+i,at=>{latido(at);S.latT=at});await dice('009',.5);pose('escucha');await dorm(1.1)}],
 ['Con Tic',async()=>{plano('dos',2);volar(930,560,1.9);padSale(2.4);await dorm(.9);hola(now()+.3);await dorm(1.2);pose(null);tecl(true);await dice('109',.1);await conTic(60,16)},()=>{S.tic=S.ticA=S.ticB={x:930,y:560}}],
 ['Despacio',async()=>{plano('dos',1);tecl(true);await dice('012',.1);await conTic(48,8)}],
-['Rápido',async()=>{plano('dos',1);tecl(true);await dice('013',.1);await conTic(104,16);S.ticPose='celebra';son('yuju','voz',0,.75);volar(930,470,.35);await dorm(.5);volar(930,560,.6);await dorm(1);S.ticPose=null}],
+['Rápido',async()=>{plano('dos',1);tecl(true);await dice('013',.1);if(await conTic(104,16)<8){await dice('bb061');return}S.ticPose='celebra';son('yuju','voz',0,.75);volar(930,470,.35);await dorm(.5);volar(930,560,.6);await dorm(1);S.ticPose=null}],
 ['Tan',async()=>{plano('primer',1.6);tecl(false);{const v=dice('132',.1);programa(now()+2.1,()=>{plano('dos',1.2);tecl(true);$('#kb').classList.add('cual')});await v}await conTic(60,8,'tan',true)}],
 ['A tu ritmo',async()=>{plano('hoja',1.6);tecl(true);await dice('017',.1);await aTuRitmo()}],
 ['Con la cuenta',async()=>{plano('hoja',1);tecl(true);hoja(true);await dice('018',.1);let r=await aTempo(60);if(r<4){await dice('bb070',.1);r=await aTempo(52)}
