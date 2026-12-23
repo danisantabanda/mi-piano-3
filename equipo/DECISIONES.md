@@ -128,3 +128,5 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 
 - 22-dic (Daniel): APROBADA la 1.1.6 (DO, RE, MI), con «Busca dos negras juntas… ahora tócalas.»
 - 22-dic (Daniel, dicho sobre la 1.1.6): la orden de tocar siempre se dice en voz.
+
+- 22-dic (Daniel, 1.1.7 Hora del lápiz): UNA SOLA CLASE que funcione para Sarah y para David; los dos colorean (el DO de un color, el RE de otro).
