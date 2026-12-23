@@ -100,6 +100,7 @@ function instruccion(c, modo) {
 }
 async function ej(c) {
   c.modo = c.modo || 'espera'; c.bpm = c.bpm || 60; const N = c.notas.length, R = { tag: c.tag || '', modo: c.modo, total: N, aciertos: 0, fallos: 0, ok: false, intentos: 0, fuera: 0, demos: 0, tic: 0 };
+  if (c.partitura_viva) { Part.est = {}; Part.dibujar(); }
   C.arr.paso = c.tag; let modo = c.modo, bpm = c.bpm, pista = c.pista || 'sigue', max = c.diag ? 1 : 4; /* hasta 4 intentos con ayuda amable; si aún no sale, salida amable y se sigue */
   C.arr.fuerza = c.fuerza || null; C.arr.esperando = c.notas.map(primera); C.arr.serial = (C.arr.serial || 0) + 1; C.arr.modo = modo; C.arr.diag = !!c.diag;
   for (let k = 1; k <= max; k++) {
@@ -139,6 +140,7 @@ async function rondaEspera(c, ritmo, pista, intento, R0) {
     if (acepta(c.notas[i], ev.n)) {
       R.aciertos++; tiempos.push(ev.t); fz.push(ev.fuerza); fallosPaso = 0; otras.length = 0; if (!c.diag) V.marca(i, falloNota[i] > 0 ? 'mal' : 'ok');
       if (c.dorar) V.kb.dorar(ev.n);
+      if (c.partitura_viva && !c.diag) Part.avanza(i, falloNota[i] > 0 ? 'mal' : 'ok'); // la nota se enciende en el pentagrama al tocarla
       if (ritmo) T.enAudio(T.vt + .15, at => A.tic(false, at));
       i++; mostrar();
     } else if (c.diag) { R.fallos++; i++; }

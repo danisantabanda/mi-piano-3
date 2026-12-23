@@ -48,6 +48,7 @@ async function ejPulso(c) {
   C.arr.paso = c.tag; C.arr.serial = (C.arr.serial || 0) + 1; C.arr.diag = true; C.arr.fuerza = null; C.arr.idx = 0; Esc.cola.length = 0; Quieto.poner([[20, 1], [60, 2], [180, 3]]);
   const t0 = T.vt + (c.entrada || 1), fin = () => { };
   for (let j = 0; j < N; j++) { E.push(t0 + j * b); if (j < vis) { const q = j; T.enAudio(E[j], at => A.tic(q % 4 === 0, at)); } if (Z) { const q = j; T.en(E[j] - T.vt - .6 * b, () => V.kb.pista(ZON[Z[q]], false)); } }
+  if (c.silaba) { V.marcas(N); V.palabras(new Array(N).fill(c.silaba)); } // una sílaba por tic («tan»); se enciende la que se toca a tiempo
   V.pulso.t0 = t0; V.pulso.b = b; V.pulso.act = true; if (vis < N) T.en(Math.max(0, E[vis] - T.vt - .05), () => { V.pulso.act = false; });
   C.arr.pulsos = E.slice(); C.arr.modo = 'tempo'; C.arr.tempoB = b; C.arr.esperando = E.map((_, j) => Z ? ZON[Z[j]][1] : (c.nota || 60));
   const finT = E[N - 1] + Math.max(tol, .45 * b);
@@ -56,8 +57,9 @@ async function ejPulso(c) {
     let j = -1, mejor = 1e9; for (let k = 0; k < N; k++) { if (hit[k]) continue; const d = Math.abs(ev.t - E[k]); if (d < mejor) { mejor = d; j = k; } }
     if (j < 0 || mejor > tol) { R.fallos++; continue; }
     if (Z && zonaDe(ev.n) !== Z[j]) { R.fallos++; V.kb.mal(ev.n); continue; }
-    hit[j] = true; R.aciertos++; C.arr.idx = j + 1; if (!Z) V.kb.pista([]);
+    hit[j] = true; R.aciertos++; C.arr.idx = j + 1; if (c.silaba) V.marca(j, 'ok'); if (!Z) V.kb.pista([]);
   }
+  if (c.silaba) { await dormir(.6); V.palabras(null); V.palMarcas = null; }
   V.pulso.act = false; V.kb.pista([]); Quieto.parar(); R.ok = R.aciertos >= Math.ceil(N * (c.min || .6));
   return cierraEj(R);
 }
@@ -168,6 +170,7 @@ const Fabrica = {
     if (p.invencion) invencionSuena(p.invencion);
     if (p.tic === null) V.tic(null);
     if (p.pluma) A.pluma();
+    if ('escribe_figura' in p) { V.escribeFigura(p.escribe_figura); if (p.escribe_figura) { A.pluma(); await dormir(2.1); } } // 'negra' se escribe sola; null la quita
     if (p.camara) V.plano(p.camara); // 'general' | 'primer' | 'dos' | 'hoja' | {plano,x,y,z,seg}
     if (p.sfx) Sfx.juega(p.sfx.nombre, p.sfx.vol); // sonidos de clase/sfx/ (los de la lista SFX_IDS de build-clase.js)
     // «pad» ('entra' | 'sale'): hueco del colchón que llegará de ECOSET; hoy la escena suena sin él
@@ -221,7 +224,7 @@ const Fabrica = {
       if (!LEG[m.fn]) throw new Error('momento legado desconocido: ' + m.fn); return LEG[m.fn];
     }
     if (m.tipo === 'bienvenida') return mBienvenida;
-    if (m.tipo === 'pasos') return async () => { if (m.escena) ES(m.escena); await Fabrica.pasos(m, D); };
+    if (m.tipo === 'pasos') return async () => { if (m.escena) ES(m.escena); await Fabrica.pasos(m, D); V.escribeFigura(null); };
     if (m.tipo === 'guia') return async () => {
       const n = S_(), id = Hojas.idDe(n, C.clase.tipo), t0 = T.vt; if (C.manos) C.manos.ult = null; ES({ fondo: 'rincon-dia', tira: 4, kb: false, bach: ['escribe', 'm', 'der'] });
       const vs = Array.isArray(m.voces) ? m.voces : (m.voces[n] || m.voces.sarah); /* cada niño puede tener sus voces de la hoja (sus bloques son otros) */ await bach(vs[0]); for (let i = 0; i < vs.length - 1; i++) { guiaVista(id, i); await decirBloque(vs[i + 1]); await esperaHoja(); }
