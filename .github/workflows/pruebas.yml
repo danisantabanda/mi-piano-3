@@ -2,7 +2,7 @@ name: Subir a pruebas
 on:
   push:
     branches: [main]
-    paths: ['src/**', 'marca/**', 'build.js', 'web/**', 'voces-publicadas/**', 'herramientas/subir-a-pruebas.js', 'clase/**']
+    paths: ['build.js', 'herramientas/subir-a-pruebas.js', 'clase/**', 'voces/**', 'charlas/clase-1-diseno/**', 'daniel/**', 'partituras/transcripciones/**', 'partituras/originales/mutopia/**']
   workflow_dispatch:
 concurrency: { group: pruebas, cancel-in-progress: false }
 jobs:
@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Armar el juego
-        run: node build.js && mkdir -p web/voces && cp voces-publicadas/* web/voces/
+        run: node build.js
       - name: Subir lo que cambió
         env: { SUPABASE_ACCESS_TOKEN: '${{ secrets.SUPABASE_ACCESS_TOKEN }}' }
         run: node herramientas/subir-a-pruebas.js

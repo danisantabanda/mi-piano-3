@@ -1,0 +1,33 @@
+/* ===== Nivel de Daniel (daniel.js): mismo pergamino, oro y azul que el panel de papá ===== */
+#p-daniel{background:radial-gradient(ellipse at 50% 0%,#fbf1d4,#f1e2b6 70%);padding:0;overflow:hidden}
+#p-daniel .dn{height:100%;padding:18px 26px 182px;display:flex;flex-direction:column;gap:12px}
+#p-daniel header{display:flex;align-items:center;gap:14px;height:64px;flex:none;padding-bottom:10px;border-bottom:3px double var(--oro)}
+#p-daniel .sellojsb{width:56px;height:56px;flex:none;border-radius:50%;background:radial-gradient(circle at 36% 32%,#b02a2a,#8a1414 62%,#5e0c0c);color:#f3d9a0;display:flex;align-items:center;justify-content:center;font:700 italic 24px "Cormorant Garamond",serif;box-shadow:0 3px 7px rgba(0,0,0,.4),inset 0 0 0 2px rgba(243,217,160,.55)}
+#p-daniel .tit{margin-right:auto}
+#p-daniel h1{font:700 italic 38px/1 "Cormorant Garamond",serif;color:var(--azul)}
+#p-daniel .psub{font:400 14px Andika,sans-serif;color:#7a4a0e}
+#p-daniel .pest{display:flex;gap:6px;background:rgba(201,151,26,.18);border-radius:16px;padding:4px}
+#p-daniel button{font:700 16px Andika,sans-serif;padding:9px 18px;border-radius:14px;border:2px solid var(--oro);background:#fff6dc;color:var(--tinta);cursor:pointer;transition:background .2s,transform .1s}
+#p-daniel button:active{transform:scale(.97)}
+#p-daniel .pest button{border-color:transparent;background:none;padding:7px 20px}
+#p-daniel .pest button.on,#p-daniel .bt.on{background:var(--oro2);border-color:var(--oro)}
+#p-daniel #dn-volver{background:var(--azul);color:#fff;border-color:var(--azul)}
+#p-daniel .dn-cuerpo{flex:1;min-height:0;display:grid;grid-template-columns:250px 1fr;gap:18px}
+#dn-lista{display:flex;flex-direction:column;gap:8px;overflow-y:auto;touch-action:pan-y}
+.dn-pz{background:#fff6dc;border:2px solid var(--oro);border-radius:14px;padding:9px 12px;cursor:pointer}
+.dn-pz.on{background:var(--oro2);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.dn-pz b{display:block;font:700 italic 20px/1.1 "Cormorant Garamond",serif;color:var(--azul)}
+.dn-pz small{font:400 13px Andika,sans-serif;color:#7a4a0e}.dn-pz .av{font:700 13px Andika,sans-serif;color:#4f8a5b;margin-top:2px}
+.dn-vacio{font:400 15px Andika,sans-serif;color:#7a4a0e;padding:8px}
+#p-daniel section{display:flex;flex-direction:column;gap:8px;min-height:0}
+#dn-tit h2{font:700 italic 30px/1 "Cormorant Garamond",serif;color:var(--azul)}
+.dn-fuente{font:400 12px Andika,sans-serif;color:#8a7a5a;margin-top:2px}
+.dn-hoja{background:#fbf3dc;border:2px solid var(--oro);border-radius:14px;padding:4px;flex:1;min-height:150px;overflow-y:auto;touch-action:pan-y}
+.dn-hoja canvas{display:block;width:100%}
+.dn-barra{display:flex;gap:10px;align-items:center;flex-wrap:wrap;flex:none}
+.dn-barra label{font:400 15px Andika,sans-serif;color:var(--tinta);display:flex;gap:6px;align-items:center}
+#dn-msg{font:700 italic 24px "Cormorant Garamond",serif;min-height:28px;flex:none}
+#dn-inf{flex:none;display:flex;gap:16px;align-items:center;max-height:150px;overflow-y:auto;touch-action:pan-y}#dn-inf:empty{display:none}
+.dn-pct{font:700 italic 54px/1 "Cormorant Garamond",serif;color:var(--azul);flex:none}
+.dn-res{font:400 15px Andika,sans-serif;color:var(--tinta)}.dn-res ul{margin:4px 0 0 18px}
+#btn-daniel{position:absolute;left:22px;bottom:196px;z-index:15;font:700 17px Andika,sans-serif;padding:10px 20px;border-radius:16px;border:3px solid var(--oro);background:#fff6dc;color:var(--azul);cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.4)}

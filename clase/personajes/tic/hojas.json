@@ -1,0 +1,42 @@
+{
+ "id": "tic",
+ "ancho": 580,
+ "alto": 484,
+ "altoVisible": 483,
+ "anchoVisible": 580,
+ "pie": [
+  290,
+  484
+ ],
+ "cuadros": [
+  {
+   "archivo": "posado.webp",
+   "pose": "posado",
+   "boca": "cerrada",
+   "ojos": "abiertos"
+  },
+  {
+   "archivo": "posado-ojoscerrados.webp",
+   "pose": "posado",
+   "boca": "cerrada",
+   "ojos": "cerrados"
+  },
+  {
+   "archivo": "vuela.webp",
+   "pose": "vuela",
+   "boca": "cerrada",
+   "ojos": "abiertos"
+  },
+  {
+   "archivo": "duerme.webp",
+   "pose": "duerme",
+   "boca": "cerrada",
+   "ojos": "cerrados"
+  }
+ ],
+ "cara": [
+  290,
+  170,
+  250
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "obra": "mozart-k265-tema",
+ "titulo": "PRUEBA Mozart K.265 tema",
+ "fuente": "partituras/transcripciones/mozart-k265-tema.json",
+ "epoca": "clasico",
+ "instrumento": "piano",
+ "tempo": 92,
+ "compas": "2/4",
+ "melodia": "md",
+ "frases": [
+  {
+   "compases": [
+    1,
+    4
+   ],
+   "cumbre": 3,
+   "dinamica": "mf",
+   "final": "respira"
+  },
+  {
+   "compases": [
+    5,
+    8
+   ],
+   "cumbre": 7,
+   "dinamica": "mf",
+   "final": "cadencia"
+  },
+  {
+   "compases": [
+    9,
+    12
+   ],
+   "cumbre": 11,
+   "dinamica": "mp",
+   "final": "respira"
+  },
+  {
+   "compases": [
+    13,
+    16
+   ],
+   "cumbre": 15,
+   "dinamica": "mf",
+   "final": "respira"
+  },
+  {
+   "compases": [
+    17,
+    20
+   ],
+   "cumbre": 19,
+   "dinamica": "mf",
+   "final": "respira"
+  },
+  {
+   "compases": [
+    21,
+    24
+   ],
+   "cumbre": 23,
+   "dinamica": "mf",
+   "final": "cadencia"
+  }
+ ],
+ "final": {
+  "ritardando": 0.06,
+  "tiempos": 4,
+  "fermata": true
+ },
+ "pedal": "ligero",
+ "max_ms": 15,
+ "semilla": 7,
+ "notas_del_interprete": "Carta de prueba."
+}

@@ -47,3 +47,49 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - Voz de Bach: «Oslo – Grandpa Storyteller» (voice_id 2lj4aExF052KSi14NJCI). Portada: título «Mi Piano» grande al centro, niños en el clave a la izquierda, Bach a la derecha, la frase de tocar la tecla debajo del título (el teatrito no: «los niños no están en el piano»).
 - Logo (Daniel, 7-dic 13:54 Bogotá): M capital iluminada en cuadro carmesí con vides; debajo «i Piano» y «El cuaderno de Bach», texto por código en Cormorant Garamond (charlas/clase-1-diseno/img/logo-m-capital.webp, rama sjn5gw, commit 806ca1a). Portada = el gran salón HD. Falta visto bueno final (c1d-15).
 - Partituras: IMSLP pide verificación humana a los programas; Daniel hace clic y Chrome las guarda, o se usa Claude in Chrome (su navegador ya verificado). Las 10 de la clase quedaron en partituras/originales/ (commit 422e8ea); Mutopia da LilyPond+MIDI libres de Bach, Petzold y Diabelli.
+- Manual de marca v2 «el cuaderno de Bach» (pedido de Daniel): vive en la página «Mi Piano · Galería de arte y manual de marca» (https://claude.ai/artifact/CJtFRrGmeawhSHRSGCUfvB). Reemplaza a marca/, que queda como archivo de la época del pixel y la ciudad.
+
+## 7-dic-2026 · Personajes, lección y cinta (Daniel y guardianes)
+- Personajes aprobados por Daniel: Sarah y David con su parecido real (pelo más corto; David más fuerte), Bach con ojos grandes, Mozart como estaba, Tic = robot metrónomo de cobre con ojos celestes, péndulo al centro, cuadros der/izq para el clic, sin alas (flota con cohetes). Archivos en charlas/clase-1-diseno/personajes/ ({bach,sarah,david,mozart}-{base,cerrados,a,o,e}.webp, tic-{base,cerrados,der,izq}.webp). Regla: ojos grandes en todos.
+- Lección 1: se queda en 15 minutos (Daniel). Estrellita completa; el niño que va bien suma 13:30, con 1:30 de margen.
+- Cinta «dónde vamos»: línea de tinta que escribe la pluma de Bach, 7 sellos, sin números, avanza solo al terminar un momento (decisión del Cerebro).
+- Pantalla de partitura: partitura grande y solo el niño de la clase (Sarah o David), sin Bach ni Mozart de fondo (apuntes de Daniel).
+
+## 7/8-dic-2026 · Diseño: aprobaciones de Daniel (galería)
+- c1d-15: logo final «Así, perfecto». c1d-16: las 133 frases de Bach, «Bien, así queda».
+- c1d-17: voz de Mozart = Charlee (voice_id Z4xMMei7qJ1IRLfYRLmE). c1d-18: voz de Tic = Winki (voice_id XgzC6sja29Hfrswp9tbu), no la recomendada Bobby.
+- c1d-00: Daniel quiere elegir también la voz de Beethoven (pendiente: proponer candidatas).
+- Aprobados: portada final por capas (img/portada-final.webp y portada/), las 25 hojas de personaje, la escena del libro en 5 planos.
+- Regla: las bolitas de los dedos van en AZUL; el arcoíris es solo para las notas.
+- Tic: sin piernas (flota con cohetes); su péndulo lo dibuja el código para oscilar exacto al tempo.
+
+## 8-dic-2026 · Duración de la lección
+- Daniel: «15 minutos de piano puro y una pizca más con las guías». Piano nominal 13:15 con tope de 15:00; la Hora del lápiz va aparte (2:45 en la lección 1). La lección dura unos 16 min y, con un niño real, de 16 a 18. El Preludio de David igual: 15 min de piano y 1:15 de guías.
+- El reloj de la lección cuenta piano; mientras escriben en la hoja no corre.
+- Vuelven al recorrido normal las frases b-c1-012, 031, 035 y 086 (ya generadas).
+
+## 9-dic-2026 · El acompañamiento sigue al niño (Daniel)
+- Daniel probó Estrellita en capas: «¡AMÉ ESTO! Que el acompañamiento los siga» (la mano izquierda de Mozart suena con cada nota que el niño toca, y espera si se demora). **Úsese a cada rato** en todas las lecciones y obras: el acompañamiento sigue al niño, no al revés.
+- En Estrellita el niño toca TODAS las notas de la melodía, incluida la semicorchea de los compases 7, 15 y 23 (aunque aún no la haga a ritmo); la app ya no la toca por él.
+## 8-dic-2026 · Gesto de silencio
+- Silencio = **puño cerrado** (no manos abiertas). Aparece desde las lecciones 3 y 4; la clase 1 no lo usa. Aplicar al escribir esas lecciones (guion, guías y código).
+- Calentamientos (propuesta de Pedagogía, sin confirmar): uno de 1 min por clase, rotando; son ejercicio, no repertorio. El tipo Hanon sale de Hanon/Schmitt/Czerny en IMSLP, nunca inventado.
+
+## 8-dic-2026 · Escaleta de 30 clases
+- Daniel APROBÓ la escaleta 1–30 (https://claude.ai/artifact/ULDq7s5auRnCdVJkmSxrVt): sin fechas, uso 6 días a la semana, se avanza por dominio (~5 semanas); conciertos cada ~12 clases (12 y 24).
+- Excepción a «nada externo»: el Kyrie de la Misa en si menor BWV 232 se escucha con un video de YouTube incrustado, guiado por Bach; hay que elegir una grabación limpia.
+- Por confirmar: Preludio de David de ~8 clases.
+
+## 14-dic-2026 · Ritmo de producción y escaletas
+- Daniel eligió: aprobar escaletas **de a 30** (una unidad) y producir **2 a 3 clases por día**. De la 91 en adelante, escaleta en 4 líneas hasta entrar a la tanda. Daniel prueba al piano 1 de cada 10 clases.
+- Cada clase pasa por un revisor distinto (Fable) antes de que Daniel la vea; cada error nuevo se vuelve una prueba automática.
+- Ningún plan de clase sale sin: ≤15:00 de piano, manos en teclas ≥60 %, primer sonido <20 s, ≤1 concepto nuevo, 8–12 voces nuevas (resto del banco b-gen), una línea «Sorpresa:».
+
+- 14-dic (aprobado por Daniel el 15-dic): Beethoven. Voz = candidata A «Beethoven · Mi Piano» (pr0RR4Cux4r2ZAYhcdT6). Entra en la clase 16 (visita), vuelve en la 18 (portazo, «fuerte con cariño»), maestro principal en 37–40. Sus 7 hojas (charlas/clase-1-diseno/hojas/beethoven/) aprobadas: «me gustó». Frases be-c16-001…006 y be-c18-001…004 en voces/beethoven/.
+
+## 19-dic-2026 · Reestructuración FORGE (Daniel: «Sí a todo»)
+- Se reestructura la forma de producir, no el motor de la clase. Diagnóstico: https://claude.ai/artifact/HHqJoCtDXJM3gmU2qgQRSd (68 guiones escritos frente a 3 clases construidas; cuello = doble escritura).
+- **Mismo repo** `mi-piano-3`, limpio: el juego de la ciudad se archiva en la rama `archivo/ciudad-belen`; `web/` deja de guardarse en git (lo arma `node build.js`).
+- **La clase se escribe solo como JSON**; el guion legible, la guía y las voces se generan de ahí. Los guiones en prosa 3–60 quedan como fuente de consulta.
+- **El Nivel de Daniel sale a un proyecto aparte.**
+- Equipo: se suman Canon, constructor de la fábrica, revisor de clase y script de voces (`EQUIPO.md`). Plan por fases 0–3 hasta el 26-ene (`PLAN.md`).

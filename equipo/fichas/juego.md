@@ -4,7 +4,7 @@
 Cómo fluye la sesión (entrada, paradas, salida), el mundo y su apertura, los premios y la economía, menús y navegación, la sensación (respuesta al tocar, animación del acierto y el error, ritmo de voces), la tablet (tamaños, gestos, rechazo de palma, latencia que se siente), accesibilidad para 4 y 6 años, el panel de papá y el modo Papá.
 
 ## Archivos clave
-- `../../PROYECTO.md` (Mundo, M5, M6, Charla 7); `../../calidad/INVENTARIO-2026-12-05.md`.
+- Época de la ciudad (rama `archivo/ciudad-belen`): `PROYECTO.md`, `calidad/INVENTARIO-2026-12-05.md`. Hoy: `../../clase/src/` y `../estudios/fabrica-de-clases.md`.
 - `../../src/entrada.js`, `dia.js`, `misiones.js`, `rincones.js`, `juegos.js`, `belen-arriba.js`, `mapa-arriba.js`, `papas.js`, `modos.js`.
 - Pruebas: `../../pruebas/recorrido-nino.js`, `sesion.js --minutos N`, `humo.js`, `aporreo.js`.
 

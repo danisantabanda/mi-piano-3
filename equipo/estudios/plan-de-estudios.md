@@ -1,4 +1,4 @@
-> **7-dic, decisiones de Daniel:** la clase dura 15 min para Sarah y para David (no 10). El silencio se hace solo con el gesto, sin «sh». El repertorio pasa a obras reales: ver `repertorio-maestros.md`.
+> **7-dic, decisiones de Daniel:** la clase dura 15 min de piano puro para Sarah y para David (no 10), y las guías de papel (Hora del lápiz) van aparte, una pizca más (≈3 min): total ≈ 16–18 min. El silencio se hace solo con el gesto, sin «sh». El repertorio pasa a obras reales: ver `repertorio-maestros.md`.
 
 # Plan de estudios · año 1 (26-ene → nov 2027)
 Guardián de la pedagogía, 7-dic-2026. Sale del currículo de Daniel (claude.ai/artifact/KZM6qJK3ehJaYkXsvuXaBF) y de `pedagogia-base.md`, sin ciudad, mundo ni premios. **E** = evidencia, **J** = juicio mío.
@@ -15,7 +15,7 @@ Guardián de la pedagogía, 7-dic-2026. Sale del currículo de Daniel (claude.ai
 | Inventar | Pieza de 8 compases pregunta-respuesta, escrita en su cuaderno | Inventa en teclas negras sobre un ritmo dado |
 | Entender | Explica con palabras: pulso, compás, paso/salto, acorde, forma AB; 10 compositores y qué hicieron | Grave/agudo, largo/corto, fuerte/suave; 5 compositores |
 
-J: el mapa de Daniel pedía para Sarah semicorcheas, posición de FA y I-IV-V en 3 tonalidades. Lo bajé a **piso seguro** para 15 min × 3 días + 1 clase; si va sobrada, se abre lo de Daniel. David sin techo.
+J: el mapa de Daniel pedía para Sarah semicorcheas, posición de FA y I-IV-V en 3 tonalidades. Lo bajé a **piso seguro** para 15 min de piano × 3 días + 1 clase (las guías aparte); si va sobrada, se abre lo de Daniel. David sin techo.
 
 ## 2. Las unidades (4 semanas = 12 clases + 4 viernes)
 Cada unidad cruza las 8 ramas. David: misma unidad, versión corta, cada idea le dura 2 clases.
@@ -53,8 +53,8 @@ Cada unidad cruza las 8 ramas. David: misma unidad, versión corta, cada idea le
 
 | # | Repaso | Lo nuevo | Guía | Práctica | Obra (K. 265) |
 |---|---|---|---|---|---|
-| 1 | Toca lo que ya sabe (diagnóstico, sin saltos) (D: pulso con palmas) | Postura; pulso; negra «tan»; DO RE MI, dedos 1-2-3 (D: dónde vive DO y RE, entre las dos negras) | Dibuja tu mano y numera 1–5 (D: estrella en cada DO) | DO, RE, MI ×4; MI MI RE RE (D: DO en 3 alturas, RE, DO RE DO RE) | Escuchar y cantar; dúo: toca «MI MI RE RE DO», fin de la frase A (D: «RE RE DO», fin del tema) |
-| 2 | Pulso, DO RE MI (D: DO, RE) | Blanca «taaan» (D: MI) | Une figura ↔ sílaba (D: colorea DO RE MI) | MI RE DO taaan (D: DO RE MI a tu ritmo) | Dúo: su final con el DO largo (D: el mismo) |
+| 1 | Toca lo que ya sabe (diagnóstico, sin saltos) (D: pulso con palmas) | Postura; pulso; negra «tan»; DO RE MI, dedos 1-2-3 (D: dónde vive DO y RE, entre las dos negras) | Hora del lápiz: mano, teclado DO RE MI y la negra (3 hojitas) | DO, RE, MI ×4; MI MI RE RE (D: DO en 3 alturas, RE, DO RE DO RE) | Estrellita completa: escuchar y cantar la frase A; dúo con tres entradas (MI MI RE RE DO · MI MI RE RE · MI MI RE RE DO) |
+| 2 | Pulso, DO RE MI (D: DO, RE) | Blanca «taaan»: la misma nota con la cabeza hueca; la negra va rellena (D: MI) | Une figura ↔ sílaba (D: colorea DO RE MI) | MI RE DO taaan (D: DO RE MI a tu ritmo) | Dúo: su final con el DO largo (D: el mismo) |
 | 3 | Blanca | Silencio, solo con el gesto (D: blanca) | Encierra los silencios | Patrones con silencio | Escuchar la variación 1; dúo |
 | 4 | Silencio | FA y SOL: los 5 dedos (D: silencio con el gesto) | Escribe DO–SOL bajo las teclas | Subir y bajar DO-SOL | Compases 5–8 enteros: FA FA MI MI RE RE DO (D: MI MI RE RE DO) |
 | 5 | Semana | DO central: grave/agudo en el gran pentagrama | Pinta DO central entre pentagramas | ¿Grave o agudo? + patrones | Compases 5–8 con la app; inventar 2 min |

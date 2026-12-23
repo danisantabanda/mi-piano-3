@@ -1,0 +1,76 @@
+{
+ "obra": "bach-invention-01",
+ "titulo": "PRUEBA Bach Invención 1",
+ "fuente": "partituras/originales/mutopia/bach-bwv772/bach-invention-01.mid",
+ "epoca": "barroco",
+ "instrumento": "clave",
+ "tempo": 80,
+ "melodia": "iguales",
+ "frases": [
+  {
+   "compases": [
+    1,
+    4
+   ],
+   "cumbre": 3,
+   "dinamica": "mf",
+   "final": "enlaza"
+  },
+  {
+   "compases": [
+    5,
+    8
+   ],
+   "cumbre": 6,
+   "dinamica": "mf",
+   "final": "respira"
+  },
+  {
+   "compases": [
+    9,
+    12
+   ],
+   "cumbre": 11,
+   "dinamica": "mf",
+   "final": "enlaza"
+  },
+  {
+   "compases": [
+    13,
+    16
+   ],
+   "cumbre": 14,
+   "dinamica": "mf",
+   "final": "respira"
+  },
+  {
+   "compases": [
+    17,
+    22
+   ],
+   "cumbre": 19,
+   "dinamica": "mf",
+   "final": "cadencia"
+  }
+ ],
+ "entradas": [
+  {
+   "voz": "md",
+   "compas": 1,
+   "tiempo": 0.25
+  },
+  {
+   "voz": "mi",
+   "compas": 1,
+   "tiempo": 2.25
+  }
+ ],
+ "final": {
+  "ritardando": 0.06,
+  "tiempos": 4,
+  "fermata": true
+ },
+ "pedal": "nada",
+ "max_ms": 10,
+ "semilla": 7
+}

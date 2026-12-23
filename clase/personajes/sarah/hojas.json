@@ -1,0 +1,43 @@
+{
+ "id": "sarah",
+ "ancho": 1080,
+ "alto": 2334,
+ "altoVisible": 2334,
+ "anchoVisible": 1080,
+ "pie": [
+  539,
+  2334
+ ],
+ "cuadros": [
+  {
+   "archivo": "de-pie-cerrada.webp",
+   "pose": "de-pie",
+   "boca": "cerrada",
+   "ojos": "abiertos"
+  },
+  {
+   "archivo": "de-pie-abierta.webp",
+   "pose": "de-pie",
+   "boca": "abierta",
+   "ojos": "abiertos"
+  },
+  {
+   "archivo": "de-pie-media-o.webp",
+   "pose": "de-pie",
+   "boca": "media",
+   "ojos": "abiertos"
+  },
+  {
+   "archivo": "de-pie-media-e.webp",
+   "pose": "de-pie",
+   "boca": "media",
+   "ojos": "abiertos"
+  },
+  {
+   "archivo": "de-pie-cerrada-ojoscerrados.webp",
+   "pose": "de-pie",
+   "boca": "cerrada",
+   "ojos": "cerrados"
+  }
+ ]
+}
