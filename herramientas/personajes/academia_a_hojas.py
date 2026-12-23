@@ -60,7 +60,8 @@ def construir(ficha, raiz):
             import shutil
             for f in sorted((raiz / po['dir']).glob(po['pose'] + '-*.webp')):
                 r = f.stem[len(po['pose']) + 1:]; ojos = 'cerrados' if r.endswith('-ojos-cerrados') else 'abiertos'; boca = r.replace('-ojos-cerrados', '')
-                shutil.copy(f, sal / f.name); cuadros.append({'archivo': f.name, 'pose': po['pose'], 'boca': boca if boca in ('cerrada', 'media', 'abierta') else 'cerrada', 'ojos': ojos, **({'variante': boca} if boca == 'sonrie' else {})})
+                vista = 'frente' if po['pose'] in ('frente', 'libro', 'escribe', 'rodillas') else po['pose'] if po['pose'] == 'tres-cuartos' else 'frente'
+                shutil.copy(f, sal / f.name); cuadros.append({'archivo': f.name, 'pose': 'de-pie' if po['pose'] == 'frente' else po['pose'], 'vista': vista, 'boca': boca if boca in ('cerrada', 'media', 'abierta') else 'cerrada', 'ojos': ojos, **({'variante': boca} if boca == 'sonrie' else {})})
                 if not alto: im0 = Image.open(f); ancho, alto = im0.size; ficha['_vis'] = max(ficha.get('_vis', 0), im0.getchannel('A').getbbox()[3] - im0.getchannel('A').getbbox()[1])
             continue
         if po['fuente'] == 'piezas': raise SystemExit('fuente «piezas» pendiente (títere por capas, ver academia/personaje@1)')
@@ -79,11 +80,11 @@ def construir(ficha, raiz):
         for boca, ojos, im in variantes:
             nom = f"{po['pose']}-{boca}" + ('-ojoscerrados' if ojos == 'cerrados' else '') + '.webp'; im.save(sal / nom, quality=92)
             cuadros.append({'archivo': nom, 'pose': po['pose'], 'boca': boca.split('-')[0], 'ojos': ojos})
-    hj = {'id': ficha['id'], 'ancho': ancho, 'alto': alto, 'altoVisible': ficha['_vis'], 'anchoVisible': ancho, 'pie': ficha['pie'], 'cuadros': cuadros}
+    hj = {'id': ficha['id'], 'ancho': ancho, 'alto': alto, 'altoVisible': ficha['_vis'], 'anchoVisible': ancho, 'pie': ficha['pie'], 'base': {'vista': 'frente', 'pose': 'de-pie'}, 'cuadros': cuadros}
     (sal / 'hojas.json').write_text(json.dumps(hj, indent=1, ensure_ascii=False)); return hj
 
 if __name__ == '__main__':
-    if len(sys.argv) == 3 and sys.argv[1] == '--ficha':
-        f = json.loads(Path(sys.argv[2]).read_text()); h = construir(f, Path(sys.argv[2]).parent); print(len(h['cuadros']), 'cuadros en', f['salida'])
+    if len(sys.argv) in (3, 4) and sys.argv[1] == '--ficha':
+        f = json.loads(Path(sys.argv[2]).read_text()); h = construir(f, sys.argv[3] if len(sys.argv) > 3 else Path(sys.argv[2]).parent); print(len(h['cuadros']), 'cuadros en', f['salida'])
     else:
         c, h, s2, pose, bx, by, esc = sys.argv[1:8]; print(json.dumps(main(c, h, s2, pose, float(bx), float(by), float(esc)), indent=1))
