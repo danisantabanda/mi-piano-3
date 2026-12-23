@@ -56,6 +56,12 @@ Además: **tocadas** (todas), primer intento sin ayuda (`ayuda=0`) y **nuevas** 
 
 `Registro.perfil(nino)` → `{porNota:{"60":{tocadas,solas,solasOk,eco,conLuz,ultima,diasLograda,frio}}, conocidas:[], aReforzar:[]}`. La clase siguiente toma de `aReforzar` (máx. 2) para el repaso; nunca cambia la lección ni la frena sin el criterio de Pedagogía.
 
+### Repetir o avanzar (decisión de Daniel, 23-dic)
+`Registro.puedeAvanzar(nino, clase)` = cumple «Para avanzar» (`progresion-musical.md` §2.5 y §3) **o** ya hizo la clase 3 veces (la primera y 2 repeticiones). Ya no se exige «dominada» para abrir la siguiente; lo débil entra en `aReforzar` (máx. 2). «Dominada» sigue igual para el registro y el repaso.
+- Cuenta una vez por día: clases completas en días distintos. Repetir con DO el mismo día no suma (juicio de Juego).
+- Si aún no puede avanzar, la pantalla de después de la clase no ofrece RE (juicio de Juego).
+- En el panel, desde la 1.2, lo que debe crecer son las notas **solas**.
+
 ## 4. Dónde se ve
 - **Panel de papá, «Esta semana»:** por niño, tocadas, solas, con ayuda, nuevas y «a reforzar».
 - **Niño:** ningún contador, barra ni premio. Como mucho, la página de Bach muestra los puntos de color de las notas de hoy, sin números.
