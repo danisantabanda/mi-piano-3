@@ -137,3 +137,5 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - 22-dic (Daniel): 1.1.9 «de resto súper»: partitura en dos páginas, dos vueltas (la primera sin clic y a su paso; la segunda a tempo, con Tic). Falta su visto bueno a los ajustes.
 
 - 23-dic (Daniel): jugó la 1.1 completa (diez momentos, https://claude.ai/artifact/7ryEJkTV3TYarETUJAbAb8) y la sintió muy bien. Ajustes (los lleva Diseño): la risa de Bach choca con el texto, revisar la transición final-cierre, pads menos repetitivos (crear unos 10 para variar entre clases). Sigue: diseñar la experiencia desde que se abre la app.
+
+- 23-dic (Daniel): la 1.1 es el piloto de calidad. Encargo (dirige el Guardián del Diseño): documentar cómo se construye una clase a ese nivel, terminar la 0.1 y la clase siguiente, progresión musical acumulativa y medible (tocar no es lograr), registro de notas por niño, Preludios de David empezando más abajo y llegando a la 1.1, y estándares compartidos. Reparto: equipo/pedidos/encargo-piloto-23-dic.md.
