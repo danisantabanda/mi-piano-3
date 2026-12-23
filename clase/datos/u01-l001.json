@@ -224,6 +224,62 @@
     }
   },
   {
+   "tipo": "escena",
+   "nombre": "El final, los tres juntos",
+   "ref": "final",
+   "planos": {
+    "dos": [
+     850,
+     470,
+     1.13
+    ]
+   },
+   "tiempos": {
+    "paso_seg": 0.72,
+    "brilla_seg": 2,
+    "brilla_fuerte_seg": 4.5,
+    "tempo_min_seg": 0.88,
+    "tempo_max_seg": 1.15,
+    "tempo_factor": 1.2
+   },
+   "octava": -12,
+   "minimo_ok": 0.7,
+   "momentos": [
+    {
+     "id": "terminar",
+     "nombre": "Para terminar",
+     "voz": "b-119-terminar"
+    },
+    {
+     "id": "tres",
+     "nombre": "Los tres"
+    },
+    {
+     "id": "tempo",
+     "nombre": "Con Tic, a tempo",
+     "voz": "b-119-tempo"
+    },
+    {
+     "id": "aplauso",
+     "nombre": "El aplauso",
+     "voz_bravo": {
+      "sarah": "b-119-bravo-s",
+      "david": "b-119-bravo-d"
+     }
+    },
+    {
+     "id": "venia",
+     "nombre": "La venia"
+    }
+   ],
+   "lineas": {
+    "b-119-terminar": "Para terminar, vamos a tocar la canción completa. Tú llevas la melodía, y nosotros te acompañamos.",
+    "b-119-tempo": "¡Muy bien! Ahora viene Tic, y la tocamos a tempo. Escucha su pulso, y entra con él.",
+    "b-119-bravo-s": "¡Bravo, Sarah!",
+    "b-119-bravo-d": "¡Bravo, David!"
+   }
+  },
+  {
    "tipo": "pasos",
    "nombre": "Repaso",
    "reto": true,

@@ -57,6 +57,12 @@ function validarEscena(m, q, errs) {
     if (!Array.isArray(m.frases) || !m.frases.length || !m.frases.every(f => Array.isArray(f) && f.length === 3 && num(f[0], 0, 48) && num(f[1], f[0] + 1, 48) && num(f[2], f[1] + 1, 48))) errs.push(q + ': «frases» son [empieza Mozart, entra el niño, termina] en negras (0 a 48)');
     (m.momentos || []).forEach(x => { if (x.id === 'puerta' && !num(x.negras, 1, 48)) errs.push(q + ': «puerta.negras» entre 1 y 48'); });
   }
+  if (m.ref === 'final') {
+    const TM = m.tiempos || {}; for (const [k, a, b] of [['paso_seg', .3, 2], ['brilla_seg', 1, 20], ['brilla_fuerte_seg', 2, 30], ['tempo_min_seg', .5, 2], ['tempo_max_seg', .5, 2], ['tempo_factor', 1, 2]]) if (!num(TM[k], a, b)) errs.push(q + ': «tiempos.' + k + '» entre ' + a + ' y ' + b);
+    if (m.octava !== -12) errs.push(q + ': «octava» es -12 (el teclado de la escena es DO4–DO5)');
+    if (!num(m.minimo_ok, 0, 1)) errs.push(q + ': «minimo_ok» entre 0 y 1');
+    if (!(m.planos || {}).dos) errs.push(q + ': falta el plano «dos»');
+  }
   if (m.ref === 'lapiz') {
     const TM = m.tiempos || {}; for (const [k, a, b] of [['minimo_seg', .3, 10], ['aviso_seg', 30, 600], ['pausa_seg', 60, 900]]) if (!num(TM[k], a, b)) errs.push(q + ': «tiempos.' + k + '» entre ' + a + ' y ' + b);
     linea(m.voz_aviso, q);
@@ -69,7 +75,7 @@ function validarEscena(m, q, errs) {
     if (R.bpm && !num(x.bpm, 30, 200)) errs.push(d + ': bpm entre 30 y 200');
     if (R.tics && !num(x.tics, 1, 64)) errs.push(d + ': tics entre 1 y 64');
     for (const k of ['latidos', 'minimo', 'bpm_reintento', 'entrada_seg', 'silencio_seg', 'aviso_seg', 'respiraciones', 'respira_seg', 'veces', 'paso_seg']) if (R[k] && !num(x[k], R[k][0], R[k][1])) errs.push(d + ': «' + k + '» entre ' + R[k][0] + ' y ' + R[k][1]);
-    R.v.forEach(k => k === 'voz_hola' ? (D_PARA.forEach(n => linea((x[k] || {})[n], d + ' (' + n + ')'))) : linea(x[k], d));
+    R.v.forEach(k => k === 'voz_hola' || k === 'voz_bravo' ? (D_PARA.forEach(n => linea((x[k] || {})[n], d + ' (' + n + ')'))) : linea(x[k], d));
     if (x.id === 'amanece' && !(Array.isArray(x.pasos) && x.pasos.every(t => num(t, 0, x.entrada_seg)))) errs.push(d + ': «pasos» son los instantes de cada pisada, dentro de la entrada');
     if (R.solo_seg && !num(x.solo_seg, 3, 60)) errs.push(d + ': «solo_seg» entre 3 y 60');
     if (x.canto && x.bpm !== 60) errs.push(d + ': el canto está grabado a 60 (bpm debe ser 60)');
@@ -80,6 +86,8 @@ const D_PARA = ['sarah', 'david'];
 ESCENAS.mozart = { puerta: { v: [] }, mozart: { p: ['plano_antes', 'plano'], v: ['voz_hola', 'voz_soy', 'voz_sabes'] }, duo: { v: ['voz', 'voz_aviso'] }, tres: { v: ['voz_bien', 'voz_tres'] } };
 // «libro» (1.1.3): fotos fijas, sin planos de cámara; la voz del recuerdo y la del nombre vienen una por niño
 ESCENAS.libro = { recuerdo: { p: [], v: ['voz_sarah', 'voz_david'] }, nombre: { p: [], solo_seg: true, v: ['voz', 'nombre_sarah', 'nombre_david'] }, estrella: { p: [], v: [] } };
+// «final» (1.1.9): la partitura completa a su paso y a tempo; el «¡Bravo!» viene uno por niño
+ESCENAS.final = { terminar: { p: [], v: ['voz'] }, tres: { p: [], v: [] }, tempo: { p: [], v: ['voz'] }, aplauso: { p: [], v: ['voz_bravo'] }, venia: { p: [], v: [] } };
 const PROHIBIDAS = /\b(pega|pegar|pegatina|recorta|recortar|tijera)/i; // regla 11: guías solo con lápiz y colores
 const dur = JSON.parse(fs.readFileSync(path.join(CLASE, 'src/duraciones.json'), 'utf8'));
 const hojas = fs.readFileSync(path.join(CLASE, 'guia/hojas.js'), 'utf8');

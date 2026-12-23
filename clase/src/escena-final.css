@@ -1,0 +1,60 @@
+/* Escena jugable «El final, los tres juntos» (1.1.9): los estilos de la escena aprobada (charlas/escena-1-1-9), encerrados bajo #ef para que
+   nada se escape a la app. Mismas medidas (lienzo de 1600×900); las clases e ids llevan «ef-». */
+#ef{--perg:#f8eccb;--tinta:#3b2412;--oro:#c9971a;--oro2:#e8b93c;position:absolute;inset:0;z-index:25;overflow:hidden;background:#120c08;color:var(--tinta);font-family:Andika,"Trebuchet MS",Verdana,sans-serif;font-size:16px;font-weight:400;line-height:normal;letter-spacing:normal;text-align:left;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#ef *{box-sizing:border-box}
+#ef #ef-esc{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;background:#e9cf9c;opacity:0;transition:opacity .5s}
+#ef.ef-ver #ef-esc{opacity:1}
+#ef.ef-quieto *{animation-play-state:paused!important}
+#ef .ef-capa{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;will-change:transform}
+#ef .ef-capa img{position:absolute;display:block;-webkit-user-drag:none;pointer-events:none}
+#ef .ef-bg{left:0;top:0;width:1600px;height:900px;object-fit:cover}
+#ef #ef-cP{transition:opacity .6s}
+#ef #ef-cP.va{opacity:0}
+#ef .ef-pj{position:absolute;transform-origin:50% 96.9%;will-change:transform}
+#ef .ef-pj img{left:0;top:0;width:100%;height:100%;opacity:0}
+#ef .ef-pj img.on{opacity:1}
+#ef .ef-som{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(60,30,8,.5),rgba(60,30,8,.22) 55%,transparent)}
+#ef #ef-motas{position:absolute;inset:0;pointer-events:none}
+#ef #ef-vin{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 55%,rgba(90,48,8,.32) 100%)}
+#ef #ef-teclado{position:absolute;left:30px;right:30px;bottom:14px;height:262px;background:#3b2412;border-radius:16px;padding:10px 12px 0;box-shadow:0 0 0 4px var(--oro),0 10px 24px rgba(0,0,0,.5);transform:translateY(460px);transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+#ef #ef-teclado{isolation:isolate} /* las negras no se salen por encima de otras capas */
+#ef #ef-teclado.on{transform:none}
+#ef #ef-teclado.tuyo{box-shadow:0 0 0 6px #5b8cf5,0 0 40px 12px rgba(80,135,255,.8),0 10px 24px rgba(0,0,0,.5)}
+#ef #ef-kb{position:relative;width:100%;height:100%}
+#ef .ef-bl,#ef .ef-ng{position:absolute;top:0;cursor:pointer;touch-action:none}
+#ef .ef-bl{bottom:0;background:linear-gradient(#fffdf3,#f1e6c8);border:1px solid #8a7550;border-radius:0 0 14px 14px}
+#ef .ef-ng{height:61%;background:linear-gradient(#3a2c20,#17100a);border-radius:0 0 6px 6px;z-index:2}
+#ef .ef-bl.pide{background:linear-gradient(#cfe0ff,#5b8cf5 55%,#2f62dc);box-shadow:inset 0 0 0 3px #1d3a8a,0 0 20px 6px rgba(70,125,255,.85);animation:ef-pide 1.1s ease-in-out infinite}
+#ef .ef-bl.abajo,#ef .ef-bl.pide.abajo{background:linear-gradient(#ffdf7a,#eda915);box-shadow:inset 0 0 0 3px #a86f08,0 0 18px 4px rgba(255,190,40,.7);transform:translateY(6px);animation:none}
+#ef .ef-ng.abajo{background:linear-gradient(#e8b93c,#9a6e10);transform:translateY(6px)}
+@keyframes ef-pide{50%{filter:brightness(1.12);box-shadow:inset 0 0 0 3px #1d3a8a,0 0 32px 12px rgba(70,125,255,.95)}}
+#ef .ef-bl.pide.fuerte{animation-duration:.6s;box-shadow:inset 0 0 0 4px #1d3a8a,0 0 44px 18px rgba(90,145,255,1)}
+@media (prefers-reduced-motion:reduce){#ef .ef-bl.pide{animation-duration:2.4s}}
+#ef #ef-cart{position:absolute;left:110px;bottom:436px;max-width:1080px;padding:16px 34px 18px 108px;background:linear-gradient(#faf0d0,#ecdcac);border:4px solid var(--oro);border-radius:18px;font-size:31px;line-height:1.28;box-shadow:0 8px 20px rgba(40,20,0,.35);opacity:0;transform:translateY(14px);transition:opacity .3s,transform .3s,bottom .5s}
+#ef #ef-cart.on{opacity:1;transform:none}
+#ef #ef-cart.bajo{bottom:44px}
+#ef #ef-cart i{position:absolute;left:-34px;top:50%;width:122px;height:122px;margin-top:-61px;border-radius:50%;border:5px solid var(--oro);background:#d9b36c url(escenas/final/b-cerrada.webp) 50% 5%/372px auto no-repeat}
+#ef #ef-hoja{position:absolute;left:22px;top:62px;width:1374px;height:546px;border-radius:16px;background:linear-gradient(#fdf6e0,#f1e2b8);border:5px solid var(--oro);box-shadow:0 0 0 4px #7c1f2e,0 14px 34px rgba(50,25,0,.4);opacity:0;transform:translateY(-18px);transition:opacity .5s,transform .5s}
+#ef #ef-hoja.on{opacity:1;transform:none}
+#ef #ef-hoja svg{width:100%;height:100%;display:block}
+#ef .ef-nt{color:#1b1626}
+#ef .ef-nt .ef-br{opacity:0;transition:opacity .18s}
+#ef .ef-nt.ya{color:#a86400}
+#ef .ef-nt.suena{color:#c27800}
+#ef .ef-nt.suena .ef-br{opacity:1}
+#ef .ef-nt.tuya{color:#1f49b8}
+#ef .ef-nt.tuya .ef-br{opacity:1;fill:#5b8cf5}
+#ef #ef-hoja .ef-pag{opacity:0;transition:opacity .4s ease-in-out}
+#ef #ef-hoja .ef-pag.on{opacity:1}
+#ef #ef-grupo{position:absolute;right:0;top:0;width:200px;height:610px;opacity:0;transition:opacity .6s}
+#ef #ef-grupo.on{opacity:1}
+#ef #ef-grupo i{position:absolute;left:25px;width:146px;height:146px;border-radius:50%;border:5px solid var(--oro);background:#d9b36c 50% 5%/430px auto no-repeat;box-shadow:0 6px 16px rgba(40,20,0,.4)}
+#ef #ef-tic{position:absolute;left:0;top:0;width:292px;height:280px;transform-origin:50% 50%;transform:translate(-400px,60px)}
+#ef #ef-tic img{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0}
+#ef #ef-tic img.on{opacity:1}
+#ef #ef-tarde{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(rgba(70,44,96,.5),rgba(120,58,24,.42));mix-blend-mode:multiply}
+#ef .ef-luz{position:absolute;pointer-events:none;opacity:0;mix-blend-mode:screen;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,120,.85),rgba(255,170,60,.32) 45%,transparent)}
+#ef #ef-noche{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(circle at 800px 520px,rgba(150,80,20,.75),rgba(40,18,14,.94) 34%,#0c0710 68%),#0c0710}
+#ef #ef-noche svg{position:absolute;left:700px;top:330px;width:200px;height:480px}
+#ef #ef-llama{transform-origin:100px 118px;animation:ef-llama 1.7s ease-in-out infinite}
+@keyframes ef-llama{30%{transform:scale(.95,1.05) rotate(-1.5deg)}65%{transform:scale(1.04,.96) rotate(1.5deg)}}
