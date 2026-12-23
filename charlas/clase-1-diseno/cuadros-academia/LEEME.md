@@ -9,9 +9,11 @@ Fuente: hojas de Daniel (`personajes-academia/hojas-daniel/`), recortadas por c�
 
 Las bocas y los ojos se pegan alineados (SIFT y ECC) sobre la cara del cuerpo.
 
-| personaje | frente | tres cuartos |
-|---|---|---|
-| David | 6 cuadros | solo cerrada |
-| Sarah | 6 cuadros | solo cerrada |
+| personaje | frente | tres cuartos | poses (hoja 9, misma escala) |
+|---|---|---|---|
+| David | 6 cuadros | solo cerrada | saluda, senala, celebra, piensa, camina, sentado (cerrada) |
+| Sarah | 6 cuadros | solo cerrada | saluda, senala, celebra, piensa, camina, sentado (cerrada) |
 
 Tres cuartos todavía no tiene bocas: las hojas 6 son de frente. Por ahora, cuando hablan van de frente; si hace falta, las bocas de tres cuartos se piden aparte.
+
+Las poses van con su boca de la hoja. Si una pose tiene que hablar, se usa el mismo método de pegado: se le pide a Diseño.
