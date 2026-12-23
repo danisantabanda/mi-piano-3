@@ -125,3 +125,6 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - 22-dic (Daniel): 1.1.3 «De resto está bien» con ajustes: un solo primer plano (sin el zoom), sin parpadeo en los bordes, el nombre con letra más pequeña en página más grande.
 
 - 22-dic (Daniel): APROBADA la 1.1.4 (Estrellita, una vuelta): el niño toca también las semicorcheas (49 notas); Bach solo hace la izquierda.
+
+- 22-dic (Daniel): APROBADA la 1.1.6 (DO, RE, MI), con «Busca dos negras juntas… ahora tócalas.»
+- 22-dic (Daniel, dicho sobre la 1.1.6): la orden de tocar siempre se dice en voz.
