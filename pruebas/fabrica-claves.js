@@ -51,5 +51,8 @@ async function correr(min, res) {
   const R = {}, cu = {}; F.anota({ anota: { en: 'do4', formato: '{a} de {t} a tiempo' }, atajo: true }, { aciertos: 3, total: 4, ok: true }, R, cu); igual('anota y atajo', [R.do4, C.clase.atajo], ['3 de 4 a tiempo', true]);
   F.anota({ cuenta: 'ecos' }, { aciertos: 2, total: 2 }, R, cu); F.anota({ cuenta: 'ecos' }, { aciertos: 1, total: 3 }, R, cu); igual('cuenta: solo los completos', cu.ecos, [1, 2]);
   F.anota({ atajo: 'todos', anota: { en: 'partes.DO grave', formato: '{ok}' } }, { ok: true }, R, cu); F.anota({ atajo: 'todos' }, { ok: false }, R, cu); F.anota({ atajo: 'todos' }, { ok: true }, R, cu); igual('atajo «todos»: basta un fallo', [cu.atajo, R.partes['DO grave']], [false, true]);
+  // si_ok: solo si salió todo (y sin fuerza de más)
+  Object.assign(G, { nino: 'sarah' });
+  for (const [n, res, esperado] of [['todo bien', { ok: true }, ['base', 'fiesta']], ['falla', { ok: false }, ['base']], ['con fuerza de más', { ok: true, fuerzaMala: true }, ['base']]]) { Object.assign(G, { hechos: [], resultado: () => res }); await F.pasos({ pasos: [{ ej: { tag: 'base' }, si_ok: [{ ej: { tag: 'fiesta' } }] }] }, {}); igual('si_ok: ' + n, G.hechos, esperado); }
   console.log(mal ? mal + ' PRUEBA(S) MAL' : 'TODO OK'); process.exit(mal ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

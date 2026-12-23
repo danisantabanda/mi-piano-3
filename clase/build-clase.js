@@ -32,7 +32,7 @@ arte.forEach(a => { const propio = path.join(__dirname, 'arte', a + '.webp'); fs
 
 // ---- sonidos opcionales de ElevenLabs: clase/sfx/<id>.mp3 → web/clase/sfx/ (si no hay archivo, la app usa su respaldo) ----
 fs.mkdirSync(path.join(WEB, 'sfx'), { recursive: true });
-const SFX_IDS = ['sello', 'arpa-seccion', 'arpa-cierre', 'pluma', 'pagina', 'sello-pagina', 'vela-soplo', 'aplauso-sala', 'campanita-tic', 'respira-in', 'respira-out', 'tic-1', 'tic-2', 'tic-3', 'tic-4'];
+const SFX_IDS = ['sello', 'yuju', 'arpa-seccion', 'arpa-cierre', 'pluma', 'pagina', 'sello-pagina', 'vela-soplo', 'aplauso-sala', 'campanita-tic', 'respira-in', 'respira-out', 'tic-1', 'tic-2', 'tic-3', 'tic-4'];
 const sfxDir = path.join(__dirname, 'sfx'), sfx = fs.existsSync(sfxDir) ? fs.readdirSync(sfxDir).filter(f => /\.mp3$/i.test(f) && SFX_IDS.includes(f.replace(/\.mp3$/i, ''))).map(f => f.replace(/\.mp3$/i, '')) : [];
 sfx.forEach(id => fs.copyFileSync(path.join(sfxDir, id + '.mp3'), path.join(WEB, 'sfx', id + '.mp3')));
 // la cuenta de Tic con su voz (Winki): t-gen-001..004 (un, dos, tres, cuá) se cargan como sonidos para que caigan exactos en el pulso
@@ -59,7 +59,7 @@ const hojasJs = rd(__dirname, 'guia', 'hojas.js');
 
 // ---- el código ----
 const DATOS = {}; (fs.existsSync(path.join(__dirname, 'datos')) ? fs.readdirSync(path.join(__dirname, 'datos')).filter(f => /^u\d+-[lp]\d+\.json$/.test(f)) : []).forEach(f => { const D = JSON.parse(rd(path.join(__dirname, 'datos'), f)); DATOS[D.id] = D; Object.assign(txt, D.textos || {}); });
-const app = 'window.DATOS_CLASES = ' + JSON.stringify(DATOS) + ';\nwindow.VOZ = ' + JSON.stringify({ txt, dur }) + ';\nwindow.SFX_LISTA = ' + JSON.stringify(sfx) + ';\nwindow.PERSONAJES = ' + JSON.stringify(PERS) + ';\n' + '/* ---- guia/hojas.js ---- */\n' + hojasJs + '\n' + ['nucleo', 'vistas', 'personaje', 'partitura', 'motor', 'lecciones', 'fabrica', 'flujo', 'panel', 'daniel', 'recorrido', 'gancho'].map(f => '/* ---- ' + f + '.js ---- */\n' + rd(SRC, f + '.js')).join('\n');
+const app = 'window.DATOS_CLASES = ' + JSON.stringify(DATOS) + ';\nwindow.INDICE_CLASES = ' + rd(ROOT, 'clases/indice.json').trim() + ';\nwindow.VOZ = ' + JSON.stringify({ txt, dur }) + ';\nwindow.SFX_LISTA = ' + JSON.stringify(sfx) + ';\nwindow.PERSONAJES = ' + JSON.stringify(PERS) + ';\n' + '/* ---- guia/hojas.js ---- */\n' + hojasJs + '\n' + ['nucleo', 'vistas', 'personaje', 'partitura', 'motor', 'lecciones', 'fabrica', 'flujo', 'panel', 'daniel', 'recorrido', 'gancho'].map(f => '/* ---- ' + f + '.js ---- */\n' + rd(SRC, f + '.js')).join('\n');
 let html = rd(SRC, 'index.html').replace('/*@css*/', () => rd(SRC, 'estilos.css') + '\n' + rd(SRC, 'panel.css') + '\n' + rd(SRC, 'daniel.css')).replace('/*@entrada*/', () => rd(SRC, 'entrada.js')).replace('/*@kit*/', () => rd(SRC, 'kit-sonido.js')).replace('/*@app*/', () => app.replace(/<\/script/gi, '<\\/script'));
 fs.writeFileSync(path.join(WEB, 'index.html'), html);
 fs.mkdirSync(path.join(WEB, 'guia'), { recursive: true });

@@ -168,6 +168,9 @@ const Fabrica = {
     if (p.invencion) invencionSuena(p.invencion);
     if (p.tic === null) V.tic(null);
     if (p.pluma) A.pluma();
+    if (p.sfx) Sfx.juega(p.sfx.nombre, p.sfx.vol); // sonidos de clase/sfx/ (los de la lista SFX_IDS de build-clase.js)
+    // «pad» ('entra' | 'sale'): hueco del colchón que llegará de ECOSET; hoy la escena suena sin él
+    if (p.tic_vuela) { const t = p.tic_vuela, sg = t.seg || 1.4; try { V.tic('vuela', t.x, t.y, t.esc); } catch (e) { } await dormir(sg); try { V.tic('posado', t.x, t.y, t.esc); } catch (e) { } }
     if (p.buscar) return ejBuscar(p.buscar);
     if (p.tic) { try { V.tic(p.tic.pose, p.tic.x, p.tic.y, p.tic.esc); } catch (e) { } }
     if (p.moz) await moz(p.moz);
@@ -207,6 +210,7 @@ const Fabrica = {
       const d = Fabrica.decide(p); if (d === 'corta') break; if (d === 'salta') continue;
       const r = await Fabrica.paso(p, D); if (r && r.ok === false && p.siFalla) await Fabrica.paso(p.siFalla, D);
       Fabrica.anota(p, r, R, cuentas); await Fabrica.elogio(p, r, D);
+      if (p.si_ok && r && r.ok && !r.fuerzaMala) for (const q of p.si_ok) await Fabrica.paso(q, D); // celebración solo si salió todo
     }
     Object.keys(cuentas).forEach(k => { if (k === 'atajo') C.clase.atajo = cuentas.atajo; else R[k] = cuentas[k][0] + ' de ' + cuentas[k][1]; });
   },
