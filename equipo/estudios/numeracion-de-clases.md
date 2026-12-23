@@ -2,7 +2,7 @@
 name: numeracion-de-clases
 description: Cómo se nombran y numeran las clases de Mi Piano (U.C · nombre) y la lista de las que ya existen
 ---
-# Numeración de clases (propuesta del 22-dic-2026, pendiente del visto bueno de Daniel)
+# Numeración de clases (propuesta del 22-dic-2026, APROBADA por Daniel el 22-dic)
 
 **Regla (Daniel, 22-dic):** una clase se nombra por su número y su nombre, nunca por el niño («lección 1 de Sarah y David» ya no se dice). Un solo camino de clases para los dos niños; el niño es un dato, no parte del nombre.
 
