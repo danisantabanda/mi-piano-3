@@ -192,13 +192,13 @@ async function duo(){
     while(i<M.length){await cuando(()=>i>=M.length,.25);if(now()-ult>4&&i<M.length)tec[M[i][0]].classList.add('fuerte')}
     brilla(-1);b=Math.max(.5,Math.min(.8,b))}
   await hasta(t);await cuando(()=>!Object.keys(viv).length,2);turno(null)}
-/* lo que tocaba Mozart antes de vernos: su tema a toda carrera */
-function corriendo(t,p=.17){for(const [n,q,d] of [...DER,...IZQ])if(q<16)programa(t+q*p,x=>{const s=piano(n,n<60?.3:.55);s.g.gain.setTargetAtTime(0,x+d*p*1.1,.1);s.stop(x+d*p+1)});return t+15*p}
+/* lo que tocaba Mozart antes de vernos: su tema, alegre y sin correr (Daniel, 23-dic) */
+function corriendo(t,p=.36){for(const [n,q,d] of [...DER,...IZQ])if(q<8)programa(t+q*p,x=>{const s=piano(n,n<60?.3:.55);s.g.gain.setTargetAtTime(0,x+d*p*1.1,.1);s.stop(x+d*p+1)});return t+7*p}
 const anim=(e,k,o)=>e.animate(k,{fill:'forwards',easing:'ease-in-out',...o,duration:o.d*1000});
 /* ---------- la escena, momento por momento ---------- */
 const MOM=[
 ['La puerta',async()=>{
-  $('#puerta').classList.add('on');tecl(false);cam(LEJOS);anim($('#pz'),[{transform:'scale(1.28)'},{transform:'scale(1.8)'}],{d:6.4});
+  $('#puerta').classList.add('on');tecl(false);cam(LEJOS);anim($('#pz'),[{transform:'scale(1.28)'},{transform:'scale(1.8)'}],{d:6.2});
   const f=corriendo(now()+.15);await hasta(f+.45);son('risa','voz',now()+.05,.8);
   anim($('#asoma'),[{opacity:1,transform:'translateX(270px)'},{opacity:1,transform:'translateX(-14px)',offset:.8},{opacity:1,transform:'none'}],{d:.9});await dorm(1.9)}],
 ['Mozart',async()=>{

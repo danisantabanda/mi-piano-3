@@ -187,9 +187,9 @@ async function trabaja(){
     if(mirar&&z>4)ya=true;
     if(!ya&&z>180&&!dicho){dicho=true;await dice('fin',0)}}
   hecho=oye=null;await cuando(()=>!Object.keys(viv).length,1.2);await dorm(.35)}
-/* el tema de Mozart (K. 265, compases 1 a 16), a toda carrera y al otro lado de la puerta */
+/* el tema de Mozart (K. 265, compases 1 a 16), alegre y sin correr, al otro lado de la puerta */
 const TEMA=[[72,0],[72,1],[79,2],[79,3],[81,4],[81,5],[79,6],[79,7],[77,8],[77,9],[76,10],[76,11],[74,12],[74,13],[76,13.75],[72,14],[79,16],[79,17],[77,18],[77,19],[76,20],[76,21],[74,22],[74,23],[79,24],[79,25],[77,26],[77,27],[76,28],[76,29],[77,29.75],[76,30],[74,31]];
-function correMozart(t,p=.19){for(const [n,b] of TEMA){const z=ZP.reduce((a,c)=>Math.abs(c-n)<Math.abs(a-n)?c:a),s=son('p'+z,'lejos',t+b*p,.75,2**((n-z)/12));s.g.gain.setTargetAtTime(0,t+b*p+p*1.2,.12);s.stop(t+b*p+1)}}
+function correMozart(t,p=.36){for(const [n,b] of TEMA)if(b<20){const z=ZP.reduce((a,c)=>Math.abs(c-n)<Math.abs(a-n)?c:a),s=son('p'+z,'lejos',t+b*p,.75,2**((n-z)/12));s.g.gain.setTargetAtTime(0,t+b*p+p*1.2,.12);s.stop(t+b*p+1)}}
 const anim=(e,k,o)=>(typeof e==='string'?$(e):e).animate(k,{fill:'forwards',easing:'ease-in-out',...o,duration:o.d*1000});
 /* ---------- la escena, momento por momento ---------- */
 const MOM=[
