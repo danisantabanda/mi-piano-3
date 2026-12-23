@@ -23,3 +23,4 @@ El editor (TALLER) sigue en paralelo y debe poder producir escenas así.
 - Celebrar solo lo que pasó: Tic grita y salta, y hay aplausos, cuando el niño lo logra.
 - El concepto nuevo cambia de lugar: se escribe con pluma en el cuaderno, de frente y con orla iluminada.
 - Bach canta siempre con un instrumento.
+- Teclas (Daniel, 22-dic): la que **hay que tocar** brilla en **azul** (#5b8cf5, borde #1d3a8a); la que **se está tocando** se pone **dorada** (#eda915). Nunca dos tonos parecidos. Vale para todas las clases.
