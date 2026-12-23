@@ -7,22 +7,142 @@
   "primer_toque_max_seg": 20,
   "sin_texto_en_pantalla": true,
   "palabras_max_por_frase": 9,
-  "una_sola_idea": true
+  "una_sola_idea": true,
+  "planos_min": 2,
+  "planos_max": 5,
+  "fotografia": "referencia (la define Diseño; aún sin publicar): encuadre, luz y grano no se copian aquí"
  },
  "ejemplo_l2": {
   "nombre": "Sketch del libro: la nota que no se soltaba",
   "tipo": "sketch_libro",
-  "escenario": { "fondo": "iglesia-organo", "vela": "quieta", "personajes": ["bach", "friedemann"] },
+  "escenario": {
+   "fondo": "iglesia-organo",
+   "vela": "quieta",
+   "personajes": [
+    "bach",
+    "friedemann"
+   ]
+  },
   "clips": [
-   { "id": "c1", "pista": "voz", "voz": "sk-l2-001", "inicio": 0, "dur": 4, "palabras": 6 },
-   { "id": "c2", "pista": "voz", "voz": "sk-l2-002", "inicio": 5, "dur": 4, "palabras": 8 },
-   { "id": "c3", "pista": "teclado", "inicio": 6, "demo": { "instrumento": "organo", "notas": [60], "pulsos": 2, "bpm": 60 } },
-   { "id": "c4", "pista": "voz", "voz": "b-gen-039", "inicio": 11, "banco": true, "palabras": 2 },
-   { "id": "c5", "pista": "actividad", "inicio": 13, "elastica": true, "tipo": "sost", "params": { "notas": [{ "n": 60, "b": 2 }], "bpm": 60, "min": 0.7 }, "si_suelta": { "voz": "b-gen-b149" } },
-   { "id": "c6", "pista": "voz", "voz": "sk-l2-003", "inicio": 20, "dur": 6, "palabras": 12, "excepcion_palabras": "frase confirmada por Diseño" },
-   { "id": "c7", "pista": "actividad", "inicio": 26, "elastica": true, "tipo": "sost", "params": { "notas": [{ "n": 60, "b": 2 }], "bpm": 60, "con_tic": true } },
-   { "id": "c8", "pista": "voz", "voz": "sk-l2-004", "inicio": 31, "dur": 4, "palabras": 7 }
+   {
+    "id": "c1",
+    "pista": "voz",
+    "voz": "sk-l2-001",
+    "inicio": 0,
+    "dur": 4,
+    "palabras": 6
+   },
+   {
+    "id": "c2",
+    "pista": "voz",
+    "voz": "sk-l2-002",
+    "inicio": 5,
+    "dur": 4,
+    "palabras": 8
+   },
+   {
+    "id": "c3",
+    "pista": "teclado",
+    "inicio": 6,
+    "demo": {
+     "instrumento": "organo",
+     "notas": [
+      60
+     ],
+     "pulsos": 2,
+     "bpm": 60
+    }
+   },
+   {
+    "id": "c4",
+    "pista": "voz",
+    "voz": "b-gen-039",
+    "inicio": 11,
+    "banco": true,
+    "palabras": 2
+   },
+   {
+    "id": "c5",
+    "pista": "actividad",
+    "inicio": 13,
+    "elastica": true,
+    "tipo": "sost",
+    "params": {
+     "notas": [
+      {
+       "n": 60,
+       "b": 2
+      }
+     ],
+     "bpm": 60,
+     "min": 0.7
+    },
+    "si_suelta": {
+     "voz": "b-gen-b149"
+    }
+   },
+   {
+    "id": "c6",
+    "pista": "voz",
+    "voz": "sk-l2-003",
+    "inicio": 20,
+    "dur": 6,
+    "palabras": 12,
+    "excepcion_palabras": "frase confirmada por Diseño"
+   },
+   {
+    "id": "c7",
+    "pista": "actividad",
+    "inicio": 26,
+    "elastica": true,
+    "tipo": "sost",
+    "params": {
+     "notas": [
+      {
+       "n": 60,
+       "b": 2
+      }
+     ],
+     "bpm": 60,
+     "con_tic": true
+    }
+   },
+   {
+    "id": "c8",
+    "pista": "voz",
+    "voz": "sk-l2-004",
+    "inicio": 31,
+    "dur": 4,
+    "palabras": 7
+   }
   ],
-  "nota": "Solo ejemplo de la plantilla: no está dentro de la clase L2 hasta que Diseño y Pedagogía lo aprueben."
+  "nota": "Solo ejemplo de la plantilla: no está dentro de la clase L2 hasta que Diseño y Pedagogía lo aprueben.",
+  "planos": [
+   {
+    "id": "p1",
+    "desde": 0,
+    "dur": 6,
+    "encuadre": "general",
+    "fondo": "iglesia-organo"
+   },
+   {
+    "id": "p2",
+    "desde": 6,
+    "dur": 8,
+    "encuadre": "primer-plano-bach"
+   },
+   {
+    "id": "p3",
+    "desde": 14,
+    "dur": 8,
+    "encuadre": "detalle-manos"
+   },
+   {
+    "id": "p4",
+    "desde": 22,
+    "dur": 13,
+    "encuadre": "friedemann-y-bach"
+   }
+  ]
  }
 }

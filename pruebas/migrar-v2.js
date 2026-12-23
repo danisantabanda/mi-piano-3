@@ -16,6 +16,7 @@ for (const id of ids) {
 function sketch(clase, escenas) {
   const R = require('../herramientas/clase-v2/plantillas/sketch-libro.json').reglas, errs = [], sk = Object.values(escenas).filter(e => e.tipo === 'sketch_libro');
   if (sk.length > R.max_por_clase) errs.push('más de ' + R.max_por_clase + ' sketch');
+  sk.forEach(e => { const n = (e.planos || []).length; if (n < R.planos_min || n > R.planos_max) errs.push('el sketch lleva ' + n + ' planos (deben ser de ' + R.planos_min + ' a ' + R.planos_max + ')'); });
   sk.forEach(e => {
     const fin = Math.max(0, ...e.clips.filter(c => c.dur != null).map(c => c.inicio + c.dur));
     if (fin > R.dur_max_seg) errs.push(e.nombre + ': dura ' + fin + ' s (máx. ' + R.dur_max_seg + ')');
@@ -28,6 +29,7 @@ function sketch(clase, escenas) {
 }
 {
   const ej = require('../herramientas/clase-v2/plantillas/sketch-libro.json').ejemplo_l2, errs = sketch('ejemplo', { e1: ej });
+  [1, 6].forEach(n => { const mal = Object.assign({}, ej, { planos: Array.from({ length: n }, (_, i) => ({ id: 'p' + i, desde: i, dur: 1 })) }), e = sketch('mal', { e1: mal }); console.log((e.some(x => /planos/.test(x)) ? 'OK  ' : 'MAL ') + 'sketch con ' + n + ' plano(s) debe fallar'); if (!e.some(x => /planos/.test(x))) process.exitCode = 1; });
   console.log((errs.length ? 'MAL ' : 'OK  ') + 'plantilla sketch_libro (ejemplo L2)' + (errs.length ? ': ' + errs.join('; ') : ''));
   if (errs.length) mal++;
 }
