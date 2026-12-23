@@ -52,19 +52,6 @@
     4
    ],
    "estado": "prueba del motor"
-  },
-  {
-   "id": "poz-01",
-   "categoria": "solfeo",
-   "titulo": "Pozzoli · n.º 1",
-   "subtitulo": "Solfeo hablado · redondas · 2/2",
-   "desde": "partituras/transcripciones/pozzoli-1-ej01.json",
-   "tempo": 60,
-   "compas": [
-    2,
-    2
-   ],
-   "estado": "falta tu firma"
   }
  ]
 }

@@ -14,4 +14,7 @@ Pantalla dentro de la app (botón «Nivel de Daniel» en «¿Quién toca hoy?»,
 3. Agregar la línea en `daniel/piezas.json` y correr `node build.js` (los datos pasan por `daniel/piezas.js`).
 
 ## Paso que Daniel corre en su PC (bajar Mikrokosmos)
-Desde la carpeta del repo: `python herramientas/bajar-partituras.py` (ya incluye Mikrokosmos 1 en el manifiesto) y luego subir `partituras/originales/bartok-mikrokosmos-1.pdf`. La nube no puede bajar de IMSLP (la página pide verificación de navegador).
+Desde la carpeta del repo: `python herramientas/bajar-partituras.py` (ya incluye Mikrokosmos 1 en el manifiesto). El PDF `partituras/originales/bartok-mikrokosmos-1.pdf` se queda en el PC: no se sube (el repo es público y en EE. UU. la obra sigue protegida). La nube no puede bajar de IMSLP (la página pide verificación de navegador).
+
+## Derechos
+Pozzoli (†1957) sigue protegido en Colombia hasta finales de 2037 y en la UE hasta finales de 2027: se retiró de la app el 23-dic-2026 por decisión de Daniel. Antes de agregar una pieza, revisar el año de muerte del autor (Colombia: vida + 80).
