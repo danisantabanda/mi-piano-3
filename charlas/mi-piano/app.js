@@ -8,7 +8,7 @@ const T11=['Bienvenida','El eco','El libro','Estrellita','El pulso','DO, RE y MI
 const guion={},trae=n=>guion[n]||(guion[n]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=`e${n}.js`;s.onload=ok;s.onerror=()=>{delete guion[n];no(Error('No cargó el momento '+n))};document.head.appendChild(s)}));
 let fila=null,filaK='',filaT=0;const cierraFila=f=>{if(fila)fila.cerrar(f||'completo');fila=null;filaK=''};
 /* lo que tocan en una escena de la 1.1: {ped,n,luz,ej,tipo,guia,intento} */
-function anota(num,r){if(S.mirar||S.prueba)return;const k=`${num}|${r.ej}|${r.intento||1}`;if(k!==filaK||performance.now()-filaT>30000){cierraFila();filaK=k;fila=Registro.abrir({nino:S.quien,clase:'u01-l001',escena:`1.1.${num}`,ej:r.ej,tipo:r.tipo||'libre',hab:r.hab||null,guia:r.guia||'voz',intento:r.intento||1})}filaT=performance.now();fila.nota(r.ped??null,r.n,{luz:r.luz,sigue:r.sigue})}
+function anota(num,r){if(S.mirar||S.prueba)return;const k=`${num}|${r.ej}|${r.intento||1}`;if(k!==filaK||performance.now()-filaT>30000){cierraFila();filaK=k;fila=Registro.abrir({nino:S.quien,clase:'u01-l001',escena:`1.1.${num}`,ej:r.ej,tipo:r.tipo||'libre',hab:r.hab||null,guia:r.guia||'voz',intento:r.intento||1})}filaT=performance.now();fila.nota(r.ped??null,r.n,{luz:r.luz,avanza:r.avanza,desfase:r.desfase,ok:r.ok})}
 async function prepara(n){await trae(n);const h=document.createElement('div');h.className='esc';$('#sala').prepend(h);
   const R=h.attachShadow({mode:'open'}),E=CLASE.escena[n],ctl=new AbortController,rel=[];let g=null,cola=null;
   const C={num:n,h,vivo:false,quien:S.quien,ac,salida(){g=ac().createGain();g.connect(ac().destination);return g},

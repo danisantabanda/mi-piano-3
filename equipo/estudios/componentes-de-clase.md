@@ -1,0 +1,74 @@
+---
+name: componentes-de-clase
+description: Piezas para armar una clase (motor, ejercicios, registro, hojas) y cómo se usa cada una
+---
+# Componentes de clase
+
+Carpeta `charlas/mi-piano/`. Una clase es **un archivo**, `c-<clase>.js`, con una lista de momentos. `armar.py` hace el resto.
+
+| Archivo | Qué es |
+|---|---|
+| `motor.js`, `motor.css` | `M`: escenario, cámara, personajes, voz, piano, pad, esperas, teclado |
+| `ejercicios.js` | `E`: los ejercicios y la notación |
+| `registro.js` | `Registro`: qué tocó y qué logró cada niño |
+| `hojas.js` | `Hojas['0.1'](nombre)`: hojas A4 en SVG |
+| `inicio.js` | Entrada, cuaderno de páginas, costura, relevo |
+| `app.js` | Une todo: piano MIDI, barra de revisión, panel de papá, y las diez escenas de la 1.1 |
+| `textos.json`, `voces/` | Lo que dice cada voz y su audio |
+| `armar.py` | Copia dibujos, iguala voces, hace un paquete de sonido por clase y revisa que no falte nada |
+
+## La clase más corta posible
+```js
+(()=>{const {fondo,gente,teclas,dice,dorm}=M;
+const moms=[
+ ['Hola',async()=>{fondo('dia-blur',.9);gente({b:{x:470,s:.74,y:800}},.9);teclas(true,'grande');await dorm(.6);
+   await dice('G-unatecla',0);await E.libres(2,{ej:'saludo'})}],
+ ['Eco',async()=>{await dice('mismo',.1);await E.eco([[60,1],[62,1],[64,2]],{ej:'eco-1',largo:true})}]];
+CLASES['1.3']={id:'1.3',reg:'u01-l003',tit:'El silencio',packs:['base','1-3'],fotos:['dia-blur'],gente:['b'],moms}})();
+```
+Para verla en la app: agrega el `<script>` en `index.html`, la clase en `LISTAS`, `REG` y `FOTO` de `inicio.js`, y el botón en `app.js`. `armar.py` encuentra solo los sonidos escritos entre comillas simples; los nombres armados (`n2('hola')`) van en `SIEMPRE`.
+
+Cada momento debe poder **empezar solo** (la barra salta a él): pone su fondo, su gente y su teclado. Recibe `true` cuando se llegó saltando.
+
+## Ejercicios (`E`)
+La orden se dice **antes**, con `dice`. Todos ayudan, cancelan y registran solos. Una frase es `[[tecla, negras], …]`.
+
+| Componente | Para qué | Opciones útiles |
+|---|---|---|
+| `libres(n,{ej})` | n teclas cualesquiera | `cada(i,tecla,t)` |
+| `eco(frase,{ej})` | Bach toca, el niño repite; dos intentos | `T` s por negra, `v` fuerza, `luz`, `largo` (hay que sostener), `muestra:false`, `marca` |
+| `sigue(frase,{ej})` | Tocar en orden, sin prisa | `luz`: todas, primera, no · `guia`: tecla, voz, partitura · `ayuda:[s,s]` |
+| `imita({ej})` | El niño inventa y Bach lo copia | |
+| `ticSigue(n,{ej})` | Tic aprende el paso del niño y lo devuelve en segundos | |
+| `pulso(n,per,{ej})` | Tocar con Tic; guarda el desfase | `seq`, `luz` |
+| `sosten(tecla,seg,{ej})` | Nota larga; la tecla se llena de luz | `barra:false` para medir de verdad, `alSonar`, `alSoltar` |
+| `fraseTic(frase,per,{ej})` | Frase corta con el pulso que no espera | `luz`, `marca` |
+| `cancion(i0,i1,{ej})` | Estrellita K. 265: la mano izquierda sigue al niño | `luz`, `dura`, `tipo:'duo'` |
+| `aTempo(per,{ej})` | La misma, con Tic | `dura` |
+| `trozo(i0,i1,per)` | El maestro toca un pedazo | |
+| `postura([['espalda',voz],['mano',voz]])` | El medallón | |
+| `lapiz(svg,[[voz,[x,y,zoom]]])` y `avisa()` | Hora del lápiz | |
+| `frase`, `tarjetas`, `partitura` | Papeles en pantalla | `sinPapel()` para quitarlos |
+
+**¿Prueba o práctica?** Para que una nota cuente como «sola» usa `luz:'no'` y `guia:'voz'` o `'partitura'`, sin muestra justo antes.
+
+## Escenario (`M`)
+- `fondo(k,d)` · `cam(x,y,zoom,d)` · `plano(k,{de,a,d})` y `sinPlano()` para cine.
+- `gente({b:{x,y,s,pose}},d)`: b Bach, m Mozart, s Sarah, d David. **Quien no se nombra se va.** El pie va en `y`.
+- `volar(x,y,tamaño,d)` mueve a Tic; `K.pose='celebra'`.
+- `teclas(false|true,'medio'|'grande')`, `rango(60,84)`, `brilla(tecla)`, `turno('maestro'|'nino')`.
+- `dice(clave,pausa)`: voz, boca y globo. Prefijo `F-` = Tic, `mz-` = Mozart, lo demás = Bach.
+- `padEntra('pad-vela',.1)`, `padSale(2)`, `son(clave,canal)`, `toca(tecla,cuándo,dura)`.
+- `await dorm(s)`, `hasta(t)`, `cuando(f,tope)`: **nunca `setTimeout`** dentro de un momento.
+- `S.organo=true` cambia el piano por el órgano.
+
+## Registro
+Formato único: `equipo/estudios/registro-de-notas.md`. Vive en el aparato (`mi-piano-registro-v1`). Los componentes ya lo llenan; a mano: `const f=M.abreFila({ej,tipo,hab,guia})`, `f.nota(pedida,tocada,{luz})`, `M.cierraFila()`.
+- `Registro.clase(niño,'u01-l002')`: tocadas, bien a la primera, solas, eco, con luz, cadena más larga y nuevas.
+- `Registro.perfil(niño)`: por nota, si está lograda o dominada, y `aReforzar`, lo que la clase siguiente debe repasar.
+- No se guarda lo de «Solo mirar» ni lo que se juega saltando desde la barra.
+
+## Pendiente
+- El constructor lleva estas piezas al motor real (`clase/src/`) y al editor. Aquí son la referencia que funciona.
+- La 1.1 sigue en sus diez escenas; `armar.py` le agrega el registro desde afuera.
+- `E.cancion`, `E.aTempo` y `E.trozo` tienen fija la Estrellita. Con la segunda obra, pásales la partitura por parámetro.

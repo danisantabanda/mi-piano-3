@@ -30,7 +30,7 @@ async function eco(seq,{ej,hab,T=.52,v=.8,luz=false,muestra=true,largo=false,mar
     if(muestra||vez){turno('maestro');await dorm(.25);let t=now()+.05;seq.forEach(([n,d],i)=>{toca(n,t,d*T*(d>=2?.96:.9),v);if(marca){programa(t,()=>marca(i,'suena'));programa(t+d*T*.9,()=>marca(i,''))}t+=d*T});await hasta(t-.08)}
     const f=abreFila({ej,tipo:'eco',hab:hab||`eco-${seq.length}`,guia:'eco',intento:vez+1});if(vez)f.ayuda(2);
     turno('nino');let i=0,bien=true,ult=now(),pista=luz||vez===1,dijo=false,larga=true,t0=0;const sig=()=>{brilla(i<seq.length&&pista?seq[i][0]:-1)};
-    M.oir((k,t,vv,fz)=>{if(i>=seq.length)return;ult=t;const e=seq[i][0],l=M.pide(e);if(k!==e&&pista){f.nota(e,k,{luz:1,fuerza:fz});return}f.nota(e,k,{luz:l,fuerza:fz,sigue:true});if(k!==e)bien=false;marca&&marca(i,k===e?'ya':'');
+    M.oir((k,t,vv,fz)=>{if(i>=seq.length)return;ult=t;const e=seq[i][0],l=M.pide(e);if(k!==e&&pista){f.nota(e,k,{luz:1,fuerza:fz});return}f.nota(e,k,{luz:l,fuerza:fz,avanza:true});if(k!==e)bien=false;marca&&marca(i,k===e?'ya':'');
       if(largo&&seq[i][1]>=2){t0=t;larga=false;const kk=k;llena(kk,seq[i][1]*T*.95,()=>{larga=true})}i++;if(!(luz||vez===1))pista=false;sig()},(k,t,d)=>{if(largo&&t0&&!larga){vacia()}});
     sig();solo(async()=>{let q=now()+.35;for(const [n,d] of seq){await dedo(n,q,d*T*(d>=2?1.02:.85));q+=d*T}});
     while(i<seq.length&&now()-ult<22){await cuando(()=>i>=seq.length,.2);const z=now()-ult;if(i<seq.length){if(z>4.5&&!pista){pista=true;f.ayuda(1);sig()}if(z>9&&!dijo){dijo=true;await dice('bb127',0)}}}
@@ -55,7 +55,7 @@ async function pulso(n,per,{ej,seq=null,luz='primera',cuenta=4,alDar}={}){const 
   for(let k=-cuenta;k<n;k++)programa(t0+k*per,t=>{clic(t,(k+cuenta)%2===0);late(t,per);if(k<0)K.habla=t});
   if(seq)for(let k=0;k<n;k++)programa(t0+(k-.45)*per,()=>{if(luz==='todas'||luz==='primera'&&k<seq.length)brilla(seq[k%seq.length]);else brilla(-1)});else cual(true);
   turno('nino');M.oir((x,t,v,fz)=>{const b=(t-lag-t0)/per,q=Math.round(b),des=Math.round((b-q)*per*1000);if(!dados)cual(false);dados++;if(q<0||q>=n||ya.has(q)){f.nota(null,x,{desfase:des,fuerza:fz});return}ya.add(q);
-    if(seq){const e=seq[q%seq.length];f.nota(e,x,{desfase:des,luz:M.pide(e),fuerza:fz,sigue:true});if(x===e)brilla(-1)}else f.nota('cualquier',x,{desfase:des,fuerza:fz});alDar&&alDar(q,Math.abs(b-q)<=.25)});
+    if(seq){const e=seq[q%seq.length];f.nota(e,x,{desfase:des,luz:M.pide(e),fuerza:fz,avanza:true});if(x===e)brilla(-1)}else f.nota('cualquier',x,{desfase:des,fuerza:fz,ok:Math.abs(b-q)<=.25,avanza:true});alDar&&alDar(q,Math.abs(b-q)<=.25)});
   solo(async()=>{for(let k=0;k<n;k++)await dedo(seq?seq[k%seq.length]:[60,64,67,64][k%4],t0+k*per,per*.6)});
   await hasta(t0+(n-1)*per+per*.75);M.oir(null);cual(false);brilla(-1);await suelto();turno(null);for(let k=0;k<n;k++)if(!ya.has(k)&&seq)f.omitida(seq[k%seq.length]);cierraFila();return{dados,a:ya.size}}
 /* nota larga: la tecla se llena de luz mientras se sostiene. seg = lo que pide; barra=false para medir de verdad */

@@ -17,11 +17,19 @@ for N in range(1,11):
   p=f'{O}e{N}.js';s=open(p).read()
   s,k=re.subn(r'(function baja\(n,v=\.85\)\{.*?if\(oye\)oye\([^)]*\(\)(?:,v)?\))\}',r'\1;C.libre(n)}',s);assert k==1,('baja',N,k)
   s,k=re.subn(r'(function sube\(n\)\{.*?delete viv\[n\];)',r'\1C.suelta(n);',s);assert k==1,('sube',N,k)
-  if N in(2,6):s=cambia(s,ECO,ECO+f"C.reg({{ped:e,n,luz:M_pide(e),tipo:'eco',ej:'eco-'+seq.map(x=>x[0]).join('.'),guia:'eco',intento:vez+1,sigue:!(guia||S.pista)}});",de=f'e{N}')
+  if N in(2,6):s=cambia(s,ECO,ECO+f"C.reg({{ped:e,n,luz:M_pide(e),tipo:'eco',ej:'eco-'+seq.map(x=>x[0]).join('.'),guia:'eco',intento:vez+1,avanza:!(guia||S.pista)}});",de=f'e{N}')
   if N in(4,8,9):s=cambia(s,"if(i>=M.length)return;if(n!==M[i][0])",f"if(i>=M.length)return;C.reg({{ped:M[i][0],n,luz:M_pide(M[i][0]),tipo:'{'duo' if N==8 else 'obra'}',ej:'estrellita',hab:'estrellita',guia:'{'partitura' if N==9 else 'tecla'}'}});if(n!==M[i][0])",de=f'e{N}')
   if N==9:
     s,k=re.subn(r'(if\(m<0\)\{S\.fallos\+\+;return\})',r"\1C.reg({ped:n,n,luz:M_pide(n),tipo:'obra',ej:'estrellita-pulso',hab:'estrellita-pulso',guia:'partitura'});",s);assert k==1
-  if N in(2,4,6,8,9):s=cambia(s,'pon(R,C){',"pon(R,C){const M_pide=n=>{return!!(tec[n]&&tec[n].classList.contains('pide'))};",de=f'e{N}')
+  if N==5:
+    s=cambia(s,"if(c>=n)return;const b=(t-lag()-t0)/per,q=Math.round(b);","if(c>=n)return;const b=(t-lag()-t0)/per,q=Math.round(b);C.reg({ped:'cualquier',n:nt,tipo:'pulso',ej:'pulso-'+bpm+(canto?'-canto':''),hab:'pulso',guia:'voz',desfase:Math.round((b-q)*per*1000),ok:Math.abs(b-q)<=.25&&q!==ult&&q>=0,avanza:true});",de='e5')
+    s=cambia(s,"oye=(n,t)=>{ult=t;if(n===MEL[i])","oye=(n,t)=>{ult=t;if(i<4)C.reg({ped:MEL[i],n,luz:M_pide(MEL[i]),tipo:'melodia',ej:'hoja-suya',guia:'tecla'});if(n===MEL[i])",de='e5')
+    s=cambia(s,"const x=(t-lag()-t0)/per-4,q=Math.round(x);","const x=(t-lag()-t0)/per-4,q=Math.round(x);if(q>=0&&q<4&&!ok[q])C.reg({ped:MEL[q],n,luz:M_pide(MEL[q]),tipo:'melodia',ej:'hoja-tempo-'+bpm,hab:'pulso',guia:'tecla',desfase:Math.round((x-q)*per*1000)});",de='e5')
+  if N==6:
+    s=cambia(s,"busca(ok,pistas,muestra,espera)]);return z}","busca(ok,pistas,muestra,espera,voz)]);return z}",de='e6')
+    s=cambia(s,"async function busca(ok,pistas,muestra,espera){","async function busca(ok,pistas,muestra,espera,voz){const ped={busca:'grupo:2',casa:pistas[0][1][0],otro:'cualquier:DO',vecina:62,ymi:64}[voz];",de='e6')
+    s=cambia(s,"oye=n=>{if(ya)return;const z=ok(n);","oye=n=>{if(ya)return;C.reg({ped,n,luz:M_pide(n),tipo:'busca',ej:'busca-'+voz,hab:{casa:'nota-do',otro:'nota-do',vecina:'nota-re',ymi:'nota-mi'}[voz]||'grupo-2',guia:'voz',...(voz==='busca'?{ok:[1,3].includes(n%12)}:{})});const z=ok(n);",de='e6')
+  if N in(2,4,5,6,8,9):s=cambia(s,'pon(R,C){',"pon(R,C){const M_pide=n=>{return!!(tec[n]&&tec[n].classList.contains('pide'))};",de=f'e{N}')
   open(p,'w').write(s)
 # ---------- dibujos ----------
 def copia(src,nombre,ancho=None,q=86):

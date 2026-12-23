@@ -1,0 +1,51 @@
+---
+name: lista-de-calidad
+description: Revisión obligatoria antes de decir que una clase está terminada
+---
+# Lista de calidad de una clase
+
+Una clase está terminada cuando **todo** esto se comprobó, no cuando corre sin errores. Lo que no se pudo probar se dice al entregar.
+
+## 1. Se recorre sola
+- [ ] «Solo mirar» de principio a fin, momento por momento, para Sarah y para David: 0 errores en consola.
+- [ ] Dura 10 a 12 min (un preludio, menos).
+- [ ] Se puede empezar en cualquier momento desde la barra.
+
+## 2. Tres niños simulados
+- [ ] El que toca bien. El que se equivoca un 15 %. El que no toca nada: la clase avanza sola y no celebra.
+- [ ] El que aporrea: no avanza ni ensucia el registro.
+- [ ] Salir a la mitad y volver: «¿Seguimos donde íbamos?».
+
+## 3. Cada pantalla, mirada en grande
+- [ ] Nada se tapa: caras, partitura, globo, teclado.
+- [ ] Nadie flota ni queda cortado a medias.
+- [ ] Un solo punto de atención. ¿Se entiende en un segundo quién toca?
+- [ ] Azul solo para «tócala» y dorado solo para «suena».
+- [ ] Se lee a un metro. Sin textos que solo existan escritos.
+- [ ] Tableta 4:3 y pantalla ancha.
+- [ ] Sin letreros falsos ni manos raras en los dibujos nuevos.
+- [ ] Puesta junto a una captura de otra clase, se reconoce cuál es.
+
+## 4. Oído
+- [ ] Ninguna voz se corta ni pisa a otra. El pad se va antes de que el niño toque.
+- [ ] La orden termina justo antes del turno del niño.
+- [ ] La música sale de una edición, y las notas se cotejaron. Fuente anotada.
+- [ ] **Daniel lo oyó.** Un programa no puede oírlo por él.
+
+## 5. Pedagogía
+- [ ] Una sola cosa nueva. Lo de ayer se pide en frío, antes de cualquier luz.
+- [ ] Lo nuevo pasa por luz → eco → sola.
+- [ ] Las pulsaciones coinciden con `progresion-musical.md`.
+- [ ] Ninguna frase dice «ahora tú», «mal» ni «incorrecto».
+
+## 6. Registro
+- [ ] Leer las filas de una pasada con errores: pedida, tocada, luz y duración coinciden con lo que pasó.
+- [ ] Con luz o en eco nunca suma «sola».
+- [ ] El panel de papá muestra la clase.
+
+## 7. Hoja de lápiz
+- [ ] Una página, solo lápiz y colores, con un bloque de repaso.
+- [ ] PDF impreso a A4 en una sola hoja, con el mismo orden que dicen las voces.
+
+## 8. En el aparato real
+- [ ] Piano MIDI conectado. iPad o iPhone. Con sonido.
