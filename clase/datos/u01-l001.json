@@ -717,11 +717,6 @@
    "fn": "mEstrellita"
   },
   {
-   "tipo": "legado",
-   "nombre": "Lo nuevo: el pulso y la negra «tan»",
-   "fn": "mLoNuevo"
-  },
-  {
    "tipo": "escena",
    "nombre": "El pulso",
    "ref": "pulso",
