@@ -1,0 +1,82 @@
+{
+ "nombre": "Música de verdad: dúo con Mozart",
+ "tipo": "duo",
+ "rol": "nuevo",
+ "clips": [
+  {
+   "pista": "plantilla",
+   "plantilla": "duo",
+   "v1": {},
+   "id": "c1",
+   "inicio": 0,
+   "cubre_escena": true,
+   "tiempo_estimado": true,
+   "dur": 17.23
+  },
+  {
+   "paso": 0,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-021"
+   },
+   "inicio": 0,
+   "fijo": false,
+   "voz": "b-c2-021",
+   "dur": 4.73,
+   "id": "c2"
+  },
+  {
+   "paso": 1,
+   "pista": "voz",
+   "v1": {
+    "moz": "m-c2-001"
+   },
+   "inicio": 4.73,
+   "fijo": false,
+   "voz": "m-c2-001",
+   "dur": 2.89,
+   "despues_de": "c2",
+   "id": "c3"
+  },
+  {
+   "paso": 2,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-010"
+   },
+   "inicio": 7.62,
+   "fijo": false,
+   "voz": "b-c2-010",
+   "dur": 3.61,
+   "despues_de": "c3",
+   "id": "c4"
+  },
+  {
+   "paso": 2,
+   "pista": "actividad",
+   "v1": {
+    "sost": {
+     "tag": "DO largo del final de Mozart",
+     "bpm": 66,
+     "notas": [
+      {
+       "n": 60,
+       "b": 2
+      }
+     ]
+    },
+    "reps": 1
+   },
+   "inicio": 11.23,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
+   "tipo": "sost",
+   "despues_de": "c4",
+   "id": "c5",
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
+  }
+ ],
+ "dur": 17.23
+}

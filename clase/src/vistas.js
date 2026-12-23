@@ -82,8 +82,10 @@ const V = { H: 800, est: {}, pj: {}, kbVisible: false };
 V.iniciar = function () {
   const E = $('#esc');
   V.E = E;
-  V.bg = [el('div', 'bg', E), el('div', 'bg', E)]; V.bgI = 0; V.bgN = null;
-  V.capaPj = el('div', 'cap', E); V.capaPj.style.pointerEvents = 'none';
+  V.mundo = el('div', '', E); V.mundo.id = 'mundo'; V.mundo.style.cssText = 'position:absolute;inset:0;transform-origin:0 0;pointer-events:none'; // lo que la cámara mueve: fondo y personajes (nunca el teclado ni los botones)
+  V.lejos = el('div', '', V.mundo); V.lejos.style.cssText = 'position:absolute;inset:0';
+  V.bg = [el('div', 'bg', V.lejos), el('div', 'bg', V.lejos)]; V.bgI = 0; V.bgN = null;
+  V.capaPj = el('div', 'cap', V.mundo); V.capaPj.style.pointerEvents = 'none';
   V.pal = el('div', '', E); V.pal.id = 'palabras';
   V.tiraE = el('div', '', E); V.tiraE.id = 'tira'; for (let i = 0; i < 7; i++) el('i', '', V.tiraE); V.tiraE.style.opacity = 0;
   V.rutaE = el('div', '', E, '<div class="lin"></div><div class="hec"></div><div class="mojones"></div><div class="tic"></div>'); V.rutaE.id = 'ruta'; // barra sutil «dónde vamos»: un Tic diminuto avanza por una línea dorada
@@ -115,8 +117,20 @@ V.fondoMarco = function (nombre) {
   const m = V.mf || (V.mf = [document.getElementById('mf0'), document.getElementById('mf1')]); if (!m[0]) return; V.mfI = 1 - (V.mfI || 0); const n = m[V.mfI], v = m[1 - V.mfI];
   n.style.backgroundImage = nombre ? 'url(arte/' + nombre + '.webp)' : 'none'; n.classList.add('on'); v.classList.remove('on');
 };
+// ---- cámara: planos con nombre (los de la escena 1.1.5) o centro x,y (fracción del escenario) y acercamiento z ----
+V.PLANOS = { general: [.5, .5, 1], primer: [.41, .41, 1.95], dos: [.475, .56, 1.22], hoja: [.6, .56, 1.2] };
+V.plano = function (c, seg) {
+  c = typeof c === 'string' ? { plano: c } : c || {}; const base = V.PLANOS[c.plano || 'general'] || V.PLANOS.general;
+  const vert = document.body.classList.contains('vert'); /* en vertical el fondo no se mueve: la cámara se queda quieta */
+  const x = c.x != null ? c.x : base[0], y = c.y != null ? c.y : base[1], z = vert ? 1 : Math.max(1, c.z || base[2]), s = seg != null ? seg : c.seg != null ? c.seg : 1.6;
+  const W = 1280, H = V.H, tope = (v, min) => Math.min(0, Math.max(min, v)), tx = tope(W / 2 - x * W * z, W - W * z), ty = tope(H / 2 - y * H * z, H - H * z);
+  const tr = s + 's cubic-bezier(.65,0,.35,1)'; V.mundo.style.transition = 'transform ' + tr; V.lejos.style.transition = 'filter ' + tr;
+  V.mundo.style.transform = z === 1 ? '' : 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + z + ')';
+  V.lejos.style.filter = z > 1.3 ? 'blur(' + Math.min(4, (z - 1.3) * 5).toFixed(1) + 'px)' : ''; // fondo desenfocado solo en los acercamientos
+  V.est.plano = z === 1 ? null : { x, y, z };
+};
 V.fondo = function (nombre, ms) {
-  if (V.bgN === nombre) return; V.bgN = nombre; const n = V.bg[1 - V.bgI], v = V.bg[V.bgI];
+  if (V.bgN === nombre) return; if (V.est.plano) V.plano('general', 0); V.bgN = nombre; const n = V.bg[1 - V.bgI], v = V.bg[V.bgI];
   n.style.backgroundImage = nombre ? 'url(arte/' + nombre + '.webp)' : 'none'; n.style.backgroundPosition = 'center'; n.style.transition = 'none'; n.style.transform = ''; void n.offsetWidth; n.style.transition = '';
   n.classList.add('on'); v.classList.remove('on'); V.bgI = 1 - V.bgI; V.fondoMarco(nombre); V.est.fondo = nombre; if (ms === 0) { n.style.transition = v.style.transition = 'none'; requestAnimationFrame(() => { n.style.transition = v.style.transition = ''; }); }
 };
@@ -239,6 +253,7 @@ V.kb.clases = ['piz', 'ten', 'dor', 'bord', 'pre', 'mal', 'marca'];
 V.kb.limpiar = function (clases) { const K = V.kb; (clases || ['piz', 'ten', 'dor', 'bord', 'mal', 'marca']).forEach(c => { Object.values(K.teclas).forEach(t => t.classList.remove(c)); }); K.dedosE.forEach(d => d.remove()); K.dedosE = []; };
 V.kb.poner = function (notas, clase, borrarAntes) { const K = V.kb; if (borrarAntes !== false) Object.values(K.teclas).forEach(t => t.classList.remove(clase)); (notas || []).forEach(n => { const t = K.teclas[K.plegar(n)]; if (t) t.classList.add(clase); }); };
 V.kb.pista = (notas, fuerte) => { V.kb.poner([], 'piz'); V.kb.poner([], 'ten'); V.kb.poner(notas, fuerte === false ? 'ten' : 'piz', false); C.arr.brillan = notas ? notas.slice() : []; };
+V.kb.color = (n, color) => { const t = V.kb.teclas[V.kb.plegar(n)]; if (!t) return; t.classList.toggle('con-color', !!color); if (color) t.style.setProperty('--nota', color); }; // bolita con el color de la nota
 V.kb.dorar = n => V.kb.poner([n], 'dor', false);
 V.kb.bordes = function (si) { const K = V.kb; Object.values(K.teclas).forEach(t => t.classList.remove('bord')); if (!si) return; for (let n = K.lo; n <= K.hi; n++) { const pc = n % 12; if (pc === 1 || pc === 3) K.teclas[n] && K.teclas[n].classList.add('bord'); } };
 V.kb.marcaDO = function (si) { Object.values(V.kb.teclas).forEach(t => t.classList.toggle('marca', !!si && t.classList.contains('do'))); };

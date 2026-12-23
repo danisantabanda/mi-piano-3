@@ -1,0 +1,191 @@
+{
+ "nombre": "Repaso",
+ "tipo": "pasos",
+ "rol": "repaso",
+ "escenario": {
+  "fondo": "sala-dia",
+  "tira": 2,
+  "kb": {
+   "grande": true,
+   "lo": 48,
+   "hi": 84
+  },
+  "bach": [
+   "rodillas",
+   "m",
+   "der"
+  ]
+ },
+ "clips": [
+  {
+   "paso": 0,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-004"
+   },
+   "inicio": 0,
+   "fijo": false,
+   "voz": "b-c3-004",
+   "dur": 4.97,
+   "id": "c1"
+  },
+  {
+   "paso": 0,
+   "pista": "actividad",
+   "v1": {
+    "sost": {
+     "tag": "repaso MI RE DO largo",
+     "bpm": 66,
+     "notas": [
+      64,
+      62,
+      {
+       "n": 60,
+       "b": 2
+      }
+     ]
+    }
+   },
+   "inicio": 4.97,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
+   "tipo": "sost",
+   "despues_de": "c1",
+   "id": "c2",
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
+  },
+  {
+   "paso": 1,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-005"
+   },
+   "inicio": 4.97,
+   "fijo": false,
+   "voz": "b-c3-005",
+   "dur": 4.49,
+   "despues_de": "c2",
+   "id": "c3"
+  },
+  {
+   "paso": 1,
+   "pista": "personaje",
+   "v1": {
+    "tic": {
+     "pose": "posado",
+     "x": 690,
+     "y": 270,
+     "esc": 0.6
+    }
+   },
+   "inicio": 4.97,
+   "fijo": false,
+   "dur": 0,
+   "id": "c4",
+   "ancla": {
+    "a": "c3",
+    "desfase": 0
+   }
+  },
+  {
+   "paso": 2,
+   "pista": "actividad",
+   "v1": {
+    "ej": {
+     "tag": "repaso DO RE MI MI RE DO a tempo",
+     "notas": [
+      60,
+      62,
+      64,
+      64,
+      62,
+      60
+     ],
+     "modo": "tempo",
+     "bpm": 66,
+     "diag": true
+    }
+   },
+   "inicio": 9.46,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
+   "tipo": "ej",
+   "despues_de": "c3",
+   "id": "c5",
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
+  },
+  {
+   "paso": 3,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-006"
+   },
+   "inicio": 9.46,
+   "fijo": false,
+   "voz": "b-c3-006",
+   "dur": 4.17,
+   "despues_de": "c5",
+   "id": "c6"
+  },
+  {
+   "paso": 3,
+   "pista": "actividad",
+   "v1": {
+    "sost": {
+     "tag": "repaso frase de Mozart con final largo",
+     "bpm": 66,
+     "notas": [
+      64,
+      64,
+      62,
+      62,
+      {
+       "n": 60,
+       "b": 2
+      }
+     ]
+    },
+    "siFalla": {
+     "demo": {
+      "notas": [
+       64,
+       64,
+       62,
+       62,
+       60
+      ],
+      "bpm": 66
+     },
+     "sost": {
+      "tag": "repaso frase de Mozart (eco)",
+      "bpm": 66,
+      "notas": [
+       64,
+       64,
+       62,
+       62,
+       {
+        "n": 60,
+        "b": 2
+       }
+      ]
+     }
+    }
+   },
+   "inicio": 13.63,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
+   "tipo": "sost",
+   "despues_de": "c6",
+   "id": "c7",
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
+  }
+ ],
+ "dur": 19.63
+}

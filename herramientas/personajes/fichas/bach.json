@@ -1,0 +1,38 @@
+{
+ "id": "bach",
+ "pie": [
+  800,
+  1488
+ ],
+ "salida": "salida-puente/bach",
+ "hoja_caras": "/mnt/project-files/mi-piano-3-proyecto/personajes-academia/hojas-gemini/bach/bach-5.jpg",
+ "hoja_ojos": "/mnt/project-files/mi-piano-3-proyecto/personajes-academia/hojas-gemini/bach/bach-4.jpg",
+ "poses": [
+  {
+   "pose": "libro",
+   "fuente": "cuadro",
+   "archivo": "charlas/clase-1-diseno/bach-nuevo/cuadros/libro-cerrada.webp",
+   "frente": true,
+   "boca": [
+    785,
+    372,
+    0.84
+   ],
+   "ojos": [
+    800,
+    285,
+    134
+   ]
+  },
+  {
+   "pose": "escribe",
+   "fuente": "listos",
+   "dir": "charlas/clase-1-diseno/bach-nuevo/cuadros"
+  },
+  {
+   "pose": "rodillas",
+   "fuente": "listos",
+   "dir": "charlas/clase-1-diseno/bach-nuevo/cuadros"
+  }
+ ]
+}

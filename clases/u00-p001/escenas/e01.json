@@ -1,0 +1,18 @@
+{
+ "nombre": "Bienvenida y postura",
+ "tipo": "bienvenida",
+ "rol": "bienvenida",
+ "clips": [
+  {
+   "pista": "plantilla",
+   "plantilla": "bienvenida",
+   "v1": {},
+   "id": "c1",
+   "inicio": 0,
+   "cubre_escena": true,
+   "tiempo_estimado": true,
+   "dur": 0
+  }
+ ],
+ "dur": 0
+}

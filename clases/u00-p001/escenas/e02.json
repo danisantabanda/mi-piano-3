@@ -1,0 +1,224 @@
+{
+ "nombre": "Calentamiento: fideo y lluvia",
+ "tipo": "pasos",
+ "rol": "bienvenida",
+ "escenario": {
+  "fondo": "sala-dia",
+  "tira": 2,
+  "kb": {
+   "grande": true,
+   "lo": 48,
+   "hi": 84
+  },
+  "bach": [
+   "rodillas",
+   "m",
+   "der"
+  ]
+ },
+ "clips": [
+  {
+   "paso": 0,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-gen-b018"
+   },
+   "inicio": 0,
+   "fijo": false,
+   "voz": "b-gen-b018",
+   "dur": 3.85,
+   "id": "c1"
+  },
+  {
+   "paso": 1,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-024"
+   },
+   "inicio": 3.85,
+   "fijo": false,
+   "voz": "b-c2-024",
+   "dur": 4.73,
+   "despues_de": "c1",
+   "id": "c2"
+  },
+  {
+   "paso": 1,
+   "pista": "espera",
+   "v1": {
+    "brazos": 4
+   },
+   "inicio": 8.58,
+   "fijo": false,
+   "dur": 4,
+   "despues_de": "c2",
+   "id": "c3"
+  },
+  {
+   "paso": 2,
+   "pista": "actividad",
+   "v1": {
+    "libre": {
+     "tag": "fideo, derecha",
+     "n": 2,
+     "seg": 8
+    }
+   },
+   "inicio": 12.58,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
+   "tipo": "libre",
+   "despues_de": "c3",
+   "id": "c4",
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
+  },
+  {
+   "paso": 3,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-gen-b021"
+   },
+   "inicio": 12.58,
+   "fijo": false,
+   "voz": "b-gen-b021",
+   "dur": 2.49,
+   "despues_de": "c4",
+   "id": "c5"
+  },
+  {
+   "paso": 4,
+   "pista": "actividad",
+   "v1": {
+    "libre": {
+     "tag": "fideo, izquierda",
+     "n": 2,
+     "seg": 8
+    }
+   },
+   "inicio": 15.07,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
+   "tipo": "libre",
+   "despues_de": "c5",
+   "id": "c6",
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
+  },
+  {
+   "paso": 5,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-gen-b019"
+   },
+   "inicio": 15.07,
+   "fijo": false,
+   "voz": "b-gen-b019",
+   "dur": 3.45,
+   "despues_de": "c6",
+   "id": "c7"
+  },
+  {
+   "paso": 6,
+   "pista": "actividad",
+   "v1": {
+    "libre": {
+     "tag": "paseo de dedos",
+     "n": 6,
+     "seg": 10
+    }
+   },
+   "inicio": 18.52,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
+   "tipo": "libre",
+   "despues_de": "c7",
+   "id": "c8",
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
+  },
+  {
+   "paso": 7,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-gen-b023"
+   },
+   "inicio": 18.52,
+   "fijo": false,
+   "voz": "b-gen-b023",
+   "dur": 3.45,
+   "despues_de": "c8",
+   "id": "c9"
+  },
+  {
+   "paso": 8,
+   "pista": "actividad",
+   "v1": {
+    "libre": {
+     "tag": "suave como pluma",
+     "n": 6,
+     "seg": 10
+    }
+   },
+   "inicio": 21.97,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
+   "tipo": "libre",
+   "despues_de": "c9",
+   "id": "c10",
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
+  },
+  {
+   "paso": 9,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-gen-b066"
+   },
+   "inicio": 21.97,
+   "fijo": false,
+   "voz": "b-gen-b066",
+   "dur": 1.61,
+   "despues_de": "c10",
+   "id": "c11"
+  },
+  {
+   "paso": 10,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-gen-b073"
+   },
+   "inicio": 23.58,
+   "fijo": false,
+   "voz": "b-gen-b073",
+   "dur": 2.57,
+   "despues_de": "c11",
+   "id": "c12"
+  },
+  {
+   "paso": 10,
+   "pista": "actividad",
+   "v1": {
+    "libre": {
+     "tag": "manos despiertas",
+     "n": 4,
+     "seg": 8
+    }
+   },
+   "inicio": 26.15,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
+   "tipo": "libre",
+   "despues_de": "c12",
+   "id": "c13",
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
+  }
+ ],
+ "dur": 32.15
+}

@@ -1,0 +1,212 @@
+{
+ "nombre": "Repaso",
+ "tipo": "pasos",
+ "rol": "repaso",
+ "escenario": {
+  "fondo": "sala-dia",
+  "tira": 2,
+  "kb": {
+   "grande": true,
+   "lo": 48,
+   "hi": 84
+  },
+  "bach": [
+   "rodillas",
+   "m",
+   "der"
+  ]
+ },
+ "clips": [
+  {
+   "paso": 0,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-004"
+   },
+   "inicio": 0,
+   "fijo": false,
+   "voz": "b-c2-004",
+   "dur": 4.17,
+   "id": "c1"
+  },
+  {
+   "paso": 1,
+   "pista": "actividad",
+   "v1": {
+    "ej": {
+     "tag": "repaso DO-RE-MI",
+     "notas": [
+      60,
+      62,
+      64
+     ],
+     "diag": true,
+     "espMax": 8
+    }
+   },
+   "inicio": 4.17,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
+   "tipo": "ej",
+   "espera_max_seg": 8,
+   "despues_de": "c1",
+   "id": "c2",
+   "inicio_nominal": true,
+   "dur_estimada_seg": 8
+  },
+  {
+   "paso": 2,
+   "pista": "actividad",
+   "v1": {
+    "ej": {
+     "tag": "repaso MI-RE-DO",
+     "notas": [
+      64,
+      62,
+      60
+     ],
+     "diag": true,
+     "espMax": 8
+    }
+   },
+   "inicio": 4.17,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
+   "tipo": "ej",
+   "espera_max_seg": 8,
+   "despues_de": "c2",
+   "id": "c3",
+   "inicio_nominal": true,
+   "dur_estimada_seg": 8
+  },
+  {
+   "paso": 3,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-005"
+   },
+   "inicio": 4.17,
+   "fijo": false,
+   "voz": "b-c2-005",
+   "dur": 4.33,
+   "despues_de": "c3",
+   "id": "c4"
+  },
+  {
+   "paso": 3,
+   "pista": "personaje",
+   "v1": {
+    "tic": {
+     "pose": "posado",
+     "x": 690,
+     "y": 270,
+     "esc": 0.6
+    }
+   },
+   "inicio": 4.17,
+   "fijo": false,
+   "dur": 0,
+   "id": "c5",
+   "ancla": {
+    "a": "c4",
+    "desfase": 0
+   }
+  },
+  {
+   "paso": 4,
+   "pista": "actividad",
+   "v1": {
+    "ej": {
+     "tag": "repaso 4 negras a tempo",
+     "notas": [
+      60,
+      60,
+      60,
+      60
+     ],
+     "modo": "tempo",
+     "bpm": 66,
+     "diag": true,
+     "pal": "DO"
+    }
+   },
+   "inicio": 8.5,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
+   "tipo": "ej",
+   "despues_de": "c4",
+   "id": "c6",
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
+  },
+  {
+   "paso": 5,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-006"
+   },
+   "inicio": 8.5,
+   "fijo": false,
+   "voz": "b-c2-006",
+   "dur": 3.69,
+   "despues_de": "c6",
+   "id": "c7"
+  },
+  {
+   "paso": 6,
+   "pista": "actividad",
+   "v1": {
+    "ej": {
+     "tag": "repaso frase de Mozart",
+     "notas": [
+      64,
+      64,
+      62,
+      62,
+      60
+     ],
+     "diag": true,
+     "espMax": 8
+    },
+    "siFalla": {
+     "demo": {
+      "notas": [
+       64,
+       64,
+       62,
+       62,
+       60
+      ],
+      "bpm": 66
+     },
+     "ej": {
+      "tag": "repaso frase de Mozart (eco)",
+      "notas": [
+       64,
+       64,
+       62,
+       62,
+       60
+      ],
+      "diag": true,
+      "espMax": 8
+     }
+    }
+   },
+   "inicio": 12.19,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
+   "tipo": "ej",
+   "espera_max_seg": 8,
+   "despues_de": "c7",
+   "id": "c8",
+   "inicio_nominal": true,
+   "dur_estimada_seg": 8
+  }
+ ],
+ "dur": 20.19
+}

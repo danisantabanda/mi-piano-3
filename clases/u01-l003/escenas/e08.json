@@ -1,0 +1,82 @@
+{
+ "nombre": "Cierre",
+ "tipo": "cierre",
+ "rol": "cierre",
+ "clips": [
+  {
+   "pista": "plantilla",
+   "plantilla": "cierre",
+   "v1": {},
+   "id": "c1",
+   "inicio": 0,
+   "cubre_escena": true,
+   "tiempo_estimado": true,
+   "dur": 10.58
+  },
+  {
+   "pista": "texto_guia",
+   "v1": {
+    "titulo": "Lección 3"
+   },
+   "id": "c2",
+   "inicio": 0,
+   "dur": 2,
+   "tiempo_estimado": true
+  },
+  {
+   "pista": "voz",
+   "v1": {
+    "hoy": "b-c3-025"
+   },
+   "id": "c3",
+   "voces_por_nino": {
+    "sarah": "b-c3-025-s"
+   },
+   "inicio": 0,
+   "dur": 7.37,
+   "tiempo_estimado": true
+  },
+  {
+   "pista": "voz",
+   "v1": {
+    "prox": "b-c3-026"
+   },
+   "id": "c4",
+   "voz": "b-c3-026",
+   "inicio": 7.37,
+   "dur": 3.21,
+   "tiempo_estimado": true
+  },
+  {
+   "pista": "texto_guia",
+   "v1": {
+    "textoHoy": "Hoy: el silencio, con el puño cerrado."
+   },
+   "id": "c5",
+   "inicio": 7.37,
+   "dur": 3.21,
+   "tiempo_estimado": true
+  },
+  {
+   "pista": "texto_guia",
+   "v1": {
+    "textoProx": "Próxima lección: dos dedos con nombre nuevo."
+   },
+   "id": "c6",
+   "inicio": 7.37,
+   "dur": 3.21,
+   "tiempo_estimado": true
+  },
+  {
+   "pista": "dibujo",
+   "v1": {
+    "dib": "silencio"
+   },
+   "id": "c7",
+   "inicio": 7.37,
+   "dur": 3.21,
+   "tiempo_estimado": true
+  }
+ ],
+ "dur": 10.58
+}

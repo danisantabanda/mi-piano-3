@@ -1,0 +1,209 @@
+{
+ "nombre": "Práctica dirigida",
+ "tipo": "pasos",
+ "rol": "practica",
+ "escenario": {
+  "fondo": "sala-dia",
+  "tira": 2,
+  "kb": {
+   "grande": true,
+   "lo": 48,
+   "hi": 84
+  },
+  "bach": [
+   "rodillas",
+   "m",
+   "der"
+  ]
+ },
+ "clips": [
+  {
+   "paso": 0,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-020"
+   },
+   "inicio": 0,
+   "fijo": false,
+   "voz": "b-c3-020",
+   "dur": 2.65,
+   "id": "c1"
+  },
+  {
+   "paso": 0,
+   "pista": "actividad",
+   "v1": {
+    "sil": {
+     "tag": "ronda 1: DO RE MI y puño",
+     "notas": [
+      60,
+      62,
+      64,
+      "p",
+      60,
+      62,
+      64,
+      "p"
+     ],
+     "bpm": 56,
+     "min": 0.8
+    },
+    "reps": 2
+   },
+   "inicio": 2.65,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
+   "tipo": "sil",
+   "despues_de": "c1",
+   "id": "c2",
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
+  },
+  {
+   "paso": 1,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-021"
+   },
+   "inicio": 2.65,
+   "fijo": false,
+   "voz": "b-c3-021",
+   "dur": 3.85,
+   "despues_de": "c2",
+   "id": "c3"
+  },
+  {
+   "paso": 1,
+   "pista": "teclado",
+   "v1": {
+    "demo": {
+     "notas": [
+      60,
+      "p",
+      64,
+      62
+     ],
+     "bpm": 60,
+     "tic": true
+    }
+   },
+   "inicio": 6.5,
+   "fijo": false,
+   "dur": 4,
+   "dur_estimada": true,
+   "despues_de": "c3",
+   "id": "c4"
+  },
+  {
+   "paso": 1,
+   "pista": "actividad",
+   "v1": {
+    "sil": {
+     "tag": "ronda 2: DO puño MI RE",
+     "notas": [
+      60,
+      "p",
+      64,
+      62,
+      60,
+      "p",
+      64,
+      62
+     ],
+     "bpm": 60,
+     "min": 0.8
+    },
+    "reps": 2
+   },
+   "inicio": 10.5,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
+   "tipo": "sil",
+   "despues_de": "c4",
+   "id": "c5",
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
+  },
+  {
+   "paso": 2,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-022"
+   },
+   "inicio": 10.5,
+   "fijo": false,
+   "voz": "b-c3-022",
+   "dur": 3.05,
+   "despues_de": "c5",
+   "id": "c6"
+  },
+  {
+   "paso": 2,
+   "pista": "teclado",
+   "v1": {
+    "demo": {
+     "notas": [
+      60,
+      62,
+      "p",
+      64,
+      65,
+      "p",
+      67,
+      65,
+      "p",
+      64,
+      62,
+      "p"
+     ],
+     "bpm": 60,
+     "tic": true
+    }
+   },
+   "inicio": 13.55,
+   "fijo": false,
+   "dur": 12,
+   "dur_estimada": true,
+   "despues_de": "c6",
+   "id": "c7"
+  },
+  {
+   "paso": 2,
+   "pista": "actividad",
+   "v1": {
+    "sil": {
+     "tag": "ronda 3: cinco dedos con silencios",
+     "notas": [
+      60,
+      62,
+      "p",
+      64,
+      65,
+      "p",
+      67,
+      65,
+      "p",
+      64,
+      62,
+      "p"
+     ],
+     "bpm": 60,
+     "min": 0.75
+    },
+    "reps": 2
+   },
+   "inicio": 25.55,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
+   "tipo": "sil",
+   "despues_de": "c7",
+   "id": "c8",
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
+  }
+ ],
+ "dur": 31.55
+}

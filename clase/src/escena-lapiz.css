@@ -1,0 +1,27 @@
+/* Escena jugable «Hora del lápiz» (1.1.7): los estilos de la escena aprobada (charlas/escena-1-1-7), encerrados bajo #lz para que nada se
+   escape a la app. Mismas medidas (lienzo de 1600×900); las clases e ids llevan «lz-» (menos las capas de la hoja: blq, uno, col, neg). */
+#lz{--tinta:#3b2412;--oro:#c9971a;position:absolute;inset:0;z-index:25;overflow:hidden;background:#120c08;color:var(--tinta);font-family:Andika,"Trebuchet MS",Verdana,sans-serif;font-size:16px;font-weight:400;line-height:normal;letter-spacing:normal;text-align:left;touch-action:manipulation;user-select:none;-webkit-user-select:none;opacity:0;transition:opacity .5s}
+#lz.lz-ver{opacity:1}
+#lz *{box-sizing:border-box}
+#lz #lz-esc{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;background:#e9cf9c}
+#lz #lz-fondo{position:absolute;left:0;top:0;width:1600px;height:900px;object-fit:cover;filter:saturate(.9) brightness(.94);pointer-events:none}
+#lz #lz-bach{position:absolute;left:1114px;top:112px;width:497px;height:800px;transform-origin:50% 96.9%;will-change:transform}
+#lz #lz-bach img{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;pointer-events:none}
+#lz #lz-bach img.on{opacity:1}
+#lz #lz-rayos{position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none;background:linear-gradient(118deg,transparent 24%,rgba(255,214,130,.30) 31%,transparent 38%,rgba(255,214,130,.20) 44%,transparent 52%)}
+#lz #lz-motas{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-events:none}
+#lz #lz-vin{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 52%,rgba(70,32,6,.42) 100%),linear-gradient(rgba(255,180,70,.10),rgba(120,56,10,.12))}
+#lz #lz-papel{position:absolute;left:0;top:0;width:1100px;transform-origin:0 0;background:#fff;box-shadow:0 0 0 1px #c9b98f,0 18px 50px rgba(50,25,0,.45);transition:transform 1.3s cubic-bezier(.45,0,.2,1),opacity .6s;opacity:0;cursor:pointer;touch-action:none}
+#lz #lz-papel.on{opacity:1}
+#lz #lz-papel svg{display:block;width:100%;height:auto}
+#lz #lz-papel .blq{transition:opacity .9s}
+#lz #lz-papel.fija .blq{opacity:.22}
+#lz #lz-papel.fija .blq.act{opacity:1}
+#lz #lz-papel .col,#lz #lz-papel .uno,#lz #lz-papel .neg{transition:opacity .9s}
+#lz #lz-papel .si{opacity:1}
+#lz #lz-puerta{position:absolute;inset:0;opacity:0;pointer-events:none;overflow:hidden;transition:opacity 1.4s}
+#lz #lz-puerta.on{opacity:1}
+#lz #lz-puerta img{width:1600px;height:900px;object-fit:cover;transform-origin:50% 56%}
+#lz #lz-cart{position:absolute;left:110px;bottom:34px;max-width:1010px;padding:16px 34px 18px 108px;background:linear-gradient(#faf0d0,#ecdcac);border:4px solid var(--oro);border-radius:18px;font-size:31px;line-height:1.28;box-shadow:0 8px 20px rgba(40,20,0,.35);opacity:0;transform:translateY(14px);transition:opacity .3s,transform .3s}
+#lz #lz-cart.on{opacity:1;transform:none}
+#lz #lz-cart i{position:absolute;left:-34px;top:50%;width:122px;height:122px;margin-top:-61px;border-radius:50%;border:5px solid var(--oro);background:#d9b36c url(escenas/lapiz/b-cerrada.webp) 50% 5%/372px auto no-repeat}

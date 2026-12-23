@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>TALLER · Editor de clases (v0, solo lectura)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="marca"><div class="m">B</div><div><b>TALLER</b><span>Editor de clases · v0</span></div></div>
+    <div class="clase"><span class="cod" id="cCod">—</span><b id="cTit">Cargando…</b><span class="ver" id="cVer"></span></div>
+    <label class="sel">Escena <select id="selEscena" aria-label="Escena"></select></label>
+    <span class="sep"></span>
+    <span class="aviso" id="aviso">Solo lectura</span>
+    <div class="grupo" role="group" aria-label="Zoom">
+      <button class="btn" id="zMenos" title="Alejar (Ctrl + rueda)">−</button>
+      <span class="zv" id="zVal">—</span>
+      <button class="btn" id="zMas" title="Acercar (Ctrl + rueda)">+</button>
+      <button class="btn fant" id="zAjusta" title="Ajustar la escena al ancho">Ajustar</button>
+    </div>
+    <div class="grupo" role="group" aria-label="Historial">
+      <button class="btn fant" id="bDesh" title="Deshacer (Ctrl Z)" disabled>↶</button>
+      <button class="btn fant" id="bReh" title="Rehacer (Ctrl Mayús Z)" disabled>↷</button>
+    </div>
+  </header>
+
+  <nav class="tira" id="tira" aria-label="Escenas"></nav>
+
+  <main class="centro">
+    <section class="linea" id="linea">
+      <div class="lin-cab"><span class="tc" id="tc">0:00.0</span><small id="tcTotal"></small></div>
+      <div class="lin-cuerpo">
+        <div class="etiquetas" id="etiquetas"></div>
+        <div class="pistas" id="pistas"><div class="lienzo" id="lienzo"></div></div>
+      </div>
+    </section>
+    <aside class="inspector" id="inspector"></aside>
+  </main>
+
+  <footer class="pie" id="pie">Listo.</footer>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

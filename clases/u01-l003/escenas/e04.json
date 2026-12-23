@@ -1,0 +1,446 @@
+{
+ "nombre": "Lo nuevo: el silencio",
+ "tipo": "pasos",
+ "rol": "nuevo",
+ "escenario": {
+  "fondo": "sala-dia",
+  "tira": 2,
+  "kb": {
+   "grande": true,
+   "lo": 48,
+   "hi": 84
+  },
+  "bach": [
+   "rodillas",
+   "m",
+   "der"
+  ]
+ },
+ "clips": [
+  {
+   "paso": 0,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-007"
+   },
+   "inicio": 0,
+   "fijo": false,
+   "voz": "b-c3-007",
+   "dur": 5.13,
+   "id": "c1"
+  },
+  {
+   "paso": 0,
+   "pista": "personaje",
+   "v1": {
+    "tic": {
+     "pose": "posado",
+     "x": 690,
+     "y": 270,
+     "esc": 0.6
+    }
+   },
+   "inicio": 0,
+   "fijo": false,
+   "dur": 0,
+   "id": "c2",
+   "ancla": {
+    "a": "c1",
+    "desfase": 0
+   }
+  },
+  {
+   "paso": 1,
+   "pista": "teclado",
+   "v1": {
+    "demo": {
+     "notas": [
+      60,
+      62,
+      64,
+      "p"
+     ],
+     "bpm": 60,
+     "tic": true
+    }
+   },
+   "inicio": 5.13,
+   "fijo": false,
+   "dur": 4,
+   "dur_estimada": true,
+   "despues_de": "c1",
+   "id": "c3"
+  },
+  {
+   "paso": 2,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-008"
+   },
+   "inicio": 9.13,
+   "fijo": false,
+   "voz": "b-c3-008",
+   "dur": 5.69,
+   "despues_de": "c3",
+   "id": "c4"
+  },
+  {
+   "paso": 2,
+   "pista": "texto_guia",
+   "v1": {
+    "puno": true
+   },
+   "inicio": 9.13,
+   "fijo": false,
+   "dur": 0,
+   "id": "c5",
+   "ancla": {
+    "a": "c4",
+    "desfase": 0
+   }
+  },
+  {
+   "paso": 2,
+   "pista": "espera",
+   "v1": {
+    "pausa": 1.5
+   },
+   "inicio": 14.82,
+   "fijo": false,
+   "dur": 1.5,
+   "despues_de": "c4",
+   "id": "c6"
+  },
+  {
+   "paso": 3,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-009"
+   },
+   "inicio": 16.32,
+   "fijo": false,
+   "voz": "b-c3-009",
+   "dur": 4.09,
+   "despues_de": "c6",
+   "id": "c7"
+  },
+  {
+   "paso": 3,
+   "pista": "espera",
+   "v1": {
+    "brazos": 6
+   },
+   "inicio": 20.41,
+   "fijo": false,
+   "dur": 6,
+   "despues_de": "c7",
+   "id": "c8"
+  },
+  {
+   "paso": 4,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-010"
+   },
+   "inicio": 26.41,
+   "fijo": false,
+   "voz": "b-c3-010",
+   "dur": 4.33,
+   "despues_de": "c8",
+   "id": "c9"
+  },
+  {
+   "paso": 4,
+   "pista": "texto_guia",
+   "v1": {
+    "hojaHtml": "silencio"
+   },
+   "inicio": 26.41,
+   "fijo": false,
+   "dur": 0,
+   "id": "c10",
+   "ancla": {
+    "a": "c9",
+    "desfase": 0
+   }
+  },
+  {
+   "paso": 4,
+   "pista": "texto_guia",
+   "v1": {
+    "puno": false
+   },
+   "inicio": 26.41,
+   "fijo": false,
+   "dur": 0,
+   "id": "c11",
+   "ancla": {
+    "a": "c9",
+    "desfase": 0
+   }
+  },
+  {
+   "paso": 4,
+   "pista": "espera",
+   "v1": {
+    "pausa": 3
+   },
+   "inicio": 30.74,
+   "fijo": false,
+   "dur": 3,
+   "despues_de": "c9",
+   "id": "c12"
+  },
+  {
+   "paso": 4,
+   "pista": "texto_guia",
+   "v1": {
+    "quitaHoja": true
+   },
+   "inicio": 26.41,
+   "fijo": false,
+   "dur": 0,
+   "id": "c13",
+   "ancla": {
+    "a": "c9",
+    "desfase": 0
+   }
+  },
+  {
+   "paso": 5,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-011"
+   },
+   "inicio": 33.74,
+   "fijo": false,
+   "voz": "b-c3-011",
+   "dur": 3.21,
+   "despues_de": "c12",
+   "id": "c14"
+  },
+  {
+   "paso": 5,
+   "pista": "actividad",
+   "v1": {
+    "sil": {
+     "tag": "DO y un silencio",
+     "notas": [
+      60,
+      "p",
+      60,
+      "p"
+     ],
+     "bpm": 56,
+     "min": 0.75
+    }
+   },
+   "inicio": 36.95,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
+   "tipo": "sil",
+   "despues_de": "c14",
+   "id": "c15",
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
+  },
+  {
+   "paso": 6,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-012"
+   },
+   "inicio": 36.95,
+   "fijo": false,
+   "voz": "b-c3-012",
+   "dur": 5.13,
+   "despues_de": "c15",
+   "id": "c16"
+  },
+  {
+   "paso": 6,
+   "pista": "teclado",
+   "v1": {
+    "demo": {
+     "notas": [
+      60,
+      62,
+      64,
+      "p"
+     ],
+     "bpm": 60,
+     "tic": true
+    }
+   },
+   "inicio": 42.08,
+   "fijo": false,
+   "dur": 4,
+   "dur_estimada": true,
+   "despues_de": "c16",
+   "id": "c17"
+  },
+  {
+   "paso": 6,
+   "pista": "actividad",
+   "v1": {
+    "sil": {
+     "tag": "DO RE MI y silencio",
+     "notas": [
+      60,
+      62,
+      64,
+      "p"
+     ],
+     "bpm": 50,
+     "bpmRep": [
+      50,
+      56,
+      63
+     ],
+     "min": 0.75
+    },
+    "reps": 3
+   },
+   "inicio": 46.08,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
+   "tipo": "sil",
+   "despues_de": "c17",
+   "id": "c18",
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
+  },
+  {
+   "paso": 7,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-013"
+   },
+   "inicio": 46.08,
+   "fijo": false,
+   "voz": "b-c3-013",
+   "dur": 4.09,
+   "despues_de": "c18",
+   "id": "c19"
+  },
+  {
+   "paso": 7,
+   "pista": "teclado",
+   "v1": {
+    "demo": {
+     "notas": [
+      "p",
+      "p",
+      "p",
+      "p"
+     ],
+     "bpm": 60,
+     "tic": true
+    }
+   },
+   "inicio": 50.17,
+   "fijo": false,
+   "dur": 4,
+   "dur_estimada": true,
+   "despues_de": "c19",
+   "id": "c20"
+  },
+  {
+   "paso": 8,
+   "pista": "texto_guia",
+   "v1": {
+    "hojaHtml": "salmo"
+   },
+   "inicio": 54.17,
+   "fijo": false,
+   "dur": 0,
+   "id": "c21"
+  },
+  {
+   "paso": 8,
+   "pista": "texto_guia",
+   "v1": {
+    "puno": true
+   },
+   "inicio": 54.17,
+   "fijo": false,
+   "dur": 0,
+   "id": "c22",
+   "ancla": {
+    "a": "c21",
+    "desfase": 0
+   }
+  },
+  {
+   "paso": 9,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-014"
+   },
+   "inicio": 54.17,
+   "fijo": false,
+   "voz": "b-c3-014",
+   "dur": 4.09,
+   "despues_de": "c20",
+   "id": "c23"
+  },
+  {
+   "paso": 9,
+   "pista": "espera",
+   "v1": {
+    "pausa": 4
+   },
+   "inicio": 58.26,
+   "fijo": false,
+   "dur": 4,
+   "despues_de": "c23",
+   "id": "c24"
+  },
+  {
+   "paso": 10,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-015"
+   },
+   "inicio": 62.26,
+   "fijo": false,
+   "voz": "b-c3-015",
+   "dur": 3.77,
+   "despues_de": "c24",
+   "id": "c25"
+  },
+  {
+   "paso": 10,
+   "pista": "texto_guia",
+   "v1": {
+    "puno": false
+   },
+   "inicio": 62.26,
+   "fijo": false,
+   "dur": 0,
+   "id": "c26",
+   "ancla": {
+    "a": "c25",
+    "desfase": 0
+   }
+  },
+  {
+   "paso": 10,
+   "pista": "texto_guia",
+   "v1": {
+    "quitaHoja": true
+   },
+   "inicio": 62.26,
+   "fijo": false,
+   "dur": 0,
+   "id": "c27",
+   "ancla": {
+    "a": "c25",
+    "desfase": 0
+   }
+  }
+ ],
+ "dur": 66.03
+}

@@ -1,0 +1,69 @@
+{
+ "nombre": "Música de verdad: dúo con Mozart",
+ "tipo": "duo",
+ "rol": "nuevo",
+ "clips": [
+  {
+   "pista": "plantilla",
+   "plantilla": "duo",
+   "v1": {},
+   "id": "c1",
+   "inicio": 0,
+   "cubre_escena": true,
+   "tiempo_estimado": true,
+   "dur": 12.74
+  },
+  {
+   "paso": 0,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-024"
+   },
+   "inicio": 0,
+   "fijo": false,
+   "voz": "b-c3-024",
+   "dur": 3.13,
+   "id": "c2"
+  },
+  {
+   "paso": 1,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-010"
+   },
+   "inicio": 3.13,
+   "fijo": false,
+   "voz": "b-c2-010",
+   "dur": 3.61,
+   "despues_de": "c2",
+   "id": "c3"
+  },
+  {
+   "paso": 1,
+   "pista": "actividad",
+   "v1": {
+    "sost": {
+     "tag": "DO largo del final de Mozart",
+     "bpm": 66,
+     "notas": [
+      {
+       "n": 60,
+       "b": 2
+      }
+     ]
+    },
+    "reps": 1
+   },
+   "inicio": 6.74,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
+   "tipo": "sost",
+   "despues_de": "c3",
+   "id": "c4",
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
+  }
+ ],
+ "dur": 12.74
+}

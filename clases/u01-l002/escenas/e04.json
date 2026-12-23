@@ -1,0 +1,253 @@
+{
+ "nombre": "Lo nuevo: la blanca «taaan»",
+ "tipo": "pasos",
+ "rol": "nuevo",
+ "escenario": {
+  "fondo": "sala-dia",
+  "tira": 2,
+  "kb": {
+   "grande": true,
+   "lo": 48,
+   "hi": 84
+  },
+  "bach": [
+   "rodillas",
+   "m",
+   "der"
+  ]
+ },
+ "clips": [
+  {
+   "paso": 0,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-007"
+   },
+   "inicio": 0,
+   "fijo": false,
+   "voz": "b-c2-007",
+   "dur": 5.93,
+   "id": "c1"
+  },
+  {
+   "paso": 0,
+   "pista": "personaje",
+   "v1": {
+    "tic": {
+     "pose": "posado",
+     "x": 690,
+     "y": 270,
+     "esc": 0.6
+    }
+   },
+   "inicio": 0,
+   "fijo": false,
+   "dur": 0,
+   "id": "c2",
+   "ancla": {
+    "a": "c1",
+    "desfase": 0
+   }
+  },
+  {
+   "paso": 1,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-008"
+   },
+   "inicio": 5.93,
+   "fijo": false,
+   "voz": "b-c2-008",
+   "dur": 8.01,
+   "despues_de": "c1",
+   "id": "c3"
+  },
+  {
+   "paso": 1,
+   "pista": "espera",
+   "v1": {
+    "brazos": 5
+   },
+   "inicio": 13.94,
+   "fijo": false,
+   "dur": 5,
+   "despues_de": "c3",
+   "id": "c4"
+  },
+  {
+   "paso": 2,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-009"
+   },
+   "inicio": 18.94,
+   "fijo": false,
+   "voz": "b-c2-009",
+   "dur": 5.61,
+   "despues_de": "c4",
+   "id": "c5"
+  },
+  {
+   "paso": 2,
+   "pista": "teclado",
+   "v1": {
+    "demoLargo": 60
+   },
+   "inicio": 24.55,
+   "fijo": false,
+   "dur": 2.65,
+   "dur_estimada": true,
+   "despues_de": "c5",
+   "id": "c6"
+  },
+  {
+   "paso": 3,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-010"
+   },
+   "inicio": 27.2,
+   "fijo": false,
+   "voz": "b-c2-010",
+   "dur": 3.61,
+   "despues_de": "c6",
+   "id": "c7"
+  },
+  {
+   "paso": 3,
+   "pista": "actividad",
+   "v1": {
+    "sost": {
+     "tag": "DO largo (blanca)",
+     "bpm": 66,
+     "notas": [
+      {
+       "n": 60,
+       "b": 2
+      }
+     ]
+    },
+    "reps": 1
+   },
+   "inicio": 30.81,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
+   "tipo": "sost",
+   "despues_de": "c7",
+   "id": "c8",
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
+  },
+  {
+   "paso": 4,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-011"
+   },
+   "inicio": 30.81,
+   "fijo": false,
+   "voz": "b-c2-011",
+   "dur": 5.53,
+   "despues_de": "c8",
+   "id": "c9"
+  },
+  {
+   "paso": 4,
+   "pista": "texto_guia",
+   "v1": {
+    "hojaHtml": "figuras"
+   },
+   "inicio": 30.81,
+   "fijo": false,
+   "dur": 0,
+   "id": "c10",
+   "ancla": {
+    "a": "c9",
+    "desfase": 0
+   }
+  },
+  {
+   "paso": 4,
+   "pista": "espera",
+   "v1": {
+    "pausa": 3
+   },
+   "inicio": 36.34,
+   "fijo": false,
+   "dur": 3,
+   "despues_de": "c9",
+   "id": "c11"
+  },
+  {
+   "paso": 4,
+   "pista": "texto_guia",
+   "v1": {
+    "quitaHoja": true
+   },
+   "inicio": 30.81,
+   "fijo": false,
+   "dur": 0,
+   "id": "c12",
+   "ancla": {
+    "a": "c9",
+    "desfase": 0
+   }
+  },
+  {
+   "paso": 5,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-012"
+   },
+   "inicio": 39.34,
+   "fijo": false,
+   "voz": "b-c2-012",
+   "dur": 5.85,
+   "despues_de": "c11",
+   "id": "c13"
+  },
+  {
+   "paso": 5,
+   "pista": "actividad",
+   "v1": {
+    "sost": {
+     "tag": "MI RE DO largo",
+     "bpm": 66,
+     "notas": [
+      64,
+      62,
+      {
+       "n": 60,
+       "b": 2
+      }
+     ]
+    },
+    "reps": 3
+   },
+   "inicio": 45.19,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
+   "tipo": "sost",
+   "despues_de": "c13",
+   "id": "c14",
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
+  },
+  {
+   "paso": 6,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-013"
+   },
+   "inicio": 45.19,
+   "fijo": false,
+   "voz": "b-c2-013",
+   "dur": 3.69,
+   "despues_de": "c14",
+   "id": "c15"
+  }
+ ],
+ "dur": 51.19
+}

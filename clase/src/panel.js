@@ -8,7 +8,12 @@ const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'o
 const fMas = (f, d) => { const x = new Date(f + 'T12:00:00'); x.setDate(x.getDate() + d); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
 const fCorta = f => { const x = new Date(f + 'T12:00:00'); return x.getDate() + ' ' + MESES[x.getMonth()]; };
 const SEC = { get sarah() { return secuenciaDe('sarah'); }, get david() { return secuenciaDe('david'); } }; // las lecciones de la unidad 1 de cada niño
-const NOM_LEC = { preludio: 'Preludio', l1: 'Lección 1' };
+// nombre de una clase como la llama Daniel: «U.C · Nombre» (clases/indice.json, que build-clase mete en window.INDICE_CLASES); las de la fábrica que no estén allí usan su nombre
+const nomLec = tipo => {
+  if (tipo === 'preludio') return 'Preludio';
+  const D = tipo && Fabrica.DATOS[tipo], id = D ? D.id : tipo === 'l1' ? 'u01-l001' : null, ix = id && (window.INDICE_CLASES || {})[id];
+  return ix ? ix.codigo + ' · ' + ix.nombre : D ? (D.titulo || D.nombre) : tipo === 'l1' ? 'Lección 1' : String(tipo || '');
+};
 const pnT = (x, y, t, o) => { o = o || {}; return '<text x="' + x + '" y="' + y + '" font-family="Andika,sans-serif" font-size="' + (o.s || 12) + '" font-weight="' + (o.w || 400) + '" fill="' + (o.c || PN.suave) + '" text-anchor="' + (o.a || 'middle') + '">' + t + '</text>'; };
 
 const Panel = {
@@ -77,7 +82,7 @@ const Panel = {
   detalle(n) { // el registro fino de la última clase, para el panel lateral
     const k = G.d.ninos[n], x = ['preludio', 'l1'].concat(Object.keys(LECCIONES).filter(z => !['preludio', 'l1'].includes(z))).filter(z => k.reg[z]).pop(); if (!x) return '<div class="fila">Todavía no hay una clase guardada.</div>';
     const r = k.reg[x], c = r.cnt || {}, med = (r.medido || []).map(m => m.tag + ': ' + (m.ok ? '✓' : '·') + ' ' + m.aciertos + '/' + m.total + (m.intentos > 1 ? ' (' + m.intentos + '.º intento)' : '')).join('<br>');
-    return '<div class="fila"><b>' + NOM_LEC[x] + ' · ' + r.fecha + '</b></div>' + (n === 'sarah' && k.reto ? '<div class="fila">Reto de entrada: ' + (k.reto.do4 || '') + ' · DO encontrados ' + (k.reto.doTodos || '') + ' · ecos ' + (k.reto.ecos || '') + '</div>' : '') + (n === 'david' && k.reto && k.reto.partes ? '<div class="fila">Repaso: ' + Object.entries(k.reto.partes).map(([a, b]) => a + ' ' + (b ? '✓' : '✗')).join(' · ') + '</div>' : '') +
+    return '<div class="fila"><b>' + nomLec(x) + ' · ' + r.fecha + '</b></div>' + (n === 'sarah' && k.reto ? '<div class="fila">Reto de entrada: ' + (k.reto.do4 || '') + ' · DO encontrados ' + (k.reto.doTodos || '') + ' · ecos ' + (k.reto.ecos || '') + '</div>' : '') + (n === 'david' && k.reto && k.reto.partes ? '<div class="fila">Repaso: ' + Object.entries(k.reto.partes).map(([a, b]) => a + ' ' + (b ? '✓' : '✗')).join(' · ') + '</div>' : '') +
       '<div class="fila">Lo medido:<br>' + (med || '—') + '</div><div class="fila">Manos en las teclas: <b>' + (r.manosPct != null ? r.manosPct + ' %' : '—') + '</b> del tiempo de piano</div><div class="fila">Fallos ' + (c.fallos || 0) + ' · «toca otra cosa» ' + (c.otras || 0) + ' · quieto ' + (c.quieto || 0) + (r.aporreos && r.aporreos.length ? ' · aporreos en ' + r.aporreos.map(a => 'momento ' + (a.momento + 1)).join(', ') : '') + '</div><div class="fila">Duetos con Mozart (aciertos/notas): ' + ((r.duo || []).join(' · ') || '—') + '</div><div class="fila">Para el viernes: ¿numeró bien los dedos? ¿mano redonda en el dedo 1?</div>';
   },
   lateral(n) {
@@ -87,13 +92,18 @@ const Panel = {
     const k = G.d.ninos[n], sig = lecciónSiguiente(n), seq = SEC[n], hechas = seq.filter(x => k.hechas.some(h => h.id === x)).length, p = k.parcial, d = Panel.minPorDia(n, 14);
     const sem = d.slice(7).reduce((a, x) => a + x.min, 0), ant = d.slice(0, 7).reduce((a, x) => a + x.min, 0), dif = Math.round(sem - ant), r = d.slice(7).filter(x => x.min > 0).length;
     const ss = Panel.sesiones(n), u = ss[ss.length - 1];
-    const actual = sig.ninguna ? 'Unidad 1 terminada' : sig.ya ? 'Hoy ya hizo su lección' : NOM_LEC[sig.id];
+    const actual = sig.ninguna ? 'Unidad 1 terminada' : sig.ya ? 'Hoy ya hizo su lección' : nomLec(sig.id);
     const sub = p ? 'a medias, momento ' + (p.idx + 1) : sig.ya ? 'Sello JSB de hoy' : sig.ninguna ? 'nada pendiente' : 'le toca hoy';
     const ay = u ? 'Ayudas: Bach ' + ((u.ayudas || {}).demos || 0) + ' · Tic ' + ((u.ayudas || {}).tic || 0) + ' · aporreos ' + (u.aporreos || 0) + (u.vozFalla ? ' · la voz de Bach falló ' + u.vozFalla + ' veces: revisa el volumen o la conexión' : '') : 'Ayudas: todavía sin clases';
     return '<section class="nino" data-n="' + n + '"><header><div class="av av-' + n + '">' + NOMBRES[n][0] + '</div><div class="tt"><h2>' + NOMBRES[n] + '</h2><div class="lec"><b>' + actual + '</b> · ' + sub + '</div></div><div class="anw">' + Panel.anillo(hechas, seq.length) + '<div class="un">unidad 1</div></div></header>' +
       '<div class="c1"><div class="cifras"><div><b>' + Math.round(sem) + '</b><span>min esta semana' + (u || ant ? ' <em class="' + (dif < 0 ? 'baja' : 'sube') + '">' + (dif >= 0 ? '+' : '−') + Math.abs(dif) + '</em>' : '') + '</span></div><div><b class="' + (r ? 'oro' : 'apag') + '">' + r + '</b><span>' + (r === 1 ? 'clase esta semana' : 'clases esta semana') + '</span></div><div><b>' + k.hechas.length + '</b><span>' + (k.hechas.length === 1 ? 'lección completa' : 'lecciones completas') + '</span></div></div>' +
-      '<h4>Minutos · últimos 14 días</h4>' + Panel.gMinutos(n) + '</div>' +
+      '<h4>Notas al piano · 7 días</h4>' + Panel.notas(n) + '<h4>Minutos · últimos 14 días</h4>' + Panel.gMinutos(n) + '</div>' +
       '<div class="c2"><h4>Última clase' + (u ? ' · ' + fCorta(u.fecha) : '') + '</h4><div class="flojos">' + Panel.flojos(n) + '</div><div class="ayu"><span>' + ay + '</span><button class="ver" data-n="' + n + '">Ver detalle</button></div></div></section>';
+  },
+  // del registro de notas: tocadas, solas (sin luz), con ayuda, nuevas y «a reforzar». Solo lo ve papá.
+  notas(n) {
+    const s = Registro.semana(n), nom = x => NOMBRE[x % 12];
+    return '<div class="flojos"><span>Tocadas <b>' + s.tocadas + '</b> · solas <b>' + s.solasOk + ' de ' + s.solas + '</b> · con ayuda <b>' + s.ayudadas + '</b><br>Nuevas: ' + (s.nuevas.map(nom).join(', ') || 'ninguna todavía') + ' · A reforzar: ' + (s.aReforzar.map(nom).join(', ') || 'nada') + '</span></div>';
   },
   chips() {
     const x = new Date(Dia.hoy() + 'T12:00:00'), m = Mus.info(), disp = Entrada.dispositivos.join(', ');
@@ -120,6 +130,8 @@ const Panel = {
     btn('Medir teclado', () => Panel.medir()); btn('Teclado en pantalla: ' + (G.d.ajustes.teclado ? 'sí' : 'no'), () => { G.d.ajustes.teclado = !G.d.ajustes.teclado; G.guardar(); Panel.dibujar(); });
     btn('Simular día siguiente', () => { const d = new Date(Dia.hoy() + 'T12:00:00'); d.setDate(d.getDate() + 1); Dia.fijo = G.d.diaFijo = d.toISOString().slice(0, 10); G.guardar(); lg('dia', { fijo: Dia.fijo }); Panel.dibujar(); });
     ['sarah', 'david'].flatMap(a => secuenciaDe(a).map(c => a + '|' + c + '|Probar: ' + (c === 'preludio' ? 'Preludio' : /^p\d+$/.test(c) ? 'Preludio ' + c.slice(1) : 'Lección ' + c.replace(/^l/, '')) + ' de ' + NOMBRES[a])).forEach(x => { const [a, c, t] = x.split('|'); btn(t, () => { try { sessionStorage.setItem('mp-prueba', a + ':' + c); } catch (e) { } location.href = location.pathname + location.search; }).title = 'no cuenta en el progreso'; });
+    btn('Guardar copia de las notas', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(Registro.copia())], { type: 'application/json' })); a.download = 'mi-piano-notas-' + Dia.hoy() + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); });
+    btn('Unir copia de las notas', () => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json'; i.onchange = async () => { try { alert('Se unieron ' + Registro.unir(JSON.parse(await i.files[0].text())) + ' ejercicios nuevos.'); Panel.dibujar(); } catch (e) { alert('Ese archivo no es una copia de las notas.'); } }; i.click(); });
     const z = $('.zona', p); z.innerHTML = ''; const bp = el('button', 'pel', z, 'Borrar progreso'); bp.onclick = () => { if (confirm('¿Borrar todo el progreso de Sarah y David?')) { G.borrar(); Dia.fijo = null; Panel.dibujar(); lg('borrar', {}); } }; z.insertAdjacentHTML('beforeend', cred);
   },
   medir() {

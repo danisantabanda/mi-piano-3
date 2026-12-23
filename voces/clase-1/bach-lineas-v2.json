@@ -274,5 +274,34 @@
   "texto": "Tercera hojita, la negra. Uno: repasa con tu lápiz la línea punteada de cada palito. Dos: rellena la cabeza de cada negra. Tres: toca tu piano y di tan, una vez por cada negra.",
   "prompt": "[clear] [warm] Tercera hojita, la negra. Uno: repasa con tu lápiz la línea punteada de cada palito. Dos: rellena la cabeza de cada negra. Tres: toca tu piano y di tan, una vez por cada negra.",
   "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-132",
+  "texto": "Cada latido es un tan. Toca una tecla en cada tan, ¡y canta conmigo!",
+  "prompt": "[warm] [clear] Cada latido es un tan. Toca una tecla en cada tan, ¡y canta conmigo!"
+ },
+ {
+  "id": "b-c2-008-r",
+  "texto": "Hay sonidos cortos: tan. Y sonidos largos: taaan. Con los brazos.",
+  "prompt": "[warm] [clear] Hay sonidos cortos: tan. Y sonidos largos: taaan. Con los brazos.",
+  "motivo": "sin «ahora tú»"
+ },
+ {
+  "id": "b-c3-009-r",
+  "texto": "Palma, palma, palma, y puño.",
+  "prompt": "[warm] [clear] Palma, palma, palma, y puño.",
+  "motivo": "sin «ahora tú»"
+ },
+ {
+  "id": "b-c1-118-r",
+  "texto": "Toca tú, y yo te imito.",
+  "prompt": "[warm] [clear] Toca tú, y yo te imito.",
+  "motivo": "sin «ahora tú»"
+ },
+ {
+  "id": "b-c1-074-r",
+  "texto": "RE, RE, DO.",
+  "prompt": "[warm] [clear] RE, RE, DO.",
+  "motivo": "sin «ahora tú»"
  }
 ]

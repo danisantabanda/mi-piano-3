@@ -1,0 +1,183 @@
+{
+ "nombre": "Calentamiento: cinco dedos con silencio",
+ "tipo": "pasos",
+ "rol": "bienvenida",
+ "escenario": {
+  "fondo": "sala-dia",
+  "tira": 2,
+  "kb": {
+   "grande": true,
+   "lo": 48,
+   "hi": 84
+  },
+  "bach": [
+   "rodillas",
+   "m",
+   "der"
+  ]
+ },
+ "clips": [
+  {
+   "paso": 0,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-001"
+   },
+   "inicio": 0,
+   "fijo": false,
+   "voz": "b-c3-001",
+   "dur": 5.13,
+   "id": "c1"
+  },
+  {
+   "paso": 0,
+   "pista": "teclado",
+   "v1": {
+    "demo": {
+     "notas": [
+      60,
+      62,
+      64,
+      "p",
+      65,
+      67,
+      65,
+      "p",
+      64,
+      62,
+      60,
+      "p"
+     ],
+     "bpm": 60,
+     "tic": true
+    }
+   },
+   "inicio": 5.13,
+   "fijo": false,
+   "dur": 12,
+   "dur_estimada": true,
+   "despues_de": "c1",
+   "id": "c2"
+  },
+  {
+   "paso": 1,
+   "pista": "actividad",
+   "v1": {
+    "sil": {
+     "tag": "cinco dedos con silencio, imitando",
+     "notas": [
+      60,
+      62,
+      64,
+      "p",
+      65,
+      67,
+      65,
+      "p",
+      64,
+      62,
+      60,
+      "p"
+     ],
+     "bpm": 60,
+     "min": 0.6
+    }
+   },
+   "inicio": 17.13,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
+   "tipo": "sil",
+   "despues_de": "c2",
+   "id": "c3",
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
+  },
+  {
+   "paso": 2,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-002"
+   },
+   "inicio": 17.13,
+   "fijo": false,
+   "voz": "b-c3-002",
+   "dur": 3.21,
+   "despues_de": "c3",
+   "id": "c4"
+  },
+  {
+   "paso": 2,
+   "pista": "actividad",
+   "v1": {
+    "sil": {
+     "tag": "cinco dedos con silencio, más rápido",
+     "notas": [
+      60,
+      62,
+      64,
+      "p",
+      65,
+      67,
+      65,
+      "p",
+      64,
+      62,
+      60,
+      "p"
+     ],
+     "bpm": 66,
+     "min": 0.6
+    }
+   },
+   "inicio": 20.34,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
+   "tipo": "sil",
+   "despues_de": "c4",
+   "id": "c5",
+   "inicio_nominal": true,
+   "dur_estimada_seg": 6
+  },
+  {
+   "paso": 3,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-003"
+   },
+   "inicio": 20.34,
+   "fijo": false,
+   "voz": "b-c3-003",
+   "dur": 0.81,
+   "despues_de": "c5",
+   "id": "c6"
+  },
+  {
+   "paso": 4,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c3-027"
+   },
+   "inicio": 21.15,
+   "fijo": false,
+   "voz": "b-c3-027",
+   "dur": 4.09,
+   "despues_de": "c6",
+   "id": "c7"
+  },
+  {
+   "paso": 4,
+   "pista": "espera",
+   "v1": {
+    "brazos": 4
+   },
+   "inicio": 25.24,
+   "fijo": false,
+   "dur": 4,
+   "despues_de": "c7",
+   "id": "c8"
+  }
+ ],
+ "dur": 29.24
+}

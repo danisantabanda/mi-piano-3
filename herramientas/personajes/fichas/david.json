@@ -1,0 +1,52 @@
+{
+ "id": "david",
+ "pie": [
+  800,
+  1488
+ ],
+ "salida": "salida-puente/david",
+ "hoja_caras": "",
+ "hoja_ojos": "",
+ "poses": [
+  {
+   "pose": "frente",
+   "fuente": "listos",
+   "dir": "charlas/clase-1-diseno/cuadros-academia/david"
+  },
+  {
+   "pose": "tres-cuartos",
+   "fuente": "listos",
+   "dir": "charlas/clase-1-diseno/cuadros-academia/david"
+  },
+  {
+   "pose": "saluda",
+   "fuente": "listos",
+   "dir": "charlas/clase-1-diseno/cuadros-academia/david"
+  },
+  {
+   "pose": "senala",
+   "fuente": "listos",
+   "dir": "charlas/clase-1-diseno/cuadros-academia/david"
+  },
+  {
+   "pose": "celebra",
+   "fuente": "listos",
+   "dir": "charlas/clase-1-diseno/cuadros-academia/david"
+  },
+  {
+   "pose": "piensa",
+   "fuente": "listos",
+   "dir": "charlas/clase-1-diseno/cuadros-academia/david"
+  },
+  {
+   "pose": "camina",
+   "fuente": "listos",
+   "dir": "charlas/clase-1-diseno/cuadros-academia/david"
+  },
+  {
+   "pose": "sentado",
+   "fuente": "listos",
+   "dir": "charlas/clase-1-diseno/cuadros-academia/david"
+  }
+ ]
+}

@@ -68,11 +68,11 @@ async function mBienvenida() {
     ES({ fondo: 'estudio-dia', tira: 1, kb: false, bach: null }); ninoPie(430);
   } else if (tipo === 'l1' && n === 'david') await dormir(.5);
   A.padOn(3.5); // un pad muy suave apoya la preparación y la respiración
-  // postura: cuatro gestos; Bach lo hace y lo dice, al lado el niño de la clase hace lo mismo, «Ahora tú.» y 3 s de silencio
+  // postura: cuatro gestos; Bach lo hace y lo dice, al lado el niño de la clase hace lo mismo, un silencio corto
   const parte = [['banco', 'banco', 'b-gen-p01'], ['pies', 'pies', n === 'david' ? 'b-gen-p02b' : 'b-gen-p02'], ['espalda', 'espalda', 'b-gen-p03'], ['mano', 'mano', 'b-gen-p04']];
   if (posturaCompleta(n, tipo)) {
     V.bach(null); V.limpiarPj();
-    for (let i = 0; i < parte.length; i++) { posturaVista(parte[i][0], n); V.chips(parte.map(p => [p[0], p[1]]), i); V.palabras(parte[i][1], null); await bach(parte[i][2]); await dormir(i === 0 ? 3 : 2.1); } // «Ahora tú.» solo en el primer gesto; en los demás basta la instrucción
+    for (let i = 0; i < parte.length; i++) { posturaVista(parte[i][0], n); V.chips(parte.map(p => [p[0], p[1]]), i); V.palabras(parte[i][1], null); await bach(parte[i][2]); await dormir(2.1); } // sin «Ahora tú» ni su pausa (pedido de Daniel): basta la instrucción
     quitaPostura(); V.bach('libro', 'g', 'der'); ninoPie(430);
   } else { V.bach('libro', 'g', 'der'); await bach('b-gen-011'); }
   V.chips(null); const pb5 = bach('b-gen-p05'); await respira(2); await pb5;
@@ -278,7 +278,7 @@ async function rondaCapa(capa, id, hasta) {
     } else { if (!fallo.has(i)) { fallo.add(i); if (capa > 1) R.ayuda++; } V.kb.mal(ev.n); await dormir(.5); V.kb.pista([d.n - 12], true); }
   }
   Quieto.parar(); V.kb.pista([]); V.aviso(null); await dormir(1.3);
-  V.palabras(S_() === 'sarah' ? R.aciertos + ' de ' + R.total : '¡Muy bien!'); await dormir(1.8); V.palabras(null);
+  if (S_() === 'sarah') { V.palabras(R.aciertos + ' de ' + R.total); await dormir(1.8); V.palabras(null); }
   return R;
 }
 async function ancla(id, nota, nombre) {
@@ -422,7 +422,7 @@ async function mP_LoNuevo() { // 3.3
   await bach('b-c1-090'); await ej({ tag: 'DO RE DO RE', notas: [60, 62, 60, 62], pista: 'sigue', pal: ['DO', 'RE', 'DO', 'RE'] });
   V.kb.bordes(false); V.bach('libro', 'm', 'der'); await bach('b-c1-066'); await dormir(.5);
 }
-const RONDAS_P = [['b-c1-070', 'r1 DO ×4', [60, 60, 60, 60], 'DO'], ['b-c1-071', 'r2 DO grave', [0, 1, 2, 3].map(() => ({ pc: 0, lo: 24, hi: 59, hint: 48 })), 'DO grave'], ['b-c1-090', 'r3 DO RE DO RE uno por uno', [60, 62, 60, 62], ['DO', 'RE', 'DO', 'RE']], ['b-c1-074', 'r4 RE RE DO (Mozart)', [62, 62, 60], ['RE', 'RE', 'DO']], ['b-c1-091', 'r5 DO RE DO RE suave', [60, 62, 60, 62], ['DO', 'RE', 'DO', 'RE']], ['b-c1-075', 'r6 RE RE DO suave', [62, 62, 60], ['RE', 'RE', 'DO']]]; // menos «DO, DO, DO»: desde la 3.ª ronda ya son melodías, y las dos últimas son el final de la canción de Mozart
+const RONDAS_P = [['b-c1-070', 'r1 DO ×4', [60, 60, 60, 60], 'DO'], ['b-c1-071', 'r2 DO grave', [0, 1, 2, 3].map(() => ({ pc: 0, lo: 24, hi: 59, hint: 48 })), 'DO grave'], ['b-c1-090', 'r3 DO RE DO RE uno por uno', [60, 62, 60, 62], ['DO', 'RE', 'DO', 'RE']], ['b-c1-074-r', 'r4 RE RE DO (Mozart)', [62, 62, 60], ['RE', 'RE', 'DO']], ['b-c1-091', 'r5 DO RE DO RE suave', [60, 62, 60, 62], ['DO', 'RE', 'DO', 'RE']], ['b-c1-075', 'r6 RE RE DO suave', [62, 62, 60], ['RE', 'RE', 'DO']]]; // menos «DO, DO, DO»: desde la 3.ª ronda ya son melodías, y las dos últimas son el final de la canción de Mozart
 async function rondasPreludio(a, b) {
   for (let i = a; i < b; i++) {
     const [id, tag, notas, pal] = RONDAS_P[i]; await bach(id); const c = { tag, notas, modo: 'ritmo', pista: 'sigue', pal, parejo: .25, pistaFn: i === 1 ? () => [48] : null };

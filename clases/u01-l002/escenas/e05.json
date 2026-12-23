@@ -1,0 +1,51 @@
+{
+ "nombre": "La guía en papel",
+ "tipo": "guia",
+ "rol": "guia",
+ "clips": [
+  {
+   "pista": "plantilla",
+   "plantilla": "guia",
+   "v1": {},
+   "id": "c1",
+   "inicio": 0,
+   "cubre_escena": true,
+   "tiempo_estimado": true,
+   "dur": 14.36
+  },
+  {
+   "pista": "texto_guia",
+   "v1": {
+    "hoja": "sarah-l2"
+   },
+   "id": "c2",
+   "inicio": 0,
+   "dur": 2,
+   "tiempo_estimado": true
+  },
+  {
+   "pista": "voz",
+   "v1": {
+    "voces": {
+     "sarah": [
+      "b-c2-014",
+      "b-c2-015",
+      "b-c2-016",
+      "b-c2-017"
+     ],
+     "david": [
+      "b-c2-014",
+      "b-c2-026",
+      "b-c2-027",
+      "b-c2-028"
+     ]
+    }
+   },
+   "id": "c3",
+   "inicio": 0,
+   "dur": 14.36,
+   "tiempo_estimado": true
+  }
+ ],
+ "dur": 14.36
+}

@@ -77,6 +77,8 @@ const Part = {
   },
   // la figura reacciona: verde si la tocó bien, rojo suave si no era esa
   marca(c, i, st) { Part.est = Part.est || {}; Part.est[c + ':' + i] = st; Part.dibujar(); },
+  // pentagrama vivo: pinta la nota número j (contando desde la primera que se ve)
+  avanza(j, st) { const op = Part.op; if (!op) return; let k = 0; for (let c = op.desde || 0; c < op.medidas.length; c++) for (let i = 0; i < op.medidas[c].length; i++) if (k++ === j) return Part.marca(c, i, st); },
   quitaLinea() { Part.cur = (Part.cur || 0) + 1; Part.ph = null; },
   set(o) { if (!Part.op) return; Object.assign(Part.op, o); Part.dibujar(); },
 };
@@ -87,4 +89,16 @@ V.partitura = function (op, pos) {
   Part.quitaLinea();
   if (pos && pos.escala) op.escala = pos.escala; else op.escala = op.escala || 1; Part.op = op; Part.dor = new Set(); Part.est = {}; Part.comp = -1; const sty = Part.cv.style; sty.left = ((pos && pos.x != null) ? pos.x : 40) + 'px'; sty.right = 'auto'; sty.width = (pos && pos.w ? pos.w : 1200) + 'px'; sty.top = ((pos && pos.top) || 100) + 'px'; sty.height = ((pos && pos.h) || 340) + 'px';
   Part.cv.width = 2 * parseInt(sty.width); Part.cv.height = 2 * parseInt(sty.height); Part.visible = true; Part.cv.style.opacity = 1; Part.dibujar();
+};
+
+// la figura que se escribe sola: la pluma dibuja la cabeza, la rellena y sube la plica. V.escribeFigura(null) la quita.
+V.escribeFigura = function (fig) {
+  let h = V.figE; if (!fig) { if (h) h.style.opacity = 0; return; }
+  if (!h) { h = V.figE = el('div', 'hoja', V.E); h.id = 'figura'; h.style.width = '420px'; h.style.transition = 'opacity .5s'; }
+  h.innerHTML = '<svg viewBox="0 0 420 380" style="width:100%;height:100%"><ellipse id="fig-cab" cx="185" cy="270" rx="58" ry="42" transform="rotate(-20 185 270)" fill="#1b1626" fill-opacity="0" stroke="#1b1626" stroke-width="7" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>'
+    + '<path id="fig-pli" d="M238 252 L238 60" fill="none" stroke="#1b1626" stroke-width="9" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>';
+  h.style.opacity = 1; const c = h.querySelector('#fig-cab'), p = h.querySelector('#fig-pli');
+  c.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 900, fill: 'forwards' });
+  c.animate([{ fillOpacity: 0 }, { fillOpacity: 1 }], { duration: 500, delay: 900, fill: 'forwards' });
+  p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 600, delay: 1400, fill: 'forwards' });
 };

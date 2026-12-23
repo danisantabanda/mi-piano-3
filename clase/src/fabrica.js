@@ -1,7 +1,7 @@
 // ---------- La fábrica de clases: una clase = un archivo de datos (clase/datos/*.json) ----------
 // build-clase.js mete los JSON en window.DATOS_CLASES; aquí cada «momento» del JSON se compila a una función
 // que reutiliza las piezas del motor (bach, ej, clave, ES, guiaVista, mMozart, mCierre…). Tipos de momento:
-//   bienvenida · pasos (voz, demo, ej, sost, brazos, tic, aviso, pausa) · guia · duo · cierre
+//   bienvenida · pasos (voz, demo, ej, sost, brazos, tic, aviso, pausa) · guia · duo · cierre · escena (jugable, con «ref»: clase/src/escena-<ref>.js)
 // Regla de la casa: ninguna instrucción al niño queda solo en texto (todo paso con voz lleva un id de voz).
 
 // Control del tiempo que una tecla se mantiene pulsada (para «sostén», la blanca)
@@ -48,6 +48,7 @@ async function ejPulso(c) {
   C.arr.paso = c.tag; C.arr.serial = (C.arr.serial || 0) + 1; C.arr.diag = true; C.arr.fuerza = null; C.arr.idx = 0; Esc.cola.length = 0; Quieto.poner([[20, 1], [60, 2], [180, 3]]);
   const t0 = T.vt + (c.entrada || 1), fin = () => { };
   for (let j = 0; j < N; j++) { E.push(t0 + j * b); if (j < vis) { const q = j; T.enAudio(E[j], at => A.tic(q % 4 === 0, at)); } if (Z) { const q = j; T.en(E[j] - T.vt - .6 * b, () => V.kb.pista(ZON[Z[q]], false)); } }
+  if (c.silaba) { V.marcas(N); V.palabras(new Array(N).fill(c.silaba)); } // una sílaba por tic («tan»); se enciende la que se toca a tiempo
   V.pulso.t0 = t0; V.pulso.b = b; V.pulso.act = true; if (vis < N) T.en(Math.max(0, E[vis] - T.vt - .05), () => { V.pulso.act = false; });
   C.arr.pulsos = E.slice(); C.arr.modo = 'tempo'; C.arr.tempoB = b; C.arr.esperando = E.map((_, j) => Z ? ZON[Z[j]][1] : (c.nota || 60));
   const finT = E[N - 1] + Math.max(tol, .45 * b);
@@ -56,8 +57,9 @@ async function ejPulso(c) {
     let j = -1, mejor = 1e9; for (let k = 0; k < N; k++) { if (hit[k]) continue; const d = Math.abs(ev.t - E[k]); if (d < mejor) { mejor = d; j = k; } }
     if (j < 0 || mejor > tol) { R.fallos++; continue; }
     if (Z && zonaDe(ev.n) !== Z[j]) { R.fallos++; V.kb.mal(ev.n); continue; }
-    hit[j] = true; R.aciertos++; C.arr.idx = j + 1; if (!Z) V.kb.pista([]);
+    hit[j] = true; R.aciertos++; C.arr.idx = j + 1; if (c.silaba) V.marca(j, 'ok'); if (!Z) V.kb.pista([]);
   }
+  if (c.silaba) { await dormir(.6); V.palabras(null); V.palMarcas = null; }
   V.pulso.act = false; V.kb.pista([]); Quieto.parar(); R.ok = R.aciertos >= Math.ceil(N * (c.min || .6));
   return cierraEj(R);
 }
@@ -120,19 +122,66 @@ async function ejSilencio(c) {
   return cierraEj(R);
 }
 
+// «buscar»: el niño encuentra todas las teclas de una nota (o de una lista) en el piano; la primera vez que toca cada una se dora. Aporrear tiene la salida amable de siempre.
+// c = { notas: [..] | 'todos_los_do' (do re mi fa sol la si), seg: 25 }. Devuelve { aciertos, total, ok }.
+const PC_NOTA = { do: 0, re: 2, mi: 4, fa: 5, sol: 7, la: 9, si: 11 };
+function teclasBuscadas(notas) {
+  if (Array.isArray(notas)) return notas.slice();
+  const m = /^todos_los_(do|re|mi|fa|sol|la|si)$/.exec(notas || ''); if (!m) throw new Error('buscar: notas desconocidas ' + notas);
+  const r = []; for (let n = G.d.calib.lo; n <= G.d.calib.hi; n++) if (n % 12 === PC_NOTA[m[1]] && !Ctl.esControl(n)) r.push(n); return r;
+}
+async function ejBuscar(c) {
+  const lista = teclasBuscadas(c.notas), hallados = new Set(); C.arr.esperando = lista.slice(); C.arr.paso = c.tag || 'buscar'; C.arr.modo = 'diag-do'; C.arr.diag = true; C.arr.idx = 0; C.arr.serial = (C.arr.serial || 0) + 1;
+  const fin = T.vt + (c.seg || 25); Quieto.parar();
+  while (T.vt < fin && hallados.size < lista.length) { const ev = await Esc.sig(fin - T.vt); if (!ev) break; if (aporreando(ev)) { await aporreo(); continue; } if (lista.includes(ev.n) && !hallados.has(ev.n)) { hallados.add(ev.n); V.kb.dorar(ev.n); C.arr.idx = hallados.size; } }
+  return { aciertos: hallados.size, total: lista.length, ok: hallados.size >= lista.length };
+}
+
 const Fabrica = {
   DATOS: {},
   // convierte las notas de un paso: 64 | 'MI' | { n, b }
   nota(x) { return typeof x === 'number' ? { n: x, b: 1 } : { n: x.n, b: x.b || 1 }; },
+  // estado visual del paso (clase/datos: «estado»): lo que hoy se escribe a mano en cada momento de lecciones.js. null limpia lo que el estado ponía.
+  estado(e) {
+    if (!e) return;
+    if (e.bach) V.bach(...e.bach); if (e.marcaDO !== undefined) V.kb.marcaDO(e.marcaDO); if (e.limpiarTodo) V.kb.limpiar(); if ('dedos' in e) V.kb.dedos(e.dedos); if (e.limpiar) V.kb.limpiar(e.limpiar); if ('palabras' in e) V.palabras(e.palabras);
+    if (e.teclado) V.kb.mostrar(true, e.teclado.calibrado ? { grande: !!e.teclado.grande, lo: G.d.calib.lo, hi: G.d.calib.hi } : e.teclado);
+    if ('partitura' in e) { const q = e.partitura; if (!q) V.partitura(null); else { V.partitura(q.datos, q.caja); if (q.dorado) { Part.dor = new Set(q.dorado); Part.dibujar(); } } }
+  },
+  // ¿este paso se hace? `para` (por niño) y `si_tiempo.salta_despues_de_min` (reloj de piano); devuelve 'si' | 'salta' | 'corta'
+  decide(p) {
+    if (p.para && !p.para.includes(S_())) return 'salta';
+    const t = p.si_tiempo; if (!t) return 'si';
+    if (t.corta_despues_de_min != null && pianoT() >= t.corta_despues_de_min * 60) return 'corta';
+    if (!t.nunca_salta && t.salta_despues_de_min != null && pianoT() >= t.salta_despues_de_min * 60) { if (t.registro) lg(t.registro, { paso: p.ej && p.ej.tag || '' }); return 'salta'; }
+    return 'si';
+  },
+  // elogio según el resultado del paso, una sola vez por indicador (hoy `bachDijo`)
+  async elogio(p, r, D) {
+    const e = p.elogio_si; if (!e || !r) return;
+    const cumple = e.cuando === 'falla' ? r.ok === false : e.cuando === 'ok_sin_fuerza_mala' ? r.ok && !r.fuerzaMala : !!r.ok;
+    Fabrica.dicho = Fabrica.dicho || {}; if (!cumple || (e.una_vez && Fabrica.dicho[e.una_vez])) return;
+    if (e.una_vez) Fabrica.dicho[e.una_vez] = true; await bach(e.voz);
+  },
   async paso(p, D) {
+    if (p.estado !== undefined) Fabrica.estado(p.estado);
     if (p.escena) ES(p.escena);
-    if (p.voz) { if (p.pausaAntes) await dormir(p.pausaAntes); if (p.texto) V.aviso(p.texto); await bach(p.voz); }
+    if (p.voz) { if (p.pausaAntes) await dormir(p.pausaAntes); if (p.texto) V.aviso(p.texto); await bach(p.voz, p.quedar === false ? { quedar: false } : undefined); }
     if (p.invencion) invencionSuena(p.invencion);
+    if (p.tic === null) V.tic(null);
+    if (p.pluma) A.pluma();
+    if ('escribe_figura' in p) { V.escribeFigura(p.escribe_figura); if (p.escribe_figura) { A.pluma(); await dormir(2.1); } } // 'negra' se escribe sola; null la quita
+    if (p.camara) V.plano(p.camara); // 'general' | 'primer' | 'dos' | 'hoja' | {plano,x,y,z,seg}
+    if (p.sfx) Sfx.juega(p.sfx.nombre, p.sfx.vol); // sonidos de clase/sfx/ (los de la lista SFX_IDS de build-clase.js)
+    // «pad» ('entra' | 'sale'): hueco del colchón que llegará de ECOSET; hoy la escena suena sin él
+    if (p.tic_vuela) { const t = p.tic_vuela, sg = t.seg || 1.4; try { V.tic('vuela', t.x, t.y, t.esc); } catch (e) { } await dormir(sg); try { V.tic('posado', t.x, t.y, t.esc); } catch (e) { } }
+    if (p.buscar) return ejBuscar(p.buscar);
     if (p.tic) { try { V.tic(p.tic.pose, p.tic.x, p.tic.y, p.tic.esc); } catch (e) { } }
     if (p.moz) await moz(p.moz);
     if (p.brazos) await dormir(p.brazos); // gesto con el cuerpo: Bach lo pide con voz y se espera sin medir
     if (p.demo) await clave(p.demo.notas, { bpm: p.demo.bpm || 60, tic: !!p.demo.tic, paso: p.demo.paso });
     if (p.demoLargo) { const b = 60 / p.demoLargo; T.enAudio(T.vt + .15, at => A.clave(60, at, 2 * b * .95, .85)); T.en(.15, () => V.kb.pista([60], true)); await dormir(2 * b + .5); V.kb.pista([]); }
+    if (p.hojaHtml === 'mano123') V.hoja('<div style="width:240px;height:230px;margin:10px auto">' + SVG.manoHoja([1, 2, 3]) + '</div>', { w: 300, h: 270, top: 110, left: '32%' });
     if (p.hojaHtml === 'silencio') V.hoja('<div style="width:320px;height:230px;margin:10px auto;display:flex;gap:56px;justify-content:center;align-items:flex-end"><div style="text-align:center"><svg viewBox="0 0 60 80" style="height:130px"><ellipse cx="22" cy="62" rx="16" ry="11" fill="#1b1626" transform="rotate(-20 22 62)"/><line x1="37" y1="58" x2="37" y2="8" stroke="#1b1626" stroke-width="4"/></svg><div style="font:700 30px Andika,sans-serif">tan</div></div><div style="text-align:center"><div style="height:130px;display:flex;align-items:center;justify-content:center"><div style="height:110px;width:50px">' + SVGS.silencio + '</div></div><div style="font:700 30px Andika,sans-serif">silencio</div></div></div>', { w: 380, h: 270, top: 110, left: '28%' });
     if (p.hojaHtml === 'salmo') V.hoja('<div style="width:440px;margin:18px auto;text-align:center;font:italic 600 34px/1.3 \'Cormorant Garamond\',serif;color:#3b2412">«Estad quietos, y conoced que yo soy Dios.»<div style="margin-top:14px;font:700 24px Andika,sans-serif;color:#8a1414">Salmo 46:10</div></div>', { w: 500, h: 250, top: 120, left: '26%' });
     if (p.hojaHtml === 'figuras') V.hoja('<div style="width:300px;height:230px;margin:10px auto;display:flex;gap:46px;justify-content:center;align-items:flex-end"><div style="text-align:center"><svg viewBox="0 0 60 80" style="height:130px"><ellipse cx="22" cy="62" rx="16" ry="11" fill="#1b1626" transform="rotate(-20 22 62)"/><line x1="37" y1="58" x2="37" y2="8" stroke="#1b1626" stroke-width="4"/></svg><div style="font:700 30px Andika,sans-serif">tan</div></div><div style="text-align:center"><svg viewBox="0 0 60 80" style="height:130px"><ellipse cx="22" cy="62" rx="16" ry="11" fill="#fffdf3" stroke="#1b1626" stroke-width="4" transform="rotate(-20 22 62)"/><line x1="37" y1="58" x2="37" y2="8" stroke="#1b1626" stroke-width="4"/></svg><div style="font:700 30px Andika,sans-serif">taaan</div></div></div>', { w: 360, h: 270, top: 110, left: '28%' });
@@ -152,14 +201,35 @@ const Fabrica = {
     if (p.aviso === null) V.aviso(null);
   },
   async duoAntes(m) { for (const p of (m.antes || [])) await Fabrica.paso(p, m); },
-  async pasos(m, D) { for (const p of m.pasos) { const r = await Fabrica.paso(p, D); if (r && r.ok === false && p.siFalla) await Fabrica.paso(p.siFalla, D); } },
+  // lo que un paso deja anotado: «anota» (en el reto del niño), «cuenta» (aciertos acumulados) y «atajo» (saltar repeticiones más tarde)
+  anota(p, r, R, cuentas) {
+    if (!r) return;
+    if (p.anota) { const v = p.anota.formato === '{ok}' ? !!r.ok : p.anota.formato.replace('{a}', r.aciertos).replace('{t}', r.total); const partes = p.anota.en.split('.'); if (partes.length > 1) { R[partes[0]] = R[partes[0]] || {}; R[partes[0]][partes[1]] = v; } else R[partes[0]] = v; }
+    if (p.cuenta) { const k = cuentas[p.cuenta] = cuentas[p.cuenta] || [0, 0]; k[1]++; if (r.aciertos === r.total) k[0]++; }
+    if (p.atajo === true) C.clase.atajo = !!r.ok; else if (p.atajo === 'todos') cuentas.atajo = cuentas.atajo === false ? false : !!r.ok;
+  },
+  async pasos(m, D) {
+    Fabrica.dicho = {}; const R = m.reto ? (G.d.ninos[S_()].reto = { fecha: Dia.hoy() }) : {}, cuentas = {};
+    for (const p of m.pasos) {
+      const d = Fabrica.decide(p); if (d === 'corta') break; if (d === 'salta') continue;
+      const r = await Fabrica.paso(p, D); if (r && r.ok === false && p.siFalla) await Fabrica.paso(p.siFalla, D);
+      Fabrica.anota(p, r, R, cuentas); await Fabrica.elogio(p, r, D);
+      if (p.si_ok && r && r.ok && !r.fuerzaMala) for (const q of p.si_ok) await Fabrica.paso(q, D); // celebración solo si salió todo
+    }
+    Object.keys(cuentas).forEach(k => { if (k === 'atajo') C.clase.atajo = cuentas.atajo; else R[k] = cuentas[k][0] + ' de ' + cuentas[k][1]; });
+  },
   momento(m, D) {
+    if (m.tipo === 'legado') { // andamio de la migración: llama al momento escrito en código (lecciones.js) hasta que se reescriba como datos
+      const LEG = { mBienvenida, mRepaso, mLoNuevo, mVecinas, mEstrellita, mGuia, mPractica, mMozart, mCierre };
+      if (!LEG[m.fn]) throw new Error('momento legado desconocido: ' + m.fn); return LEG[m.fn];
+    }
     if (m.tipo === 'bienvenida') return mBienvenida;
-    if (m.tipo === 'pasos') return async () => { if (m.escena) ES(m.escena); await Fabrica.pasos(m, D); };
+    if (m.tipo === 'escena') { if (!ESCENAS[m.ref]) throw new Error('escena desconocida: ' + m.ref); return Object.assign(() => ESCENAS[m.ref](Object.assign({ titulo: m.nombre }, m)), { sinArpaDespues: !!m.sin_arpa_despues }); }
+    if (m.tipo === 'pasos') return async () => { if (m.escena) ES(m.escena); await Fabrica.pasos(m, D); V.escribeFigura(null); };
     if (m.tipo === 'guia') return async () => {
       const n = S_(), id = Hojas.idDe(n, C.clase.tipo), t0 = T.vt; if (C.manos) C.manos.ult = null; ES({ fondo: 'rincon-dia', tira: 4, kb: false, bach: ['escribe', 'm', 'der'] });
       const vs = Array.isArray(m.voces) ? m.voces : (m.voces[n] || m.voces.sarah); /* cada niño puede tener sus voces de la hoja (sus bloques son otros) */ await bach(vs[0]); for (let i = 0; i < vs.length - 1; i++) { guiaVista(id, i); await decirBloque(vs[i + 1]); await esperaHoja(); }
-      reg().lapiz = (reg().lapiz || 0) + (T.vt - t0); guiaQuita(); V.hoja(null);
+      reg().lapiz = (reg().lapiz || 0) + (T.vt - t0); guiaQuita(); V.hoja(null); for (const q of (m.despues || [])) await Fabrica.paso(q, D); // pasos tras la hoja (L1: los dedos 1-2-3)
     };
     if (m.tipo === 'duo') return async () => { C.cierreDatos = null; C.duoDatos = m; C.clase.atajo = true; try { await mMozart(); } finally { C.duoDatos = null; } };
     if (m.tipo === 'cierre') return async () => { C.cierreDatos = m; await mCierre(); };

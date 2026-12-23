@@ -1,0 +1,38 @@
+/* Escena jugable «El libro de Friedemann» (1.1.3): los estilos de la escena aprobada (charlas/escena-1-1-3), encerrados bajo #el.
+   Mismas medidas (lienzo de 1600×900); las clases e ids llevan «el-» porque la app ya usa .pl, .bl, .ng o #teclado. */
+#el{--oro:#c9971a;--oro2:#e8b93c;position:absolute;inset:0;z-index:25;overflow:hidden;background:#120c08;color:#3b2412;font-family:Andika,"Trebuchet MS",Verdana,sans-serif;font-size:16px;font-weight:400;line-height:normal;letter-spacing:normal;text-align:left;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#el *{box-sizing:border-box}
+#el #el-esc{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;background:#000;opacity:0;transition:opacity .5s}
+#el.el-ver #el-esc{opacity:1}
+#el.el-quieto *{animation-play-state:paused!important}
+#el img{-webkit-user-drag:none;pointer-events:none;max-width:none}
+#el .el-pl{position:absolute;inset:-6px;overflow:hidden;opacity:0;pointer-events:none;background:#000}
+#el .el-pl img{position:absolute;left:0;top:0;width:100%;height:100%;will-change:transform}
+#el #el-negro{position:absolute;inset:-6px;background:#000;opacity:0;pointer-events:none}
+#el #el-motas{position:absolute;left:0;top:0;pointer-events:none;z-index:800}
+#el #el-libro{position:absolute;inset:0;opacity:0;pointer-events:none;overflow:hidden}
+#el #el-cam{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;perspective:2600px;perspective-origin:800px 380px;will-change:transform}
+#el #el-cam>img.el-bk{position:absolute;left:0;top:0;width:1600px;height:900px}
+#el #el-leaf{position:absolute;left:800px;top:0;width:592px;height:900px;transform-origin:0 50%;transform-style:preserve-3d}
+#el #el-leaf>div{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#el #el-leaf img{position:absolute;top:0;width:1600px;height:900px}
+#el #el-leaf .el-fr{clip-path:polygon(0 6.6%,14% 4.4%,35% 3.5%,70% 5.4%,97.5% 7.6%,97.5% 86.3%,60% 83%,28% 82.7%,10% 85.5%,0 89%)} #el #el-leaf .el-fr img{left:-800px}
+#el #el-leaf .el-rv{transform:rotateY(180deg);clip-path:polygon(100% 6.6%,86% 4.4%,65% 3.5%,30% 5.4%,3% 7.6%,3% 86.3%,40% 83%,72% 82.7%,90% 85.5%,100% 89%)} #el #el-leaf .el-rv img{left:-208px}
+#el #el-cam svg{position:absolute;left:0;top:0;overflow:visible}
+#el #el-pluma{position:absolute;left:0;top:0;width:264px;height:229px;opacity:0;filter:drop-shadow(-8px 12px 7px rgba(70,30,0,.35))}
+#el #el-luz{position:absolute;inset:0;opacity:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle at 50% 38%,rgba(255,238,180,.9),rgba(255,205,100,.35) 40%,transparent 70%)}
+#el #el-cart{z-index:900;position:absolute;left:50%;bottom:44px;max-width:1300px;padding:16px 38px 18px;text-align:center;background:linear-gradient(#faf0d0,#ecdcac);border:4px solid var(--oro);border-radius:18px;font-size:31px;line-height:1.28;box-shadow:0 8px 20px rgba(40,20,0,.35);opacity:0;transform:translate(-50%,14px);transition:opacity .3s,transform .3s,bottom .5s}
+#el #el-cart.on{opacity:1;transform:translate(-50%,0)} #el #el-cart.arriba{bottom:262px}
+#el #el-teclado{z-index:850;position:absolute;left:30px;right:30px;bottom:12px;height:226px;background:#3b2412;border-radius:16px;padding:12px 12px 0;box-shadow:0 0 0 4px var(--oro),0 10px 24px rgba(0,0,0,.5);transform:translateY(270px);transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+#el #el-teclado.on{transform:none}
+#el #el-teclado.tuyo{box-shadow:0 0 0 6px #5b8cf5,0 0 40px 12px rgba(80,135,255,.8),0 10px 24px rgba(0,0,0,.5)}
+#el #el-kb{position:relative;width:100%;height:100%}
+#el .el-bl,#el .el-ng{position:absolute;top:0;cursor:pointer;touch-action:none}
+#el .el-bl{bottom:0;background:linear-gradient(#fffdf3,#f1e6c8);border:1px solid #8a7550;border-radius:0 0 14px 14px}
+#el .el-ng{height:61%;background:linear-gradient(#3a2c20,#17100a);border-radius:0 0 6px 6px;z-index:2}
+#el .el-bl.abajo{background:linear-gradient(#ffdf7a,#eda915);box-shadow:inset 0 0 0 3px #a86f08,0 0 18px 4px rgba(255,190,40,.7);transform:translateY(5px);animation:none}
+#el .el-ng.abajo{background:linear-gradient(#e8b93c,#9a6e10);transform:translateY(5px)}
+#el .cual .el-bl:not(.abajo){animation:el-cual 1s ease-in-out infinite}
+@keyframes el-cual{50%{box-shadow:inset 0 -80px 46px -20px rgba(70,125,255,.75)}}
+@media (prefers-reduced-motion:reduce){#el .cual .el-bl:not(.abajo){animation-duration:2.4s}}
+#el-teclado{isolation:isolate} /* las negras no se salen por encima de otras capas */

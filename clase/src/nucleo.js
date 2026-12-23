@@ -289,7 +289,7 @@ const Grab = { activa: false, notas: [], t0: 0, inicio() { Grab.activa = true; G
 function alNota(ev) {
   const sim = Entrada.ultimoDispositivo === 'simulado' && ev.fuente === 'midi';
   const fuente = sim ? 'simulado' : ev.fuente;
-  if (!ev.on) { Sost.alOff(ev.nota); if ((fuente === 'midi' || fuente === 'simulado') && Mus.modo() === 'app') A.ninoOff(ev.nota); return; }
+  if (!ev.on) { Sost.alOff(ev.nota); Registro.suelta(ev.nota); if ((fuente === 'midi' || fuente === 'simulado') && Mus.modo() === 'app') A.ninoOff(ev.nota); return; }
   if (fuente !== 'midi' && fuente !== 'simulado') C.arr.teclado = true;
   if (!C.gestoAudio) { A.iniciar(); }
   const n = ev.nota, t = T.vt - A.lat(fuente) * T.vel; Sost.alOn(n);

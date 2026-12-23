@@ -1,0 +1,45 @@
+{
+ "esquema": 2,
+ "motor_min": 1,
+ "codigo": "0.1",
+ "nombre_visible": "0.1 · Llega Tic",
+ "id": "u00-p001",
+ "version": 1,
+ "unidad": "u00",
+ "nombre": "Preludio 1",
+ "titulo": "Llega Tic",
+ "para": [
+  "david"
+ ],
+ "lee": "poco",
+ "guia": "david-pre1",
+ "ext_piano": {
+  "tipo": "p1",
+  "preludio": true,
+  "obra": {
+   "id": "bach-bwv772"
+  },
+  "topes": {
+   "total_min": 20,
+   "piano_min": 15
+  },
+  "entrega_al_repaso": [
+   "hab.pulso-tic"
+  ],
+  "marca_dominado": {},
+  "arte": [
+   "sala-dia",
+   "rincon-dia",
+   "sala-velas"
+  ]
+ },
+ "escenas": [
+  "e01",
+  "e02",
+  "e03",
+  "e04",
+  "e05",
+  "e06",
+  "e07"
+ ]
+}

@@ -23,6 +23,9 @@ function ES(o) {
 const DO_ = { pc: 0 };
 const acepta = (e, n) => typeof e === 'number' ? e === n : Array.isArray(e) ? e.includes(n) : typeof e === 'function' ? e(n) : (n % 12 === e.pc && n >= (e.lo != null ? e.lo : 0) && n <= (e.hi != null ? e.hi : 127));
 const primera = e => e && e.hint != null ? e.hint : typeof e === 'number' ? e : Array.isArray(e) ? e[0] : typeof e === 'function' ? 60 : e.pc + 12 * Math.ceil(((e.lo != null ? e.lo : 60) - e.pc) / 12);
+// lo pedido, en el idioma del registro: MIDI o «cualquier:DO»
+const pedidaDe = e => typeof e === 'number' ? e : e && e.pc != null ? 'cualquier:' + NOMBRE[e.pc] : primera(e);
+const ejId = c => String(c.tag || (C.clase && C.clase.momento) || 'ejercicio').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const todas = e => typeof e === 'number' ? [e] : Array.isArray(e) ? e : typeof e === 'function' ? [] : (() => { const r = []; for (let n = e.lo != null ? e.lo : 36; n <= (e.hi != null ? e.hi : 96); n++) if (n % 12 === e.pc) r.push(n); return r; })();
 const necesita = (total, u) => Math.max(1, Math.round((u == null ? .8 : u) * total));
 // ---------- sonidos de Bach (clave) y de Tic ----------
@@ -100,11 +103,16 @@ function instruccion(c, modo) {
 }
 async function ej(c) {
   c.modo = c.modo || 'espera'; c.bpm = c.bpm || 60; const N = c.notas.length, R = { tag: c.tag || '', modo: c.modo, total: N, aciertos: 0, fallos: 0, ok: false, intentos: 0, fuera: 0, demos: 0, tic: 0 };
+  if (c.partitura_viva) { Part.est = {}; Part.dibujar(); }
   C.arr.paso = c.tag; let modo = c.modo, bpm = c.bpm, pista = c.pista || 'sigue', max = c.diag ? 1 : 4; /* hasta 4 intentos con ayuda amable; si aún no sale, salida amable y se sigue */
   C.arr.fuerza = c.fuerza || null; C.arr.esperando = c.notas.map(primera); C.arr.serial = (C.arr.serial || 0) + 1; C.arr.modo = modo; C.arr.diag = !!c.diag;
   for (let k = 1; k <= max; k++) {
     R.intentos = k; let r; if (!c.diag && !c.sinInstr && c.avisoOctava) { bach('b-oct-001'); } if (!c.diag && !c.sinInstr) V.aviso(c.avisoOctava ? 'Toca la tecla que brilla: es la misma nota, pero en la octava de la clase. Espera la cuenta de Tic.' : instruccion(c, modo)); Esc.cola.length = 0; // lo tocado mientras Bach hablaba no cuenta
-    for (;;) { r = modo === 'tempo' ? await rondaTempo(c, bpm, k, R) : await rondaEspera(c, modo === 'ritmo', pista, k, R); if (!r.reinicia) break; }
+    /* registro de notas: una fila por intento */
+    const reg_ = R.fila = Registro.abrir({ ej: ejId(c), tipo: modo === 'tempo' ? 'pulso' : 'melodia', hab: ejId(c), intento: k, guia: c.part ? 'partitura' : pista === 'ninguna' ? 'voz' : 'tecla' });
+    if (k > 1) reg_.ayuda(1);
+    try { for (;;) { r = modo === 'tempo' ? await rondaTempo(c, bpm, k, R) : await rondaEspera(c, modo === 'ritmo', pista, k, R); if (!r.reinicia) break; } reg_.cerrar('completo'); }
+    finally { reg_.cerrar('cortado'); }
     R.aciertos = r.aciertos; R.ok = r.ok; R.tiempos = r.tiempos; R.fallos += r.fallos; R.fuerzaMala = r.fuerzaMala;
     if (!r.noEntra && !c.diag) { if (Array.isArray(c.pal) && c.pal.length === N) V.palabras(c.pal); await dormir(1.3); } // deja sonar la última nota y que el niño reaccione (con el resultado nota por nota a la vista) antes de que Bach hable
     if (r.noEntra && !c.diag) { modo = 'espera'; C.arr.modo = modo; await bach('b-c1-017'); continue; }
@@ -113,8 +121,8 @@ async function ej(c) {
     if (k < max) { if (modo === 'tempo' && r.octava && r.octava >= r.fallos - (r.fuera || 0)) { /* solo falló de octava: no se frena el tempo; se avisa dónde tocar */ c.avisoOctava = true; } else if (modo === 'tempo') { bpm = Math.max(48, Math.round(bpm * .85)); if (k === 1) await bach('b-c1-034'); else await bachOTexto('b-gen-040'); } else { pista = 'sigue'; if (k >= 2 || c.pal) await bachOTexto('b-gen-040'); } if (c.fuerza && r.fuerzaMala) await bach(c.fuerza.max && c.fuerza.max <= 60 ? 'b-c1-033' : 'b-c1-031'); }
   }
   V.kb.pista([]); C.arr.esperando = []; C.arr.fuerza = null; Quieto.parar(); V.aviso(null); if (c.diag) await dormir(1.3); // el niño reacciona antes de que Bach hable
-  // refuerzo: cada ejercicio logrado se celebra (campanita + «¡Muy bien!»); cada 4.º, además, la voz de Bach: «¡Bravo! Lo lograste.»
-  if (R.ok && !c.diag && !c.sinFiesta) { C.cnt.logros = (C.cnt.logros || 0) + 1; A.pito([88, 95]); V.palabras('¡Muy bien!'); if (C.cnt.logros % 4 === 3) await bach('b-gen-037'); else await dormir(1.5); V.palabras(null); await dormir(.8); }
+  // elogio solo con voz y solo si tocó (pedido de Daniel): sin pito ni «¡Muy bien!»; cada 4.º logro, Bach dice «¡Bravo! Lo lograste.»
+  if (R.ok && !c.diag && !c.sinFiesta) { C.cnt.logros = (C.cnt.logros || 0) + 1; if (C.cnt.logros % 4 === 3) await bach('b-gen-037'); else await dormir(.8); }
   (reg().medido = reg().medido || []).push({ tag: R.tag, modo: R.modo, ok: R.ok, aciertos: R.aciertos, total: R.total, intentos: R.intentos, fallos: R.fallos, demos: R.demos });
   lg('ej', R); C.cnt.demos = (C.cnt.demos || 0) + R.demos; C.cnt.tic = (C.cnt.tic || 0) + R.tic;
   return R;
@@ -135,10 +143,12 @@ async function rondaEspera(c, ritmo, pista, intento, R0) {
       continue;
     }
     espT = 0;
-    if (aporreando(ev)) { await aporreo(); reinicia(); mostrar(); continue; }
+    if (aporreando(ev)) { R0.fila.aporreo(); await aporreo(); reinicia(); mostrar(); continue; }
+    R0.fila.nota(pedidaDe(c.notas[i]), ev.n, { ok: acepta(c.notas[i], ev.n), fuerza: ev.fuente === 'midi' || ev.fuente === 'simulado' ? ev.fuerza : null, luz: (C.arr.brillan || []).includes(ev.n) });
     if (acepta(c.notas[i], ev.n)) {
       R.aciertos++; tiempos.push(ev.t); fz.push(ev.fuerza); fallosPaso = 0; otras.length = 0; if (!c.diag) V.marca(i, falloNota[i] > 0 ? 'mal' : 'ok');
       if (c.dorar) V.kb.dorar(ev.n);
+      if (c.partitura_viva && !c.diag) Part.avanza(i, falloNota[i] > 0 ? 'mal' : 'ok'); // la nota se enciende en el pentagrama al tocarla
       if (ritmo) T.enAudio(T.vt + .15, at => A.tic(false, at));
       i++; mostrar();
     } else if (c.diag) { R.fallos++; i++; }
@@ -148,9 +158,9 @@ async function rondaEspera(c, ritmo, pista, intento, R0) {
       fallosPaso++; falloNota[i]++; R.fallos++; V.marca(i, 'mal'); C.cnt.fallos = (C.cnt.fallos || 0) + 1; lg('error', { paso: c.tag, nota: ev.n, esperada: primera(c.notas[i]) }); if (!c.diag && ev.n % 12 === primera(c.notas[i]) % 12) V.aviso('¡Casi! Esa nota es la correcta, pero en otra octava. Toca la que brilla en el teclado.');
       V.kb.mal(ev.n); const correcta = primera(c.notas[i]); if (c.ayuda4 && pista === 'ninguna') { await dormir(.1); } V.kb.pista(c.ayuda4 && pista === 'ninguna' ? c.ayuda4(i) : [correcta], true);
       await dormir(.3); T.enAudio(T.vt + .02, at => A.suave(correcta, at));
-      if (fallosPaso === 3) { R.demos++; await bach('b-gen-024'); V.habla(true); await clave(c.notas.map(primera).slice(0, 6), { bpm: c.bpm || 60, dejar: false, tic: true }); V.habla(false); mostrar(); }
-      else if (fallosPaso === 5) { R.tic++; await bach('b-gen-025'); V.tic('vuela'); await pulso(60, 2, { palmas: false }); A.pito([primera(c.notas[i]) + 24, primera(c.notas[i]) + 24]); await dormir(.5); V.tic('posado'); mostrar(); }
-      else if (fallosPaso >= 8) { i++; fallosPaso = 0; mostrar(); }
+      if (fallosPaso === 3) { R0.fila.ayuda(2); R.demos++; await bach('b-gen-024'); V.habla(true); await clave(c.notas.map(primera).slice(0, 6), { bpm: c.bpm || 60, dejar: false, tic: true }); V.habla(false); mostrar(); }
+      else if (fallosPaso === 5) { R0.fila.ayuda(2); R.tic++; await bach('b-gen-025'); V.tic('vuela'); await pulso(60, 2, { palmas: false }); A.pito([primera(c.notas[i]) + 24, primera(c.notas[i]) + 24]); await dormir(.5); V.tic('posado'); mostrar(); }
+      else if (fallosPaso >= 8) { R0.fila.omitida(pedidaDe(c.notas[i])); i++; fallosPaso = 0; mostrar(); }
     }
   }
   // «a tu ritmo»: cada espacio entre notas parejo (±20 % / ±25 % del promedio)
@@ -174,13 +184,14 @@ async function rondaTempo(c, bpm, intento, R0) {
   const finT = E[N - 1] + Math.max(tol, .45 * b); let hayNotas = 0; const falloNota = [];
   for (;;) {
     const resto = finT - T.vt; if (resto <= 0) break; const ev = await Esc.sig(resto); if (!ev) break;
-    if (aporreando(ev)) { await aporreo(); V.pulso.act = false; R.reinicia = true; return R; }
+    if (aporreando(ev)) { R0.fila.aporreo(); await aporreo(); V.pulso.act = false; R.reinicia = true; return R; }
     hayNotas++; let j = 0, mejor = 1e9; for (let k = 0; k < N; k++) { if (hit[k]) continue; const d = Math.abs(ev.t - E[k]); if (d < mejor) { mejor = d; j = k; } }
+    { const lejos = mejor === 1e9 || mejor > tol; R0.fila.nota(lejos ? null : pedidaDe(c.notas[j]), ev.n, { ok: !lejos && acepta(c.notas[j], ev.n), desfase: lejos ? null : (ev.t - E[j]) * 1000, avanza: true, fuerza: ev.fuente === 'midi' || ev.fuente === 'simulado' ? ev.fuerza : null, luz: (C.arr.brillan || []).includes(ev.n) }); }
     if (mejor === 1e9 || mejor > tol) { R.fuera++; R.fallos++; if (!c.diag) { lg('fuera-de-tiempo', { dt: +(ev.t - E[j]).toFixed(2) }); marcaJ(j, 'mal'); } continue; }
     if (acepta(c.notas[j], ev.n)) { hit[j] = true; (R.tiempos = R.tiempos || []).push(ev.t); R.aciertos++; fz.push(ev.fuerza); V.kb.pista([]); if (!c.diag) marcaJ(j, 'ok'); }
     else { R.fallos++; lg('error', { paso: c.tag, nota: ev.n, esperada: primera(c.notas[j]) }); if (ev.n % 12 === primera(c.notas[j]) % 12) { R.octava = (R.octava || 0) + 1; if (!c.diag) { V.aviso('¡Casi! Esa nota es la correcta, pero en otra octava. Toca la que brilla en el teclado.'); if (!R.octVoz) { R.octVoz = 1; bach('b-oct-002'); } } } if (!c.diag) { marcaJ(j, 'mal'); V.kb.mal(ev.n); V.kb.pista([primera(c.notas[j])], true); T.enAudio(T.vt + .25, at => A.suave(primera(c.notas[j]), at)); } }
   }
-  V.pulso.act = false; V.kb.pista([]); V.palabras(null); R.tiempos = R.tiempos || [];
+  V.pulso.act = false; V.kb.pista([]); V.palabras(null); R.tiempos = R.tiempos || []; for (let k = 0; k < N; k++) if (!hit[k]) R0.fila.omitida(pedidaDe(c.notas[k]));
   if (!hayNotas) { R.noEntra = true; if (c.diag) { await bach('b-c1-005'); } return R; }
   R.ok = R.aciertos >= necesita(N, c.umbralT || .75);
   if (c.fuerza) { const mal = fz.filter(f => (c.fuerza.max != null && f > c.fuerza.max) || (c.fuerza.min != null && f < c.fuerza.min)).length; if (mal > fz.length / 2) { R.fuerzaMala = true; R.ok = false; } }

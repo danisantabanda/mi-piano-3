@@ -1,0 +1,306 @@
+{
+ "id": "u01-l001",
+ "tipo": "l1",
+ "version": 1,
+ "unidad": "u01",
+ "nombre": "Lección 1",
+ "titulo": "El Cuaderno de Bach",
+ "para": [
+  "sarah",
+  "david"
+ ],
+ "preludio": false,
+ "textos": {
+  "b-eco-001": "Ahora, un poquito más arriba."
+ },
+ "para_avanzar": { "ej": ["final-tres", "final-tempo"], "tocadas": 39 },
+ "momentos": [
+  {
+   "tipo": "escena",
+   "nombre": "Bienvenida y primer sonido",
+   "ref": "bienvenida",
+   "sin_arpa_despues": true,
+   "planos": {"inicio": [900, 450, 1.03], "detras": [1085, 405, 1.62], "calma": [1010, 440, 1.34], "general": [800, 450, 1], "primer": [1090, 392, 1.9], "invita": [1010, 505, 1.24], "medio": [1060, 420, 1.45]},
+   "momentos": [
+    {"id": "amanece", "nombre": "Amanece", "plano_inicio": "inicio", "plano": "detras", "plano_habla": "primer", "entrada_seg": 7.6, "pasos": [0.5, 1.4, 2.3, 3.3, 4.3, 5.2, 6.4], "silencio_seg": 1.3, "voz_hola": {"sarah": "b-111-hola-s", "david": "b-111-hola-d"}, "voz": "b-111-soy"},
+    {"id": "su_sonido", "nombre": "Su primer sonido", "plano": "invita", "plano_luz": "general", "plano_despues": "medio", "voz": "b-111-toca", "voz_aviso": "b-banco-127", "aviso_seg": 8, "voz_despues": "b-111-primer"},
+    {"id": "relajarse", "nombre": "A relajarse", "plano_antes": "medio", "plano": "calma", "voz": "b-111-relaja", "voz_sigue": "b-111-especial", "voz_respira": "b-gen-p05", "respiraciones": 2, "respira_seg": 3},
+    {"id": "espalda", "nombre": "La espalda", "plano": "calma", "voz": "b-111-espalda"},
+    {"id": "pies", "nombre": "Los pies", "plano": "calma", "voz": "b-111-pies"},
+    {"id": "mano", "nombre": "La mano", "plano": "calma", "voz": "b-111-mano"},
+    {"id": "listos", "nombre": "Listos", "plano": "calma", "plano_despues": "general", "voz": "b-111-listos"}
+   ],
+   "lineas": {
+    "b-111-hola-s": "¡Hola, Sarah!",
+    "b-111-hola-d": "¡Hola, David!",
+    "b-111-soy": "Soy Johann Sebastian Bach, y voy a ser tu maestro.",
+    "b-111-toca": "Toca una tecla. La que quieras.",
+    "b-banco-127": "Cuando quieras, toca.",
+    "b-111-primer": "Ese es tu primer sonido.",
+    "b-111-relaja": "Vamos a relajarnos, y a ponernos en buena posición.",
+    "b-111-especial": "Este momento va a hacer de tu día algo especial.",
+    "b-gen-p05": "Respira conmigo.",
+    "b-111-espalda": "Espalda alta.",
+    "b-111-pies": "Pies quietos.",
+    "b-111-mano": "Y la mano redonda, como una burbuja.",
+    "b-111-listos": "Ya estamos listos."
+   },
+   "volumen": {"b-111-primer": 1.7, "b-111-toca": 1.35, "b-111-hola-s": 0.9, "b-111-hola-d": 0.85, "b-111-relaja": 1.1, "b-111-especial": 1.1, "b-gen-p05": 1.7, "b-111-espalda": 1.1, "b-111-pies": 1.1, "b-111-mano": 1.1, "b-111-listos": 1.5}
+  },
+  {
+   "tipo": "escena",
+   "nombre": "El eco",
+   "ref": "eco",
+   "planos": {"fijo": [838, 470, 1.5]},
+   "tiempos": {"pulso_seg": 0.8, "ayuda_seg": 4.5, "espera_seg": 22, "silencio_seg": 1.05, "invita_seg": 9, "repite_seg": 11},
+   "ecos": [[[60, 2]], [[60, 1], [60, 2]], [[60, 1], [62, 1], [60, 2]], [[60, 1], [62, 1], [64, 2]], [[62, 1], [64, 1], [62, 2]], [[62, 1], [64, 1], [65, 2]], [[64, 1], [65, 1], [64, 2]], [[64, 1], [65, 1], [67, 2]]],
+   "momentos": [
+    {"id": "mismo", "nombre": "Toca lo mismo", "plano": "fijo", "voz": "b-112-mismo"},
+    {"id": "reves", "nombre": "Al revés", "plano": "fijo", "voz": "b-112-reves", "voz_aviso": "b-banco-127", "veces": 3, "ejemplos": [[67, 64, 67], [60, 62, 64, 65, 67], [72, 60]]},
+    {"id": "partitura", "nombre": "Con partitura", "plano": "fijo", "voz": "b-112-escribe", "ecos": [2, 3, 5, 7], "voz_bien": "b-112-bien"},
+    {"id": "libro", "nombre": "Ese libro", "plano": "fijo", "voz": "b-112-libro"}
+   ],
+   "lineas": {
+    "b-112-mismo": "Vamos a empezar así: toca lo mismo que yo.",
+    "b-112-reves": "Y al revés: toca lo que quieras, y yo te imito.",
+    "b-banco-127": "Cuando quieras, toca.",
+    "b-112-escribe": "Otra vez yo. Pero mira: así se escribe.",
+    "b-112-bien": "Bien.",
+    "b-112-libro": "Ah… ese libro."
+   },
+   "volumen": {"b-112-mismo": 0.85, "b-112-reves": 0.85, "b-112-escribe": 0.85, "b-112-libro": 1.25, "b-112-bien": 1}
+  },
+  {"tipo": "escena", "nombre": "El libro de Friedemann", "ref": "libro",
+   "momentos": [
+    {"id": "recuerdo", "nombre": "El recuerdo", "voz_sarah": "b-c1-002", "voz_david": "b-c1-051"},
+    {"id": "nombre", "nombre": "Su nombre", "voz": "b-113-mira", "solo_seg": 8, "nombre_sarah": "b-113-nom-s", "nombre_david": "b-113-nom-d"},
+    {"id": "estrella", "nombre": "La estrella"}
+   ],
+   "lineas": {
+    "b-c1-002": "En 1720 empecé un cuaderno para mi hijo Friedemann. Hoy empiezo el tuyo, Sarah.",
+    "b-c1-051": "Hace mucho empecé un cuaderno para mi hijo Friedemann. Hoy empiezo el tuyo, David.",
+    "b-113-mira": "Toca, y mira.",
+    "b-113-nom-s": "Sarah.",
+    "b-113-nom-d": "David."
+   },
+   "volumen": {}
+  },
+  {
+   "tipo": "escena",
+   "nombre": "Estrellita",
+   "ref": "estrellita",
+   "sin_arpa_despues": true,
+   "planos": {"fijo": [838, 470, 1.5]},
+   "tiempos": {"paso_seg": 0.72, "pulso_nino_seg": 0.8, "brilla_fuerte_seg": 4, "aviso_seg": 16, "repite_seg": 14},
+   "octava": -12,
+   "momentos": [
+    {"id": "conoces", "nombre": "Esta la conoces", "plano": "fijo", "voz": "b-114-conoces", "negras": 8},
+    {"id": "conmigo", "nombre": "Tócala conmigo", "plano": "fijo", "voz": "b-114-conmigo", "voz_aviso": "b-banco-127"},
+    {"id": "estrellas", "nombre": "Las estrellas", "plano": "fijo", "voz": "b-114-completa", "estrellas": 6}
+   ],
+   "lineas": {
+    "b-114-conoces": "Esta la conoces.",
+    "b-114-conmigo": "Ahora tócala conmigo. Sigue la luz.",
+    "b-banco-127": "Cuando quieras, toca.",
+    "b-114-completa": "Tocaste una canción completa."
+   }
+  },
+  {
+   "tipo": "escena",
+   "nombre": "El pulso",
+   "ref": "pulso",
+   "melodia": [60, 62, 64, 62],
+   "figura": {"nombre": "la negra", "silaba": "tan"},
+   "planos": {"general": [800, 450, 1], "primer": [655, 372, 1.95], "dos": [760, 505, 1.22], "hoja": [960, 505, 1.2]},
+   "cuenta": ["t-gen-001", "t-gen-002", "t-gen-003", "t-gen-004"],
+   "momentos": [
+    {"id": "corazon", "nombre": "El corazón", "plano": "primer", "voz": "b-c1-009", "latidos": 5},
+    {"id": "con_tic", "nombre": "Con Tic", "plano": "dos", "voz": "b-c1-109", "bpm": 60, "tics": 16},
+    {"id": "despacio", "nombre": "Despacio", "plano": "dos", "voz": "b-c1-012", "bpm": 48, "tics": 8},
+    {"id": "rapido", "nombre": "Rápido", "plano": "dos", "voz": "b-c1-013", "bpm": 104, "tics": 16, "minimo": 8, "voz_mal": "b-banco-061"},
+    {"id": "tan", "nombre": "Tan", "plano": "primer", "plano_despues": "dos", "voz": "b-c1-132", "bpm": 60, "tics": 8, "canto": true},
+    {"id": "ritmo", "nombre": "A tu ritmo", "plano": "hoja", "voz": "b-c1-017", "voz_aviso": "b-banco-127"},
+    {"id": "cuenta", "nombre": "Con la cuenta", "plano": "hoja", "voz": "b-c1-018", "bpm": 60, "bpm_reintento": 52, "voz_reintento": "b-banco-070", "voz_bien": "b-c1-062", "voz_mal": "b-banco-061"},
+    {"id": "negra", "nombre": "La negra", "plano": "hoja", "voz": "b-c1-019"}
+   ],
+   "lineas": {
+    "b-c1-009": "Toda la música tiene un corazón que late. Se llama pulso.",
+    "b-c1-109": "Una tecla, un tic. Toca con Tic, con el dedo que quieras.",
+    "b-c1-012": "Ahora más despacio.",
+    "b-c1-013": "Ahora más rápido.",
+    "b-c1-132": "Cada latido es un tan. Toca una tecla en cada tan, ¡y canta conmigo!",
+    "b-c1-017": "Ahora a tu ritmo. Cuatro tan, parejitos.",
+    "b-c1-018": "Ahora con Tic. Él cuenta, y tú entras.",
+    "b-c1-062": "Tus cuatro tan quedaron parejitos, con Tic.",
+    "b-c1-019": "Se escribe así: la negra, y dice tan. Su cabeza va rellena, no hueca.",
+    "b-banco-070": "Otra vez, con Tic.",
+    "b-banco-061": "Así se aprende: probando.",
+    "b-banco-127": "Cuando quieras, toca.",
+    "t-gen-001": "un",
+    "t-gen-002": "dos",
+    "t-gen-003": "tres",
+    "t-gen-004": "cuá"
+   }
+  },
+  {
+    "tipo": "escena", "nombre": "DO, RE y MI", "ref": "doremi",
+    "figura": {"nombre": "la negra"},
+    "planos": {"fijo": [838, 470, 1.5]},
+    "tiempos": {"pulso_seg": 0.8, "antes_seg": 0.04, "juntas_seg": 3, "ayuda_seg": 4.5, "espera_seg": 22, "invita_seg": 16},
+    "voz_aviso": "b-banco-127",
+    "frases": [
+      {"voz": "b-116-c1", "notas": [[60, 1], [62, 1], [64, 2]]},
+      {"voz": "b-116-c2", "notas": [[64, 1], [62, 1], [60, 2]]},
+      {"voz": "b-116-c3", "notas": [[60, 1], [62, 1], [64, 1], [62, 1], [60, 2]]},
+      {"voz": "b-116-c4", "notas": [[64, 1], [62, 1], [60, 1], [62, 1], [64, 2]]}
+    ],
+    "momentos": [
+      {"id": "negras", "nombre": "Las dos negras", "plano": "fijo", "voz": "b-116-busca", "pistas": [[9, [61, 63]]]},
+      {"id": "casa", "nombre": "La casa de DO", "plano": "fijo", "voz": "b-116-casa", "pista_seg": 1.5, "voz_otro": "b-116-otro", "pista_otro_seg": 6, "pista_tecla_seg": 11},
+      {"id": "vecinas", "nombre": "Las vecinas", "plano": "fijo", "voz": "b-116-vecina", "pista_seg": 1.3, "voz_mi": "b-116-mi", "pista_mi_seg": 0.25},
+      {"id": "canta", "nombre": "Canta y toca", "plano": "fijo", "voz": "b-116-canta", "voz_bien": "b-112-bien"},
+      {"id": "cuaderno", "nombre": "Al cuaderno", "plano": "fijo", "estrellas": 4}
+    ],
+    "lineas": {
+      "b-116-busca": "Busca dos negras juntas… ahora tócalas.",
+      "b-116-casa": "Aquí al lado vive DO.",
+      "b-116-otro": "Busca otro.",
+      "b-116-vecina": "Y sus vecinas: RE…",
+      "b-116-mi": "…y MI.",
+      "b-116-canta": "Canta y toca, igual que yo.",
+      "b-116-c1": "DO, RE, MI",
+      "b-116-c2": "MI, RE, DO",
+      "b-116-c3": "DO, RE, MI, RE, DO",
+      "b-116-c4": "MI, RE, DO, RE, MI",
+      "b-112-bien": "Bien.",
+      "b-banco-127": "Cuando quieras, toca."
+    }
+  },
+  {
+   "tipo": "escena",
+   "nombre": "Hora del lápiz",
+   "ref": "lapiz",
+   "tiempos": {"minimo_seg": 0.8, "aviso_seg": 180, "pausa_seg": 240},
+   "voz_aviso": "b-gen-029",
+   "tema": [[72, 0], [72, 1], [79, 2], [79, 3], [81, 4], [81, 5], [79, 6], [79, 7], [77, 8], [77, 9], [76, 10], [76, 11], [74, 12], [74, 13], [76, 13.75], [72, 14], [79, 16], [79, 17], [77, 18], [77, 19], [76, 20], [76, 21], [74, 22], [74, 23], [79, 24], [79, 25], [77, 26], [77, 27], [76, 28], [76, 29], [77, 29.75], [76, 30], [74, 31]],
+   "momentos": [
+    {"id": "hora", "nombre": "Hora del lápiz", "voz": "b-117-lapiz"},
+    {"id": "manos", "nombre": "Tus manos", "voz": "b-117-dedos", "voz_sigue": "b-117-termina"},
+    {"id": "colores", "nombre": "DO, RE y MI", "voz": "b-117-colorea"},
+    {"id": "negra", "nombre": "La negra", "voz": "b-117-rellena"},
+    {"id": "mozart", "nombre": "Llega Mozart", "voz": "b-117-yo", "paso_seg": 0.36}
+   ],
+   "lineas": {
+    "b-117-lapiz": "Hora del lápiz. Toma tu hoja y tus colores.",
+    "b-117-dedos": "Escribe el número de cada dedo, como en la pantalla.",
+    "b-117-termina": "Cuando termines, toca una tecla.",
+    "b-117-colorea": "Colorea DO de rojo… RE de naranja… y MI de amarillo.",
+    "b-117-rellena": "Rellena las cuatro negras.",
+    "b-117-yo": "Yo también terminé.",
+    "b-gen-029": "¿Terminaste? Toca cualquier tecla."
+   }
+  },
+  {
+    "tipo": "escena",
+    "nombre": "El dúo con Mozart",
+    "ref": "mozart",
+    "planos": { "lejos": [1040, 500, 1.25], "cerca": [1075, 430, 1.55], "piano": [838, 470, 1.5], "dos": [850, 470, 1.13] },
+    "tiempos": { "paso_seg": 0.6, "puerta_paso_seg": 0.36, "brilla_fuerte_seg": 4, "aviso_seg": 16, "repite_seg": 14 },
+    "octava": -12,
+    "frases": [[0, 10, 16], [16, 20, 24], [24, 28, 32], [32, 42, 48]],
+    "momentos": [
+      { "id": "puerta", "nombre": "La puerta", "plano": "lejos", "negras": 8 },
+      { "id": "mozart", "nombre": "Mozart", "plano_antes": "lejos", "plano": "cerca", "camara_seg": 8, "voz_hola": { "sarah": "m-118-hola-s", "david": "m-118-hola-d" }, "voz_soy": "m-118-soy", "voz_sabes": "m-118-sabes" },
+      { "id": "duo", "nombre": "El dúo", "plano": "piano", "camara_seg": 1.1, "voz": "m-118-final", "voz_aviso": "m-118-final" },
+      { "id": "tres", "nombre": "Los tres", "plano": "dos", "camara_seg": 2.2, "voz_bien": "m-118-bonito", "voz_tres": "b-118-tres" }
+    ],
+    "lineas": {
+      "m-118-hola-s": "¡Hola, Sarah!",
+      "m-118-hola-d": "¡Hola, David!",
+      "m-118-soy": "Soy Wolfgang Amadeus Mozart.",
+      "m-118-sabes": "Bach me contó que ya sabes DO, RE y MI. ¡Vamos a tocar juntos!",
+      "m-118-final": "Yo empiezo la frase… y tú tocas el final.",
+      "m-118-bonito": "¡Qué bonito terminaste la canción!",
+      "b-118-tres": "Ahora… los tres."
+    }
+  },
+  {
+   "tipo": "escena",
+   "nombre": "El final, los tres juntos",
+   "ref": "final",
+   "planos": {
+    "dos": [
+     850,
+     470,
+     1.13
+    ]
+   },
+   "tiempos": {
+    "paso_seg": 0.72,
+    "brilla_seg": 2,
+    "brilla_fuerte_seg": 4.5,
+    "tempo_min_seg": 0.88,
+    "tempo_max_seg": 1.15,
+    "tempo_factor": 1.2
+   },
+   "octava": -12,
+   "minimo_ok": 0.7,
+   "momentos": [
+    {
+     "id": "terminar",
+     "nombre": "Para terminar",
+     "voz": "b-119-terminar"
+    },
+    {
+     "id": "tres",
+     "nombre": "Los tres"
+    },
+    {
+     "id": "tempo",
+     "nombre": "Con Tic, a tempo",
+     "voz": "b-119-tempo"
+    },
+    {
+     "id": "aplauso",
+     "nombre": "El aplauso",
+     "voz_bravo": {
+      "sarah": "b-119-bravo-s",
+      "david": "b-119-bravo-d"
+     }
+    },
+    {
+     "id": "venia",
+     "nombre": "La venia"
+    }
+   ],
+   "lineas": {
+    "b-119-terminar": "Para terminar, vamos a tocar la canción completa. Tú llevas la melodía, y nosotros te acompañamos.",
+    "b-119-tempo": "¡Muy bien! Ahora viene Tic, y la tocamos a tempo. Escucha su pulso, y entra con él.",
+    "b-119-bravo-s": "¡Bravo, Sarah!",
+    "b-119-bravo-d": "¡Bravo, David!"
+   }
+  },
+  {
+    "tipo": "escena",
+    "nombre": "El cierre",
+    "ref": "cierre",
+    "planos": {"cerca": [640, 430, 1.22], "dos": [800, 450, 1], "salida": [860, 430, 1.08]},
+    "tiempos": {"ayuda_seg": 4, "cierra_solo_seg": 4},
+    "paginas": {"de": "Cuaderno de", "figura": "la negra", "notas": ["DO", "RE", "MI"], "cancion": "Estrellita", "sello": "JSB"},
+    "momentos": [
+      {"id": "vela", "nombre": "La vela", "plano_antes": "cerca", "plano": "dos", "camara_seg": 3.6, "voz": "b-1110-mira"},
+      {"id": "paginas", "nombre": "Sus páginas", "voz": "b-1110-tuya"},
+      {"id": "ultimo_do", "nombre": "El último DO", "voz": "b-1110-toca"},
+      {"id": "hasta_pronto", "nombre": "Hasta pronto", "plano": "dos", "plano_despues": "salida", "camara_seg": 9, "voz_hola": {"sarah": "b-1110-pronto-s", "david": "b-1110-pronto-d"}, "voz": "b-1110-otra"}
+    ],
+    "lineas": {
+      "b-1110-mira": "Mira todo lo que hiciste hoy.",
+      "b-1110-tuya": "Esta página ya es tuya.",
+      "b-1110-toca": "Toca un DO, y cerramos el cuaderno.",
+      "b-1110-pronto-s": "Hasta pronto, Sarah.",
+      "b-1110-pronto-d": "Hasta pronto, David.",
+      "b-1110-otra": "Te espera otra página."
+    }
+  }
+ ]
+}
