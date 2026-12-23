@@ -239,6 +239,8 @@ Lo nuevo: el pulso y la negra «tan» (nombrados después de tocarlos); DO, RE y
 | 0:35 | **Repaso, 3 ítems de Preludios distintos, sin ayuda:** (1) el pulso con Tic a 60, cualquier tecla, 8 tics (b-gen-b027; P1) · (2) un DO en su casita, abajo y arriba (b-c1-065 con Sansón y con Tic; P5) · (3) DO RE con los dedos 1 y 2, suave y luego fuerte (b-c1-090, b-gen-b151, b-gen-b152; P4 y P6) | nada brilla; pluma y tambor como dibujos | (1) ≥5 de 8 a tiempo · (2) DO en la zona, 2 de 2 · (3) notas y fuerza en rango. 8 s sin tocar: sigue sin frase |
 | 1:35–1:45 | — | — | Margen |
 
+**Saludo de David en la 1.1.1 (propuesta, 22-dic; decide Daniel):** misma escena que Sarah, como reencuentro: b-c1-135, sin b-c1-139 («Soy Bach…») porque ya se presentó en 0.1, plantilla b-gen-b147 + bp8-009 + b-gen-b148, y sin b-c1-137 («tu primer sonido»): después de su tecla, b-gen-022.
+
 **Regla de postura (J):** los 4 gestos completos en las **3 primeras lecciones de cada niño** (Sarah: L1–L3; David: P1–P3) y tras una semana sin clase; después, b-gen-011.
 **Lección repetida:** b-gen-035, b-gen-038; no se repite la bienvenida del cuaderno ni la escena del libro.
 **b-c1-094** («¿Te acuerdas de RE…? Hoy conocerás a MI.») **queda sin uso**: ninguna bienvenida anuncia lo nuevo; las que no son la primera usan la plantilla (b-gen-b147 + gancho de ayer + b-gen-b148).
@@ -644,6 +646,12 @@ Para: **S** = solo Sarah (ecos de entrada o primer día) · **D·L1** = solo Dav
 | b-c1-039 | los dos | Cantemos el comienzo con la, la, la. | [cheerful] [warm] |
 | b-c1-040 | los dos | Tus notas brillan en dorado: MI, MI, RE, RE, DO. | [excited] [encouraging] |
 | b-c1-133 | los dos (propuesta; sin voz hasta revisar ese momento) | Sigue las teclas que brillan: MI, MI, RE, RE, DO. | [excited] [encouraging] |
+| b-c1-134 | S, 1.1.1 (`hola-s`); nombre en grabación suelta | ¡Hola, Sarah! | [warm] [joyful] |
+| b-c1-135 | D, 1.1.1 (`hola-d`); nombre en grabación suelta | ¡Hola, David! | [warm] [joyful] |
+| b-c1-136 | los dos, 1.1.1 (`toca`) | Toca una tecla. La que quieras. | [warm] [inviting] |
+| b-c1-137 | S, 1.1.1 (`primer`); David no lo oye aquí | Ese es tu primer sonido. | [tender] |
+| b-c1-138 | los dos, 1.1.1 (`musico`) | ¡Así suena un músico! | [excited] [proud] |
+| b-c1-139 | S, 1.1.1 (`soy-bach`); David ya lo oyó en 0.1 | Soy Johann Sebastian Bach, y voy a ser tu maestro. | [warm] |
 | b-c1-041 | los dos (entradas 1 y 3) | Te toca: MI, MI, RE, RE, DO. | [softly] [encouraging] |
 | b-c1-042-s | S | Hoy aprendiste el pulso, DO, RE y MI, Sarah. | [warm] [proud] |
 | b-c1-042-d | D·L1 (lo nuevo de ese día) | Hoy aprendiste MI y la negra, que dice tan, David. | [warm] [proud] |
