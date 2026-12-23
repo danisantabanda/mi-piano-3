@@ -26,6 +26,8 @@ Autor: Guardián de juego · 15-dic · decisión del Cerebro: se respeta lo que 
 - El texto de la tarjeta de RE no dice «mañana» sino «Adelantar la siguiente lección».
 - Si no hay siguiente lección (fin de unidad), RE no se ofrece y la voz es b-fin-001/002 como hoy.
 
+- (23-dic) RE solo se ofrece si `Registro.puedeAvanzar` de la clase de hoy (ver `registro-de-notas.md` §3).
+
 **Criterios de prueba:** (a) un solo RE no cambia de pantalla; (b) RE, RE → entra a la siguiente y Bach dice b-gen-047; (c) RE, DO → desarma; (d) 6 s sin segunda → desarma; (e) en la pantalla nunca suena b-gen-036; (f) el niño simulado que aporrea no arranca clase.
 
 ## 2. Estrellas 2 de 3 y elogio seguido
