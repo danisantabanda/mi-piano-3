@@ -9,7 +9,8 @@ const ESCENAS = { pulso: { corazon: { latidos: [1, 16], v: ['voz'] }, con_tic: {
   ritmo: { v: ['voz', 'voz_aviso'] }, cuenta: { bpm: 1, bpm_reintento: [30, 200], v: ['voz', 'voz_reintento', 'voz_bien', 'voz_mal'] }, negra: { v: ['voz'] } },
   bienvenida: { amanece: { p: ['plano_inicio', 'plano', 'plano_habla'], entrada_seg: [2, 20], silencio_seg: [0, 10], v: ['voz_hola', 'voz'] }, su_sonido: { p: ['plano', 'plano_luz', 'plano_despues'], aviso_seg: [3, 60], v: ['voz', 'voz_aviso', 'voz_despues'] },
     relajarse: { p: ['plano_antes', 'plano'], respiraciones: [1, 6], respira_seg: [2, 8], v: ['voz', 'voz_sigue', 'voz_respira'] }, espalda: { p: ['plano'], v: ['voz'] }, pies: { p: ['plano'], v: ['voz'] }, mano: { p: ['plano'], v: ['voz'] }, listos: { p: ['plano', 'plano_despues'], v: ['voz'] } },
-  eco: { mismo: { v: ['voz'] }, reves: { veces: [1, 8], v: ['voz', 'voz_aviso'] }, partitura: { v: ['voz', 'voz_bien'] }, libro: { v: ['voz'] } } };
+  eco: { mismo: { v: ['voz'] }, reves: { veces: [1, 8], v: ['voz', 'voz_aviso'] }, partitura: { v: ['voz', 'voz_bien'] }, libro: { v: ['voz'] } },
+  estrellita: { conoces: { v: ['voz'] }, conmigo: { v: ['voz', 'voz_aviso'] }, estrellas: { v: ['voz'] } } };
 function validarEscena(m, q, errs) {
   const tipos = ESCENAS[m.ref]; if (!tipos) { errs.push(q + ': escena desconocida ' + m.ref); return; }
   const L = m.lineas || {}, num = (x, a, b) => typeof x === 'number' && x >= a && x <= b;
@@ -29,6 +30,11 @@ function validarEscena(m, q, errs) {
       if (x.id === 'partitura' && !(Array.isArray(x.ecos) && x.ecos.length && x.ecos.every(i => (m.ecos || [])[i]))) errs.push(q + ': «partitura.ecos» son posiciones de «ecos» (desde 0)');
       if (x.id === 'reves' && !(Array.isArray(x.ejemplos) && x.ejemplos.length && x.ejemplos.every(e => Array.isArray(e) && e.length && e.length <= 8 && e.every(n => num(n, 60, 72))))) errs.push(q + ': «reves.ejemplos» son frases de 1 a 8 notas entre 60 y 72');
     });
+  }
+  if (m.ref === 'estrellita') {
+    const TM = m.tiempos || {}; for (const [k, a, b] of [['paso_seg', .3, 2], ['pulso_nino_seg', .3, 2], ['brilla_fuerte_seg', 2, 30], ['aviso_seg', 6, 60], ['repite_seg', 6, 60]]) if (!num(TM[k], a, b)) errs.push(q + ': «tiempos.' + k + '» entre ' + a + ' y ' + b);
+    if (m.octava !== -12) errs.push(q + ': «octava» es -12 (el teclado de la escena es DO4–DO5)');
+    (m.momentos || []).forEach(x => { if (x.id === 'conoces' && !num(x.negras, 1, 48)) errs.push(q + ': «conoces.negras» entre 1 y 48'); if (x.id === 'estrellas' && !num(x.estrellas, 1, 8)) errs.push(q + ': «estrellas.estrellas» entre 1 y 8 (pocas)'); });
   }
   Object.entries(m.planos || {}).forEach(([k, p]) => { if (!Array.isArray(p) || p.length !== 3 || !num(p[0], 0, 1600) || !num(p[1], 0, 900) || !num(p[2], 1, 4)) errs.push(q + ': plano ' + k + ' debe ser [x, y, acercamiento]'); });
   (m.momentos || []).forEach(x => {

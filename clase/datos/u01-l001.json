@@ -85,6 +85,26 @@
    "volumen": {}
   },
   {
+   "tipo": "escena",
+   "nombre": "Estrellita",
+   "ref": "estrellita",
+   "sin_arpa_despues": true,
+   "planos": {"fijo": [838, 470, 1.5]},
+   "tiempos": {"paso_seg": 0.72, "pulso_nino_seg": 0.8, "brilla_fuerte_seg": 4, "aviso_seg": 16, "repite_seg": 14},
+   "octava": -12,
+   "momentos": [
+    {"id": "conoces", "nombre": "Esta la conoces", "plano": "fijo", "voz": "b-114-conoces", "negras": 8},
+    {"id": "conmigo", "nombre": "Tócala conmigo", "plano": "fijo", "voz": "b-114-conmigo", "voz_aviso": "b-banco-127"},
+    {"id": "estrellas", "nombre": "Las estrellas", "plano": "fijo", "voz": "b-114-completa", "estrellas": 6}
+   ],
+   "lineas": {
+    "b-114-conoces": "Esta la conoces.",
+    "b-114-conmigo": "Ahora tócala conmigo. Sigue la luz.",
+    "b-banco-127": "Cuando quieras, toca.",
+    "b-114-completa": "Tocaste una canción completa."
+   }
+  },
+  {
    "tipo": "pasos",
    "nombre": "Repaso",
    "reto": true,
