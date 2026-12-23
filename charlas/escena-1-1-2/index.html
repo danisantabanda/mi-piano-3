@@ -63,6 +63,7 @@ html,body{margin:0;height:100%;background:var(--fd);color:var(--tinta);font-fami
 #brillo{position:absolute;left:800px;top:520px;width:1000px;height:560px;margin:-280px -500px;opacity:0;mix-blend-mode:screen;background:radial-gradient(closest-side,rgba(255,236,170,.95),rgba(255,205,90,.5) 45%,transparent)}
 #burb{position:absolute;left:0;top:0;width:124px;height:124px;margin:-62px;border-radius:50%;opacity:0;border:3px solid rgba(74,126,226,.85);background:radial-gradient(circle at 32% 28%,#fff 0 8%,rgba(255,255,255,.4) 16%,rgba(150,205,255,.3) 45%,rgba(105,160,255,.55) 76%,rgba(240,160,235,.85) 94%);box-shadow:0 0 26px 4px rgba(130,185,255,.95)}
 @media (prefers-reduced-motion:reduce){.bl.pide,.cual .bl:not(.abajo){animation-duration:2.4s}}
+#cP{transition:opacity .6s}#cP.va{opacity:0}
 </style></head><body>
 <div id="marco"><div id="esc">
  <div class="capa" id="cF"><img class="bg" src="a/dia-blur.webp" alt=""></div>
@@ -200,9 +201,9 @@ const MOM=[
 ['Al revés',async()=>{tecl(true);await dorm(.3);await dice('reves',.1);for(let k=0;k<IMITA;k++)await imita(k)}],
 ['Con partitura',async()=>{tecl(true);await dorm(.3);escribe(ECOS[ESCRITOS[0]]);$('#cart').classList.add('sobre');await dice('escribe',.2);for(const i of ESCRITOS){escribe(ECOS[i]);await dorm(.25);await eco(ECOS[i],true)}if(S.ultima)await dice('bien',.15)}],
 ['Ese libro',async()=>{tecl(true);const e=tec[S.ultima||67],x=e?42+e.offsetLeft+e.offsetWidth/2:800,t=now();S.z=0;
-  S.bur={x,y:760,x1:800,y1:500,z:.5,z1:1.25,t,n:t,d:3.6,alto:330};padEntra();await dorm(.7);$('#hoja').classList.remove('on');turno(null);S.libB=1;await dorm(1.5);tecl(false);await dorm(1.3);S.bur.fin=now()+.6;S.briB=1.5;await dorm(1.3);S.bur=null;S.briB=.8;$('#cart').classList.remove('sobre');await dice('libro',1.2);padSale(2.4);await dorm(1.6)}]
+  S.bur={x,y:760,x1:800,y1:500,z:.5,z1:1.25,t,n:t,d:3.6,alto:330};padEntra();await dorm(.35);$('#hoja').classList.remove('on');turno(null);tecl(false);$('#cP').classList.add('va');await dorm(.85);S.libB=1;await dorm(1.75);S.bur.fin=now()+.6;S.briB=1.5;await dorm(1.3);S.bur=null;S.briB=.8;$('#cart').classList.remove('sobre');await dice('libro',1.2);padSale(2.4);await dorm(1.6)}]
 ];
-function limpia(){vuelta++;prog=[];for(const s of fuentes)try{s.stop()}catch(e){}fuentes.clear();padSale(.05);Object.keys(viv).forEach(k=>{delete viv[k]});for(const k in tec)tec[k].classList.remove('abajo','pide');oye=oyeS=null;turno(null);$('#kb').classList.remove('cual');S.habla=null;S.bur=null;S.pista=false;S.ultima=0;S.lib=S.libB=S.bri=S.briB=0;pose(null);$('#cart').classList.remove('on');$('#hoja').classList.remove('on');$('#cart').classList.remove('sobre')}
+function limpia(){vuelta++;prog=[];for(const s of fuentes)try{s.stop()}catch(e){}fuentes.clear();padSale(.05);Object.keys(viv).forEach(k=>{delete viv[k]});for(const k in tec)tec[k].classList.remove('abajo','pide');oye=oyeS=null;turno(null);$('#kb').classList.remove('cual');S.habla=null;S.bur=null;S.pista=false;S.ultima=0;S.lib=S.libB=S.bri=S.briB=0;pose(null);$('#cart').classList.remove('on');$('#hoja').classList.remove('on');$('#cart').classList.remove('sobre');$('#cP').classList.remove('va')}
 async function corre(i){
   const mio=++pedido;await abrirAudio();if(mio!==pedido)return;pausa=false;pinta();limpia();$('#tapa').classList.add('no');await new Promise(r=>setTimeout(r,30));if(mio!==pedido)return;
   try{for(let k=i;k<MOM.length;k++){act=k;pinta();await MOM[k][1]()}act=-1;pinta();$('#tapa h1').textContent='Fin de la escena';$('#tapa p').textContent='Sigue el libro de Friedemann.';$('#tapa').classList.remove('no')}catch(e){if(!(e instanceof Fuera))throw e}}
