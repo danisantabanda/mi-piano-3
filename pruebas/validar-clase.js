@@ -39,11 +39,14 @@ function validarEscena(m, q, errs) {
     for (const k of ['latidos', 'minimo', 'bpm_reintento', 'entrada_seg', 'silencio_seg', 'aviso_seg', 'respiraciones', 'respira_seg', 'veces']) if (R[k] && !num(x[k], R[k][0], R[k][1])) errs.push(d + ': «' + k + '» entre ' + R[k][0] + ' y ' + R[k][1]);
     R.v.forEach(k => k === 'voz_hola' ? (D_PARA.forEach(n => linea((x[k] || {})[n], d + ' (' + n + ')'))) : linea(x[k], d));
     if (x.id === 'amanece' && !(Array.isArray(x.pasos) && x.pasos.every(t => num(t, 0, x.entrada_seg)))) errs.push(d + ': «pasos» son los instantes de cada pisada, dentro de la entrada');
+    if (R.solo_seg && !num(x.solo_seg, 3, 60)) errs.push(d + ': «solo_seg» entre 3 y 60');
     if (x.canto && x.bpm !== 60) errs.push(d + ': el canto está grabado a 60 (bpm debe ser 60)');
   });
   Object.entries(L).forEach(([id, t]) => { if (!['clase-1/bach', 'clase-1/mozart', 'clase-1/tic', 'banco'].some(c => fs.existsSync(path.join(ROOT, 'voces', c, id + '.mp3')))) errs.push(q + ': línea sin audio mp3: ' + id); if (PROHIBIDAS.test(t)) errs.push(q + ': línea «' + id + '» con palabra prohibida'); });
 }
 const D_PARA = ['sarah', 'david'];
+// «libro» (1.1.3): fotos fijas, sin planos de cámara; la voz del recuerdo y la del nombre vienen una por niño
+ESCENAS.libro = { recuerdo: { p: [], v: ['voz_sarah', 'voz_david'] }, nombre: { p: [], solo_seg: true, v: ['voz', 'nombre_sarah', 'nombre_david'] }, estrella: { p: [], v: [] } };
 const PROHIBIDAS = /\b(pega|pegar|pegatina|recorta|recortar|tijera)/i; // regla 11: guías solo con lápiz y colores
 const dur = JSON.parse(fs.readFileSync(path.join(CLASE, 'src/duraciones.json'), 'utf8'));
 const hojas = fs.readFileSync(path.join(CLASE, 'guia/hojas.js'), 'utf8');

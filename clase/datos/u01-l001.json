@@ -69,6 +69,21 @@
    },
    "volumen": {"b-112-mismo": 0.85, "b-112-reves": 0.85, "b-112-escribe": 0.85, "b-112-libro": 1.25, "b-112-bien": 1}
   },
+  {"tipo": "escena", "nombre": "El libro de Friedemann", "ref": "libro",
+   "momentos": [
+    {"id": "recuerdo", "nombre": "El recuerdo", "voz_sarah": "b-c1-002", "voz_david": "b-c1-051"},
+    {"id": "nombre", "nombre": "Su nombre", "voz": "b-113-mira", "solo_seg": 8, "nombre_sarah": "b-113-nom-s", "nombre_david": "b-113-nom-d"},
+    {"id": "estrella", "nombre": "La estrella"}
+   ],
+   "lineas": {
+    "b-c1-002": "En 1720 empecé un cuaderno para mi hijo Friedemann. Hoy empiezo el tuyo, Sarah.",
+    "b-c1-051": "Hace mucho empecé un cuaderno para mi hijo Friedemann. Hoy empiezo el tuyo, David.",
+    "b-113-mira": "Toca, y mira.",
+    "b-113-nom-s": "Sarah.",
+    "b-113-nom-d": "David."
+   },
+   "volumen": {}
+  },
   {
    "tipo": "pasos",
    "nombre": "Repaso",
