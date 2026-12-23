@@ -20,7 +20,8 @@ De dónde viene: en 1.1.5 ya tocó DO RE MI RE sin nombres. Aquí les pone nombr
 | 2 · 30 s | toca la blanca de la izquierda, en grave, medio y agudo | cada DO suena y se enciende una ventana |
 | 3 · 20 s | sube DO RE MI, dedos 1-2-3 | Bach canta los nombres, con piano |
 | 4 · 40 s | contesta 3 ecos: sube, baja, repite | canta primero, con piano |
-David: colores de dedo en vez de letras (el nombre grande solo después de tocar). Sin error en rojo.
+David: ve el color de la nota en la tecla y el número del dedo en azul (bolitas de dedos siempre azul; arcoíris solo para notas); el nombre grande solo después de tocar. Sin error en rojo.
+Voto de Diseño (22-dic): A, con C como remate corto si cabe.
 
 ## Cuándo está logrado
 Encuentra DO sin luz (2 de 3) y toca 2 de 3 ecos. Si no: la tecla brilla suave y sigue; vuelve en la lección siguiente.
