@@ -8,8 +8,9 @@ const BASE = process.env.CLASE_URL || 'http://localhost:8765/clase/', espera = m
   const caso = async (q, quiero) => { const n = (q.match(/leccion=([a-z]+)-/) || [, 'sarah'])[1];
     const cx = await b.newContext({ viewport: { width: 1280, height: 800 }, hasTouch: true, serviceWorkers: 'block' }); await instalar(cx, BASE); const pg = await cx.newPage(); const errs = [];
     pg.on('pageerror', e => errs.push(e.message)); pg.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
-    await pg.goto(BASE + q); await pg.waitForFunction(() => window.__clase && window.__clase.listo, null, { timeout: 60000 }); await pg.evaluate(n => { __clase.vel(15); __clase.nino('bueno', n); }, n);
-    let st = null; for (let i = 0; i < 90; i++) { st = await pg.evaluate(() => __clase.estado()); if (st.leccion || st.pantalla === 'quien') break; await espera(500); }
+    await pg.goto(BASE + q); await pg.waitForFunction(() => window.__clase && window.__clase.listo, null, { timeout: 60000 }); // se anota desde dentro de la página la primera parada (una lección abierta o «¿quién viene?»): el niño simulado elige tan rápido que mirando cada 500 ms se podía llegar tarde
+    await pg.evaluate(n => { window.__primera = null; const t = setInterval(() => { const e = __clase.estado(); if (e.leccion || e.pantalla === 'quien') { window.__primera = e; clearInterval(t); } }, 5); __clase.vel(15); __clase.nino('bueno', n); }, n);
+    let st = null; for (let i = 0; i < 90; i++) { st = await pg.evaluate(() => window.__primera || __clase.estado()); if (st.leccion || st.pantalla === 'quien') break; await espera(500); }
     const hechas = await pg.evaluate(n => JSON.stringify(G.d.ninos[n].hechas || []), n);
     const ok = (quiero ? st.leccion === quiero && st.nino === n && hechas === '[]' : !st.leccion) && errs.length === 0;
     console.log((ok ? 'OK    ' : 'FALLA ') + q + ' → pantalla ' + st.pantalla + ', lección ' + st.leccion + ', niño ' + st.nino + ', hechas ' + hechas + (errs.length ? ', errores: ' + errs.join(' | ') : ''));
