@@ -6,7 +6,7 @@ description: Qué toca, qué logra y cuánto toca el niño de la 0.1 a la 1.2; c
 Pedagogía, 23-dic-2026. Versión del criterio: **`prog-1`**. **[E]** = evidencia, **[C]** = contado en las escenas, **[J]** = juicio nuestro, se ajusta al ver tocar a los niños.
 Manda sobre los números de `preludio-*.md` y `clase-2.md`. No cambia la 1.1 aprobada.
 
-**Daniel, 23-dic:** (1) lo que crece son las notas **tocadas solas**, y el total nunca baja del de la primera clase (leído como la 1.1, ≈295; aplica desde la 1.2); (2) si no logra, repite **una o hasta dos veces** y avanza; (3) en las primeras clases **no aparece Bach, solo Tic**. Propuesta de Pedagogía: **Bach entra en la 0.5**, con el primer nombre (DO).
+**Daniel, 23-dic:** (1) lo que crece son las notas **tocadas solas**, y el total nunca baja del de la primera clase (leído como la 1.1, ≈295; aplica desde la 1.2); (2) si no logra, repite **una o hasta dos veces** y avanza; (3) en las primeras clases **no aparece Bach, solo Tic**. **David conoce a Bach en la 1.1** (Daniel): los ocho Preludios los lleva Tic, sin figura ni voz de Bach.
 
 ## 1. Criterio de progresión: siete preguntas por clase
 | Qué se mira | Regla [J] |
@@ -158,7 +158,7 @@ Nuevo: la **blanca**. En la 1.1 ya tocaron finales largos sin nombre; hoy la sos
 9. **Pase:** reemplazar los umbrales por §2.5 y la última columna de §3.
 
 ### 4.2 Preludio por Preludio
-- **P1–P4: solo Tic.** Toda voz de Bach pasa a Tic, en frases de 2 a 6 palabras; no hay presentación, cuaderno ni sello con su figura. **P5:** entra Bach, se presenta y enseña la casita del DO.
+- **P1–P8: solo Tic** (Daniel). Toda voz de Bach pasa a Tic, en frases de 2 a 6 palabras; no hay presentación, cuaderno ni sello con su figura. La casita del DO (P5) la enseña Tic.
 - **P1:** reescribir con §3.1; hoy pide unas 235 pulsaciones, casi como la 1.1. Salen: manos alternadas, 48 y 76, «Tic se esconde» (a P3), zonas (a P2), «Tic cambia» (a P4) y las tres pasadas de pulso sobre la Invención. Sale b-c1-009 («…se llama pulso»): se nombra en la 1.1.5.
 - **P2:** quitar «Al revés» (contestar en la zona contraria): pide inhibir y distinguir a la vez. «¿Sube o baja?» pasa a P3. El Minueto, 2 pasadas en vez de 3.
 - **P3:** entra el eco de dos notas vecinas. «Todos los trenes» baja de 4 grupos a 3.
@@ -181,6 +181,6 @@ Nuevo: la **blanca**. En la 1.1 ya tocaron finales largos sin nombre; hoy la sos
 
 ## 5. Por comprobar
 - **Regla de apertura:** la siguiente clase abre al cumplir «Para avanzar», o tras dos repeticiones; ya no exige «dominada» (cambiar en `CANON.md`).
-- **Bach desde la 0.5:** su presentación ahí es corta y **sin** «Ese es tu primer sonido»; así la 1.1.1 no repite lo de David.
+- **Cuaderno:** el Preludio 8 no lo entrega Bach; David lo conoce, con su cuaderno, en la 1.1.
 - **La 0.1 de 7–9 min** es más corta que los 13 del guion. Daniel fijó un máximo, no un mínimo.
 - **Medir** con el niño simulado y con David: pulsaciones, minutos, y si 80 % es justo a los 4 años.
