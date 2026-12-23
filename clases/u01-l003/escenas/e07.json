@@ -14,8 +14,9 @@
    "v1": {
     "voz": "b-c3-024"
    },
-   "voz": "b-c3-024",
    "inicio": 0,
+   "fijo": false,
+   "voz": "b-c3-024",
    "dur": 3.13,
    "id": "c2"
   },
@@ -25,9 +26,11 @@
    "v1": {
     "voz": "b-c2-010"
    },
-   "voz": "b-c2-010",
    "inicio": 3.13,
+   "fijo": false,
+   "voz": "b-c2-010",
    "dur": 3.61,
+   "despues_de": "c2",
    "id": "c3"
   },
   {
@@ -46,10 +49,14 @@
     },
     "reps": 1
    },
-   "elastica": true,
    "inicio": 6.74,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
    "tipo": "sost",
-   "id": "c4"
+   "despues_de": "c3",
+   "id": "c4",
+   "inicio_nominal": true
   }
  ]
 }

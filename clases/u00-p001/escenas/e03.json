@@ -22,8 +22,9 @@
    "v1": {
     "voz": "bp3-001"
    },
-   "voz": "bp3-001",
    "inicio": 0,
+   "fijo": false,
+   "voz": "bp3-001",
    "dur": 3.21,
    "id": "c1"
   },
@@ -38,8 +39,14 @@
      "esc": 0.7
     }
    },
-   "inicio": 3.21,
-   "id": "c2"
+   "inicio": 0,
+   "fijo": false,
+   "dur": 0,
+   "id": "c2",
+   "ancla": {
+    "a": "c1",
+    "desfase": 0
+   }
   },
   {
    "paso": 0,
@@ -48,7 +55,9 @@
     "pausa": 1
    },
    "inicio": 3.21,
+   "fijo": false,
    "dur": 1,
+   "despues_de": "c1",
    "id": "c3"
   },
   {
@@ -57,9 +66,11 @@
    "v1": {
     "voz": "bp3-002"
    },
-   "voz": "bp3-002",
    "inicio": 4.21,
+   "fijo": false,
+   "voz": "bp3-002",
    "dur": 3.61,
+   "despues_de": "c3",
    "id": "c4"
   },
   {
@@ -73,8 +84,14 @@
      "esc": 0.6
     }
    },
-   "inicio": 7.82,
-   "id": "c5"
+   "inicio": 4.21,
+   "fijo": false,
+   "dur": 0,
+   "id": "c5",
+   "ancla": {
+    "a": "c4",
+    "desfase": 0
+   }
   },
   {
    "paso": 2,
@@ -82,9 +99,11 @@
    "v1": {
     "voz": "bp1-021"
    },
-   "voz": "bp1-021",
    "inicio": 7.82,
+   "fijo": false,
+   "voz": "bp1-021",
    "dur": 4.01,
+   "despues_de": "c4",
    "id": "c6"
   },
   {
@@ -98,10 +117,14 @@
      "min": 0.6
     }
    },
-   "elastica": true,
    "inicio": 11.83,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
    "tipo": "pulso",
-   "id": "c7"
+   "despues_de": "c6",
+   "id": "c7",
+   "inicio_nominal": true
   },
   {
    "paso": 3,
@@ -109,9 +132,11 @@
    "v1": {
     "voz": "b-c1-012"
    },
-   "voz": "b-c1-012",
    "inicio": 11.83,
+   "fijo": false,
+   "voz": "b-c1-012",
    "dur": 2.33,
+   "despues_de": "c7",
    "id": "c8"
   },
   {
@@ -125,10 +150,14 @@
      "min": 0.6
     }
    },
-   "elastica": true,
    "inicio": 14.16,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
    "tipo": "pulso",
-   "id": "c9"
+   "despues_de": "c8",
+   "id": "c9",
+   "inicio_nominal": true
   },
   {
    "paso": 4,
@@ -136,9 +165,11 @@
    "v1": {
     "voz": "b-c1-013"
    },
-   "voz": "b-c1-013",
    "inicio": 14.16,
+   "fijo": false,
+   "voz": "b-c1-013",
    "dur": 1.77,
+   "despues_de": "c9",
    "id": "c10"
   },
   {
@@ -152,10 +183,14 @@
      "min": 0.6
     }
    },
-   "elastica": true,
    "inicio": 15.93,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
    "tipo": "pulso",
-   "id": "c11"
+   "despues_de": "c10",
+   "id": "c11",
+   "inicio_nominal": true
   },
   {
    "paso": 5,
@@ -163,9 +198,11 @@
    "v1": {
     "voz": "b-gen-b021"
    },
-   "voz": "b-gen-b021",
    "inicio": 15.93,
+   "fijo": false,
+   "voz": "b-gen-b021",
    "dur": 2.49,
+   "despues_de": "c11",
    "id": "c12"
   },
   {
@@ -179,10 +216,14 @@
      "min": 0.6
     }
    },
-   "elastica": true,
    "inicio": 18.42,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
    "tipo": "pulso",
-   "id": "c13"
+   "despues_de": "c12",
+   "id": "c13",
+   "inicio_nominal": true
   },
   {
    "paso": 6,
@@ -190,9 +231,11 @@
    "v1": {
     "voz": "bp1-022"
    },
-   "voz": "bp1-022",
    "inicio": 18.42,
+   "fijo": false,
+   "voz": "bp1-022",
    "dur": 4.49,
+   "despues_de": "c13",
    "id": "c14"
   },
   {
@@ -206,10 +249,14 @@
      "min": 0.6
     }
    },
-   "elastica": true,
    "inicio": 22.91,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
    "tipo": "pulso",
-   "id": "c15"
+   "despues_de": "c14",
+   "id": "c15",
+   "inicio_nominal": true
   },
   {
    "paso": 7,
@@ -217,9 +264,11 @@
    "v1": {
     "voz": "b-c1-009"
    },
-   "voz": "b-c1-009",
    "inicio": 22.91,
+   "fijo": false,
+   "voz": "b-c1-009",
    "dur": 4.81,
+   "despues_de": "c15",
    "id": "c16"
   },
   {
@@ -229,7 +278,9 @@
     "pausa": 1.5
    },
    "inicio": 27.72,
+   "fijo": false,
    "dur": 1.5,
+   "despues_de": "c16",
    "id": "c17"
   },
   {
@@ -238,9 +289,11 @@
    "v1": {
     "voz": "bp1-023"
    },
-   "voz": "bp1-023",
    "inicio": 29.22,
+   "fijo": false,
+   "voz": "bp1-023",
    "dur": 4.01,
+   "despues_de": "c17",
    "id": "c18"
   },
   {
@@ -268,10 +321,14 @@
     },
     "reps": 4
    },
-   "elastica": true,
    "inicio": 33.23,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
    "tipo": "pulso",
-   "id": "c19"
+   "despues_de": "c18",
+   "id": "c19",
+   "inicio_nominal": true
   },
   {
    "paso": 9,
@@ -279,9 +336,11 @@
    "v1": {
     "voz": "bp1-024"
    },
-   "voz": "bp1-024",
    "inicio": 33.23,
+   "fijo": false,
+   "voz": "bp1-024",
    "dur": 4.25,
+   "despues_de": "c19",
    "id": "c20"
   },
   {
@@ -305,10 +364,14 @@
      "min": 0.6
     }
    },
-   "elastica": true,
    "inicio": 37.48,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
    "tipo": "pulso",
-   "id": "c21"
+   "despues_de": "c20",
+   "id": "c21",
+   "inicio_nominal": true
   },
   {
    "paso": 10,
@@ -316,9 +379,11 @@
    "v1": {
     "voz": "b-c1-118"
    },
-   "voz": "b-c1-118",
    "inicio": 37.48,
+   "fijo": false,
+   "voz": "b-c1-118",
    "dur": 2.93,
+   "despues_de": "c21",
    "id": "c22"
   },
   {
@@ -331,10 +396,14 @@
     },
     "reps": 3
    },
-   "elastica": true,
    "inicio": 40.41,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
    "tipo": "lleva",
-   "id": "c23"
+   "despues_de": "c22",
+   "id": "c23",
+   "inicio_nominal": true
   },
   {
    "paso": 11,
@@ -342,9 +411,11 @@
    "v1": {
     "voz": "b-gen-b067"
    },
-   "voz": "b-gen-b067",
    "inicio": 40.41,
+   "fijo": false,
+   "voz": "b-gen-b067",
    "dur": 2.65,
+   "despues_de": "c23",
    "id": "c24"
   }
  ]

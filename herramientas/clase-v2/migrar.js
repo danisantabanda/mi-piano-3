@@ -25,22 +25,46 @@ const CARPETAS_VOZ = ['clase-1/bach', 'clase-1/mozart', 'clase-1/tic', 'banco', 
 const existeVoz = (id) => CARPETAS_VOZ.some(c => ['mp3', 'ogg'].some(x => fs.existsSync(path.join(ROOT, 'voces', c, id + '.' + x))));
 
 // Convierte una lista de pasos v1 en clips (compartido por «pasos» y por el `antes` del dúo). cur.t = reloj del ripple.
+// El motor ejecuta cada paso en este orden (Fabrica.paso); los clips salen en el mismo orden, con duración explícita:
+//   fijos que esperan (voz, espera, demostración) avanzan el reloj; instantáneos (tic, aviso, hoja, fondo) se anclan al
+//   inicio de la voz del paso; actividad es elástica (no avanza el reloj); la invención suena de fondo (dur = seg, no avanza).
+const ORDEN = ['escena', 'pausaAntes', 'texto', 'aviso', 'voz', 'invencion', 'tic', 'moz', 'brazos', 'demo', 'demoLargo', 'hojaHtml',
+  'sost', 'ej', 'pulso', 'sil', 'puno', 'lleva', 'libre', 'pausa', 'quitaHoja'];
+const GRUPOS = [ // [pista, claves que forman un clip]
+  ['escenario', ['escena']], ['espera', ['pausaAntes']], ['texto_guia', ['aviso']], ['voz', ['voz', 'moz', 'texto']], ['musica_sfx', ['invencion']],
+  ['personaje', ['tic']], ['espera', ['brazos']], ['teclado', ['demo', 'demoLargo']], ['texto_guia', ['hojaHtml']],
+  ['actividad', ['sost', 'ej', 'pulso', 'sil', 'lleva', 'libre', 'reps', 'demoCada', 'siFalla']], ['texto_guia', ['puno']],
+  ['espera', ['pausa']], ['texto_guia', ['quitaHoja']]];
 function clipsDePasos(pasos, esc, mas, nota, cur) {
   pasos.forEach((p, j) => {
-    const porPista = {};
-    Object.keys(p).forEach(k => { const pi = PISTA_DE[k] || 'otros'; (porPista[pi] = porPista[pi] || {})[k] = p[k]; });
-    const claves = Object.keys(p);
-    // reps/demoCada/siFalla acompañan a la actividad aunque no la nombren; si no hay actividad, pasan a «espera»
-    if (!claves.some(k => ACTIVIDAD.includes(k)) && porPista.actividad) { Object.keys(porPista.actividad).forEach(k => { (porPista.espera = porPista.espera || {})[k] = porPista.actividad[k]; }); delete porPista.actividad; }
-    Object.keys(porPista).forEach(pi => {
-      const frag = porPista[pi], clip = { paso: j, pista: pi, v1: frag };
-      const idv = frag.voz || frag.moz;
-      if (pi === 'voz') { nota(idv); clip.voz = idv; clip.inicio = +cur.t.toFixed(2); clip.dur = DUR[idv] != null ? DUR[idv] : null; if (clip.dur != null) cur.t += clip.dur; }
-      else if (pi === 'actividad') { clip.elastica = true; clip.inicio = +cur.t.toFixed(2); clip.tipo = ACTIVIDAD.find(k => frag[k]) || 'ej'; }
-      else if (pi === 'espera') { const s = frag.pausa || frag.brazos || frag.pausaAntes || 0; clip.inicio = +cur.t.toFixed(2); clip.dur = s; cur.t += s; }
-      else clip.inicio = +cur.t.toFixed(2);
-      mas(clip);
+    const pend = new Set(Object.keys(p)), items = [];
+    GRUPOS.forEach(([pista, claves]) => {
+      const usadas = claves.filter(k => pend.has(k)); if (!usadas.length) return;
+      // reps/demoCada/siFalla solo acompañan a una actividad; sin ella, se quedan donde estén (clip «otros»)
+      if (pista === 'actividad' && !usadas.some(k => ACTIVIDAD.includes(k))) return;
+      if (pista === 'voz' && !usadas.some(k => k === 'voz' || k === 'moz')) return;
+      const frag = {}; usadas.forEach(k => { frag[k] = p[k]; pend.delete(k); });
+      items.push({ pista, frag, orden: Math.min(...usadas.map(k => ORDEN.indexOf(k) < 0 ? 99 : ORDEN.indexOf(k))) });
     });
+    pend.forEach(k => items.push({ pista: 'otros', frag: { [k]: p[k] }, orden: 99 }));
+    items.sort((a, b) => a.orden - b.orden);
+    let vozClip = null;
+    items.forEach(it => {
+      const f = it.frag, clip = { paso: j, pista: it.pista, v1: f, inicio: +cur.t.toFixed(2), fijo: false };
+      if (it.pista === 'voz') { const idv = f.voz || f.moz; nota(idv); clip.voz = idv; clip.dur = DUR[idv] != null ? DUR[idv] : null; vozClip = clip; }
+      else if (it.pista === 'espera') clip.dur = f.pausa || f.brazos || f.pausaAntes || 0;
+      else if (it.pista === 'teclado') { const b = 60 / ((f.demo && f.demo.bpm) || f.demoLargo || 60); clip.dur = f.demoLargo ? +(2 * b + 0.65).toFixed(2) : +(f.demo.notas.length * b).toFixed(2); clip.dur_estimada = true; }
+      else if (it.pista === 'musica_sfx') { clip.dur = f.invencion; clip.de_fondo = true; }
+      else if (it.pista === 'actividad') { clip.elastica = true; clip.dur = null; clip.tipo = ACTIVIDAD.find(k => f[k]) || 'ej'; const ej = f.ej || f.sost || f.pulso || f.sil || f.lleva || f.libre; if (ej && ej.espMax) clip.espera_max_seg = ej.espMax; }
+      else clip.dur = 0; // instantáneos: escenario, aviso, hoja, tic, puño…
+      const bloquea = ['voz', 'espera', 'teclado', 'actividad'].includes(it.pista); // la actividad bloquea el flujo pero su duración depende del niño: no avanza el reloj nominal
+      if (cur.ult && bloquea) clip.despues_de = cur.ult;
+      clip._bloquea = bloquea; it.clip = clip; mas(clip); if (bloquea) { cur.ult = clip.id; if (clip.dur != null) cur.t += clip.dur; }
+      if (it.pista === 'actividad') clip.inicio_nominal = true;
+    });
+    // los instantáneos y de fondo se atan al inicio de la voz del paso (o al primer clip del paso)
+    const base = vozClip || (items[0] && items[0].clip);
+    items.forEach(it => { const c = it.clip; if (!c._bloquea && c !== base && base) { c.ancla = { a: base.id, desfase: 0 }; c.inicio = base.inicio; } delete c._bloquea; });
   });
 }
 

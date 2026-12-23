@@ -22,8 +22,9 @@
    "v1": {
     "voz": "b-c2-018"
    },
-   "voz": "b-c2-018",
    "inicio": 0,
+   "fijo": false,
+   "voz": "b-c2-018",
    "dur": 3.05,
    "id": "c1"
   },
@@ -45,10 +46,14 @@
     },
     "reps": 4
    },
-   "elastica": true,
    "inicio": 3.05,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
    "tipo": "sost",
-   "id": "c2"
+   "despues_de": "c1",
+   "id": "c2",
+   "inicio_nominal": true
   },
   {
    "paso": 1,
@@ -56,9 +61,11 @@
    "v1": {
     "voz": "b-c2-019"
    },
-   "voz": "b-c2-019",
    "inicio": 3.05,
+   "fijo": false,
+   "voz": "b-c2-019",
    "dur": 4.33,
+   "despues_de": "c2",
    "id": "c3"
   },
   {
@@ -79,10 +86,47 @@
     },
     "reps": 2
    },
-   "elastica": true,
    "inicio": 7.38,
+   "fijo": false,
+   "elastica": true,
+   "dur": null,
    "tipo": "sost",
-   "id": "c4"
+   "despues_de": "c3",
+   "id": "c4",
+   "inicio_nominal": true
+  },
+  {
+   "paso": 2,
+   "pista": "voz",
+   "v1": {
+    "voz": "b-c2-025"
+   },
+   "inicio": 7.38,
+   "fijo": false,
+   "voz": "b-c2-025",
+   "dur": 5.37,
+   "despues_de": "c4",
+   "id": "c5"
+  },
+  {
+   "paso": 2,
+   "pista": "teclado",
+   "v1": {
+    "demo": {
+     "notas": [
+      60,
+      62,
+      64
+     ],
+     "bpm": 66
+    }
+   },
+   "inicio": 12.75,
+   "fijo": false,
+   "dur": 2.73,
+   "dur_estimada": true,
+   "despues_de": "c5",
+   "id": "c6"
   },
   {
    "paso": 2,
@@ -102,37 +146,14 @@
     },
     "reps": 2
    },
+   "inicio": 15.48,
+   "fijo": false,
    "elastica": true,
-   "inicio": 7.38,
+   "dur": null,
    "tipo": "sost",
-   "id": "c5"
-  },
-  {
-   "paso": 2,
-   "pista": "voz",
-   "v1": {
-    "voz": "b-c2-025"
-   },
-   "voz": "b-c2-025",
-   "inicio": 7.38,
-   "dur": 5.37,
-   "id": "c6"
-  },
-  {
-   "paso": 2,
-   "pista": "teclado",
-   "v1": {
-    "demo": {
-     "notas": [
-      60,
-      62,
-      64
-     ],
-     "bpm": 66
-    }
-   },
-   "inicio": 12.75,
-   "id": "c7"
+   "despues_de": "c6",
+   "id": "c7",
+   "inicio_nominal": true
   },
   {
    "paso": 3,
@@ -140,9 +161,11 @@
    "v1": {
     "voz": "b-c2-020"
    },
+   "inicio": 15.48,
+   "fijo": false,
    "voz": "b-c2-020",
-   "inicio": 12.75,
    "dur": 4.73,
+   "despues_de": "c7",
    "id": "c8"
   },
   {
@@ -160,7 +183,11 @@
      "bpm": 66
     }
    },
-   "inicio": 17.48,
+   "inicio": 20.21,
+   "fijo": false,
+   "dur": 4.55,
+   "dur_estimada": true,
+   "despues_de": "c8",
    "id": "c9"
   },
   {
@@ -183,10 +210,14 @@
     },
     "reps": 3
    },
+   "inicio": 24.76,
+   "fijo": false,
    "elastica": true,
-   "inicio": 17.48,
+   "dur": null,
    "tipo": "sost",
-   "id": "c10"
+   "despues_de": "c9",
+   "id": "c10",
+   "inicio_nominal": true
   }
  ]
 }

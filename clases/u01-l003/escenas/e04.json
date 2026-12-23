@@ -22,8 +22,9 @@
    "v1": {
     "voz": "b-c3-007"
    },
-   "voz": "b-c3-007",
    "inicio": 0,
+   "fijo": false,
+   "voz": "b-c3-007",
    "dur": 5.13,
    "id": "c1"
   },
@@ -38,8 +39,14 @@
      "esc": 0.6
     }
    },
-   "inicio": 5.13,
-   "id": "c2"
+   "inicio": 0,
+   "fijo": false,
+   "dur": 0,
+   "id": "c2",
+   "ancla": {
+    "a": "c1",
+    "desfase": 0
+   }
   },
   {
    "paso": 1,
@@ -57,6 +64,10 @@
     }
    },
    "inicio": 5.13,
+   "fijo": false,
+   "dur": 4,
+   "dur_estimada": true,
+   "despues_de": "c1",
    "id": "c3"
   },
   {
@@ -65,9 +76,11 @@
    "v1": {
     "voz": "b-c3-008"
    },
+   "inicio": 9.13,
+   "fijo": false,
    "voz": "b-c3-008",
-   "inicio": 5.13,
    "dur": 5.69,
+   "despues_de": "c3",
    "id": "c4"
   },
   {
@@ -76,8 +89,14 @@
    "v1": {
     "puno": true
    },
-   "inicio": 10.82,
-   "id": "c5"
+   "inicio": 9.13,
+   "fijo": false,
+   "dur": 0,
+   "id": "c5",
+   "ancla": {
+    "a": "c4",
+    "desfase": 0
+   }
   },
   {
    "paso": 2,
@@ -85,8 +104,10 @@
    "v1": {
     "pausa": 1.5
    },
-   "inicio": 10.82,
+   "inicio": 14.82,
+   "fijo": false,
    "dur": 1.5,
+   "despues_de": "c4",
    "id": "c6"
   },
   {
@@ -95,9 +116,11 @@
    "v1": {
     "voz": "b-c3-009"
    },
+   "inicio": 16.32,
+   "fijo": false,
    "voz": "b-c3-009",
-   "inicio": 12.32,
    "dur": 4.09,
+   "despues_de": "c6",
    "id": "c7"
   },
   {
@@ -106,8 +129,10 @@
    "v1": {
     "brazos": 6
    },
-   "inicio": 16.41,
+   "inicio": 20.41,
+   "fijo": false,
    "dur": 6,
+   "despues_de": "c7",
    "id": "c8"
   },
   {
@@ -116,21 +141,42 @@
    "v1": {
     "voz": "b-c3-010"
    },
+   "inicio": 26.41,
+   "fijo": false,
    "voz": "b-c3-010",
-   "inicio": 22.41,
    "dur": 4.33,
+   "despues_de": "c8",
    "id": "c9"
   },
   {
    "paso": 4,
    "pista": "texto_guia",
    "v1": {
-    "puno": false,
-    "hojaHtml": "silencio",
-    "quitaHoja": true
+    "hojaHtml": "silencio"
    },
-   "inicio": 26.74,
-   "id": "c10"
+   "inicio": 26.41,
+   "fijo": false,
+   "dur": 0,
+   "id": "c10",
+   "ancla": {
+    "a": "c9",
+    "desfase": 0
+   }
+  },
+  {
+   "paso": 4,
+   "pista": "texto_guia",
+   "v1": {
+    "puno": false
+   },
+   "inicio": 26.41,
+   "fijo": false,
+   "dur": 0,
+   "id": "c11",
+   "ancla": {
+    "a": "c9",
+    "desfase": 0
+   }
   },
   {
    "paso": 4,
@@ -138,9 +184,26 @@
    "v1": {
     "pausa": 3
    },
-   "inicio": 26.74,
+   "inicio": 30.74,
+   "fijo": false,
    "dur": 3,
-   "id": "c11"
+   "despues_de": "c9",
+   "id": "c12"
+  },
+  {
+   "paso": 4,
+   "pista": "texto_guia",
+   "v1": {
+    "quitaHoja": true
+   },
+   "inicio": 26.41,
+   "fijo": false,
+   "dur": 0,
+   "id": "c13",
+   "ancla": {
+    "a": "c9",
+    "desfase": 0
+   }
   },
   {
    "paso": 5,
@@ -148,10 +211,12 @@
    "v1": {
     "voz": "b-c3-011"
    },
+   "inicio": 33.74,
+   "fijo": false,
    "voz": "b-c3-011",
-   "inicio": 29.74,
    "dur": 3.21,
-   "id": "c12"
+   "despues_de": "c12",
+   "id": "c14"
   },
   {
    "paso": 5,
@@ -169,10 +234,14 @@
      "min": 0.75
     }
    },
+   "inicio": 36.95,
+   "fijo": false,
    "elastica": true,
-   "inicio": 32.95,
+   "dur": null,
    "tipo": "sil",
-   "id": "c13"
+   "despues_de": "c14",
+   "id": "c15",
+   "inicio_nominal": true
   },
   {
    "paso": 6,
@@ -180,10 +249,12 @@
    "v1": {
     "voz": "b-c3-012"
    },
+   "inicio": 36.95,
+   "fijo": false,
    "voz": "b-c3-012",
-   "inicio": 32.95,
    "dur": 5.13,
-   "id": "c14"
+   "despues_de": "c15",
+   "id": "c16"
   },
   {
    "paso": 6,
@@ -200,8 +271,12 @@
      "tic": true
     }
    },
-   "inicio": 38.08,
-   "id": "c15"
+   "inicio": 42.08,
+   "fijo": false,
+   "dur": 4,
+   "dur_estimada": true,
+   "despues_de": "c16",
+   "id": "c17"
   },
   {
    "paso": 6,
@@ -225,10 +300,14 @@
     },
     "reps": 3
    },
+   "inicio": 46.08,
+   "fijo": false,
    "elastica": true,
-   "inicio": 38.08,
+   "dur": null,
    "tipo": "sil",
-   "id": "c16"
+   "despues_de": "c17",
+   "id": "c18",
+   "inicio_nominal": true
   },
   {
    "paso": 7,
@@ -236,10 +315,12 @@
    "v1": {
     "voz": "b-c3-013"
    },
+   "inicio": 46.08,
+   "fijo": false,
    "voz": "b-c3-013",
-   "inicio": 38.08,
    "dur": 4.09,
-   "id": "c17"
+   "despues_de": "c18",
+   "id": "c19"
   },
   {
    "paso": 7,
@@ -256,18 +337,38 @@
      "tic": true
     }
    },
-   "inicio": 42.17,
-   "id": "c18"
+   "inicio": 50.17,
+   "fijo": false,
+   "dur": 4,
+   "dur_estimada": true,
+   "despues_de": "c19",
+   "id": "c20"
   },
   {
    "paso": 8,
    "pista": "texto_guia",
    "v1": {
-    "hojaHtml": "salmo",
+    "hojaHtml": "salmo"
+   },
+   "inicio": 54.17,
+   "fijo": false,
+   "dur": 0,
+   "id": "c21"
+  },
+  {
+   "paso": 8,
+   "pista": "texto_guia",
+   "v1": {
     "puno": true
    },
-   "inicio": 42.17,
-   "id": "c19"
+   "inicio": 54.17,
+   "fijo": false,
+   "dur": 0,
+   "id": "c22",
+   "ancla": {
+    "a": "c21",
+    "desfase": 0
+   }
   },
   {
    "paso": 9,
@@ -275,10 +376,12 @@
    "v1": {
     "voz": "b-c3-014"
    },
+   "inicio": 54.17,
+   "fijo": false,
    "voz": "b-c3-014",
-   "inicio": 42.17,
    "dur": 4.09,
-   "id": "c20"
+   "despues_de": "c20",
+   "id": "c23"
   },
   {
    "paso": 9,
@@ -286,9 +389,11 @@
    "v1": {
     "pausa": 4
    },
-   "inicio": 46.26,
+   "inicio": 58.26,
+   "fijo": false,
    "dur": 4,
-   "id": "c21"
+   "despues_de": "c23",
+   "id": "c24"
   },
   {
    "paso": 10,
@@ -296,20 +401,42 @@
    "v1": {
     "voz": "b-c3-015"
    },
+   "inicio": 62.26,
+   "fijo": false,
    "voz": "b-c3-015",
-   "inicio": 50.26,
    "dur": 3.77,
-   "id": "c22"
+   "despues_de": "c24",
+   "id": "c25"
   },
   {
    "paso": 10,
    "pista": "texto_guia",
    "v1": {
-    "puno": false,
+    "puno": false
+   },
+   "inicio": 62.26,
+   "fijo": false,
+   "dur": 0,
+   "id": "c26",
+   "ancla": {
+    "a": "c25",
+    "desfase": 0
+   }
+  },
+  {
+   "paso": 10,
+   "pista": "texto_guia",
+   "v1": {
     "quitaHoja": true
    },
-   "inicio": 54.03,
-   "id": "c23"
+   "inicio": 62.26,
+   "fijo": false,
+   "dur": 0,
+   "id": "c27",
+   "ancla": {
+    "a": "c25",
+    "desfase": 0
+   }
   }
  ]
 }

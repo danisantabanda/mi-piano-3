@@ -22,8 +22,9 @@
    "v1": {
     "voz": "b-c2-007"
    },
-   "voz": "b-c2-007",
    "inicio": 0,
+   "fijo": false,
+   "voz": "b-c2-007",
    "dur": 5.93,
    "id": "c1"
   },
@@ -38,8 +39,14 @@
      "esc": 0.6
     }
    },
-   "inicio": 5.93,
-   "id": "c2"
+   "inicio": 0,
+   "fijo": false,
+   "dur": 0,
+   "id": "c2",
+   "ancla": {
+    "a": "c1",
+    "desfase": 0
+   }
   },
   {
    "paso": 1,
@@ -47,9 +54,11 @@
    "v1": {
     "voz": "b-c2-008"
    },
-   "voz": "b-c2-008",
    "inicio": 5.93,
+   "fijo": false,
+   "voz": "b-c2-008",
    "dur": 8.01,
+   "despues_de": "c1",
    "id": "c3"
   },
   {
@@ -59,7 +68,9 @@
     "brazos": 5
    },
    "inicio": 13.94,
+   "fijo": false,
    "dur": 5,
+   "despues_de": "c3",
    "id": "c4"
   },
   {
@@ -68,9 +79,11 @@
    "v1": {
     "voz": "b-c2-009"
    },
-   "voz": "b-c2-009",
    "inicio": 18.94,
+   "fijo": false,
+   "voz": "b-c2-009",
    "dur": 5.61,
+   "despues_de": "c4",
    "id": "c5"
   },
   {
@@ -80,6 +93,10 @@
     "demoLargo": 60
    },
    "inicio": 24.55,
+   "fijo": false,
+   "dur": 2.65,
+   "dur_estimada": true,
+   "despues_de": "c5",
    "id": "c6"
   },
   {
@@ -88,9 +105,11 @@
    "v1": {
     "voz": "b-c2-010"
    },
+   "inicio": 27.2,
+   "fijo": false,
    "voz": "b-c2-010",
-   "inicio": 24.55,
    "dur": 3.61,
+   "despues_de": "c6",
    "id": "c7"
   },
   {
@@ -109,10 +128,14 @@
     },
     "reps": 1
    },
+   "inicio": 30.81,
+   "fijo": false,
    "elastica": true,
-   "inicio": 28.16,
+   "dur": null,
    "tipo": "sost",
-   "id": "c8"
+   "despues_de": "c7",
+   "id": "c8",
+   "inicio_nominal": true
   },
   {
    "paso": 4,
@@ -120,20 +143,27 @@
    "v1": {
     "voz": "b-c2-011"
    },
+   "inicio": 30.81,
+   "fijo": false,
    "voz": "b-c2-011",
-   "inicio": 28.16,
    "dur": 5.53,
+   "despues_de": "c8",
    "id": "c9"
   },
   {
    "paso": 4,
    "pista": "texto_guia",
    "v1": {
-    "hojaHtml": "figuras",
-    "quitaHoja": true
+    "hojaHtml": "figuras"
    },
-   "inicio": 33.69,
-   "id": "c10"
+   "inicio": 30.81,
+   "fijo": false,
+   "dur": 0,
+   "id": "c10",
+   "ancla": {
+    "a": "c9",
+    "desfase": 0
+   }
   },
   {
    "paso": 4,
@@ -141,9 +171,26 @@
    "v1": {
     "pausa": 3
    },
-   "inicio": 33.69,
+   "inicio": 36.34,
+   "fijo": false,
    "dur": 3,
+   "despues_de": "c9",
    "id": "c11"
+  },
+  {
+   "paso": 4,
+   "pista": "texto_guia",
+   "v1": {
+    "quitaHoja": true
+   },
+   "inicio": 30.81,
+   "fijo": false,
+   "dur": 0,
+   "id": "c12",
+   "ancla": {
+    "a": "c9",
+    "desfase": 0
+   }
   },
   {
    "paso": 5,
@@ -151,10 +198,12 @@
    "v1": {
     "voz": "b-c2-012"
    },
+   "inicio": 39.34,
+   "fijo": false,
    "voz": "b-c2-012",
-   "inicio": 36.69,
    "dur": 5.85,
-   "id": "c12"
+   "despues_de": "c11",
+   "id": "c13"
   },
   {
    "paso": 5,
@@ -174,10 +223,14 @@
     },
     "reps": 3
    },
+   "inicio": 45.19,
+   "fijo": false,
    "elastica": true,
-   "inicio": 42.54,
+   "dur": null,
    "tipo": "sost",
-   "id": "c13"
+   "despues_de": "c13",
+   "id": "c14",
+   "inicio_nominal": true
   },
   {
    "paso": 6,
@@ -185,10 +238,12 @@
    "v1": {
     "voz": "b-c2-013"
    },
+   "inicio": 45.19,
+   "fijo": false,
    "voz": "b-c2-013",
-   "inicio": 42.54,
    "dur": 3.69,
-   "id": "c14"
+   "despues_de": "c14",
+   "id": "c15"
   }
  ]
 }
