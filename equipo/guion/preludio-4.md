@@ -52,7 +52,7 @@ Hoja `david-preludio-4`: (1) «Colorea la pluma suave.» (pluma y tambor; la plu
 | t | Bach (id: texto) | Cambia | Espera → éxito |
 |---|---|---|---|
 | 6:00 | **Sansón duerme.** bp4-021: «Sansón duerme. Toca suave, suavecito.» | Sansón dormido (ronquido suave); 8 notas cualquiera en la zona del medio | 8 notas < 55; si una pasa de 70, Sansón abre un ojo (sin frase). Éxito ≥6 de 8 |
-| 6:40 | bp4-022: «¡Ahora despiértalo, fuerte!» | — | 1–3 notas 80–115 en la zona grave: Sansón salta y ladra |
+| 6:40 | bp4-022: «¡Ahora despiértalo, fuerte!» | — | 1–3 notas 80–115 en la zona grave: al terminar, Sansón salta y ladra |
 | 6:55 | b-gen-b150 «Ojo, ahora cambia. Escucha primero.» (cambia: con Tic, y Tic duerme arriba) | Tic a 60; 8 tics suaves en la zona aguda, luego «¡despiértalo!» con bp4-022 | Suaves a tiempo ≥6 de 8 y un fuerte al final |
 | 7:45 | **Pregunta y respuesta.** bp6-003: «Yo pregunto suave. Tú contestas fuerte.» | Bach: tren de 2 suave → David: fuerte; 3 veces, zonas distintas | Fuerza contraria ≥2 de 3 |
 | 8:30 | bp6-004: «Ahora al revés: yo fuerte, tú suave.» | trenes de 3 | Igual |

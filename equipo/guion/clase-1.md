@@ -259,6 +259,8 @@ Sin error: si no toca, «Cuando quieras, toca» (banco) y sigue. Sin elogio si n
 **b-c1-094** («¿Te acuerdas de RE…? Hoy conocerás a MI.») **queda sin uso**: ninguna bienvenida anuncia lo nuevo; las que no son la primera usan la plantilla (b-gen-b147 + gancho de ayer + b-gen-b148).
 
 ### 2.2 Estrellita: luz y una luz por frase · 1:45–4:00 · sala con el clave
+**22-dic (1.1.4, en muestra de Diseño):** una sola vuelta de Estrellita (K. 265, una octava abajo; las 3 notas cortas las toca Bach), con b-c1-155, 156 y 157 (este último solo si tocó). Sin animaciones mientras toca; las estrellas, al final. La segunda vuelta se propone para después de la 1.1.6, sin confirmar. La tabla de dos rondas de abajo queda como referencia hasta que Daniel apruebe.
+
 **Bloque inicial ≤3 min (nominal 2:15): solo las capas 1 y 2.** El niño toca **las 46 notas** en cada ronda. **No se nombran notas ni se pregunta «¿cuál tocaste?»**: DO, RE y MI se enseñan en 2.3b. Pantalla: pentagrama responsivo arriba (§0.10) y teclado espejo abajo.
 | t | Quién: línea | Pantalla | Suena | Espera → qué hace |
 |---|---|---|---|---|
@@ -679,6 +681,9 @@ Para: **S** = solo Sarah (ecos de entrada o primer día) · **D·L1** = solo Dav
 | b-c1-152 | los dos, 1.1.3 (`mira`) | Toca, y mira. | [warm] [inviting] |
 | b-c1-153 | S, nombre suelto (`n_s`) | Sarah. | [tender] |
 | b-c1-154 | D, nombre suelto (`n_d`) | David. | [tender] |
+| b-c1-155 | los dos, 1.1.4 (`conoces`) | Esta la conoces. | [warm] |
+| b-c1-156 | los dos, 1.1.4 (`conmigo`) | Ahora tócala conmigo. Sigue la luz. | [warm] [inviting] |
+| b-c1-157 | los dos, 1.1.4 (`completa`) | Tocaste una canción completa. | [proud] |
 | b-c1-041 | los dos (entradas 1 y 3) | Te toca: MI, MI, RE, RE, DO. | [softly] [encouraging] |
 | b-c1-042-s | S | Hoy aprendiste el pulso, DO, RE y MI, Sarah. | [warm] [proud] |
 | b-c1-042-d | D·L1 (lo nuevo de ese día) | Hoy aprendiste MI y la negra, que dice tan, David. | [warm] [proud] |

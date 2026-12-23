@@ -36,7 +36,7 @@ Guardián de la pedagogía, 15-dic-2026 (v3, tras la revisión externa y Juego: 
 | 2:10 | b-gen-b066: «Así.» | Nada |
 
 ## P1.3 Lo nuevo: llega Tic, una tecla en cada tic · 2:15–6:15 · sala con el clave
-Vale **cualquier tecla**. «A tiempo» = ±25 % del pulso de Tic. Tic marca con su péndulo; cada nota de David hace brillar un corazón.
+Vale **cualquier tecla**. «A tiempo» = ±25 % del pulso de Tic. Tic marca con su péndulo; la tecla tocada se enciende, sin más; al final, un corazón.
 | t | Quién: línea | Cambia | Espera → éxito |
 |---|---|---|---|
 | 2:15 | Bach bp3-001: «Escucha. Algo viene volando.» | **Tic entra volando**, pitido «hola» | Nada (6 s) |
