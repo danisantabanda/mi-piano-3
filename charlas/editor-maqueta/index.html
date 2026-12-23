@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Mi Piano · Editor de clases (maqueta)</title>
+<title>TALLER · Editor de clases (maqueta)</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -119,19 +119,20 @@ input,textarea,select{font:inherit;color:var(--papel)}
 .actor img{display:block;width:100%;height:auto;pointer-events:none}
 .actor.sel{outline:1.5px dashed var(--oro2);outline-offset:4px}
 .actor.sel::after{content:"";position:absolute;right:-8px;bottom:-8px;width:9px;height:9px;background:var(--oro2);border-radius:2px}
-#aBach{right:9%;bottom:15%;width:22%}
+#aBach{right:10%;bottom:14%;width:15.5%}
 #aTic{left:30%;top:13%;width:13%;transform-origin:50% 8%}
 #aTic.balancea{animation:pend 1s ease-in-out infinite alternate}
 @keyframes pend{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
-#aSarah{left:6%;bottom:12%;width:17%;opacity:0;transition:opacity .5s}
+#aSarah{left:7%;bottom:12%;width:12%;opacity:0;transition:opacity .5s}
 #aSarah.dentro{opacity:1}
 .palabra{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(.9);font:italic 700 clamp(30px,6vw,74px) var(--serif);color:#2c1a0c;background:rgba(243,233,210,.88);padding:2px 28px 8px;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.25);opacity:0;transition:opacity .35s,transform .35s;white-space:nowrap}
 .palabra.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .teclado{position:absolute;left:0;right:0;bottom:0;height:13%;display:flex;background:#2b1d14;padding:5px 7% 0;gap:2px}
 .teclado i{flex:1;background:linear-gradient(#fffaf0,#efe4cc);border-radius:0 0 4px 4px;position:relative}
 .teclado i.n::after{content:"";position:absolute;right:-32%;top:0;width:62%;height:58%;background:#1d1712;border-radius:0 0 3px 3px;z-index:2}
-.teclado i.brilla{background:linear-gradient(#ffe7a6,#e3b64c);box-shadow:0 0 18px 4px rgba(227,182,76,.75);z-index:1}
-.teclado i.toca{background:linear-gradient(#ffd6dd,#e37a8d)}
+.teclado i.brilla{background:var(--tec-brilla,#e3b64c);box-shadow:0 0 18px 4px color-mix(in srgb,var(--tec-brilla,#e3b64c) 70%,transparent);z-index:1}
+.teclado i b{position:absolute;bottom:3px;left:0;right:0;text-align:center;font:700 clamp(7px,.9vw,11px) var(--ui);color:#6b5a3f}
+.teclado i.toca{background:var(--tec-toca,#e37a8d)}
 .hud{position:absolute;top:8px;left:8px;display:flex;gap:6px}
 .hud span{font:10.5px var(--num);background:rgba(21,17,29,.78);border:1px solid rgba(255,255,255,.12);padding:2px 6px;border-radius:3px;color:var(--papel)}
 .vp .ctrl{display:flex;align-items:center;gap:8px;height:42px;padding:0 12px;border-top:1px solid var(--linea);background:var(--p1);flex:none}
@@ -247,13 +248,182 @@ kbd{font:10.5px var(--num);background:var(--p3);border:1px solid var(--linea2);b
 .guia .x{position:absolute;top:6px;right:8px;font-size:18px;color:#7a4a0e}
 .guia small{color:#7a6a55}
 </style>
+<style id="taller">
+/* ===== TALLER · gramática ECOSET (manual de marca del editor v1) ===== */
+:root{
+  --tinta:#0f0f0f; --lane:#121212; --p1:#161616; --p2:#1f1f1f; --p3:#272727; --p4:#333333; --head:#222222; --display:#0c0c0c;
+  --linea:#2a2a2a; --linea2:#3a3a3a; --papel:#f1f1f1; --dim:#9a9a9a; --dim2:#9a9a9a;
+  --suena:#e8b33c; --ambar:#3fd0e8; --rojo:#ff1a1a; --sel:#f1f1f1;
+  --oro:#f1f1f1; --oro2:#f1f1f1; /* la interfaz ya no usa oro: el oro vive en el tema */
+  --tema:#c9971a; --tema2:#a3283c;
+  --r:4px;
+}
+body{background:var(--tinta);font-size:12px}
+.app{grid-template-rows:48px 66px minmax(0,1fr) 272px 22px;min-width:1280px}
+.tira{padding:6px 12px;gap:6px}
+.esc{width:150px;flex-direction:row;align-items:center}
+.esc img{width:52px;height:100%;}
+.esc b{padding:0 6px;font-size:12px}
+.esc .txt{display:flex;flex-direction:column;min-width:0}
+.esc small{padding:0 6px}
+.centro{grid-template-columns:232px minmax(0,1fr) 280px}
+/* barra superior */
+.top{background:var(--p1)}
+.marca{gap:8px}
+.sello{width:24px;height:24px;flex:none}
+.marca b{font:800 14px var(--ui);letter-spacing:.2em;color:var(--papel)}
+.marca .tema{display:flex;align-items:center;gap:6px;margin-left:6px;padding-left:10px;border-left:1px solid var(--linea);height:24px;font-size:12px;color:var(--dim);white-space:nowrap}
+.marca .tema .m{width:20px;height:20px;border-radius:3px;background:var(--tema2);display:grid;place-items:center;font:700 15px var(--serif);color:#e3b64c;box-shadow:inset 0 0 0 1px var(--tema)}
+.clase{background:var(--p2);border-color:var(--linea2);height:30px;position:relative;padding-left:12px}
+.clase::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--tema);border-radius:4px 0 0 4px}
+.clase .cod{color:var(--papel)}
+.btn{height:28px;border-color:transparent;background:var(--p3);font-weight:600}
+.btn:hover{background:var(--p4)}
+.btn.oro{background:var(--sel);color:#0f0f0f;border-color:var(--sel);font-weight:800}
+.btn.oro:hover{background:#ffffff}
+.guardado{color:var(--dim)}
+.guardado i{display:none}
+.guardado::before{content:"✓";color:var(--papel);font-weight:800}
+.presu .bar{height:4px;background:var(--p3)}
+.presu .bar i{background:var(--dim)}
+.desp{opacity:.55}
+.tag-desp{font:800 11px var(--ui);letter-spacing:.06em;color:var(--dim);border:1px dashed var(--linea2);padding:0 5px}
+.pop{background:var(--p2);border-color:var(--linea2);border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.pop h6{font-size:11px;font-weight:800}
+.pop .it{border-radius:3px;min-height:36px}
+.pop .it:hover{background:var(--p4)}
+.pop .cuando{font-size:11px}
+/* tira de escenas */
+.tira{background:var(--p1)}
+.esc{border-radius:4px;background:var(--p2);border-color:var(--linea)}
+.esc img{filter:none}
+.esc .n{font:600 11px var(--num);background:rgba(15,15,15,.85);color:var(--papel)}
+.esc b{font-size:12px}
+.esc small{font-size:11px}
+.esc:hover{border-color:#6e6e6e}
+.esc.aqui{border:2px solid var(--sel);box-shadow:none}
+.esc .tipo{background:rgba(15,15,15,.85)}
+.esc.mas,.esc.nueva{border-style:dashed;border-color:var(--linea2)}
+/* paneles */
+.panel{background:var(--p1)}
+.ptit{font-size:11px;font-weight:800;letter-spacing:.1em}
+.pest button{border-radius:3px;font-size:12px;height:24px;position:relative}
+.pest button.on{background:var(--p4);color:var(--papel);box-shadow:inset 0 -2px 0 var(--dim)}
+.buscar input{background:var(--display);border-color:var(--linea2);border-radius:4px;height:26px}
+.pj{border-radius:4px}
+.pj img{background:var(--p2);border-radius:3px}
+.pj .est{font-size:11px}
+.chip{font-size:11px;border-radius:3px;background:var(--p3);border-color:var(--p3)}
+.chip.ok{color:var(--papel);border-color:var(--p3)}
+.chip.ok::before{content:"✓ "}
+.chip.ac{color:var(--ambar);border-color:var(--ambar);background:none}
+.chip.ac::before{content:"▲ "}
+.fondo{border-radius:4px}
+.fondo span{font-size:11px}
+.sub{font-size:11px;font-weight:800;color:var(--dim)}
+.voz{border-radius:4px;position:relative;padding-left:12px}
+.voz .pt{position:absolute;left:3px;top:6px;bottom:6px;width:3px;height:auto;border-radius:0;margin:0;background:#76b8f0!important}
+.voz code{font-size:11px}
+/* vista previa: lo único con tema */
+.vp{background:var(--display)}
+.marco{border-radius:4px;box-shadow:0 0 0 1px var(--linea2)}
+.actor.sel{outline:1.5px solid var(--sel);outline-offset:4px}
+.actor.sel::after{background:var(--sel);border-radius:1px;width:8px;height:8px;right:-9px;bottom:-9px}
+.hud span{font-size:11px;background:rgba(15,15,15,.82);border-color:var(--linea2);border-radius:3px}
+.vp .ctrl{background:var(--p1)}
+.tc{font:600 14px var(--num);font-variant-numeric:tabular-nums;background:var(--display);padding:3px 8px;border-radius:3px}
+.play{width:32px;height:28px;border-radius:4px;background:var(--p3);color:var(--papel)}
+.play:hover{background:var(--p4)}
+.play.on,.play[data-on="1"]{background:var(--suena);color:#0f0f0f}
+.seg{border-color:var(--linea2);border-radius:4px}
+.seg button{height:24px}
+.seg button.on{background:var(--sel);color:#0f0f0f;font-weight:800}
+/* inspector */
+.insp h3{font:600 15px/1.2 var(--ui);margin:2px 0 2px}
+.insp .que{font-size:11px}
+.campo label{font-size:11px;font-weight:600}
+.inp{background:var(--display);border-color:var(--linea2);border-radius:4px;height:26px}
+.pose{border-radius:4px;border-color:var(--linea)}
+.pose.on{border:2px solid var(--sel);box-shadow:none}
+.pose span{font-size:11px}
+.chips button{border-radius:4px;height:24px}
+.chips button.on{background:var(--sel);color:#0f0f0f;border-color:var(--sel);font-weight:800}
+.estado{border-radius:4px;background:var(--p2)}
+.onda{background:var(--display);border-radius:4px}
+.onda i{background:#76b8f0}
+.tomas button{border-radius:4px}
+.tomas button.on{border:2px solid var(--sel);color:var(--papel)}
+.reac{border-radius:4px}
+.reac small{font-size:11px}
+.reac select{background:var(--display);border-radius:3px;font-size:11px}
+.mini i b{font-size:11px}
+.mini i.on{background:var(--suena)}
+.nota{background:var(--p2);border-left:3px solid var(--dim);border-radius:0 3px 3px 0;font-size:12px}
+.gris{border-radius:4px;background:none}
+.gris summary{font-size:12px;color:var(--dim)}
+.candado{font-size:11px;color:var(--dim)}
+/* línea de tiempo */
+.lt{background:var(--p1);border-top:1px solid var(--linea2)}
+.tog{border-radius:3px;border-color:transparent;background:var(--p3)}
+.tog.on{background:var(--p4);border-color:transparent;color:var(--papel);box-shadow:inset 0 -2px 0 var(--dim)}
+.cabs{background:var(--head)}
+.cab{font-size:12px;font-weight:600;padding-left:12px}
+.cab i.c{position:absolute;left:0;top:0;bottom:0;width:3px;margin:0;border-radius:0}
+.cab small{font-size:11px;color:var(--dim);font-weight:400}
+.cab.regla,.regla span{font-size:11px}
+.regla{background:var(--p1)}
+.regla i.g{background:#6e6e6e}
+.pista{background-color:var(--lane)}
+.clip{border-radius:3px;font-size:11px;font-weight:600;text-shadow:none;border:1px solid}
+.clip small{font-size:11px;opacity:.8}
+.clip.sel{box-shadow:0 0 0 2px var(--sel);z-index:3}
+.clip.trans{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.14) 0 4px,transparent 4px 8px)!important}
+.k-cam{background:#272727;border-color:#3a3a3a;color:#f1f1f1}
+.k-esc{background:#373a5a;border-color:#5b5e8d;color:#e0e3f9}
+.k-bach,.k-tic,.k-nino{background:#27452d;border-color:#426f4c;color:#d7ebda}
+.k-voz{background:#234058;border-color:#3c688b;color:#d5e7f8}
+.k-voz.pend{background:none;border:1px dashed #3c688b;color:#d5e7f8}
+.k-voz.pend::before{content:"▲";position:static;width:auto;color:var(--ambar);cursor:default}
+.k-mus{background:#463553;border-color:#705783;color:#ebdff4}
+.k-sfx{background:#463553;border-color:#705783;color:#ebdff4}
+.k-txt{background:#353535;border-color:#636363;color:#f1f1f1}
+.k-tec{background:#39411f;border-color:#5e6a37;color:#e2e8d2}
+.k-act{background:#54313f;border-color:#855165;color:#f6dde5}
+.act-elas .cor{color:#e695b4;font-size:14px}
+.act-elas .flex{background:repeating-linear-gradient(90deg,#e695b4 0 5px,transparent 5px 9px)}
+.onda-mini b{background:currentColor}
+.ramas{background:var(--lane)}
+.rama{border-radius:3px;font-size:11px;font-weight:600}
+.rama.ok{background:#27452d;border-color:#426f4c;color:#d7ebda}
+.rama.casi{background:#39411f;border-color:#5e6a37;color:#e2e8d2}
+.rama.no{background:#463553;border-color:#705783;color:#ebdff4}
+.rama.gen{background:none;border:1px dashed var(--linea2);color:var(--dim)}
+.cabezal{border-left-color:var(--suena)}
+.cabezal::before{border-top-color:var(--suena)}
+.estado-b{background:var(--p1);font-size:11px}
+kbd{font-size:11px;background:var(--p3);border-color:var(--linea2);border-radius:3px}
+/* globo de ayuda de la maqueta */
+.pose.vacia{background:none;border:1px dashed var(--linea2);display:grid;place-items:center}
+.pose.vacia b{font-size:11px;font-weight:400;color:var(--dim)}
+.lt-top .nom small,.guia small{font-size:11px}
+@media (max-width:1420px){.presu > div:nth-child(2){display:none}}
+.rango{width:100%;accent-color:#f1f1f1}
+.colores{display:flex;flex-wrap:wrap;gap:4px}
+.colores button{height:24px;padding:0 8px 0 4px;border:1px solid var(--linea2);border-radius:3px;display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--dim)}
+.colores button i{width:14px;height:14px;border-radius:2px;border:1px solid var(--linea2)}
+.colores button.on{border:2px solid var(--sel);color:var(--papel);padding:0 7px 0 3px}
+.guia{background:var(--p2);color:var(--papel);border:1px solid var(--linea2);border-radius:4px;box-shadow:0 12px 32px rgba(0,0,0,.6);font-size:12px}
+.guia h4{font:600 15px var(--ui);color:var(--papel)}
+.guia .x{color:var(--dim)}
+.guia small{color:var(--dim)}
+</style>
 </head>
 <body>
 <div class="app">
 
 <!-- BARRA SUPERIOR -->
 <header class="top">
-  <div class="marca"><div class="m">M</div><b title="Mi Piano · El cuaderno de Bach">Editor de clases</b></div>
+  <div class="marca"><svg class="sello" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="6.5" fill="#e8b33c"/><g fill="#0f0f0f"><rect x="7" y="8" width="11" height="4" rx="1"/><rect x="12" y="14" width="13" height="4" rx="1"/><rect x="7" y="20" width="8" height="4" rx="1"/></g><rect x="20" y="5" width="1.6" height="22" rx=".8" fill="#0f0f0f"/></svg><b>TALLER</b><span class="tema" title="Tema de la app: Mi Piano · El cuaderno de Bach"><span class="m">M</span>Mi Piano</span></div>
   <button class="clase" id="bClase" title="Abrir otra clase"><span class="cod">1.2</span><b>El sonido largo</b><span class="ver">u01-l002 · v8</span>
     <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg></button>
   <div class="grupo">
@@ -268,7 +438,7 @@ kbd{font:10.5px var(--num);background:var(--p3);border:1px solid var(--linea2);b
     <div>total <b style="color:var(--papel)">17:10</b> / 20:00<div class="bar"><i style="width:86%"></i></div></div>
     <span class="tag-desp">después</span>
   </div>
-  <button class="btn" id="bJugar"><svg class="ico" viewBox="0 0 16 16" fill="currentColor"><path d="M5 3l8 5-8 5z"/></svg>Jugar como… <b style="color:var(--oro2)">Sarah</b>
+  <button class="btn" id="bJugar"><svg class="ico" viewBox="0 0 16 16" fill="currentColor"><path d="M5 3l8 5-8 5z"/></svg>Jugar como… <b>Sarah</b>
     <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg></button>
   <button class="btn oro" title="Sube esta versión a la página de pruebas">Publicar a pruebas</button>
 
@@ -389,20 +559,20 @@ const ESCENAS=[
  {n:'1.2.8',t:'Música de verdad: dúo con Mozart',d:'1:30 + act.',img:'t-tarde',tipo:'act'},
  {n:'1.2.9',t:'Cierre',d:'0:40',img:'t-velas',tipo:'cine'}];
 const IC={cine:'<svg viewBox="0 0 16 16" fill="#e3b64c"><path d="M2 4h9v8H2zM11 7l4-2v6l-4-2z"/></svg>',act:'<svg viewBox="0 0 16 16" fill="#ff9aab"><path d="M2 12V4l3 2 3-2 3 2 3-2v8z"/></svg>',guia:'<svg viewBox="0 0 16 16" fill="#cfc2a5"><path d="M3 2h7l3 3v9H3z"/></svg>'};
-document.getElementById('tira').innerHTML=ESCENAS.map(e=>`<button class="esc${e.aqui?' aqui':''}${e.nueva?' nueva':''}" title="${e.t}"><img src="a/${e.img}.webp" alt=""><span class="n">${e.n}</span><span class="tipo">${IC[e.tipo]}</span><b>${e.t}</b><small>${e.d}</small></button>`).join('')+'<button class="esc mas" title="Agregar escena">+</button>';
+document.getElementById('tira').innerHTML=ESCENAS.map(e=>`<button class="esc${e.aqui?' aqui':''}${e.nueva?' nueva':''}" title="${e.t}"><img src="a/${e.img}.webp" alt=""><span class="n">${e.n}</span><span class="tipo">${IC[e.tipo]}</span><span class="txt"><b>${e.t}</b><small>${e.d}</small></span></button>`).join('')+'<button class="esc mas" title="Agregar escena">+</button>';
 
 // pistas y clips (segundos)
 const P=[
- {id:'cam',n:'Cámara',c:'#5b4a86',clips:[{a:0,b:14,t:'Plano medio',k:'cam'},{a:14,b:22,t:'Acercamiento a Tic · 115 %',k:'cam',z:1.18},{a:22,b:68,t:'Plano medio',k:'cam'}]},
- {id:'esc',n:'Escenario',c:'#7a5b3a',clips:[{a:0,b:68,t:'Sala de día',k:'esc'}]},
- {id:'bach',n:'Bach',img:'p-bach',c:'#c9971a',clips:[{a:0,b:1.4,t:'Entra',k:'bach',trans:1},{a:1.4,b:22,t:'De pie · alegre',k:'bach'},{a:22,b:34,t:'Brazos: corto y largo',k:'bach'},{a:34,b:58,t:'Escucha · mano en la oreja',k:'bach'},{a:58,b:68,t:'Sonríe',k:'bach'}]},
- {id:'tic',n:'Tic',img:'p-tic',c:'#7f97ad',clips:[{a:0,b:14,t:'Péndulo · 60',k:'tic'},{a:14,b:22,t:'Quieto',k:'tic',quieto:1},{a:22,b:68,t:'Péndulo · 60',k:'tic'}]},
- {id:'nino',n:'Niño de la clase',img:'p-sarah',c:'#d77aa3',clips:[{a:31,b:33,t:'Entra',k:'nino',trans:1},{a:33,b:68,t:'Al piano · de espalda',k:'nino'}]},
- {id:'voz',n:'Voz',c:'#5d7fe0',h:31,clips:[{a:1.5,b:8.4,t:'b-c2-007 · Mira a Tic…',k:'voz',id:'b-c2-007'},{a:9,b:16.6,t:'b-c2-008 · Hay sonidos cortos…',k:'voz',id:'b-c2-008'},{a:22.5,b:27.6,t:'b-c2-009 · El sonido largo dura…',k:'voz',id:'b-c2-009'},{a:28.4,b:31.4,t:'b-c2-010 · Tócame un DO…',k:'voz',id:'b-c2-010'},{a:58,b:63.5,t:'b-c2-011 · La cabeza de la blanca…',k:'voz',id:'b-c2-011',pend:1}]},
- {id:'son',n:'Música y sonidos',c:'#6aa46f',clips:[{a:0,b:22,t:'Pad muy suave',k:'mus'},{a:24,b:26.2,t:'DO largo · piano',k:'sfx'},{a:63.6,b:65,t:'Sello',k:'sfx'}]},
- {id:'txt',n:'Texto en pantalla',c:'#b0a27f',clips:[{a:10,b:16.6,t:'tan · taaan',k:'txt',w:'tan · taaan'},{a:23,b:27.6,t:'taaan',k:'txt',w:'taaan'}]},
- {id:'tec',n:'Teclado',c:'#9a9a9a',clips:[{a:24,b:26.2,t:'Bach toca DO',k:'tec',toca:1},{a:29,b:58,t:'DO brilla',k:'tec',brilla:1}]},
- {id:'act',n:'Actividad',c:'#c9566a',h:31,clips:[{a:33,b:58,t:'Tócame un DO y espera dos tics',k:'act'}]}
+ {id:'cam',n:'Cámara',c:'#3a3a3a',clips:[{a:0,b:14,t:'Plano medio',k:'cam'},{a:14,b:22,t:'Acercamiento a Tic · 115 %',k:'cam',z:1.18},{a:22,b:68,t:'Plano medio',k:'cam'}]},
+ {id:'esc',n:'Escenario',c:'#a4aaf3',clips:[{a:0,b:68,t:'Sala de día',k:'esc'}]},
+ {id:'bach',n:'Bach',img:'p-bach',c:'#7fc48e',clips:[{a:0,b:1.4,t:'Entra',k:'bach',trans:1},{a:1.4,b:22,t:'De pie · alegre',k:'bach'},{a:22,b:34,t:'Brazos: corto y largo',k:'bach'},{a:34,b:58,t:'Escucha · mano en la oreja',k:'bach'},{a:58,b:68,t:'Sonríe',k:'bach'}]},
+ {id:'tic',n:'Tic',img:'p-tic',c:'#7fc48e',clips:[{a:0,b:14,t:'Péndulo · 60',k:'tic'},{a:14,b:22,t:'Quieto',k:'tic',quieto:1},{a:22,b:68,t:'Péndulo · 60',k:'tic'}]},
+ {id:'nino',n:'Niño de la clase',img:'p-sarah',c:'#7fc48e',clips:[{a:31,b:33,t:'Entra',k:'nino',trans:1},{a:33,b:68,t:'Al piano · de espalda',k:'nino'}]},
+ {id:'voz',n:'Voz',c:'#76b8f0',h:31,clips:[{a:1.5,b:8.4,t:'b-c2-007 · Mira a Tic…',k:'voz',id:'b-c2-007'},{a:9,b:16.6,t:'b-c2-008 · Hay sonidos cortos…',k:'voz',id:'b-c2-008'},{a:22.5,b:27.6,t:'b-c2-009 · El sonido largo dura…',k:'voz',id:'b-c2-009'},{a:28.4,b:31.4,t:'b-c2-010 · Tócame un DO…',k:'voz',id:'b-c2-010'},{a:58,b:63.5,t:'b-c2-011 · La cabeza de la blanca…',k:'voz',id:'b-c2-011',pend:1}]},
+ {id:'son',n:'Música y sonidos',c:'#c69ee3',clips:[{a:0,b:22,t:'Pad muy suave',k:'mus'},{a:24,b:26.2,t:'DO largo · piano',k:'sfx'},{a:63.6,b:65,t:'Sello',k:'sfx'}]},
+ {id:'txt',n:'Texto en pantalla',c:'#a4a4a4',clips:[{a:10,b:16.6,t:'tan · taaan',k:'txt',w:'tan · taaan'},{a:23,b:27.6,t:'taaan',k:'txt',w:'taaan'}]},
+ {id:'tec',n:'Teclado',c:'#a8bb6d',clips:[{a:24,b:26.2,t:'Bach toca DO',k:'tec',toca:1},{a:29,b:58,t:'DO brilla',k:'tec',brilla:1}]},
+ {id:'act',n:'Actividad',c:'#e695b4',h:31,clips:[{a:33,b:58,t:'Tócame un DO y espera dos tics',k:'act'}]}
 ];
 const DUR=68;
 const cabs=document.getElementById('cabs'),lienzo=document.getElementById('lienzo');
@@ -444,16 +614,24 @@ document.getElementById('tRamas').onclick=e=>{ramas=!ramas;e.currentTarget.class
 
 // teclado de la vista previa
 const tec=document.getElementById('teclado');
-const blancas=['DO','RE','MI','FA','SOL','LA','SI','DO','RE','MI','FA','SOL','LA','SI'];
-tec.innerHTML=blancas.map((n,i)=>`<i class="${[0,1,3,4,5,7,8,10,11,12].includes(i)?'n':''}" data-i="${i}"></i>`).join('');
+const TEC={alto:13,oct:2,desde:3,color:'#e3b64c',toca:'#e37a8d',nombres:false};
+const NOTAS=['DO','RE','MI','FA','SOL','LA','SI'];
+const ARCO={DO:'#e5484d',RE:'#f08a24',MI:'#f2c230',FA:'#4caf50',SOL:'#2fb3c9',LA:'#3f63c9',SI:'#8e5cc9'};
+function armarTec(){
+  const n=TEC.oct*7+1;
+  tec.style.height=TEC.alto+'%';
+  tec.style.padding=`5px ${Math.max(2,9-TEC.oct*2)}% 0`;
+  tec.innerHTML=Array.from({length:n},(_,i)=>{const nom=NOTAS[i%7];return `<i class="${i<n-1&&[0,1,3,4,5].includes(i%7)?'n':''}" data-i="${i}">${TEC.nombres?`<b>${nom}</b>`:''}</i>`}).join('');
+  document.documentElement.style.setProperty('--tec-brilla',TEC.color==='nota'?ARCO.DO:TEC.color);
+  document.documentElement.style.setProperty('--tec-toca',TEC.toca);
+  if(typeof P!=='undefined')try{actualizar()}catch(e){}
+}
+armarTec();
 
 // biblioteca
 const BIB={
- pj:`<div class="sub">De Mi Piano</div>
-  ${[['p-bach','Bach','Oslo · 7 hojas','ok','por cuadros'],['p-sarah','Sarah','6 años · 5 hojas','ok','por cuadros'],['p-david','David','4 años · 5 hojas','ok','por cuadros'],['p-mozart','Mozart','Charlee · 5 hojas','ok','por cuadros'],['p-beethoven','Beethoven','nuevo · 7 hojas','ok','por cuadros'],['p-tic','Tic','Winki · péndulo por código','ok','por cuadros']].map(x=>`<div class="pj" draggable="true"><img src="a/${x[0]}.webp" alt=""><div><b>${x[1]}</b><small>${x[2]}</small><span class="chip ${x[3]}">aprobado</span><span class="chip">${x[4]}</span></div></div>`).join('')}
-  <div class="sub">Llegan de La Academia</div>
-  <div class="pj" style="opacity:.75"><img src="a/p-bach.webp" alt="" style="filter:sepia(.4)"><div><b>Bach · títere</b><small>3 vistas · bocas mbp a e o</small><span class="chip ac">fase 4</span><span class="chip">por piezas</span></div></div>
-  <div class="pj" style="opacity:.75"><img src="a/p-sarah.webp" alt="" style="filter:sepia(.4)"><div><b>Sarah · títere</b><small>3 vistas · bocas mbp a e o</small><span class="chip ac">fase 4</span><span class="chip">por piezas</span></div></div>`,
+ pj:`
+  <div class="sub">De La Academia · títeres</div>${[['p-bach','Bach','Oslo · 3 vistas · bocas mbp a e o'],['p-sarah','Sarah','6 años · 3 vistas · bocas mbp a e o'],['p-david','David','4 años · traje viejo: falta el caballero']].map(x=>`<div class="pj" draggable="true"><img src="a/${x[0]}.webp" alt=""><div><b>${x[1]}</b><small>${x[2]}</small><span class="chip ok">listo</span><span class="chip">por piezas</span></div></div>`).join('')}<div class="sub">De La Academia · por cuadros</div>${[['p-mozart','Mozart','Charlee · 9 poses'],['p-tic','Tic','Winki · 3 estados, péndulo por código']].map(x=>`<div class="pj" draggable="true"><img src="a/${x[0]}.webp" alt=""><div><b>${x[1]}</b><small>${x[2]}</small><span class="chip ok">listo</span><span class="chip">por cuadros</span></div></div>`).join('')}<div class="sub">Aún no está en La Academia</div><div class="pj" draggable="true"><img src="a/p-beethoven.webp" alt=""><div><b>Beethoven</b><small>sus 7 hojas de Mi Piano</small><span class="chip ac">falta pasarlo</span><span class="chip">por cuadros</span></div></div>`,
  esc:`<div class="sub">Escenarios</div><div class="grid2">${[['t-sala','Sala de día'],['t-tarde','Sala de tarde'],['t-velas','Sala con velas'],['t-rincon','Rincón de día'],['t-estudio','Estudio (libro)'],['t-portada','Salón de la portada'],['t-organo','Órgano · sepia'],['t-vela','Tecla y vela']].map(x=>`<div class="fondo" draggable="true"><img src="a/${x[0]}.webp" alt=""><span>${x[1]}</span></div>`).join('')}</div>`,
  voz:`<div class="sub">De esta clase · 31 frases</div>
   ${[['b-c2-007','Mira a Tic. Se queda quieto…','#5f9a62'],['b-c2-008','Hay sonidos cortos: tan. Y sonidos largos…','#5f9a62'],['b-c2-009','El sonido largo dura dos tics…','#5f9a62'],['b-c2-010','Tócame un DO, y espera dos tics.','#5f9a62'],['b-c2-011','Mira: la cabeza de la blanca va hueca…','#e0a326'],['b-c2-013','Bien. El sonido largo canta.','#5f9a62']].map(x=>`<div class="voz" draggable="true"><i class="pt" style="background:${x[2]}"></i><div><code>${x[0]}</code><span>${x[1]}</span></div></div>`).join('')}
@@ -480,7 +658,7 @@ function inspector(){
   if(['bach','tic','nino'].includes(p.id)){
     const nom={bach:'Bach',tic:'Tic',nino:'Niño de la clase'}[p.id];
     h=`<h3>${nom}</h3><div class="que">${c.t} · ${p.id==='nino'?'Sarah o David, según quién juegue':'personaje'}</div>${tiempo}
-    <div class="campo"><label>Pose · de sus 7 hojas</label><div class="poses">${p.id==='bach'?[['pose-pie','de pie'],['pose-arriba','¡arriba!'],['pose-senala','señala'],['pose-pecho','al pecho'],['pose-saluda','saluda'],['pose-cuaderno','cuaderno'],['pose-dirige','dirige'],['pose-escucha','escucha']].map((x,i)=>`<div class="pose ${i===0&&c.t.includes('alegre')||i===7&&c.t.includes('Escucha')||i===1&&c.t.includes('Brazos')||i===4&&(c.t.includes('Entra')||c.t.includes('Sonr'))?'on':''}" style="background-image:url(a/${x[0]}.webp)"><span>${x[1]}</span></div>`).join(''):`<div class="pose on" style="background-image:url(a/${p.img}.webp)"><span>${p.id==='tic'?'péndulo':'al piano'}</span></div><div class="pose" style="background-image:url(a/${p.img}.webp)"><span>${p.id==='tic'?'quieto':'de pie'}</span></div>`}</div></div>
+    <div class="campo"><label>Vista</label><div class="chips" style="margin-bottom:10px"><button class="on">de frente</button><button>tres cuartos</button><button>de perfil</button></div></div><div class="campo"><label>Pose · brazo del títere</label><div class="poses">${p.id==='bach'?[['pose-pie','de pie'],['pose-explica','explica'],['pose-senala','señala'],['pose-saluda','saluda']].map((x,i)=>`<div class="pose ${i===0&&c.t.includes('alegre')||i===1&&c.t.includes('Brazos')||i===3&&(c.t.includes('Entra')||c.t.includes('Sonr'))||i===2&&c.t.includes('Escucha')?'on':''}" style="background-image:url(a/${x[0]}.webp)"><span>${x[1]}</span></div>`).join('')+['cuaderno','al pecho','escucha','¡arriba!'].map(x=>`<div class="pose vacia"><span>${x}</span><b>por pedir</b></div>`).join(''):`<div class="pose on" style="background-image:url(a/${p.img}.webp)"><span>${p.id==='tic'?'péndulo':'al piano'}</span></div><div class="pose" style="background-image:url(a/${p.img}.webp)"><span>${p.id==='tic'?'quieto':'de pie'}</span></div>`}</div></div>
     ${p.id!=='tic'?``:`<div class="campo"><label>Péndulo</label><div class="chips"><button class="${c.quieto?'':'on'}">se mueve</button><button class="${c.quieto?'on':''}">quieto</button></div></div><div class="fila campo"><div><label>Tempo</label><div class="inp">60<em>tics/min</em></div></div><div><label>Clic</label><div class="inp">suena<em></em></div></div></div>`}
     <div class="fila campo"><div><label>Posición X</label><div class="inp">${p.id==='bach'?'69':p.id==='tic'?'30':'6'}<em>%</em></div></div><div><label>Posición Y</label><div class="inp">${p.id==='bach'?'85':p.id==='tic'?'13':'88'}<em>%</em></div></div></div>
     <div class="fila campo"><div><label>Escala</label><div class="inp">100<em>%</em></div></div><div></div></div>
@@ -503,9 +681,9 @@ function inspector(){
     <div class="campo"><label>Qué nota (toca para cambiar)</label><div class="mini">${['DO','RE','MI','FA','SOL','LA','SI','DO'].map((n,i)=>`<i class="${i===0?'on':''}"><b>${n}</b></i>`).join('')}</div></div>
     <div class="fila campo"><div><label>Esperar</label><div class="inp">2<em>tics</em></div></div><div><label>Tempo de Tic</label><div class="inp">60<em>tics/min</em></div></div></div>
     <div class="campo"><label>Si el niño… <span class="candado">🔒 solo lectura · se cambia la frase</span></label><div class="reac">
-      <div><span style="color:#9fd3a2">✓</span><span>toca DO y espera</span><select><option>b-c2-013 · Bien. El sonido largo canta.</option><option>b-banco-021 · ¡Eso es!</option><option>b-banco-030 · Así, con calma.</option></select></div>
-      <div><span style="color:var(--ambar)">~</span><span>suelta antes de 2 tics</span><select><option>b-banco-044 · Casi. Vamos otra vez.</option><option>b-banco-053 · Despacito.</option></select></div>
-      <div><span style="color:#c9b6ef">○</span><span>toca otra tecla</span><select><option>b-banco-047 · Mira cuál brilla…</option></select></div>
+      <div><span style="color:#7fc48e">✓</span><span>toca DO y espera</span><select><option>b-c2-013 · Bien. El sonido largo canta.</option><option>b-banco-021 · ¡Eso es!</option><option>b-banco-030 · Así, con calma.</option></select></div>
+      <div><span style="color:#a8bb6d">~</span><span>suelta antes de 2 tics</span><select><option>b-banco-044 · Casi. Vamos otra vez.</option><option>b-banco-053 · Despacito.</option></select></div>
+      <div><span style="color:#c69ee3">○</span><span>toca otra tecla</span><select><option>b-banco-047 · Mira cuál brilla…</option></select></div>
       <div><span style="color:var(--dim)">…</span><span>quieto 20 s</span><select><option>b-banco-126 · Te espero.</option></select></div>
       <div><span style="color:var(--dim)">!</span><span>aporrea</span><small>regla general</small></div>
     </div></div>
@@ -519,7 +697,7 @@ function inspector(){
   } else if(p.id==='txt'){
     h=`<h3>Texto en pantalla</h3><div class="que">Palabra grande sobre el papel</div><div class="campo"><label>Texto</label><textarea class="inp" style="font:italic 700 22px var(--serif);min-height:48px">${c.w}</textarea></div>${tiempo}<div class="campo"><label>Estilo</label><div class="chips"><button class="on">cartela</button><button>a pluma</button><button>pequeño</button></div></div>`;
   } else if(p.id==='tec'){
-    h=`<h3>Teclado</h3><div class="que">${c.t}</div>${tiempo}<div class="campo"><label>Teclas</label><div class="mini">${['DO','RE','MI','FA','SOL','LA','SI','DO'].map((n,i)=>`<i class="${i===0?'on':''}"><b>${n}</b></i>`).join('')}</div></div><div class="campo"><label>Cómo</label><div class="chips"><button class="${c.brilla?'on':''}">brilla</button><button class="${c.toca?'on':''}">Bach la toca</button><button>con color de nota</button></div></div>`;
+    h=`<h3>Teclado</h3><div class="que">${c.t}</div>${tiempo}<div class="campo"><label>Teclas</label><div class="mini">${['DO','RE','MI','FA','SOL','LA','SI','DO'].map((n,i)=>`<i class="${i===0?'on':''}"><b>${n}</b></i>`).join('')}</div></div><div class="campo"><label>Cómo</label><div class="chips"><button class="${c.brilla?'on':''}">brilla</button><button class="${c.toca?'on':''}">Bach la toca</button><button>con color de nota</button></div></div><div class="sub" style="margin:16px 0 8px">El piano de la clase</div><div class="campo"><label>Tamaño en pantalla · <span id="vAlto">${TEC.alto}</span> % del alto</label><input type="range" class="rango" id="tAlto" min="8" max="32" value="${TEC.alto}"></div><div class="fila campo"><div><label>Octavas</label><div class="chips" id="tOct">${[1,2,3,4].map(o=>`<button data-v="${o}" class="${o===TEC.oct?'on':''}">${o}</button>`).join('')}</div></div><div><label>Empieza en</label><select class="inp" id="tDesde">${[2,3,4].map(o=>`<option value="${o}" ${o===TEC.desde?'selected':''}>DO${o}</option>`).join('')}</select></div></div><div class="campo"><label>Color de la tecla que brilla</label><div class="colores" id="tColor">${[['#e3b64c','oro'],['#3f63c9','azul'],['#4caf50','verde'],['#e695b4','rosa'],['#ffffff','blanco'],['nota','color de la nota']].map(([v,n])=>`<button data-v="${v}" class="${v===TEC.color?'on':''}" title="${n}"><i style="background:${v==='nota'?'conic-gradient(#e5484d,#f08a24,#f2c230,#4caf50,#2fb3c9,#3f63c9,#8e5cc9,#e5484d)':v}"></i>${n}</button>`).join('')}</div></div><div class="campo"><label>Color cuando el niño toca</label><div class="colores" id="tToca">${[['#e37a8d','rosa'],['#7fc48e','verde'],['#76b8f0','azul'],['#e3b64c','oro']].map(([v,n])=>`<button data-v="${v}" class="${v===TEC.toca?'on':''}"><i style="background:${v}"></i>${n}</button>`).join('')}</div></div><div class="campo"><label>Nombres en las teclas</label><div class="chips" id="tNom"><button data-v="0" class="${TEC.nombres?'':'on'}">no</button><button data-v="1" class="${TEC.nombres?'on':''}">sí</button></div></div><div class="nota">Vale para toda la clase. El arcoíris de las notas solo se usa en «color de la nota».</div>`;
   } else {
     h=`<h3>${p.n}</h3><div class="que">${c.t}</div>${tiempo}${p.id==='son'?`<div class="fila campo"><div><label>Volumen</label><div class="inp">−18<em>dB</em></div></div><div><label>Entra</label><div class="inp">1,5<em>s</em></div></div></div><div class="nota">Editar la música llega después; en la primera versión se coloca y se ajusta el volumen.</div>`:`<div class="campo"><label>Fondo</label><div class="fondo"><img src="a/t-sala.webp" alt="" style="height:90px"><span>Sala de día</span></div></div>`}`;
   }
@@ -527,6 +705,12 @@ function inspector(){
   insp.querySelectorAll('.chips').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))));
   insp.querySelectorAll('select').forEach(x=>x.addEventListener('click',e=>e.stopPropagation()));
   insp.querySelectorAll('.mini i').forEach(k=>k.onclick=()=>k.classList.toggle('on'));
+  const ta=insp.querySelector('#tAlto');if(ta){ta.oninput=()=>{TEC.alto=+ta.value;insp.querySelector('#vAlto').textContent=ta.value;armarTec()};
+    insp.querySelectorAll('#tOct button').forEach(b=>b.onclick=()=>{TEC.oct=+b.dataset.v;insp.querySelectorAll('#tOct button').forEach(x=>x.classList.toggle('on',x===b));armarTec()});
+    insp.querySelector('#tDesde').onchange=e=>{TEC.desde=+e.target.value};
+    insp.querySelectorAll('#tColor button').forEach(b=>b.onclick=()=>{TEC.color=b.dataset.v;insp.querySelectorAll('#tColor button').forEach(x=>x.classList.toggle('on',x===b));armarTec()});
+    insp.querySelectorAll('#tToca button').forEach(b=>b.onclick=()=>{TEC.toca=b.dataset.v;insp.querySelectorAll('#tToca button').forEach(x=>x.classList.toggle('on',x===b));armarTec()});
+    insp.querySelectorAll('#tNom button').forEach(b=>b.onclick=()=>{TEC.nombres=b.dataset.v==='1';insp.querySelectorAll('#tNom button').forEach(x=>x.classList.toggle('on',x===b));armarTec()});}
   document.querySelectorAll('.actor').forEach(a=>a.classList.toggle('sel',a.dataset.pj===p.id));
 }
 function marcarSel(){document.querySelectorAll('.clip').forEach(el=>el.classList.toggle('sel',+el.dataset.p===sel.p&&+el.dataset.c===sel.c));}
@@ -563,7 +747,7 @@ function actualizar(){
   const n=en('nino');aSarah.classList.toggle('dentro',!!n);
   const cm=en('cam');cam.style.transform=cm&&cm.z?`scale(${cm.z})`:'scale(1)';hud.textContent=cm&&cm.z?'Acercamiento a Tic · 118 %':'Plano medio · 100 %';
   const tx=en('txt');if(tx){pal.textContent=tx.w;pal.classList.add('on')}else pal.classList.remove('on');
-  const k=en('tec');tec.querySelectorAll('i').forEach((el,i)=>{el.classList.toggle('brilla',!!k&&k.brilla&&i===0);el.classList.toggle('toca',!!k&&k.toca&&i===0);});
+  const k=en('tec');tec.querySelectorAll('i').forEach((el,i)=>{el.classList.toggle('brilla',!!(k&&k.brilla&&i===0));el.classList.toggle('toca',!!(k&&k.toca&&i===0));});
 }
 let t0=0,tt0=0;
 function paso(now){if(!jugando)return;t=tt0+(now-t0)/1000;if(t>=DUR){t=DUR;parar();}actualizar();requestAnimationFrame(paso);}
