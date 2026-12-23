@@ -41,7 +41,7 @@
   "b-c2-005": "Ahora cuéntalas con Tic: tan, tan, tan, tan.",
   "b-c2-006": "Esta es la frase de Mozart. Tócala.",
   "b-c2-007": "Mira a Tic. Se queda quieto… ¿cuánto dura un tic que no se acaba?",
-  "b-c2-008": "Hay sonidos cortos: tan. Y sonidos largos: taaan. Ahora tú, con los brazos.",
+  "b-c2-008-r": "Hay sonidos cortos: tan. Y sonidos largos: taaan. Con los brazos.",
   "b-c2-009": "El sonido largo dura dos tics. Escucha: taaan.",
   "b-c2-010": "Tócame un DO, y espera dos tics.",
   "b-c2-011": "Mira: la cabeza de la blanca va hueca. La negra va rellena.",
@@ -311,7 +311,7 @@
      }
     },
     {
-     "voz": "b-c2-008",
+     "voz": "b-c2-008-r",
      "brazos": 5
     },
     {

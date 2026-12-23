@@ -155,7 +155,7 @@ async function yaHizo(n) {
 async function duoLibre(tipo, n) {
   C.clase = { nino: n, tipo, reg: {}, idx: 0, libre: true, enMomento: false }; escenaDuo(n, tipo === 'l1'); const K = MUSICA.k265;
   if (tipo === 'l1') { V.partitura({ medidas: K.rh, desde: 0, cuantos: 8, yIni: 46, sep: 118 }, PART_DUO); await Duo.entrada({ base: 0, c0: 5, id4: 'b-c1-041', notas: [{ c: 5, i: 0, n: 76 }, { c: 5, i: 1, n: 76 }, { c: 6, i: 0, n: 74 }, { c: 6, i: 1, n: 74 }, { c: 7, i: 0, n: 72 }] }); }
-  else { V.palabras(['RE', 'RE', 'DO'], 'todas'); await Duo.entrada({ base: 0, c0: 6, id4: 'b-c1-074', notas: [{ c: 6, i: 0, n: 74 }, { c: 6, i: 1, n: 74 }, { c: 7, i: 0, n: 72 }] }); }
+  else { V.palabras(['RE', 'RE', 'DO'], 'todas'); await Duo.entrada({ base: 0, c0: 6, id4: 'b-c1-074-r', notas: [{ c: 6, i: 0, n: 74 }, { c: 6, i: 1, n: 74 }, { c: 7, i: 0, n: 72 }] }); }
   V.partitura(null); V.palabras(null); C.clase = null; await dormirG(.5);
 }
 

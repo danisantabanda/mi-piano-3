@@ -41,7 +41,7 @@
   "b-c3-006": "Esta es la frase de Mozart. Tócala con su final largo.",
   "b-c3-007": "Mira a Tic. Tan, tan, tan… y ahora, mira mi puño.",
   "b-c3-008": "Cuando el puño se cierra, la música descansa. Eso es un silencio.",
-  "b-c3-009": "Ahora tú: palma, palma, palma, y puño.",
+  "b-c3-009-r": "Palma, palma, palma, y puño.",
   "b-c3-010": "El silencio dura lo mismo que una nota: un tic.",
   "b-c3-011": "Toca un DO y espera un tic con el puño.",
   "b-c3-012": "Tres notas y un silencio: DO, RE, MI, puño.",
@@ -306,7 +306,7 @@
      "pausa": 1.5
     },
     {
-     "voz": "b-c3-009",
+     "voz": "b-c3-009-r",
      "brazos": 6
     },
     {

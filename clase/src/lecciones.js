@@ -422,7 +422,7 @@ async function mP_LoNuevo() { // 3.3
   await bach('b-c1-090'); await ej({ tag: 'DO RE DO RE', notas: [60, 62, 60, 62], pista: 'sigue', pal: ['DO', 'RE', 'DO', 'RE'] });
   V.kb.bordes(false); V.bach('libro', 'm', 'der'); await bach('b-c1-066'); await dormir(.5);
 }
-const RONDAS_P = [['b-c1-070', 'r1 DO ×4', [60, 60, 60, 60], 'DO'], ['b-c1-071', 'r2 DO grave', [0, 1, 2, 3].map(() => ({ pc: 0, lo: 24, hi: 59, hint: 48 })), 'DO grave'], ['b-c1-090', 'r3 DO RE DO RE uno por uno', [60, 62, 60, 62], ['DO', 'RE', 'DO', 'RE']], ['b-c1-074', 'r4 RE RE DO (Mozart)', [62, 62, 60], ['RE', 'RE', 'DO']], ['b-c1-091', 'r5 DO RE DO RE suave', [60, 62, 60, 62], ['DO', 'RE', 'DO', 'RE']], ['b-c1-075', 'r6 RE RE DO suave', [62, 62, 60], ['RE', 'RE', 'DO']]]; // menos «DO, DO, DO»: desde la 3.ª ronda ya son melodías, y las dos últimas son el final de la canción de Mozart
+const RONDAS_P = [['b-c1-070', 'r1 DO ×4', [60, 60, 60, 60], 'DO'], ['b-c1-071', 'r2 DO grave', [0, 1, 2, 3].map(() => ({ pc: 0, lo: 24, hi: 59, hint: 48 })), 'DO grave'], ['b-c1-090', 'r3 DO RE DO RE uno por uno', [60, 62, 60, 62], ['DO', 'RE', 'DO', 'RE']], ['b-c1-074-r', 'r4 RE RE DO (Mozart)', [62, 62, 60], ['RE', 'RE', 'DO']], ['b-c1-091', 'r5 DO RE DO RE suave', [60, 62, 60, 62], ['DO', 'RE', 'DO', 'RE']], ['b-c1-075', 'r6 RE RE DO suave', [62, 62, 60], ['RE', 'RE', 'DO']]]; // menos «DO, DO, DO»: desde la 3.ª ronda ya son melodías, y las dos últimas son el final de la canción de Mozart
 async function rondasPreludio(a, b) {
   for (let i = a; i < b; i++) {
     const [id, tag, notas, pal] = RONDAS_P[i]; await bach(id); const c = { tag, notas, modo: 'ritmo', pista: 'sigue', pal, parejo: .25, pistaFn: i === 1 ? () => [48] : null };
