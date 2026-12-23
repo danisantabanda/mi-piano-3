@@ -142,3 +142,7 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 
 - 23-dic (Daniel): APROBADA la entrada de la app: hojas sueltas de los Preludios que se cosen al cuaderno en la 1.1, navegación con las teclas SI, DO y RE, y la página siguiente cerrada.
 - 23-dic (Daniel): las dos clases del encargo son la 0.1 y la 1.2.
+
+- 23-dic (Daniel): PROGRESIÓN. De una clase a otra crecen las notas que el niño toca solo, y el total nunca baja de la cantidad de la primera clase.
+- 23-dic (Daniel): si no logra algo, repite una vez y hasta dos; luego avanza (con repaso). Reemplaza «la siguiente abre solo si está dominada».
+- 23-dic (Daniel): en las primeras clases (Preludios) no aparece Bach, solo Tic.
