@@ -93,6 +93,7 @@ function aV2(D) {
   const escenas = D.momentos.map((m, i) => {
     const esc = { nombre: m.nombre, tipo: m.tipo, rol: m.tipo === 'pasos' ? ROL(m.nombre) : (m.tipo === 'duo' ? 'nuevo' : m.tipo) };
     if (m.escena) esc.escenario = m.escena;
+    if (m.reto) esc.reto = true;
     if (m.tipo !== 'pasos') {
       // bienvenida, guía, dúo y cierre: cada dato del momento es un clip en su pista (el fragmento v1 va dentro del clip).
       // En el dúo, `antes` son pasos como los de «pasos». Lo que ningún clip nombra queda en un clip «plantilla».
@@ -135,6 +136,7 @@ function aV1(V2) {
   D.momentos = V2.clase.escenas.map(a => {
     const e = V2.escenas[a], m = { nombre: e.nombre, tipo: e.tipo }; // «rol» es solo del v2
     if (e.escenario) m.escena = e.escenario;
+    if (e.reto) m.reto = true;
     if (e.tipo !== 'pasos') {
       const antes = []; let hay = false;
       e.clips.forEach(c => { if (c.paso != null) { hay = true; antes[c.paso] = Object.assign(antes[c.paso] || {}, c.v1); } else Object.assign(m, c.v1); });

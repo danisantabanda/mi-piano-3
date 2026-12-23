@@ -10,7 +10,9 @@
   "david"
  ],
  "preludio": false,
- "textos": {},
+ "textos": {
+  "b-eco-001": "Ahora, un poquito más arriba."
+ },
  "momentos": [
   {
    "tipo": "legado",
@@ -18,9 +20,696 @@
    "fn": "mBienvenida"
   },
   {
-   "tipo": "legado",
+   "tipo": "pasos",
    "nombre": "Repaso",
-   "fn": "mRepaso"
+   "reto": true,
+   "escena": {
+    "fondo": "sala-dia",
+    "tira": 2,
+    "kb": {
+     "grande": true,
+     "lo": 48,
+     "hi": 84
+    },
+    "bach": [
+     "rodillas",
+     "m",
+     "der"
+    ]
+   },
+   "pasos": [
+    {
+     "para": [
+      "sarah"
+     ],
+     "voz": "b-c1-003"
+    },
+    {
+     "para": [
+      "sarah"
+     ],
+     "voz": "b-c1-004"
+    },
+    {
+     "para": [
+      "sarah"
+     ],
+     "tic": {
+      "pose": "posado",
+      "x": 690,
+      "y": 270,
+      "esc": 0.6
+     }
+    },
+    {
+     "para": [
+      "sarah"
+     ],
+     "ej": {
+      "tag": "reto DO×4 a tempo",
+      "notas": [
+       60,
+       60,
+       60,
+       60
+      ],
+      "modo": "tempo",
+      "bpm": 66,
+      "diag": true,
+      "pal": "DO"
+     },
+     "atajo": true,
+     "anota": {
+      "en": "do4",
+      "formato": "{a} de {t} a tiempo"
+     }
+    },
+    {
+     "para": [
+      "sarah"
+     ],
+     "tic": null,
+     "estado": {
+      "palabras": null
+     }
+    },
+    {
+     "para": [
+      "sarah"
+     ],
+     "estado": {
+      "teclado": {
+       "grande": true,
+       "calibrado": true
+      }
+     },
+     "voz": "b-c1-006"
+    },
+    {
+     "para": [
+      "sarah"
+     ],
+     "estado": {
+      "marcaDO": false
+     }
+    },
+    {
+     "para": [
+      "sarah"
+     ],
+     "buscar": {
+      "tag": "todos los DO",
+      "notas": "todos_los_do",
+      "seg": 25
+     },
+     "anota": {
+      "en": "doTodos",
+      "formato": "{a} de {t}"
+     }
+    },
+    {
+     "para": [
+      "sarah"
+     ],
+     "pausa": 0.8
+    },
+    {
+     "para": [
+      "sarah"
+     ],
+     "estado": {
+      "teclado": {
+       "grande": true,
+       "lo": 48,
+       "hi": 84
+      },
+      "limpiarTodo": true
+     },
+     "voz": "b-c1-007"
+    },
+    {
+     "para": [
+      "sarah"
+     ],
+     "demo": {
+      "notas": [
+       60,
+       62,
+       64
+      ],
+      "bpm": 72
+     },
+     "ej": {
+      "tag": "eco DO-RE-MI",
+      "notas": [
+       60,
+       62,
+       64
+      ],
+      "diag": true,
+      "espMax": 6
+     },
+     "cuenta": "ecos"
+    },
+    {
+     "para": [
+      "sarah"
+     ],
+     "pausa": 0.6
+    },
+    {
+     "para": [
+      "sarah"
+     ],
+     "demo": {
+      "notas": [
+       64,
+       62,
+       60
+      ],
+      "bpm": 72
+     },
+     "ej": {
+      "tag": "eco MI-RE-DO",
+      "notas": [
+       64,
+       62,
+       60
+      ],
+      "diag": true,
+      "espMax": 6
+     },
+     "cuenta": "ecos"
+    },
+    {
+     "para": [
+      "sarah"
+     ],
+     "pausa": 0.6
+    },
+    {
+     "para": [
+      "sarah"
+     ],
+     "demo": {
+      "notas": [
+       60,
+       62,
+       64
+      ],
+      "bpm": 72
+     },
+     "ej": {
+      "tag": "eco DO-RE-MI",
+      "notas": [
+       60,
+       62,
+       64
+      ],
+      "diag": true,
+      "espMax": 6
+     },
+     "cuenta": "ecos"
+    },
+    {
+     "para": [
+      "sarah"
+     ],
+     "pausa": 0.6
+    },
+    {
+     "para": [
+      "sarah"
+     ],
+     "voz": "b-eco-001"
+    },
+    {
+     "para": [
+      "sarah"
+     ],
+     "demo": {
+      "notas": [
+       64,
+       65,
+       67
+      ],
+      "bpm": 72
+     },
+     "ej": {
+      "tag": "eco MI-FA-SOL",
+      "notas": [
+       64,
+       65,
+       67
+      ],
+      "diag": true,
+      "espMax": 6
+     },
+     "cuenta": "ecos"
+    },
+    {
+     "para": [
+      "sarah"
+     ],
+     "pausa": 0.6
+    },
+    {
+     "para": [
+      "sarah"
+     ],
+     "demo": {
+      "notas": [
+       67,
+       65,
+       64
+      ],
+      "bpm": 72
+     },
+     "ej": {
+      "tag": "eco SOL-FA-MI",
+      "notas": [
+       67,
+       65,
+       64
+      ],
+      "diag": true,
+      "espMax": 6
+     },
+     "cuenta": "ecos"
+    },
+    {
+     "para": [
+      "sarah"
+     ],
+     "pausa": 0.6
+    },
+    {
+     "para": [
+      "sarah"
+     ],
+     "demo": {
+      "notas": [
+       62,
+       64,
+       65
+      ],
+      "bpm": 72
+     },
+     "ej": {
+      "tag": "eco RE-MI-FA",
+      "notas": [
+       62,
+       64,
+       65
+      ],
+      "diag": true,
+      "espMax": 6
+     },
+     "cuenta": "ecos"
+    },
+    {
+     "para": [
+      "sarah"
+     ],
+     "pausa": 0.6
+    },
+    {
+     "para": [
+      "sarah"
+     ],
+     "demo": {
+      "notas": [
+       65,
+       64,
+       62
+      ],
+      "bpm": 72
+     },
+     "ej": {
+      "tag": "eco FA-MI-RE",
+      "notas": [
+       65,
+       64,
+       62
+      ],
+      "diag": true,
+      "espMax": 6
+     },
+     "cuenta": "ecos"
+    },
+    {
+     "para": [
+      "sarah"
+     ],
+     "pausa": 0.6
+    },
+    {
+     "para": [
+      "sarah"
+     ],
+     "demo": {
+      "notas": [
+       60,
+       62,
+       64,
+       65
+      ],
+      "bpm": 72
+     },
+     "ej": {
+      "tag": "eco DO-RE-MI-FA",
+      "notas": [
+       60,
+       62,
+       64,
+       65
+      ],
+      "diag": true,
+      "espMax": 6
+     },
+     "cuenta": "ecos"
+    },
+    {
+     "para": [
+      "sarah"
+     ],
+     "pausa": 0.6
+    },
+    {
+     "para": [
+      "david"
+     ],
+     "voz": "b-c1-003"
+    },
+    {
+     "para": [
+      "david"
+     ],
+     "estado": {
+      "teclado": {
+       "grande": true,
+       "lo": 36,
+       "hi": 96
+      }
+     }
+    },
+    {
+     "para": [
+      "david"
+     ],
+     "voz": "b-c1-095"
+    },
+    {
+     "para": [
+      "david"
+     ],
+     "ej": {
+      "tag": "repaso DO del medio",
+      "notas": [
+       60
+      ],
+      "diag": true,
+      "espMax": 8
+     },
+     "anota": {
+      "en": "partes.DO del medio",
+      "formato": "{ok}"
+     },
+     "atajo": "todos"
+    },
+    {
+     "para": [
+      "david"
+     ],
+     "pausa": 0.5
+    },
+    {
+     "para": [
+      "david"
+     ],
+     "voz": "b-c1-058"
+    },
+    {
+     "para": [
+      "david"
+     ],
+     "ej": {
+      "tag": "repaso DO grave",
+      "notas": [
+       {
+        "pc": 0,
+        "lo": 24,
+        "hi": 59,
+        "hint": 48
+       }
+      ],
+      "diag": true,
+      "espMax": 8
+     },
+     "anota": {
+      "en": "partes.DO grave",
+      "formato": "{ok}"
+     },
+     "atajo": "todos"
+    },
+    {
+     "para": [
+      "david"
+     ],
+     "pausa": 0.5
+    },
+    {
+     "para": [
+      "david"
+     ],
+     "voz": "b-c1-059"
+    },
+    {
+     "para": [
+      "david"
+     ],
+     "ej": {
+      "tag": "repaso DO agudo",
+      "notas": [
+       {
+        "pc": 0,
+        "lo": 61,
+        "hi": 108,
+        "hint": 72
+       }
+      ],
+      "diag": true,
+      "espMax": 8
+     },
+     "anota": {
+      "en": "partes.DO agudo",
+      "formato": "{ok}"
+     },
+     "atajo": "todos"
+    },
+    {
+     "para": [
+      "david"
+     ],
+     "pausa": 0.5
+    },
+    {
+     "para": [
+      "david"
+     ],
+     "voz": "b-c1-096"
+    },
+    {
+     "para": [
+      "david"
+     ],
+     "ej": {
+      "tag": "repaso RE del medio",
+      "notas": [
+       62
+      ],
+      "diag": true,
+      "espMax": 8
+     },
+     "anota": {
+      "en": "partes.RE del medio",
+      "formato": "{ok}"
+     },
+     "atajo": "todos"
+    },
+    {
+     "para": [
+      "david"
+     ],
+     "pausa": 0.5
+    },
+    {
+     "para": [
+      "david"
+     ],
+     "voz": "b-c1-007"
+    },
+    {
+     "para": [
+      "david"
+     ],
+     "demo": {
+      "notas": [
+       60,
+       62
+      ],
+      "bpm": 72
+     },
+     "ej": {
+      "tag": "eco DO-RE",
+      "notas": [
+       60,
+       62
+      ],
+      "diag": true,
+      "espMax": 7
+     },
+     "cuenta": "ecos"
+    },
+    {
+     "para": [
+      "david"
+     ],
+     "pausa": 0.6
+    },
+    {
+     "para": [
+      "david"
+     ],
+     "demo": {
+      "notas": [
+       62,
+       60
+      ],
+      "bpm": 72
+     },
+     "ej": {
+      "tag": "eco RE-DO",
+      "notas": [
+       62,
+       60
+      ],
+      "diag": true,
+      "espMax": 7
+     },
+     "cuenta": "ecos"
+    },
+    {
+     "para": [
+      "david"
+     ],
+     "pausa": 0.6
+    },
+    {
+     "para": [
+      "david"
+     ],
+     "demo": {
+      "notas": [
+       60,
+       60,
+       62
+      ],
+      "bpm": 72
+     },
+     "ej": {
+      "tag": "eco DO-DO-RE",
+      "notas": [
+       60,
+       60,
+       62
+      ],
+      "diag": true,
+      "espMax": 7
+     },
+     "cuenta": "ecos"
+    },
+    {
+     "para": [
+      "david"
+     ],
+     "pausa": 0.6
+    },
+    {
+     "para": [
+      "david"
+     ],
+     "demo": {
+      "notas": [
+       62,
+       62,
+       60
+      ],
+      "bpm": 72
+     },
+     "ej": {
+      "tag": "eco RE-RE-DO",
+      "notas": [
+       62,
+       62,
+       60
+      ],
+      "diag": true,
+      "espMax": 7
+     },
+     "cuenta": "ecos"
+    },
+    {
+     "para": [
+      "david"
+     ],
+     "pausa": 0.6
+    },
+    {
+     "para": [
+      "david"
+     ],
+     "demo": {
+      "notas": [
+       60,
+       62,
+       60
+      ],
+      "bpm": 72
+     },
+     "ej": {
+      "tag": "eco DO-RE-DO",
+      "notas": [
+       60,
+       62,
+       60
+      ],
+      "diag": true,
+      "espMax": 7
+     },
+     "cuenta": "ecos"
+    },
+    {
+     "para": [
+      "david"
+     ],
+     "pausa": 0.6
+    },
+    {
+     "estado": {
+      "bach": [
+       "escribe",
+       "m",
+       "der"
+      ]
+     },
+     "voz": "b-c1-008"
+    },
+    {
+     "pluma": true,
+     "pausa": 0.8
+    }
+   ]
   },
   {
    "tipo": "legado",

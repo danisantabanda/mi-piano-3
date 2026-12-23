@@ -3,7 +3,7 @@
 const vm = require('vm'), fs = require('fs'), path = require('path');
 const R = path.join(__dirname, '..');
 const G = { reloj: 0, nino: 'sarah', hechos: [], voces: [], reg: [], resultado: () => ({ ok: true }) };
-const ctx = {
+const ev = []; const ctx = {
   window: {}, LECCIONES: {}, console,
   S_: () => G.nino, pianoT: () => G.reloj, lg: (k, o) => G.reg.push([k, o]), bach: async id => { G.voces.push(id); },
 };
@@ -38,5 +38,18 @@ async function correr(min, res) {
   // para: un paso de un solo niño
   const m = { pasos: [{ para: ['david'], ej: { tag: 'solo-david' } }, { ej: { tag: 'los-dos' } }] };
   for (const [n, esperado] of [['sarah', ['los-dos']], ['david', ['solo-david', 'los-dos']]]) { Object.assign(G, { nino: n, hechos: [] }); await F.pasos(m, {}); igual('para: ' + n, G.hechos, esperado); }
+  // buscar: lista de teclas, todos los de una nota, aporreo y tiempo agotado
+  const T = { vt: 0 }, C = { arr: {}, clase: {} }, dorados = [];
+  Object.assign(ctx, { T, C, G: { d: { calib: { lo: 48, hi: 84 } } }, Ctl: { esControl: n => n === 84 }, V: { kb: { dorar: n => dorados.push(n) } }, Quieto: { parar() {} },
+    aporreando: e => !!e.aporreo, aporreo: async () => { ev.aporreos = (ev.aporreos || 0) + 1; }, Esc: { sig: async () => { T.vt += 1; return ev.shift() || null; } } });
+  const busca = async (c, notas) => { T.vt = 0; dorados.length = 0; ev.length = 0; ev.aporreos = 0; ev.push(...notas); return vm.runInContext('ejBuscar(' + JSON.stringify(c) + ')', ctx); };
+  igual('buscar: todos los DO del rango sin la tecla de control', vm.runInContext("teclasBuscadas('todos_los_do')", ctx), [48, 60, 72]);
+  let r = await busca({ notas: 'todos_los_do' }, [{ n: 60 }, { n: 61 }, { n: 60 }, { n: 48 }, { n: 72 }]); igual('buscar: encuentra los tres, sin contar repetidas', [r.aciertos, r.total, r.ok], [3, 3, true]); igual('buscar: dora una vez cada una', dorados, [60, 48, 72]);
+  r = await busca({ notas: [60, 62], seg: 3 }, [{ aporreo: true }, { n: 60 }]); igual('buscar: el aporreo no cuenta y tiene su salida', [r.aciertos, r.ok, ev.aporreos], [1, false, 1]);
+  r = await busca({ notas: [60], seg: 2 }, []); igual('buscar: sin respuesta termina', [r.aciertos, r.ok], [0, false]);
+  // anota, cuenta y atajo
+  const R = {}, cu = {}; F.anota({ anota: { en: 'do4', formato: '{a} de {t} a tiempo' }, atajo: true }, { aciertos: 3, total: 4, ok: true }, R, cu); igual('anota y atajo', [R.do4, C.clase.atajo], ['3 de 4 a tiempo', true]);
+  F.anota({ cuenta: 'ecos' }, { aciertos: 2, total: 2 }, R, cu); F.anota({ cuenta: 'ecos' }, { aciertos: 1, total: 3 }, R, cu); igual('cuenta: solo los completos', cu.ecos, [1, 2]);
+  F.anota({ atajo: 'todos', anota: { en: 'partes.DO grave', formato: '{ok}' } }, { ok: true }, R, cu); F.anota({ atajo: 'todos' }, { ok: false }, R, cu); F.anota({ atajo: 'todos' }, { ok: true }, R, cu); igual('atajo «todos»: basta un fallo', [cu.atajo, R.partes['DO grave']], [false, true]);
   console.log(mal ? mal + ' PRUEBA(S) MAL' : 'TODO OK'); process.exit(mal ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

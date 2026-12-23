@@ -120,6 +120,21 @@ async function ejSilencio(c) {
   return cierraEj(R);
 }
 
+// «buscar»: el niño encuentra todas las teclas de una nota (o de una lista) en el piano; la primera vez que toca cada una se dora. Aporrear tiene la salida amable de siempre.
+// c = { notas: [..] | 'todos_los_do' (do re mi fa sol la si), seg: 25 }. Devuelve { aciertos, total, ok }.
+const PC_NOTA = { do: 0, re: 2, mi: 4, fa: 5, sol: 7, la: 9, si: 11 };
+function teclasBuscadas(notas) {
+  if (Array.isArray(notas)) return notas.slice();
+  const m = /^todos_los_(do|re|mi|fa|sol|la|si)$/.exec(notas || ''); if (!m) throw new Error('buscar: notas desconocidas ' + notas);
+  const r = []; for (let n = G.d.calib.lo; n <= G.d.calib.hi; n++) if (n % 12 === PC_NOTA[m[1]] && !Ctl.esControl(n)) r.push(n); return r;
+}
+async function ejBuscar(c) {
+  const lista = teclasBuscadas(c.notas), hallados = new Set(); C.arr.esperando = lista.slice(); C.arr.paso = c.tag || 'buscar'; C.arr.modo = 'diag-do'; C.arr.diag = true; C.arr.idx = 0; C.arr.serial = (C.arr.serial || 0) + 1;
+  const fin = T.vt + (c.seg || 25); Quieto.parar();
+  while (T.vt < fin && hallados.size < lista.length) { const ev = await Esc.sig(fin - T.vt); if (!ev) break; if (aporreando(ev)) { await aporreo(); continue; } if (lista.includes(ev.n) && !hallados.has(ev.n)) { hallados.add(ev.n); V.kb.dorar(ev.n); C.arr.idx = hallados.size; } }
+  return { aciertos: hallados.size, total: lista.length, ok: hallados.size >= lista.length };
+}
+
 const Fabrica = {
   DATOS: {},
   // convierte las notas de un paso: 64 | 'MI' | { n, b }
@@ -127,8 +142,8 @@ const Fabrica = {
   // estado visual del paso (clase/datos: «estado»): lo que hoy se escribe a mano en cada momento de lecciones.js. null limpia lo que el estado ponía.
   estado(e) {
     if (!e) return;
-    if (e.bach) V.bach(...e.bach); if ('dedos' in e) V.kb.dedos(e.dedos); if (e.limpiar) V.kb.limpiar(e.limpiar); if ('palabras' in e) V.palabras(e.palabras);
-    if (e.teclado) V.kb.mostrar(true, e.teclado);
+    if (e.bach) V.bach(...e.bach); if (e.marcaDO !== undefined) V.kb.marcaDO(e.marcaDO); if (e.limpiarTodo) V.kb.limpiar(); if ('dedos' in e) V.kb.dedos(e.dedos); if (e.limpiar) V.kb.limpiar(e.limpiar); if ('palabras' in e) V.palabras(e.palabras);
+    if (e.teclado) V.kb.mostrar(true, e.teclado.calibrado ? { grande: !!e.teclado.grande, lo: G.d.calib.lo, hi: G.d.calib.hi } : e.teclado);
     if ('partitura' in e) { const q = e.partitura; if (!q) V.partitura(null); else { V.partitura(q.datos, q.caja); if (q.dorado) { Part.dor = new Set(q.dorado); Part.dibujar(); } } }
   },
   // ¿este paso se hace? `para` (por niño) y `si_tiempo.salta_despues_de_min` (reloj de piano); devuelve 'si' | 'salta' | 'corta'
@@ -151,6 +166,9 @@ const Fabrica = {
     if (p.escena) ES(p.escena);
     if (p.voz) { if (p.pausaAntes) await dormir(p.pausaAntes); if (p.texto) V.aviso(p.texto); await bach(p.voz, p.quedar === false ? { quedar: false } : undefined); }
     if (p.invencion) invencionSuena(p.invencion);
+    if (p.tic === null) V.tic(null);
+    if (p.pluma) A.pluma();
+    if (p.buscar) return ejBuscar(p.buscar);
     if (p.tic) { try { V.tic(p.tic.pose, p.tic.x, p.tic.y, p.tic.esc); } catch (e) { } }
     if (p.moz) await moz(p.moz);
     if (p.brazos) await dormir(p.brazos); // gesto con el cuerpo: Bach lo pide con voz y se espera sin medir
@@ -176,13 +194,21 @@ const Fabrica = {
     if (p.aviso === null) V.aviso(null);
   },
   async duoAntes(m) { for (const p of (m.antes || [])) await Fabrica.paso(p, m); },
+  // lo que un paso deja anotado: «anota» (en el reto del niño), «cuenta» (aciertos acumulados) y «atajo» (saltar repeticiones más tarde)
+  anota(p, r, R, cuentas) {
+    if (!r) return;
+    if (p.anota) { const v = p.anota.formato === '{ok}' ? !!r.ok : p.anota.formato.replace('{a}', r.aciertos).replace('{t}', r.total); const partes = p.anota.en.split('.'); if (partes.length > 1) { R[partes[0]] = R[partes[0]] || {}; R[partes[0]][partes[1]] = v; } else R[partes[0]] = v; }
+    if (p.cuenta) { const k = cuentas[p.cuenta] = cuentas[p.cuenta] || [0, 0]; k[1]++; if (r.aciertos === r.total) k[0]++; }
+    if (p.atajo === true) C.clase.atajo = !!r.ok; else if (p.atajo === 'todos') cuentas.atajo = cuentas.atajo === false ? false : !!r.ok;
+  },
   async pasos(m, D) {
-    Fabrica.dicho = {};
+    Fabrica.dicho = {}; const R = m.reto ? (G.d.ninos[S_()].reto = { fecha: Dia.hoy() }) : {}, cuentas = {};
     for (const p of m.pasos) {
       const d = Fabrica.decide(p); if (d === 'corta') break; if (d === 'salta') continue;
       const r = await Fabrica.paso(p, D); if (r && r.ok === false && p.siFalla) await Fabrica.paso(p.siFalla, D);
-      await Fabrica.elogio(p, r, D);
+      Fabrica.anota(p, r, R, cuentas); await Fabrica.elogio(p, r, D);
     }
+    Object.keys(cuentas).forEach(k => { if (k === 'atajo') C.clase.atajo = cuentas.atajo; else R[k] = cuentas[k][0] + ' de ' + cuentas[k][1]; });
   },
   momento(m, D) {
     if (m.tipo === 'legado') { // andamio de la migración: llama al momento escrito en código (lecciones.js) hasta que se reescriba como datos
