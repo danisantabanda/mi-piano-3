@@ -692,16 +692,23 @@ Para: **S** = solo Sarah (ecos de entrada o primer día) · **D·L1** = solo Dav
 | b-c1-161 | los dos, 1.1.6 (`re`) | Y sus vecinas: RE… | [warm] |
 | b-c1-162 | los dos, 1.1.6 (`mi`) | …y MI. | [warm] |
 | b-c1-163 | los dos, 1.1.6 (`canta`) | Canta y toca, igual que yo. | [warm] [inviting] |
-| b-c1-164 | los dos, 2.5/1.1.8 (propuesta; antes de la música) | Toca con Mozart al final de cada frase. | [warm] |
+| b-c1-164 | (sin uso: la reemplaza m-c1-011) 2.5/1.1.8 | Toca con Mozart al final de cada frase. | [warm] |
 | b-c1-165 | los dos, 2.6/1.1.9 (propuesta; después de b-c1-126) | Toca tú la melodía. | [warm] [inviting] |
 | b-c1-166 | los dos, 1.1.7 (`lapiz`) | Hora del lápiz. Toma tu hoja y tus colores. | [warm] |
-| b-c1-167 | los dos, 1.1.7 (`dedos`) | Repasa los números de tus dedos. | [warm] |
+| b-c1-167 | los dos, 1.1.7 (`dedos`) | Escribe el número de cada dedo, como en la pantalla. | [warm] |
 | b-c1-168 | los dos, 1.1.7 (`termina`) | Cuando termines, toca una tecla. | [warm] |
 | b-c1-169 | los dos, 1.1.7 (`colorea`) | Colorea DO de rojo… RE de naranja… y MI de amarillo. | [warm] |
 | b-c1-170 | los dos, 1.1.7 (`rellena`) | Rellena las cuatro negras. | [warm] |
 | b-c1-171 | los dos, 1.1.7 (`fin`) | ¿Terminaste? Toca cualquier tecla. | [warm] |
-| m-c1-005 | los dos, 1.1.7 (`yo`) | Yo también terminé. | [playful] |
+| b-c1-172 | los dos, 1.1.7 (`yo`) | Yo también terminé. | [playful] |
 | m-c1-006 | los dos, 1.1.7 (`risa de Mozart`) | (risa) | [laughs] |
+| m-c1-007 | S (`hola-s`), 1.1.8 | ¡Hola, Sarah! | [warm] |
+| m-c1-008 | D (`hola-d`), 1.1.8 | ¡Hola, David! | [warm] |
+| m-c1-009 | los dos (`soy`), 1.1.8 | Soy Wolfgang Amadeus Mozart. | [warm] |
+| m-c1-010 | los dos (`sabes`), 1.1.8 | Bach me contó que ya sabes DO, RE y MI. ¡Vamos a tocar juntos! | [warm] |
+| m-c1-011 | los dos (`empiezo`; reemplaza a b-c1-164), 1.1.8 | Yo empiezo la frase… y tú tocas el final. | [warm] |
+| m-c1-012 | los dos (`bonito`), 1.1.8 | ¡Qué bonito terminaste la canción! | [warm] |
+| b-c1-173 | los dos, Bach (`tres`), 1.1.8 | Ahora… los tres. | [warm] |
 | c-20 | los dos, 1.1.6 (`canta-c1`), canto con piano | DO RE MI | [sung] |
 | c-21 | los dos, 1.1.6 (`canta-c2`), canto con piano | MI RE DO | [sung] |
 | c-22 | los dos, 1.1.6 (`canta-c3`), canto con piano | DO RE MI RE DO | [sung] |
