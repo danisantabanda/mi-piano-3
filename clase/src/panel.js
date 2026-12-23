@@ -97,8 +97,13 @@ const Panel = {
     const ay = u ? 'Ayudas: Bach ' + ((u.ayudas || {}).demos || 0) + ' · Tic ' + ((u.ayudas || {}).tic || 0) + ' · aporreos ' + (u.aporreos || 0) + (u.vozFalla ? ' · la voz de Bach falló ' + u.vozFalla + ' veces: revisa el volumen o la conexión' : '') : 'Ayudas: todavía sin clases';
     return '<section class="nino" data-n="' + n + '"><header><div class="av av-' + n + '">' + NOMBRES[n][0] + '</div><div class="tt"><h2>' + NOMBRES[n] + '</h2><div class="lec"><b>' + actual + '</b> · ' + sub + '</div></div><div class="anw">' + Panel.anillo(hechas, seq.length) + '<div class="un">unidad 1</div></div></header>' +
       '<div class="c1"><div class="cifras"><div><b>' + Math.round(sem) + '</b><span>min esta semana' + (u || ant ? ' <em class="' + (dif < 0 ? 'baja' : 'sube') + '">' + (dif >= 0 ? '+' : '−') + Math.abs(dif) + '</em>' : '') + '</span></div><div><b class="' + (r ? 'oro' : 'apag') + '">' + r + '</b><span>' + (r === 1 ? 'clase esta semana' : 'clases esta semana') + '</span></div><div><b>' + k.hechas.length + '</b><span>' + (k.hechas.length === 1 ? 'lección completa' : 'lecciones completas') + '</span></div></div>' +
-      '<h4>Minutos · últimos 14 días</h4>' + Panel.gMinutos(n) + '</div>' +
+      '<h4>Notas al piano · 7 días</h4>' + Panel.notas(n) + '<h4>Minutos · últimos 14 días</h4>' + Panel.gMinutos(n) + '</div>' +
       '<div class="c2"><h4>Última clase' + (u ? ' · ' + fCorta(u.fecha) : '') + '</h4><div class="flojos">' + Panel.flojos(n) + '</div><div class="ayu"><span>' + ay + '</span><button class="ver" data-n="' + n + '">Ver detalle</button></div></div></section>';
+  },
+  // del registro de notas: tocadas, solas (sin luz), con ayuda, nuevas y «a reforzar». Solo lo ve papá.
+  notas(n) {
+    const s = Registro.semana(n), nom = x => NOMBRE[x % 12];
+    return '<div class="flojos"><span>Tocadas <b>' + s.tocadas + '</b> · solas <b>' + s.solasOk + ' de ' + s.solas + '</b> · con ayuda <b>' + s.ayudadas + '</b><br>Nuevas: ' + (s.nuevas.map(nom).join(', ') || 'ninguna todavía') + ' · A reforzar: ' + (s.aReforzar.map(nom).join(', ') || 'nada') + '</span></div>';
   },
   chips() {
     const x = new Date(Dia.hoy() + 'T12:00:00'), m = Mus.info(), disp = Entrada.dispositivos.join(', ');
@@ -125,6 +130,8 @@ const Panel = {
     btn('Medir teclado', () => Panel.medir()); btn('Teclado en pantalla: ' + (G.d.ajustes.teclado ? 'sí' : 'no'), () => { G.d.ajustes.teclado = !G.d.ajustes.teclado; G.guardar(); Panel.dibujar(); });
     btn('Simular día siguiente', () => { const d = new Date(Dia.hoy() + 'T12:00:00'); d.setDate(d.getDate() + 1); Dia.fijo = G.d.diaFijo = d.toISOString().slice(0, 10); G.guardar(); lg('dia', { fijo: Dia.fijo }); Panel.dibujar(); });
     ['sarah', 'david'].flatMap(a => secuenciaDe(a).map(c => a + '|' + c + '|Probar: ' + (c === 'preludio' ? 'Preludio' : /^p\d+$/.test(c) ? 'Preludio ' + c.slice(1) : 'Lección ' + c.replace(/^l/, '')) + ' de ' + NOMBRES[a])).forEach(x => { const [a, c, t] = x.split('|'); btn(t, () => { try { sessionStorage.setItem('mp-prueba', a + ':' + c); } catch (e) { } location.href = location.pathname + location.search; }).title = 'no cuenta en el progreso'; });
+    btn('Guardar copia de las notas', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(Registro.copia())], { type: 'application/json' })); a.download = 'mi-piano-notas-' + Dia.hoy() + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); });
+    btn('Unir copia de las notas', () => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json'; i.onchange = async () => { try { alert('Se unieron ' + Registro.unir(JSON.parse(await i.files[0].text())) + ' ejercicios nuevos.'); Panel.dibujar(); } catch (e) { alert('Ese archivo no es una copia de las notas.'); } }; i.click(); });
     const z = $('.zona', p); z.innerHTML = ''; const bp = el('button', 'pel', z, 'Borrar progreso'); bp.onclick = () => { if (confirm('¿Borrar todo el progreso de Sarah y David?')) { G.borrar(); Dia.fijo = null; Panel.dibujar(); lg('borrar', {}); } }; z.insertAdjacentHTML('beforeend', cred);
   },
   medir() {

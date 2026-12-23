@@ -28,6 +28,7 @@ jobs:
           echo "== regresión a,b,c" >> /tmp/out/resumen.txt; node pruebas/clase-nino.js a,b,c 15 /tmp/out/regresion 2>&1 | grep -v '^{' >> /tmp/out/resumen.txt || fallo=1
           cp /tmp/out/regresion/resumen.json /tmp/out/regresion-resumen.json 2>/dev/null || true
           echo "== claves de la fábrica" >> /tmp/out/resumen.txt; node pruebas/fabrica-claves.js >> /tmp/out/resumen.txt 2>&1 || fallo=1
+          echo "== registro de notas" >> /tmp/out/resumen.txt; node pruebas/registro.js >> /tmp/out/resumen.txt 2>&1 || fallo=1
           echo "== enlace directo" >> /tmp/out/resumen.txt; node pruebas/enlace-leccion.js >> /tmp/out/resumen.txt 2>&1 || fallo=1
           cat /tmp/out/resumen.txt >> $GITHUB_STEP_SUMMARY; echo "fallo=$fallo" >> /tmp/out/resumen.txt; exit $fallo
       - name: Guardar capturas en la rama bateria-capturas
