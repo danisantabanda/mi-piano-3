@@ -1,4 +1,5 @@
 # Guion del Preludio 1 · «Llega Tic» (David) · v3
+**23-dic (`../estudios/progresion-musical.md`, manda):** **reemplazado por `progresion-musical.md` §3.1.** No usar este guion; lo rehace Diseño.
 Guardián de la pedagogía, 15-dic-2026 (v3, tras la revisión externa y Juego: los Preludios van más atrás y con más juego; sin Estrellita ni Mozart). Marco común (bienvenida, postura, lápiz, elogio, zonas, pase, carpeta): `../estudios/preludio-v2.md` §Marco. Respuesta de la app: `clase-1.md` §0.4. Solo David (4 años): voz, luz, color y dibujo; en pantalla ninguna palabra.
 
 **Obra:** Bach, Invención 1 en DO, BWV 772, c. 1–6 (la música de la portada), al clave, negra = 56 (`partituras/originales/bach-bwv772-bga-1853.pdf`; **por transcribir, VERIFICAR contra el PDF**). **Novedad:** Tic entra volando. **Lo nuevo (1):** el pulso: una tecla en cada tic, la que quiera. **Usa sin nombrar:** las dos manos, arriba y abajo del teclado (siembra P2), el brazo de fideo. **Sin nombres de notas.** **Prepara:** el pulso de la L1 (§2.3, b-c1-109) y el «Tic se esconde» de la L2.

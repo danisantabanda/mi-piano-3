@@ -1,4 +1,6 @@
 # Preludios v3: los 8 Preludios de David (15-dic-2026, tarde)
+
+**23-dic:** en P1–P4 las voces de Bach pasan a Tic (ver `progresion-musical.md`); manda sobre el Marco de abajo.
 Daniel: «los 8 preludios van más atrás del 1… más juego… y luego entra al 1 tal cual como Sarah, con menos lectura de letras». v3 = la revisión externa del 15-dic y Juego: **sin Estrellita ni Mozart** (entran en la L1), más atrás y con más juego. Guiones: `guion/preludio-1.md`…`8.md`. App y guías: `pedidos/preludios-app-y-guias.md` (**por poner al día con esta v3**: zonas Tic/Sansón, trenes, casita, dedos de color, estatua, concierto con 2 obras).
 
 ## Progresión (una idea cada día; se toca antes de nombrar)
