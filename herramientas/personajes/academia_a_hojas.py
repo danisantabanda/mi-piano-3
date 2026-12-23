@@ -53,7 +53,7 @@ def construir(ficha, raiz):
     """ficha: {id, pie:[x,y], salida, poses:[{pose, fuente:'cuadro'|'hoja'|'piezas', archivo, frente:bool, boca:[x,y,esc], ojos:[x,y,sep]}]}
     Fuentes: 'cuadro' = lámina ya cortada (webp con alfa); 'hoja' = jpg sobre verde (croma + recorte a lienzo); 'piezas' = pendiente."""
     raiz = Path(raiz); sal = raiz / ficha['salida']; sal.mkdir(parents=True, exist_ok=True)
-    caras = croma(Image.open(raiz / ficha['hoja_caras'])); hojo = croma(Image.open(raiz / ficha['hoja_ojos']))
+    caras = croma(Image.open(raiz / ficha['hoja_caras'])) if ficha.get('hoja_caras') else None; hojo = croma(Image.open(raiz / ficha['hoja_ojos'])) if ficha.get('hoja_ojos') else None
     cuadros = []; alto = 0; ancho = 0
     for po in ficha['poses']:
         if po['fuente'] == 'listos':  # cuadros ya hechos por Diseño: <pose>-<boca>[-ojos-cerrados].webp, se copian tal cual

@@ -1,0 +1,52 @@
+{
+ "id": "sarah",
+ "pie": [
+  800,
+  1488
+ ],
+ "salida": "out",
+ "hoja_caras": "",
+ "hoja_ojos": "",
+ "poses": [
+  {
+   "pose": "frente",
+   "fuente": "listos",
+   "dir": "charlas/clase-1-diseno/cuadros-academia/sarah"
+  },
+  {
+   "pose": "tres-cuartos",
+   "fuente": "listos",
+   "dir": "charlas/clase-1-diseno/cuadros-academia/sarah"
+  },
+  {
+   "pose": "saluda",
+   "fuente": "listos",
+   "dir": "charlas/clase-1-diseno/cuadros-academia/sarah"
+  },
+  {
+   "pose": "senala",
+   "fuente": "listos",
+   "dir": "charlas/clase-1-diseno/cuadros-academia/sarah"
+  },
+  {
+   "pose": "celebra",
+   "fuente": "listos",
+   "dir": "charlas/clase-1-diseno/cuadros-academia/sarah"
+  },
+  {
+   "pose": "piensa",
+   "fuente": "listos",
+   "dir": "charlas/clase-1-diseno/cuadros-academia/sarah"
+  },
+  {
+   "pose": "camina",
+   "fuente": "listos",
+   "dir": "charlas/clase-1-diseno/cuadros-academia/sarah"
+  },
+  {
+   "pose": "sentado",
+   "fuente": "listos",
+   "dir": "charlas/clase-1-diseno/cuadros-academia/sarah"
+  }
+ ]
+}
