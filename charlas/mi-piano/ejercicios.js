@@ -48,14 +48,14 @@ async function libresHasta(ej,max=8){const f=abreFila({ej,tipo:'libre',hab:'al-r
 async function ticSigue(n,{ej}={}){const f=abreFila({ej,tipo:'libre',hab:'paso-propio',guia:'voz'}),T=[];let ult=now(),dijo=false;turno('nino');cual(true);
   M.oir((k,t,v,fz)=>{if(T.length>=n)return;cual(false);ult=t;T.push(t);f.nota(null,k,{fuerza:fz});const p=T.length>1?t-T[T.length-2]:.55;clic(t+.005,T.length%2===1);late(t,Math.max(.3,Math.min(1,p)))});
   solo(async()=>{for(let i=0;i<n;i++)await dedo([60,62,64,62][i%4],now()+.2,.32)});
-  while(T.length<n&&now()-ult<22){await cuando(()=>T.length>=n,.3);if(!dijo&&!T.length&&now()-ult>9){dijo=true;await dice('bb127',0)}if(T.length>=4&&now()-ult>5)break}
+  while(T.length<n&&now()-ult<22){await cuando(()=>T.length>=n,.3);if(!dijo&&!T.length&&now()-ult>9){dijo=true;await dice('bb127',0)}if(T.length&&now()-ult>2.5)cual(true);if(T.length>=4&&now()-ult>5||T.length&&now()-ult>11)break}
   await suelto();M.oir(null);cual(false);turno(null);cierraFila();const d=T.slice(1).map((t,i)=>t-T[i]).filter(x=>x>.25&&x<1.6).sort((a,b)=>a-b);const m=d.length?d[d.length>>1]:.56;return Math.max(60/130,Math.min(60/80,m))}
 /* pulso: Tic va delante cuatro golpes y el niño toca con él. No hay error: se guarda el desfase */
 async function pulso(n,per,{ej,seq=null,luz='primera',cuenta=4,alDar}={}){const f=abreFila({ej,tipo:'pulso',hab:'pulso',guia:seq?(luz==='no'?'voz':'tecla'):'voz'}),lag=(M.ac.outputLatency||0)+.015,t0=now()+.4+cuenta*per,ya=new Set;let dados=0;
   for(let k=-cuenta;k<n;k++)programa(t0+k*per,t=>{clic(t,(k+cuenta)%2===0);late(t,per);if(k<0)K.habla=t});
   if(seq)for(let k=0;k<n;k++)programa(t0+(k-.45)*per,()=>{if(luz==='todas'||luz==='primera'&&k<seq.length)brilla(seq[k%seq.length]);else brilla(-1)});else cual(true);
   turno('nino');M.oir((x,t,v,fz)=>{const b=(t-lag-t0)/per,q=Math.round(b),des=Math.round((b-q)*per*1000);if(!dados)cual(false);dados++;if(q<0||q>=n||ya.has(q)){f.nota(null,x,{desfase:des,fuerza:fz});return}ya.add(q);
-    if(seq){const e=seq[q%seq.length];f.nota(e,x,{desfase:des,luz:M.pide(e),fuerza:fz,sigue:true});if(x===e)brilla(-1)}else f.nota(null,x,{desfase:des,fuerza:fz});alDar&&alDar(q,Math.abs(b-q)<=.25)});
+    if(seq){const e=seq[q%seq.length];f.nota(e,x,{desfase:des,luz:M.pide(e),fuerza:fz,sigue:true});if(x===e)brilla(-1)}else f.nota('cualquier',x,{desfase:des,fuerza:fz});alDar&&alDar(q,Math.abs(b-q)<=.25)});
   solo(async()=>{for(let k=0;k<n;k++)await dedo(seq?seq[k%seq.length]:[60,64,67,64][k%4],t0+k*per,per*.6)});
   await hasta(t0+(n-1)*per+per*.75);M.oir(null);cual(false);brilla(-1);await suelto();turno(null);for(let k=0;k<n;k++)if(!ya.has(k)&&seq)f.omitida(seq[k%seq.length]);cierraFila();return{dados,a:ya.size}}
 /* nota larga: la tecla se llena de luz mientras se sostiene. seg = lo que pide; barra=false para medir de verdad */

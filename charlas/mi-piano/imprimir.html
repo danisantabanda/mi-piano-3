@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mi Piano · Hojas para imprimir</title>
+<style>@page{size:A4;margin:0}body{margin:0;background:#4a2a14;font-family:Andika,"Trebuchet MS",Verdana,sans-serif}nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 20px;color:#f8eccb;font-size:18px}
+nav button,nav a{font:700 17px Andika,"Trebuchet MS",sans-serif;padding:10px 18px;border-radius:12px;border:3px solid #3b2412;background:#fffdf3;color:#3b2412;cursor:pointer;text-decoration:none}nav button.on{background:#e8b93c}
+#h svg{display:block;width:210mm;max-width:100%;height:auto;margin:0 auto 24px;background:#fff;box-shadow:0 12px 34px rgba(0,0,0,.45)}@media print{nav{display:none}body{background:#fff}#h svg{width:210mm;height:296.8mm;margin:0;box-shadow:none}}</style></head>
+<body><nav><button data-h="0.1 David">0.1 David</button><button data-h="1.2 Sarah">1.2 Sarah</button><button data-h="1.2 David">1.2 David</button><a href="hoja.html">1.1</a><button id="p">Imprimir</button></nav><div id="h"></div>
+<script src="hojas.js"></script><script>
+const pon=k=>{const [c,n]=k.split(' ');document.querySelector('#h').innerHTML=Hojas[c](n);document.querySelectorAll('[data-h]').forEach(b=>b.classList.toggle('on',b.dataset.h===k))};
+document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{location.hash=encodeURIComponent(b.dataset.h);pon(b.dataset.h)});document.querySelector('#p').onclick=()=>print();const h=decodeURIComponent(location.hash.slice(1));pon(document.querySelector(`[data-h="${h}"]`)?h:'0.1 David');</script></body></html>

@@ -21,7 +21,7 @@ for N in range(1,11):
   if N in(4,8,9):s=cambia(s,"if(i>=M.length)return;if(n!==M[i][0])",f"if(i>=M.length)return;C.reg({{ped:M[i][0],n,luz:M_pide(M[i][0]),tipo:'{'duo' if N==8 else 'obra'}',ej:'estrellita',hab:'estrellita',guia:'{'partitura' if N==9 else 'tecla'}'}});if(n!==M[i][0])",de=f'e{N}')
   if N==9:
     s,k=re.subn(r'(if\(m<0\)\{S\.fallos\+\+;return\})',r"\1C.reg({ped:n,n,luz:M_pide(n),tipo:'obra',ej:'estrellita-pulso',hab:'estrellita-pulso',guia:'partitura'});",s);assert k==1
-  if N in(2,4,6,8,9):s=cambia(s,'pon(R,C){',"pon(R,C){const M_pide=n=>{const return!!(tec[n]&&tec[n].classList.contains('pide'))};",de=f'e{N}')
+  if N in(2,4,6,8,9):s=cambia(s,'pon(R,C){',"pon(R,C){const M_pide=n=>{return!!(tec[n]&&tec[n].classList.contains('pide'))};",de=f'e{N}')
   open(p,'w').write(s)
 # ---------- dibujos ----------
 def copia(src,nombre,ancho=None,q=86):
@@ -80,7 +80,11 @@ en=base.union(*usa.values());falta=[k for k in TX if k in en and k not in SON];a
 open(O+'voces.js','w').write('Object.assign(M.TX,'+json.dumps({k:TX[k]for k in sorted(en)if k in TX},ensure_ascii=False)+');\nObject.assign(M.GAN,'+json.dumps(gan)+');\n')
 # ---------- el código ----------
 for f in[os.path.basename(x)for x in glob.glob(AQ+'*.js')+glob.glob(AQ+'*.css')]:shutil.copy(AQ+f,O+f)
+shutil.copy(AQ+'imprimir.html',O)
 open(O+'index.html','w').write(cambia(open(AQ+'index.html').read(),'/*PADS*/',json.dumps({'pad-'+k:v['vuelta']for k,v in PADS.items()})))
+for f in glob.glob(O+'*.js'):
+  r=subprocess.run(['node','--check',f],capture_output=True,text=True)
+  if r.returncode:raise SystemExit(f+' '+r.stderr[-300:])
 F=sorted(os.path.relpath(os.path.join(d,f),O)for d,_,fs in os.walk(O)for f in fs)
 json.dump([{'as':f,'path':O+f}for f in F],open('/tmp/mi-piano-lista.json','w'))
 # todo dibujo que el código nombra tiene que existir

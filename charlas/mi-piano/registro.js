@@ -17,7 +17,7 @@ const Registro=(()=>{
     const api={fila:f,
       /* pedida null = libre. La misma pedida sigue abierta hasta acertarla */
       nota(pedida,tocada,o={}){if(pedida===null||pedida===undefined){mete(null,tocada,'extra',o);p++;return}
-        const ok=o.ok??vale(pedida,tocada);mete(pedida,tocada,ok?'ok':'mal',o);if(ok||o.sigue)p++},
+        const ok=o.ok??vale(pedida,tocada);mete(pedida,tocada,ok?'ok':'mal',o);if(ok||o.avanza||o.sigue)p++},
       suelta(n){const s=son[n];if(s){s.n[7]=Date.now()-s.t;delete son[n]}},
       omitida(pedida){mete(pedida,null,'omitida');p++},
       silencio(){hueco=p++;mete('silencio',null,'ok')},

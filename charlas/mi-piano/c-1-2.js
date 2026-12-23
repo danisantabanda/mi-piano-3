@@ -47,7 +47,7 @@ const moms=[
 ['Mira, y toca',async()=>{estudio({x:170},.9);teclas(true,'medio');await dorm(.4);
   /* primero la toca Bach; después, sin muestra; al final, con Tic */
   for(let i=0;i<4;i++){E.frase(PAT[i],{k:'f'+i});await dorm(.45);if(!i)await dice('G-mira',0);else if(i===1)await dice('C-ojo',0);await E.eco(PAT[i],{ej:`leer-${i+1}a`,hab:'eco-3',T:.7,largo:true,marca:E.marca});if(!i)await dice('D-lee',0);await E.sigue(PAT[i],{ej:`leer-${i+1}b`,hab:'lectura-blanca',luz:'no',guia:'partitura',marca:E.marca,ayuda:[4,7]});for(let k=0;k<3;k++)E.marca(k,'');await dorm(.3)}
-  volar(1500,150,.7,1.1);gente({b:{x:170,s:.74,y:800}},.3);await dice('D-contic',0);for(let i=0;i<4;i++){E.frase(PAT[i],{k:'g'+i});await E.fraseTic(PAT[i],.86,{ej:`leer-${i+1}c`,marca:E.marca})}
+  volar(1500,150,.7,1.1);gente({b:{x:170,s:.74,y:800}},.3);await dice('D-contic',0);for(let i=0;i<4;i++){E.frase(PAT[i],{k:'g'+i});await E.fraseTic(PAT[i],.86,{ej:`leer-${i+1}c`,luz:'primera',marca:E.marca})}
   E.sinPapel();volar(1750,60,.6,1);await dorm(.5)}],
 ['¿Largo o corto?',async()=>{estudio();teclas(true,'grande');await dorm(.4);await dice('G-iguallargo',.05);let i=0;for(const d of [2,1,2,2,1,1]){const T=.62;turno('maestro');toca(60,now()+.15,d*T*(d>1?1:.55),.8);await dorm(.15+d*T+.12);turno('nino');brilla(60);const f=M.abreFila({ej:'dura-'+(++i),tipo:'eco',hab:'corto-largo',guia:'eco'});let t0=0,fin=0;const ini=now();
     M.oir((n,t,v,fz)=>{if(n!==60||t0)return;t0=t;brilla(-1)},(n,t)=>{if(n===60&&t0&&!fin){fin=t;const larga=t-t0>=.8;f.nota(d>1?'largo':'corto',60,{ok:larga===(d>1),luz:0,sigue:true});f.fila&&(f.fila.notas[f.fila.notas.length-1][7]=Math.round((t-t0)*1000))}});
