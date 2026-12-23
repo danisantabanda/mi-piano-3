@@ -29,3 +29,5 @@ El editor (TALLER) sigue en paralelo y debe poder producir escenas así.
 - Aplauso y elogio solo cuando el niño tocó algo de verdad; en la postura no van.
 - La postura es un momento de calma (Daniel, 22-dic): Bach invita a relajarse, se respira y luego espalda, pies con banquito y mano.
 - Antes de que aparezca alguien importante cabe un poco de suspenso: pasos suaves, ambiente y silencio.
+- El arpa es premio: no va si el niño no ha logrado algo. Al entrar a una escena la cámara ya viene en marcha, nunca se nota dónde arranca (Daniel, 22-dic).
+- 1.1.1 aprobada por Daniel el 22-dic («Perfect!»), con esos dos ajustes hechos.

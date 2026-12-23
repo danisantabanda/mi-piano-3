@@ -103,7 +103,7 @@ let pad=null;const PAD_VOL=.1;
 function padEntra(rate=1,sube=3){padSale(.05);const t=now(),g=ac.createGain(),s=ac.createBufferSource();s.buffer=buf.pad;s.loop=true;s.loopStart=.2;s.loopEnd=4.7;s.playbackRate.value=rate;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(PAD_VOL,t+sube);s.connect(g);g.connect(bus.voz);s.start(t,.2);pad={g,os:[s]}}
 function padSale(d=2){if(!pad)return;const p=pad,t=now();pad=null;const v=p.g.gain.value;p.g.gain.cancelScheduledValues(t);p.g.gain.setValueAtTime(v,t);p.g.gain.setTargetAtTime(0,t,d/4);p.os.forEach(o=>o.stop(t+d+.1))}
 let amb=null;
-function ambEntra(){ambSale(.05);const t=now(),g=ac.createGain(),s=ac.createBufferSource();s.buffer=buf.ambiente;s.loop=true;s.loopStart=.1;s.loopEnd=s.buffer.duration-.1;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1.5,t+2);s.connect(g);g.connect(bus.voz);s.start(t);amb={g,s}}
+function ambEntra(){ambSale(.05);const t=now(),g=ac.createGain(),s=ac.createBufferSource();s.buffer=buf.ambiente;s.loop=true;s.loopStart=.1;s.loopEnd=s.buffer.duration-.1;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1.5,t+.8);s.connect(g);g.connect(bus.voz);s.start(t,.5);amb={g,s}}
 function ambSale(d=3){if(!amb)return;const a=amb,t=now();amb=null;const v=a.g.gain.value;a.g.gain.cancelScheduledValues(t);a.g.gain.setValueAtTime(v,t);a.g.gain.setTargetAtTime(0,t,d/4);a.s.stop(t+d+.1)}
 const ZP=[54,57,60,63,66,69,72,75];
 function piano(n,v=.85){const z=ZP.reduce((a,b)=>Math.abs(b-n)<Math.abs(a-n)?b:a);return son('p'+z,'piano',0,v,2**((n-z)/12))}
@@ -124,9 +124,9 @@ const S={pose:null,poseT:-9,habla:null,golpe:-9,cam:{x:800,y:450,z:1},ca:{x:800,
 let ojB=[3,3.14];
 const poner=n=>{for(const k in img)img[k].classList.toggle('on',k===n)};
 const pose=p=>{if(S.pose!==p){S.pose=p;S.poseT=now()}};
-function cam(x,y,z,d=1.6){S.ca={...S.cam};S.cb={x,y,z};S.c0=now();S.cd=d}
+function cam(x,y,z,d=1.6,ya=false){S.ya=ya;S.ca={...S.cam};S.cb={x,y,z};S.c0=now();S.cd=d}
 const PL={inicio:[900,450,1.03],detras:[1085,405,1.62],calma:[1010,440,1.34],general:[800,450,1],primer:[1090,392,1.9],invita:[1010,505,1.24],medio:[1060,420,1.45],dos:[772,505,1.2]};
-const plano=(n,d)=>cam(...PL[n],d);
+const plano=(n,d,ya)=>cam(...PL[n],d,ya);/* ya: arranca en plena marcha y solo frena al llegar */
 const suave=u=>u<=0?0:u>=1?1:u*u*u*(u*(u*6-15)+10);
 /* ---------- dibujo ---------- */
 const cx=$('#motas').getContext('2d'),motas=[...Array(46)].map(()=>({x:Math.random()*800,y:Math.random()*450,r:.6+Math.random()*1.7,v:3+Math.random()*7,f:Math.random()*6}));let chispas=[];
@@ -136,7 +136,7 @@ const llamaD=h=>`M0 0C-15 -8 -17 -28 0 ${-62*h}C17 -28 15 -8 0 0Z`;
 let prev=0;
 function cuadro(){
   requestAnimationFrame(cuadro);const r=performance.now()/1000,t=ac?now():0,rt=ac?t:r,dt=Math.min(.05,Math.max(0,t-prev));prev=t;
-  let u=suave((t-S.c0)/S.cd);for(const k of 'xyz')S.cam[k]=S.ca[k]+(S.cb[k]-S.ca[k])*u;
+  const uc=Math.min(1,Math.max(0,(t-S.c0)/S.cd));let u=S.ya?Math.sin(uc*Math.PI/2):suave(uc);for(const k of 'xyz')S.cam[k]=S.ca[k]+(S.cb[k]-S.ca[k])*u;
   let bam=0,lad=0;S.paso.forEach((p,i)=>{const k=(t-p)/.62;if(k>0&&k<1){bam=Math.sin(k*Math.PI)*5;lad=(i%2?1:-1)*Math.sin(k*Math.PI)*4}});const der=Math.sin(rt*.31)*3*.4+lad;S.cam.x+=der;S.cam.y+=bam;S.cf=capa('#cF',.86);capa('#cP',1);S.cam.x-=der;S.cam.y-=bam;
   S.calma+=(S.calmaB-S.calma)*Math.min(1,dt*1.1);S.resp+=(S.respB-S.resp)*Math.min(1,dt*1.5);$('#calma').style.opacity=S.calma;
   const bl=Math.min(1,Math.max(0,(S.cam.z-1.04)/.5));$('#nb').style.opacity=$('#fb').style.opacity=bl;
@@ -201,7 +201,7 @@ const calma=()=>{tecl(false);S.calmaB=1;plano('calma',3)};
 /* ---------- la escena, momento por momento ---------- */
 const MOM=[
 ['Amanece',async()=>{/* el niño entra de puntillas: cámara y pasos van juntos */
-  S.luz=0;S.on0=-99;tecl(false);S.asi=0;S.pose='espalda';plano('inicio',.01);ambEntra();await dorm(1.5);const t=now();son('pasos','voz',t,1);S.paso=PASOS.map(p=>t+p);plano('detras',7.4);await dorm(7.3);
+  S.luz=0;S.on0=-99;tecl(false);S.asi=0;S.pose='espalda';S.cam={x:PL.inicio[0],y:PL.inicio[1],z:PL.inicio[2]};plano('detras',7.6,true);ambEntra();const t=now();son('pasos','voz',t,1,1,.4);S.paso=PASOS.map(p=>t+p-.4);await dorm(7.2);
   /* se detiene. Silencio. Bach lo sintió llegar */
   await dorm(1.3);pose('perfil');await dorm(.5);pose('trescuartos');await dorm(.24);pose(null);await dorm(.4);plano('primer',4.6);await dice(quien==='sarah'?'hola-s':'hola-d',.4);await dice('soy',.45)}],
 ['Su primer sonido',async()=>{S.luz=0;S.on0=-99;if(!amb)ambEntra();plano('invita',2.2);await dorm(.5);tecl(true);await dice('toca',.1);
@@ -216,7 +216,7 @@ const MOM=[
 ['La espalda',async()=>{calma();vista('#vN');medallon(true);espalda(0,true);S.llamaB=0;await dorm(.5);programa(now()+.45,()=>{espalda(1);S.llamaB=1;S.fl=now()+.5});await dice('espalda',1.1)}],
 ['Los pies',async()=>{calma();banquito(false);espalda(1,true);S.llamaB=1;vista('#vN');medallon(true);S.pieT=1;await dorm(1.1);banquito(true);await dorm(.45);programa(now()+.5,()=>{S.pieT=0;S.fl=now()+.3});await dice('pies',1.1)}],
 ['La mano',async()=>{calma();banquito(true);espalda(1,true);S.pieT=0;S.llamaB=1;medallon(true);vista('#vM');await dorm(.5);const [x,y]=HUECO[quien],X=129+x,Y=43+y;programa(now()+1.7,()=>{const n=now();S.bur={x:X,y:Y,x1:X,y1:Y,z:.15,z1:1,t:n,n,d:.8}});await dice('mano',.9)}],
-['Listos',async()=>{calma();banquito(true);espalda(1,true);S.pieT=0;S.llamaB=1;medallon(true);const [x,y]=HUECO[quien],X=129+x,Y=43+y,n=now();S.bur={x:X,y:Y,x1:722,y1:120,z:1,z1:1.5,t:n,n:0,d:2.2,sube:1};await dorm(.35);vista('#vN');await dorm(1.85);S.bur=null;estalla(722,120,50);son('arpa','fx',0,.45);S.calmaB=0;await dorm(.35);await dice('listos',.5);medallon(false);plano('general',2.4);tecl(true);padSale(2.5);await dorm(2.2)}]
+['Listos',async()=>{calma();banquito(true);espalda(1,true);S.pieT=0;S.llamaB=1;medallon(true);const [x,y]=HUECO[quien],X=129+x,Y=43+y,n=now();S.bur={x:X,y:Y,x1:722,y1:120,z:1,z1:1.5,t:n,n:0,d:2.2,sube:1};await dorm(.35);vista('#vN');await dorm(1.85);S.bur=null;estalla(722,120,50);S.calmaB=0;await dorm(.35);await dice('listos',.5);medallon(false);plano('general',2.4);tecl(true);padSale(2.5);await dorm(2.2)}]
 ];
 function limpia(){vuelta++;prog=[];for(const s of fuentes)try{s.stop()}catch(e){}fuentes.clear();Object.keys(viv).forEach(k=>{delete viv[k]});for(const k in tec)tec[k].classList.remove('abajo');oye=null;padSale(.05);ambSale(.05);S.paso=[];S.respB=S.calmaB=0;$('#kb').classList.remove('cual','mas');S.habla=null;S.asi=0;S.deja=null;S.bur=null;S.pieT=0;S.pies=0;chispas=[];pose(null);$('#cart').classList.remove('on');medallon(false)}
 async function corre(i){
