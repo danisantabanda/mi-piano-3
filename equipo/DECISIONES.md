@@ -135,3 +135,5 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 
 - 22-dic (Daniel): APROBADA la 1.1.8 (dúo con Mozart), con la música de la puerta a la mitad de velocidad.
 - 22-dic (Daniel): 1.1.9 «de resto súper»: partitura en dos páginas, dos vueltas (la primera sin clic y a su paso; la segunda a tempo, con Tic). Falta su visto bueno a los ajustes.
+
+- 23-dic (Daniel): jugó la 1.1 completa (diez momentos, https://claude.ai/artifact/7ryEJkTV3TYarETUJAbAb8) y la sintió muy bien. Ajustes (los lleva Diseño): la risa de Bach choca con el texto, revisar la transición final-cierre, pads menos repetitivos (crear unos 10 para variar entre clases). Sigue: diseñar la experiencia desde que se abre la app.
