@@ -291,7 +291,7 @@ Sin error: si no toca, «Cuando quieras, toca» (banco) y sigue. Sin elogio si n
 | 6:05–6:10 | — | — | — | Margen |
 
 ### 2.3b Las vecinas de DO: RE y MI, y tres juegos · 6:10–8:00 · sala con el clave
-**22-dic (1.1.6, en muestra de Diseño, pendiente de Daniel):** encontrar DO junto a las dos negras (b-c1-158 a 160), RE y MI (161, 162) y cantar y tocar (163, cantos c-10 a c-13): DO RE MI · MI RE DO · DO RE MI RE DO · MI RE DO RE MI (la última termina en blanca). ≈66 s. La tabla de abajo ya no vale si Daniel la aprueba.
+**22-dic (1.1.6, en muestra de Diseño, pendiente de Daniel):** encontrar DO junto a las dos negras (b-c1-158 a 160), RE y MI (161, 162) y cantar y tocar (163, cantos c-20 a c-23): DO RE MI · MI RE DO · DO RE MI RE DO · MI RE DO RE MI (la última termina en blanca). ≈66 s. La tabla de abajo ya no vale si Daniel la aprueba.
 
 **Aquí se enseñan los nombres:** DO, RE y MI ya sonaron en 2.2 y 2.3. David: en vez de letras, las teclas del color de su dedo (rojo, azul, verde); el nombre grande solo después de tocarla.
 | t | Quién: línea | Pantalla | Suena | Espera → qué hace |
@@ -692,10 +692,10 @@ Para: **S** = solo Sarah (ecos de entrada o primer día) · **D·L1** = solo Dav
 | b-c1-161 | los dos, 1.1.6 (`re`) | Y sus vecinas: RE… | [warm] |
 | b-c1-162 | los dos, 1.1.6 (`mi`) | …y MI. | [warm] |
 | b-c1-163 | los dos, 1.1.6 (`canta`) | Canta y toca, igual que yo. | [warm] [inviting] |
-| c-10 | los dos, 1.1.6 (`canta-c1`), canto con piano | DO RE MI | [sung] |
-| c-11 | los dos, 1.1.6 (`canta-c2`), canto con piano | MI RE DO | [sung] |
-| c-12 | los dos, 1.1.6 (`canta-c3`), canto con piano | DO RE MI RE DO | [sung] |
-| c-13 | los dos, 1.1.6 (`canta-c4`), canto con piano | MI RE DO RE MI | [sung] |
+| c-20 | los dos, 1.1.6 (`canta-c1`), canto con piano | DO RE MI | [sung] |
+| c-21 | los dos, 1.1.6 (`canta-c2`), canto con piano | MI RE DO | [sung] |
+| c-22 | los dos, 1.1.6 (`canta-c3`), canto con piano | DO RE MI RE DO | [sung] |
+| c-23 | los dos, 1.1.6 (`canta-c4`), canto con piano | MI RE DO RE MI | [sung] |
 | b-c1-041 | los dos (entradas 1 y 3) | Te toca: MI, MI, RE, RE, DO. | [softly] [encouraging] |
 | b-c1-042-s | S | Hoy aprendiste el pulso, DO, RE y MI, Sarah. | [warm] [proud] |
 | b-c1-042-d | D·L1 (lo nuevo de ese día) | Hoy aprendiste MI y la negra, que dice tan, David. | [warm] [proud] |
