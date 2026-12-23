@@ -106,7 +106,7 @@ async function cose(q){teclas(false);mano(q,false);if(libro)libro.remove();fondo
 /* al terminar la clase: otra vez el menú, en silencio. Cada niño puede tener su tableta, así que no se llama al hermano */
 async function vuelve(){escena(.8);musica(.2,2);cam(800,450,1);cam(800,455,1.05,10);await dorm(.9);teclas(true,'chico');mitades(['david','sarah']);programa(now()+45,()=>callaMus(4));return entra(await quien(null,null))}
 const DEMO={primera:()=>nuevo(),dia:()=>{const e=nuevo();e.portada='2000-01-01';e.ninos.sarah.hechas={'1.1':'2000-01-01'};e.ninos.david.hechas={'0.1':'2000-01-01'};e.ninos.sarah.cuaderno=true;return e},paginas:()=>{const e=DEMO.dia();e.ninos.sarah.cuaderno=false;return e},costura:()=>{const e=nuevo();for(const c of RUTA.david.slice(0,8))e.ninos.david.hechas[c]='2000-01-01';e.ninos.david.cuaderno=true;return e}};
-window.Inicio={lee,guarda,estado,sigue,otro,TIT,REG,RUTA,LISTAS,hoy,set demo(k){demo=k?DEMO[k]():null},get demo(){return demo},borrar(){real=nuevo();guarda()},
+window.Inicio={FOTO,lee,guarda,estado,sigue,otro,TIT,REG,RUTA,LISTAS,hoy,set demo(k){demo=k?DEMO[k]():null},get demo(){return demo},borrar(){real=nuevo();guarda()},
   hecha(q,c){const n=lee().ninos[q];if(!n.hechas[c])n.hechas[c]=hoy();n.sigue=null;guarda()},avanza(q,c,m){const n=lee().ninos[q];n.sigue={c,m,dia:hoy()};guarda()}};
 window.CLASES=window.CLASES||{};
 const corta=()=>{mus=null;$('#esc').classList.remove('port');mitades(false);flechas(false);libro=null;sonando=[]};
