@@ -102,7 +102,7 @@ const CANTO={c1:'DO, RE, MI',c2:'MI, RE, DO',c3:'DO, RE, MI, RE, DO',c4:'MI, RE,
 const DO=60,RE=62,MI=64,T=.8;
 /* las cuatro frases de Daniel (22-dic): la última nota de cada una es blanca */
 const FRASES=[['c1',[[DO,1],[RE,1],[MI,2]]],['c2',[[MI,1],[RE,1],[DO,2]]],['c3',[[DO,1],[RE,1],[MI,1],[RE,1],[DO,2]]],['c4',[[MI,1],[RE,1],[DO,1],[RE,1],[MI,2]]]];
-const COLOR={0:'#ff6b63',2:'#ff9f45',4:'#ffd046'},NOM={0:'DO',2:'RE',4:'MI'},DEDO={60:1,62:2,64:3};
+const COLOR={0:'#ff5a5a',2:'#ff9a3c',4:'#ffd046'},NOM={0:'DO',2:'RE',4:'MI'},DEDO={60:1,62:2,64:3};
 /* ---------- escala ---------- */
 function medir(){const m=$('#marco'),W=m.clientWidth,H=m.clientHeight,k=Math.min(W/1600,H/900),w=Math.floor(1600*k),h=Math.floor(900*k),e=$('#esc').style;e.left=Math.round((W-w)/2)+'px';e.top=Math.round((H-h)/2)+'px';e.transform=`scale(${w/1600},${h/900})`}
 addEventListener('resize',medir);medir();

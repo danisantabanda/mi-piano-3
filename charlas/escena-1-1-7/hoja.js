@@ -2,7 +2,7 @@
 /* La hoja de la clase 1.1: una sola para los dos niños (Daniel, 23-dic). SVG en milímetros, A4.
    Los dos repasan, colorean y rellenan lo mismo; solo cambian el nombre y la cara de arriba. */
 const Hoja=(()=>{
-  const T='#1b1626',G='#6b6270',O='#c9971a',A='#1d3a8a',C={DO:'#ff6b63',RE:'#ff9f45',MI:'#ffd046'};
+  const T='#1b1626',G='#6b6270',O='#c9971a',A='#1d3a8a',C={DO:'#ff5a5a',RE:'#ff9a3c',MI:'#ffd046'};
   const SE='Georgia,serif',SA="Andika,'Trebuchet MS',sans-serif";
   const tx=(x,y,t,s,o={})=>`<text x="${x}" y="${y}" font-family="${o.f||SA}" font-weight="700" font-size="${s}" text-anchor="${o.a||'middle'}" fill="${o.c||T}"${o.i?' font-style="italic"':''}${o.x||''}>${t}</text>`;
   const BLOQ=[[44,78],[128,76],[210,72]];
