@@ -85,6 +85,7 @@ Manda sobre los números de `preludio-*.md` y `clase-2.md`. No cambia la 1.1 apr
 - **Contado [C]:** 0.1 = 4 + 6 + 16 + 18 + 16 + 32 + 21 + 12 + 1 = **126** (los 21 de «Yo te imito» dependen del niño). 1.1 = 7 + 42 + 49 + 56 + 22 + 21 + 98 = **295**. 1.2 = 2 + 6 + 36 + 8 + 31 + 48 + 2 + 17 + 36 + 12 + 54 + 49 + 49 + 1 = **351** (el código dice ≈355).
 - **Estimado [J]:** las nuevas usan los tiempos del código (cada voz, eco, pulso y vuelta) más 1:00–1:45 de historia y saludo. El mismo cálculo da 10:53 para la 1.2 sin lápiz; real, 11:06. La columna «con un niño» usa ×1,28–1,43 (simulación del 15-dic); nadie lo ha medido con Sarah y David.
 - **El techo es la 1.2.** Con ese factor un niño lento ya roza o pasa los 15 min en la 1.1 y la 1.2. Por eso ninguna nueva dura más que ella: a su ritmo (1,9 s por pulsación) 400–480 pedirían 12:40–15:10 en «Solo mirar», y 16–22 min reales.
+- **Margen (Juego, 24-dic, supuesto sin medir con niños):** un niño «lento» (piensa 2,5 s, a veces 10) tarda ×1,8–2,4: 0.1 ≈8 min, 1.1 ≈22, 1.2 ≈28. Cada clase necesita una salida corta que acorte vueltas cuando el niño va lento, y medirlo con David y Sarah antes de fijar más pulsaciones.
 - **Solas:** 28 en la 1.2 → 43 → 58 → 69. Esto es lo que debe crecer. El registro mostrará más, porque también cuenta como «sola» cada nota de canción tocada con partitura antes de que se encienda (hasta 75 en la 1.2). Para comparar clases, usar solo las pedidas como prueba.
 
 ### 3.2 Qué cambia frente a la propuesta de Diseño
