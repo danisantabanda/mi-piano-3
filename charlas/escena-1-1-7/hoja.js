@@ -9,7 +9,7 @@ const Hoja=(()=>{
   const cab=(y,n,t,ins)=>`<circle cx="21" cy="${y+10}" r="5" fill="#fffdf7" stroke="${O}" stroke-width=".9"/>${tx(21,y+12,n,5.8,{c:A,f:SE})}${tx(30,y+10.4,t,8,{a:'start',f:SE,i:1})}${tx(30,y+16.4,ins,4.2,{a:'start',c:G})}`;
   const PUN={izq:[[38,332],[191,82],[337,38],[461,90],[555,217]],der:[[552,332],[396,82],[249,38],[126,90],[30,217]]};
   /* número para repasar: en gris claro */
-  const rep=(x,y,t,s)=>`<text x="${x}" y="${y}" font-family="${SA}" font-weight="700" font-size="${s}" text-anchor="middle" fill="#c3bccb">${t}</text>`;
+  const rep=(x,y,t,s)=>`<text x="${x}" y="${y}" font-family="${SA}" font-weight="700" font-size="${s}" text-anchor="middle" fill="#bcbcbc">${t}</text>`;
   function mano(op,lado,x,y,h){const ar=lado==='izq'?'der':'izq',k=h/679;let g=`<image href="${op.a}mano-${ar}-linea.png" x="${x}" y="${y}" width="${590*k}" height="${h}"/>`;
     PUN[ar].forEach(([px,py],i)=>{const X=x+px*k,Y=y+py*k;g+=`<circle cx="${X}" cy="${Y}" r="4.9" fill="#fff" stroke="${A}" stroke-width="1"/>${rep(X,Y+2.5,i+1,7)}`;g+=`<text class="uno" x="${X}" y="${Y+2.5}" font-family="${SA}" font-weight="700" font-size="7" text-anchor="middle" fill="${A}" opacity="0">${i+1}</text>`});return g}
   const b1=(op,y)=>cab(y,1,'Mis dos manos','Escribe el número de cada dedo.')+mano(op,'izq',38,y+20,49)+mano(op,'der',129,y+20,49)+tx(59.3,y+75,'izquierda',4.6)+tx(150.3,y+75,'derecha',4.6);

@@ -29,6 +29,10 @@ for N in range(1,11):
     s=cambia(s,"busca(ok,pistas,muestra,espera)]);return z}","busca(ok,pistas,muestra,espera,voz)]);return z}",de='e6')
     s=cambia(s,"async function busca(ok,pistas,muestra,espera){","async function busca(ok,pistas,muestra,espera,voz){const ped={busca:'grupo:2',casa:pistas[0][1][0],otro:'cualquier:DO',vecina:62,ymi:64}[voz];",de='e6')
     s=cambia(s,"oye=n=>{if(ya)return;const z=ok(n);","oye=n=>{if(ya)return;C.reg({ped,n,luz:M_pide(n),tipo:'busca',ej:'busca-'+voz,hab:{casa:'nota-do',otro:'nota-do',vecina:'nota-re',ymi:'nota-mi'}[voz]||'grupo-2',guia:'voz',...(voz==='busca'?{ok:[1,3].includes(n%12)}:{})});const z=ok(n);",de='e6')
+  # la carita del letrero y los personajes, sin parpadeo
+  s=re.sub(r"\$\('#cart i'\)\.style\.backgroundImage=(`[^`]*`|u)",r"CARA($('#cart i'),\1)",s);assert "#cart i').style.backgroundImage" not in s,N
+  if N==9:s=cambia(s,"$('#g'+q).style.backgroundImage=u","CARA($('#g'+q),u)",de='e9')
+  s=s.replace('const i=new Image;i.src',"const i=new Image;i.decoding='sync';i.src")
   if N in(2,4,5,6,8,9):s=cambia(s,'pon(R,C){',"pon(R,C){const M_pide=n=>{return!!(tec[n]&&tec[n].classList.contains('pide'))};",de=f'e{N}')
   open(p,'w').write(s)
 # ---------- dibujos ----------

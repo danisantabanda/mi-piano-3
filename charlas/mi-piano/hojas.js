@@ -1,7 +1,7 @@
 'use strict';
 /* Las hojas de lápiz, en SVG (A4, milímetros). Una sola hoja por clase; solo cambian el nombre y la cara. Lápiz y colores, nada de recortar. */
 const Hojas=(()=>{
-  const T='#1b1626',G='#6b6270',O='#c9971a',A='#1d3a8a',GR='#c3bccb',C={DO:'#ff5a5a',RE:'#ff9a3c',MI:'#ffd046'},SE='Georgia,serif',SA="Andika,'Trebuchet MS',sans-serif";
+  const T='#1b1626',G='#6b6270',O='#c9971a',A='#1d3a8a',GR='#bcbcbc',C={DO:'#ff5a5a',RE:'#ff9a3c',MI:'#ffd046'},SE='Georgia,serif',SA="Andika,'Trebuchet MS',sans-serif";
   const tx=(x,y,t,s,o={})=>`<text x="${x}" y="${y}" font-family="${o.f||SA}" font-weight="700" font-size="${s}" text-anchor="${o.a||'middle'}" fill="${o.c||T}"${o.i?' font-style="italic"':''}>${t}</text>`;
   const cab=(y,n,t,ins)=>`<circle cx="21" cy="${y+10}" r="5" fill="#fffdf7" stroke="${O}" stroke-width=".9"/>${tx(21,y+12,n,5.8,{c:A,f:SE})}${tx(30,y+10.4,t,8,{a:'start',f:SE,i:1})}${tx(30,y+16.4,ins,4.2,{a:'start',c:G})}`;
   const caja=(y,h,g,i)=>`<g class="blq" data-i="${i}"><rect x="10" y="${y}" width="190" height="${h}" rx="4" fill="#fff" stroke="${T}" stroke-width=".6"/>${g}</g>`;

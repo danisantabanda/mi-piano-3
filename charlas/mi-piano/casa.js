@@ -32,3 +32,12 @@ pinta();
 /* si la ventana cambia de tamaño sin avisar (barra lateral, zoom), el dibujo se vuelve a centrar */
 if(window.ResizeObserver)new ResizeObserver(()=>dispatchEvent(new Event('resize'))).observe(document.documentElement);
 return{completa,instala,get puedeInstalar(){return!!pide},get instalada(){return instalada()},get barra(){return barra()},set barra(v){ponBarra(v)},set papa(v){papa=v}}})();
+
+/* La carita del letrero. Se pinta en un lienzo con dibujos ya listos: cambiar el fondo por CSS dejaba el círculo vacío un instante y parpadeaba.
+   Si el dibujo todavía no está, se queda el anterior; nunca queda vacío. */
+const CARA=(()=>{const F=Math.max(1,Math.min(2,Math.min(innerWidth/1600,innerHeight/900)*devicePixelRatio)),L=Math.round(136*F),caras={};
+function lista(f){if(caras[f])return caras[f];const c=caras[f]={ya:false,l:document.createElement('canvas'),al:null},i=new Image;c.l.width=c.l.height=L;i.onload=()=>{const t=f.startsWith('t-'),w=(t?182:452)*F,h=w*i.naturalHeight/i.naturalWidth,x=c.l.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,(L-w)/2,(L-h)*(t?.3:.05),w,h);c.ya=true;if(c.al)c.al()};i.src=ruta(`a/${f}.webp`);return c}
+return(e,url)=>{const f=(url.match(/a\/([\w-]+)\.webp/)||[])[1];if(!f)return;
+  const q=f.split('-')[0];for(const b of['cerrada','media','abierta'])for(const o of['','-ojos-cerrados'])lista(`${q}-${b}${o}`);
+  let l=e.querySelector('canvas');if(!l){l=document.createElement('canvas');l.width=l.height=L;l.style.cssText='position:absolute;inset:0;width:100%;height:100%;border-radius:50%';e.appendChild(l)}
+  const c=lista(f),pinta=()=>{if(e.cara!==f)return;e.style.backgroundImage='none';const x=l.getContext('2d');x.clearRect(0,0,L,L);x.drawImage(c.l,0,0)};e.cara=f;if(c.ya)pinta();else c.al=pinta}})();
