@@ -130,37 +130,37 @@ function partitura(){if(OB!==K265)return partituraDe(OB);const s=23,X0=34,X1=133
       N.forEach(([n,q,d],i)=>{const x=XN+(c+pos[i])*W;cab.push(x+s*.6);h+=nota(x,y,s,n,d,id++,N.length===3&&i?{top:y-s*3.8}:{})});
       if(N.length===3){const a=cab[1],b=cab[2],t=y-s*3.8;h+=`<path d="M${a-1.7} ${t}H${b+1.7}V${t+8.5}H${a-1.7}ZM${b-s*.9} ${t+13}H${b+1.7}V${t+20}H${b-s*.9}Z" fill="#1b1626"/>`}}}
   papel(`<svg viewBox="0 0 1364 574">${h}</g></svg>`,{k:'k265'});hojaN=-1;pagina(0)}
-let hojaN=-1;const pagina=n=>{if(n===hojaN)return;if(n===1&&hojaN===0)M.son('pagina','fx',0,.13);hojaN=n;for(const k of [0,1]){const e=$('#pag'+k);e&&e.classList.toggle('on',k===n)}};
+let hojaN=-1;const pagina=n=>{if(n===hojaN)return;if(n===1&&hojaN===0)M.son('pagina','fx',0,.13);hojaN=n;for(const k of [0,1,2]){const e=$('#pag'+k);e&&e.classList.toggle('on',k===n)}};
 const limpiaPartitura=()=>document.querySelectorAll('#papel .nt').forEach(g=>marca(g.dataset.i,''));
 const grave=(n,at,d,v)=>programa(at,t=>{const s=piano(n,v);s.g.gain.setTargetAtTime(0,t+d*.96,.12);s.stop(t+d+.9)});
 /* la canción a su paso: el niño lleva la melodía y el maestro lo sigue con la mano izquierda y la octava. [i0,i1) en notas */
 async function cancion(i0,i1,{ej,b0=.72,luz='compas',hoja=true,doble=OB.doble??.2,dura=false,tipo='obra',hab=OB.hab,cierra=true}={}){const f=abreFila({ej,tipo,hab,guia:hoja?'partitura':'tecla'});let i=i0,b=b0,ant=null,ult=now()+.3;const dt=[],L=OB.mel,IZQ=OB.acc,VU=OB.vuelta;let desde=0,fin=0;
-  const da=k=>luz==='todas'||luz==='compas'&&L[k][1]%2===0||k===i0;
-  turno('nino');if(hoja){marca(i,'tuya');pagina(L[i][1]>=VU?1:0)}M.brilla(L[i][0]);
+  const da=k=>luz!=='no'&&(luz==='todas'||luz==='compas'&&L[k][1]%2===0||k===i0);
+  turno('nino');if(hoja){marca(i,'tuya');pagina(Math.floor(L[i][1]/VU))}if(luz!=='no')M.brilla(L[i][0]);
   M.oir((n,t,v,fz)=>{if(i>=i1)return;const [e,q,d]=L[i];/* todavía es silencio: no cuenta */if(t<desde){f.nota(null,n,{fuerza:fz});return}f.nota(e,n,{luz:M.pide(e),fuerza:fz});if(n!==e)return;ult=t;if(ant&&q-ant.q>.7){const x=(t-ant.t)/(q-ant.q);dt.push(x);if(x<1.6)b=Math.max(.42,Math.min(1.1,b*.6+x*.4))}ant={t,q};
     const sig=i+1<L.length?L[i+1][1]:OB.fin;for(const [m,p,l] of IZQ)if(p>=q&&p<sig)grave(m,t+(p-q)*b,l*b,.4);if(doble)grave(n+12,t,d*b,doble);
     if(dura&&d>=2)M.llena(n,d*b*.9);if(hoja){marca(i,'suena');const h=i;programa(t+Math.max(.22,d*b*.85),()=>marca(h,'ya'))}
     const hu=Math.round(sig-q-d),fs=t+(q+d-q)*b;if(hu>0){/* el silencio dura lo suyo: puño, y la música sigue debajo */const h=i;for(let k=0;k<hu;k++){programa(fs+k*b,()=>{if(!k)puno(hu*b);f.silencio();if(hoja)marca(`s${h}-${k}`,'suena')});programa(fs+(k+1)*b-.04,()=>hoja&&marca(`s${h}-${k}`,'ya'))}desde=fs+(hu-.4)*b;ult=fs+hu*b}
-    i++;brilla(-1);if(i<i1){const esp=hu>0?fs-t+(hu-.4)*b:0;programa(t+esp,()=>{if(hoja)marca(h1,'tuya')});const h1=i;if(hoja&&L[i][1]===VU)programa(t+Math.max(.3,esp-.5*b),()=>pagina(1));if(da(i)){const k=i;programa(t+Math.max(.13,esp),()=>{if(i===k)brilla(L[k][0])})}}else if(hu>0)fin=fs+hu*b},(n,t)=>{if(dura&&M.barra&&M.barra.n===n)M.vacia()});
+    i++;brilla(-1);if(i<i1){const esp=hu>0?fs-t+(hu-.4)*b:0;programa(t+esp,()=>{if(hoja)marca(h1,'tuya')});const h1=i;if(hoja&&L[i][1]&&L[i][1]%VU===0){const g=L[i][1]/VU;programa(t+Math.max(.3,esp-.5*b),()=>pagina(g))}if(da(i)){const k=i;programa(t+Math.max(.13,esp),()=>{if(i===k)brilla(L[k][0])})}}else if(hu>0)fin=fs+hu*b},(n,t)=>{if(dura&&M.barra&&M.barra.n===n)M.vacia()});
   solo(async()=>{let u=now()+.5;for(let k=i0;k<i1;k++){const [n,q,d]=L[k];await dedo(n,u,d*b0*.88,.75);u+=((k+1<L.length?L[k+1][1]:q+d)-q)*b0}});
   const pide=invita();while(i<i1){await cuando(()=>i>=i1,.1);const z=now()-ult;if(i>=i1)break;const e=L[i][0];if(z>2&&!M.pide(e)){brilla(e);f.ayuda(1)}if(z>4.5)brilla(e,true);await pide(z)}
   brilla(-1);await cuando(()=>!Object.keys(M.viv).length,Math.max(1.2,2*b));if(fin>now())await hasta(fin);M.vacia();M.oir(null);turno(null);cierraFila();if(cierra)await dorm(.3);dt.sort((x,y)=>x-y);return dt[dt.length>>1]||b0}
 /* a tempo con Tic: el pulso no espera; el niño se vuelve a subir cuando pueda */
 const aTempo=(b,o)=>conTic(()=>aTempoUna(b,o),r=>r?99:0,1);
-async function aTempoUna(b,{ej,doble=OB.doble??.22,dura=false,maestro=()=>false,luz='compas'}={}){const f=abreFila({ej,tipo:'obra',hab:OB.hab+'-pulso',guia:'partitura'}),L=OB.mel,IZQ=OB.acc,FI=OB.fin,ME=OB.met,hecho=new Set,fuera=new Set,VO=[0,.168,.175];let seg=0,nm=0;limpiaPartitura();pagina(0);turno('nino');marca(0,'tuya');const c=now()+.7,t0=c+4*b;
+async function aTempoUna(b,{ej,doble=OB.doble??.22,dura=false,maestro=()=>false,luz='compas',descansa=0}={}){const f=abreFila({ej,tipo:'obra',hab:OB.hab+'-pulso',guia:'partitura'}),L=OB.mel,IZQ=OB.acc,FI=OB.fin,ME=OB.met,hecho=new Set,fuera=new Set,VO=[0,.168,.175];let seg=0,nm=0;limpiaPartitura();pagina(0);turno('nino');marca(0,'tuya');const c=now()+.7,t0=c+4*b;
   for(let k=0;k<4;k++){M.son('t'+(k%2+1),'tic',c+k*b-VO[k%2+1],1.5);programa(c+k*b,at=>{K.habla=at})}
   for(let k=0;k<FI+4;k++)programa(c+k*b,at=>{clic(at,k%ME===0);late(at,b)});
   for(const [n,q,d] of IZQ)grave(n,t0+q*b,d*b,.4);if(doble)for(const [n,q,d] of L)grave(n+12,t0+q*b,d*b,doble);
   huecos(OB).forEach(([q,i,j])=>{programa(t0+q*b,()=>{if(!j&&!maestro(L[i][1]))puno((i+1<L.length?L[i+1][1]:FI)*b-q*b);if(!maestro(L[i][1]))f.silencio();marca(`s${i}-${j}`,'suena')});programa(t0+(q+1)*b-.04,()=>marca(`s${i}-${j}`,'ya'))});
-  L.forEach(([n,q,d],k)=>{if(maestro(q)){hecho.add(k);nm++;toca(n,t0+q*b,d*b*.92,.72);programa(t0+q*b,()=>{marca(k,'suena');if(!k||!maestro(L[k-1][1]))turno('maestro')});programa(t0+(q+d*.9)*b,()=>{marca(k,'ya');if(k+1<L.length&&!maestro(L[k+1][1]))turno('nino')});return}const antes=Math.min(.7*b,k?(q-L[k-1][1])*b*.7:.7*b);programa(t0+q*b-antes,()=>{if(hecho.has(k))return;marca(k,'tuya');if(luz==='todas'||q%2===0||seg>=2)brilla(n)});
+  L.forEach(([n,q,d],k)=>{if(maestro(q)){hecho.add(k);nm++;toca(n,t0+q*b,d*b*.92,.72);programa(t0+q*b,()=>{marca(k,'suena');if(!k||!maestro(L[k-1][1])){turno('maestro');/* el niño descansa contando, con el puño */if(descansa){puno(descansa*b);for(let z=0;z<descansa;z++)f.silencio()}}});programa(t0+(q+d*.9)*b,()=>{marca(k,'ya');if(k+1<L.length&&!maestro(L[k+1][1]))turno('nino')});return}const antes=Math.min(.7*b,k?(q-L[k-1][1])*b*.7:.7*b);programa(t0+q*b-antes,()=>{if(hecho.has(k))return;marca(k,'tuya');if(luz==='todas'||q%2===0||seg>=2)brilla(n)});
     programa(t0+(q+Math.min(.5,d*.8))*b,()=>{if(!hecho.has(k)){fuera.add(k);f.omitida(n);marca(k,'');seg++;if(M.pide(n)&&!(k+1<L.length&&L[k+1][0]===n))brilla(-1)}})});
-  programa(t0+(OB.vuelta-.45)*b,()=>pagina(1));
+  for(let g=1;g*OB.vuelta<FI;g++)programa(t0+(g*OB.vuelta-.45)*b,()=>pagina(g));
   M.oir((n,t,v,fz)=>{let m=-1,mj=.5;L.forEach(([p,q],k)=>{const x=Math.abs((t-t0)/b-q);if(p===n&&!hecho.has(k)&&!fuera.has(k)&&x<mj){mj=x;m=k}});if(m<0){f.nota(null,n,{fuerza:fz});return}f.nota(n,n,{desfase:Math.round(((t-t0)/b-L[m][1])*b*1000),luz:M.pide(n),fuerza:fz});
     hecho.add(m);seg=0;marca(m,'suena');brilla(-1);const d=L[m][2];if(dura&&d>=2)M.llena(n,d*b*.86);programa(t+Math.max(.22,d*b*.8),()=>marca(m,'ya'))},n=>{if(dura&&M.barra&&M.barra.n===n)M.vacia()});
   solo(async()=>{for(const [n,q,d] of L)if(!maestro(q))await dedo(n,t0+q*b,d*b*.88,.75)});
   await hasta(t0+FI*b+.1);brilla(-1);await suelto(2);M.vacia();M.oir(null);turno(null);cierraFila();return hecho.size-nm}
 /* el maestro toca un trozo de la melodía con su bajo. Devuelve cuándo termina */
-function trozo(i0,i1,b,{at=now()+.2,hoja=true,v=.72}={}){const L=OB.mel,q0=L[i0][1],q1=i1<L.length?L[i1][1]:OB.fin;for(let k=i0;k<i1;k++){const [n,q,d]=L[k];toca(n,at+(q-q0)*b,d*b*.92,v);if(hoja){programa(at+(q-q0)*b,()=>{marca(k,'suena');if(q>=OB.vuelta)pagina(1)});programa(at+(q-q0+d*.9)*b,()=>marca(k,'ya'))}}
+function trozo(i0,i1,b,{at=now()+.2,hoja=true,v=.72}={}){const L=OB.mel,q0=L[i0][1],q1=i1<L.length?L[i1][1]:OB.fin;for(let k=i0;k<i1;k++){const [n,q,d]=L[k];toca(n,at+(q-q0)*b,d*b*.92,v);if(hoja){programa(at+(q-q0)*b,()=>{marca(k,'suena');if(q>=OB.vuelta)pagina(Math.floor(q/OB.vuelta))});programa(at+(q-q0+d*.9)*b,()=>marca(k,'ya'))}}
   if(hoja)for(const [q,i,j] of huecos(OB))if(i>=i0&&i<i1){programa(at+(q-q0)*b,()=>marca(`s${i}-${j}`,'suena'));programa(at+(q-q0+.95)*b,()=>marca(`s${i}-${j}`,'ya'))}
   for(const [n,q,d] of OB.acc)if(q>=q0&&q<q1)grave(n,at+(q-q0)*b,d*b,.38);return at+(q1-q0)*b}
 /* ---------- la postura, en el medallón ---------- */

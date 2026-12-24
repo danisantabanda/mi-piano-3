@@ -56,4 +56,13 @@ const Hojas=(()=>{
     let c=cab(166,2,'El camino del tren','Traza el camino, desde el tren hasta la estación.')+`<path d="${cam}" fill="none" stroke="#e9e3f0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path class="cam" d="${cam}" fill="none" stroke="#8f8798" stroke-width="1.5" stroke-dasharray=".1 4.6" stroke-linecap="round"/><image href="a/tren-loco.webp" x="15" y="248" width="52" height="28"/>`;
     c+=`<g fill="#fff" stroke="${T}" stroke-width="1.1" stroke-linejoin="round"><path d="M160 262V222H194V262Z"/><path d="M155 222L163 204H191L199 222Z"/><circle cx="177" cy="213.4" r="5.4"/><path d="M177 210.4V213.4L179.4 214.6" fill="none" stroke-width=".8"/><path d="M171.5 262V240a5.5 5.5 0 0 1 11 0V262Z"/><path d="M163.5 231h5v8h-5ZM185.5 231h5v8h-5Z"/></g>`;
     g+=caja(166,116,c,1);return cierra(g+fin('Un lápiz y dos colores: rojo y azul.'))}
-  return{'0.1':h01,'0.2':h02,'0.3':h03,'1.2':h12,'1.3':h13}})();
+  /* 1.4 · FA verde y SOL azul, y dibujarlas */
+  const C5={FA:'#5fc36b',SOL:'#4fb3e8'};
+  function h14(n){let g=arriba(n,'Clase 1.4 · Cinco dedos, cinco notas'),s=6;
+    let a=cab(44,1,'¿Dónde están FA y SOL?','Colorea FA de verde y SOL de azul.');for(const [y0,f] of [[72,[1,2,0,1,2]],[112,[2,1,-1,2,1]]]){a+=penta(y0,s);f.forEach((p,i)=>{const x=60+i*29,B=y0+4*s,y=B-p*s/2;a+=`<path d="M${x+s*.62} ${y-.6}V${y-s*3.2}" stroke="${T}" stroke-width=".9" stroke-linecap="round"/><ellipse class="${p===1?'fa':p===2?'so':''}" cx="${x}" cy="${y}" rx="${s*.7}" ry="${s*.49}" transform="rotate(-20 ${x} ${y})" fill="#fff" stroke="${T}" stroke-width="1"/>`})}
+    a+=['FA','SOL'].map((q,i)=>`<circle cx="${148+i*22}" cy="54" r="3.2" fill="${C5[q]}" stroke="${T}" stroke-width=".4"/>${tx(152.8+i*22,56,q,5.2,{a:'start'})}`).join('');g+=caja(44,104,a,0);
+    let c=cab(152,2,'Dibuja FA y SOL','Repasa las grises. Después dibújalas tú, en el renglón de abajo.');s=6;for(const [y0,fant] of [[184,1],[236,0]]){c+=penta(y0,s);const B=y0+4*s;['FA','SOL','FA','SOL'].forEach((q,i)=>{const x=62+i*34,y=B-(q==='FA'?1:2)*s/2;
+      if(fant)c+=`<g class="fan"><path d="M${x+3.9} ${y-.8}V${y-19}" stroke="${GR}" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="${x}" cy="${y}" rx="4.2" ry="2.95" transform="rotate(-20 ${x} ${y})" fill="${GR}" stroke="${GR}" stroke-width="1.3"/></g>`;else c+=`<circle cx="${x}" cy="${y}" r=".9" fill="${GR}"/>`;
+      c+=`<circle cx="${x-4}" cy="${B+11}" r="2.5" fill="${C5[q]}" stroke="${T}" stroke-width=".4"/>${tx(x+.4,B+13,q,5.6,{a:'start'})}`})}
+    g+=caja(152,130,c,1);return cierra(g+fin('Un lápiz y dos colores: verde y azul.'))}
+  return{'0.1':h01,'0.2':h02,'0.3':h03,'1.2':h12,'1.3':h13,'1.4':h14}})();
