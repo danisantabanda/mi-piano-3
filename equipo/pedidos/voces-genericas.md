@@ -11,7 +11,7 @@ Regla de Daniel: regrabar lo menos posible; reusar y recortar primero; lo que fa
 Recortes en `/mnt/project-files/mi-piano-3-proyecto/fase-2/voces-genericas/`. Se cortaron en los silencios del audio; **nadie los ha oído todavía**.
 «¡Hola, Sarah!», «¡Bravo, David!» y parecidos no se pueden recortar: el nombre va pegado, sin silencio.
 
-## Pedido (2 frases, voz Tic; se suman a la próxima tanda de Diseño)
+## Pedido (YA GRABADO por Diseño, 23-dic; catálogo: `charlas/mi-piano/textos.json`)
 1. `tic-bravo`: «¡Bravo!»
 2. `tic-pronto`: «¡Hasta pronto!»
 

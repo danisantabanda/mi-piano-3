@@ -36,7 +36,11 @@ en producción → revisada por el Guardián → para Daniel → aprobada por Da
 | Clase | Estado |
 |---|---|
 | 0.1, 1.1, 1.2 | aprobadas |
-| 0.2, 0.3, 0.4, 0.5, 1.3, 1.4, 1.5 | por empezar (primero la matriz) |
+| 0.2, 0.3, 1.4 | para Daniel (según Diseño, 23-dic 21:11) |
+| 1.3 | para Daniel; la probó («está genial») y mandará observaciones; sin aprobar |
+| 0.4, 0.5, 1.5 | revisadas por el Guardián, subiéndose |
+
+Directrices de Diseño: `fase-2/directrices-fase-2.md`. Matriz: `progresion-musical.md` §3.
 
 ## Orden
 1. Datos reales de las aprobadas, inventario de voces y componentes (en marcha).
