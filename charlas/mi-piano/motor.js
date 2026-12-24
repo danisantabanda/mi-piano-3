@@ -145,7 +145,7 @@ const solo=f=>{if(S.mirar)f().catch(e=>{if(!(e instanceof Fuera))console.error(e
 function toca(n,at,d,v=.8,luz=true){if(luz&&S.salta)salta(n,at);programa(at,t=>{const s=S.organo?organo(n):piano(n,v);if(s.corta)programa(t+d,()=>s.corta());else{s.g.gain.setTargetAtTime(0,t+d,.14);s.stop(t+d+.9)}if(luz&&tec[n])tec[n].classList.add('abajo')});if(luz)programa(at+d-.07,()=>{if(tec[n]&&!viv[n])tec[n].classList.remove('abajo')})}
 /* ---------- voces ---------- */
 const TX={},GAN={};let turnoVoz=0;
-async function dice(k,extra=.25,q){q=q||(k[0]==='F'&&k[1]==='-'||k==='yuju'?'t':k.startsWith('mz-')?'m':'b');S.cara=q;const i=$('#cart i');i.className=q==='t'?'t':'';CARA(i,`a/${q}-cerrada.webp`);const h=S.habla={k,q,t0:now()+.05,n:++turnoVoz};h.s=son(k,'voz',h.t0,GAN[k]||1);if(TX[k]){$('#cart span').textContent=TX[k];$('#cart').classList.add('on')}await hasta(h.t0+buf[k].duration+extra);if(h.n===turnoVoz)$('#cart').classList.remove('on')}
+async function dice(k,extra=.25,q){q=q||(/^[FJLN]-/.test(k)||k==='yuju'?'t':k.startsWith('mz-')?'m':'b');S.cara=q;const i=$('#cart i');i.className=q==='t'?'t':'';CARA(i,`a/${q}-cerrada.webp`);const h=S.habla={k,q,t0:now()+.05,n:++turnoVoz};h.s=son(k,'voz',h.t0,GAN[k]||1);if(TX[k]){$('#cart span').textContent=TX[k];$('#cart').classList.add('on')}await hasta(h.t0+buf[k].duration+extra);if(h.n===turnoVoz)$('#cart').classList.remove('on')}
 /* si el niño ya tocó, la voz se retira con suavidad */
 function calla(){const h=S.habla;S.habla=null;turnoVoz++;$('#cart').classList.remove('on');if(h)try{h.s.g.gain.setTargetAtTime(0,now(),.07);h.s.stop(now()+.4)}catch(e){}}
 /* ---------- registro ---------- */
@@ -159,7 +159,7 @@ function limpia(){vuelta++;$("#esc").classList.remove("velas","letrero-alto");pr
 /* ---------- correr una clase ---------- */
 let pedido=0;
 async function prepara(c){await Promise.all([carga(c.packs),...(c.fotos||[]).map(foto),...(c.gente||[]).map(viste)]);Object.assign(TX,c.tx||{})}
-async function corre(c,i=0,{alMomento,fin}={}){const mio=++pedido;S.clase=c;await prepara(c);if(mio!==pedido)return;S.pausa=false;limpia();c.limpia&&c.limpia();host.classList.add('ve');medir();await new Promise(r=>setTimeout(r,30));if(mio!==pedido)return;
+async function corre(c,i=0,{alMomento,fin}={}){const mio=++pedido;S.clase=c;await prepara(c);if(mio!==pedido)return;S.pausa=false;limpia();c.limpia&&c.limpia();S.ini=now();host.classList.add('ve');medir();await new Promise(r=>setTimeout(r,30));if(mio!==pedido)return;
   try{for(let k=i;k<c.moms.length;k++){S.act=k;S.salto=k===i;alMomento&&alMomento(k);await c.moms[k][1](S.salto);cierraFila()}S.act=-1;fin&&fin()}catch(e){if(!(e instanceof Fuera))throw e}}
 function para(){pedido++;limpia();S.act=-1;S.clase=null}
 async function pausar(v=!S.pausa){if(!ac)return;S.pausa=v;host.getAnimations({subtree:true}).forEach(a=>v?a.playState==='running'&&(a.pause(),a.p=1):a.p&&(a.p=0,a.play()));if(v)await ac.suspend();else await ac.resume()}

@@ -47,4 +47,13 @@ const Hojas=(()=>{
     <path d="M142 98a9 9 0 0 1 2-17a12 12 0 0 1 22-5a10 10 0 0 1 16 8a8 8 0 0 1 1 14Z" fill="#fff" stroke="${T}" stroke-width="1.1"/>${tx(163,109,'arriba',6.4,{f:SE,i:1})}<path d="M142 150V133L162 119L182 133V150ZM155 150V141a7 7 0 0 1 14 0V150" fill="#fff" stroke="${T}" stroke-width="1.1" stroke-linejoin="round"/>${tx(163,158,'abajo',6.4,{f:SE,i:1})}`;g+=caja(44,120,b,0);
     let c=cab(168,2,'La escalera','Colorea un escalón de cada color.');for(let i=0;i<8;i++)c+=`<path class="gra" d="M${22+i*20.6} 276V${263-i*9.3}H${42.6+i*20.6}V276Z" fill="#fff" stroke="${T}" stroke-width="1.1" stroke-linejoin="round"/>`;
     c+=`<image href="a/san-anda1.webp" x="22" y="224" width="44" height="33"/><image href="a/t-cerrada.webp" x="164" y="172" width="26" height="25"/>`;g+=caja(168,114,c,1);return cierra(g+fin('Un lápiz y ocho colores, los que quieras.'))}
-  return{'0.1':h01,'0.2':h02,'1.2':h12,'1.3':h13}})();
+  /* 0.3 · las teclas negras y el camino del tren */
+  function h03(n){let g=arriba(n,'Clase 0.3 · Trenes de dos y de tres'),b=cab(44,1,'Trenes de dos, trenes de tres','Colorea de rojo los trenes de dos, y de azul los de tres.');
+    const w=12.2,x0=19.6;for(let i=0;i<14;i++)b+=`<rect x="${x0+i*w}" y="78" width="${w}" height="66" rx="1.6" fill="#fff" stroke="${T}" stroke-width=".8"/>`;
+    for(let i=0;i<14;i++)if([0,1,3,4,5].includes(i%7))b+=`<rect class="${i%7<2?'n2':'n3'}" x="${x0+(i+1)*w-3.9}" y="78" width="7.8" height="41" rx="1.4" fill="#fff" stroke="${T}" stroke-width="1.2"/>`;
+    b+=`<circle cx="72" cy="153" r="4" fill="#ff5a5a" stroke="${T}" stroke-width=".6"/>${tx(79,155.4,'de dos',6.4,{a:'start',f:SE,i:1})}<circle cx="116" cy="153" r="4" fill="#4f7fe8" stroke="${T}" stroke-width=".6"/>${tx(123,155.4,'de tres',6.4,{a:'start',f:SE,i:1})}`;g+=caja(44,118,b,0);
+    const cam='M62 258C40 236 48 204 78 206S96 250 122 252S136 206 164 212';
+    let c=cab(166,2,'El camino del tren','Traza el camino, desde el tren hasta la estación.')+`<path d="${cam}" fill="none" stroke="#e9e3f0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path class="cam" d="${cam}" fill="none" stroke="#8f8798" stroke-width="1.5" stroke-dasharray=".1 4.6" stroke-linecap="round"/><image href="a/tren-loco.webp" x="15" y="248" width="52" height="28"/>`;
+    c+=`<g fill="#fff" stroke="${T}" stroke-width="1.1" stroke-linejoin="round"><path d="M160 262V222H194V262Z"/><path d="M155 222L163 204H191L199 222Z"/><circle cx="177" cy="213.4" r="5.4"/><path d="M177 210.4V213.4L179.4 214.6" fill="none" stroke-width=".8"/><path d="M171.5 262V240a5.5 5.5 0 0 1 11 0V262Z"/><path d="M163.5 231h5v8h-5ZM185.5 231h5v8h-5Z"/></g>`;
+    g+=caja(166,116,c,1);return cierra(g+fin('Un lápiz y dos colores: rojo y azul.'))}
+  return{'0.1':h01,'0.2':h02,'0.3':h03,'1.2':h12,'1.3':h13}})();
