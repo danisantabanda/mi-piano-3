@@ -65,4 +65,23 @@ const Hojas=(()=>{
       if(fant)c+=`<g class="fan"><path d="M${x+3.9} ${y-.8}V${y-19}" stroke="${GR}" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="${x}" cy="${y}" rx="4.2" ry="2.95" transform="rotate(-20 ${x} ${y})" fill="${GR}" stroke="${GR}" stroke-width="1.3"/></g>`;else c+=`<circle cx="${x}" cy="${y}" r=".9" fill="${GR}"/>`;
       c+=`<circle cx="${x-4}" cy="${B+11}" r="2.5" fill="${C5[q]}" stroke="${T}" stroke-width=".4"/>${tx(x+.4,B+13,q,5.6,{a:'start'})}`})}
     g+=caja(152,130,c,1);return cierra(g+fin('Un lápiz y dos colores: verde y azul.'))}
-  return{'0.1':h01,'0.2':h02,'0.3':h03,'1.2':h12,'1.3':h13,'1.4':h14}})();
+  /* una nota suelta en el renglón: p es el paso (0 = MI, la primera línea; −2 = DO) */
+  const suelta=(x,B,s,p,{f='#fff',c=T,cl=''}={})=>{const y=B-p*s/2;return`${p===-2?`<path d="M${x-s*1.25} ${y}H${x+s*1.25}" stroke="${c}" stroke-width=".9"/>`:''}<path d="M${x+s*.62} ${y-.6}V${y-s*3.2}" stroke="${c}" stroke-width="${c===T?.9:1.5}" stroke-linecap="round"/><ellipse class="${cl}" cx="${x}" cy="${y}" rx="${s*.7}" ry="${s*.49}" transform="rotate(-20 ${x} ${y})" fill="${f}" stroke="${c}" stroke-width="1"/>`};
+  /* 1.5 · las cinco con su color, y el DO del medio con su rayita */
+  function h15(n){const N={DO:-2,RE:-1,MI:0,FA:1,SOL:2},K={...C,...C5},Q=Object.keys(N);let g=arriba(n,'Clase 1.5 · El DO del medio'),s=6;
+    let a=cab(44,1,'Cada nota con su color','Colorea las notas, igual que en la muestra.')+Q.map((q,i)=>`<circle cx="${37+i*33}" cy="67" r="3.4" fill="${K[q]}" stroke="${T}" stroke-width=".4"/>${tx(42.4+i*33,69.2,q,6,{a:'start'})}`).join('');
+    for(const [y0,f] of [[82,['MI','FA','SOL','RE','DO']],[122,['SOL','DO','FA','MI','RE']]]){a+=penta(y0,s);f.forEach((q,i)=>a+=suelta(60+i*29,y0+4*s,s,N[q],{cl:'q'+q}))}g+=caja(44,114,a,0);
+    let c=cab(162,2,'Dibuja el DO del medio','Repasa los grises. Después dibújalo tú. ¡Con su rayita!');for(const [y0,v] of [[190,1],[238,0]]){c+=penta(y0,s);for(let i=0;i<4;i++){const x=62+i*34,B=y0+4*s;c+=v?suelta(x,B,s,-2,{f:GR,c:GR}):`<circle cx="${x}" cy="${B+s}" r=".9" fill="${GR}"/>`}}
+    g+=caja(162,120,c,1);return cierra(g+fin('Un lápiz y cinco colores: rojo, naranja, amarillo, verde y azul.'))}
+  /* 0.4 · suave de azul, fuerte de rojo, y las olas */
+  function h04(n){let g=arriba(n,'Clase 0.4 · Fuerte y suave'),b=cab(44,1,'¿Suena suave, o fuerte?','Colorea de azul lo suave, y de rojo lo fuerte.');
+    ['pluma','tambor','mariposa','campana','leon','copo'].forEach((k,i)=>b+=`<image class="${'pluma mariposa copo'.includes(k)?'su':'fu'}" href="a/col-${k}.webp" x="${20+(i%3)*60}" y="${70+(i>>1&&i>2?1:0)*52}" width="50" height="46"/>`);g+=caja(44,130,b,0);
+    let c=cab(178,2,'Las olas','Traza las olas, de la chiquita a la grande.');[[218,5],[240,9],[270,15]].forEach(([y,h],j)=>{const w=[13.5,20,29][j];let d=`M24 ${y}`;for(let x=24;x+w<=190;x+=w)d+=`q${w/4} ${-h*1.5} ${w/2} 0t${w/2} 0`;c+=`<path d="${d}" fill="none" stroke="#e9e3f0" stroke-width="${[6,8,10][j]}" stroke-linecap="round" stroke-linejoin="round"/><path class="cam" d="${d}" fill="none" stroke="#8f8798" stroke-width="1.5" stroke-dasharray=".1 4.2" stroke-linecap="round"/>`});
+    g+=caja(178,104,c,1);return cierra(g+fin('Un lápiz y dos colores: azul y rojo.'))}
+  /* 0.5 · los DO del teclado, y quién vive en la casita */
+  function h05(n){let g=arriba(n,'Clase 0.5 · La casita del DO'),b=cab(44,1,'¿Dónde vive DO?','Colorea de rojo todos los DO. Vive junto a las dos negras.');
+    const w=11.6,x0=19.4;for(let i=0;i<15;i++)b+=`<rect class="${i%7?'':'dd'}" x="${x0+i*w}" y="76" width="${w}" height="60" rx="1.6" fill="#fff" stroke="${T}" stroke-width=".8"/>`;for(let i=0;i<14;i++)if([0,1,3,4,5].includes(i%7))b+=`<rect x="${x0+(i+1)*w-3.6}" y="76" width="7.2" height="37" rx="1.3" fill="${T}"/>`;
+    g+=caja(44,102,b,0);
+    let c=cab(150,2,'La casita del DO','Dibuja quién vive en la casita, y coloréala.')+`<g fill="#fff" stroke="${T}" stroke-width="1.4" stroke-linejoin="round"><path d="M136 190V174H146V198"/><path d="M52 210V278H158V210"/><path d="M42 214L105 172L168 214L162 219L105 181L48 219Z"/><circle cx="105" cy="199" r="6.5"/><path d="M62 278V240a11 11 0 0 1 22 0V278"/><circle cx="79.5" cy="259" r="1.2"/><rect x="96" y="220" width="52" height="46" rx="2.5"/></g>${tx(122,274.4,'aquí vive…',4.6,{c:G})}`;
+    g+=caja(150,132,c,1);return cierra(g+fin('Un lápiz y todos tus colores.'))}
+  return{'0.1':h01,'0.2':h02,'0.3':h03,'1.2':h12,'1.3':h13,'1.4':h14,'1.5':h15,'0.4':h04,'0.5':h05}})();

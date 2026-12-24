@@ -49,6 +49,20 @@ La orden se dice **antes**, con `dice`. Todos ayudan, cancelan y registran solos
 | `trozo(i0,i1,per)` | El maestro toca un pedazo | |
 | `postura([['espalda',voz],['mano',voz]])` | El medallón | |
 | `lapiz(svg,[[voz,[x,y,zoom]]])` y `avisa()` | Hora del lápiz | |
+| `velas(dedos,{numeros})` | Las cinco velas. Devuelve `mueve`, `apaga`, `sopla` | `numeros:false` en los Preludios |
+| `zona('a'/'b',n,{ej})` | Tocar arriba o abajo | `luz`, `guia`, `cada` |
+| `grupo(2/3,{ej})` | Trenes de teclas negras, en cualquier orden | `de:[teclas]`, `luz`, `cada` |
+| `fuerza('s'/'f',n,{ej})` | Tocar suave o fuerte; con MIDI mide, sin MIDI acepta | `signo`, `cada` |
+| `signo()` | La pluma y el tambor. `pon`, `golpe`, `quita` | |
+| `busca('DO',{ej})` | Encontrar una nota en cualquier casa | `menos` (la que acaba de tocar), `al` |
+| `casitas()` | Una casita sobre cada tecla. `pon`, `toca`, `quita` | `w` |
+| `estatua([n,n],{ej})` | Toca libre y se queda quieto | `puno`, `quieto`, `alCallar`, `alVolver` |
+| `turnos([[i,j]],{ej})` | Una obra a turnos; el maestro espera las notas del niño | `alCompas`, `min`, `max` |
+| `tren()`, `semaforo()`, `sanson()` | Lo que vive en el escenario de los Preludios | |
+| `obra(OBRAS.x)` | Cambia la obra de `cancion`, `aTempo`, `trozo` y `turnos`. Sin nada, Estrellita | partituras de hasta 3 páginas; `[nota,negra,dura,fuerza]` en el acompañamiento |
+| `aTempo(...,{maestro,descansa})` | Por turnos con el maestro; el niño descansa con el puño | |
+| `tarde(min)` | Verdadero si la clase va larga: se saltan refuerzos | nunca lo que toca solo, la canción ni el cierre |
+| `nombre()` | El nombre escrito del niño, desde un solo lugar | |
 | `frase`, `tarjetas`, `partitura` | Papeles en pantalla | `sinPapel()` para quitarlos |
 
 **¿Prueba o práctica?** Para que una nota cuente como «sola» usa `luz:'no'` y `guia:'voz'` o `'partitura'`, sin muestra justo antes.

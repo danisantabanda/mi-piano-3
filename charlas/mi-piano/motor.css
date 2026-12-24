@@ -97,3 +97,7 @@
 /* el tren de los Preludios */
 .tren{left:0;top:0;width:0;height:0}.tren img{position:absolute;bottom:0}.tren .loco{left:-320px;width:640px}.tren .vagon{width:520px}.tren .som{position:absolute;left:-330px;top:-14px;width:640px;height:34px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,30,10,.4),transparent)}
 .humo{position:absolute;left:120px;top:-400px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 45% 40%,#fff,#f1ecf6 55%,rgba(240,235,245,0) 72%)}
+
+/* fuerte y suave; las casitas */
+.signo{border-radius:50%;border:9px solid;box-shadow:0 10px 26px rgba(30,14,4,.35),inset 0 0 0 6px #fff8;opacity:0;display:grid;place-items:center}.signo img{width:64%;height:64%;object-fit:contain;mix-blend-mode:multiply}
+.casita img{width:100%;height:100%;filter:drop-shadow(0 8px 10px rgba(50,25,0,.35))}

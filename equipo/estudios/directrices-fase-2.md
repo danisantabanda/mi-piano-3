@@ -1,0 +1,56 @@
+---
+name: directrices-fase-2
+description: Cómo hacer que las clases 0.2 a 0.5 y 1.3 a 1.5 (y las que sigan) parezcan de una sola mano. Leer antes de tocar o escribir una clase.
+---
+# Directrices de la fase 2 (Guardián del Diseño)
+
+El método completo está en `como-se-hace-una-clase.md`; las notas de cada clase, en `progresion-musical.md` §3. Aquí va lo que no se negocia y lo que cambia de una clase a otra.
+
+## 1. Lo que tienen todas
+1. **Primero tocan y luego entienden.** Antes de 45 segundos el niño ya tocó. Una nota se toca varias clases antes de tener nombre.
+2. **Arco fijo, contenido nuevo:** saludo y dos teclas · en frío, lo que ya sabe · Las cinco velas · lo nuevo · juego de oído · leer (1.x) o eco (0.x) · hora del lápiz · la música · cierre con una tecla.
+3. **Una sola cosa nueva por clase**, dicha con palabras; lo demás se explora sin exigirlo.
+4. **Una identidad por clase:** lugar, luz y pad propios. 0.2 jardín · 0.3 estación · 0.4 salita de noche · 0.5 jardín y casitas · 1.3 luna · 1.4 salón de día · 1.5 galería de las puertas.
+5. **La clase espera al niño.** Sin una tecla no avanza. Con Tic se repite dos veces como mucho.
+6. **Azul se toca, dorado está sonando.** La pluma azul es suave y el tambor rojo es fuerte solo en la 0.4: van en un círculo, nunca en las teclas.
+7. **Mientras toca, nada se mueve:** solo las teclas y la nota de la partitura. Los personajes reaccionan al terminar.
+8. **Una celebración**, al final, y solo si tocó.
+9. **La música es real**, con edición a la vista, y una canción nunca se corta. La IA no compone.
+
+## 2. Las cinco velas (el calentamiento)
+Es la rutina de La Academia: cada dedo enciende su vela y al final se soplan. Dura menos de un minuto. Crece así:
+- **Preludios, sin números:** tres dedos y turnos (0.3) · cinco dedos, cada mano (0.4) · cinco dedos que pasan de una mano a la otra (0.5).
+- **Desde la 1.3, con números:** derecha, izquierda, se turnan, arriba, más rápido, y luego sin parar con Tic · pegaditas (1.4) · en tres casas (1.5).
+
+## 3. Voces, para cualquier niño
+- Se recorta y se reúsa antes de grabar. Catálogo: `charlas/mi-piano/textos.json`; la letra inicial dice de quién es (F, J, L y N, Tic; el resto, Bach; mz, Mozart).
+- Genérico en masculino plural. Nunca el nombre dentro de una instrucción: solo en `hola-`, `bravo-` y `pronto-`.
+- El nombre escrito sale de `E.nombre()`. Nada de «David» ni «Sarah» en títulos, ejercicios o archivos.
+- Preludio = Tic. Bach, desde la 1.1.
+
+## 4. El niño que va más lento
+Un niño que tarda necesita entre 1,8 y 2,4 veces más tiempo. `E.tarde(minuto)` salta vueltas de refuerzo cuando la clase va larga. **Nunca** salta lo que toca solo, la canción ni el cierre.
+
+## 5. De quién es cada cosa
+- `charlas/mi-piano/` lo edita solo Diseño. Quien vea algo, lo dice en este hilo.
+- Pedagogía: matriz y repertorio. Cerebro: orden, propuesta para más niños, decisiones. Juego: registro y panel. Constructor: medidor y prueba de protección.
+- Una observación de Daniel sobre una clase se revisa en todas el mismo día.
+
+## 6. Los cuatro estados
+| Estado | Qué quiere decir |
+|---|---|
+| En producción | Se está escribiendo o armando |
+| Revisada por Guardián | Pasó la lista de abajo |
+| Disponible para Daniel | Está en la dirección de pruebas y él ya lo sabe |
+| Aprobada por Daniel | Él lo dijo. Se guarda con `proteger/probar.js --guardar --solo` |
+
+## 7. Antes de mostrarla
+1. Recorrida entera en «Solo mirar», mirando las capturas de cada momento.
+2. Tres niños simulados (`medidor/medir.js`): acierta, se equivoca y tarda. Los tres terminan.
+3. Un niño que no toca: la clase lo espera.
+4. Prueba de protección: las aprobadas siguen iguales.
+5. Hoja de lápiz vista en pantalla y en `imprimir.html`.
+6. Decirle a Daniel qué no pudimos oír: voces, efectos y acompañamiento son de su oído.
+
+## 8. Repertorio que descansa y vuelve
+Estrellita: 1.1, 1.2, **descansa en la 1.3**, vuelve por turnos en la 1.4 y descansa en la 1.5. Luna: 1.3, descansa en la 1.4, vuelve con la izquierda en la 1.5. Diabelli: finales (0.3), completo hasta el c. 8 (0.5), c. 1–16 (1.4), completo (1.5). Haydn: 0.4 y 0.5. Himno: 1.5. Una pieza solo vuelve si trae algo que antes no podía hacer.

@@ -27,7 +27,7 @@ const Registro=(()=>{
   /* si cierran la app a la mitad, lo tocado no se pierde */
   addEventListener('visibilitychange',()=>{if(document.visibilityState!=='hidden'||!D)return;const antes=D.filas.length;for(const a of abiertas)if(a.fila.notas.length)D.filas.push({...a.fila,fin:'cortado'});guarda();D.filas.length=antes});
   /* ---------- lo que se calcula ---------- */
-  const cero=()=>({tocadas:0,p1:0,solas:0,solasOk:0,eco:0,ecoOk:0,conLuz:0,frio:null});
+  const cero=()=>({tocadas:0,p1:0,solas:0,solasOk:0,eco:0,ecoOk:0,oido:0,oidoOk:0,conLuz:0,frio:null});
   /* {día:{nota:{…}}} de unas filas; el primer pedido en frío es el primero del día, antes de cualquier luz o muestra */
   function dias(filas){const R={};for(const f of [...filas].sort((a,b)=>a.t-b.t)){if(f.fin==='saltado')continue;const d=R[f.fecha]||(R[f.fecha]={}),visto=new Set;
       for(const [p,ped,toc,,,res,luz] of f.notas){
@@ -36,7 +36,8 @@ const Registro=(()=>{
         const k=typeof ped==='number'?ped:/^cualquier:/.test(ped)?NOTA[ped.slice(10)]:null;if(k===null)continue;
         const x=d[k]||(d[k]=cero()),ok=res==='ok';
         if(luz||f.guia==='tecla'){x.conLuz++;if(x.frio===null)x.frio=-1}
-        else if(f.guia==='eco'||f.guia==='oido'){x.eco++;if(ok)x.ecoOk++;if(x.frio===null)x.frio=-1}
+        else if(f.guia==='eco'){x.eco++;if(ok)x.ecoOk++;if(x.frio===null)x.frio=-1}
+        else if(f.guia==='oido'){x.oido++;if(ok)x.oidoOk++;if(x.frio===null)x.frio=-1}
         else if(SOLA.includes(f.guia)){x.solas++;if(ok)x.solasOk++;if(x.frio===null)x.frio=ok?1:0}
         if(ok&&!f.ayuda&&f.intento===1)x.p1++}}
     return R}
@@ -47,8 +48,8 @@ const Registro=(()=>{
   function perfil(nino,clase){lee();const G=dias(D.filas.filter(f=>f.nino===nino&&(!clase||f.clase===clase)));
     for(const k in D.resumen){const [n,c]=k.split('|');if(n===nino&&(!clase||c===clase))suma(G,D.resumen[k])}
     const porNota={},orden=Object.keys(G).sort();
-    for(const d of orden)for(const n in G[d]){const x=G[d][n],y=porNota[n]||(porNota[n]={tocadas:0,primerIntento:0,solas:0,solasOk:0,eco:0,ecoOk:0,conLuz:0,ultima:d,diasLograda:0,frio:null,nueva:null,dominada:false,ult:null});
-      y.tocadas+=x.tocadas;y.primerIntento+=x.p1;for(const k of ['solas','solasOk','eco','ecoOk','conLuz'])y[k]+=x[k];y.ultima=d;
+    for(const d of orden)for(const n in G[d]){const x=G[d][n],y=porNota[n]||(porNota[n]={tocadas:0,primerIntento:0,solas:0,solasOk:0,eco:0,ecoOk:0,oido:0,oidoOk:0,conLuz:0,ultima:d,diasLograda:0,frio:null,nueva:null,dominada:false,ult:null});
+      y.tocadas+=x.tocadas;y.primerIntento+=x.p1;for(const k of ['solas','solasOk','eco','ecoOk','oido','oidoOk','conLuz'])y[k]+=x[k]||0;y.ultima=d;
       if(x.solasOk&&!y.nueva)y.nueva=d;if(x.solas){y.ult=x;y.frio=x.frio}
       if(lograda(x)){y.diasLograda++;if(y.diasLograda>=2&&x.frio===1)y.dominada=true}}
     const nn=Object.keys(porNota).map(Number);
@@ -59,7 +60,7 @@ const Registro=(()=>{
   function clase(nino,c){lee();const F=D.filas.filter(f=>f.nino===nino&&f.clase===c&&f.fin!=='saltado'),P=perfil(nino,c),T=perfil(nino);
     let cad=0,mejor=0;for(const f of F){let u=0;cad=0;for(const [,ped,,ms,,res] of f.notas){if(ped===null)continue;if(res==='ok'&&ms-u<4000)cad++;else cad=res==='ok'?1:0;u=ms;mejor=Math.max(mejor,cad)}}
     const fechas=[...new Set(F.map(f=>f.fecha))].sort(),S=k=>Object.values(P.porNota).reduce((a,x)=>a+x[k],0);
-    return{tocadas:P.total,primerIntento:S('primerIntento'),solas:S('solas'),solasOk:S('solasOk'),eco:S('eco'),conLuz:S('conLuz'),cadena:mejor,fechas,notas:Object.keys(P.porNota).map(Number).sort((a,b)=>a-b),
+    return{tocadas:P.total,primerIntento:S('primerIntento'),solas:S('solas'),solasOk:S('solasOk'),/* de oído: también cuando se pide una zona, un tren o una fuerza, que no tienen tecla fija */oido:F.reduce((a,f)=>a+(f.guia==='oido'?new Set(f.notas.filter(n=>n[1]!==null).map(n=>n[0])).size:0),0),eco:S('eco'),conLuz:S('conLuz'),cadena:mejor,fechas,notas:Object.keys(P.porNota).map(Number).sort((a,b)=>a-b),
       nuevas:Object.keys(P.porNota).map(Number).filter(n=>T.porNota[n].nueva&&fechas.includes(T.porNota[n].nueva)&&P.porNota[n].solasOk),filas:F}}
   /* ---------- copia ---------- */
   const copia=()=>JSON.stringify(lee());

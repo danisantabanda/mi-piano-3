@@ -118,7 +118,7 @@ function rango(a=60,b=72,nombres){const q=a+'-'+b+(nombres||'');if(rang===q)retu
   for(const n in tec){const e=tec[n];e.addEventListener('pointerdown',ev=>{ev.preventDefault();try{e.setPointerCapture(ev.pointerId)}catch(x){}if(!S.mirar)baja(+n)});for(const x of ['pointerup','pointercancel','lostpointercapture'])e.addEventListener(x,()=>{if(!S.mirar)sube(+n)})}}
 let oye=null,oyeS=null,barra=null,golpes=[],sordo=0;const viv={};
 /* un aporreo no es tocar: cinco teclas en un tercio de segundo suenan suaves, se cuentan aparte y no llegan al ejercicio */
-function baja(n,v=.85,fz=null){if(!ac||S.pausa||viv[n])return;const t=now();golpes=golpes.filter(g=>t-g<.33);golpes.push(t);const apo=golpes.length>=5;
+function baja(n,v=.85,fz=null){if(!ac||S.pausa||viv[n])return;/* sin un piano que mida la fuerza, suena como lo pide el ejercicio */if(fz===null&&S.toque)v=S.toque;const t=now();golpes=golpes.filter(g=>t-g<.33);golpes.push(t);const apo=golpes.length>=5;
   viv[n]=S.organo?organo(n):piano(n,apo?.3:v);viv[n].t=t;if(tec[n])tec[n].classList.add('abajo');S.tocadas++;if(S.alTocar)S.alTocar(n);
   if(apo){if(t>sordo&&fila)fila.aporreo();sordo=t+.6;return}if(t<sordo)return;if(oye)oye(n,t,v,fz)}
 function sube(n){const s=viv[n];if(!s)return;delete viv[n];if(tec[n])tec[n].classList.remove('abajo');if(fila)fila.suelta(n);if(oyeS)oyeS(n,now(),now()-s.t);if(s.corta)s.corta();else{s.g.gain.setTargetAtTime(0,now(),.14);s.stop(now()+.9)}}
@@ -153,7 +153,7 @@ let fila=null;const nadie={nota(){},suelta(){},omitida(){},silencio(){},ayuda(){
 function abreFila(o){if(fila)fila.cerrar('completo');fila=S.mirar||S.prueba||!S.clase?nadie:Registro.abrir({nino:S.quien,clase:S.clase.reg,escena:`${S.clase.id}.${S.act+1}`,intento:1,...o});return fila}
 const cierraFila=(f='completo')=>{if(fila)fila.cerrar(f);fila=null};
 /* ---------- limpiar ---------- */
-function limpia(){vuelta++;$("#esc").classList.remove("velas","letrero-alto");prog=[];cierraFila('cortado');for(const s of fuentes)try{s.stop()}catch(e){}fuentes.clear();padSale(.05);for(const k in viv)delete viv[k];vacia();oye=oyeS=null;S.habla=null;S.organo=false;S.alTocar=null;for(const k in tec)tec[k].classList.remove('abajo','pide','fuerte');cual(false);turno(null);$('#cart').classList.remove('on');
+function limpia(){vuelta++;$("#esc").classList.remove("velas","letrero-alto");prog=[];cierraFila('cortado');for(const s of fuentes)try{s.stop()}catch(e){}fuentes.clear();padSale(.05);for(const k in viv)delete viv[k];vacia();oye=oyeS=null;S.habla=null;S.organo=false;S.alTocar=null;S.toque=0;for(const k in tec)tec[k].classList.remove('abajo','pide','fuerte');cual(false);turno(null);$('#cart').classList.remove('on');
   for(const q of ['#plano','#libro','#guia','#sol','#noche','#velo','#negro','#marcaM','#cam','#pluma'])$(q).getAnimations().forEach(a=>a.cancel());$('#plano').innerHTML='';$('#sL').innerHTML='';$('#cam').querySelectorAll('.bk,.ex').forEach(e=>e.remove());$('#papel').classList.remove('on');$('#med').classList.remove('on');$('#papel').dataset.k='';
   S.tic=S.salta=false;K.casa=null;K.pose=null;K.lat=-9;K.on=false;K.estela=0;K.de=null;K.x=-250;gente({},0);document.querySelectorAll('#esc .suelto').forEach(e=>e.remove());chis=[];CAM={x:800,y:450,z:1};viaje=null;numeros();rango(60,72)}
 /* ---------- correr una clase ---------- */
