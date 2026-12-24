@@ -12,7 +12,10 @@ Una clase está terminada cuando **todo** esto se comprobó, no cuando corre sin
 - [ ] Se puede empezar en cualquier momento desde la barra.
 
 ## 2. Tres niños simulados
-- [ ] El que toca bien. El que se equivoca un 15 %. El que no toca nada: la clase avanza sola y no celebra.
+- [ ] `herramientas/medidor/medir.js` con los tres: acierta, se equivoca y tarda. Los tres llegan al final.
+- [ ] El que no toca nada: la clase lo **espera** (invita dos veces y la tecla queda encendida) y no celebra.
+- [ ] `herramientas/proteger/probar.js`: las clases aprobadas siguen iguales.
+- [ ] Todo silencio de más de 20 s tiene una razón: la hoja de lápiz o escuchar la obra.
 - [ ] El que aporrea: no avanza ni ensucia el registro.
 - [ ] Salir a la mitad y volver: «¿Seguimos donde íbamos?».
 
@@ -36,6 +39,7 @@ Una clase está terminada cuando **todo** esto se comprobó, no cuando corre sin
 - [ ] Una sola cosa nueva. Lo de ayer se pide en frío, antes de cualquier luz.
 - [ ] Lo nuevo pasa por luz → eco → sola.
 - [ ] Hay más notas «solas» que en la clase anterior, y el total no baja del de la primera clase.
+- [ ] Ninguna canción sale tres clases seguidas; si vuelve, trae algo que antes no podía hacer.
 - [ ] En los Preludios (0.x) está solo Tic: ni Bach ni su voz, tampoco en las ayudas habladas.
 - [ ] Las pulsaciones coinciden con `progresion-musical.md`.
 - [ ] Ninguna frase dice «ahora tú», «mal» ni «incorrecto».

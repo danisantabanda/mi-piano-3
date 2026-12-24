@@ -129,3 +129,9 @@ Orden que funciona. Los momentos pueden cambiar de lugar o faltar; la curva no.
 - Los personajes que suben para dejar ver el teclado tienen que **volver al piso** cuando el teclado se va.
 - La partitura no puede tapar la cara de Bach, y el globo de texto va siempre por encima del papel.
 - Un ejercicio pasa a «sola» solo si no hubo luz ni muestra. Si la tecla siempre brilla, no prueba nada.
+- Una clase puede esperar al niño y aun así trabarlo: si repetir no tiene tope, el que se equivoca mucho no sale nunca. Tope de dos repeticiones y sigue.
+- El dibujo que cambia (una boca, una carita) conserva el anterior hasta que el nuevo esté cargado; si no, parpadea.
+- Chrome guarda archivos viejos hasta 4 horas. Cada archivo lleva una marca de versión (`?h=`) que pone `armar.py`.
+- En la partitura, la corchea se arrima a su nota con puntillo y la nota que sigue se corre; si no, quedan pegadas.
+- Con cinta roja en la hoja suelta, el dibujo va arriba: la cinta tapa la mitad.
+- Sin piano MIDI no hay fuerza real. Un ejercicio de fuerte y suave acepta cualquier toque y nunca dice que estuvo mal.
