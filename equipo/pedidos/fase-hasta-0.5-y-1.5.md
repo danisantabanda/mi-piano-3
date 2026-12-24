@@ -43,5 +43,5 @@ en producción → revisada por el Guardián → para Daniel → aprobada por Da
 2. Matriz de progresión (Pedagogía + Diseño) antes de producir.
 3. Producción en paralelo: un Preludio y una clase de la unidad 1 a la vez (0.2 y 1.3 primero).
 
-## Más niños (punto 14): solo proyectar
-Separar perfil del estudiante (nombre, progreso, historial) del personaje; sin datos personales innecesarios. Propuesta en `/mnt/project-files/mi-piano-3-proyecto/fase-2/propuesta-mas-ninos.md`. No frena las clases.
+## Más niños (decidido por Daniel, 23-dic): camino A
+Alumno nuevo, con Sarah y David de compañeros. Las seis reglas están en `equipo/DECISIONES.md`. La entrada y los perfiles no se construyen en esta fase.

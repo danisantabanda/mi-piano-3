@@ -155,3 +155,11 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - 23-dic (Daniel): 1.2 con más música antes de la Hora del lápiz (ahora unas 355 notas, 16 finales largos y «Mira, y toca» antes de la hoja).
 
 - 23-dic (Daniel): FASE NUEVA hasta la 0.5 y la 1.5, con la calidad de 0.1/1.1/1.2. Dirige el Guardián del Diseño, orquesta el Cerebro. Sin Estrellita en la 1.3 (puede volver en la 1.4). Cada clase revisada se le muestra apenas esté. Calentamiento y hábitos desde ya. Proyectar la app para otros niños sin frenar. Plan: equipo/pedidos/fase-hasta-0.5-y-1.5.md.
+
+- 23-dic (Daniel): MÁS NIÑOS, camino A: el estudiante es un alumno nuevo; Sarah y David son personajes y compañeros. Reglas desde ya, para TODO el sistema:
+  1. Regrabar lo menos posible: recortar y reusar lo que ya hay; solo grabar lo que falte, en una lista y un pedido. Vale también para los saludos sin nombre («¡Hola!», «¡Bravo!», «¡Hasta pronto!»).
+  2. Frases genéricas en masculino plural («¿Listos?»).
+  3. Sarah y David en los cuentos son personajes, nunca quien toca; no se graba «tu hermano / tu hermana».
+  4. Se dice «Preludio», nunca «las hojas de David». El nombre es solo para saludar y personalizar; nombres de clases, procesos y archivos sirven para cualquiera.
+  5. Nombre, cara y saludo se piden a un solo lugar del código.
+  6. Hojas para imprimir: versión niño (cara de David) y versión niña (cara de Sarah).
