@@ -10,11 +10,14 @@ Referentes aprobados (no se tocan sin que Daniel lo pida): 0.1, 1.1, 1.2.
 ## Quién escribe qué
 | Frente | Entrega | Dónde |
 |---|---|---|
-| Diseño | directrices antes de delegar, escenas de las 7 clases, revisión, método, skills, componentes visuales, catálogo de voces | `charlas/mi-piano/`, `equipo/estudios/` (método, componentes, calidad) |
-| Pedagogía | matriz de progresión 0.1–0.5 y 1.1–1.5, guiones, repertorio (sin Estrellita en la 1.3; vuelve en la 1.4), calentamiento | `equipo/estudios/progresion-musical.md`, `repertorio.md`, `equipo/guion/` |
-| Juego | medición (pulsaciones, notas distintas, aciertos, habilidades, minutos tocando), identidad de la rutina de calentamiento, modelo de perfil del estudiante | `equipo/estudios/registro-de-notas.md`, `perfiles.md` |
-| Constructor | motor y componentes compartidos, pruebas que protegen 0.1/1.1/1.2, perfiles en el código | por acordar con Diseño (ver abajo) |
-| Cerebro | este plan, tablero de estados, dependencias, propagación de correcciones, visión para más niños | `equipo/pedidos/`, `equipo/propuestas/` |
+| Diseño | directrices, guion exacto de las 7 clases (momentos, notas, textos), motor y componentes compartidos, integración, generación de voces (centralizada), revisión, mostrar a Daniel, método y skills | `charlas/mi-piano/` (nadie más lo edita sin avisarle), `equipo/estudios/` |
+| Pedagogía | matriz de progresión 0.1–0.5 y 1.1–1.5, repertorio verificado, calentamiento; ids de voces | `equipo/estudios/progresion-musical.md`, `repertorio.md` |
+| Juego | medición e identidad del calentamiento, modelo de perfil | `equipo/estudios/registro-de-notas.md`, `perfiles.md` |
+| Constructor | lo que Diseño le pida; pruebas que protegen 0.1/1.1/1.2 | por acordar con Diseño |
+| Cerebro | matriz y repertorio con Pedagogía, inventarios, tablero, propagación de correcciones, visión para más niños | `equipo/pedidos/`, `fase-2/` |
+
+Números reales medidos (`fase-2/datos-clases-aprobadas.md`): 0.1 = 127 pulsaciones, 1.1 = 296, 1.2 = 352. Los Preludios crecen de 127 hacia 296; la 1.3 parte de 352.
+Candidatas de Diseño: 1.3 «Al claro de la luna» (parte A, DO RE MI, blancas al final); 1.4 Estrellita; 1.5 «Himno a la alegría» (DO–SOL). Pedagogía las verifica contra edición de dominio público.
 
 ## Base técnica (propuesta del Cerebro)
 Lo que Daniel aprobó es la app de `charlas/mi-piano/` (publicada en `/pruebas/mi-piano-nuevo/`). Esa es la base de la fase. El motor de `clase/` (PR 62) queda como fuente de piezas; no se mantienen dos motores.
@@ -41,4 +44,4 @@ en producción → revisada por el Guardián → para Daniel → aprobada por Da
 3. Producción en paralelo: un Preludio y una clase de la unidad 1 a la vez (0.2 y 1.3 primero).
 
 ## Más niños (punto 14): solo proyectar
-Separar perfil del estudiante (nombre, progreso, historial) del personaje; sin datos personales innecesarios. Propuesta en `equipo/propuestas/`. No frena las clases.
+Separar perfil del estudiante (nombre, progreso, historial) del personaje; sin datos personales innecesarios. Propuesta en `/mnt/project-files/mi-piano-3-proyecto/fase-2/propuesta-mas-ninos.md`. No frena las clases.
