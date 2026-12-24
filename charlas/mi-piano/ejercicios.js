@@ -14,6 +14,8 @@ const invita=()=>{let k=0;return async z=>{if(k<2&&z>[9,35][k]){k++;await pideYa
 async function llega(){if(S.mirar)return;let ya=false;const t0=now(),pide=invita();turno('nino');cual(true);M.oir(()=>{ya=true;cual(false)});await pideYa();while(!ya){await cuando(()=>ya,.3);if(!ya&&now()-t0>12)await pide(now()-t0)}M.oir(null);cual(false);await suelto();turno(null);await dorm(.3)}
 /* lo que va con el pulso no puede esperar nota por nota: si no tocó, se espera y se empieza otra vez; si entró menos de la mitad, se repite hasta dos veces */
 async function conTic(una,cuenta,total,veces=2){for(let v=0;;){const r=await una(),n=cuenta(r);if(S.mirar||n>=total/2)return r;if(!n)await llega();else if(++v>veces)return r;await dice(S.tic?'F-otravez':'H-otravez',.1)}}
+/* el puño del niño: en el silencio la mano se cierra. Aparece y se va solo */
+function puno(d=0){let e=$('#puno');if(!e||!e.isConnected){e=M.el($('#esc'),'suelto','<img alt="">');e.id='puno';e.firstChild.src=ruta(`a/${S.quien==='david'?'david':'sarah'}-puno.webp`);void e.offsetWidth}const n=e.v=(e.v||0)+1;e.classList.toggle('on',d>0);if(d>0)programa(now()+d-.05,()=>{if(e.v===n)e.classList.remove('on')});return e}
 /* cualquier tecla, n veces. Devuelve lo tocado: [{n,t,v,d}] */
 async function libres(n,{ej,hab=null,voz=true,cada}={}){const f=abreFila({ej,tipo:'libre',hab,guia:'voz'}),L=[],pide=invita();let ult=now();turno('nino');cual(true);
   M.oir((k,t,v,fz)=>{if(L.length>=n)return;ult=t;f.nota(null,k,{fuerza:fz});L.push({n:k,t,v,d:null});cada&&cada(L.length,k,t);if(L.length>=n){cual(false)}},(k,t)=>{const x=[...L].reverse().find(x=>x.n===k&&x.d===null);if(x)x.d=t-x.t});
@@ -21,14 +23,16 @@ async function libres(n,{ej,hab=null,voz=true,cada}={}){const f=abreFila({ej,tip
   while(L.length<n){await cuando(()=>L.length>=n,.5);if(!L.length){if(voz)await pide(now()-ult)}else if(now()-ult>6)break}
   await suelto(1.4);cual(false);M.oir(null);turno(null);cierraFila();return L}
 /* sigue una secuencia, sin prisa. luz: 'todas' | 'primera' | 'compas' | 'no'. Con 'no' es una prueba de verdad: la luz solo llega de ayuda */
-async function sigue(seq,{ej,hab=null,tipo='melodia',guia,luz='todas',alTocar,ayuda=[2,4.5],intento=1,marca}={}){
+async function sigue(seq,{ej,hab=null,tipo='melodia',guia,luz='todas',alTocar,ayuda=[2,4.5],intento=1,marca,T=.7}={}){
   const f=abreFila({ej,tipo,hab,guia:guia||(luz==='todas'?'tecla':'partitura'),intento});let i=0,ult=now(),mal=0,ayudas=0;const prim=[],pide=invita();
   const N=k=>Array.isArray(seq[k])?seq[k][0]:seq[k],enc=k=>luz==='todas'||(luz==='primera'&&k===0);
-  const pon=()=>{ult=now();brilla(i<seq.length&&enc(i)?N(i):-1);marca&&marca(i,'tuya')};
-  turno('nino');M.oir((k,t,v,fz)=>{if(i>=seq.length)return;const e=N(i),l=M.pide(e);f.nota(e,k,{luz:l,fuerza:fz});if(prim[i]===undefined)prim[i]=k===e&&!l;if(k!==e){mal++;return}
-    marca&&marca(i,'ya');alTocar&&alTocar(i,t);brilla(-1);i++;ult=t;if(i<seq.length){const h=i;programa(t+.12,()=>{if(i===h)pon()})}});
-  pon();solo(async()=>{for(let k=0;k<seq.length;k++){await cuando(()=>i===k,8);await dedo(N(k),now()+.34,Array.isArray(seq[k])?seq[k][1]*.5:.4)}});
-  while(i<seq.length){await cuando(()=>i>=seq.length,.15);const z=now()-ult;if(i>=seq.length)break;const e=N(i);
+  /* un silencio (nota 0) se espera con el puño: lo que suene ahí no cuenta */
+  const calla0=()=>{const h=i;puno(T*(seq[h][1]||1));marca&&marca(h,'suena');brilla(-1);programa(now()+T*(seq[h][1]||1),()=>{if(i!==h)return;marca&&marca(h,'ya');f.silencio();i++;ult=now();if(i<seq.length)pon()})};
+  const pon=()=>{ult=now();if(i<seq.length&&!N(i))return calla0();brilla(i<seq.length&&enc(i)?N(i):-1);marca&&marca(i,'tuya')};
+  turno('nino');M.oir((k,t,v,fz)=>{if(i>=seq.length)return;const e=N(i);if(!e){f.nota(null,k,{fuerza:fz});return}const l=M.pide(e);f.nota(e,k,{luz:l,fuerza:fz});if(prim[i]===undefined)prim[i]=k===e&&!l;if(k!==e){mal++;return}
+    marca&&marca(i,'ya');alTocar&&alTocar(i,t);brilla(-1);i++;ult=t;if(i<seq.length){const h=i;programa(t+(N(i)?.12:T*(Array.isArray(seq[i-1])?seq[i-1][1]:1)*.9),()=>{if(i===h)pon()})}});
+  pon();solo(async()=>{for(let k=0;k<seq.length;k++){await cuando(()=>i===k,8);if(N(k))await dedo(N(k),now()+.34,Array.isArray(seq[k])?seq[k][1]*.5:.4)}});
+  while(i<seq.length){await cuando(()=>i>=seq.length,.15);const z=now()-ult;if(i>=seq.length)break;const e=N(i);if(!e){ult=now();continue}
     if(z>ayuda[0]&&!M.pide(e)){brilla(e);ayudas++;f.ayuda(1)}if(z>ayuda[1])brilla(e,true);await pide(z)}
   M.oir(null);brilla(-1);await suelto();turno(null);cierraFila();return{mal,ayudas,solas:prim.filter(Boolean).length,todo:!mal&&!ayudas}}
 /* eco: el maestro toca con la tecla encendida, el niño repite. Dos intentos; en el segundo la luz guía */
@@ -36,12 +40,12 @@ async function eco(seq,{ej,hab,T=.52,v=.8,luz=false,muestra=true,largo=false,can
   /* canta: Bach dice tan, tan, taaan, afinado y junto con el piano */const voz=(n,d,at)=>{const k=(d>=2?'taan-':'tan-')+n;if(!canta||!M.buf[k])return null;const s=son(k,'voz',at-.04,.8);if(d>=2)s.g.gain.setTargetAtTime(0,at+d*T*.97,.05);return s};
   let deNuevo=0;
   for(let vez=0;vez<2;vez++){
-    if(muestra||vez||deNuevo){turno('maestro');await dorm(.25);let t=now()+.05;seq.forEach(([n,d],i)=>{toca(n,t,d*T*(d>=2?.96:.9),v);voz(n,d,t);if(largo&&d>=2){programa(t,()=>llena(n,d*T*.94));programa(t+d*T*1.02,vacia)}if(marca){programa(t,()=>marca(i,'suena'));programa(t+d*T*.9,()=>marca(i,''))}t+=d*T});await hasta(t-.08)}
+    if(muestra||vez||deNuevo){turno('maestro');await dorm(.25);let t=now()+.05;seq.forEach(([n,d],i)=>{if(!n)programa(t,()=>puno(d*T));else{toca(n,t,d*T*(d>=2?.96:.9),v);voz(n,d,t)}if(largo&&d>=2){programa(t,()=>llena(n,d*T*.94));programa(t+d*T*1.02,vacia)}if(marca){programa(t,()=>marca(i,'suena'));programa(t+d*T*.9,()=>marca(i,''))}t+=d*T});await hasta(t-.08)}
     const f=abreFila({ej,tipo:'eco',hab:hab||`eco-${seq.length}`,guia:'eco',intento:vez+1});if(vez)f.ayuda(2);
-    turno('nino');let i=0,bien=true,ult=now(),pista=luz||vez===1,larga=true,t0=0,otra=false,cv=null;const pide=invita();const sig=()=>{brilla(i<seq.length&&pista?seq[i][0]:-1)};
-    M.oir((k,t,vv,fz)=>{if(i>=seq.length)return;ult=t;const e=seq[i][0],l=M.pide(e);if(k!==e&&pista){f.nota(e,k,{luz:1,fuerza:fz});return}f.nota(e,k,{luz:l,fuerza:fz,avanza:true});if(k!==e)bien=false;marca&&marca(i,k===e?'ya':'');if(k===e)cv=voz(k,seq[i][1],t+.04);
+    turno('nino');let i=0,bien=true,ult=now(),pista=luz||vez===1,larga=true,t0=0,otra=false,cv=null;const pide=invita();const sig=()=>{if(i<seq.length&&!seq[i][0]){const h=i;brilla(-1);programa(ult+seq[h-1][1]*T*.9,()=>{if(i!==h)return;puno(seq[h][1]*T);marca&&marca(h,'suena');programa(now()+seq[h][1]*T,()=>{if(i!==h)return;marca&&marca(h,'ya');f.silencio();i++;ult=now();sig()})});return}brilla(i<seq.length&&pista?seq[i][0]:-1)};
+    M.oir((k,t,vv,fz)=>{if(i>=seq.length)return;if(!seq[i][0]){f.nota(null,k,{fuerza:fz});return}ult=t;const e=seq[i][0],l=M.pide(e);if(k!==e&&pista){f.nota(e,k,{luz:1,fuerza:fz});return}f.nota(e,k,{luz:l,fuerza:fz,avanza:true});if(k!==e)bien=false;marca&&marca(i,k===e?'ya':'');if(k===e)cv=voz(k,seq[i][1],t+.04);
       if(largo&&seq[i][1]>=2){t0=t;larga=false;const kk=k;llena(kk,seq[i][1]*T*.95,()=>{larga=true})}i++;if(!(luz||vez===1))pista=false;sig()},(k,t,d)=>{if(largo&&t0&&!larga){vacia();if(cv)cv.g.gain.setTargetAtTime(0,now(),.06)}});
-    sig();solo(async()=>{let q=now()+.35;for(const [n,d] of seq){await dedo(n,q,d*T*(d>=2?1.02:.85));q+=d*T}});
+    sig();solo(async()=>{let q=now()+.35;for(const [n,d] of seq){if(n)await dedo(n,q,d*T*(d>=2?1.02:.85));q+=d*T}});
     while(i<seq.length){await cuando(()=>i>=seq.length,.2);const z=now()-ult;if(i<seq.length){if(z>4.5&&!pista){pista=true;f.ayuda(1);sig()}/* si no tocó nada, el maestro lo muestra otra vez, hasta dos */if(!i&&z>13&&deNuevo<2){deNuevo++;otra=true;break}if(z>9&&(i||deNuevo<2))await pide(z)}}
     await suelto(largo?3.2:1.6);M.oir(null);brilla(-1);vacia();turno(null);cierraFila();await dorm(.25);if(otra){vez--;continue}if(bien)return true}
   return false}
@@ -75,18 +79,20 @@ async function sosten(n,seg,{ej,barra=true,luz=true,guia='tecla',intentos=2,alSo
     while(!fin&&(!t0||now()-ult<9)){await cuando(()=>!!fin,.2);const z=now()-ult;if(!t0){if(z>4.5)brilla(n,true);await pide(z)}}
     M.oir(null);brilla(-1);if(!fin)await suelto(.3);await dorm(.15);vacia();turno(null);cierraFila();if(cumple||!t0||v===intentos-1)return{cumple,seg:fin-t0};await dice(voz,.1)}}
 /* frase con Tic: cuenta cuatro y el pulso no espera. La nota y su tecla se encienden antes de que toque, para que alcance a buscarla */
-const fraseTic=(seq,per,o)=>conTic(()=>fraseUna(seq,per,o),r=>r,seq.length);
+const fraseTic=(seq,per,o)=>conTic(()=>fraseUna(seq,per,o),r=>r,seq.filter(x=>x[0]).length);
 async function fraseUna(seq,per,{ej,luz='no',marca}={}){const f=abreFila({ej,tipo:'melodia',hab:'frase-pulso',guia:'partitura'}),lag=(M.ac.outputLatency||0)+.015,t0=now()+.35+4*per,P=[];let q=0;for(const [n,d] of seq){P.push([n,q,d]);q+=d}const ya=new Set;let enc=-1;seq.forEach((_,i)=>marca&&marca(i,''));
   for(let k=-4;k<q;k++)programa(t0+k*per,t=>{clic(t,(k+4)%2===0);late(t,per);if(k<0)K.habla=t});
-  P.forEach(([n,b,d],i)=>{programa(t0+(i?b-Math.min(1,P[i-1][2]*.75):-2.5)*per,()=>{enc=i;marca&&marca(i,'tuya');if(luz==='todas'||luz==='primera'&&!i)brilla(n)});programa(t0+(b+.6)*per,()=>{if(!ya.has(i)){marca&&marca(i,'');f.omitida(n);if(enc===i)brilla(-1)}})});
-  turno('nino');M.oir((k,t,v,fz)=>{const b=(t-lag-t0)/per;let m=-1,mj=.8;P.forEach(([n,x],i)=>{if(!ya.has(i)&&Math.abs(b-x)<mj){mj=Math.abs(b-x);m=i}});if(m<0)return;const [n,x,d]=P[m];f.nota(n,k,{desfase:Math.round((b-x)*per*1000),luz:M.pide(n),fuerza:fz});if(k!==n)return;ya.add(m);if(enc===m)brilla(-1);marca&&marca(m,'ya')});
-  solo(async()=>{for(const [n,b,d] of P)await dedo(n,t0+b*per,d*per*.88)});
+  P.forEach(([n,b,d],i)=>{if(!n){programa(t0+b*per-.06,()=>{enc=i;brilla(-1);puno(d*per);marca&&marca(i,'suena')});programa(t0+(b+d)*per-.05,()=>{marca&&marca(i,'ya');f.silencio()});return}programa(t0+(i?b-Math.min(1,P[i-1][2]*.75)*(P[i-1][0]?1:.35):-2.5)*per,()=>{enc=i;marca&&marca(i,'tuya');if(luz==='todas'||luz==='primera'&&!i)brilla(n)});programa(t0+(b+.6)*per,()=>{if(!ya.has(i)){marca&&marca(i,'');f.omitida(n);if(enc===i)brilla(-1)}})});
+  turno('nino');M.oir((k,t,v,fz)=>{const b=(t-lag-t0)/per;let m=-1,mj=.8;P.forEach(([n,x],i)=>{if(n&&!ya.has(i)&&Math.abs(b-x)<mj){mj=Math.abs(b-x);m=i}});if(m<0)return;const [n,x,d]=P[m];f.nota(n,k,{desfase:Math.round((b-x)*per*1000),luz:M.pide(n),fuerza:fz});if(k!==n)return;ya.add(m);if(enc===m)brilla(-1);marca&&marca(m,'ya')});
+  solo(async()=>{for(const [n,b,d] of P)if(n)await dedo(n,t0+b*per,d*per*.88)});
   await hasta(t0+(q-.15)*per);await suelto();M.oir(null);brilla(-1);turno(null);cierraFila();return ya.size}
 /* ---------- papeles: notación ---------- */
-const paso={60:-2,62:-1,64:0,65:1,67:2,69:3,71:4,72:5,74:6,76:7},TI='#4a3220';
+const paso={55:-5,57:-4,59:-3,60:-2,62:-1,64:0,65:1,67:2,69:3,71:4,72:5,74:6,76:7},TI='#4a3220';
 const clave=(x,y,s)=>{const p=v=>v.map(q=>(q*s).toFixed(1)).join(' ');return`<g transform="translate(${x} ${y}) scale(.8)" fill="none" stroke="#2c1a0c" stroke-width="${s*.287}" stroke-linecap="round" stroke-linejoin="round"><path d="M${p([.1,3.2])}L${p([.1,-3.4])}C${p([.1,-5.6,1.9,-5.6,1.7,-3.6])}C${p([1.5,-1.9,-1.9,-1.4,-1.7,.8])}C${p([-1.5,2.3,.9,2.4,1.2,.6])}C${p([1.5,-1.2,-.6,-1.6,-.7,.2])}"/><path d="M${p([.1,3.2])}C${p([.1,4.4,-1.2,4.6,-1.2,3.5])}"/><circle cx="${-1.2*s}" cy="${3.5*s}" r="${.35*s}" fill="#2c1a0c" stroke="none"/></g>`};
 /* una nota: la cabeza de la blanca queda hueca siempre, también cuando se enciende */
-const nota=(x,y,s,n,d,i,{haz=0,top=null,plica=true}={})=>{const yy=y-paso[n]*s/2,arr=paso[n]<4;return`<g class="nt" data-i="${i}"><circle class="br" cx="${x}" cy="${yy}" r="${s*1.3}" fill="#ffc84a" fill-opacity=".6"/>${n===60?`<line x1="${x-s*1.15}" x2="${x+s*1.15}" y1="${yy}" y2="${yy}" stroke="${TI}" stroke-width="${s*.1}"/>`:''}<ellipse cx="${x}" cy="${yy}" rx="${s*.66}" ry="${s*.46}" transform="rotate(-20 ${x} ${yy})" ${d>=2?`class="tapa" stroke="currentColor" stroke-width="${s*.19}"`:'fill="currentColor"'}/>${!plica?'':arr?`<line x1="${x+s*.6}" x2="${x+s*.6}" y1="${yy-s*.13}" y2="${top??yy-s*3.2}" stroke="currentColor" stroke-width="${s*.17}"/>`:`<line x1="${x-s*.6}" x2="${x-s*.6}" y1="${yy+s*.13}" y2="${yy+s*3.2}" stroke="currentColor" stroke-width="${s*.17}"/>`}${d===.75?`<circle cx="${x+s*1.15}" cy="${yy-(paso[n]%2?0:s/2)}" r="${s*.19}" fill="currentColor"/>`:''}</g>`};
+/* el silencio de negra, con su marca igual que una nota */
+const callado=(x,y,s,i)=>`<g class="nt sil" data-i="${i}"><circle class="br" cx="${x}" cy="${y-2*s}" r="${s*1.7}" fill="#ffc84a" fill-opacity=".6"/><path transform="translate(${x} ${y-2*s}) scale(${s})" d="M-.34 -1.5L.42 -.55C-.12 -.02 -.06 .3 .55 1C-.12 .68 -.55 .92 -.02 1.62C-1 1.12 -.8 .3 .02 .52L-.5 -.2C.02 -.72 .04 -.98 -.34 -1.5Z" fill="currentColor" stroke="currentColor" stroke-width=".07" stroke-linejoin="round"/></g>`;
+const nota=(x,y,s,n,d,i,{haz=0,top=null,plica=true}={})=>{if(!n)return callado(x,y,s,i);const yy=y-paso[n]*s/2,arr=paso[n]<4;return`<g class="nt" data-i="${i}"><circle class="br" cx="${x}" cy="${yy}" r="${s*1.3}" fill="#ffc84a" fill-opacity=".6"/>${[-2,-4].filter(p=>paso[n]<=p).map(p=>`<line x1="${x-s*1.15}" x2="${x+s*1.15}" y1="${y-p*s/2}" y2="${y-p*s/2}" stroke="${TI}" stroke-width="${s*.1}"/>`).join('')}<ellipse cx="${x}" cy="${yy}" rx="${s*.66}" ry="${s*.46}" transform="rotate(-20 ${x} ${yy})" ${d>=2?`class="tapa" stroke="currentColor" stroke-width="${s*.19}"`:'fill="currentColor"'}/>${!plica?'':arr?`<line x1="${x+s*.6}" x2="${x+s*.6}" y1="${yy-s*.13}" y2="${top??yy-s*3.2}" stroke="currentColor" stroke-width="${s*.17}"/>`:`<line x1="${x-s*.6}" x2="${x-s*.6}" y1="${yy+s*.13}" y2="${yy+s*3.2}" stroke="currentColor" stroke-width="${s*.17}"/>`}${d===.75?`<circle cx="${x+s*1.15}" cy="${yy-(paso[n]%2?0:s/2)}" r="${s*.19}" fill="currentColor"/>`:''}</g>`};
 const papel=(svg,{w=1374,h=584,y=20,x=800,k}={})=>{const p=$('#papel');if(k&&p.dataset.k===k)return p.classList.add('on');p.dataset.k=k||'';p.style.width=w+'px';p.style.height=h+'px';p.style.left=x+'px';p.style.marginLeft=-w/2+'px';p.style.top=y+'px';p.innerHTML=svg;p.classList.add('on')};
 const sinPapel=()=>$('#papel').classList.remove('on');
 /* las teclas que toca, como bolitas en el pentagrama: todavía sin compás ni figuras */
@@ -103,7 +109,20 @@ function tarjetas(seq,op={}){const w=190,g=28,W=seq.length*(w+g)+g+40,H=300;let 
 /* ---------- Mozart, tema de las variaciones K. 265 (Breitkopf 1878), completo y sin cambios, una octava abajo ---------- */
 const DER=[[60,0,1],[60,1,1],[67,2,1],[67,3,1],[69,4,1],[69,5,1],[67,6,1],[67,7,1],[65,8,1],[65,9,1],[64,10,1],[64,11,1],[62,12,1],[62,13,.75],[64,13.75,.25],[60,14,2],[67,16,1],[67,17,1],[65,18,1],[65,19,1],[64,20,1],[64,21,1],[62,22,1],[62,23,1],[67,24,1],[67,25,1],[65,26,1],[65,27,1],[64,28,1],[64,29,.75],[65,29.75,.25],[64,30,1],[62,31,1],[60,32,1],[60,33,1],[67,34,1],[67,35,1],[69,36,1],[69,37,1],[67,38,1],[67,39,1],[65,40,1],[65,41,1],[64,42,1],[64,43,1],[62,44,1],[62,45,.75],[64,45.75,.25],[60,46,2]];
 const IZQ=[[36,0,1],[48,1,1],[52,2,1],[48,3,1],[53,4,1],[48,5,1],[52,6,1],[48,7,1],[50,8,1],[47,9,1],[48,10,1],[45,11,1],[41,12,1],[43,13,1],[36,14,2],[52,16,1],[43,17,1],[50,18,1],[43,19,1],[48,20,1],[43,21,1],[47,22,1],[43,23,1],[52,24,1],[43,25,1],[50,26,1],[43,27,1],[48,28,1],[48,29,.75],[50,29.75,.25],[48,30,1],[47,31,1],[36,32,1],[48,33,1],[52,34,1],[48,35,1],[53,36,1],[48,37,1],[52,38,1],[48,39,1],[50,40,1],[47,41,1],[48,42,1],[45,43,1],[41,44,1],[43,45,1],[36,46,2]];
-function partitura(){const s=23,X0=34,X1=1330,XN=200,W=(X1-XN)/4;let h='',id=0;const pie=[128,316,504];
+const K265={k:'k265',mel:DER,acc:IZQ,fin:48,met:2,vuelta:24,doble:null,hab:'estrellita'};
+let OB=K265;/* la obra que suena ahora. Sin nada, vuelve Estrellita */const obra=o=>{OB=o||K265;hojaN=-1};
+/* los silencios de una obra: los huecos entre una nota y la siguiente, negra por negra */
+const huecos=O=>O.mel.flatMap(([n,q,d],i)=>{const z=i+1<O.mel.length?O.mel[i+1][1]:O.fin,r=[];for(let k=q+d;k<z-.01;k++)r.push([k,i,r.length]);return r});
+/* partitura general: dos renglones por página y cuatro compases por renglón */
+function partituraDe(O){const s=30,X0=34,X1=1330,XN=196,W=(X1-XN)/4,pie=[190,458],nc=O.fin/O.met,nr=nc/4;let h='';const H=huecos(O);
+  for(let k=0;k<nr;k++){const y=pie[k%2];if(k%2===0)h+=`${k?'</g>':''}<g class="pag" id="pag${k/2}"><text x="1330" y="562" text-anchor="end" font-family="Georgia,serif" font-size="26" fill="#7a5a30">${k/2+1} de ${nr/2}</text>`;
+    for(let i=0;i<5;i++)h+=`<line x1="${X0}" x2="${X1}" y1="${y-i*s}" y2="${y-i*s}" stroke="${TI}" stroke-width="2.4"/>`;h+=clave(84,y-s,s);
+    if(!k)h+=`<g font-family="Georgia,serif" font-weight="700" font-size="${s*2.7}" text-anchor="middle" fill="#2c1a0c"><text x="154" y="${y-2.05*s}">${O.met}</text><text x="154" y="${y-.05*s}">4</text></g>`;
+    for(let c=1;c<=4;c++){const x=XN+c*W;h+=c===4&&k===nr-1?`<path d="M${x-12} ${y-4*s}V${y}" stroke="${TI}" stroke-width="2.6"/><path d="M${x-3} ${y-4*s}V${y}" stroke="${TI}" stroke-width="8"/>`:`<path d="M${x} ${y-4*s}V${y}" stroke="${TI}" stroke-width="2.6"/>`}
+    const X=q=>{const c=Math.floor(q/O.met);return XN+(c%4+.13+(q%O.met)/O.met*.93)*W};
+    O.mel.forEach(([n,q,d],i)=>{if(Math.floor(q/O.met/4)===k)h+=nota(X(q),y,s,n,d,i)});H.forEach(([q,i,j])=>{if(Math.floor(q/O.met/4)===k)h+=callado(X(q),y,s,`s${i}-${j}`)})}
+  papel(`<svg viewBox="0 0 1364 574">${h}</g></svg>`,{k:O.k});hojaN=-1;pagina(0)}
+function partitura(){if(OB!==K265)return partituraDe(OB);const s=23,X0=34,X1=1330,XN=200,W=(X1-XN)/4;let h='',id=0;const pie=[128,316,504];
   for(let k=0;k<6;k++){const y=pie[k%3];if(k%3===0)h+=`${k?'</g>':''}<g class="pag" id="pag${k/3}"><text x="1330" y="560" text-anchor="end" font-family="Georgia,serif" font-size="26" fill="#7a5a30">${k/3+1} de 2</text>`;for(let i=0;i<5;i++)h+=`<line x1="${X0}" x2="${X1}" y1="${y-i*s}" y2="${y-i*s}" stroke="${TI}" stroke-width="2"/>`;h+=clave(80,y-s,s);
     if(!k)h+=`<g font-family="Georgia,serif" font-weight="700" font-size="${s*2.7}" text-anchor="middle" fill="#2c1a0c"><text x="150" y="${y-2.05*s}">2</text><text x="150" y="${y-.05*s}">4</text></g>`;
     for(let c=1;c<=4;c++){const x=XN+c*W;h+=c===4&&k===5?`<line x1="${x-10}" x2="${x-10}" y1="${y-4*s}" y2="${y}" stroke="${TI}" stroke-width="2.4"/><line x1="${x-2}" x2="${x-2}" y1="${y-4*s}" y2="${y}" stroke="${TI}" stroke-width="7"/>`:`<line x1="${x}" x2="${x}" y1="${y-4*s}" y2="${y}" stroke="${TI}" stroke-width="2.4"/>`}
@@ -111,38 +130,41 @@ function partitura(){const s=23,X0=34,X1=1330,XN=200,W=(X1-XN)/4;let h='',id=0;c
       N.forEach(([n,q,d],i)=>{const x=XN+(c+pos[i])*W;cab.push(x+s*.6);h+=nota(x,y,s,n,d,id++,N.length===3&&i?{top:y-s*3.8}:{})});
       if(N.length===3){const a=cab[1],b=cab[2],t=y-s*3.8;h+=`<path d="M${a-1.7} ${t}H${b+1.7}V${t+8.5}H${a-1.7}ZM${b-s*.9} ${t+13}H${b+1.7}V${t+20}H${b-s*.9}Z" fill="#1b1626"/>`}}}
   papel(`<svg viewBox="0 0 1364 574">${h}</g></svg>`,{k:'k265'});hojaN=-1;pagina(0)}
-let hojaN=-1;const pagina=n=>{if(n===hojaN)return;if(n===1&&hojaN===0)M.son('pagina','fx',0,.13);hojaN=n;for(const k of [0,1])$('#pag'+k).classList.toggle('on',k===n)};
-const limpiaPartitura=()=>{for(let i=0;i<49;i++)marca(i,'')};
+let hojaN=-1;const pagina=n=>{if(n===hojaN)return;if(n===1&&hojaN===0)M.son('pagina','fx',0,.13);hojaN=n;for(const k of [0,1]){const e=$('#pag'+k);e&&e.classList.toggle('on',k===n)}};
+const limpiaPartitura=()=>document.querySelectorAll('#papel .nt').forEach(g=>marca(g.dataset.i,''));
 const grave=(n,at,d,v)=>programa(at,t=>{const s=piano(n,v);s.g.gain.setTargetAtTime(0,t+d*.96,.12);s.stop(t+d+.9)});
 /* la canción a su paso: el niño lleva la melodía y el maestro lo sigue con la mano izquierda y la octava. [i0,i1) en notas */
-async function cancion(i0,i1,{ej,b0=.72,luz='compas',hoja=true,doble=.2,dura=false,tipo='obra',hab='estrellita',cierra=true}={}){const f=abreFila({ej,tipo,hab,guia:hoja?'partitura':'tecla'});let i=i0,b=b0,ant=null,ult=now()+.3;const dt=[],L=DER;
+async function cancion(i0,i1,{ej,b0=.72,luz='compas',hoja=true,doble=OB.doble??.2,dura=false,tipo='obra',hab=OB.hab,cierra=true}={}){const f=abreFila({ej,tipo,hab,guia:hoja?'partitura':'tecla'});let i=i0,b=b0,ant=null,ult=now()+.3;const dt=[],L=OB.mel,IZQ=OB.acc,VU=OB.vuelta;let desde=0,fin=0;
   const da=k=>luz==='todas'||luz==='compas'&&L[k][1]%2===0||k===i0;
-  turno('nino');if(hoja){marca(i,'tuya');pagina(L[i][1]>=24?1:0)}M.brilla(L[i][0]);
-  M.oir((n,t,v,fz)=>{if(i>=i1)return;const [e,q,d]=L[i];f.nota(e,n,{luz:M.pide(e),fuerza:fz});if(n!==e)return;ult=t;if(ant&&q-ant.q>.7){const x=(t-ant.t)/(q-ant.q);dt.push(x);if(x<1.6)b=Math.max(.42,Math.min(1.1,b*.6+x*.4))}ant={t,q};
-    const sig=i+1<L.length?L[i+1][1]:q+d;for(const [m,p,l] of IZQ)if(p>=q&&p<sig)grave(m,t+(p-q)*b,l*b,.4);if(doble)grave(n+12,t,d*b,doble);
+  turno('nino');if(hoja){marca(i,'tuya');pagina(L[i][1]>=VU?1:0)}M.brilla(L[i][0]);
+  M.oir((n,t,v,fz)=>{if(i>=i1)return;const [e,q,d]=L[i];/* todavía es silencio: no cuenta */if(t<desde){f.nota(null,n,{fuerza:fz});return}f.nota(e,n,{luz:M.pide(e),fuerza:fz});if(n!==e)return;ult=t;if(ant&&q-ant.q>.7){const x=(t-ant.t)/(q-ant.q);dt.push(x);if(x<1.6)b=Math.max(.42,Math.min(1.1,b*.6+x*.4))}ant={t,q};
+    const sig=i+1<L.length?L[i+1][1]:OB.fin;for(const [m,p,l] of IZQ)if(p>=q&&p<sig)grave(m,t+(p-q)*b,l*b,.4);if(doble)grave(n+12,t,d*b,doble);
     if(dura&&d>=2)M.llena(n,d*b*.9);if(hoja){marca(i,'suena');const h=i;programa(t+Math.max(.22,d*b*.85),()=>marca(h,'ya'))}
-    i++;brilla(-1);if(i<i1){if(hoja){marca(i,'tuya');if(L[i][1]===24)programa(t+.3,()=>pagina(1))}if(da(i)){const k=i;programa(t+.13,()=>{if(i===k)brilla(L[k][0])})}}},(n,t)=>{if(dura&&M.barra&&M.barra.n===n)M.vacia()});
+    const hu=Math.round(sig-q-d),fs=t+(q+d-q)*b;if(hu>0){/* el silencio dura lo suyo: puño, y la música sigue debajo */const h=i;for(let k=0;k<hu;k++){programa(fs+k*b,()=>{if(!k)puno(hu*b);f.silencio();if(hoja)marca(`s${h}-${k}`,'suena')});programa(fs+(k+1)*b-.04,()=>hoja&&marca(`s${h}-${k}`,'ya'))}desde=fs+(hu-.4)*b;ult=fs+hu*b}
+    i++;brilla(-1);if(i<i1){const esp=hu>0?fs-t+(hu-.4)*b:0;programa(t+esp,()=>{if(hoja)marca(h1,'tuya')});const h1=i;if(hoja&&L[i][1]===VU)programa(t+Math.max(.3,esp-.5*b),()=>pagina(1));if(da(i)){const k=i;programa(t+Math.max(.13,esp),()=>{if(i===k)brilla(L[k][0])})}}else if(hu>0)fin=fs+hu*b},(n,t)=>{if(dura&&M.barra&&M.barra.n===n)M.vacia()});
   solo(async()=>{let u=now()+.5;for(let k=i0;k<i1;k++){const [n,q,d]=L[k];await dedo(n,u,d*b0*.88,.75);u+=((k+1<L.length?L[k+1][1]:q+d)-q)*b0}});
   const pide=invita();while(i<i1){await cuando(()=>i>=i1,.1);const z=now()-ult;if(i>=i1)break;const e=L[i][0];if(z>2&&!M.pide(e)){brilla(e);f.ayuda(1)}if(z>4.5)brilla(e,true);await pide(z)}
-  brilla(-1);await cuando(()=>!Object.keys(M.viv).length,Math.max(1.2,2*b));M.vacia();M.oir(null);turno(null);cierraFila();if(cierra)await dorm(.3);dt.sort((x,y)=>x-y);return dt[dt.length>>1]||b0}
+  brilla(-1);await cuando(()=>!Object.keys(M.viv).length,Math.max(1.2,2*b));if(fin>now())await hasta(fin);M.vacia();M.oir(null);turno(null);cierraFila();if(cierra)await dorm(.3);dt.sort((x,y)=>x-y);return dt[dt.length>>1]||b0}
 /* a tempo con Tic: el pulso no espera; el niño se vuelve a subir cuando pueda */
 const aTempo=(b,o)=>conTic(()=>aTempoUna(b,o),r=>r?99:0,1);
-async function aTempoUna(b,{ej,doble=.22,dura=false}={}){const f=abreFila({ej,tipo:'obra',hab:'estrellita-pulso',guia:'partitura'}),L=DER,hecho=new Set,fuera=new Set,VO=[0,.168,.175];let seg=0;limpiaPartitura();pagina(0);turno('nino');marca(0,'tuya');const c=now()+.7,t0=c+4*b;
+async function aTempoUna(b,{ej,doble=OB.doble??.22,dura=false,maestro=()=>false,luz='compas'}={}){const f=abreFila({ej,tipo:'obra',hab:OB.hab+'-pulso',guia:'partitura'}),L=OB.mel,IZQ=OB.acc,FI=OB.fin,ME=OB.met,hecho=new Set,fuera=new Set,VO=[0,.168,.175];let seg=0,nm=0;limpiaPartitura();pagina(0);turno('nino');marca(0,'tuya');const c=now()+.7,t0=c+4*b;
   for(let k=0;k<4;k++){M.son('t'+(k%2+1),'tic',c+k*b-VO[k%2+1],1.5);programa(c+k*b,at=>{K.habla=at})}
-  for(let k=0;k<52;k++)programa(c+k*b,at=>{clic(at,k%2===0);late(at,b)});
-  for(const [n,q,d] of IZQ)grave(n,t0+q*b,d*b,.4);for(const [n,q,d] of L)grave(n+12,t0+q*b,d*b,doble);
-  L.forEach(([n,q,d],k)=>{const antes=Math.min(.7*b,k?(q-L[k-1][1])*b*.7:.7*b);programa(t0+q*b-antes,()=>{if(hecho.has(k))return;marca(k,'tuya');if(q%2===0||seg>=2)brilla(n)});
+  for(let k=0;k<FI+4;k++)programa(c+k*b,at=>{clic(at,k%ME===0);late(at,b)});
+  for(const [n,q,d] of IZQ)grave(n,t0+q*b,d*b,.4);if(doble)for(const [n,q,d] of L)grave(n+12,t0+q*b,d*b,doble);
+  huecos(OB).forEach(([q,i,j])=>{programa(t0+q*b,()=>{if(!j&&!maestro(L[i][1]))puno((i+1<L.length?L[i+1][1]:FI)*b-q*b);if(!maestro(L[i][1]))f.silencio();marca(`s${i}-${j}`,'suena')});programa(t0+(q+1)*b-.04,()=>marca(`s${i}-${j}`,'ya'))});
+  L.forEach(([n,q,d],k)=>{if(maestro(q)){hecho.add(k);nm++;toca(n,t0+q*b,d*b*.92,.72);programa(t0+q*b,()=>{marca(k,'suena');if(!k||!maestro(L[k-1][1]))turno('maestro')});programa(t0+(q+d*.9)*b,()=>{marca(k,'ya');if(k+1<L.length&&!maestro(L[k+1][1]))turno('nino')});return}const antes=Math.min(.7*b,k?(q-L[k-1][1])*b*.7:.7*b);programa(t0+q*b-antes,()=>{if(hecho.has(k))return;marca(k,'tuya');if(luz==='todas'||q%2===0||seg>=2)brilla(n)});
     programa(t0+(q+Math.min(.5,d*.8))*b,()=>{if(!hecho.has(k)){fuera.add(k);f.omitida(n);marca(k,'');seg++;if(M.pide(n)&&!(k+1<L.length&&L[k+1][0]===n))brilla(-1)}})});
-  programa(t0+23.55*b,()=>pagina(1));
+  programa(t0+(OB.vuelta-.45)*b,()=>pagina(1));
   M.oir((n,t,v,fz)=>{let m=-1,mj=.5;L.forEach(([p,q],k)=>{const x=Math.abs((t-t0)/b-q);if(p===n&&!hecho.has(k)&&!fuera.has(k)&&x<mj){mj=x;m=k}});if(m<0){f.nota(null,n,{fuerza:fz});return}f.nota(n,n,{desfase:Math.round(((t-t0)/b-L[m][1])*b*1000),luz:M.pide(n),fuerza:fz});
     hecho.add(m);seg=0;marca(m,'suena');brilla(-1);const d=L[m][2];if(dura&&d>=2)M.llena(n,d*b*.86);programa(t+Math.max(.22,d*b*.8),()=>marca(m,'ya'))},n=>{if(dura&&M.barra&&M.barra.n===n)M.vacia()});
-  solo(async()=>{for(const [n,q,d] of L)await dedo(n,t0+q*b,d*b*.88,.75)});
-  await hasta(t0+48*b+.1);brilla(-1);await suelto(2);M.vacia();M.oir(null);turno(null);cierraFila();return hecho.size}
+  solo(async()=>{for(const [n,q,d] of L)if(!maestro(q))await dedo(n,t0+q*b,d*b*.88,.75)});
+  await hasta(t0+FI*b+.1);brilla(-1);await suelto(2);M.vacia();M.oir(null);turno(null);cierraFila();return hecho.size-nm}
 /* el maestro toca un trozo de la melodía con su bajo. Devuelve cuándo termina */
-function trozo(i0,i1,b,{at=now()+.2,hoja=true,v=.72}={}){const q0=DER[i0][1],q1=i1<DER.length?DER[i1][1]:48;for(let k=i0;k<i1;k++){const [n,q,d]=DER[k];toca(n,at+(q-q0)*b,d*b*.92,v);if(hoja){programa(at+(q-q0)*b,()=>{marca(k,'suena');if(q>=24)pagina(1)});programa(at+(q-q0+d*.9)*b,()=>marca(k,'ya'))}}
-  for(const [n,q,d] of IZQ)if(q>=q0&&q<q1)grave(n,at+(q-q0)*b,d*b,.38);return at+(q1-q0)*b}
+function trozo(i0,i1,b,{at=now()+.2,hoja=true,v=.72}={}){const L=OB.mel,q0=L[i0][1],q1=i1<L.length?L[i1][1]:OB.fin;for(let k=i0;k<i1;k++){const [n,q,d]=L[k];toca(n,at+(q-q0)*b,d*b*.92,v);if(hoja){programa(at+(q-q0)*b,()=>{marca(k,'suena');if(q>=OB.vuelta)pagina(1)});programa(at+(q-q0+d*.9)*b,()=>marca(k,'ya'))}}
+  if(hoja)for(const [q,i,j] of huecos(OB))if(i>=i0&&i<i1){programa(at+(q-q0)*b,()=>marca(`s${i}-${j}`,'suena'));programa(at+(q-q0+.95)*b,()=>marca(`s${i}-${j}`,'ya'))}
+  for(const [n,q,d] of OB.acc)if(q>=q0&&q<q1)grave(n,at+(q-q0)*b,d*b,.38);return at+(q1-q0)*b}
 /* ---------- la postura, en el medallón ---------- */
-async function postura(partes){await dice('H-prepara',.1);const q=S.quien==='david'?'david':'sarah',N=$('#vN');N.innerHTML=[0,1,2,3,4].map(i=>`<img src="a/${q}-e${i}.webp" style="left:104px;top:36px;width:352px;opacity:${i?0:1}">`).join('')+`<img src="a/banco.webp" style="left:226px;top:376px;width:156px;z-index:-1"><i style="position:absolute;left:120px;top:484px;width:300px;height:30px;border-radius:50%;background:radial-gradient(closest-side,rgba(110,66,20,.42),transparent);z-index:-2"></i>`;$('#vM').innerHTML=`<img src="a/${q}-mano.webp" style="left:60px;top:150px;width:420px">`;$('#vN').classList.add('on');$('#vM').classList.remove('on');$('#med').classList.add('on');await dorm(.6);
+async function postura(partes){await dice(S.tic?'F-prepara':'H-prepara',.1);const q=S.quien==='david'?'david':'sarah',N=$('#vN');N.innerHTML=[0,1,2,3,4].map(i=>`<img src="a/${q}-e${i}.webp" style="left:104px;top:36px;width:352px;opacity:${i?0:1}">`).join('')+`<img src="a/banco.webp" style="left:226px;top:376px;width:156px;z-index:-1"><i style="position:absolute;left:120px;top:484px;width:300px;height:30px;border-radius:50%;background:radial-gradient(closest-side,rgba(110,66,20,.42),transparent);z-index:-2"></i>`;$('#vM').innerHTML=`<img src="a/${q}-mano.webp" style="left:60px;top:150px;width:420px">`;$('#vN').classList.add('on');$('#vM').classList.remove('on');$('#med').classList.add('on');await dorm(.6);
   for(const [k,v] of partes){if(k==='espalda'){const t=now()+.7,I=[...N.children];[1,2,3,4].forEach(i=>programa(t+i*.13,()=>I.forEach((e,j)=>{if(j<5)e.style.opacity=j===i?1:0})));programa(t+.7,()=>M.campanitas(now()))}
     if(k==='mano'){N.classList.remove('on');$('#vM').classList.add('on');const b=M.el($('#vM'),'');b.id='burb';b.style.cssText=q==='david'?'left:400px;top:372px;z-index:-1':'left:404px;top:338px;z-index:-1';anim(b,[{transform:'scale(.1)',opacity:0},{transform:'scale(1)',opacity:1}],{d:.8,delay:700,easing:'cubic-bezier(.2,.9,.3,1.2)',fill:'both'})}
     await dice(v,.7)}
@@ -157,4 +179,4 @@ const ORLA=(x,y)=>`<g transform="translate(${x} ${y})" fill="none" stroke="#c997
 /* pluma: escribe siguiendo puntos [x,y,t] del cuaderno */
 const pluma=(P,at)=>{const pl=([x,y])=>`translate(${x-3}px,${y-226}px)`,t0=P[0][2],T=P[P.length-1][2]-t0;const a=anim('#pluma',P.map(p=>({transform:pl(p),opacity:p[3]??1,offset:(p[2]-t0)/T})),{d:T,easing:'linear'});return a};
 S.vezLibre=0;
-return{invita,NOM,COL,nom,libres,sigue,eco,imita,ticSigue,pulso,sosten,fraseTic,papel,sinPapel,marca,frase,bolitas,tarjetas,DER,IZQ,partitura,pagina,limpiaPartitura,cancion,aTempo,trozo,postura,lapiz,avisa,ORLA,pluma,nota,clave,grave}})();
+return{puno,llega,invita,NOM,COL,nom,libres,sigue,eco,imita,ticSigue,pulso,sosten,fraseTic,papel,sinPapel,marca,frase,bolitas,tarjetas,DER,IZQ,obra,get mel(){return OB.mel},callado,abreYa:pideYa,partitura,pagina,limpiaPartitura,cancion,aTempo,trozo,postura,lapiz,avisa,ORLA,pluma,nota,clave,grave}})();

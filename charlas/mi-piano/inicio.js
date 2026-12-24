@@ -2,9 +2,9 @@
 /* La entrada de cada día y el cuaderno de páginas. Tres teclas mandan: DO abre, SI vuelve, RE avanza. Toda orden se dice con voz. */
 (()=>{
 const {$,S,K,now,hasta,dorm,cuando,programa,anim,ve,fondo,cam,gente,teclas,dice,padEntra,padSale,son,toca,chispas,campanitas,brilla,turno,rango,calla}=M;
-const RUTA={david:['0.1','0.2','0.3','0.4','0.5','0.6','0.7','0.8','1.1','1.2','1.3'],sarah:['1.1','1.2','1.3']};
-const TIT={'0.1':'Llega Tic','0.2':'Arriba y abajo','0.3':'Trenes de dos y tres','0.4':'Fuerte y suave','0.5':'La casita del DO','0.6':'La vecina RE','0.7':'Eco y estatua','0.8':'Mi primer concierto','1.1':'El cuaderno de Bach','1.2':'El sonido largo','1.3':'El silencio'};
-const FOTO={'0.1':'puerta-abierta','1.1':'4-pluma','1.2':'organo-1'},LISTAS=['0.1','1.1','1.2'],REG={'0.1':'u00-p001','1.1':'u01-l001','1.2':'u01-l002'};
+const RUTA={david:['0.1','0.2','0.3','0.4','0.5','0.6','0.7','0.8','1.1','1.2','1.3','1.4','1.5'],sarah:['1.1','1.2','1.3','1.4','1.5']};
+const TIT={'0.1':'Llega Tic','0.2':'Arriba y abajo','0.3':'Trenes de dos y tres','0.4':'Fuerte y suave','0.5':'La casita del DO','0.6':'La vecina RE','0.7':'Eco y estatua','0.8':'Mi primer concierto','1.1':'El cuaderno de Bach','1.2':'El sonido largo','1.3':'El silencio','1.4':'Cinco dedos, cinco notas','1.5':'DO en el medio'};
+const FOTO={'0.1':'puerta-abierta','1.1':'4-pluma','1.2':'organo-1','1.3':'luna','0.2':'jardin'},LISTAS=['0.1','0.2','1.1','1.2','1.3'],REG={'0.1':'u00-p001','0.2':'u00-p002','1.1':'u01-l001','1.2':'u01-l002','1.3':'u01-l003'};
 /* ---------- lo que se recuerda ---------- */
 const LL='mi-piano-app-v1',nuevo=()=>({v:1,portada:null,ninos:{sarah:{hechas:{},sigue:null,cuaderno:false},david:{hechas:{},sigue:null,cuaderno:false}}});
 let real=null,demo=null;

@@ -83,3 +83,13 @@
 /* en la portada los nombres están en las teclas: el globo taparía a los niños */
 .port #cart{visibility:hidden}
 .ded{position:absolute;left:50%;bottom:20px;width:66px;height:66px;margin-left:-33px;border-radius:50%;background:#1d3a8a;border:4px solid #fff;color:#fff;display:grid;place-items:center;font:700 36px Andika,"Trebuchet MS",sans-serif;opacity:0;transition:opacity .4s;pointer-events:none;z-index:2}.ded.on{opacity:1}
+/* el puño del silencio */
+#puno{right:64px;bottom:196px;width:196px;height:196px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff7dc,#e9cf95);border:7px solid var(--oro);box-shadow:0 0 0 4px #7c1f2e,0 0 34px 10px rgba(190,210,255,.8);overflow:hidden;opacity:0;transform:scale(.7);transition:opacity .14s,transform .2s cubic-bezier(.2,.9,.3,1.3);pointer-events:none;z-index:5}#puno.on{opacity:1;transform:none}#puno img{position:absolute;left:6%;top:8%;width:88%}
+.alto~#puno,#puno.arriba{bottom:330px}
+/* las cinco velas: una por dedo, encima de su tecla */
+.vela{position:absolute;width:54px;height:150px;margin-left:-27px;transition:left .8s cubic-bezier(.3,.1,.2,1)}.vela svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.vela .fu{transform-origin:27px 58px;opacity:0;transform:scale(.2);transition:opacity .2s,transform .3s cubic-bezier(.2,.9,.3,1.5)}.vela.arde .fu{opacity:1;transform:none}.vela .hu{opacity:0}
+.velas #cart.alto{bottom:600px}
+/* Sansón */
+.san{left:0;top:0;width:0;height:0}.san img{position:absolute;opacity:0}.san img.on{opacity:1}.san .som{position:absolute;left:-260px;top:-26px;width:520px;height:46px;border-radius:50%;background:radial-gradient(closest-side,rgba(50,30,8,.45),transparent)}
+/* el letrero arriba, a la izquierda: para escenas con alguien en el piso */
+.letrero-alto #cart,.letrero-alto #cart.alto,.letrero-alto #cart.bajo{bottom:auto;top:44px;left:150px;max-width:860px}
