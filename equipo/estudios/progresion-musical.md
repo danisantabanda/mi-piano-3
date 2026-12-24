@@ -8,7 +8,7 @@ Manda sobre los números de `preludio-*.md` y `clase-2.md`. No cambia la 1.1 apr
 
 **Daniel, 23-dic:** (1) lo que crece son las notas **tocadas solas**, y el total nunca baja del de la primera clase (leído como la 1.1, ≈295; aplica desde la 1.2); (2) si no logra, repite **una o hasta dos veces** y avanza; (3) en las primeras clases **no aparece Bach, solo Tic**. **David conoce a Bach en la 1.1** (Daniel): los ocho Preludios los lleva Tic, sin figura ni voz de Bach.
 
-**Decidido por Daniel (23-dic, 8:22 p. m.):** (1) David pasa de la 0.5 directo a la 1.1; 0.6–0.8 quedan de refuerzo, solo si le hacen falta. (2) El «Himno a la alegría» entra en la 1.5 y Beethoven todavía no aparece: se le invita después (quiere venir a escucharnos cuando su pieza esté lista). (3) FA y SOL se enseñan juntas en la 1.4.
+**Decidido por Daniel (23-dic, 8:22 p. m.):** (1) quien viene del Preludio pasa de la 0.5 directo a la 1.1; 0.6–0.8 quedan de refuerzo, solo si le hacen falta. (2) El «Himno a la alegría» entra en la 1.5 y Beethoven todavía no aparece: se le invita después (quiere venir a escucharnos cuando su pieza esté lista). (3) FA y SOL se enseñan juntas en la 1.4.
 
 ## 1. Criterio de progresión: siete preguntas por clase
 | Qué se mira | Regla [J] |
@@ -89,6 +89,9 @@ Manda sobre los números de `preludio-*.md` y `clase-2.md`. No cambia la 1.1 apr
 - **El techo es la 1.2.** Con ese factor un niño lento ya roza o pasa los 15 min en la 1.1 y la 1.2. Por eso ninguna nueva dura más que ella: a su ritmo (1,9 s por pulsación) 400–480 pedirían 12:40–15:10 en «Solo mirar», y 16–22 min reales.
 - **Margen (Juego, 24-dic, supuesto sin medir con niños):** un niño «lento» (piensa 2,5 s, a veces 10) tarda ×1,8–2,4: 0.1 ≈8 min, 1.1 ≈22, 1.2 ≈28. Cada clase necesita una salida corta que acorte vueltas cuando el niño va lento, y medirlo con David y Sarah antes de fijar más pulsaciones.
 - **Solas:** 28 en la 1.2 → 43 → 58 → 69. Esto es lo que debe crecer. El registro mostrará más, porque también cuenta como «sola» cada nota de canción tocada con partitura antes de que se encienda (hasta 75 en la 1.2). Para comparar clases, usar solo las pedidas como prueba.
+
+**Cuentas reales (Diseño, 24-dic, niño simulado que acierta):** pedidas: 0.4 = 172 (meta 189), 0.5 = 190 (meta 203), 1.5 = 386 (meta 395). Tocadas en total: 0.3 = 149, 1.4 = 372. La curva sigue subiendo y no se rellena (Daniel: sin inflar).
+**Repertorio construido:** la 1.3 va sin Diabelli; la 1.4 sin «Au clair de la lune» y con Diabelli c. 1–16; la 1.5 sin Estrellita, con el Himno, también una octava arriba.
 
 ### 3.2 Qué cambia frente a la propuesta de Diseño
 - **0.2 y 0.3:** quedan casi igual (143 y 166).
