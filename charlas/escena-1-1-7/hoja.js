@@ -2,6 +2,8 @@
 /* La hoja de la clase 1.1: una sola para los dos niños (Daniel, 23-dic). SVG en milímetros, A4.
    Los dos repasan, colorean y rellenan lo mismo; solo cambian el nombre y la cara de arriba. */
 const Hoja=(()=>{
+  /* para imprimir: una de niña y una de niño, con el renglón vacío para el nombre */
+  const CARA={'niña':'sarah','niño':'david'};
   const T='#1b1626',G='#6b6270',O='#c9971a',A='#1d3a8a',C={DO:'#ff5a5a',RE:'#ff9a3c',MI:'#ffd046'};
   const SE='Georgia,serif',SA="Andika,'Trebuchet MS',sans-serif";
   const tx=(x,y,t,s,o={})=>`<text x="${x}" y="${y}" font-family="${o.f||SA}" font-weight="700" font-size="${s}" text-anchor="${o.a||'middle'}" fill="${o.c||T}"${o.i?' font-style="italic"':''}${o.x||''}>${t}</text>`;
@@ -25,7 +27,7 @@ const Hoja=(()=>{
   const clave=(x,y,s)=>{const p=v=>v.map(q=>(q*s).toFixed(2)).join(' ');return `<g transform="translate(${x} ${y})" fill="none" stroke="${T}" stroke-width="${s*.24}" stroke-linecap="round" stroke-linejoin="round"><path d="M${p([.1,3.2])}L${p([.1,-3.4])}C${p([.1,-5.6,1.9,-5.6,1.7,-3.6])}C${p([1.5,-1.9,-1.9,-1.4,-1.7,.8])}C${p([-1.5,2.3,.9,2.4,1.2,.6])}C${p([1.5,-1.2,-.6,-1.6,-.7,.2])}"/><path d="M${p([.1,3.2])}C${p([.1,4.4,-1.2,4.6,-1.2,3.5])}"/><circle cx="${-1.2*s}" cy="${3.5*s}" r="${.35*s}" fill="${T}" stroke="none"/></g>`};
   const BL=[b1,b2,b3];
   function svg(op){op={a:'a/',...op};let g='<rect width="210" height="297" fill="#fff"/>';
-    g+=`<circle cx="24" cy="23" r="10.5" fill="#8a1414"/><circle cx="24" cy="23" r="8.8" fill="none" stroke="#f3d9a0" stroke-width=".5" opacity=".7"/>${tx(24,25.6,'JSB',8,{f:SE,i:1,c:'#f3d9a0'})}${tx(40,23,'La hoja de '+op.nino,13.5,{a:'start',f:SE,i:1})}${tx(40,32,'Clase 1.1 · El cuaderno de Bach',4.8,{a:'start',c:G})}<image href="${op.a}cara-${op.nino.toLowerCase()}.webp" x="160" y="4.5" width="36" height="36"/><path d="M14 41H196" stroke="${O}" stroke-width=".9"/>`;
+    g+=`<circle cx="24" cy="23" r="10.5" fill="#8a1414"/><circle cx="24" cy="23" r="8.8" fill="none" stroke="#f3d9a0" stroke-width=".5" opacity=".7"/>${tx(24,25.6,'JSB',8,{f:SE,i:1,c:'#f3d9a0'})}${tx(40,23,'La hoja de'+(CARA[op.nino]?'':' '+op.nino),13.5,{a:'start',f:SE,i:1})}${CARA[op.nino]?`<path d="M104 24.5H157" stroke="#1b1626" stroke-width=".5"/>`:''}${tx(40,32,'Clase 1.1 · El cuaderno de Bach',4.8,{a:'start',c:G})}<image href="${op.a}cara-${CARA[op.nino]||op.nino.toLowerCase()}.webp" x="160" y="4.5" width="36" height="36"/><path d="M14 41H196" stroke="${O}" stroke-width=".9"/>`;
     BL.forEach((f,i)=>g+=`<g class="blq" data-i="${i}"><rect x="10" y="${BLOQ[i][0]}" width="190" height="${BLOQ[i][1]}" rx="4" fill="#fff" stroke="${T}" stroke-width=".6"/>${f(op,BLOQ[i][0])}</g>`);
     g+=tx(105,290.5,'Lápiz y tres colores: rojo, naranja y amarillo.',4.2,{c:G});
     return `<svg viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg">${g}</svg>`}

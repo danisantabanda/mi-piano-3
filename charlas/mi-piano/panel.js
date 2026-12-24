@@ -4,7 +4,7 @@
 const Panel={crea({P,PIDE,momentos,entrar,cerrar}){
 const E_=E,I=Inicio,NOMBRE={sarah:'Sarah',david:'David'};
 /* el camino completo (equipo: numeracion-de-clases.md). Los nombres que ya usa la app mandan */
-const UNIDADES=[['Preludio','Las hojas sueltas de David',['0.1','0.2','0.3','0.4','0.5','0.6','0.7','0.8']],
+const UNIDADES=[['Preludio','Las hojas sueltas',['0.1','0.2','0.3','0.4','0.5']],
  ['Unidad 1','El pulso',['1.1','1.2','1.3','1.4','1.5','1.6','1.7','1.8','1.9','1.10','1.11','1.12']],
  ['Unidad 2','Las líneas',['2.1','2.2','2.3','2.4','2.5','2.6','2.7','2.8','2.9','2.10','2.11','2.12']],
  ['Unidad 3','El coral',['3.1','3.2','3.3','3.4','3.5','3.6']]];
@@ -29,7 +29,7 @@ function lecciones(){const U=UNIDADES[st.uni],c=st.lec,q=st.quien;
   <div class="rej">${U[2].map(k=>{const e=estado(q,k);return`<button data-lec="${k}" ${lista(k)?'':'disabled'} class="${k===c?'on':''}">${I.FOTO[k]?`<img src="${ruta(`a/${I.FOTO[k]}.webp`)}" alt="">`:'<i>♪</i>'}<b>${k}</b><span>${TIT[k]}</span><small>${e}</small></button>`}).join('')}</div>
   <aside>${lista(c)?`<h3>${c} · ${TIT[c]}</h3><div class="q" role="group" aria-label="Quién toca">${['sarah','david'].map(x=>`<button data-q="${x}" class="${x===q?'on':''}"><img src="a/cara-${x}.webp" alt="">${NOMBRE[x]}</button>`).join('')}</div><button class="pri" data-mom="0">Empezar la lección</button>
   <h4>O empieza en un momento</h4><ol>${momentos(c).map((t,i)=>`<li><button data-mom="${i}"><b>${i+1}</b>${t}</button></li>`).join('')}</ol>
-  <label class="g"><input type="checkbox" ${st.guarda?'checked':''}>Guardar lo que toque como clase de ${NOMBRE[q]}</label>`:''}</aside></div>`}
+  <label class="g"><input type="checkbox" ${st.guarda?'checked':''}>Guardar lo que toque como clase de ${NOMBRE[q]}</label>${I.RUTA[q].includes(c)?`<button data-a="deja">Dejar el cuaderno de ${NOMBRE[q]} aquí</button><p role="status">${st.dejo===q+c?`Listo: la próxima de ${NOMBRE[q]} es la ${c}.`:''}</p>`:''}`:''}</aside></div>`}
 /* ---------- la tableta: instalar, pantalla completa, y cómo cerrarla para los niños ---------- */
 const tableta=()=>`<div class="tab"><section><h3>En esta tableta</h3>
   <p>${Casa.instalada?'Mi Piano ya está instalada y abierta como app.':Casa.puedeInstalar?'Instálala: queda con su ícono y se abre a pantalla completa, sin la barra de Chrome.':'Para instalarla, ábrela en Chrome, toca los tres puntos y elige «Instalar app» o «Agregar a la pantalla principal».'}</p>
@@ -49,10 +49,11 @@ P.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disab
   if(d.lec){st.lec=d.lec;return pinta()}
   if(d.q){st.quien=d.q;return pinta()}
   if(d.mom){cierra();return entrar(st.lec,+d.mom,st.quien,st.guarda)}
+  if(d.a==='deja'){if(I.deja(st.quien,st.lec))st.dejo=st.quien+st.lec;return pinta()}
   if(d.a==='cierra'){cierra();return cerrar()}
   if(d.a==='instala')return void Casa.instala().then(()=>pinta());
   if(d.a==='completa')return Casa.completa();
   if(d.a==='hojas')return void open('imprimir.html','_blank');
   if(d.a==='copia'){const u=URL.createObjectURL(new Blob([Registro.copia()],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download=`mi-piano-${I.hoy()}.json`;l.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
   if(d.a==='borra'){if(d.si){Registro.borrar();I.borrar();st.aviso='Listo. Todo quedó como el primer día.';pinta()}else{d.si=1;b.textContent='Sí, borrar todo lo tocado'}}});
-return(o={})=>{Object.assign(st,{aviso:''},o);pinta()}}};
+return(o={})=>{Object.assign(st,{aviso:'',dejo:''},o);pinta()}}};

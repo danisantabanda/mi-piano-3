@@ -13,7 +13,7 @@ const invita=()=>{let k=0;return async z=>{if(k<2&&z>[9,35][k]){k++;await pideYa
 /* espera, sin prisa, a que el niño toque cualquier tecla */
 async function llega(){if(S.mirar)return;let ya=false;const t0=now(),pide=invita();turno('nino');cual(true);M.oir(()=>{ya=true;cual(false)});await pideYa();while(!ya){await cuando(()=>ya,.3);if(!ya&&now()-t0>12)await pide(now()-t0)}M.oir(null);cual(false);await suelto();turno(null);await dorm(.3)}
 /* lo que va con el pulso no puede esperar nota por nota: si no tocó, se espera y se empieza otra vez; si entró menos de la mitad, se repite hasta dos veces */
-async function conTic(una,cuenta,total,veces=2){for(let v=0;;){const r=await una(),n=cuenta(r);if(S.mirar||n>=total/2)return r;if(!n)await llega();else if(++v>veces)return r;await dice(S.tic?'F-otravez':'H-otravez',.1)}}
+async function conTic(una,cuenta,total,veces=2){for(let v=0;;){const r=await una(),n=cuenta(r);if(S.mirar||n>=total/2)return r;if(!n)await llega();if(++v>veces)return r;await dice(S.tic?'F-otravez':'H-otravez',.1)}}
 /* el puño del niño: en el silencio la mano se cierra. Aparece y se va solo */
 function puno(d=0){let e=$('#puno');if(!e||!e.isConnected){e=M.el($('#esc'),'suelto','<img alt="">');e.id='puno';e.firstChild.src=ruta(`a/${S.quien==='david'?'david':'sarah'}-puno.webp`);void e.offsetWidth}const n=e.v=(e.v||0)+1;e.classList.toggle('on',d>0);if(d>0)programa(now()+d-.05,()=>{if(e.v===n)e.classList.remove('on')});return e}
 /* cualquier tecla, n veces. Devuelve lo tocado: [{n,t,v,d}] */
