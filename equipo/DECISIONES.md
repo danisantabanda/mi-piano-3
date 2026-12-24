@@ -153,3 +153,5 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 
 - 23-dic (Daniel, sobre la 1.2; reglas para TODAS las clases): la clase no avanza si el niño no ha tocado (se espera); toda instrucción se anuncia antes («vamos a prepararnos para…»); la nota y la tecla se colorean antes de que toque; los dedos se recuerdan con números en las teclas; al repetir se dice «Otra vez». Si toca y no lo logra, sigue valiendo repetir una o dos veces y avanzar.
 - 23-dic (Daniel): 1.2 con más música antes de la Hora del lápiz (ahora unas 355 notas, 16 finales largos y «Mira, y toca» antes de la hoja).
+
+- 23-dic (Daniel): FASE NUEVA hasta la 0.5 y la 1.5, con la calidad de 0.1/1.1/1.2. Dirige el Guardián del Diseño, orquesta el Cerebro. Sin Estrellita en la 1.3 (puede volver en la 1.4). Cada clase revisada se le muestra apenas esté. Calentamiento y hábitos desde ya. Proyectar la app para otros niños sin frenar. Plan: equipo/pedidos/fase-hasta-0.5-y-1.5.md.
