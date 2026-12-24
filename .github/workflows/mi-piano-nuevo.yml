@@ -18,9 +18,13 @@ jobs:
       - name: Traer ffmpeg
         timeout-minutes: 6
         run: |
-          # a veces el servidor de paquetes se queda colgado: se corta y se intenta otra vez
-          for i in 1 2 3; do sudo timeout 100 sh -c 'apt-get update -qq && apt-get install -y -qq ffmpeg' && break; done
-          ffmpeg -version | head -1
+          # primero el ffmpeg que viene en un paquete de Python (segundos); si no, el de apt, que a veces se queda colgado
+          if timeout 90 pip install -q --break-system-packages imageio-ffmpeg; then
+            sudo ln -sf "$(python3 -c 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+          else
+            for i in 1 2; do sudo timeout 100 sh -c 'apt-get update -qq && apt-get install -y -qq ffmpeg' && break; done
+          fi
+          hash -r; ffmpeg -version > /tmp/ff.txt; head -1 /tmp/ff.txt   # sin ffmpeg, falla aquí y no después
       - name: Armar
         timeout-minutes: 8
         run: |

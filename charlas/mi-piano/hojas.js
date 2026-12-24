@@ -70,13 +70,13 @@ const Hojas=(()=>{
   /* 1.5 · las cinco con su color, y el DO del medio con su rayita */
   function h15(n){const N={DO:-2,RE:-1,MI:0,FA:1,SOL:2},K={...C,...C5},Q=Object.keys(N);let g=arriba(n,'Clase 1.5 · El DO del medio'),s=6;
     let a=cab(44,1,'Cada nota con su color','Colorea las notas, igual que en la muestra.')+Q.map((q,i)=>`<circle cx="${37+i*33}" cy="67" r="3.4" fill="${K[q]}" stroke="${T}" stroke-width=".4"/>${tx(42.4+i*33,69.2,q,6,{a:'start'})}`).join('');
-    for(const [y0,f] of [[82,['MI','FA','SOL','RE','DO']],[122,['SOL','DO','FA','MI','RE']]]){a+=penta(y0,s);f.forEach((q,i)=>a+=suelta(60+i*29,y0+4*s,s,N[q],{cl:'q'+q}))}g+=caja(44,114,a,0);
+    for(const [y0,f] of [[78.5,['MI','FA','SOL','RE','DO']],[118,['SOL','DO','FA','MI','RE']]]){const e=5.4;a+=penta(y0,e);f.forEach((q,i)=>a+=suelta(60+i*29,y0+4*e,e,N[q],{cl:'q'+q}))}g+=caja(44,114,a,0);
     let c=cab(162,2,'Dibuja el DO del medio','Repasa los grises. Después dibújalo tú. ¡Con su rayita!');for(const [y0,v] of [[190,1],[238,0]]){c+=penta(y0,s);for(let i=0;i<4;i++){const x=62+i*34,B=y0+4*s;c+=v?suelta(x,B,s,-2,{f:GR,c:GR}):`<circle cx="${x}" cy="${B+s}" r=".9" fill="${GR}"/>`}}
     g+=caja(162,120,c,1);return cierra(g+fin('Un lápiz y cinco colores: rojo, naranja, amarillo, verde y azul.'))}
   /* 0.4 · suave de azul, fuerte de rojo, y las olas */
   function h04(n){let g=arriba(n,'Clase 0.4 · Fuerte y suave'),b=cab(44,1,'¿Suena suave, o fuerte?','Colorea de azul lo suave, y de rojo lo fuerte.');
     ['pluma','tambor','mariposa','campana','leon','copo'].forEach((k,i)=>b+=`<image class="${'pluma mariposa copo'.includes(k)?'su':'fu'}" href="a/col-${k}.webp" x="${20+(i%3)*60}" y="${70+(i>>1&&i>2?1:0)*52}" width="50" height="46"/>`);g+=caja(44,130,b,0);
-    let c=cab(178,2,'Las olas','Traza las olas, de la chiquita a la grande.');[[218,5],[240,9],[270,15]].forEach(([y,h],j)=>{const w=[13.5,20,29][j];let d=`M24 ${y}`;for(let x=24;x+w<=190;x+=w)d+=`q${w/4} ${-h*1.5} ${w/2} 0t${w/2} 0`;c+=`<path d="${d}" fill="none" stroke="#e9e3f0" stroke-width="${[6,8,10][j]}" stroke-linecap="round" stroke-linejoin="round"/><path class="cam" d="${d}" fill="none" stroke="#8f8798" stroke-width="1.5" stroke-dasharray=".1 4.2" stroke-linecap="round"/>`});
+    let c=cab(178,2,'Las olas','Traza las olas, de la chiquita a la grande.');[[214,5],[235,8],[262,12]].forEach(([y,h],j)=>{const w=[13.5,20.25,27][j];let d=`M24 ${y}`;for(let x=24;x+w<=186.5;x+=w)d+=`q${w/4} ${-h*1.5} ${w/2} 0t${w/2} 0`;c+=`<path d="${d}" fill="none" stroke="#e9e3f0" stroke-width="${[6,8,10][j]}" stroke-linecap="round" stroke-linejoin="round"/><path class="cam" d="${d}" fill="none" stroke="#8f8798" stroke-width="1.5" stroke-dasharray=".1 4.2" stroke-linecap="round"/>`});
     g+=caja(178,104,c,1);return cierra(g+fin('Un lápiz y dos colores: azul y rojo.'))}
   /* 0.5 · los DO del teclado, y quién vive en la casita */
   function h05(n){let g=arriba(n,'Clase 0.5 · La casita del DO'),b=cab(44,1,'¿Dónde vive DO?','Colorea de rojo todos los DO. Vive junto a las dos negras.');
