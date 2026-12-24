@@ -47,10 +47,11 @@ f.cerrar('completo');                // guarda la fila
 Vive en `clase/src/registro.js` (constructor); las escenas copian ese archivo tal cual. Guardar al cerrar cada fila y también en `visibilitychange`.
 
 ## 3. Lo que se calcula (no se guarda suelto)
-Por niño y por clase, y acumulado, siempre en **tres columnas separadas** (criterio `prog-1`, `progresion-musical.md` §2):
+Por niño y por clase, y acumulado, siempre en **cuatro columnas separadas** (criterio `prog-1`, `progresion-musical.md` §2):
 - **Solas:** `luz=0` y `guia` = `voz | casita | partitura`. Solo estas prueban una nota.
 - **Eco:** `guia="eco"`. Prueba la habilidad eco, nunca el nombre.
 - **Con luz:** `luz=1` o `guia="tecla"`. Cuenta como tocada, no prueba nada.
+- **De oído:** `guia="oido"` y `luz=0` (solo oyó, sin verla). Cuenta como tocada en su propia columna; no prueba el nombre.
 
 Además: **tocadas** (todas), primer intento sin ayuda (`ayuda=0`) y **nuevas** (primera vez que esa nota sale `ok` sola en su historia). `lograda` y `criterio="prog-1"` se calculan desde `notas` según esa tabla. Dedo, mano, postura y canto no se miden.
 
