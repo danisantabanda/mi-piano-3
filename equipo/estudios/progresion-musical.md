@@ -8,6 +8,8 @@ Manda sobre los números de `preludio-*.md` y `clase-2.md`. No cambia la 1.1 apr
 
 **Daniel, 23-dic:** (1) lo que crece son las notas **tocadas solas**, y el total nunca baja del de la primera clase (leído como la 1.1, ≈295; aplica desde la 1.2); (2) si no logra, repite **una o hasta dos veces** y avanza; (3) en las primeras clases **no aparece Bach, solo Tic**. **David conoce a Bach en la 1.1** (Daniel): los ocho Preludios los lleva Tic, sin figura ni voz de Bach.
 
+**Decidido por Daniel (23-dic, 8:22 p. m.):** (1) David pasa de la 0.5 directo a la 1.1; 0.6–0.8 quedan de refuerzo, solo si le hacen falta. (2) El «Himno a la alegría» entra en la 1.5 y Beethoven todavía no aparece: se le invita después (quiere venir a escucharnos cuando su pieza esté lista). (3) FA y SOL se enseñan juntas en la 1.4.
+
 ## 1. Criterio de progresión: siete preguntas por clase
 | Qué se mira | Regla [J] |
 |---|---|

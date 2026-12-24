@@ -5,6 +5,8 @@ description: Sistema de repertorio (niveles, fragmentos, cuándo entra, descansa
 # Repertorio: sistema y canciones 0.1 → 1.5
 Pedagogía, 24-dic-2026. Las notas por clase están en `progresion-musical.md` §3; las obras del año, en `repertorio-maestros.md`. **[V]** = visto hoy en la edición o en la fuente citada. **[NV]** = no verificado. **[J]** = juicio nuestro.
 
+**Decidido por Daniel (23-dic, 8:22 p. m.):** (1) David pasa de la 0.5 directo a la 1.1; 0.6–0.8 quedan de refuerzo, solo si le hacen falta. (2) El «Himno a la alegría» entra en la 1.5 y Beethoven todavía no aparece: se le invita después (quiere venir a escucharnos cuando su pieza esté lista). (3) FA y SOL se enseñan juntas en la 1.4.
+
 ## 1. El sistema
 **Reglas:** la IA no compone ni arregla. Se puede transportar y recortar si se dice (fidelidad 2 y 3). La app acompaña solo con la parte de la edición y sigue al niño. Una melodía de «La Academia» entra solo si la escribe y firma una persona, con el mismo expediente que las demás; hoy no hay ninguna.
 
