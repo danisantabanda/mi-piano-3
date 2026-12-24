@@ -47,14 +47,22 @@ f.cerrar('completo');                // guarda la fila
 Vive en `clase/src/registro.js` (constructor); las escenas copian ese archivo tal cual. Guardar al cerrar cada fila y también en `visibilitychange`.
 
 ## 3. Lo que se calcula (no se guarda suelto)
-Por niño y por clase, y acumulado, siempre en **tres columnas separadas** (criterio `prog-1`, `progresion-musical.md` §2):
+Por niño y por clase, y acumulado, siempre en **cuatro columnas separadas** (criterio `prog-1`, `progresion-musical.md` §2):
 - **Solas:** `luz=0` y `guia` = `voz | casita | partitura`. Solo estas prueban una nota.
 - **Eco:** `guia="eco"`. Prueba la habilidad eco, nunca el nombre.
 - **Con luz:** `luz=1` o `guia="tecla"`. Cuenta como tocada, no prueba nada.
+- **De oído:** `guia="oido"` y `luz=0` (solo oyó, sin verla). Cuenta como tocada en su propia columna; no prueba el nombre.
 
 Además: **tocadas** (todas), primer intento sin ayuda (`ayuda=0`) y **nuevas** (primera vez que esa nota sale `ok` sola en su historia). `lograda` y `criterio="prog-1"` se calculan desde `notas` según esa tabla. Dedo, mano, postura y canto no se miden.
 
 `Registro.perfil(nino)` → `{porNota:{"60":{tocadas,solas,solasOk,eco,conLuz,ultima,diasLograda,frio}}, conocidas:[], aReforzar:[]}`. La clase siguiente toma de `aReforzar` (máx. 2) para el repaso; nunca cambia la lección ni la frena sin el criterio de Pedagogía.
+
+### Repetir o avanzar (decisión de Daniel, 23-dic)
+`Registro.puedeAvanzar(nino, clase)` = cumple «Para avanzar» (`progresion-musical.md` §2.5 y §3) **o** ya hizo la clase 3 veces (la primera y 2 repeticiones). Ya no se exige «dominada» para abrir la siguiente; lo débil entra en `aReforzar` (máx. 2). «Dominada» sigue igual para el registro y el repaso.
+- Cuenta una vez por día: clases completas en días distintos. Repetir con DO el mismo día no suma (juicio de Juego).
+- **1.1 (confirmado por Pedagogía, 23-dic):** 39 de 49 notas **acertadas** (la tecla pedida, `res="ok"`), con o sin luz, en la mejor de las dos vueltas; o 3 días terminándola (la primera y 2 repeticiones). Las demás clases abren la siguiente al terminar mientras no estén construidas; después aplica «Para avanzar» de `progresion-musical.md` §3 (0.1–0.8 y 1.2).
+- Si aún no puede avanzar, la pantalla de después de la clase no ofrece RE (juicio de Juego).
+- En el panel, desde la 1.2, lo que debe crecer son las notas **solas**.
 
 ## 4. Dónde se ve
 - **Panel de papá, «Esta semana»:** por niño, tocadas, solas, con ayuda, nuevas y «a reforzar».
