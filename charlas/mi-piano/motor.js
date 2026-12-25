@@ -137,7 +137,7 @@ function teclas(v,g='medio'){const k=$('#teclado').classList;k.toggle('on',!!v);
 function numeros(o={}){for(const n in tec){let e=tec[n].querySelector('.ded');if(o[n]){if(!e){e=el(tec[n],'ded');void e.offsetWidth}e.textContent=o[n]}if(e)e.classList.toggle('on',!!o[n])}}
 /* la barra que dura en una tecla */
 function llena(n,d,lista){vacia();if(!tec[n])return;const e=tec[n].querySelector('.dura');if(!e)return;e.classList.add('on');barra={e,i:e.querySelector('i'),t:now(),d,lista,n}}
-function vacia(){if(barra){const b=barra;barra=null;b.e.classList.remove('on','ya');b.i.style.height=0}}
+function vacia(){barra=null;for(const e of kb.querySelectorAll('.dura.on')){e.classList.remove('on','ya');e.querySelector('i').style.height=0}}
 /* el que toca solo en «Solo mirar» */
 async function dedo(n,t,d=.5,v=.75){await hasta(t);baja(n,v);await hasta(t+d);sube(n)}
 const solo=f=>{if(S.mirar)f().catch(e=>{if(!(e instanceof Fuera))console.error(e)})};

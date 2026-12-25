@@ -12,7 +12,9 @@ E.velas=(dedos,{y=498,numeros=true}={})=>{const V=Object.keys(dedos).map(()=>M.e
   const pon=(d,salto)=>{mapa=Object.keys(d).map(Number).sort((a,b)=>a-b);while(V.length<mapa.length){const v=M.el($('#esc'),'suelto vela',VELA);v.style.opacity=0;V.push(v);ve(v,1,.5)}V.forEach((v,i)=>{if(i>=mapa.length){ve(v,0,.3);return}if(salto)v.style.transition='none';v.style.left=sitio(mapa[i])+'px';v.style.top=y-150+'px';if(salto){void v.offsetWidth;v.style.transition=''}});if(numeros)M.numeros(d)};pon(dedos,true);
   V.forEach((v,i)=>anim(v,[{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],{d:.5,delay:i*90,fill:'both'}));
   S.alTocar=n=>{const i=mapa.indexOf(n);if(i<0)return;const v=V[i];if(!v.classList.contains('arde')){v.classList.add('arde');M.chispas(sitio(n),y-110,8,.4)}else anim(v.querySelector('.fu'),[{transform:'scale(1)'},{transform:'scale(1.28)'},{transform:'scale(1)'}],{d:.35,fill:'none'})};
-  return{mueve:d=>pon(d),apaga:()=>V.forEach(v=>v.classList.remove('arde')),
+  const apaga=()=>V.forEach(v=>v.classList.remove('arde'));
+  /* al cambiar de octava o de mano se apagan, para volver a encenderlas tocando */
+  return{mueve:d=>{apaga();pon(d)},apaga,
     /* al final se soplan, una por una */
     async sopla(){S.alTocar=null;await dorm(.25);V.forEach((v,i)=>programa(now()+i*.13,()=>{v.classList.remove('arde');anim(v.querySelector('.hu'),[{opacity:0},{opacity:.8},{opacity:0,transform:'translateY(-22px)'}],{d:.9})}));await dorm(1.3);V.forEach(v=>ve(v,0,.4));await dorm(.4);V.forEach(v=>v.remove());$('#esc').classList.remove('velas');M.numeros()}}};
 /* ---------- zonas: abajo ('b') o arriba ('a'). Vale cualquier tecla de la zona ---------- */

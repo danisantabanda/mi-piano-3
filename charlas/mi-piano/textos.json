@@ -171,7 +171,7 @@
  "I-quieto":"En el silencio también se escucha a Dios.",
  "I-hoy":"Hoy tocaste también los silencios.",
  "I-cierra":"Toca un DO, cierra el puño, y apagamos la vela.",
- "I-gancho":"La próxima vez, vuelve Estrellita.",
+ "I-gancho":"La próxima vez, viene alguien que ya conoces. ¿Quién será?",
  "F-alguien":"¡Shhh! Alguien camina allá abajo.",
  "F-llama":"Toca abajo, en las teclas azules, y viene.",
  "F-essanson":"¡Es Sansón!",
@@ -290,5 +290,9 @@
  "Q-dibuja":"Y dibuja el DO del medio. No olvides su rayita.",
  "Q-hoy":"Hoy tocaste en tres casas.",
  "Q-cierra":"Toca el DO del medio, y cerramos el cuaderno.",
- "Q-gancho":"Sigue tocando tu himno. Beethoven ya está buscando su sombrero."
+ "Q-gancho":"Sigue tocando tu himno. Beethoven ya está buscando su sombrero.",
+ "I-esdo":"Mira. En el pentagrama, esta nota es DO.",
+ "I-esmi":"Mira. En el pentagrama, esta nota es MI.",
+ "I-essol":"Mira. En el pentagrama, esta nota es SOL.",
+ "I-pasitos":"Los dedos dan pasitos, así."
 }

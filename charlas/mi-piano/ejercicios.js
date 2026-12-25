@@ -36,11 +36,12 @@ async function sigue(seq,{ej,hab=null,tipo='melodia',guia,luz='todas',alTocar,ay
     if(z>ayuda[0]&&!M.pide(e)){brilla(e);ayudas++;f.ayuda(1)}if(z>ayuda[1])brilla(e,true);await pide(z)}
   M.oir(null);brilla(-1);await suelto();turno(null);cierraFila();return{mal,ayudas,solas:prim.filter(Boolean).length,todo:!mal&&!ayudas}}
 /* eco: el maestro toca con la tecla encendida, el niño repite. Dos intentos; en el segundo la luz guía */
-async function eco(seq,{ej,hab,T=.52,v=.8,luz=false,muestra=true,largo=false,canta=false,marca}={}){
+async function eco(seq,{ej,hab,T=.52,v=.8,luz=false,muestra=true,largo=false,canta=false,marca,respiro=null}={}){
+  /* respiro [i,golpes]: en la muestra, una pausa después de la nota i, para que se oigan dos partes */
   /* canta: Bach dice tan, tan, taaan, afinado y junto con el piano */const voz=(n,d,at)=>{const k=(d>=2?'taan-':'tan-')+n;if(!canta||!M.buf[k])return null;const s=son(k,'voz',at-.04,.8);if(d>=2)s.g.gain.setTargetAtTime(0,at+d*T*.97,.05);return s};
   let deNuevo=0;
   for(let vez=0;vez<2;vez++){
-    if(muestra||vez||deNuevo){turno('maestro');await dorm(.25);let t=now()+.05;seq.forEach(([n,d],i)=>{if(!n)programa(t,()=>puno(d*T));else{toca(n,t,d*T*(d>=2?.96:.9),v);voz(n,d,t)}if(largo&&d>=2){programa(t,()=>llena(n,d*T*.94));programa(t+d*T*1.02,vacia)}if(marca){programa(t,()=>marca(i,'suena'));programa(t+d*T*.9,()=>marca(i,''))}t+=d*T});await hasta(t-.08)}
+    if(muestra||vez||deNuevo){turno('maestro');await dorm(.25);let t=now()+.05;seq.forEach(([n,d],i)=>{if(!n)programa(t,()=>puno(d*T));else{toca(n,t,d*T*(d>=2?.96:.9),v);voz(n,d,t)}if(largo&&d>=2){programa(t,()=>llena(n,d*T*.94));programa(t+d*T*1.02,vacia)}if(marca){programa(t,()=>marca(i,'suena'));programa(t+d*T*.9,()=>marca(i,''))}t+=d*T;if(respiro&&respiro[0]===i)t+=respiro[1]*T});await hasta(t-.08)}
     const f=abreFila({ej,tipo:'eco',hab:hab||`eco-${seq.length}`,guia:'eco',intento:vez+1});if(vez)f.ayuda(2);
     turno('nino');let i=0,bien=true,ult=now(),pista=luz||vez===1,larga=true,t0=0,otra=false,cv=null;const pide=invita();const sig=()=>{if(i<seq.length&&!seq[i][0]){const h=i;brilla(-1);programa(ult+seq[h-1][1]*T*.9,()=>{if(i!==h)return;puno(seq[h][1]*T);marca&&marca(h,'suena');programa(now()+seq[h][1]*T,()=>{if(i!==h)return;marca&&marca(h,'ya');f.silencio();i++;ult=now();sig()})});return}brilla(i<seq.length&&pista?seq[i][0]:-1)};
     M.oir((k,t,vv,fz)=>{if(i>=seq.length)return;if(!seq[i][0]){f.nota(null,k,{fuerza:fz});return}ult=t;const e=seq[i][0],l=M.pide(e);if(k!==e&&pista){f.nota(e,k,{luz:1,fuerza:fz});return}f.nota(e,k,{luz:l,fuerza:fz,avanza:true});if(k!==e)bien=false;marca&&marca(i,k===e?'ya':'');if(k===e)cv=voz(k,seq[i][1],t+.04);
@@ -86,6 +87,9 @@ async function fraseUna(seq,per,{ej,luz='no',marca}={}){const f=abreFila({ej,tip
   turno('nino');M.oir((k,t,v,fz)=>{const b=(t-lag-t0)/per;let m=-1,mj=.8;P.forEach(([n,x],i)=>{if(n&&!ya.has(i)&&Math.abs(b-x)<mj){mj=Math.abs(b-x);m=i}});if(m<0)return;const [n,x,d]=P[m];f.nota(n,k,{desfase:Math.round((b-x)*per*1000),luz:M.pide(n),fuerza:fz});if(k!==n)return;ya.add(m);if(enc===m)brilla(-1);marca&&marca(m,'ya')});
   solo(async()=>{for(const [n,b,d] of P)if(n)await dedo(n,t0+b*per,d*per*.88)});
   await hasta(t0+(q-.15)*per);await suelto();M.oir(null);brilla(-1);turno(null);cierraFila();return ya.size}
+/* antes de leer: la nota del pentagrama y su tecla se encienden juntas, y se dice cuál es */
+const VES={60:'I-esdo',64:'I-esmi',67:'I-essol'};
+async function presenta(n,i=0){marca(i,'tuya');brilla(n);await dice(VES[n],.35);brilla(-1);marca(i,'');await dorm(.15)}
 /* ---------- papeles: notación ---------- */
 const paso={55:-5,57:-4,59:-3,60:-2,62:-1,64:0,65:1,67:2,69:3,71:4,72:5,74:6,76:7},TI='#4a3220';
 const clave=(x,y,s)=>{const p=v=>v.map(q=>(q*s).toFixed(1)).join(' ');return`<g transform="translate(${x} ${y}) scale(.8)" fill="none" stroke="#2c1a0c" stroke-width="${s*.287}" stroke-linecap="round" stroke-linejoin="round"><path d="M${p([.1,3.2])}L${p([.1,-3.4])}C${p([.1,-5.6,1.9,-5.6,1.7,-3.6])}C${p([1.5,-1.9,-1.9,-1.4,-1.7,.8])}C${p([-1.5,2.3,.9,2.4,1.2,.6])}C${p([1.5,-1.2,-.6,-1.6,-.7,.2])}"/><path d="M${p([.1,3.2])}C${p([.1,4.4,-1.2,4.6,-1.2,3.5])}"/><circle cx="${-1.2*s}" cy="${3.5*s}" r="${.35*s}" fill="#2c1a0c" stroke="none"/></g>`};
@@ -179,4 +183,4 @@ const ORLA=(x,y)=>`<g transform="translate(${x} ${y})" fill="none" stroke="#c997
 /* pluma: escribe siguiendo puntos [x,y,t] del cuaderno */
 const pluma=(P,at)=>{const pl=([x,y])=>`translate(${x-3}px,${y-226}px)`,t0=P[0][2],T=P[P.length-1][2]-t0;const a=anim('#pluma',P.map(p=>({transform:pl(p),opacity:p[3]??1,offset:(p[2]-t0)/T})),{d:T,easing:'linear'});return a};
 S.vezLibre=0;
-return{puno,llega,invita,NOM,COL,nom,libres,sigue,eco,imita,ticSigue,pulso,sosten,fraseTic,papel,sinPapel,marca,frase,bolitas,tarjetas,DER,IZQ,obra,get mel(){return OB.mel},callado,abreYa:pideYa,partitura,pagina,limpiaPartitura,cancion,aTempo,trozo,postura,lapiz,avisa,ORLA,pluma,nota,clave,grave}})();
+return{puno,presenta,llega,invita,NOM,COL,nom,libres,sigue,eco,imita,ticSigue,pulso,sosten,fraseTic,papel,sinPapel,marca,frase,bolitas,tarjetas,DER,IZQ,obra,get mel(){return OB.mel},callado,abreYa:pideYa,partitura,pagina,limpiaPartitura,cancion,aTempo,trozo,postura,lapiz,avisa,ORLA,pluma,nota,clave,grave}})();
