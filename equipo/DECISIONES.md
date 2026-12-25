@@ -163,3 +163,5 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
   4. Se dice «Preludio», nunca «las hojas de David». El nombre es solo para saludar y personalizar; nombres de clases, procesos y archivos sirven para cualquiera.
   5. Nombre, cara y saludo se piden a un solo lugar del código.
   6. Hojas para imprimir: versión niño (cara de David) y versión niña (cara de Sarah).
+
+- 25-dic (Daniel, sobre la 1.3; vale para todas las clases): las velas se vuelven a encender al menos al cambiar de octava; el segundo ejercicio de las velas era difícil para una tercera clase (Diseño: pasitos de tres notas en vez de saltos); al mostrar «una mano sube y otra baja», más espacio entre subida y bajada; en «lee tú», la nota se alumbra en el piano desde antes, o mejor, se le dice cuál es esa nota en el pentagrama; número de dedo en el teclado o en el pentagrama; el gancho final deja misterio, no anuncia la canción. Detalle: `equipo/estudios/directrices-fase-2.md`. La 1.3 sigue sin aprobar.
