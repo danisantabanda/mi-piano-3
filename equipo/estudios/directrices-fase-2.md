@@ -22,6 +22,15 @@ Es la rutina de La Academia: cada dedo enciende su vela y al final se soplan. Du
 - **Preludios, sin números:** tres dedos y turnos (0.3) · cinco dedos, cada mano (0.4) · cinco dedos que pasan de una mano a la otra (0.5).
 - **Desde la 1.3, con números:** derecha, izquierda, se turnan, arriba, más rápido, y luego sin parar con Tic · pegaditas (1.4) · en tres casas (1.5).
 
+Reglas de Daniel (25-dic, al revisar la 1.3), para todas las clases:
+- Las velas se apagan y se vuelven a encender en cada cambio de octava o de mano (`V.mueve` ya lo hace).
+- Hasta la tercera clase, patrones de tres notas vecinas con luz (`I-pasitos`); los saltos en una frase larga son difíciles.
+- «Una mano sube, y la otra baja»: en la muestra, una pausa entre las dos (`respiro:[4,1.5]` en `E.eco`).
+- Antes de una lectura en frío se presenta la primera nota: `E.presenta(n)` enciende la nota y su tecla y dice cuál es.
+- Al leer, los números de dedo van en el teclado (`M.numeros`); el pentagrama queda limpio.
+- El cierre deja misterio: no se dice qué canción viene.
+- El silencio con el puño le encantó: se conserva.
+
 ## 3. Voces, para cualquier niño
 - Se recorta y se reúsa antes de grabar. Catálogo: `charlas/mi-piano/textos.json`; la letra inicial dice de quién es (F, J, L y N, Tic; el resto, Bach; mz, Mozart).
 - Genérico en masculino plural. Nunca el nombre dentro de una instrucción: solo en `hola-`, `bravo-` y `pronto-`.
