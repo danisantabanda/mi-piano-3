@@ -69,7 +69,10 @@ let despertado=false;
 /* la M aparece y se va siempre en disolvencia; nunca antes de que el dibujo esté cargado */
 let desdeM=0;async function muestraM(){const l=$('#logo'),i=l.querySelector('img');if(l.classList.contains('no'))l.classList.remove('hay');l.classList.remove('no');await i.decode().catch(()=>{});if(l.classList.contains('hay'))return;void i.offsetWidth;l.classList.add('hay');desdeM=performance.now();await new Promise(r=>setTimeout(r,1500))}
 function quitaM(){$('#logo').classList.add('no')}muestraM();
-async function despierta(){if(despertado&&donde!=='reposo')return;despertado=true;$('#logo').classList.remove('pide');await ac().resume();inicio(0)}
+async function despierta(){if(despertado&&donde!=='reposo')return;despertado=true;$('#logo').classList.remove('pide');await ac().resume();
+  /* un enlace del cuaderno de comentarios (#1.3-4) abre ese capítulo; se borra de la dirección para que al recargar salga la entrada de siempre */
+  const e=location.hash.match(/^#(\d\.\d)-(\d+)$/);if(e&&Inicio.LISTAS.includes(e[1])){history.replaceState(null,'',location.pathname);S.quien=e[1][0]==='0'?'david':'sarah';return abre(()=>clase(e[1],e[2]-1))}
+  inicio(0)}
 $('#logo').onclick=despierta;ac();M.prepara(CLASES.inicio).then(()=>trae(1)).catch(e=>console.error(e));
 /* si el navegador deja sonar sin gesto (la app instalada), entra solo a los dos segundos */
 setTimeout(()=>{if(despertado)return;if(AC.state==='running')despierta();else $('#logo').classList.add('pide')},2100);
