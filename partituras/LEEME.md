@@ -12,10 +12,10 @@ Aquí vive el repertorio real. La IA nunca compone: todo sale de una partitura d
 |---|---|---|
 | Buscar ediciones en IMSLP | Buscador | Haiku |
 | Elegir edición y fragmento | Guardián de la pedagogía | Opus |
-| Descargar | `herramientas/bajar-partituras.py` (sin IA) | — |
+| Descargar | Daniel, a mano en el navegador; `herramientas/bajar-partituras.py` solo comprueba el archivo | — |
 | Transcribir | Transcriptor | Sonnet |
 | Comparar compás por compás con el PDF | Revisor | Sonnet (Opus si hay duda) |
 | Escuchar y firmar | Daniel | — |
 
 ## Descargar
-La red de las sesiones en la nube no deja entrar a imslp.org. En el PC: `python herramientas/bajar-partituras.py` desde la carpeta del repo, y luego subir `partituras/` al repo.
+No se descarga por programa ni se salta el aviso de una fuente. `python herramientas/bajar-partituras.py` muestra el enlace de cada PDF que falta; se abre en el navegador, se aceptan las condiciones y se guarda con el nombre indicado. Al volver a correrlo, comprueba que sea un PDF y anota su huella (sha256).
