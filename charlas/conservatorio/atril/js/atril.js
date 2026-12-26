@@ -69,7 +69,7 @@ CONS.atril = (function () {
       if (!vivo) return { motivo: 'salir', segundos: 0, toco: 0 };
       acomodar(pintar); void hoja.offsetWidth; hoja.classList.remove('sale');
       const hilo = h('i', {}), num = h('b', {}, String(segundos));
-      poner('mirar', h('div', { class: 'at-dato' }, h('span', { class: 'at-compas' }, h('b', {}, compas[0]), h('b', {}, compas[1])), h('span', { class: 'at-tempo' }, (FIGURA[compas[1]] || '♩') + ' = ' + bpm)),
+      poner('mirar', h('div', { class: 'at-dato' }, h('span', { class: 'at-compas' }, h('b', {}, compas[0]), h('b', {}, compas[1])), h('span', { class: 'at-tempo' }, (compas[1] === 8 && compas[0] % 3 === 0 ? '♩.' : FIGURA[compas[1]] || '♩') + ' = ' + bpm)),
         h('div', { class: 'at-hilo' }, hilo), h('div', { class: 'at-queda' }, num, h('small', {}, 's')), puntas(rotulo));
       tocadas = 0; let pasado = 0, antes = performance.now(), motivo = 'tiempo', ya = false; const total = segundos * 1000;
       adelantar = () => { ya = true; };
@@ -132,6 +132,7 @@ CONS.atril = (function () {
       else if (o === 'mirar-mas') segundos = Math.min(120, segundos + 5); else if (o === 'mirar-menos') segundos = Math.max(5, segundos - 5);
       else if (o === 'voz') { voz = !voz; const e = CONS.$('[data-orden=voz] span', velo); if (e) e.textContent = voz ? 'Sin voz' : 'Con voz'; }
       ajuste(); if (o === 'seguir' || o === 'terminar') seguir();
+      if (o === 'terminar' && adelantar) adelantar();
       alOrden(o, { bpm, segundos, voz });
     }
 
