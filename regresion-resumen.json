@@ -1,0 +1,199 @@
+[
+ {
+  "escenario": "a",
+  "nombre": "Sarah · Lección 1 (bueno)",
+  "llegoAlCierre": true,
+  "velaApagada": true,
+  "minutosSimulados": 18,
+  "segundosReales": 75,
+  "momentos": [
+   "Bienvenida y postura",
+   "Repaso",
+   "Estrellita en tres capas",
+   "Lo nuevo: el pulso y la negra «tan»",
+   "Las vecinas de DO: RE y MI",
+   "La guía en papel",
+   "Práctica dirigida",
+   "Música de verdad: dúo con Mozart",
+   "Cierre"
+  ],
+  "hojasGuia": 3,
+  "sesionesGuardadas": [
+   1,
+   0
+  ],
+  "pantallas": [
+   "portada",
+   "clase",
+   "quien"
+  ],
+  "choquesTotal": 0,
+  "choques": [],
+  "frasesDichas": 81,
+  "frasesUnicas": 73,
+  "erroresConsola": 0,
+  "errores": [],
+  "cnt": {
+   "notas": 370,
+   "demos": 0,
+   "tic": 0,
+   "logros": 8
+  },
+  "pausas": [],
+  "dbg": [],
+  "ejercicios": [
+   "reto DO×4 a tempo ok 4/4",
+   "eco DO-RE-MI ok 3/3",
+   "eco MI-RE-DO ok 3/3",
+   "eco DO-RE-MI ok 3/3",
+   "eco MI-FA-SOL ok 3/3",
+   "eco SOL-FA-MI ok 3/3",
+   "eco RE-MI-FA ok 3/3",
+   "eco FA-MI-RE ok 3/3",
+   "eco DO-RE-MI-FA ok 4/4",
+   "cualquier tecla ×8 con Tic ok 8/8",
+   "DO×4 a tu ritmo ok 4/4",
+   "DO×4 a tempo ok 4/4",
+   "DO RE MI espera ok 3/3",
+   "DO RE MI RE DO a tu ritmo ok 5/5",
+   "DO RE MI con los dedos 1-2-3 ok 3/3",
+   "r1 DO dedo 1 ok 4/4",
+   "r5 MI MI RE RE (Mozart) ok 4/4"
+  ],
+  "duo": [
+   "l1: 45/53 · 47/51 · 5/5"
+  ]
+ },
+ {
+  "escenario": "b",
+  "nombre": "David · Preludio (bueno)",
+  "llegoAlCierre": true,
+  "velaApagada": true,
+  "minutosSimulados": 18.7,
+  "segundosReales": 78,
+  "momentos": [
+   "Bienvenida y postura",
+   "Estrellita en tres capas",
+   "Cuerpo: el pulso",
+   "Lo nuevo: dónde vive DO y su vecina RE",
+   "Práctica con Tic",
+   "La guía en papel",
+   "Cuerpo, canto y práctica",
+   "Música de verdad: dúo con Mozart",
+   "Cierre"
+  ],
+  "hojasGuia": 3,
+  "sesionesGuardadas": [
+   0,
+   1
+  ],
+  "pantallas": [
+   "portada",
+   "clase",
+   "quien"
+  ],
+  "choquesTotal": 0,
+  "choques": [],
+  "frasesDichas": 87,
+  "frasesUnicas": 74,
+  "erroresConsola": 0,
+  "errores": [],
+  "cnt": {
+   "notas": 375,
+   "logros": 15,
+   "demos": 0,
+   "tic": 0,
+   "fallos": 2
+  },
+  "pausas": [],
+  "dbg": [],
+  "ejercicios": [
+   "cualquier tecla ×8 con Tic ok 8/8",
+   "dos negras vecinas ok 2/2",
+   "DO del medio ok 1/1",
+   "DO grave ok 1/1 (2 intentos)",
+   "DO agudo ok 1/1",
+   "encuentra un DO sin ayuda ×2 ok 2/2",
+   "RE entre las dos negras ok 1/1",
+   "DO RE DO RE ok 4/4",
+   "r1 DO ×4 ok 4/4",
+   "r2 DO grave ok 4/4",
+   "r3 DO RE DO RE uno por uno ok 4/4",
+   "r4 RE RE DO (Mozart) ok 3/3",
+   "r5 DO RE DO RE suave ok 4/4",
+   "r6 RE RE DO suave ok 3/3",
+   "juego 1 al revés RE DO ok 2/2",
+   "juego 2 eco RE DO ok 2/2",
+   "juego 2 tú tocas ok 3/3"
+  ],
+  "duo": [
+   "preludio: 45/53 · 46/52"
+  ]
+ },
+ {
+  "escenario": "c",
+  "nombre": "David · Lección 1 (día siguiente)",
+  "llegoAlCierre": true,
+  "velaApagada": true,
+  "minutosSimulados": 17,
+  "segundosReales": 71,
+  "momentos": [
+   "Bienvenida y postura",
+   "Repaso",
+   "Estrellita en tres capas",
+   "Lo nuevo: el pulso y la negra «tan»",
+   "Las vecinas de DO: RE y MI",
+   "La guía en papel",
+   "Práctica dirigida",
+   "Música de verdad: dúo con Mozart",
+   "Cierre"
+  ],
+  "hojasGuia": 3,
+  "sesionesGuardadas": [
+   0,
+   2
+  ],
+  "pantallas": [
+   "portada",
+   "clase",
+   "quien"
+  ],
+  "choquesTotal": 0,
+  "choques": [],
+  "frasesDichas": 76,
+  "frasesUnicas": 68,
+  "erroresConsola": 0,
+  "errores": [],
+  "cnt": {
+   "notas": 355,
+   "demos": 0,
+   "tic": 0,
+   "logros": 8
+  },
+  "pausas": [],
+  "dbg": [],
+  "ejercicios": [
+   "repaso DO del medio ok 1/1",
+   "repaso DO grave ok 1/1",
+   "repaso DO agudo ok 1/1",
+   "repaso RE del medio ok 1/1",
+   "eco DO-RE ok 2/2",
+   "eco RE-DO ok 2/2",
+   "eco DO-DO-RE ok 3/3",
+   "eco RE-RE-DO ok 3/3",
+   "eco DO-RE-DO ok 3/3",
+   "cualquier tecla ×8 con Tic ok 8/8 (2 intentos)",
+   "DO×4 a tu ritmo ok 4/4",
+   "DO×4 a tempo ok 4/4",
+   "DO RE MI espera ok 3/3",
+   "DO RE MI RE DO a tu ritmo ok 5/5",
+   "DO RE MI con los dedos 1-2-3 ok 3/3",
+   "r1 DO dedo 1 ok 4/4",
+   "r5 MI MI RE RE (Mozart) ok 4/4"
+  ],
+  "duo": [
+   "preludio: 45/53 · 46/52",
+   "l1: 44/54 · 47/51 · 5/5"
+  ]
+ }
+]
