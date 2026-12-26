@@ -1,8 +1,8 @@
 /* Lectura continua: se sienta, mira, toca, oye una observación y ya tiene la siguiente. Sin botones.
    Aquí se une todo: elegir → generar → atril (la vista) → motor.aTempo → evaluar → registro → la siguiente. */
-CONS.pantallas.lectura = async function (raiz) {
+CONS.pantallas.lectura = async function (raiz, ya) {
   const h = CONS.h, lc = CONS.lc, M = CONS.motor;
-  const aj = Object.assign({ segundos: 15, tempo: 0, manos: '', dedos: 'comienzo', voz: true, extremos: null }, await CONS.bd.ajuste('lectura', {}), { voz: await CONS.bd.ajuste('vozMaestros', true) });
+  const aj = Object.assign({ segundos: 15, tempo: 0, manos: '', dedos: 'comienzo', voz: true, extremos: null, lecciones: [] }, await CONS.bd.ajuste('lectura', {}), { voz: await CONS.bd.ajuste('vozMaestros', true) });
   const guardar = () => CONS.bd.ponerAjuste('lectura', aj);
   let sesion = null, salio = false;
 
@@ -89,12 +89,14 @@ CONS.pantallas.lectura = async function (raiz) {
     });
   }
 
+  // el reloj solo cuenta aquí si la sesión de hoy va en Leer
+  const enLeer = () => { const e = CONS.sesion.estado(); return !!e && CONS.sesion.BLOQUES[e.i].id === 'leer'; };
   async function sentarse() {
     if (sesion) return;
     CONS.audio.contexto(); CONS.audio.cargarPiano();
-    const s = sesion = { fin: false, hojas: 0, inicio: Date.now(), tarea: null, cortar: null };
+    const s = sesion = { id: new Date().toISOString(), fin: false, hojas: 0, inicio: Date.now(), tarea: null, cortar: null };
     const A = CONS.atril.abrir(document.body, {
-      extremos: aj.extremos, voz: aj.voz, bpm: aj.tempo || 60, segundos: aj.segundos,
+      extremos: aj.extremos, voz: aj.voz, reloj: () => enLeer() ? CONS.sesion.quedan() : null, sigue: () => enLeer() ? CONS.sesion.nombreSiguiente() : null, bpm: aj.tempo || 60, segundos: aj.segundos,
       alOrden: (o, d) => {
         if (d && o === 'voz') { aj.voz = d.voz; CONS.bd.ponerAjuste('vozMaestros', d.voz); }
         if (o === 'lento' || o === 'rapido') aj.tempo = d.bpm;
@@ -106,7 +108,7 @@ CONS.pantallas.lectura = async function (raiz) {
     });
     s.atril = CONS._atril = A;
     A.completa();
-    let frase = '';
+    let destino = '';
     try {
       if (!A.extremos) { aj.extremos = await A.aprender(); await guardar(); }
       let siguiente = preparar();
@@ -138,70 +140,48 @@ CONS.pantallas.lectura = async function (raiz) {
         }
         s.hojas++;
         await CONS.bd.registrar({
-          obraId: null, obra: 'Lectura continua', semilla: hoja.ej.semilla, compases: '1–' + hoja.ej.compases, mano: hoja.pedido.manos === 'd' || hoja.pedido.manos === 'i' ? hoja.pedido.manos : 'a', modo: 'vista',
+          obraId: null, obra: 'Lectura continua', sentada: s.id, semilla: hoja.ej.semilla, compases: '1–' + hoja.ej.compases, mano: hoja.pedido.manos === 'd' || hoja.pedido.manos === 'i' ? hoja.pedido.manos : 'a', modo: 'vista',
           tempo: A.bpm, primeraVista: !mirada.toco, preparacionS: mirada.segundos, bien: res.bien, mal: res.mal, desvioMs: res.desvioMs, paradas: res.paradas, completo: res.completo, conClic: true, frase: ev.comentario.texto,
           porCompas: res.porCompas.map(x => ({ n: hoja.modelo.compases[x.c].n, bien: x.bien, mal: x.mal, ritmoMal: x.ritmoMal })),
           lc: lc.perfil.registro(hoja.ej, ev), ejercicio: hoja.ej, midi: toque.midi
         });
-        frase = ev.comentario.texto;
         siguiente = preparar();
         const prox = await siguiente;
         const pesos = {}; res.porCompas.forEach(x => { const p = M.peso(x); if (p > 0) pesos[x.c] = p; });
         const extra = anuncio(hoja.pedido, prox.pedido);
         if (!s.fin) await A.comentar({ frases: frasesDe(ev).concat(extra ? [extra] : []), pesos });
+        // una pequeña lección cada tanto, nunca después de una hoja que salió mal
+        const L = s.fin || ev.dificil || res.paradas ? null : lc.lecciones.elegir({ intentos: await CONS.bd.todos('intentos'), sesion: s.id, dadas: aj.lecciones });
+        if (L) {
+          aj.lecciones.push({ tema: L.tema, titulo: L.titulo, dato: L.dato, porque: L.porque, paraque: L.paraque, sesion: s.id, fecha: new Date().toISOString() }); await guardar();
+          const pintar = L.ejercicio ? await CONS.lecturaVistas.unCompas(L.ejercicio, L.compas) : null;
+          await A.leccion({ dato: L.dato, porque: L.porque, paraque: L.paraque, pintar });
+        }
       }
-      if (!salio && s.hojas) await A.cerrar({ hojas: s.hojas, minutos: Math.max(1, Math.round((Date.now() - s.inicio) / 60000)), frase });
-      if (!salio && s.hojas) await new Promise(r => setTimeout(r, 2500));
+      if (!salio && s.hojas) {
+        const minutos = Math.max(1, Math.round((Date.now() - s.inicio) / 60000)), r = CONS.lc.resumen ? CONS.lc.resumen(await CONS.bd.todos('intentos'), s.id) : null;
+        destino = await A.cerrar({ hojas: s.hojas, minutos, sostuvo: r && r.sostuvo, sigue: r && r.sigue });
+      }
     } catch (e) { console.error(e); CONS.avisar('Algo falló: ' + e.message); }
     A.salir(); sesion = null;
     if (document.fullscreenElement) document.exitFullscreen().catch(() => { });
-    if (!salio) pintarInicio();
+    if (salio) return;
+    if (destino === 'mas') return sentarse();
+    if (destino === 'siguiente') return CONS.sesion.siguiente();
+    pintarInicio();
   }
 
-  function pintarInicio() {
+  let quitarEntrada = null;
+  async function pintarInicio() {
+    if (quitarEntrada) quitarEntrada();
     raiz.textContent = '';
-    const elegir = (id, rotulo, clave, opciones) => h('label', {}, rotulo + ' ', h('select', { id, onchange: e => { const v = e.target.value; aj[clave] = typeof opciones[0][0] === 'number' ? Number(v) : v; guardar(); } }, ...opciones.map(([v, t]) => h('option', { value: v, selected: aj[clave] === v }, t))));
-    raiz.append(h('div', { id: 'lectura' },
-      h('h1', {}, 'Lectura continua'),
-      h('p', { class: 'suave' }, 'Mira la hoja, toca a tempo sin parar, y llega la siguiente. Todo es música nueva. Desde el piano: la tecla más grave pausa, la más aguda empieza ya.'),
-      h('button', { class: 'principal grande', id: 'sentarme-leer', onclick: sentarse }, 'Sentarme a leer'),
-      h('div', { class: 'fila ajustes' },
-        elegir('segundos', 'Mirar', 'segundos', [10, 15, 20, 30, 45].map(n => [n, n + ' s'])),
-        elegir('tempo', 'Tempo', 'tempo', [[0, 'según la hoja'], ...[40, 48, 56, 60, 66, 72, 80, 92].map(n => [n, '♩ = ' + n])]),
-        elegir('manos', 'Manos', 'manos', [['', 'las que tocan'], ['d', 'derecha'], ['i', 'izquierda'], ['alternas', 'por turnos'], ['juntas', 'juntas']]),
-        elegir('dedos', 'Digitación', 'dedos', [['comienzo', 'al comienzo'], ['siempre', 'siempre'], ['nunca', 'nunca']])),
-      h('p', { class: 'fila' }, h('a', { class: 'boton chico', href: '#horizontes' }, 'Lo que leerás en dos años'), h('a', { class: 'boton chico', href: '#registro' }, 'Registro y copia de seguridad'),
-        h('button', { class: 'fantasma chico', id: 'otro-teclado', onclick: () => { aj.extremos = null; guardar(); CONS.avisar('Al sentarte te pediré de nuevo las puntas del teclado.'); } }, 'Cambié de teclado'))));
+    quitarEntrada = await CONS.lecturaVistas.entrada(raiz, { aj, sentarse, cambiar: (k, v) => { aj[k] = v; guardar(); }, otroTeclado: () => { aj.extremos = null; guardar(); } });
   }
 
-  pintarInicio();
-  return () => { salio = true; if (sesion) { if (sesion.cortar) sesion.cortar(); sesion.atril.salir(); sesion = null; } CONS.audio.callar(); };
+  await pintarInicio();
+  // #lectura/ya: llega desde la sesión y se sienta sola, si el navegador ya deja sonar
+  if (ya === 'ya') { history.replaceState(null, '', '#lectura'); if (navigator.userActivation.hasBeenActive) { quitarEntrada(); sentarse(); } }
+  return () => { salio = true; if (quitarEntrada) quitarEntrada(); if (sesion) { if (sesion.cortar) sesion.cortar(); sesion.atril.salir(); sesion = null; } CONS.audio.callar(); };
 };
 
-/* Los siete horizontes: verlos y oírlos. */
-CONS.pantallas.horizontes = async function (raiz) {
-  const h = CONS.h, M = CONS.motor;
-  let sonando = null, salio = false;
-  const caja = h('div', { id: 'horizontes' }, h('h1', {}, 'Lo que vas a leer'), h('p', { class: 'suave' }, 'Música escrita para esta app. Orienta el camino, no son plazos.'));
-  raiz.append(caja);
-  for (const hz of CONS.lc.HORIZONTES) {
-    if (salio) break;
-    caja.append(h('h2', {}, hz.cuando), h('p', {}, hz.que));
-    for (const ej of hz.ejercicios) {
-      const hoja = h('div', { class: 'papel' }), boton = h('button', { class: 'chico' }, 'Oír');
-      caja.append(h('section', {}, h('p', { class: 'fila' }, h('b', {}, ej.titulo || ''), boton), hoja));
-      const modelo = await CONS.partitura.abrir(CONS.lc.aXML(ej), Math.min(1400, caja.clientWidth - 40), 70);
-      CONS.partitura.pintar(hoja, modelo);
-      boton.addEventListener('click', () => {
-        const era = sonando && sonando.boton === boton;
-        if (sonando) sonando.tarea.parar();
-        if (era) return;
-        CONS.audio.contexto(); CONS.audio.cargarPiano();
-        boton.textContent = 'Parar';
-        const tarea = M.escuchar({ seq: M.secuencia(modelo, 0, modelo.compases.length - 1), mano: 'a', bpm: (ej.tempo || 60) * CONS.lc.pulso(ej.compas) / CONS.lc.Q, alGrupo: () => { }, alTerminar: () => { boton.textContent = 'Oír'; sonando = null; } });
-        sonando = { boton, tarea };
-      });
-    }
-  }
-  return () => { salio = true; if (sonando) sonando.tarea.cancelar(); };
-};
+CONS.pantallas.horizontes = (raiz, id) => CONS.lecturaVistas.horizontes(raiz, id);
