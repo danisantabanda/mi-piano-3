@@ -1,0 +1,244 @@
+// Prueba de «El Conservatorio» con un teclado MIDI simulado.
+// Uso: node build.js && node pruebas/conservatorio.js [CARPETA_CAPTURAS]   (MI_MUSICA=carpeta opcional con .musicxml privados)
+const { chromium } = require(require('child_process').execSync('npm root -g').toString().trim() + '/playwright');
+const fs = require('fs'), path = require('path'), http = require('http'), assert = require('assert');
+const WEB = path.join(__dirname, '..', 'web'), OUT = process.argv[2] || '/tmp/cons';
+fs.mkdirSync(OUT, { recursive: true });
+const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' };
+const servidor = http.createServer((q, r) => {
+  let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
+  const f = path.join(WEB, p);
+  if (!f.startsWith(WEB) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
+  r.writeHead(200, { 'Content-Type': TIPOS[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
+});
+const espera = ms => new Promise(r => setTimeout(r, ms));
+
+// ---- partitura de prueba (ejercicio propio): dos manos, repetición, ligadura, acorde y silencio ----
+const n = (p, o, d, s, ex = {}) => '<note>' + (ex.acorde ? '<chord/>' : '') + (p ? `<pitch><step>${p}</step><octave>${o}</octave></pitch>` : '<rest/>') + `<duration>${d}</duration>` + (ex.liga ? `<tie type="${ex.liga}"/>` : '') + `<voice>${s}</voice><type>${{ 1: 'quarter', 2: 'half', 4: 'whole' }[d]}</type><staff>${s}</staff>` + (ex.liga ? `<notations><tied type="${ex.liga}"/></notations>` : '') + '</note>';
+const atras = '<backup><duration>4</duration></backup>';
+const compases = [
+  [n('C', 5, 1, 1) + n('D', 5, 1, 1) + n('E', 5, 2, 1), n('C', 3, 4, 2) + n('G', 3, 4, 2, { acorde: true })],
+  [n('F', 5, 2, 1) + n('G', 5, 2, 1, { liga: 'start' }), n('D', 3, 2, 2) + n('E', 3, 2, 2)],
+  [n('G', 5, 2, 1, { liga: 'stop' }) + n(null, 0, 2, 1), n('C', 3, 4, 2)],
+  [n('E', 5, 1, 1) + n('D', 5, 1, 1) + n('C', 5, 2, 1), n('C', 3, 4, 2)]
+];
+const XML = '<?xml version="1.0" encoding="UTF-8"?><score-partwise version="3.1"><work><work-title>Prueba de dos manos</work-title></work><identification><creator type="composer">Ejercicio de prueba</creator></identification><part-list><score-part id="P1"><part-name print-object="no">Piano</part-name></score-part></part-list><part id="P1">' +
+  compases.map(([d, i], k) => `<measure number="${k + 1}">` + (k === 0 ? '<attributes><divisions>1</divisions><time><beats>4</beats><beat-type>4</beat-type></time><staves>2</staves><clef number="1"><sign>G</sign><line>2</line></clef><clef number="2"><sign>F</sign><line>4</line></clef></attributes><barline location="left"><repeat direction="forward"/></barline>' : '') + d + atras + i + (k === 1 ? '<barline location="right"><repeat direction="backward"/></barline>' : '') + '</measure>').join('') + '</part></score-partwise>';
+
+// zip sin compresión, para probar .mxl
+function zip(entradas) {
+  const crc = b => { let c = ~0; for (const x of b) { c ^= x; for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xEDB88320 & -(c & 1)); } return ~c >>> 0; };
+  const locales = [], centro = []; let pos = 0;
+  for (const [nombre, texto] of entradas) {
+    const d = Buffer.from(texto), nm = Buffer.from(nombre), l = Buffer.alloc(30), c = Buffer.alloc(46);
+    l.writeUInt32LE(0x04034b50, 0); l.writeUInt16LE(20, 4); l.writeUInt32LE(crc(d), 14); l.writeUInt32LE(d.length, 18); l.writeUInt32LE(d.length, 22); l.writeUInt16LE(nm.length, 26);
+    c.writeUInt32LE(0x02014b50, 0); c.writeUInt16LE(20, 4); c.writeUInt16LE(20, 6); c.writeUInt32LE(crc(d), 16); c.writeUInt32LE(d.length, 20); c.writeUInt32LE(d.length, 24); c.writeUInt16LE(nm.length, 28); c.writeUInt32LE(pos, 42);
+    locales.push(l, nm, d); centro.push(c, nm); pos += 30 + nm.length + d.length;
+  }
+  const cd = Buffer.concat(centro), fin = Buffer.alloc(22);
+  fin.writeUInt32LE(0x06054b50, 0); fin.writeUInt16LE(entradas.length, 8); fin.writeUInt16LE(entradas.length, 10); fin.writeUInt32LE(cd.length, 12); fin.writeUInt32LE(pos, 16);
+  return Buffer.concat([...locales, cd, fin]);
+}
+
+const STUB = () => {
+  const entrada = { id: 'sim', name: 'Piano simulado', state: 'connected', onmidimessage: null };
+  navigator.requestMIDIAccess = () => Promise.resolve({ inputs: new Map([['sim', entrada]]), onstatechange: null });
+  const manda = d => entrada.onmidimessage && entrada.onmidimessage({ data: d, timeStamp: performance.now() });
+  window.__midi = {
+    on: m => manda([0x90, m, 80]), off: m => manda([0x80, m, 0]),
+    pulsa(m) { this.on(m); this.off(m); },
+    /* toca a tempo lo esperado; salta = índices que no toca; extra = índices donde además mete una nota mala */
+    aTempo(lista, salta = [], extra = []) {
+      lista.forEach((e, i) => { if (salta.includes(i)) return; setTimeout(() => { this.pulsa(e.midi); if (extra.includes(i)) this.pulsa(e.midi + 1); }, Math.max(0, e.t - performance.now() + 15)); });
+    }
+  };
+};
+
+(async () => {
+  await new Promise(r => servidor.listen(0, '127.0.0.1', r));
+  const BASE = `http://127.0.0.1:${servidor.address().port}/conservatorio/`;
+  const nav = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+  const cx = await nav.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1, acceptDownloads: true });
+  await cx.addInitScript(STUB);
+  const pg = await cx.newPage(), errores = [], avisos = [];
+  const vigilar = p => { p.on('pageerror', e => errores.push('pageerror: ' + e.message)); p.on('console', m => { if (m.type() === 'error') errores.push('console: ' + m.text()); else if (m.type() === 'warning') avisos.push(m.text()); }); };
+  vigilar(pg);
+  const foto = async nombre => { await espera(350); await pg.screenshot({ path: `${OUT}/${nombre}.png` }); };
+  const bd = (tienda) => pg.evaluate(t => CONS.bd.todos(t), tienda);
+  const ir = async h => { await pg.evaluate(x => { location.hash = x; }, h); await espera(250); await pg.evaluate(() => CONS.app && 0); };
+
+  await pg.goto(BASE); await pg.waitForFunction(() => window.CONS && CONS.listo);
+  await pg.waitForSelector('#sentarme'); await foto('01-esta-noche');
+  assert.strictEqual(await pg.evaluate(() => CONS.audio.cargarPiano()), 'salamander');
+  assert.strictEqual(await pg.locator('#midi-aviso').isVisible(), false);
+
+  // ---- biblioteca: musicxml, mxl y pdf ----
+  await pg.goto(BASE + '#biblioteca'); await pg.waitForSelector('#traer', { state: 'attached' });
+  const otra = await cx.newPage(); vigilar(otra);
+  await otra.setContent([1, 2, 3].map(k => `<div style="height:96vh;page-break-after:always;font:28px serif;text-align:center"><h1>Página de prueba ${k}</h1>` + '<div style="border-top:1px solid #000;margin:40px;height:14px"></div>'.repeat(18) + '</div>').join(''));
+  const pdf = await otra.pdf({ format: 'A4' }); await otra.close();
+  const mxl = zip([['META-INF/container.xml', '<?xml version="1.0"?><container><rootfiles><rootfile full-path="p.xml"/></rootfiles></container>'], ['p.xml', XML.replace('Prueba de dos manos', 'Comprimida')]]);
+  await pg.setInputFiles('#traer', [
+    { name: 'prueba.musicxml', mimeType: 'application/xml', buffer: Buffer.from(XML) },
+    { name: 'comprimida.mxl', mimeType: 'application/zip', buffer: mxl },
+    { name: 'libro de prueba.pdf', mimeType: 'application/pdf', buffer: pdf }
+  ]);
+  await pg.waitForFunction(() => document.querySelectorAll('.lomo').length === 3); await foto('02-biblioteca');
+
+  // ---- estudio, a mi paso ----
+  await pg.click('.lomo[data-nombre="Prueba de dos manos"] .abrir');
+  await pg.waitForSelector('#hoja g.measure');
+  assert.strictEqual(await pg.locator('#hoja g.measure').count(), 4);
+  await pg.click('#empezar');
+  await pg.evaluate(() => __midi.pulsa(61)); // una mala
+  await foto('03-estudio-a-mi-paso');
+  const pasos = await pg.evaluate(async () => {
+    let k = 0; const vistos = [];
+    while (CONS._tarea.esperadas().length && k < 60) {
+      const e = CONS._tarea.esperadas(); vistos.push(e.join('+'));
+      e.forEach(m => __midi.on(m)); e.forEach(m => __midi.off(m)); k++;
+      await new Promise(r => setTimeout(r, 40));
+    }
+    return vistos;
+  });
+  // con repetición: compases 1-2, 1-2, 3-4; la ligadura no se repite
+  assert.deepStrictEqual(pasos.slice(0, 5), ['72+48+55', '74', '76', '77+50', '79+52'], 'pasos: ' + pasos.join(' '));
+  assert.strictEqual(pasos.length, 5 * 2 + 1 + 3, 'repetición y ligadura: ' + pasos.join(' '));
+  await pg.waitForSelector('#informe');
+  let ins = await bd('intentos');
+  assert.strictEqual(ins.length, 1); assert.strictEqual(ins[0].modo, 'paso'); assert.strictEqual(ins[0].mal, 1); assert(ins[0].bien >= 18);
+  await foto('04-estudio-informe-paso');
+
+  // rango, mano, pendiente y nota
+  await pg.click('#hoja g.measure >> nth=2'); await pg.click('#hoja g.measure >> nth=3');
+  assert.strictEqual(await pg.textContent('#rango'), 'Compases 3–4');
+  await pg.click('#pendiente'); await pg.fill('#nota', 'Como un bajo de vals.'); await pg.locator('#nota').blur();
+  await pg.click('#mano-d');
+
+  // ---- a tempo, con fallos ----
+  await pg.click('#todo'); await pg.click('#mano-a'); await pg.click('#modo-tempo'); await pg.fill('#tempo', '150'); await pg.locator('#tempo').blur();
+  await pg.click('#empezar');
+  const esp = await pg.evaluate(() => CONS._tarea.esperadas());
+  // salta todo lo del compás 4 menos una nota, y mete una mala
+  await pg.evaluate(([l]) => __midi.aTempo(l, [l.length - 3, l.length - 2], [4]), [esp]);
+  await espera(3000); await foto('05-estudio-a-tempo');
+  await pg.waitForSelector('#informe', { timeout: 40000 });
+  ins = (await bd('intentos')).filter(i => i.modo === 'tempo');
+  assert.strictEqual(ins.length, 1);
+  assert.strictEqual(ins[0].bien, esp.length - 2, JSON.stringify(ins[0])); assert.strictEqual(ins[0].mal, 3, JSON.stringify(ins[0]));
+  assert(ins[0].desvioMs < 90, 'desvío ' + ins[0].desvioMs); assert(ins[0].completo);
+  assert(await pg.locator('g.measure.pesado').count() >= 1);
+  await foto('06-estudio-informe-tempo');
+
+  // escuchar y continuar donde quedó
+  await pg.click('#escuchar'); await espera(1200); await pg.click('#escuchar');
+  await pg.reload(); await pg.waitForSelector('#hoja g.measure.pendiente');
+  assert.strictEqual(await pg.inputValue('#tempo'), '150'); assert.strictEqual(await pg.inputValue('#nota'), 'Como un bajo de vals.');
+
+  // .mxl
+  await pg.goto(BASE + '#biblioteca'); await pg.click('.lomo[data-nombre="comprimida"] .abrir'); await pg.waitForSelector('#hoja g.measure');
+
+  // ---- PDF ----
+  await pg.goto(BASE + '#biblioteca'); await pg.click('.lomo[data-nombre="libro de prueba"] .abrir');
+  await pg.waitForSelector('#paginas canvas'); assert.strictEqual(await pg.textContent('#pdf-total'), ' de 3');
+  await pg.click('#pdf-metro'); await espera(900); await pg.fill('#nota', 'n.º 1 con el pulgar quieto'); await pg.locator('#nota').blur();
+  await foto('07-pdf');
+  await pg.click('#pdf-despues'); await pg.waitForFunction(() => document.querySelector('#paginas').dataset.pagina === '3');
+  await pg.click('#anotar'); await pg.fill('#modal-que', '1 y 2a'); await pg.click('#modal-ok');
+  await pg.waitForFunction(async () => (await CONS.bd.todos('intentos')).some(i => i.modo === 'libre'));
+
+  // ---- primera vista ----
+  await pg.goto(BASE + '#lectura'); await pg.waitForSelector('#nuevo'); await foto('08-escalera');
+  await pg.fill('#tempo', '120'); await pg.locator('#tempo').blur(); await pg.click('#nuevo');
+  await pg.waitForSelector('#hoja g.measure'); await pg.waitForSelector('#ya'); await foto('09-primera-vista-mirar');
+  await pg.click('#ya');
+  const esp2 = await pg.evaluate(() => CONS._tarea.esperadas());
+  await pg.evaluate(l => __midi.aTempo(l), esp2);
+  await espera(2000 + 2000 * 2.5); await foto('10-primera-vista-tocando');
+  await pg.waitForSelector('#informe', { timeout: 40000 });
+  const v1 = (await bd('intentos')).find(i => i.modo === 'vista');
+  assert(v1.primeraVista && v1.mal === 0 && v1.bien === esp2.length && v1.paradas === 0, JSON.stringify(v1));
+  assert.strictEqual(await pg.textContent('#seguir'), 'Subir a E4');
+  await foto('11-primera-vista-informe');
+  // tocar mal: casi nada → baja de peldaño, y el ejercicio es otro
+  await pg.click('#seguir'); await pg.waitForSelector('#ya'); await foto('12-primera-vista-e4'); await pg.click('#ya');
+  const esp3 = await pg.evaluate(() => CONS._tarea.esperadas());
+  await pg.evaluate(l => __midi.aTempo(l.slice(0, 3)), esp3);
+  await pg.waitForSelector('#informe', { timeout: 40000 });
+  const vistas = (await bd('intentos')).filter(i => i.modo === 'vista').sort((a, b) => a.fecha < b.fecha ? -1 : 1);
+  assert.strictEqual(vistas.length, 2); assert(vistas[1].paradas >= 1 && vistas[1].mal > 0, JSON.stringify(vistas[1]));
+  assert.notStrictEqual(vistas[0].semilla, vistas[1].semilla);
+  assert.strictEqual(await pg.textContent('#seguir'), 'Bajar a E3');
+
+  // los ocho peldaños: compases completos, y Verovio los abre
+  const malos = await pg.evaluate(async () => {
+    const G = CONS.generador, malos = [];
+    for (let p = 1; p <= 8; p++) for (let s = 1; s <= 150; s++) {
+      const ej = G.ejercicio(p, s % 2 ? 4 : 8, s * 7919 + p);
+      for (const mano of [ej.der, ej.izq]) if (mano) mano.forEach((c, i) => { if (c.reduce((a, e) => a + e.dur, 0) !== 8 || c.some(e => Number.isNaN(e.nota))) malos.push(`E${p} s${s} c${i}`); });
+      if (s <= 3) { const m = await CONS.partitura.abrir(G.xml(ej), 1400, 60); if (m.compases.length !== ej.compases) malos.push('E' + p + ' compases'); }
+    }
+    return malos;
+  });
+  assert.deepStrictEqual(malos, []);
+  for (const p of [5, 6, 7, 8]) {
+    await pg.click('a[data-ruta="noche"]'); await ir('lectura'); await pg.click(`[data-peldano="${p}"]`); await pg.click('#nuevo'); await pg.waitForSelector('#ya'); await foto('13-peldano-E' + p);
+  }
+
+  // ---- sesión, registro y copia ----
+  await ir('noche'); await pg.waitForSelector('#sentarme'); await pg.click('#sentarme');
+  assert.strictEqual(await pg.textContent('#crono-bloque'), 'Preparar');
+  await pg.click('#crono-mas'); await pg.click('#crono-saltar'); assert.strictEqual(await pg.textContent('#crono-bloque'), 'Leer');
+  await foto('14-esta-noche-en-sesion');
+  await ir('registro'); await pg.waitForSelector('tr.intento'); await foto('15-registro');
+  const total = (await bd('intentos')).length;
+  assert.strictEqual(await pg.locator('tr.intento').count(), total);
+  const [bajada] = await Promise.all([pg.waitForEvent('download'), pg.click('#exportar')]);
+  const copia = path.join(OUT, 'copia.json'); await bajada.saveAs(copia);
+  const otroCx = await nav.newContext({ viewport: { width: 1920, height: 1080 } }); await otroCx.addInitScript(STUB);
+  const p2 = await otroCx.newPage(); vigilar(p2);
+  await p2.goto(BASE + '#registro'); await p2.waitForSelector('#importar', { state: 'attached' });
+  await p2.setInputFiles('#importar', copia);
+  await p2.waitForFunction(t => document.querySelectorAll('tr.intento').length === t, total);
+  assert.strictEqual((await p2.evaluate(() => CONS.bd.todos('obras'))).length, 3);
+
+  // renombrar y borrar
+  await ir('biblioteca'); await pg.waitForSelector('.lomo');
+  await pg.click('.lomo[data-nombre="comprimida"] .renombrar'); await pg.fill('#modal-valor', 'Otra'); await pg.click('#modal-ok');
+  await pg.click('.lomo[data-nombre="Otra"] .borrar'); await pg.click('#modal-ok');
+  await pg.waitForFunction(() => document.querySelectorAll('.lomo').length === 2);
+
+  // obras privadas, si están a mano (no van en el repo)
+  const mia = process.env.MI_MUSICA;
+  if (mia && fs.existsSync(mia)) {
+    const archivos = fs.readdirSync(mia).filter(f => f.endsWith('.musicxml')).sort();
+    await p2.goto(BASE + '#biblioteca'); await p2.waitForSelector('#traer', { state: 'attached' });
+    await p2.setInputFiles('#traer', archivos.map(f => path.join(mia, f)));
+    await p2.waitForFunction(k => document.querySelectorAll('.lomo').length === 3 + k, archivos.length);
+    const ids = (await p2.evaluate(() => CONS.bd.todos('obras'))).filter(o => /Mikrokosmos/.test(o.nombre)).map(o => o.id);
+    let k = 0;
+    for (const id of ids) {
+      await p2.goto(BASE + '#estudio/' + id); await p2.reload(); await p2.waitForSelector('#hoja g.measure');
+      assert.strictEqual(await p2.locator('#hoja g.measure').count(), 8);
+      await espera(300); await p2.screenshot({ path: `${OUT}/16-mi-musica-${++k}.png` });
+    }
+    console.log('obras privadas abiertas:', k);
+  }
+
+  // sin MIDI: lo dice y deja probar con el teclado del computador
+  const sin = await nav.newContext({ viewport: { width: 1366, height: 768 } });
+  await sin.addInitScript(() => { navigator.requestMIDIAccess = () => Promise.resolve({ inputs: new Map() }); });
+  const p3 = await sin.newPage(); vigilar(p3);
+  await p3.goto(BASE); await p3.waitForFunction(() => window.CONS && CONS.listo);
+  assert(await p3.locator('#midi-aviso').isVisible());
+  await p3.screenshot({ path: `${OUT}/17-sin-midi-1366.png` });
+  await p3.goto(BASE + '#biblioteca'); await p3.setInputFiles('#traer', [{ name: 'p.musicxml', mimeType: 'application/xml', buffer: Buffer.from(XML) }]);
+  await p3.click('.lomo .abrir'); await p3.waitForSelector('#hoja g.measure'); await p3.click('#mano-d'); await p3.click('#empezar');
+  await p3.keyboard.press('KeyZ'); await p3.keyboard.press('KeyX'); await p3.keyboard.press('KeyK'); // DO5
+  assert.deepStrictEqual(await p3.evaluate(() => CONS._tarea.esperadas()), [74]);
+  await p3.screenshot({ path: `${OUT}/18-estudio-1366.png` });
+
+  await nav.close(); servidor.close();
+  assert.deepStrictEqual(errores, [], errores.join('\n'));
+  console.log('OK · 0 errores de consola · avisos:', avisos.length, avisos.slice(0, 5));
+})().catch(e => { console.error(e); process.exit(1); });

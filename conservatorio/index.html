@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>El Conservatorio</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23121729'/><text x='32' y='46' font-size='40' text-anchor='middle' fill='%23e0b458' font-family='serif'>&%239834;</text></svg>">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<header id="barra">
+  <a id="marca" href="#noche">El Conservatorio</a>
+  <nav id="menu">
+    <a href="#noche" data-ruta="noche">Esta noche</a>
+    <a href="#biblioteca" data-ruta="biblioteca">Biblioteca</a>
+    <a href="#lectura" data-ruta="lectura">A primera vista</a>
+    <a href="#registro" data-ruta="registro">Registro</a>
+  </nav>
+  <div id="cronometro" hidden>
+    <span id="crono-bloque"></span><b id="crono-tiempo"></b>
+    <button id="crono-pausa" class="chico">Pausa</button>
+    <button id="crono-mas" class="chico" title="Alargar un minuto">+1′</button>
+    <button id="crono-saltar" class="chico">Siguiente</button>
+    <button id="crono-fin" class="chico" title="Cerrar la sesión">✕</button>
+  </div>
+  <div id="midi-zona">
+    <span id="midi-punto"></span>
+    <select id="midi-dispositivo" aria-label="Teclado MIDI"></select>
+    <label title="La app suena lo que tocas"><input type="checkbox" id="midi-suena" checked> sonar lo que toco</label>
+  </div>
+</header>
+<div id="midi-aviso" hidden></div>
+<main id="pantalla"></main>
+<div id="modal" hidden><div id="modal-caja"></div></div>
+<div id="avisito" hidden></div>
+<script src="js/util.js"></script>
+<script src="js/bd.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/midi.js"></script>
+<script src="js/partitura.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/generador.js"></script>
+<script src="js/sesion.js"></script>
+<script src="js/noche.js"></script>
+<script src="js/biblioteca.js"></script>
+<script src="js/estudio.js"></script>
+<script src="js/visor-pdf.js"></script>
+<script src="js/lectura.js"></script>
+<script src="js/registro.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
