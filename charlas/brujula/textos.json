@@ -1,10 +1,10 @@
 {"vuelven":[
 ["Estrellita",[["1.1","guiada por la luz"],["1.4","de corrido"],["1.10","entera, mirando la página"],["3","con acordes en la izquierda"],["5","se muda a SOL"],["12.24","el bis, con las dos manos"]]],
-["Martinillo",[["2","la melodía"],["4","en la casa de SOL"],["5","perseguido: en canon"],["12.24","en el programa"]]],
+["Martinillo",[["1.14","las dos primeras frases"],["2","completo"],["4","en la casa de SOL"],["5","perseguido: en canon"],["12.24","en el programa"]]],
 ["La Sorpresa de Haydn",[["1.8","de oído"],["6","con las dos manos y el golpe"],["12.24","en el programa"]]],
-["Himno a la alegría",[["1.16","la primera frase"],["2","completo, con la derecha"],["4","mudado a SOL"],["10","con su puntillo, leído"],["12.24","en el programa"]]],
+["Himno a la alegría",[["1.16","la primera frase"],["2","completo, con la derecha"],["4","mudado a SOL"],["10","con su puntillo, de oído"],["12.24","en el programa"]]],
 ["Köhler n.º 25",[["4","solo la melodía"],["7.1","con su izquierda"]]],
-["Minueto K. 2",[["9","los primeros ocho compases"],["10","la segunda parte"],["11","completo"],["12.24","cierra el concierto"]]]],
+["Minueto K. 2",[["9","los primeros cuatro compases"],["10","los primeros ocho"],["11","el resto, si está firme"],["12.24","cierra el concierto"]]]],
 "metodos":[
 ["Bartók, Mikrokosmos","Problemas pequeños, uno por pieza. Las manos van juntas en unísono, luego en espejo, luego una imita a la otra. La melodía acompañada llega al final.","ese es nuestro orden para las dos manos, niveles 2 a 7."],
 ["Suzuki","Se oye muchísimo antes de tocar, se toca de oído y se lee después. Lo aprendido nunca se abandona.","las canciones viejas vuelven, y cada pieza se oye antes de aprenderla."],
@@ -14,9 +14,11 @@
 ["Hanon","Da resistencia, y muchos maestros lo critican porque aburre y puede tensar la mano. No hallamos estudios con niños.","gestos cortos, cantados y con historia, las cinco velas. Nunca velocidad como premio."]],
 "decisiones":[
 {"id":"clases","t":"¿Cuántas clases por nivel?","p":"Con 24 el niño tiene un concierto cada cuatro semanas y una puerta cada semana.","o":[["24","24, con una puerta cada seis"],["12","12, como estaba antes"]]},
-{"id":"meta","t":"¿Qué le prometemos a un niño que termina el año?","p":"","o":[["meta","La meta para todos, y el K. 2 completo como techo"],["k2","El K. 2 completo para todos"],["alto","Algo más ambicioso"]]},
+{"id":"meta","t":"¿Qué le prometemos a un niño que termina el año?","p":"Pedagogía revisó la partitura: pide saltos y notas que un principiante apenas empieza a leer.","o":[["meta","Seis o siete piezas, y del K. 2 los primeros ocho compases. Completo, como regalo"],["k2","El K. 2 completo para todos"],["alto","Algo más ambicioso"]]},
 {"id":"puerta","t":"Si llega a la puerta y algo no le sale, ¿qué hacemos?","p":"Repetir una clase entera cansa; seguir como si nada deja huecos.","o":[["refuerzo","Una o dos clases cortas de refuerzo, y sigue"],["sigue","Sigue, y vuelve a aparecer más adelante"],["espera","No pasa hasta que le salga"]]},
-{"id":"corcheas","t":"¿Cuándo leen las corcheas?","p":"Las tocan de oído desde el Preludio. La pregunta es solo cuándo las ven escritas.","o":[["n3","En el nivel 3"],["n1","En la 1.13, como estaba planeado"]]},
+{"id":"corcheas","t":"¿Cuándo leen las corcheas?","p":"Las tocan desde el Preludio y en la 1.13 les decimos «taca». La pregunta es cuándo las leen.","o":[["n3","En el nivel 3"],["n1","Desde la 1.13"]]},
+{"id":"chico","t":"¿El niño de 4 años lleva su propio calendario?","p":"Las mismas clases, a su paso: dos días por idea. Terminaría el año cerca del nivel 6, con su concierto de cinco piezas.","o":[["si","Sí, a su paso y con su concierto"],["igual","No, que vaya al mismo paso"]]},
+{"id":"ano2","t":"¿Dejamos para el segundo año leer el puntillo, la ligadura que suma y la escala de FA?","p":"Ya lo habías aprobado así, y Pedagogía lo sostiene. Las oyen y las tocan, sin exigirlas en el papel.","o":[["si","Sí, para el segundo año"],["no","No, que entren en el primero"]]},
 {"id":"repertorio","t":"¿Cuántas piezas nuevas por nivel?","p":"Después del nivel 1, que ya tiene las suyas.","o":[["dos","Dos o tres, y las viejas vuelven"],["cuatro","Cuatro"]]},
 {"id":"tierra","t":"¿Qué música de nuestra tierra tocan en el nivel 10?","p":"Tiene que ser tradicional o de un autor muerto hace más de 80 años.","o":[["tres","Tráiganme tres para oír"],["mia","Yo tengo una; la escribo abajo"]]},
 {"id":"todo","t":"De todo el camino","p":"Lo que te gusta, lo que sobra, lo que sueñas para la 12.24.","o":[]}]}
