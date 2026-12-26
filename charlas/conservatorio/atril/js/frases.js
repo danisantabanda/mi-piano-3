@@ -1,4 +1,4 @@
-/* Banco de frases de Bach para la lectura: id → texto. Cada id tiene su voz en voces/lectura/<id>.mp3 */
+/* Banco de frases: id → texto. Voz en voces/lectura/<id>.mp3. Las que empiezan por «bk-» son de Bartók; las demás, de Bach. */
 CONS.FRASES = {
   "p-firme": "El pulso, firme de principio a fin.",
   "p-firme2": "No soltaste el pulso ni una vez.",
@@ -53,5 +53,35 @@ CONS.FRASES = {
   "x-hombros": "Suelta los hombros.",
   "x-nooi": "No te oí. Aquí te espero.",
   "x-fin": "Hasta aquí, por hoy.",
-  "x-descansa": "Descansa."
+  "x-descansa": "Descansa.",
+  "bk-hola": "Buenas noches, Daniel.",
+  "bk-empezar": "Volvamos a empezar. Esta vez, mirando de verdad.",
+  "bk-mira": "Antes de tocar, mira.",
+  "bk-repite": "¿Dónde se repite?",
+  "bk-cambia": "¿Y dónde cambia?",
+  "bk-frases": "¿Cuántas frases ves?",
+  "bk-alta": "¿Dónde está la nota más alta?",
+  "bk-descansa": "¿En qué nota descansa?",
+  "bk-dentro": "Léelo por dentro, antes de tocarlo.",
+  "bk-unisono": "Las dos manos dicen lo mismo.",
+  "bk-separan": "Las manos se separan. Escucha a las dos.",
+  "bk-sigue": "Una mano empieza, y la otra la sigue.",
+  "bk-der": "Primero, la derecha sola.",
+  "bk-izq": "Primero, la izquierda sola.",
+  "bk-juntas": "Ahora, juntas.",
+  "bk-respira": "Respira donde termina la frase.",
+  "bk-cantar": "Ya la leíste. Ahora, hazla cantar.",
+  "bk-sinmirar": "Otra vez, sin mirar las manos.",
+  "bk-despacio": "Más despacio. Hay mucho que oír.",
+  "bk-pedazo": "Solo este pedazo.",
+  "bk-leyendo": "¿La estás leyendo, o ya te la sabes?",
+  "bk-nueva": "Probemos con una que no conoces.",
+  "bk-ya": "Esta ya está. Vamos a la siguiente.",
+  "bk-vuelve": "Esta la dejamos descansar. Mañana vuelve.",
+  "bk-dias": "Esta ya la tocaste hace días. ¿Sigue ahí?",
+  "bk-bien": "Bien leída.",
+  "bk-largo": "Cuida el largo de cada nota.",
+  "bk-voces": "Que las dos voces pesen igual.",
+  "bk-sencilla": "Sencilla no quiere decir fácil.",
+  "bk-manana": "Hasta mañana, Daniel."
 };

@@ -12,29 +12,9 @@ CONS.atril = (function () {
     raiz.append(caja);
     let fase = '', pausado = false, vivo = true, copias = new Map(), manos = null, previo = null;
     let adelantar = null, tocadas = 0, despertar = null, aprende = null, usa = null;
-    let fuente = null, hablando = 0; const dichas = [], sonidos = new Map();
+    const dichas = [];
 
-    /* ---------- voz ---------- */
-    async function sonido(id) {
-      if (!sonidos.has(id)) sonidos.set(id, fetch('voces/lectura/' + id + '.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => CONS.audio.contexto().decodeAudioData(b)).catch(() => null));
-      return sonidos.get(id);
-    }
-    function callar() { hablando++; if (fuente) { try { fuente.stop(); } catch (e) { } fuente = null; } }
-    async function decir(ids, cara) {
-      callar(); const mio = hablando;
-      for (const id of ids) {
-        const b = await sonido(id); if (!b || mio !== hablando || !vivo) continue;
-        const c = CONS.audio.contexto(), s = c.createBufferSource(), a = c.createAnalyser(), d = new Uint8Array(256);
-        s.buffer = b; s.connect(a); a.connect(c.destination); a.fftSize = 256; fuente = s;
-        const boca = setInterval(() => { // la boca sigue el volumen de la voz
-          a.getByteTimeDomainData(d); let m = 0; for (const x of d) m = Math.max(m, Math.abs(x - 128));
-          if (cara) cara.dataset.boca = m > 34 ? 2 : m > 9 ? 1 : 0;
-        }, 70);
-        await new Promise(ok => { s.onended = ok; s.start(); setTimeout(ok, b.duration * 1000 + 400); });
-        clearInterval(boca); if (cara) cara.dataset.boca = 0;
-        if (mio === hablando) await espera(90);
-      }
-    }
+    const voces = CONS.maestros(), { callar, decir } = voces;
     const texto = id => (CONS.FRASES || {})[id] || '';
 
     /* ---------- hoja ---------- */
@@ -122,7 +102,7 @@ CONS.atril = (function () {
       }
       copias.forEach((l, i) => { marcar(i, 'oculto', false); marcar(i, 'pesado', pesos[i] > 0); l.forEach(g => g.style.setProperty('--peso', (.16 + .4 * (pesos[i] || 0)).toFixed(2))); });
       const lineas = frases.slice(0, 3).map(f => typeof f === 'string' ? { id: f, t: texto(f) } : { t: f.texto }).filter(f => f.t);
-      const cara = h('div', { class: 'at-cara', 'data-boca': 0 });
+      const cara = h('div', { class: 'at-cara', 'data-boca': 0, 'data-quien': voces.quien(lineas.length && lineas[0].id) });
       poner('comentar', cara, h('p', {}, lineas.map(f => f.t).join(' ')));
       // no repite en voz alta lo que ya dijo hace poco; escrito sale siempre
       const nuevas = voz ? lineas.filter(f => f.id && !dichas.includes(f.id)).map(f => f.id) : [];
@@ -200,7 +180,7 @@ CONS.atril = (function () {
     despierta(); document.addEventListener('visibilitychange', despierta);
 
     function salir() {
-      vivo = false; callar(); quitar(); document.removeEventListener('keydown', tecla); document.removeEventListener('visibilitychange', despierta);
+      vivo = false; voces.cerrar(); quitar(); document.removeEventListener('keydown', tecla); document.removeEventListener('visibilitychange', despierta);
       if (luz) luz.release(); if (despertar) despertar(); caja.remove();
     }
     const completa = () => (caja.requestFullscreen ? caja.requestFullscreen().catch(() => { }) : null);

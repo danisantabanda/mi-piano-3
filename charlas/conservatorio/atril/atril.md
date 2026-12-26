@@ -20,6 +20,9 @@ Encargo: `cmsg_019dLx5fuF4wCjbR1UsQgryoSgqvihouLffmFY5b2evP3k`, puntos 8 y 9. **
 - También: espacio pausa y sigue, Escape pausa y termina, Enter empieza ya.
 - Una hoja sin una sola nota: `pausa('silencio')`. No debe entrar al perfil.
 
+## Archivos
+`js/frases.js`, `js/maestros.js`, `js/atril.js` (en ese orden), `css/atril.css`, `img/*-medallon.webp`, `voces/lectura/`. Fuera del atril, los maestros hablan así: `const M = CONS.maestros(); await M.decir(['bk-mira','bk-repite'], cara)`, con `cara` = `<div class="at-cara">`.
+
 ## API (solo vista: no evalúa, no elige, no guarda)
 ```js
 const A = CONS.atril.abrir(raiz, { alOrden, extremos, voz, bpm, segundos });
@@ -57,7 +60,7 @@ await A.cerrar({ hojas, minutos, frase }); A.salir(); A.completa(); // pantalla 
 | Por qué viene la siguiente | `s-…` |
 | Sesión | `x-…` |
 
-### Las 54 frases
+### Bach: 54 frases
 | id | texto |
 |---|---|
 | `p-firme` | El pulso, firme de principio a fin. |
@@ -114,6 +117,42 @@ await A.cerrar({ hojas, minutos, frase }); A.salir(); A.completa(); // pantalla 
 | `x-nooi` | No te oí. Aquí te espero. |
 | `x-fin` | Hasta aquí, por hoy. |
 | `x-descansa` | Descansa. |
+
+### Bartók: 30 frases (Mikrokosmos)
+Reglas en `../maestros.md`. Preguntas antes de tocar (una o dos, nunca todas), una frase al terminar. `bk-unisono`, `bk-separan` y `bk-sigue` solo si la partitura lo cumple.
+
+| id | texto |
+|---|---|
+| `bk-hola` | Buenas noches, Daniel. |
+| `bk-empezar` | Volvamos a empezar. Esta vez, mirando de verdad. |
+| `bk-mira` | Antes de tocar, mira. |
+| `bk-repite` | ¿Dónde se repite? |
+| `bk-cambia` | ¿Y dónde cambia? |
+| `bk-frases` | ¿Cuántas frases ves? |
+| `bk-alta` | ¿Dónde está la nota más alta? |
+| `bk-descansa` | ¿En qué nota descansa? |
+| `bk-dentro` | Léelo por dentro, antes de tocarlo. |
+| `bk-unisono` | Las dos manos dicen lo mismo. |
+| `bk-separan` | Las manos se separan. Escucha a las dos. |
+| `bk-sigue` | Una mano empieza, y la otra la sigue. |
+| `bk-der` | Primero, la derecha sola. |
+| `bk-izq` | Primero, la izquierda sola. |
+| `bk-juntas` | Ahora, juntas. |
+| `bk-respira` | Respira donde termina la frase. |
+| `bk-cantar` | Ya la leíste. Ahora, hazla cantar. |
+| `bk-sinmirar` | Otra vez, sin mirar las manos. |
+| `bk-despacio` | Más despacio. Hay mucho que oír. |
+| `bk-pedazo` | Solo este pedazo. |
+| `bk-leyendo` | ¿La estás leyendo, o ya te la sabes? |
+| `bk-nueva` | Probemos con una que no conoces. |
+| `bk-ya` | Esta ya está. Vamos a la siguiente. |
+| `bk-vuelve` | Esta la dejamos descansar. Mañana vuelve. |
+| `bk-dias` | Esta ya la tocaste hace días. ¿Sigue ahí? |
+| `bk-bien` | Bien leída. |
+| `bk-largo` | Cuida el largo de cada nota. |
+| `bk-voces` | Que las dos voces pesen igual. |
+| `bk-sencilla` | Sencilla no quiere decir fácil. |
+| `bk-manana` | Hasta mañana, Daniel. |
 
 ## Hojas largas
 - Si no cabe, se parte en dos medias páginas. Al entrar a la de abajo, la de arriba ya cambia por lo que sigue. **Lo que viene siempre está a la vista** y nada se desplaza mientras lee.

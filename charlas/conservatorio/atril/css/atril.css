@@ -38,6 +38,7 @@
 .at-comentar p{font:600 clamp(25px,3.7vh,33px)/1.22 'Cormorant Garamond',serif;max-width:860px;text-wrap:balance}
 .at-cara{width:104px;height:104px;flex:none;border-radius:50%;border:2px solid var(--oro);background:#26304f url(../img/bach-medallon.webp) 0 0/400% 100%}
 .at-cara[data-boca="1"]{background-position:33.333% 0}.at-cara[data-boca="2"]{background-position:66.667% 0}
+.at-cara[data-quien=bartok]{background-image:url(../img/bartok-medallon.webp)}
 .at-cara.callada{width:74px;height:74px;border-color:var(--linea)}
 /* aprender */
 .at-pie>.at-aprender{flex-direction:column;gap:6px}
