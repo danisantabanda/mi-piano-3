@@ -2,7 +2,7 @@
 /* Más componentes de ejercicio, sobre los de ejercicios.js: las cinco velas (calentamiento), zonas del teclado, la estatua y Sansón.
    Sirven a cualquier clase: no dicen nada, la voz la pone la clase. */
 (()=>{
-const {$,S,now,hasta,dorm,cuando,programa,anim,ve,brilla,cual,turno,toca,abreFila,cierraFila,suelto,dedo,solo,son}=M;
+const {$,S,now,hasta,dorm,cuando,programa,anim,ve,brilla,cual,turno,toca,abreFila,cierraFila,suelto,dedo,solo,son,dice}=M;
 /* dónde queda una tecla en la pantalla de 1600×900 */
 const sitio=n=>{const e=$('#esc').getBoundingClientRect(),r=$('#kb').getBoundingClientRect(),z=e.width/1600,t=M.tec[n];return t?(r.left-e.left)/z+(parseFloat(t.style.left)+parseFloat(t.style.width)/2)/100*r.width/z:null};
 /* ---------- las cinco velas: cada dedo enciende la suya. dedos={nota:dedo} ---------- */
@@ -62,13 +62,14 @@ E.nombre=()=>S.quien==='david'?'David':'Sarah';
 /* ---------- grupos de teclas negras: de a dos o de a tres. Sirven todas las del grupo, en cualquier orden ---------- */
 const GRUPO=n=>{const c=n%12,b=n-c;return c===1||c===3?[b+1,b+3]:[6,8,10].includes(c)?[b+6,b+8,b+10]:null};
 E.gruposDe=k=>Object.keys(M.tec).map(Number).filter(n=>n%12===(k===2?1:6)).map(GRUPO).filter(g=>g.every(n=>M.tec[n]));
-E.grupo=async(k,{ej,hab='grupo-'+k,luz=true,guia,de,cada}={})=>{const L=de?[de]:E.gruposDe(k),f=abreFila({ej,tipo:'busca',hab,guia:guia||(luz?'tecla':'oido')}),pide=E.invita();let g=null,c=0,ult=now(),t0=now(),pista=luz,mal=0;const ya=new Set;
+/* avisa: {abajo,arriba}, dos voces; si toca un grupo que sí es de ese tamaño pero en otra parte, se le dice hacia dónde ir (Daniel, 25-dic: antes no pasaba nada) */
+E.grupo=async(k,{ej,hab='grupo-'+k,luz=true,guia,de,cada,avisa}={})=>{let dicho=-9;const lejos=n=>{if(!avisa||!de||now()-dicho<4||n>=de[0]&&n<=de[de.length-1])return;dicho=now();ult=now();dice(n>de[0]?avisa.abajo:avisa.arriba,0).catch(()=>{})};const L=de?[de]:E.gruposDe(k),f=abreFila({ej,tipo:'busca',hab,guia:guia||(luz?'tecla':'oido')}),pide=E.invita();let g=null,c=0,ult=now(),t0=now(),pista=luz,mal=0;const kbd=(M.tec[61]||M.tec[49]).parentNode;kbd.classList.add('negras');const ya=new Set;
   const pon=()=>brilla(g?g.filter(n=>!ya.has(n)):pista?L.flat():-1);turno('nino');pon();if(!luz)cual(true);
   M.oir((n,t,v,fz)=>{if(c>=k||ya.has(n))return;ult=t;const G=GRUPO(n),ok=!!G&&G.length===k&&(g?g.includes(n):L.some(x=>x.includes(n)));f.nota('grupo:'+k,n,{ok,luz:pista?1:0,fuerza:fz});
-    if(!ok){if(++mal>1&&!pista){pista=true;f.ayuda(1);cual(false)}pon();return}if(!g){g=G;cual(false)}ya.add(n);c++;pon();cada&&cada(c,n,t);if(c>=k)brilla(-1)});
+    if(!ok){lejos(n);if(++mal>1&&!pista){pista=true;f.ayuda(1);cual(false)}pon();return}if(!g){g=G;cual(false)}ya.add(n);c++;pon();cada&&cada(c,n,t);if(c>=k)brilla(-1)});
   solo(async()=>{const G=L[(S.vezLibre++)%L.length];for(const n of G)await dedo(n,now()+.4,.32)});
   while(c<k){await cuando(()=>c>=k,.2);if(c>=k)break;const q=now()-ult;if(q>4.5&&!pista){pista=true;f.ayuda(1);cual(false);pon()}if(!c)await pide(now()-t0);else if(q>9){ult=now();await E.abreYa()}}
-  M.oir(null);brilla(-1);cual(false);await suelto(1.2);turno(null);cierraFila();return{mal}};
+  M.oir(null);brilla(-1);cual(false);kbd.classList.remove('negras');await suelto(1.2);turno(null);cierraFila();return{mal}};
 /* ---------- el tren: una locomotora y sus vagones. x es el centro de la locomotora; los vagones van a la izquierda ---------- */
 E.tren=({x=-400,y=632,s=.5}={})=>{const e=M.el($('#esc'),'suelto tren',`<div class="som"></div><img class="loco" src="${ruta('a/tren-loco.webp')}" alt="">`);$('#esc').insertBefore(e,$('#motas'));let X=x,V=[];const lugar=()=>`translate(${X}px,${y}px) scale(${s})`;e.style.transform=lugar();
   const mueve=(m,d,facil='linear')=>{const a=lugar();X=m;anim(e,[{transform:a},{transform:lugar()}],{d,easing:facil})};

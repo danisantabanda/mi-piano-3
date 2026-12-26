@@ -41,9 +41,14 @@
 .bl.pide{background:linear-gradient(#cfe0ff,#5b8cf5 55%,#2f62dc);box-shadow:inset 0 0 0 3px #1d3a8a,0 0 20px 6px rgba(70,125,255,.85);animation:pide 1.1s ease-in-out infinite;overflow:visible}
 .bl.pide.fuerte{animation-duration:.6s;box-shadow:inset 0 0 0 4px #1d3a8a,0 0 44px 18px rgba(90,145,255,1)}
 .bl.abajo,.bl.pide.abajo{background:linear-gradient(#ffdf7a,#eda915);box-shadow:inset 0 0 0 3px #a86f08,0 0 18px 4px rgba(255,190,40,.7);transform:translateY(6px);animation:none}
-.ng.abajo{background:linear-gradient(#e8b93c,#9a6e10);transform:translateY(6px)}
+/* la negra que hay que tocar también es azul (faltaba: lo encontró Daniel en la 0.3, 25-dic) */.ng.pide{background:linear-gradient(#3f6fe6,#5b8cf5 55%,#86acff);box-shadow:inset 0 0 0 3px #cfe0ff,0 0 20px 7px rgba(70,125,255,.9);animation:pideN 1.1s ease-in-out infinite}
+@keyframes pideN{50%{filter:brightness(1.18);box-shadow:inset 0 0 0 3px #fff,0 0 30px 12px rgba(70,125,255,.95)}}
+.ng.pide.leve{animation:none;background:linear-gradient(#5b7cc4,#8fb1f7);box-shadow:inset 0 0 0 3px #cfe0ff}
+.ng.abajo,.ng.pide.abajo{background:linear-gradient(#e8b93c,#9a6e10);box-shadow:0 0 16px 4px rgba(255,190,40,.6);transform:translateY(6px);animation:none}
 .bl.pide.leve{animation:none;background:linear-gradient(#f6f8ff,#b9cffc 60%,#8fb1f7);box-shadow:inset 0 0 0 3px #5b7cc4}
-.cual .bl:not(.abajo){animation:cual 1s ease-in-out infinite}
+.cual:not(.negras) .bl:not(.abajo){animation:cual 1s ease-in-out infinite}
+.cual.negras .ng:not(.abajo):not(.pide){animation:cualN 1s ease-in-out infinite}/* si la respuesta es una negra, laten las negras */
+@keyframes cualN{50%{box-shadow:inset 0 -46px 34px -14px rgba(90,140,255,.85)}}
 @keyframes cual{50%{box-shadow:inset 0 -90px 50px -24px rgba(70,125,255,.75)}}
 @keyframes pide{50%{filter:brightness(1.12);box-shadow:inset 0 0 0 3px #1d3a8a,0 0 32px 12px rgba(70,125,255,.95)}}
 /* la barra que dura: la tecla se llena de luz mientras se sostiene; la raya marca cada tic */

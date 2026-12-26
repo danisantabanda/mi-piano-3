@@ -72,3 +72,12 @@ Un niño que tarda necesita entre 1,8 y 2,4 veces más tiempo. `E.tarde(minuto)`
 
 ## 8. Repertorio que descansa y vuelve
 Estrellita: 1.1, 1.2, **descansa en la 1.3**, vuelve por turnos en la 1.4 y descansa en la 1.5. Luna: 1.3, descansa en la 1.4, vuelve con la izquierda en la 1.5. Diabelli: finales (0.3), completo hasta el c. 8 (0.5), c. 1–16 (1.4), completo (1.5). Haydn: 0.4 y 0.5. Himno: 1.5. Una pieza solo vuelve si trae algo que antes no podía hacer.
+
+## De la revisión de la 0.3 (Daniel, 25-dic)
+- **Toda tecla que se pide se ve azul, también las negras.** El estilo solo existía para las blancas; ya está en `motor.css`. Antes de entregar, mirar una captura con la tecla pedida encendida.
+- Si el niño toca lo correcto en otra octava, no se queda en silencio: Tic le dice «Es más abajo» o «Es más arriba» (`E.grupo` con `avisa`).
+- Un concepto nuevo se presenta en este orden: se ve encendido, Tic lo toca, el niño lo toca, y luego lo busca en otro lugar.
+- El pulso empieza despacio (unas 70 por minuto) y luego sube.
+- Si la pantalla cuenta algo (un tren, un semáforo), se mueve con lo que toca el niño y termina en un final que se entiende: «¡Llegamos!».
+- La lección tiene una historia pequeña de principio a fin (el tren perdió sus vagones y trae una música).
+- La obra se nombra en voz y el niño la toca por pedazos y después completa.
