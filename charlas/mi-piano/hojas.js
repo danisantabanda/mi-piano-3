@@ -84,4 +84,10 @@ const Hojas=(()=>{
     g+=caja(44,102,b,0);
     let c=cab(150,2,'La casita del DO','Dibuja quién vive en la casita, y coloréala.')+`<g fill="#fff" stroke="${T}" stroke-width="1.4" stroke-linejoin="round"><path d="M136 190V174H146V198"/><path d="M52 210V278H158V210"/><path d="M42 214L105 172L168 214L162 219L105 181L48 219Z"/><circle cx="105" cy="199" r="6.5"/><path d="M62 278V240a11 11 0 0 1 22 0V278"/><circle cx="79.5" cy="259" r="1.2"/><rect x="96" y="220" width="52" height="46" rx="2.5"/></g>${tx(122,274.4,'aquí vive…',4.6,{c:G})}`;
     g+=caja(150,132,c,1);return cierra(g+fin('Un lápiz y todos tus colores.'))}
-  return{'0.1':h01,'0.2':h02,'0.3':h03,'1.2':h12,'1.3':h13,'1.4':h14,'1.5':h15,'0.4':h04,'0.5':h05}})();
+  /* 1.6 · encerrar los saltos, y dibujarlos */
+  const N5={DO:-2,RE:-1,MI:0,FA:1,SOL:2};
+  function h16(n){let g=arriba(n,'Clase 1.6 · Paso o salto'),s=5.6;const J=[['DO','MI'],['MI','FA'],['MI','SOL'],['RE','DO'],['SOL','MI'],['FA','SOL'],['DO','MI'],['MI','RE']];
+    let a=cab(44,1,'¿Dónde salta?','Encierra en un círculo los saltos. Los pasos, no.');[0,1].forEach(r=>{const y0=72+r*41,B=y0+4*s;a+=penta(y0,s);for(let i=0;i<4;i++){const x=58+i*35.5,[p,q]=J[r*4+i];a+=suelta(x-6.5,B,s,N5[p],{f:T})+suelta(x+8,B,s,N5[q],{f:T});if(i)a+=`<path d="M${x-18} ${y0}V${B}" stroke="${T}" stroke-width=".7"/>`;if(!r&&!i)a+=`<ellipse class="aro" cx="${x+.8}" cy="${B-1}" rx="16.5" ry="13" fill="none" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="120"/>`}});g+=caja(44,114,a,0);
+    let c=cab(162,2,'Dibuja los saltos','Repasa las grises. Después dibújalas tú, en el renglón de abajo.');s=6;const Q=['DO','MI','MI','SOL'];for(const [y0,v] of [[190,1],[238,0]]){c+=penta(y0,s);const B=y0+4*s;Q.forEach((q,i)=>{const x=62+i*34;c+=v?suelta(x,B,s,N5[q],{f:GR,c:GR}):`<circle cx="${x}" cy="${B-N5[q]*s/2}" r=".9" fill="${GR}"/>`;c+=tx(x,B+14,q,5.4)});c+=`<path d="M113 ${y0}V${B}" stroke="${T}" stroke-width=".7"/>`}
+    g+=caja(162,120,c,1);return cierra(g+fin('Un lápiz, y un color para los círculos.'))}
+  return{'1.6':h16,'0.1':h01,'0.2':h02,'0.3':h03,'1.2':h12,'1.3':h13,'1.4':h14,'1.5':h15,'0.4':h04,'0.5':h05}})();

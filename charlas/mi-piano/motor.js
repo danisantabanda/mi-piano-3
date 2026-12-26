@@ -8,7 +8,7 @@ host.innerHTML=`<div id="esc"><div class="capa" id="cF"></div><div class="capa" 
 <div id="plano"></div><div id="libro"><div id="cam"><svg id="sL" viewBox="0 0 1600 900"></svg><img id="pluma" src="a/pluma.webp" alt=""></div></div><div id="guia"></div><div id="sol"></div><div id="papel"></div>
 <div id="med"><div class="v" id="vN"></div><div class="v" id="vM"></div></div><canvas id="estela" width="800" height="450"></canvas><div id="tic"></div><div id="noche"></div>
 <div id="cart"><i></i><span></span></div><div id="teclado"><div id="kb"></div></div><div id="velo"></div><div id="negro"></div><div id="marcaM"><img src="a/logo-m.webp" alt=""><p></p></div></div>`;
-const S={quien:'sarah',mirar:false,pausa:false,habla:null,cara:'b',organo:false,clase:null,act:-1,tocadas:0};
+const S={timbre:null,quien:'sarah',mirar:false,pausa:false,habla:null,cara:'b',organo:false,clase:null,act:-1,tocadas:0};
 function medir(){const W=host.clientWidth,H=host.clientHeight,k=Math.min(W/1600,H/900),w=Math.floor(1600*k),h=Math.floor(900*k),e=$('#esc').style;e.left=Math.round((W-w)/2)+'px';e.top=Math.round((H-h)/2)+'px';e.transform=`scale(${w/1600},${h/900})`}
 addEventListener('resize',medir);
 /* ---------- audio ---------- */
@@ -36,6 +36,15 @@ function piano(n,v=.85,at=0,fino=S.fino){const z=ZP.reduce((a,b)=>Math.abs(b-n)<
 function organo(n){const t=now(),g=ac.createGain(),f=440*2**((n-69)/12),O=[];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.09);g.connect(bus.organo);
   for(const [h,v] of [[.5,.10],[1,.30],[2,.16],[3,.07],[4,.08],[6,.02],[8,.025]])for(const d of [-1.5,1.5]){const o=ac.createOscillator(),q=ac.createGain();o.type=h<=1?'triangle':'sine';o.frequency.value=f*h;o.detune.value=d*(h>1?1.3:1);q.gain.value=v*.5;o.connect(q);q.connect(g);o.start(t);O.push(o)}
   const x={g,stop(at){for(const o of O)try{o.stop(at)}catch(e){}},corta(){g.gain.cancelScheduledValues(now());g.gain.setTargetAtTime(0,now(),.09);x.stop(now()+.7)}};O.forEach(o=>{fuentes.add(o);o.onended=()=>fuentes.delete(o)});return x}
+/* marimba: la lámina de madera y su cuarto armónico; se apaga sola, aunque la tecla siga abajo */
+function marimba(n,v=.8,at=0){const t=Math.max(at||0,now()),g=ac.createGain(),f=440*2**((n-69)/12),O=[],z=Math.min(1.5,Math.max(.5,1.15*2**((60-n)/24)));g.gain.value=v*.95;g.connect(bus.piano);
+  for(const [h,a,d] of [[1,.95,z],[4,.26,z*.32],[9.9,.09,.07]]){const o=ac.createOscillator(),q=ac.createGain();o.type='sine';o.frequency.value=f*h;q.gain.setValueAtTime(0,t);q.gain.linearRampToValueAtTime(a,t+.003);q.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(q);q.connect(g);o.start(t);o.stop(t+d+.05);O.push(o);fuentes.add(o);o.onended=()=>fuentes.delete(o)}
+  return{g,stop(at){for(const o of O)try{o.stop(at)}catch(e){}},corta(){}}}
+/* con qué suena el teclado ahora (Daniel, 25-dic: que haya cambios de sonido). S.organo, S.timbre='marimba' o el piano */
+const voz=(n,v,at,fino)=>S.organo?organo(n):S.timbre==='marimba'?marimba(n,v,at):piano(n,v,at,fino);
+/* sorpresitas para recuperar la atención: tocan a la puerta, y el resorte de un salto */
+function golpes3(at,k=3){for(let i=0;i<k;i++){const t=at+i*.27;tono('fx',170,t,.13,1.5,'sine',85);tono('fx',420,t,.05,.6,'triangle',190);tono('fx',1300,t,.014,.35,'square')}return at+k*.27}
+const resorte=(at=now())=>{tono('fx',260,at,.24,.4,'sine',900);tono('fx',520,at+.02,.18,.12,'triangle',1500)};
 /* pad de fondo: bucle sin costura */
 let pad=null;
 function padEntra(k,v=.1,bajo=900){padSale(1.4);const t=now(),g=ac.createGain(),f=ac.createBiquadFilter(),s=ac.createBufferSource();s.buffer=buf[k];s.loop=true;s.loopStart=.2;s.loopEnd=.2+(PADS[k]||buf[k].duration-.25);f.type='lowpass';f.frequency.setValueAtTime(bajo,t);f.frequency.exponentialRampToValueAtTime(9000,t+2.4);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+1.8);s.connect(f);f.connect(g);g.connect(bus.voz);s.start(t,.2);pad={g,s,f,k}}
@@ -120,7 +129,7 @@ function rango(a=60,b=72,nombres){const q=a+'-'+b+(nombres||'');if(rang===q)retu
 let oye=null,oyeS=null,barra=null,golpes=[],sordo=0;const viv={};
 /* un aporreo no es tocar: cinco teclas en un tercio de segundo suenan suaves, se cuentan aparte y no llegan al ejercicio */
 function baja(n,v=.85,fz=null){if(!ac||S.pausa)return;/* algunos pianos mandan la nota otra vez antes de soltarla: se suelta y suena de nuevo */if(viv[n]){if(fz===null)return;sube(n)}/* sin un piano que mida la fuerza, suena como lo pide el ejercicio */if(fz===null&&S.toque)v=S.toque;const t=now();golpes=golpes.filter(g=>t-g<.33);golpes.push(t);const apo=golpes.length>=5;
-  viv[n]=S.organo?organo(n):piano(n,apo?.3:v,0,S.fino||fz!==null);viv[n].t=t;if(tec[n])tec[n].classList.add('abajo');S.tocadas++;if(S.alTocar)S.alTocar(n);
+  viv[n]=voz(n,apo?.3:v,0,S.fino||fz!==null);viv[n].t=t;if(tec[n])tec[n].classList.add('abajo');S.tocadas++;if(S.alTocar)S.alTocar(n);
   if(apo){if(t>sordo&&fila)fila.aporreo();sordo=t+.6;return}if(t<sordo)return;if(oye)oye(n,t,v,fz);else previa={n,t,v,fz,voz:!!S.habla}}
 /* la nota que llegó un poquito antes de empezar a escuchar (mientras la voz todavía habla, o justo al cambiar de turno) no se pierde: se entrega al abrir (Daniel, 25-dic: «toca como hacer dos veces») */
 let previa=null;const oirYa=(f,g,vale=()=>true)=>{const p=previa;previa=null;oye=f;oyeS=g||null;if(p&&now()-p.t<(p.voz?1.6:.35)&&vale(p.n))setTimeout(()=>{if(oye===f)f(p.n,p.t,p.v,p.fz)},0)};
@@ -145,7 +154,7 @@ function vacia(){barra=null;for(const e of kb.querySelectorAll('.dura.on')){e.cl
 async function dedo(n,t,d=.5,v=.75){await hasta(t);baja(n,v);await hasta(t+d);sube(n)}
 const solo=f=>{if(S.mirar)f().catch(e=>{if(!(e instanceof Fuera))console.error(e)})};
 /* el maestro toca: la tecla se enciende dorada con el sonido */
-function toca(n,at,d,v=.8,luz=true){if(luz&&S.salta)salta(n,at);programa(at,t=>{const s=S.organo?organo(n):piano(n,v);if(s.corta)programa(t+d,()=>s.corta());else{s.g.gain.setTargetAtTime(0,t+d,.14);s.stop(t+d+.9)}if(luz&&tec[n])tec[n].classList.add('abajo')});if(luz)programa(at+d-.07,()=>{if(tec[n]&&!viv[n])tec[n].classList.remove('abajo')})}
+function toca(n,at,d,v=.8,luz=true){if(luz&&S.salta)salta(n,at);programa(at,t=>{const s=voz(n,v);if(s.corta)programa(t+d,()=>s.corta());else{s.g.gain.setTargetAtTime(0,t+d,.14);s.stop(t+d+.9)}if(luz&&tec[n])tec[n].classList.add('abajo')});if(luz)programa(at+d-.07,()=>{if(tec[n]&&!viv[n])tec[n].classList.remove('abajo')})}
 /* ---------- voces ---------- */
 const TX={},GAN={};let turnoVoz=0;
 /* el letrero nunca tapa una cara (Daniel, 25-dic): si la caja cae sobre la cabeza de alguien, se corre a un lado */
@@ -161,16 +170,17 @@ let fila=null;const nadie={nota(){},suelta(){},omitida(){},silencio(){},ritmo(){
 function abreFila(o){if(fila)fila.cerrar('completo');fila=S.mirar||S.prueba||!S.clase?nadie:Registro.abrir({nino:S.quien,clase:S.clase.reg,escena:`${S.clase.id}.${S.act+1}`,intento:1,...o});return fila}
 const cierraFila=(f='completo')=>{if(fila)fila.cerrar(f);fila=null};
 /* ---------- limpiar ---------- */
-function limpia(){vuelta++;$("#esc").classList.remove("velas","letrero-alto");prog=[];cierraFila('cortado');for(const s of fuentes)try{s.stop()}catch(e){}fuentes.clear();padSale(.05);for(const k in viv)delete viv[k];vacia();oye=oyeS=null;S.habla=null;S.organo=false;S.fino=false;S.alTocar=null;S.toque=0;for(const k in tec)tec[k].classList.remove('abajo','pide','fuerte');cual(false);turno(null);$('#cart').classList.remove('on');
+function limpia(){vuelta++;$("#esc").classList.remove("velas","letrero-alto");prog=[];cierraFila('cortado');for(const s of fuentes)try{s.stop()}catch(e){}fuentes.clear();padSale(.05);for(const k in viv)delete viv[k];vacia();oye=oyeS=null;S.habla=null;S.organo=false;S.timbre=null;S.fino=false;S.alTocar=null;S.toque=0;for(const k in tec)tec[k].classList.remove('abajo','pide','fuerte');cual(false);turno(null);$('#cart').classList.remove('on');
   for(const q of ['#plano','#libro','#guia','#sol','#noche','#velo','#negro','#marcaM','#cam','#pluma'])$(q).getAnimations().forEach(a=>a.cancel());$('#plano').innerHTML='';$('#sL').innerHTML='';$('#cam').querySelectorAll('.bk,.ex').forEach(e=>e.remove());$('#papel').classList.remove('on');$('#med').classList.remove('on');$('#papel').dataset.k='';
   S.tic=S.salta=false;K.casa=null;K.pose=null;K.lat=-9;K.on=false;K.estela=0;K.de=null;K.x=-250;gente({},0);document.querySelectorAll('#esc .suelto').forEach(e=>e.remove());chis=[];CAM={x:800,y:450,z:1};viaje=null;numeros();rango(60,72)}
 /* ---------- correr una clase ---------- */
+/* Daniel, 25-dic: «hacia los 20 minutos cerramos amable, y si algo, le toca repetirla» */const TOPE=20*60;
 let pedido=0;
 async function prepara(c){await Promise.all([carga(c.packs),...(c.fotos||[]).map(foto),...(c.gente||[]).map(viste)]);Object.assign(TX,c.tx||{})}
-async function corre(c,i=0,{alMomento,fin}={}){const mio=++pedido;S.clase=c;await prepara(c);if(mio!==pedido)return;S.pausa=false;limpia();S.firme=!!c.firme;c.limpia&&c.limpia();S.ini=now();host.classList.add('ve');medir();await new Promise(r=>setTimeout(r,30));if(mio!==pedido)return;
-  try{for(let k=i;k<c.moms.length;k++){S.act=k;S.salto=k===i;alMomento&&alMomento(k);await c.moms[k][1](S.salto);cierraFila()}S.act=-1;fin&&fin()}catch(e){if(!(e instanceof Fuera))throw e}}
+async function corre(c,i=0,{alMomento,fin,corta}={}){const mio=++pedido;S.clase=c;await prepara(c);if(mio!==pedido)return;S.pausa=false;limpia();S.firme=!!c.firme;c.limpia&&c.limpia();S.ini=now();host.classList.add('ve');medir();await new Promise(r=>setTimeout(r,30));if(mio!==pedido)return;
+  try{for(let k=i;k<c.moms.length;k++){S.act=k;S.salto=k===i;alMomento&&alMomento(k);await c.moms[k][1](S.salto);cierraFila();/* cierre amable: la clase se corta entre dos momentos, nunca en medio de uno */if(corta&&k<c.moms.length-2&&now()-S.ini>TOPE){S.act=-1;return corta()}}S.act=-1;fin&&fin()}catch(e){if(!(e instanceof Fuera))throw e}}
 function para(){pedido++;limpia();S.act=-1;S.clase=null}
 async function pausar(v=!S.pausa){if(!ac)return;S.pausa=v;host.getAnimations({subtree:true}).forEach(a=>v?a.playState==='running'&&(a.pause(),a.p=1):a.p&&(a.p=0,a.play()));if(v)await ac.suspend();else await ac.resume()}
 rango();medir();cuadro();
-return{numeros,$,el,S,K,GENTE,TX,GAN,buf,bus,viv,host,medir,abre,carga,trae,foto,viste,son,tono,piano,padEntra,padSale,get pad(){return pad},set pads(p){PADS=p},Fuera,hasta,dorm,cuando,programa,anim,ve,fondo,cam,plano,sinPlano,gente,volar,late,clic,campanitas,chispas,rango,baja,sube,suelto,brilla,pide,cual,turno,teclas,llena,vacia,dedo,solo,toca,dice,calla,abreFila,cierraFila,limpia,prepara,corre,para,pausar,now,
+return{TOPE,golpes3,resorte,numeros,$,el,S,K,GENTE,TX,GAN,buf,bus,viv,host,medir,abre,carga,trae,foto,viste,son,tono,piano,padEntra,padSale,get pad(){return pad},set pads(p){PADS=p},Fuera,hasta,dorm,cuando,programa,anim,ve,fondo,cam,plano,sinPlano,gente,volar,late,clic,campanitas,chispas,rango,baja,sube,suelto,brilla,pide,cual,turno,teclas,llena,vacia,dedo,solo,toca,dice,calla,abreFila,cierraFila,limpia,prepara,corre,para,pausar,now,
   get ac(){return ac},get tec(){return tec},get fila(){return fila},oirYa,oir(f,g){oye=f;oyeS=g||null;previa=null},get barra(){return barra},get oye(){return oye}}})();

@@ -2,9 +2,9 @@
 /* La entrada de cada día y el cuaderno de páginas. Tres teclas mandan: DO abre, SI vuelve, RE avanza. Toda orden se dice con voz. */
 (()=>{
 const {$,S,K,now,hasta,dorm,cuando,programa,anim,ve,fondo,cam,gente,teclas,dice,padEntra,padSale,son,toca,chispas,campanitas,brilla,turno,rango,calla}=M;
-const RUTA={david:['0.1','0.2','0.3','0.4','0.5','1.1','1.2','1.3','1.4','1.5'],sarah:['1.1','1.2','1.3','1.4','1.5']};
-const TIT={'0.1':'Llega Tic','0.2':'Arriba y abajo','0.3':'Trenes de dos y tres','0.4':'Fuerte y suave','0.5':'La casita del DO','0.6':'La vecina RE','0.7':'Eco y estatua','0.8':'Mi primer concierto','1.1':'El cuaderno de Bach','1.2':'El sonido largo','1.3':'El silencio','1.4':'Cinco dedos, cinco notas','1.5':'El DO del medio'};
-const FOTO={'0.1':'puerta-abierta','1.1':'4-pluma','1.2':'organo-1','1.3':'luna','0.2':'jardin','0.3':'estacion','1.4':'salon','1.5':'galeria','0.4':'salita','0.5':'casita-foto'},LISTAS=['0.1','0.2','0.3','0.4','0.5','1.1','1.2','1.3','1.4','1.5'],REG={'0.1':'u00-p001','0.2':'u00-p002','0.3':'u00-p003','1.1':'u01-l001','1.2':'u01-l002','1.3':'u01-l003','1.4':'u01-l004','1.5':'u01-l005','0.4':'u00-p004','0.5':'u00-p005'};
+const RUTA={david:['0.1','0.2','0.3','0.4','0.5','1.1','1.2','1.3','1.4','1.5','1.6'],sarah:['1.1','1.2','1.3','1.4','1.5','1.6']};
+const TIT={'0.1':'Llega Tic','0.2':'Arriba y abajo','0.3':'Trenes de dos y tres','0.4':'Fuerte y suave','0.5':'La casita del DO','0.6':'La vecina RE','0.7':'Eco y estatua','0.8':'Mi primer concierto','1.1':'El cuaderno de Bach','1.2':'El sonido largo','1.3':'El silencio','1.4':'Cinco dedos, cinco notas','1.5':'El DO del medio','1.6':'Paso o salto'};
+const FOTO={'0.1':'puerta-abierta','1.1':'4-pluma','1.2':'organo-1','1.3':'luna','0.2':'jardin','0.3':'estacion','1.4':'salon','1.5':'galeria','1.6':'puerta-dorada','0.4':'salita','0.5':'casita-foto'},LISTAS=['0.1','0.2','0.3','0.4','0.5','1.1','1.2','1.3','1.4','1.5','1.6'],REG={'0.1':'u00-p001','0.2':'u00-p002','0.3':'u00-p003','1.1':'u01-l001','1.2':'u01-l002','1.3':'u01-l003','1.4':'u01-l004','1.5':'u01-l005','1.6':'u01-l006','0.4':'u00-p004','0.5':'u00-p005'};
 /* ---------- lo que se recuerda ---------- */
 const LL='mi-piano-app-v1',nuevo=()=>({v:1,portada:null,ninos:{sarah:{hechas:{},sigue:null,cuaderno:false},david:{hechas:{},sigue:null,cuaderno:false}}});
 let real=null,demo=null;
@@ -109,9 +109,17 @@ const DEMO={primera:()=>nuevo(),dia:()=>{const e=nuevo();e.portada='2000-01-01';
 window.Inicio={FOTO,lee,guarda,estado,sigue,otro,TIT,REG,RUTA,LISTAS,hoy,set demo(k){demo=k?DEMO[k]():null},get demo(){return demo},borrar(){real=nuevo();guarda()},
   /* papá deja el cuaderno en una clase: las de antes quedan hechas, y de ahí en adelante, por hacer. Lo tocado (Registro) no cambia */
   deja(q,c){const n=lee().ninos[q],R=RUTA[q],k=R.indexOf(c);if(k<0)return false;R.forEach((x,i)=>{if(i<k){if(!n.hechas[x]||n.hechas[x]===hoy())n.hechas[x]='2000-01-01'}else delete n.hechas[x]});n.sigue=null;guarda();return true},
+  /* se acabó el tiempo: la próxima vez empieza esta misma clase, desde el comienzo. A la tercera se da por hecha, para que nadie se quede atrapado (repetir una o dos veces, Daniel, 23-dic). Devuelve si le toca otra vez */
+  corta(q,c){const n=lee().ninos[q],K=n.cortes=n.cortes||{};if(n.hechas[c])return false;K[c]=(K[c]||0)+1;n.sigue=null;if(K[c]>2)n.hechas[c]=hoy();guarda();return K[c]<3},
   hecha(q,c){const n=lee().ninos[q];if(!n.hechas[c])n.hechas[c]=hoy();n.sigue=null;guarda()},avanza(q,c,m){const n=lee().ninos[q];n.sigue={c,m,dia:hoy()};guarda()}};
 window.CLASES=window.CLASES||{};
 const corta=()=>{mus=null;$('#esc').classList.remove('port');mitades(false);flechas(false);libro=null;sonando=[]};
+/* el cierre amable de cualquier clase: se celebra lo tocado, se guarda, y ya. Nadie le dice que le faltó */
+CLASES.amable={id:'amable',tit:'Cierre amable',packs:['base','inicio'],fotos:['mesa','abierto','cerrado','hojas'],gente:['b'],moms:[['Por hoy',async()=>{const {tic,otra}=App.amable,h=tic;fondo('mesa',.8);cam(800,450,1);teclas(false);padEntra('pad-vela',.1);
+  const c=M.el($('#esc'),'suelto',h?'<img src="a/hojas.webp" alt="" style="position:absolute;left:500px;top:150px;width:600px">':'<img src="a/abierto.webp" alt="" style="position:absolute;inset:0;width:1600px;height:900px"><img src="a/cerrado.webp" alt="" style="position:absolute;inset:0;width:1600px;height:900px;opacity:0">'+`<svg viewBox="0 0 1600 900" style="position:absolute;inset:0;width:1600px;height:900px">${E.ORLA(528,440)}<text x="1077" y="385" font-family="Georgia,serif" font-style="italic" font-weight="700" fill="#3b2412" text-anchor="middle" font-size="${TIT[App.fin.id].length>16?32:42}">${TIT[App.fin.id]}</text>${E.ORLA(1077,440)}</svg>`);c.style.cssText='inset:0;opacity:0;transform-origin:50% 45%;z-index:0';$('#esc').insertBefore(c,$('#sol'));anim(c,[{opacity:0,transform:'translateY(-90px) scale(.72)'},{opacity:1,transform:'translateY(-90px) scale(.8)'}],{d:1.1});
+  if(h){M.volar(1290,250,.95,1.3);campanitas(now()+.6)}await dorm(1.1);await dice(h?'F-amable':'Y-amable',.3);if(otra)await dice(h?'F-otraclase':'Y-otravez',.3);rango(60,72);teclas(true,'medio');await dice(h?'F-guarda':'Y-cierra',.05);await E.libres(1,{ej:'amable'});await dorm(.3);teclas(false);
+  if(!h){const [a,z,v]=c.children;ve(v,0,.3);son('pagina','fx',0,.45);anim(a,[{opacity:1,transform:'scaleX(1)'},{opacity:0,transform:'scaleX(.5)'}],{d:.7});anim(z,[{opacity:0,transform:'scaleX(1.5)'},{opacity:1,transform:'none'}],{d:.7,delay:250,fill:'both'})}chispas(800,400,46);campanitas(now()+.2);await dorm(1.2);
+  await dice(h?'J-pronto':S.quien==='david'?'pronto-d':'pronto-s',.4);ve('#noche',1,2);padSale(2.4);await dorm(2.1)}]]};
 CLASES.inicio={id:'inicio',tit:'Inicio',packs:['base','inicio'],fotos:['portada','marca','mesa','abierto','cerrado','hojas','logo-m','cara-sarah','cara-david','puerta-abierta','organo-1','4-pluma'],gente:['b'],limpia:corta,moms:[
 ['La entrada',async()=>portada()],
 ['Primera vez',async()=>portada()],

@@ -152,7 +152,7 @@ let hojaN=-1;const pagina=n=>{if(n===hojaN)return;if(n===1&&hojaN===0)M.son('pag
 const limpiaPartitura=()=>document.querySelectorAll('#papel .nt').forEach(g=>marca(g.dataset.i,''));
 const grave=(n,at,d,v)=>programa(at,t=>{const s=piano(n,v);s.g.gain.setTargetAtTime(0,t+d*.96,.12);s.stop(t+d+.9)});
 /* la canción a su paso: el niño lleva la melodía y el maestro lo sigue con la mano izquierda y la octava. [i0,i1) en notas */
-async function cancion(i0,i1,{ej,b0=.72,luz='compas',hoja=true,doble=OB.doble??.2,dura=false,tipo='obra',hab=OB.hab,cierra=true}={}){const f=abreFila({ej,tipo,hab,guia:hoja?'partitura':'tecla'});const juntos=paciencia(f);let i=i0,b=b0,ant=null,ult=now()+.3;const dt=[],L=OB.mel,IZQ=OB.acc,VU=OB.vuelta;let desde=0,fin=0;
+async function cancion(i0,i1,{ej,b0=.72,luz='compas',hoja=true,doble=OB.doble??.2,dura=false,tipo='obra',hab=OB.hab,cierra=true,ayuda=[2,4.5]}={}){const f=abreFila({ej,tipo,hab,guia:hoja?'partitura':'tecla'});const juntos=paciencia(f);let i=i0,b=b0,ant=null,ult=now()+.3;const dt=[],L=OB.mel,IZQ=OB.acc,VU=OB.vuelta;let desde=0,fin=0;
   const da=k=>luz!=='no'&&(luz==='todas'||luz==='compas'&&L[k][1]%2===0||k===i0);
   turno('nino');if(hoja){marca(i,'tuya');pagina(Math.floor(L[i][1]/VU))}if(luz!=='no')M.brilla(L[i][0]);
   M.oirYa((n,t,v,fz)=>{if(i>=i1)return;const [e,q,d]=L[i];/* todavía es silencio: no cuenta */if(t<desde){f.nota(null,n,{fuerza:fz});return}f.nota(e,n,{luz:M.pide(e),fuerza:fz});if(n!==e){if(!juntos(i,e,t))return;n=e}ult=t;if(ant&&q-ant.q>.7){const x=(t-ant.t)/(q-ant.q);dt.push(x);if(x<1.6)b=Math.max(.42,Math.min(1.1,b*.6+x*.4))}ant={t,q};
@@ -161,7 +161,7 @@ async function cancion(i0,i1,{ej,b0=.72,luz='compas',hoja=true,doble=OB.doble??.
     const hu=Math.round(sig-q-d),fs=t+(q+d-q)*b;if(hu>0){/* el silencio dura lo suyo: puño, y la música sigue debajo */const h=i;for(let k=0;k<hu;k++){programa(fs+k*b,()=>{if(!k)puno(hu*b);f.silencio();if(hoja)marca(`s${h}-${k}`,'suena')});programa(fs+(k+1)*b-.04,()=>hoja&&marca(`s${h}-${k}`,'ya'))}desde=fs+(hu-.4)*b;ult=fs+hu*b}
     i++;brilla(-1);if(i<i1){const esp=hu>0?fs-t+(hu-.4)*b:0;programa(t+esp,()=>{if(hoja)marca(h1,'tuya')});const h1=i;if(hoja&&L[i][1]&&L[i][1]%VU===0){const g=L[i][1]/VU;programa(t+Math.max(.3,esp-.5*b),()=>pagina(g))}if(da(i)){const k=i;programa(t+Math.max(.13,esp),()=>{if(i===k)brilla(L[k][0])})}}else if(hu>0)fin=fs+hu*b},(n,t)=>{if(dura&&M.barra&&M.barra.n===n)M.vacia()},n=>n===L[i0][0]);
   solo(async()=>{let u=now()+.5;for(let k=i0;k<i1;k++){const [n,q,d]=L[k];await dedo(n,u,d*b0*.88,.75);u+=((k+1<L.length?L[k+1][1]:q+d)-q)*b0}});
-  const pide=invita();while(i<i1){await cuando(()=>i>=i1,.1);const z=now()-ult;if(i>=i1)break;const e=L[i][0];if(z>2&&!M.pide(e)){brilla(e);f.ayuda(1)}if(z>4.5)brilla(e,true);await pide(z)}
+  const pide=invita();while(i<i1){await cuando(()=>i>=i1,.1);const z=now()-ult;if(i>=i1)break;const e=L[i][0];if(z>ayuda[0]&&!M.pide(e)){brilla(e);f.ayuda(1)}if(z>ayuda[1])brilla(e,true);await pide(z)}
   brilla(-1);await cuando(()=>!Object.keys(M.viv).length,Math.max(1.2,2*b));if(fin>now())await hasta(fin);M.vacia();M.oir(null);turno(null);cierraFila();if(cierra)await dorm(.3);dt.sort((x,y)=>x-y);return dt[dt.length>>1]||b0}
 /* a tempo con Tic: el pulso no espera; el niño se vuelve a subir cuando pueda */
 const aTempo=(b,o)=>conTic(()=>aTempoUna(b,o),r=>S.firme?r:r?99:0,S.firme?OB.mel.filter(x=>!(o.maestro&&o.maestro(x[1]))).length:1,o.maestro?null:()=>cancion(0,OB.mel.length,{ej:o.ej+'-despacio',b0:b*1.15,luz:'todas',dura:o.dura}));

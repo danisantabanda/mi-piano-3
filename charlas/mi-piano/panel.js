@@ -23,7 +23,7 @@ function nino(q){const L=I.RUTA[q].filter(c=>PIDE[c]).slice(-12),con=L.filter(c=
 const tocado=()=>`<div class="dos">${nino('sarah')}${nino('david')}</div><p class="ley">Cada barra es una clase: abajo, las notas que pide; en dorado, las que ya tocó. Toca una barra para ver sus datos. «Sola» es sin tecla azul y sin muestra. Lograda: 8 de cada 10. Dominada: lo repite otro día.</p>
 <footer><button data-a="copia">Guardar copia</button><label tabindex="0">Unir copia<input type="file" accept=".json,application/json" hidden></label><button data-a="hojas">Hojas para imprimir</button><button data-a="borra">Empezar de cero</button><span role="status">${st.aviso}</span></footer>`;
 /* ---------- lecciones ---------- */
-const estado=(q,c)=>!lista(c)?'En preparación':I.lee().ninos[q].hechas[c]?'Hecha':'Lista';
+const estado=(q,c)=>!lista(c)?'En preparación':I.lee().ninos[q].hechas[c]?'Hecha':(I.lee().ninos[q].cortes||{})[c]?'Por repetir':'Lista';
 function lecciones(){const U=UNIDADES[st.uni],c=st.lec,q=st.quien;
   return`<div class="lec"><nav aria-label="Unidades">${UNIDADES.map((u,i)=>`<button data-uni="${i}" class="${i===st.uni?'on':''}"><b>${u[0]}</b><span>${u[1]}</span></button>`).join('')}</nav>
   <div class="rej">${U[2].map(k=>{const e=estado(q,k);return`<button data-lec="${k}" ${lista(k)?'':'disabled'} class="${k===c?'on':''}">${I.FOTO[k]?`<img src="${ruta(`a/${I.FOTO[k]}.webp`)}" alt="">`:'<i>♪</i>'}<b>${k}</b><span>${TIT[k]}</span><small>${e}</small></button>`}).join('')}</div>
