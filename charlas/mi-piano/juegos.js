@@ -21,13 +21,13 @@ E.velas=(dedos,{y=498,numeros=true}={})=>{const V=Object.keys(dedos).map(()=>M.e
 const ZONA={a:n=>n>=67,b:n=>n<62},blancas=n=>![1,3,6,8,10].includes(n%12);
 const teclasZona=(z,d,h)=>Object.keys(M.tec).map(Number).filter(n=>blancas(n)&&n>=d&&n<=h);
 E.zona=async(z,n,{ej,hab='arriba-abajo',luz=true,guia,de,cada}={})=>{const D=de||(z==='a'?[72,84]:[48,59]),L=teclasZona(z,...D),f=abreFila({ej,tipo:'busca',hab,guia:guia||(luz?'tecla':'oido')}),pide=E.invita();let c=0,ult=now(),t0=now(),pista=luz,mal=0;const pon=()=>brilla(pista?L:-1);turno('nino');pon();if(!luz)cual(true);
-  M.oir((k,t,v,fz)=>{if(c>=n)return;const ok=ZONA[z](k);f.nota('zona:'+z,k,{ok,luz:pista?1:0,fuerza:fz});ult=t;if(!ok){mal++;if(!pista){pista=true;cual(false);pon()}return}c++;cada&&cada(c,k,t);if(c>=n){brilla(-1);cual(false)}});
+  M.oirYa((k,t,v,fz)=>{if(c>=n)return;const ok=ZONA[z](k);f.nota('zona:'+z,k,{ok,luz:pista?1:0,fuerza:fz});ult=t;if(!ok){mal++;if(!pista){pista=true;cual(false);pon()}return}c++;cada&&cada(c,k,t);if(c>=n){brilla(-1);cual(false)}});
   solo(async()=>{for(let i=0;i<n;i++)await dedo(L[(i*2+1)%L.length],now()+.45,.35)});
   while(c<n){await cuando(()=>c>=n,.2);if(c>=n)break;const q=now()-ult;if(q>4.5&&!pista){pista=true;f.ayuda(1);cual(false);pon()}if(!c)await pide(now()-t0);else if(q>9){ult=now();await E.abreYa()}}
-  M.oir(null);brilla(-1);cual(false);await suelto(1.2);turno(null);cierraFila();return{mal}};
+  M.oir(null);brilla(-1);cual(false);turno(null);await suelto(1.2);cierraFila();return{mal}};
 /* ---------- la estatua: toca libre y, cuando sale el puño, se queda quieto. luz: lo que brilla en el silencio ---------- */
 E.estatua=async(rondas,{ej,quieto=3,alCallar,alVolver,puno=true}={})=>{let k=0;for(const n of rondas){const f=abreFila({ej:`${ej}-${++k}`,tipo:'libre',hab:'estatua',guia:'voz'}),pide=E.invita();let c=0,ult=now(),t0=now(),fase=0,mueve=0;turno('nino');cual(true);
-  M.oir((x,t,v,fz)=>{ult=t;f.nota(null,x,{fuerza:fz});if(fase)mueve++;else c++});
+  M.oirYa((x,t,v,fz)=>{ult=t;f.nota(null,x,{fuerza:fz});if(fase)mueve++;else c++});
   solo(async()=>{const q=[60,64,67,72,71,67,64,62];for(let i=0;i<n;i++)await dedo(q[(i+k)%8],now()+.16,.24)});
   while(c<n){await cuando(()=>c>=n,.2);if(!c)await pide(now()-t0);else if(now()-ult>7)break}
   /* sale el puño. Si algo suena, el silencio empieza otra vez, sin regaño y hasta dos veces */
@@ -65,11 +65,11 @@ E.gruposDe=k=>Object.keys(M.tec).map(Number).filter(n=>n%12===(k===2?1:6)).map(G
 /* avisa: {abajo,arriba}, dos voces; si toca un grupo que sí es de ese tamaño pero en otra parte, se le dice hacia dónde ir (Daniel, 25-dic: antes no pasaba nada) */
 E.grupo=async(k,{ej,hab='grupo-'+k,luz=true,guia,de,cada,avisa}={})=>{let dicho=-9;const lejos=n=>{if(!avisa||!de||now()-dicho<4||n>=de[0]&&n<=de[de.length-1])return;dicho=now();ult=now();dice(n>de[0]?avisa.abajo:avisa.arriba,0).catch(()=>{})};const L=de?[de]:E.gruposDe(k),f=abreFila({ej,tipo:'busca',hab,guia:guia||(luz?'tecla':'oido')}),pide=E.invita();let g=null,c=0,ult=now(),t0=now(),pista=luz,mal=0;const kbd=(M.tec[61]||M.tec[49]).parentNode;kbd.classList.add('negras');const ya=new Set;
   const pon=()=>brilla(g?g.filter(n=>!ya.has(n)):pista?L.flat():-1);turno('nino');pon();if(!luz)cual(true);
-  M.oir((n,t,v,fz)=>{if(c>=k||ya.has(n))return;ult=t;const G=GRUPO(n),ok=!!G&&G.length===k&&(g?g.includes(n):L.some(x=>x.includes(n)));f.nota('grupo:'+k,n,{ok,luz:pista?1:0,fuerza:fz});
+  M.oirYa((n,t,v,fz)=>{if(c>=k||ya.has(n))return;ult=t;const G=GRUPO(n),ok=!!G&&G.length===k&&(g?g.includes(n):L.some(x=>x.includes(n)));f.nota('grupo:'+k,n,{ok,luz:pista?1:0,fuerza:fz});
     if(!ok){lejos(n);if(++mal>1&&!pista){pista=true;f.ayuda(1);cual(false)}pon();return}if(!g){g=G;cual(false)}ya.add(n);c++;pon();cada&&cada(c,n,t);if(c>=k)brilla(-1)});
   solo(async()=>{const G=L[(S.vezLibre++)%L.length];for(const n of G)await dedo(n,now()+.4,.32)});
   while(c<k){await cuando(()=>c>=k,.2);if(c>=k)break;const q=now()-ult;if(q>4.5&&!pista){pista=true;f.ayuda(1);cual(false);pon()}if(!c)await pide(now()-t0);else if(q>9){ult=now();await E.abreYa()}}
-  M.oir(null);brilla(-1);cual(false);kbd.classList.remove('negras');await suelto(1.2);turno(null);cierraFila();return{mal}};
+  M.oir(null);brilla(-1);cual(false);kbd.classList.remove('negras');turno(null);await suelto(1.2);cierraFila();return{mal}};
 /* ---------- el tren: una locomotora y sus vagones. x es el centro de la locomotora; los vagones van a la izquierda ---------- */
 E.tren=({x=-400,y=632,s=.5}={})=>{const e=M.el($('#esc'),'suelto tren',`<div class="som"></div><img class="loco" src="${ruta('a/tren-loco.webp')}" alt="">`);$('#esc').insertBefore(e,$('#motas'));let X=x,V=[];const lugar=()=>`translate(${X}px,${y}px) scale(${s})`;e.style.transform=lugar();
   const mueve=(m,d,facil='linear')=>{const a=lugar();X=m;anim(e,[{transform:a},{transform:lugar()}],{d,easing:facil})};
@@ -89,18 +89,18 @@ E.semaforo=({x=1330,y=150}={})=>{const e=M.el($('#esc'),'suelto',`<svg viewBox="
   const q=c=>e.querySelector(c),luz=v=>{const a=q('.ro'),b=q('.ve');a.style.fill=v==='rojo'?'#ff4a4a':'#5b2028';b.style.fill=v==='verde'?'#4fdc74':'#1f4a2c';a.style.filter=v==='rojo'?'drop-shadow(0 0 22px #ff5a5a)':'';b.style.filter=v==='verde'?'drop-shadow(0 0 22px #57e67c)':''};
   return{verde:()=>luz('verde'),rojo:()=>luz('rojo'),apaga:()=>luz(),async quita(){ve(e,0,.4);await dorm(.4);e.remove()}}};
 /* ---------- fuerte y suave. k: 's' (pluma) o 'f' (tambor). Vale cualquier tecla. Sin piano que mida la fuerza, todo vale; al tercer intento, también ---------- */
-const FUERZA={s:z=>z<=70,f:z=>z>=64},TOQUE={s:.3,f:1};
+const FUERZA={s:z=>z<=80,f:z=>z>=54},TOQUE={s:.3,f:1};
 E.signo=({x=800,y=250,d=290}={})=>{const S0={s:['pluma','#bcd2ff','#5b8cf5'],f:['tambor','#ffc3b8','#d9434a']},L={};for(const k in S0){const [n,c,b]=S0[k],e=M.el($('#esc'),'suelto signo',`<img src="${ruta(`a/col-${n}.webp`)}" alt="">`);e.style.cssText=`left:${x-d/2}px;top:${y-d/2}px;width:${d}px;height:${d}px;background:${c};border-color:${b}`;L[k]=e}
   let ya=null;return{pon(k){for(const q in L)ve(L[q],q===k?1:0,.3);if(k&&k!==ya)anim(L[k],[{transform:'scale(.7)'},{transform:'scale(1)'}],{d:.4,easing:'cubic-bezier(.3,1.4,.5,1)'});ya=k},
     /* la pluma se mece; el tambor salta */golpe(k=ya){if(!k)return;anim(L[k],k==='s'?[{translate:'0 0',rotate:'0deg'},{translate:'0 -14px',rotate:'-5deg'},{translate:'0 0',rotate:'0deg'}]:[{scale:1},{scale:1.2},{scale:.97},{scale:1}],{d:k==='s'?.8:.32,fill:'none'})},quita(){for(const q in L)ve(L[q],0,.3)}}};
 E.fuerza=async(k,n,{ej,hab='fuerte-suave',guia='voz',signo,cada}={})=>{const f=abreFila({ej,tipo:'busca',hab,guia}),pide=E.invita();let c=0,mal=0,ult=now();const t0=now();turno('nino');cual(true);S.toque=TOQUE[k];
-  M.oir((x,t,v,fz)=>{if(c>=n)return;ult=t;const ok=fz===null||fz===undefined||FUERZA[k](fz);f.nota('fuerza:'+k,x,{ok,luz:mal>1?1:0,fuerza:fz});if(!ok&&++mal<3){/* se muestra lo que falta: la pluma o el tambor */signo&&signo.pon(k);return}mal=0;c++;signo&&signo.golpe(k);cada&&cada(c,x,t);if(c>=n)cual(false)});
+  M.oirYa((x,t,v,fz)=>{if(c>=n)return;ult=t;const ok=fz===null||fz===undefined||FUERZA[k](fz);f.nota('fuerza:'+k,x,{ok,luz:mal>1?1:0,fuerza:fz});if(!ok&&++mal<3){/* se muestra lo que falta: la pluma o el tambor */signo&&signo.pon(k);return}mal=0;c++;signo&&signo.golpe(k);cada&&cada(c,x,t);if(c>=n)cual(false)});
   solo(async()=>{const q=[60,64,67,62,65,60];for(let i=0;i<n;i++)await dedo(q[(i+S.vezLibre)%6],now()+.45,k==='s'?.42:.3);S.vezLibre++});
   while(c<n){await cuando(()=>c>=n,.2);if(c>=n)break;if(!c)await pide(now()-t0);else if(now()-ult>9){ult=now();await E.abreYa()}}
-  M.oir(null);cual(false);await suelto(1.2);S.toque=0;turno(null);cierraFila();return{mal}};
+  M.oir(null);cual(false);turno(null);await suelto(1.2);S.toque=0;cierraFila();return{mal}};
 /* ---------- buscar una nota en cualquier casa del teclado. menos: la que acaba de tocar ---------- */
 E.busca=async(nombre,{ej,hab='nota-'+nombre.toLowerCase(),guia='voz',menos=null,al}={})=>{const L=Object.keys(M.tec).map(Number).filter(n=>E.nom(n)===nombre),f=abreFila({ej,tipo:'busca',hab,guia}),pide=E.invita();let va=null,mal=0,pista=false,t0=now(),ult=t0;const luz=k=>{pista=true;f.ayuda(k);cual(false);brilla(L.filter(n=>n!==menos))};turno('nino');cual(true);
-  M.oir((n,t,v,fz)=>{if(va!==null)return;ult=t;const ok=L.includes(n);f.nota('cualquier:'+nombre,n,{ok,luz:pista?1:0,fuerza:fz});if(!ok){if(++mal>1&&!pista)luz(1);return}va=n;brilla(-1);cual(false);al&&al(n,t)});
+  M.oirYa((n,t,v,fz)=>{if(va!==null)return;ult=t;const ok=L.includes(n);f.nota('cualquier:'+nombre,n,{ok,luz:pista?1:0,fuerza:fz});if(!ok){if(++mal>1&&!pista)luz(1);return}va=n;brilla(-1);cual(false);al&&al(n,t)});
   solo(async()=>{const o=L.filter(n=>n!==menos);await dedo(o[(S.vezLibre++)%o.length],now()+.6,.5)});
   while(va===null){await cuando(()=>va!==null,.2);if(va!==null)break;const z=now()-ult;if(z>5&&!pista)luz(1);await pide(now()-t0)}
   M.oir(null);brilla(-1);cual(false);await suelto(1.4);turno(null);cierraFila();return va};

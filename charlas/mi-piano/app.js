@@ -43,7 +43,7 @@ function reposo(){M.para();M.host.classList.remove('ve');muestraM().then(()=>{if
 /* ---------- el piano de verdad ---------- */
 M.midi=false;M.hayMidi=!!navigator.requestMIDIAccess;
 const cable=()=>$('#cable').classList.toggle('ve',M.hayMidi&&!M.midi&&donde==='inicio');
-if(M.hayMidi)navigator.requestMIDIAccess().then(m=>{const c=()=>{let k=0;m.inputs.forEach(i=>{k++;i.onmidimessage=e=>{const [s,n,v]=e.data,t=s&240;if(t!==144&&t!==128)return;const on=t===144&&v>0;if(donde==='reposo'||donde===null){if(on)despierta();return}if(modo==='1.1'){if(cur)cur.midi(n,on?v:0)}else if(!S.mirar){if(on)M.baja(n,.35+v/127*.65,v);else M.sube(n)}}});M.midi=k>0;cable()};c();m.onstatechange=c}).catch(()=>{M.hayMidi=false;cable()});
+if(M.hayMidi)navigator.requestMIDIAccess().then(m=>{const c=()=>{let k=0;m.inputs.forEach(i=>{k++;i.onmidimessage=e=>{const [s,n,v]=e.data,t=s&240;if(t!==144&&t!==128)return;const on=t===144&&v>0;if(donde==='reposo'||donde===null){if(on)despierta();return}if(modo==='1.1'){if(cur)cur.midi(n,on?v:0)}else if(!S.mirar){if(on)M.baja(n,.06+.94*(v/127)**.9,v);else M.sube(n)}}});M.midi=k>0;cable()};c();m.onstatechange=c}).catch(()=>{M.hayMidi=false;cable()});
 /* ---------- barra de papá, para revisar ---------- */
 const bar=$('#barra'),bt=(t,f,p=bar)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{b.blur();if(AC)AC.resume();f()};p.appendChild(b);return b},sep=(p=bar)=>{const e=document.createElement('div');e.className='sep';p.appendChild(e)};
 let pausa=false;const abre=f=>{despertado=true;$('#logo').classList.add('no');$('#logo').classList.remove('pide');ac().resume();pausa=false;S.pausa=false;f()};
@@ -60,7 +60,7 @@ const mmss=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 /* ---------- panel de papá: sello de la esquina, tres segundos ---------- */
 let ap=null;const sl=$('#sello'),suelta=()=>{clearTimeout(ap);sl.classList.remove('apr')};sl.addEventListener('pointerdown',()=>{sl.classList.add('apr');ap=setTimeout(()=>{suelta();panel()},3000)});for(const x of ['pointerup','pointerleave','pointercancel'])sl.addEventListener(x,suelta);sl.addEventListener('keydown',e=>{if(e.key==='Enter')panel()});
 /* pulsaciones que pide cada clase, contadas sin repeticiones (equipo/estudios/progresion-musical.md) */
-const PIDE={'0.1':120,'0.2':214,'0.3':195,'0.4':189,'0.5':203,'0.6':180,'0.7':210,'0.8':240,'1.1':295,'1.2':355,'1.3':357,'1.4':377,'1.5':395};
+const PIDE={'0.1':120,'0.2':214,'0.3':195,'0.4':238,'0.5':203,'0.6':180,'0.7':210,'0.8':240,'1.1':295,'1.2':355,'1.3':357,'1.4':377,'1.5':395};
 const abrePanel=Panel.crea({P:$('#panel'),PIDE,momentos:c=>c==='1.1'?T11:CLASES[c].moms.map(m=>m[0]),
   entrar(c,m,q,guarda){Casa.papa=false;S.quien=q;S.mirar=false;abre(()=>clase(c,m,{deInicio:guarda,dePanel:true}))},cerrar(){Casa.papa=false;if(pausa)bP.onclick()}});
 function panel(o){Casa.papa=true;if(!pausa&&donde&&donde!=='reposo')bP.onclick();abrePanel(o)}

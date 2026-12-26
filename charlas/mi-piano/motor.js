@@ -30,7 +30,8 @@ function nivel(k){if(niv[k])return niv[k];const d=buf[k].getChannelData(0),p=Mat
 function son(k,b,at,vol=1,rate=1,off=0){const s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf[k];s.playbackRate.value=rate;g.gain.value=vol;s.connect(g);g.connect(bus[b]);s.start(Math.max(at||0,now()),off);fuentes.add(s);s.onended=()=>fuentes.delete(s);s.g=g;return s}
 function tono(b,f,at,d,v,tipo='sine',f2){const o=ac.createOscillator(),g=ac.createGain();o.type=tipo;o.frequency.setValueAtTime(f,at);if(f2)o.frequency.exponentialRampToValueAtTime(f2,at+d);g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v,at+.002);g.gain.exponentialRampToValueAtTime(.0001,at+d);o.connect(g);g.connect(bus[b]);o.start(at);o.stop(at+d+.02);fuentes.add(o);o.onended=()=>fuentes.delete(o)}
 const ZP=[36,39,42,45,48,51,54,57,60,63,66,69,72,75];
-function piano(n,v=.85,at=0){const z=ZP.reduce((a,b)=>Math.abs(b-n)<Math.abs(a-n)?b:a);return son('p'+z,'piano',at,v,2**((n-z)/12))}
+/* suave de verdad: otra grabación del mismo piano, tocada pasito (q36…q75). La usan las clases que lo piden (S.fino) y el piano MIDI */
+function piano(n,v=.85,at=0,fino=S.fino){const z=ZP.reduce((a,b)=>Math.abs(b-n)<Math.abs(a-n)?b:a);return son((fino&&v<.45&&buf['q'+z]?'q':'p')+z,'piano',at,v,2**((n-z)/12))}
 /* órgano: registros de 8, 4, 2⅔ y 2 pies; dura mientras la tecla esté abajo */
 function organo(n){const t=now(),g=ac.createGain(),f=440*2**((n-69)/12),O=[];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.09);g.connect(bus.organo);
   for(const [h,v] of [[.5,.10],[1,.30],[2,.16],[3,.07],[4,.08],[6,.02],[8,.025]])for(const d of [-1.5,1.5]){const o=ac.createOscillator(),q=ac.createGain();o.type=h<=1?'triangle':'sine';o.frequency.value=f*h;o.detune.value=d*(h>1?1.3:1);q.gain.value=v*.5;o.connect(q);q.connect(g);o.start(t);O.push(o)}
@@ -118,9 +119,11 @@ function rango(a=60,b=72,nombres){const q=a+'-'+b+(nombres||'');if(rang===q)retu
   for(const n in tec){const e=tec[n];e.addEventListener('pointerdown',ev=>{ev.preventDefault();try{e.setPointerCapture(ev.pointerId)}catch(x){}if(!S.mirar)baja(+n)});for(const x of ['pointerup','pointercancel','lostpointercapture'])e.addEventListener(x,()=>{if(!S.mirar)sube(+n)})}}
 let oye=null,oyeS=null,barra=null,golpes=[],sordo=0;const viv={};
 /* un aporreo no es tocar: cinco teclas en un tercio de segundo suenan suaves, se cuentan aparte y no llegan al ejercicio */
-function baja(n,v=.85,fz=null){if(!ac||S.pausa||viv[n])return;/* sin un piano que mida la fuerza, suena como lo pide el ejercicio */if(fz===null&&S.toque)v=S.toque;const t=now();golpes=golpes.filter(g=>t-g<.33);golpes.push(t);const apo=golpes.length>=5;
-  viv[n]=S.organo?organo(n):piano(n,apo?.3:v);viv[n].t=t;if(tec[n])tec[n].classList.add('abajo');S.tocadas++;if(S.alTocar)S.alTocar(n);
-  if(apo){if(t>sordo&&fila)fila.aporreo();sordo=t+.6;return}if(t<sordo)return;if(oye)oye(n,t,v,fz)}
+function baja(n,v=.85,fz=null){if(!ac||S.pausa)return;/* algunos pianos mandan la nota otra vez antes de soltarla: se suelta y suena de nuevo */if(viv[n]){if(fz===null)return;sube(n)}/* sin un piano que mida la fuerza, suena como lo pide el ejercicio */if(fz===null&&S.toque)v=S.toque;const t=now();golpes=golpes.filter(g=>t-g<.33);golpes.push(t);const apo=golpes.length>=5;
+  viv[n]=S.organo?organo(n):piano(n,apo?.3:v,0,S.fino||fz!==null);viv[n].t=t;if(tec[n])tec[n].classList.add('abajo');S.tocadas++;if(S.alTocar)S.alTocar(n);
+  if(apo){if(t>sordo&&fila)fila.aporreo();sordo=t+.6;return}if(t<sordo)return;if(oye)oye(n,t,v,fz);else previa={n,t,v,fz,voz:!!S.habla}}
+/* la nota que llegó un poquito antes de empezar a escuchar (mientras la voz todavía habla, o justo al cambiar de turno) no se pierde: se entrega al abrir (Daniel, 25-dic: «toca como hacer dos veces») */
+let previa=null;const oirYa=(f,g,vale=()=>true)=>{const p=previa;previa=null;oye=f;oyeS=g||null;if(p&&now()-p.t<(p.voz?1.6:.35)&&vale(p.n))setTimeout(()=>{if(oye===f)f(p.n,p.t,p.v,p.fz)},0)};
 function sube(n){const s=viv[n];if(!s)return;delete viv[n];if(tec[n])tec[n].classList.remove('abajo');if(fila)fila.suelta(n);if(oyeS)oyeS(n,now(),now()-s.t);if(s.corta)s.corta();else{s.g.gain.setTargetAtTime(0,now(),.14);s.stop(now()+.9)}}
 const suelto=(d=1.8)=>cuando(()=>!Object.keys(viv).length,d);
 const PC={z:59,a:60,w:61,s:62,e:63,d:64,f:65,t:66,g:67,y:68,h:69,u:70,j:71,k:72,o:73,l:74,p:75,'ñ':76,';':76};
@@ -153,7 +156,7 @@ let fila=null;const nadie={nota(){},suelta(){},omitida(){},silencio(){},ayuda(){
 function abreFila(o){if(fila)fila.cerrar('completo');fila=S.mirar||S.prueba||!S.clase?nadie:Registro.abrir({nino:S.quien,clase:S.clase.reg,escena:`${S.clase.id}.${S.act+1}`,intento:1,...o});return fila}
 const cierraFila=(f='completo')=>{if(fila)fila.cerrar(f);fila=null};
 /* ---------- limpiar ---------- */
-function limpia(){vuelta++;$("#esc").classList.remove("velas","letrero-alto");prog=[];cierraFila('cortado');for(const s of fuentes)try{s.stop()}catch(e){}fuentes.clear();padSale(.05);for(const k in viv)delete viv[k];vacia();oye=oyeS=null;S.habla=null;S.organo=false;S.alTocar=null;S.toque=0;for(const k in tec)tec[k].classList.remove('abajo','pide','fuerte');cual(false);turno(null);$('#cart').classList.remove('on');
+function limpia(){vuelta++;$("#esc").classList.remove("velas","letrero-alto");prog=[];cierraFila('cortado');for(const s of fuentes)try{s.stop()}catch(e){}fuentes.clear();padSale(.05);for(const k in viv)delete viv[k];vacia();oye=oyeS=null;S.habla=null;S.organo=false;S.fino=false;S.alTocar=null;S.toque=0;for(const k in tec)tec[k].classList.remove('abajo','pide','fuerte');cual(false);turno(null);$('#cart').classList.remove('on');
   for(const q of ['#plano','#libro','#guia','#sol','#noche','#velo','#negro','#marcaM','#cam','#pluma'])$(q).getAnimations().forEach(a=>a.cancel());$('#plano').innerHTML='';$('#sL').innerHTML='';$('#cam').querySelectorAll('.bk,.ex').forEach(e=>e.remove());$('#papel').classList.remove('on');$('#med').classList.remove('on');$('#papel').dataset.k='';
   S.tic=S.salta=false;K.casa=null;K.pose=null;K.lat=-9;K.on=false;K.estela=0;K.de=null;K.x=-250;gente({},0);document.querySelectorAll('#esc .suelto').forEach(e=>e.remove());chis=[];CAM={x:800,y:450,z:1};viaje=null;numeros();rango(60,72)}
 /* ---------- correr una clase ---------- */
@@ -165,4 +168,4 @@ function para(){pedido++;limpia();S.act=-1;S.clase=null}
 async function pausar(v=!S.pausa){if(!ac)return;S.pausa=v;host.getAnimations({subtree:true}).forEach(a=>v?a.playState==='running'&&(a.pause(),a.p=1):a.p&&(a.p=0,a.play()));if(v)await ac.suspend();else await ac.resume()}
 rango();medir();cuadro();
 return{numeros,$,el,S,K,GENTE,TX,GAN,buf,bus,viv,host,medir,abre,carga,trae,foto,viste,son,tono,piano,padEntra,padSale,get pad(){return pad},set pads(p){PADS=p},Fuera,hasta,dorm,cuando,programa,anim,ve,fondo,cam,plano,sinPlano,gente,volar,late,clic,campanitas,chispas,rango,baja,sube,suelto,brilla,pide,cual,turno,teclas,llena,vacia,dedo,solo,toca,dice,calla,abreFila,cierraFila,limpia,prepara,corre,para,pausar,now,
-  get ac(){return ac},get tec(){return tec},get fila(){return fila},oir(f,g){oye=f;oyeS=g||null},get barra(){return barra},get oye(){return oye}}})();
+  get ac(){return ac},get tec(){return tec},get fila(){return fila},oirYa,oir(f,g){oye=f;oyeS=g||null;previa=null},get barra(){return barra},get oye(){return oye}}})();

@@ -61,6 +61,8 @@ for n in(8,10,9,7,6,5,2,1):# manda la última: los saludos de la 1.1.1 son los d
     if k in('pad','noche','ambiente'):continue
     kk=k if re.fullmatch(r'p\d\d',k)else pre+k;SON[kk]=v
     if k in t:TX[kk]=t[k]
+# el piano pasito: Salamander Grand Piano (Alexander Holm, CC BY 3.0), capa 4 de 16
+for f in glob.glob(AQ+'piano-suave/q*.mp3'):SON[os.path.basename(f)[:-4]]=b64(f)
 for f in glob.glob(AQ+'voces/*.mp3'):SON[os.path.basename(f)[:-4]]=b64(f)
 TX.update(json.load(open(AQ+'textos.json')))
 PADS=json.load(open(C+'pads/pads.json'))
@@ -78,11 +80,11 @@ def fuerza(b):
   r=subprocess.run(['ffmpeg','-v','error','-i','pipe:0','-ac','1','-ar','16000','-f','s16le','-'],input=base64.b64decode(b),capture_output=True,check=True).stdout
   a=array.array('h',r);v=[math.sqrt(sum(x*x for x in a[i:i+800])/800)/32768 for i in range(0,len(a)-800,800)];m=max(v);v=[x for x in v if x>m*.2];z=math.sqrt(sum(x*x for x in v)/len(v)),max(abs(x)for x in a)/32768;json.dump(z,open(k,'w'));return z
 # ---------- un paquete por clase, y lo común aparte ----------
-SIEMPRE={'base':['hola-s','hola-d','bravo-s','bravo-d','pronto-s','pronto-d','t1','t2'],'1-2':['mz-hola-s','mz-hola-d','G-pdo','G-pre','G-pmi','H-do','H-re','H-mi',*[f'{t}-{n}'for t in('tan','taan')for n in(60,62,64)],'C-todavia'],'0-2':[f'ti-{n}'for n in(60,62,64,65,67,69,71,72)],'0-3':['ti-60','ti-62','ti-64'],'0-4':[],'0-5':[],'1-5':['I-essol','G-pdo','G-pre','G-pmi','P-tfa','P-tsol','H-do','H-re','H-mi','P-nfa','P-nsol'],'1-4':['I-esdo','mz-hola-s','mz-hola-d','G-pdo','G-pre','G-pmi','H-do','H-re','H-mi'],'1-3':['I-esmi','G-pdo','G-pre','G-pmi','H-do','H-re','H-mi']}
+SIEMPRE={'base':['hola-s','hola-d','bravo-s','bravo-d','pronto-s','pronto-d','t1','t2'],'1-2':['mz-hola-s','mz-hola-d','G-pdo','G-pre','G-pmi','H-do','H-re','H-mi',*[f'{t}-{n}'for t in('tan','taan')for n in(60,62,64)],'C-todavia'],'0-2':[f'ti-{n}'for n in(60,62,64,65,67,69,71,72)],'0-3':['ti-60','ti-62','ti-64'],'0-4':['ti-60','ti-62','ti-64','ti-67'],'0-5':[],'1-5':['I-essol','G-pdo','G-pre','G-pmi','P-tfa','P-tsol','H-do','H-re','H-mi','P-nfa','P-nsol'],'1-4':['I-esdo','mz-hola-s','mz-hola-d','G-pdo','G-pre','G-pmi','H-do','H-re','H-mi'],'1-3':['I-esmi','G-pdo','G-pre','G-pmi','H-do','H-re','H-mi']}
 def nombra(f):
   s=open(AQ+f).read();return{k for k in re.findall(r"'([\w-]+)'",s)if k in SON}
 usa={'inicio':nombra('inicio.js'),**{f[2:-3]:nombra(f)for f in sorted(os.path.basename(x)for x in glob.glob(AQ+'c-*.js'))}}
-base=nombra('ejercicios.js')|nombra('juegos.js')|nombra('motor.js')|set(SIEMPRE['base'])|{k for k in SON if re.fullmatch(r'p\d\d',k)}
+base=nombra('ejercicios.js')|nombra('juegos.js')|nombra('motor.js')|set(SIEMPRE['base'])|{k for k in SON if re.fullmatch(r'[pq]\d\d',k)}
 for p in usa:usa[p]|=set(SIEMPRE.get(p,[]))
 todas=[k for p in usa for k in usa[p]];base|={k for k in todas if todas.count(k)>1 and not k.startswith('pad-')}
 gan={}

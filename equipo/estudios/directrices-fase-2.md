@@ -81,3 +81,11 @@ Estrellita: 1.1, 1.2, **descansa en la 1.3**, vuelve por turnos en la 1.4 y desc
 - Si la pantalla cuenta algo (un tren, un semáforo), se mueve con lo que toca el niño y termina en un final que se entiende: «¡Llegamos!».
 - La lección tiene una historia pequeña de principio a fin (el tren perdió sus vagones y trae una música).
 - La obra se nombra en voz y el niño la toca por pedazos y después completa.
+
+## De la segunda vuelta de la 0.2 y de la 0.4 (Daniel, 25-dic)
+- **El teclado azul siempre escucha.** Los ejercicios abren con `M.oirYa`: la nota tocada mientras la voz termina de hablar cuenta. El marco azul se apaga apenas se completa, no un segundo después. Una nota MIDI repetida sin soltar también suena y cuenta.
+- **Tic canta** DO RE MI con el piano (`canta:'tic'` en `E.eco`, `E.ticCanta` en `alTocar`; notas `ti-60`…`ti-72`, hechas con `canta-tic.py`) e invita al niño a cantar.
+- **Suave de verdad:** `S.fino=true` usa la grabación pasito del mismo piano (`piano-suave/`, Salamander, capa 4). Con piano MIDI pasa siempre que se toca suave.
+- La obra va con partitura (`E.partitura({w,h,x,y})`), acompañada, comentada, y el niño hace siempre la misma parte, que se practica antes.
+- Ningún silencio del niño de más de 45 segundos: lo mide el simulador («avisos»).
+- Un fondo musical muy suave acompaña los ejercicios.

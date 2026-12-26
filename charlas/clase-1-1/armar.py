@@ -30,7 +30,7 @@ for N in range(1,11):
   js=r(js,'ac=new (window.AudioContext||webkitAudioContext)()','ac=C.ac()')
   js=r(js,'fin.connect(ac.destination)','fin.connect(C.salida())')
   js=r(js,'Object.entries(AUDIO)',f'Object.entries(CLASE.audio[{N}])')
-  js,k=re.subn(r'if\(navigator\.requestMIDIAccess\).*',"C.midi=(n,v)=>{if(mirar)return;if(v)baja(n,.35+v/127*.65);else sube(n)};",js);assert k==1
+  js,k=re.subn(r'if\(navigator\.requestMIDIAccess\).*',"C.midi=(n,v)=>{if(mirar)return;if(v){if(viv[n])sube(n);baja(n,.06+.94*(v/127)**.9)}else sube(n)};",js);assert k==1
   js,k=re.subn(r"act=-1;pinta\(\);\$\('#tapa h1'\).*?classList\.remove\('no'\)",'act=-1;C.sigue()',js);assert k==1,N
   js,k=re.subn(r'window\.__e=(\{.*\});',r'C.e=\1;',js);assert k==1
   q='quien=q;' if 'let quien' in js else ''
