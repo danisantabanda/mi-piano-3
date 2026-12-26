@@ -1,0 +1,12 @@
+[
+{"clase":"1.1","usa":{"i-eco3":"leer","r-negra":"leer","l-dore":"imitar","l-la":"imitar","r-blanca":"imitar"}},
+{"clase":"1.2","usa":{"r-blanca":"leer","l-dore":"leer","l-cinco":"imitar","i-eco3":"leer"}},
+{"clase":"1.3","usa":{"r-silencio":"leer","l-dore":"solo","m-turno":"imitar","i-eco5":"imitar","i-octavas":"imitar"}},
+{"clase":"1.4","usa":{"l-cinco":"leer","r-silencio":"leer","r-patron":"imitar","l-la":"imitar"}},
+{"clase":"1.5","usa":{"l-cinco":"leer","r-patron":"leer","r-blanca":"solo","m-turno":"leer","i-octavas":"leer","e-frase":"imitar"}},
+{"clase":"1.6","usa":{"l-paso":"leer","l-cinco":"leer","r-patron":"leer","i-eco5":"imitar","m-turno":"leer"}},
+{"clase":"1.7","usa":{"l-la":"leer","t-estira":"leer","l-renglon":"imitar"}},
+{"clase":"1.8","usa":{"i-frase":"leer","i-memoria":"imitar","l-paso":"leer"}},
+{"clase":"1.9","usa":{"l-renglon":"leer","e-frase":"leer","r-silencio":"solo"}},
+{"clase":"1.10","usa":{"l-pagina":"leer","e-aba":"leer","a-tarde":"leer"}}
+]

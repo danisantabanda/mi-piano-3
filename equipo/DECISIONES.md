@@ -185,3 +185,8 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
   Reparto: Diseño corrige clases, narrativa y propuesta única; Pedagogía, lectura, Bartók y borrador musical; Cerebro, curva, validación e informe. Material en `mi-piano-3-proyecto/fase-3/`.
 
 - 25-dic (Daniel: «Contestado! avancemos con las siguientes 5»; detalle según Diseño, en el Cuaderno de comentarios): vía libre para construir la 1.6 a la 1.10. El Himno a la alegría va en la 1.16. La canción de oído de la 1.8 es la Sorpresa de Haydn (DO DO MI MI SOL SOL MI), no «Cristo me ama». 1.7: suben al observatorio de la clase de Números; reforzar FA y SOL en pentagrama y piano. 1.9: calentamiento con variedad. Para todas: cambios de sonido (órgano, marimba), pad suave en DO bajo lo repetitivo y sorpresitas que recuperen la atención (golpes, la risa de Mozart).
+
+## 25-dic-2026 (22:09 Bogotá) · El horizonte pedagógico (encargo, sin decidir)
+- Daniel pide diseñar el año entero con puntos de referencia: Preludio, 1.1, 2.1 a 12.1 y 12.24 (mensaje `cmsg_019dLx5fuF4wCjbR1UsQgryoXx3rrDhk3khqfGDBqTWH4L`). Es propuesta, no producción, y no detiene la 1.6 a la 1.10.
+- El mapa vive en `equipo/horizonte/` (`habilidades.json`, `niveles.json`, `niveles.md`) y se revisa con `node herramientas/horizonte/verificar.js`. La página para él sale de `charlas/brujula/`.
+- Nada de ese mapa es regla hasta que él conteste sus seis decisiones.

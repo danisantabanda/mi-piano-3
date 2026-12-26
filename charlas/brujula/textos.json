@@ -1,0 +1,22 @@
+{"vuelven":[
+["Estrellita",[["1.1","guiada por la luz"],["1.4","de corrido"],["1.10","entera, mirando la página"],["3","con acordes en la izquierda"],["5","se muda a SOL"],["12.24","el bis, con las dos manos"]]],
+["Martinillo",[["2","la melodía"],["4","en la casa de SOL"],["5","perseguido: en canon"],["12.24","en el programa"]]],
+["La Sorpresa de Haydn",[["1.8","de oído"],["6","con las dos manos y el golpe"],["12.24","en el programa"]]],
+["Himno a la alegría",[["1.16","la primera frase"],["2","completo, con la derecha"],["4","mudado a SOL"],["10","con su puntillo, leído"],["12.24","en el programa"]]],
+["Köhler n.º 25",[["4","solo la melodía"],["7.1","con su izquierda"]]],
+["Minueto K. 2",[["9","los primeros ocho compases"],["10","la segunda parte"],["11","completo"],["12.24","cierra el concierto"]]]],
+"metodos":[
+["Bartók, Mikrokosmos","Problemas pequeños, uno por pieza. Las manos van juntas en unísono, luego en espejo, luego una imita a la otra. La melodía acompañada llega al final.","ese es nuestro orden para las dos manos, niveles 2 a 7."],
+["Suzuki","Se oye muchísimo antes de tocar, se toca de oído y se lee después. Lo aprendido nunca se abandona.","las canciones viejas vuelven, y cada pieza se oye antes de aprenderla."],
+["Faber y Alfred","Leer por notas guía e intervalos, con una novedad a la vez. En los dos, las corcheas llegan tarde: en el segundo o tercer libro.","notas faro en la 1.17, intervalos en el nivel 3 y corcheas leídas en la 3.13."],
+["Posiciones fijas","La crítica más repetida: si la mano se queda siempre en los mismos cinco dedos, el niño lee números y no notas.","la mano se muda de lugar desde el nivel 2, y los números de dedo se apagan poco a poco."],
+["Kodály, Orff y Gordon","Coinciden en el orden: oír, cantar o moverse, tocar, ponerle nombre y solo entonces verlo escrito.","es tu «primero tocan y luego entienden». Por eso cada peldaño se siembra antes de nombrarse."],
+["Hanon","Da resistencia, y muchos maestros lo critican porque aburre y puede tensar la mano. No hallamos estudios con niños.","gestos cortos, cantados y con historia, las cinco velas. Nunca velocidad como premio."]],
+"decisiones":[
+{"id":"clases","t":"¿Cuántas clases por nivel?","p":"Con 24 el niño tiene un concierto cada cuatro semanas y una puerta cada semana.","o":[["24","24, con una puerta cada seis"],["12","12, como estaba antes"]]},
+{"id":"meta","t":"¿Qué le prometemos a un niño que termina el año?","p":"","o":[["meta","La meta para todos, y el K. 2 completo como techo"],["k2","El K. 2 completo para todos"],["alto","Algo más ambicioso"]]},
+{"id":"puerta","t":"Si llega a la puerta y algo no le sale, ¿qué hacemos?","p":"Repetir una clase entera cansa; seguir como si nada deja huecos.","o":[["refuerzo","Una o dos clases cortas de refuerzo, y sigue"],["sigue","Sigue, y vuelve a aparecer más adelante"],["espera","No pasa hasta que le salga"]]},
+{"id":"corcheas","t":"¿Cuándo leen las corcheas?","p":"Las tocan de oído desde el Preludio. La pregunta es solo cuándo las ven escritas.","o":[["n3","En el nivel 3"],["n1","En la 1.13, como estaba planeado"]]},
+{"id":"repertorio","t":"¿Cuántas piezas nuevas por nivel?","p":"Después del nivel 1, que ya tiene las suyas.","o":[["dos","Dos o tres, y las viejas vuelven"],["cuatro","Cuatro"]]},
+{"id":"tierra","t":"¿Qué música de nuestra tierra tocan en el nivel 10?","p":"Tiene que ser tradicional o de un autor muerto hace más de 80 años.","o":[["tres","Tráiganme tres para oír"],["mia","Yo tengo una; la escribo abajo"]]},
+{"id":"todo","t":"De todo el camino","p":"Lo que te gusta, lo que sobra, lo que sueñas para la 12.24.","o":[]}]}
