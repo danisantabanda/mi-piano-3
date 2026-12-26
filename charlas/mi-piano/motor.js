@@ -37,11 +37,11 @@ function organo(n){const t=now(),g=ac.createGain(),f=440*2**((n-69)/12),O=[];g.g
   for(const [h,v] of [[.5,.10],[1,.30],[2,.16],[3,.07],[4,.08],[6,.02],[8,.025]])for(const d of [-1.5,1.5]){const o=ac.createOscillator(),q=ac.createGain();o.type=h<=1?'triangle':'sine';o.frequency.value=f*h;o.detune.value=d*(h>1?1.3:1);q.gain.value=v*.5;o.connect(q);q.connect(g);o.start(t);O.push(o)}
   const x={g,stop(at){for(const o of O)try{o.stop(at)}catch(e){}},corta(){g.gain.cancelScheduledValues(now());g.gain.setTargetAtTime(0,now(),.09);x.stop(now()+.7)}};O.forEach(o=>{fuentes.add(o);o.onended=()=>fuentes.delete(o)});return x}
 /* marimba: la lámina de madera y su cuarto armónico; se apaga sola, aunque la tecla siga abajo */
-function marimba(n,v=.8,at=0){const t=Math.max(at||0,now()),g=ac.createGain(),f=440*2**((n-69)/12),O=[],z=Math.min(1.5,Math.max(.5,1.15*2**((60-n)/24)));g.gain.value=v*.95;g.connect(bus.piano);
-  for(const [h,a,d] of [[1,.95,z],[4,.26,z*.32],[9.9,.09,.07]]){const o=ac.createOscillator(),q=ac.createGain();o.type='sine';o.frequency.value=f*h;q.gain.setValueAtTime(0,t);q.gain.linearRampToValueAtTime(a,t+.003);q.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(q);q.connect(g);o.start(t);o.stop(t+d+.05);O.push(o);fuentes.add(o);o.onended=()=>fuentes.delete(o)}
+function marimba(n,v=.8,at=0,CA){const t=Math.max(at||0,now()),g=ac.createGain(),f=440*2**((n-69)/12),O=[],z=Math.min(1.5,Math.max(.5,1.15*2**((60-n)/24)));g.gain.value=v*.95;g.connect(bus.piano);
+  for(const [h,a,d] of CA?[[1,.8,1.9],[2.76,.2,.9],[5.4,.09,.35]]:[[1,.95,z],[4,.26,z*.32],[9.9,.09,.07]]){const o=ac.createOscillator(),q=ac.createGain();o.type='sine';o.frequency.value=f*h;q.gain.setValueAtTime(0,t);q.gain.linearRampToValueAtTime(a,t+.003);q.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(q);q.connect(g);o.start(t);o.stop(t+d+.05);O.push(o);fuentes.add(o);o.onended=()=>fuentes.delete(o)}
   return{g,stop(at){for(const o of O)try{o.stop(at)}catch(e){}},corta(){}}}
-/* con qué suena el teclado ahora (Daniel, 25-dic: que haya cambios de sonido). S.organo, S.timbre='marimba' o el piano */
-const voz=(n,v,at,fino)=>S.organo?organo(n):S.timbre==='marimba'?marimba(n,v,at):piano(n,v,at,fino);
+/* con qué suena el teclado ahora (Daniel, 25-dic: que haya cambios de sonido). S.organo, S.timbre='marimba' o 'cajita' (de música), o el piano */
+const voz=(n,v,at,fino)=>S.organo?organo(n):S.timbre?marimba(n,v,at,S.timbre==='cajita'):piano(n,v,at,fino);
 /* sorpresitas para recuperar la atención: tocan a la puerta, y el resorte de un salto */
 function golpes3(at,k=3){for(let i=0;i<k;i++){const t=at+i*.27;tono('fx',170,t,.13,1.5,'sine',85);tono('fx',420,t,.05,.6,'triangle',190);tono('fx',1300,t,.014,.35,'square')}return at+k*.27}
 const resorte=(at=now())=>{tono('fx',260,at,.24,.4,'sine',900);tono('fx',520,at+.02,.18,.12,'triangle',1500)};

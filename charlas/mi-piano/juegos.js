@@ -57,6 +57,21 @@ E.turnos=async(mias,{ej,b=.6,min=.45,max=.8,luz='todas',hoja=false,alCompas}={})
 E.sitio=sitio;
 /* la salida del niño lento: si ya va por este minuto, la clase se salta las vueltas de refuerzo. Nunca lo que toca solo, la canción ni el cierre */
 /* ---------- piezas que se repiten en las clases (desde la 1.6) ---------- */
+/* lo que toda clase usa: posiciones, dedos y cuentas */
+E.comun=(()=>{const CERCA={s:1.24,y:1180},MZ={s:1.06,y:1090};return{CERCA,MZ,DOS:{b:{x:440,...CERCA},m:{x:1190,...MZ}},n2:k=>S.quien==='david'?k+'-d':k+'-s',L1:s=>s.map(n=>Array.isArray(n)?n:[n,1]),D:[60,62,64,65,67,65,64,62,60],SAL:[60,64,67,64,60],DER:{60:1,62:2,64:3,65:4,67:5},IZQ:{48:5,50:4,52:3,53:2,55:1},mas:(o,k)=>Object.fromEntries(Object.entries(o).map(([n,d])=>[+n+k,d])),sube:(s,k)=>s.map(n=>n+k),F:(o,a,z)=>o.mel.slice(a,z).map(([n,,d])=>[n,d]),papelDe(o){E.obra(o);E.partitura();E.limpiaPartitura();E.pagina(0)},
+  /* un escenario con Bach detrás del teclado (o del papel, con x:170) */lugar:n=>(o={},d=.9)=>{M.fondo(n,d);M.gente({b:{x:470,s:.74,y:800,...o}},d)},solos:(n,d=.9)=>{M.fondo(n,d);M.gente({},d)},FOTOS:['sarah-puno','david-puno','banco',...['sarah','david'].flatMap(q=>[...[0,1,2,3,4].map(i=>`${q}-e${i}`),q+'-mano'])]}})();
+/* leer: primero la muestra y luego solo. L=lista de compases; numeros mientras se aprende */
+E.leer=async(L,{ej,hab='lectura',numeros=E.comun.DER,salta=()=>false}={})=>{M.numeros(numeros);for(let i=0;i<L.length;i++){if(salta(i))continue;E.frase(L[i],{k:ej+i});await dorm(.45);if(!i)await dice('H-leer',0);await E.eco(L[i],{ej:`${ej}-${i+1}a`,hab,T:.7,luz:true,largo:true,marca:E.marca});L[i].forEach((_,k)=>E.marca(k,''));await dorm(.2);await dice(i?'H-otravez':'D-lee',0);await E.sigue(L[i],{ej:`${ej}-${i+1}b`,hab,luz:'no',guia:'partitura',marca:E.marca,ayuda:[3,5.5]});await dorm(.3)}M.numeros()};
+/* a primera vista, sin haberlas oído */
+E.vista=async(L,{ej,hab='lectura',voz='S-lee'}={})=>{M.numeros();for(const [k,q] of L.entries()){E.frase(q,{k:ej+k});await dorm(.45);if(!k&&voz)await dice(voz,0);await E.comprueba(q,{ej:`${ej}-${k+1}`,hab,marca:E.marca});await dorm(.3)}};
+/* las mismas, con Tic y con luz */
+E.leerTic=async(L,{ej,per=.86}={})=>{M.volar(1500,120,.62,1.1);for(const [k,q] of L.entries()){E.frase(q,{k:ej+k});await dorm(.3);if(!k)await dice('H-azul',0);await E.fraseTic(q,per,{ej:`${ej}-${k+1}`,luz:'todas',marca:E.marca})}M.volar(1750,60,.6,1)};
+/* pregunta y respuesta, y al revés. P y R: listas de compases */
+E.pregunta=async(P,R,{ej='',T=.64,quien=['S-pregunta','S-alreves']}={})=>{const di=async s=>{turno('maestro');let t=now()+.15;for(const [n,d] of s){toca(n,t,d*T*.95,.82);t+=d*T}await hasta(t);turno(null)};await dice(quien[0],.1);for(let k=0;k<P.length;k++){await di(P[k]);await E.sigue(R[k],{ej:`${ej}respuesta-${k+1}`,hab:'pregunta-respuesta'});await dorm(.3)}await dice(quien[1],.05);for(let k=0;k<P.length;k++){await E.sigue(P[k],{ej:`${ej}pregunta-${k+1}`,hab:'pregunta-respuesta'});await dorm(.1);await di(R[k]);await dorm(.3)}};
+/* de oído: las teclas del maestro no se encienden */
+E.deOido=async(s,{ej,hab='oido',T=.6}={})=>{turno('maestro');let t=now()+.2;for(const [n,d] of s){toca(n,t,d*T*.95,.85,false);t+=d*T}await hasta(t+.1);return E.eco(s,{ej,hab,T,muestra:false})};
+/* el aplauso del final de una canción */
+E.aplauso=async(gestos,antes)=>{M.gente(gestos,.7);if(S.tocadas>antes||S.mirar){M.K.pose='celebra';const ap=son('aplauso','voz',0,3);son('yuju','voz',now()+.25,.7);await dorm(1.6);await dice(E.comun.n2('bravo'),.2);await dorm(.6);ap.g.gain.setTargetAtTime(0,now(),.7)}M.K.pose=null};
 /* «Yo digo una, y tú la tocas»: por el nombre, sin luz. La que no salió vuelve al final, máximo dos */
 const PIDE={60:'G-pdo',62:'G-pre',64:'G-pmi',65:'P-tfa',67:'P-tsol',69:'T-tla'},DICE={60:'H-do',62:'H-re',64:'H-mi',65:'P-nfa',67:'P-nsol',69:'T-nla'};
 E.nombres=async(lista,ej)=>{let i=0;const N=[...lista];for(const n of N){await dice(i?DICE[n]:PIDE[n],0);const r=await E.sigue([n],{ej:`${ej}-${++i}`,hab:'nota-'+E.nom(n).toLowerCase(),guia:'voz',luz:'no',ayuda:[4,7]});if(!S.mirar&&!r.todo&&N.length<lista.length+2)N.push(n);await dorm(.12)}};

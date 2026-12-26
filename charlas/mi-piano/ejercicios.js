@@ -100,7 +100,7 @@ async function fraseUna(seq,per,{ej,luz='no',marca}={}){const f=abreFila({ej,tip
   solo(async()=>{for(const [n,b,d] of P)if(n)await dedo(n,t0+b*per,d*per*.88)});
   await hasta(t0+(q-.15)*per);await suelto();M.oir(null);brilla(-1);turno(null);cierraFila();return ya.size}
 /* antes de leer: la nota del pentagrama y su tecla se encienden juntas, y se dice cuál es */
-const VES={60:'I-esdo',64:'I-esmi',67:'I-essol'};
+const VES={60:'I-esdo',64:'I-esmi',67:'I-essol',69:'T-vive'};
 async function presenta(n,i=0){marca(i,'tuya');brilla(n);await dice(VES[n],.35);brilla(-1);marca(i,'');await dorm(.15)}
 /* ---------- papeles: notación ---------- */
 const paso={55:-5,57:-4,59:-3,60:-2,62:-1,64:0,65:1,66:1,67:2,69:3,71:4,72:5,74:6,76:7},TI='#4a3220';
@@ -178,7 +178,7 @@ async function aTempoUna(b,{ej,doble=OB.doble??.22,dura=false,maestro=()=>false,
   solo(async()=>{for(const [n,q,d] of L)if(!maestro(q))await dedo(n,t0+q*b,d*b*.88,.75)});
   await hasta(t0+FI*b+.1);brilla(-1);await suelto(2);M.vacia();M.oir(null);turno(null);cierraFila();return hecho.size-nm}
 /* el maestro toca un trozo de la melodía con su bajo. Devuelve cuándo termina */
-function trozo(i0,i1,b,{at=now()+.2,hoja=true,v=.72}={}){const L=OB.mel,q0=L[i0][1],q1=i1<L.length?L[i1][1]:OB.fin;for(let k=i0;k<i1;k++){const [n,q,d]=L[k];toca(n,at+(q-q0)*b,d*b*.92,v);if(hoja){programa(at+(q-q0)*b,()=>{marca(k,'suena');if(q>=OB.vuelta)pagina(Math.floor(q/OB.vuelta))});programa(at+(q-q0+d*.9)*b,()=>marca(k,'ya'))}}
+function trozo(i0,i1,b,{at=now()+.2,hoja=true,v=.72,luz=true}={}){const L=OB.mel,q0=L[i0][1],q1=i1<L.length?L[i1][1]:OB.fin;for(let k=i0;k<i1;k++){const [n,q,d]=L[k];toca(n,at+(q-q0)*b,d*b*.92,v,luz);if(hoja){programa(at+(q-q0)*b,()=>{marca(k,'suena');if(q>=OB.vuelta)pagina(Math.floor(q/OB.vuelta))});programa(at+(q-q0+d*.9)*b,()=>marca(k,'ya'))}}
   if(hoja)for(const [q,i,j] of huecos(OB))if(i>=i0&&i<i1){programa(at+(q-q0)*b,()=>marca(`s${i}-${j}`,'suena'));programa(at+(q-q0+.95)*b,()=>marca(`s${i}-${j}`,'ya'))}
   for(const [n,q,d,w] of OB.acc)if(q>=q0&&q<q1)grave(n,at+(q-q0)*b,d*b,w||.38);return at+(q1-q0)*b}
 /* ---------- la postura, en el medallón ---------- */
