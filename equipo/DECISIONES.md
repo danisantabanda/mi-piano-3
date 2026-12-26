@@ -221,3 +221,5 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - Sin piloto a mano: quiere su herramienta, no muy compleja, para estudiar en el estudio con controlador MIDI. Cinco días por semana, Mikrokosmos desde cero, Bartók como personaje.
 - Aprobó sacar Mikrokosmos 1, 2a y 2b del repositorio (PR 76). Reemplaza lo decidido el 23-dic de dejarlos.
 - Se construye en `conservatorio/`, sin tocar `charlas/mi-piano`. Repetir compases, tempo y manos separadas nacen ahí; al llevarlos a los niños se reutilizan, no se rehacen.
+- Investigación entregada (https://claude.ai/artifact/1Ha2iWzSvCczfHwiobHkkE) y revisada por el Cerebro. Propone: Atril como motor, MusicXML maestro intacto, Mutopia como fuente principal, IMSLP solo a mano, ningún MCP ajeno. Espera a Daniel: repositorio privado «biblioteca» y si se aceptan partituras CC BY-SA.
+- ANTES DE UNIR EL PR 68: crédito visible de la Invención 1 (Mutopia, CC BY-SA 3.0) y del piano Salamander (CC BY 3.0). Pedido a Diseño.
