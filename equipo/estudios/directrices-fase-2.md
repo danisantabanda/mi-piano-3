@@ -31,6 +31,15 @@ Reglas de Daniel (25-dic, al revisar la 1.3), para todas las clases:
 - El cierre deja misterio: no se dice qué canción viene.
 - El silencio con el puño le encantó: se conserva.
 
+Reglas de Daniel (25-dic, al revisar la 0.2), para todos los Preludios:
+- Que el niño toque más antes de la hora del lápiz: ejercicios de tres notas (DO RE DO, DO RE MI, MI RE DO) en el medio, arriba y abajo (`F-detres`, `F-igualarriba`, `F-yabajo`).
+- Más participación dentro de la obra, no solo los finales.
+- Todo pulso nuevo empieza despacio (60 por minuto) y luego un poquito más rápido (`F-poquito`).
+- Un poquito de música mientras llega un personaje: un pedazo real de la obra del día, pasito.
+- En la hoja se colorea con el color de las notas que se usan, con un puntito de muestra.
+
+Los comentarios de Daniel viven en el Cuaderno de comentarios (https://claude.ai/artifact/BmmAnNvxWsUZSNk4byy7f1, fuente en charlas/comentarios/): colección `notas`, un documento por comentario con leccion, capitulo, ronda y texto. Al atenderlo se le escribe `respuesta`. Si un capítulo cambia de número, se mueven sus notas y se vuelve a armar la tira de fotos (`tira.py`).
+
 ## 3. Voces, para cualquier niño
 - Se recorta y se reúsa antes de grabar. Catálogo: `charlas/mi-piano/textos.json`; la letra inicial dice de quién es (F, J, L y N, Tic; el resto, Bach; mz, Mozart).
 - Genérico en masculino plural. Nunca el nombre dentro de una instrucción: solo en `hola-`, `bravo-` y `pronto-`.
