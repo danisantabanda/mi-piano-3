@@ -216,3 +216,8 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - Primero: investigación, arquitectura, inventario de fuentes y recomendación. Después, una prueba pequeña con partituras autorizadas. No acumular descargas.
 - Fijado por él: cada obra lleva compositor, edición, dificultad, habilidades, procedencia y licencia; se separa lo de su estudio personal de lo que La Academia puede distribuir; no se eluden restricciones de las fuentes.
 - Marco del Cerebro: `mi-piano-3-proyecto/biblioteca/orientacion-del-cerebro.md`.
+
+## 25-dic-2026 (23:23 Bogotá) · El Conservatorio (respuestas de Daniel en la propuesta, según ese hilo)
+- Sin piloto a mano: quiere su herramienta, no muy compleja, para estudiar en el estudio con controlador MIDI. Cinco días por semana, Mikrokosmos desde cero, Bartók como personaje.
+- Aprobó sacar Mikrokosmos 1, 2a y 2b del repositorio (PR 76). Reemplaza lo decidido el 23-dic de dejarlos.
+- Se construye en `conservatorio/`, sin tocar `charlas/mi-piano`. Repetir compases, tempo y manos separadas nacen ahí; al llevarlos a los niños se reutilizan, no se rehacen.
