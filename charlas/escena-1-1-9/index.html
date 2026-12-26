@@ -238,7 +238,10 @@ async function aSuPaso(){
   oye=null;brilla(-1);await dorm(2*b);await cuando(()=>!Object.keys(viv).length,2.5);turno(null)}
 /* ---------- segunda vuelta: a tempo con Tic. El pulso no espera; Mozart y Bach siguen, y el niño se vuelve a subir cuando pueda ---------- */
 const VO=[0,.168,.175];/* dónde cae la vocal de «un» y de «dos»: esa es la que va con el clic */
-async function aTempo(){
+/* paciencia (Daniel, 25-dic): si no tocó nada, se espera una tecla y se hace otra vez; con pocas, se repite una vez */
+async function unaTecla(voz){let ya=false,v=0;$('#kb').classList.add('cual');oye=()=>{ya=true;$('#kb').classList.remove('cual')};while(!ya){await cuando(()=>ya,12);if(!ya&&voz&&v++<2)await dice(voz)}oye=null;await cuando(()=>!Object.keys(viv).length,2);await dorm(.3)}
+async function aTempo(){for(let v=0;v<3;v++){const c=await aTempoUna();if(mirar||c>11||v&&c)return;if(!c)await unaTecla();limpiaHoja()}}
+async function aTempoUna(){
   const M=DER,b=paso,hecho=new Set;let seg=0;S.i=0;S.fallos=0;S.vuelta=2;S.paso=b;limpiaHoja();turno('nino');marca(0,'tuya');
   const c=now()+.7,t0=c+4*b;
   for(let k=0;k<4;k++){son('t'+(k%2+1),'tic',c+k*b-VO[k%2+1],1.5);programa(c+k*b,at=>{K.habla=at})}
@@ -252,7 +255,7 @@ async function aTempo(){
   oye=(n,t)=>{let m=-1,mejor=.5;M.forEach(([p,q,d],k)=>{const x=Math.abs((t-t0)/b-q);if(p===n&&!hecho.has(k)&&x<mejor){mejor=x;m=k}});if(m<0){S.fallos++;return}
     hecho.add(m);S.i=hecho.size;seg=0;marca(m,'suena');brilla(-1);programa(t+Math.max(.22,M[m][2]*b*.8),()=>marca(m,'ya'))};
   if(mirar)(async()=>{for(const [n,q,d] of M)await dedo(n,t0+q*b,d*b*.85,.75)})().catch(()=>{});
-  await hasta(t0+48*b+.1);oye=null;brilla(-1);await cuando(()=>!Object.keys(viv).length,2);turno(null)}
+  await hasta(t0+48*b+.1);oye=null;brilla(-1);await cuando(()=>!Object.keys(viv).length,2);turno(null);return hecho.size}
 const anim=(e,k,o)=>e.animate(k,{fill:'forwards',easing:'ease-in-out',...o,duration:o.d*1000});
 /* ---------- la escena, momento por momento ---------- */
 const sala=v=>{$('#cP').classList.toggle('va',!v);$('#hoja').classList.toggle('on',!v);$('#grupo').classList.toggle('on',!v);tecl(!v)};

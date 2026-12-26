@@ -233,7 +233,10 @@ async function delLibro(){son('pagina','fx',0,1.6);$('#hoja').className='';plano
 function guarda(){for(const q of ['#libro','#hoja','#pluma','#brillo'])$(q).getAnimations().forEach(a=>a.cancel());$('#libro').className='';$('#pI').innerHTML=$('#pD').innerHTML=''}
 /* ---------- actividades ---------- */
 const lag=()=>Math.min(.12,ac.outputLatency||ac.baseLatency||.02);
-async function conTic(bpm,n,txt,canto){/* cualquier tecla, una por pulso; no hay error */
+/* paciencia (Daniel, 25-dic): si no tocó nada, se espera una tecla y se hace otra vez; con pocas, se repite una vez */
+async function unaTecla(voz){let ya=false,v=0;$('#kb').classList.add('cual');oye=()=>{ya=true;$('#kb').classList.remove('cual')};while(!ya){await cuando(()=>ya,12);if(!ya&&voz&&v++<2)await dice(voz)}oye=null;await cuando(()=>!Object.keys(viv).length,2);await dorm(.3)}
+async function conTic(...a){let c=0;for(let v=0;v<3;v++){c=await conTicUna(...a);if(mirar||c>=a[1]/2||v&&c)break;if(!c)await unaTecla('bb127')}return c}
+async function conTicUna(bpm,n,txt,canto){/* cualquier tecla, una por pulso; no hay error */
   const l=latidos(n,txt),per=60/bpm,t0=now()+.5;S.bpm=bpm;S.t0=t0;let c=0,k=0,ult=-1;const max=n*2+4;$('#kb').classList.add('cual');
   for(let i=0;i<max;i++)programa(t0+i*per,at=>clic(at,i%4===0));
   /* Bach canta desde el quinto tic, siempre con el piano doblando su DO (regla de Daniel) */
@@ -251,7 +254,8 @@ async function aTuRitmo(){
   if(mirar)(async()=>{for(let j=0;j<4;j++)await dedo(MEL[j],now()+(j?.55:1.2))})().catch(()=>{});
   let aviso=0;while(i<4){await cuando(()=>i>=4||now()-ult>9);if(i<4){ult=now();if(aviso++<2){await dice('bb127');ult=now()}}}
   oye=null;await dorm(1)}
-async function aTempo(bpm){
+async function aTempo(bpm){let c=await aTempoUna(bpm);if(!c&&!mirar){await unaTecla('bb127');c=await aTempoUna(bpm)}return c}
+async function aTempoUna(bpm){
   hoja(true);const per=60/bpm,t0=now()+.6;S.bpm=bpm;S.t0=t0;const vo=[0,.168,.175,.16,.183],pal=['','un','dos','tres','cuá'];
   for(let i=0;i<8;i++){programa(t0+i*per,at=>clic(at,i%4===0));if(i<4){const k=i+1;son('t'+k,'tic',t0+i*per-vo[k],1);programa(t0+i*per,at=>{S.ticHabla=at;const e=$('#num');e.textContent=pal[k];e.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1)',offset:.2},{opacity:1,offset:.7},{opacity:0}],{duration:per*900})})}}
   MEL.forEach((n,i)=>programa(t0+(3.55+i)*per,()=>brilla(n)));

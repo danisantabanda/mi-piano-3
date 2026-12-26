@@ -23,36 +23,45 @@ async function libres(n,{ej,hab=null,voz=true,cada}={}){const f=abreFila({ej,tip
   solo(async()=>{const q=[60,64,67,72,65,62,69,60];for(let i=0;i<n;i++){const t=now()+.5;await dedo(q[i%8],t,.4)}});
   while(L.length<n){await cuando(()=>L.length>=n,.5);if(!L.length){if(voz)await pide(now()-ult)}else if(now()-ult>6)break}
   cual(false);turno(null);await suelto(1.4);M.oir(null);cierraFila();return L}
+/* paciencia (Daniel, 25-dic: que no avance si no lo hizo, y que tampoco se quede atrapado). Por cada nota: a la 2.ª equivocada se enciende la que es; a la 3.ª y a la 6.ª el maestro la toca, para que se vea y se oiga; y desde la 9.ª, si ya van 12 s, la tocan juntos y se sigue. Eso queda en el registro como ayuda 3: hecha con ayuda, no lograda */
+function paciencia(f){let paso=-1,c=0,t0=0;return(i,e,t)=>{if(i!==paso){paso=i;c=0;t0=t}c++;if(c>1){brilla(e);f.ayuda(1)}if(c===3||c===6){f.ayuda(2);toca(e,now()+.3,.5,.6)}if(c>=9&&t-t0>12){f.ayuda(3);toca(e,now()+.02,.5,.7);return true}return false}}
+/* ¿las largas duraron más que las cortas? Se mira por el paso del niño, no por Tic. null si la frase no mezcla */
+function ritmoDe(seq,H){const c=[],l=[];for(let i=0;i+1<seq.length;i++){const d=Array.isArray(seq[i])?seq[i][1]:1;if(H[i]&&H[i+1])(d>=2?l:c).push(H[i+1]-H[i])}if(!c.length||!l.length)return null;const m=a=>a.sort((x,y)=>x-y)[a.length>>1];return m(l)>=1.4*m(c)}
 /* sigue una secuencia, sin prisa. luz: 'todas' | 'primera' | 'compas' | 'no'. Con 'no' es una prueba de verdad: la luz solo llega de ayuda */
 async function sigue(seq,{ej,hab=null,tipo='melodia',guia,luz='todas',alTocar,ayuda=[2,4.5],intento=1,marca,T=.7}={}){
-  const f=abreFila({ej,tipo,hab,guia:guia||(luz==='todas'?'tecla':'partitura'),intento});let i=0,ult=now(),mal=0,ayudas=0;const prim=[],pide=invita();
+  const f=abreFila({ej,tipo,hab,guia:guia||(luz==='todas'?'tecla':'partitura'),intento});let i=0,ult=now(),mal=0,ayudas=0;const prim=[],H=[],pide=invita(),juntos=paciencia(f);
   const N=k=>Array.isArray(seq[k])?seq[k][0]:seq[k],enc=k=>luz==='todas'||(luz==='primera'&&k===0);
   /* un silencio (nota 0) se espera con el puño: lo que suene ahí no cuenta */
   const calla0=()=>{const h=i;puno(T*(seq[h][1]||1));marca&&marca(h,'suena');brilla(-1);programa(now()+T*(seq[h][1]||1),()=>{if(i!==h)return;marca&&marca(h,'ya');f.silencio();i++;ult=now();if(i<seq.length)pon()})};
   const pon=()=>{ult=now();if(i<seq.length&&!N(i))return calla0();brilla(i<seq.length&&enc(i)?N(i):-1);marca&&marca(i,'tuya')};
-  turno('nino');M.oirYa((k,t,v,fz)=>{if(i>=seq.length)return;const e=N(i);if(!e){f.nota(null,k,{fuerza:fz});return}const l=M.pide(e);f.nota(e,k,{luz:l,fuerza:fz});if(prim[i]===undefined)prim[i]=k===e&&!l;if(k!==e){mal++;return}
-    marca&&marca(i,'ya');alTocar&&alTocar(i,t);brilla(-1);i++;ult=t;if(i<seq.length){const h=i;programa(t+(N(i)?.12:T*(Array.isArray(seq[i-1])?seq[i-1][1]:1)*.9),()=>{if(i===h)pon()})}},null,k=>k===N(0));
+  turno('nino');M.oirYa((k,t,v,fz)=>{if(i>=seq.length)return;const e=N(i);if(!e){f.nota(null,k,{fuerza:fz});return}const l=M.pide(e);f.nota(e,k,{luz:l,fuerza:fz});if(prim[i]===undefined)prim[i]=k===e&&!l;if(k!==e){mal++;if(!juntos(i,e,t))return}
+    H[i]=t;marca&&marca(i,'ya');alTocar&&alTocar(i,t);brilla(-1);i++;ult=t;if(i<seq.length){const h=i;programa(t+(N(i)?.12:T*(Array.isArray(seq[i-1])?seq[i-1][1]:1)*.9),()=>{if(i===h)pon()})}},null,k=>k===N(0));
   pon();solo(async()=>{for(let k=0;k<seq.length;k++){await cuando(()=>i===k,8);if(N(k))await dedo(N(k),now()+.34,Array.isArray(seq[k])?seq[k][1]*.5:.4)}});
   while(i<seq.length){await cuando(()=>i>=seq.length,.15);const z=now()-ult;if(i>=seq.length)break;const e=N(i);if(!e){ult=now();continue}
     if(z>ayuda[0]&&!M.pide(e)){brilla(e);ayudas++;f.ayuda(1)}if(z>ayuda[1])brilla(e,true);await pide(z)}
-  M.oir(null);brilla(-1);turno(null);await suelto();cierraFila();return{mal,ayudas,solas:prim.filter(Boolean).length,todo:!mal&&!ayudas}}
+  M.oir(null);brilla(-1);turno(null);await suelto();const ritmo=ritmoDe(seq,H);if(ritmo!==null)f.ritmo(ritmo);cierraFila();return{mal,ayudas,ritmo,solas:prim.filter(Boolean).length,todo:!mal&&!ayudas}}
 /* eco: el maestro toca con la tecla encendida, el niño repite. Dos intentos; en el segundo la luz guía */
 /* Tic canta la nota (ti-60…ti-72, canta-tic.py), junto con el piano. Todo suena en su octava: si la frase va arriba o abajo, `sube` la trae a su voz */
 function ticCanta(n,d,at,sube=0){const k='ti-'+(n+sube);if(!M.buf[k])return null;const s=son(k,'voz',Math.max(now(),at-.1),.75);S.habla={k,q:'t',t0:at-.1};s.g.gain.setTargetAtTime(0,at+d*.95,.05);return s}
 async function eco(seq,{ej,hab,T=.52,v=.8,luz=false,muestra=true,largo=false,canta=false,marca,respiro=null}={}){
   /* respiro [i,golpes]: en la muestra, una pausa después de la nota i, para que se oigan dos partes */
   /* canta: Bach dice tan, tan, taaan, afinado y junto con el piano */const bajo=Math.min(...seq.map(x=>x[0]).filter(Boolean)),sube=bajo>=72?-12:bajo<60?12:0;const voz=(n,d,at)=>{if(canta==='tic')return ticCanta(n,d*T,at,sube);const k=(d>=2?'taan-':'tan-')+n;if(!canta||!M.buf[k])return null;const s=son(k,'voz',at-.04,.8);if(d>=2)s.g.gain.setTargetAtTime(0,at+d*T*.97,.05);return s};
-  let deNuevo=0;
+  let deNuevo=0;const T0=T;
   for(let vez=0;vez<2;vez++){
+    /* la segunda vez va más despacio, y se dice */if(vez&&S.firme&&muestra){T=T0*1.25;await dice(S.tic?'N-despacio':'D-despacio',.05)}
     if(muestra||vez||deNuevo){turno('maestro');await dorm(.25);let t=now()+.05;seq.forEach(([n,d],i)=>{if(!n)programa(t,()=>puno(d*T));else{toca(n,t,d*T*(d>=2?.96:.9),v);voz(n,d,t)}if(largo&&d>=2){programa(t,()=>llena(n,d*T*.94));programa(t+d*T*1.02,vacia)}if(marca){programa(t,()=>marca(i,'suena'));programa(t+d*T*.9,()=>marca(i,''))}t+=d*T;if(respiro&&respiro[0]===i)t+=respiro[1]*T});await hasta(t-.08)}
     const f=abreFila({ej,tipo:'eco',hab:hab||`eco-${seq.length}`,guia:'eco',intento:vez+1});if(vez)f.ayuda(2);
-    turno('nino');let i=0,bien=true,mal=0,ult=now(),pista=luz||vez===1,larga=true,t0=0,otra=false,cv=null;const pide=invita();const sig=()=>{if(i<seq.length&&!seq[i][0]){const h=i;brilla(-1);programa(ult+seq[h-1][1]*T*.9,()=>{if(i!==h)return;puno(seq[h][1]*T);marca&&marca(h,'suena');programa(now()+seq[h][1]*T,()=>{if(i!==h)return;marca&&marca(h,'ya');f.silencio();i++;ult=now();sig()})});return}/* la misma nota otra vez: la luz se apaga un instante, para que se vea que hay que tocarla de nuevo */if(i&&i<seq.length&&pista&&seq[i][0]===seq[i-1][0]){const h=i;brilla(-1);programa(now()+.13,()=>{if(i===h&&pista)brilla(seq[i][0])});return}brilla(i<seq.length&&pista?seq[i][0]:-1)};
-    M.oirYa((k,t,vv,fz)=>{if(i>=seq.length)return;if(!seq[i][0]){f.nota(null,k,{fuerza:fz});return}ult=t;const e=seq[i][0],l=M.pide(e);if(k!==e&&(pista||S.firme)){/* firme: la equivocada no avanza; se enciende la que es */f.nota(e,k,{luz:l,fuerza:fz});if(!pista){mal++;if(mal>1)bien=false;pista=true;sig()}return}f.nota(e,k,{luz:l,fuerza:fz,avanza:true});if(k!==e)bien=false;marca&&marca(i,k===e?'ya':'');if(k===e)cv=voz(k,seq[i][1],t+.04);
+    turno('nino');const juntos=paciencia(f);let i=0,bien=true,mal=0,fallos=0,ult=now(),pista=luz||vez===1,larga=true,t0=0,otra=false,cv=null;const pide=invita();const sig=()=>{if(i<seq.length&&!seq[i][0]){const h=i;brilla(-1);programa(ult+seq[h-1][1]*T*.9,()=>{if(i!==h)return;puno(seq[h][1]*T);marca&&marca(h,'suena');programa(now()+seq[h][1]*T,()=>{if(i!==h)return;marca&&marca(h,'ya');f.silencio();i++;ult=now();sig()})});return}/* la misma nota otra vez: la luz se apaga un instante, para que se vea que hay que tocarla de nuevo */if(i&&i<seq.length&&pista&&seq[i][0]===seq[i-1][0]){const h=i;brilla(-1);programa(now()+.13,()=>{if(i===h&&pista)brilla(seq[i][0])});return}brilla(i<seq.length&&pista?seq[i][0]:-1)};
+    M.oirYa((k,t,vv,fz)=>{if(i>=seq.length)return;if(!seq[i][0]){f.nota(null,k,{fuerza:fz});return}ult=t;const e=seq[i][0],l=M.pide(e);if(k!==e&&(pista||S.firme)){/* firme: la equivocada no avanza; se enciende la que es */fallos++;if(!pista){f.nota(e,k,{luz:l,fuerza:fz});mal++;if(mal>1)bien=false;pista=true;sig();return}if(!juntos(i,e,t)){f.nota(e,k,{luz:l,fuerza:fz});return}k=e}else f.nota(e,k,{luz:l,fuerza:fz,avanza:true});if(k!==e)bien=false;marca&&marca(i,k===e?'ya':'');if(k===e)cv=voz(k,seq[i][1],t+.04);
       if(largo&&seq[i][1]>=2){t0=t;larga=false;const kk=k;llena(kk,seq[i][1]*T*.95,()=>{larga=true})}i++;if(!(luz||vez===1||mal>1))pista=false;sig()},(k,t,d)=>{if(largo&&t0&&!larga){vacia();if(cv)cv.g.gain.setTargetAtTime(0,now(),.06)}},k=>k===seq[0][0]);
     sig();solo(async()=>{let q=now()+.35;for(const [n,d] of seq){if(n)await dedo(n,q,d*T*(d>=2?1.02:.85));q+=d*T}});
     while(i<seq.length){await cuando(()=>i>=seq.length,.2);const z=now()-ult;if(i<seq.length){if(z>4.5&&!pista){pista=true;f.ayuda(1);sig()}/* si no tocó nada, el maestro lo muestra otra vez, hasta dos */if(!i&&z>13&&deNuevo<2){deNuevo++;otra=true;break}if(z>9&&(i||deNuevo<2))await pide(z)}}
-    await suelto(largo?3.2:1.6);M.oir(null);brilla(-1);vacia();turno(null);cierraFila();await dorm(.25);if(otra){vez--;continue}if(bien)return true}
+    await suelto(largo?3.2:1.6);M.oir(null);brilla(-1);vacia();turno(null);cierraFila();await dorm(.25);if(otra){vez--;continue}
+    /* si ni despacio sale, se parte en dos pedacitos */if(S.firme&&!S.mirar&&fallos>=4&&seq.length>=6&&(vez||luz)){const m=Math.ceil(seq.length/2);for(const [a,z] of [[0,m],[m,seq.length]])await eco(seq.slice(a,z),{ej:`${ej}-parte${a?2:1}`,hab,T:T0*1.25,v,luz:true,largo,canta,marca:marca&&((k,c)=>marca(k+a,c))});return false}
+    if(bien)return true}
   return false}
+/* leer a primera vista, sin muestra. Si algo falló, el maestro la toca más despacio, la hacen con luz, y la lee otra vez */
+async function comprueba(seq,{ej,hab,marca,T=.72}){const una=k=>sigue(seq,{ej:ej+k,hab,luz:'no',guia:'partitura',marca,ayuda:[4,7],T}),r=await una('');if(S.mirar||r.todo&&r.ritmo!==false)return true;seq.forEach((_,k)=>marca&&marca(k,''));await dice(S.tic?'N-despacio':'D-despacio',.05);await eco(seq,{ej:ej+'-ayuda',hab,T:T*1.3,luz:true,largo:true,marca});seq.forEach((_,k)=>marca&&marca(k,''));await dice(S.tic?'F-otravez':'H-otravez',0);const z=await una('-otra');return z.todo}
 /* imita: el niño toca lo que quiera y el maestro lo repite igual, con sus tiempos y su fuerza */
 async function imita({ej}={}){const L=await libresHasta(ej);if(!L.length)return;await dorm(.35);turno('maestro');const t=now()+.1,b=L[0].t;let fin=t;for(const x of L){const a=t+(x.t-b);toca(x.n,a,Math.max(.14,x.d||.4),x.v);fin=a+(x.d||.4)}await hasta(fin+.5);turno(null)}
 async function libresHasta(ej,max=8){const f=abreFila({ej,tipo:'libre',hab:'al-reves',guia:'voz'}),L=[];let ult=now();const t0=now(),pide=invita();turno('nino');cual(true);
@@ -143,10 +152,10 @@ let hojaN=-1;const pagina=n=>{if(n===hojaN)return;if(n===1&&hojaN===0)M.son('pag
 const limpiaPartitura=()=>document.querySelectorAll('#papel .nt').forEach(g=>marca(g.dataset.i,''));
 const grave=(n,at,d,v)=>programa(at,t=>{const s=piano(n,v);s.g.gain.setTargetAtTime(0,t+d*.96,.12);s.stop(t+d+.9)});
 /* la canción a su paso: el niño lleva la melodía y el maestro lo sigue con la mano izquierda y la octava. [i0,i1) en notas */
-async function cancion(i0,i1,{ej,b0=.72,luz='compas',hoja=true,doble=OB.doble??.2,dura=false,tipo='obra',hab=OB.hab,cierra=true}={}){const f=abreFila({ej,tipo,hab,guia:hoja?'partitura':'tecla'});let i=i0,b=b0,ant=null,ult=now()+.3;const dt=[],L=OB.mel,IZQ=OB.acc,VU=OB.vuelta;let desde=0,fin=0;
+async function cancion(i0,i1,{ej,b0=.72,luz='compas',hoja=true,doble=OB.doble??.2,dura=false,tipo='obra',hab=OB.hab,cierra=true}={}){const f=abreFila({ej,tipo,hab,guia:hoja?'partitura':'tecla'});const juntos=paciencia(f);let i=i0,b=b0,ant=null,ult=now()+.3;const dt=[],L=OB.mel,IZQ=OB.acc,VU=OB.vuelta;let desde=0,fin=0;
   const da=k=>luz!=='no'&&(luz==='todas'||luz==='compas'&&L[k][1]%2===0||k===i0);
   turno('nino');if(hoja){marca(i,'tuya');pagina(Math.floor(L[i][1]/VU))}if(luz!=='no')M.brilla(L[i][0]);
-  M.oirYa((n,t,v,fz)=>{if(i>=i1)return;const [e,q,d]=L[i];/* todavía es silencio: no cuenta */if(t<desde){f.nota(null,n,{fuerza:fz});return}f.nota(e,n,{luz:M.pide(e),fuerza:fz});if(n!==e)return;ult=t;if(ant&&q-ant.q>.7){const x=(t-ant.t)/(q-ant.q);dt.push(x);if(x<1.6)b=Math.max(.42,Math.min(1.1,b*.6+x*.4))}ant={t,q};
+  M.oirYa((n,t,v,fz)=>{if(i>=i1)return;const [e,q,d]=L[i];/* todavía es silencio: no cuenta */if(t<desde){f.nota(null,n,{fuerza:fz});return}f.nota(e,n,{luz:M.pide(e),fuerza:fz});if(n!==e){if(!juntos(i,e,t))return;n=e}ult=t;if(ant&&q-ant.q>.7){const x=(t-ant.t)/(q-ant.q);dt.push(x);if(x<1.6)b=Math.max(.42,Math.min(1.1,b*.6+x*.4))}ant={t,q};
     const sig=i+1<L.length?L[i+1][1]:OB.fin;for(const [m,p,l,w] of IZQ)if(p>=q&&p<sig)grave(m,t+(p-q)*b,l*b,w||.4);if(doble)grave(n+12,t,d*b,doble);
     if(dura&&d>=2)M.llena(n,d*b*.9);if(hoja){marca(i,'suena');const h=i;programa(t+Math.max(.22,d*b*.85),()=>marca(h,'ya'))}
     const hu=Math.round(sig-q-d),fs=t+(q+d-q)*b;if(hu>0){/* el silencio dura lo suyo: puño, y la música sigue debajo */const h=i;for(let k=0;k<hu;k++){programa(fs+k*b,()=>{if(!k)puno(hu*b);f.silencio();if(hoja)marca(`s${h}-${k}`,'suena')});programa(fs+(k+1)*b-.04,()=>hoja&&marca(`s${h}-${k}`,'ya'))}desde=fs+(hu-.4)*b;ult=fs+hu*b}
@@ -192,4 +201,4 @@ const ORLA=(x,y)=>`<g transform="translate(${x} ${y})" fill="none" stroke="#c997
 /* pluma: escribe siguiendo puntos [x,y,t] del cuaderno */
 const pluma=(P,at)=>{const pl=([x,y])=>`translate(${x-3}px,${y-226}px)`,t0=P[0][2],T=P[P.length-1][2]-t0;const a=anim('#pluma',P.map(p=>({transform:pl(p),opacity:p[3]??1,offset:(p[2]-t0)/T})),{d:T,easing:'linear'});return a};
 S.vezLibre=0;
-return{respira,ticCanta,puno,presenta,llega,invita,NOM,COL,nom,libres,sigue,eco,imita,ticSigue,pulso,sosten,fraseTic,papel,sinPapel,marca,frase,bolitas,tarjetas,DER,IZQ,obra,get mel(){return OB.mel},callado,abreYa:pideYa,partitura,pagina,limpiaPartitura,cancion,aTempo,trozo,postura,lapiz,avisa,ORLA,pluma,nota,clave,grave}})();
+return{comprueba,K265,respira,ticCanta,puno,presenta,llega,invita,NOM,COL,nom,libres,sigue,eco,imita,ticSigue,pulso,sosten,fraseTic,papel,sinPapel,marca,frase,bolitas,tarjetas,DER,IZQ,obra,get mel(){return OB.mel},callado,abreYa:pideYa,partitura,pagina,limpiaPartitura,cancion,aTempo,trozo,postura,lapiz,avisa,ORLA,pluma,nota,clave,grave}})();

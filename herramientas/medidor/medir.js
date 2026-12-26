@@ -100,6 +100,15 @@ function enLaPagina({ tipo, semilla }) {
     if (tipo === 'equivoca' && azar() < .3) { await toca(vecina(n), .35); await api.hasta(api.now() + 1.2); }
     await toca(n, d || .42);
   };
+  /* un niño de verdad mira el teclado: si una tecla sigue encendida y nadie la toca, la toca (sin esto, al perder un paso se queda callado para siempre) */
+  let quieta = -1, desde = 0;
+  setInterval(() => {
+    if (typeof M === 'undefined' || !M.pide || !M.S || M.S.mirar) return;
+    const k = [...Array(41).keys()].map(i => i + 48).find(x => M.pide(x)), t = performance.now() / 1000, u = window.__toques.at(-1);
+    if (k === undefined || k !== quieta) { quieta = k ?? -1; desde = t; return; }
+    if (t - Math.max(desde, u ? u.t : 0) < 5 || !M.baja) return;
+    window.__toques.push({ t, n: k, sola: true }); M.baja(k, .7); setTimeout(() => M.sube(k), 380); desde = t;
+  }, 500);
 }
 
 async function medir(nav, id, tipo) {

@@ -157,7 +157,7 @@ async function dice(k,extra=.25,q){q=q||(/^[FJLN]-/.test(k)||k==='yuju'?'t':k.st
 /* si el niño ya tocó, la voz se retira con suavidad */
 function calla(){const h=S.habla;S.habla=null;turnoVoz++;$('#cart').classList.remove('on');if(h)try{h.s.g.gain.setTargetAtTime(0,now(),.07);h.s.stop(now()+.4)}catch(e){}}
 /* ---------- registro ---------- */
-let fila=null;const nadie={nota(){},suelta(){},omitida(){},silencio(){},ayuda(){},aporreo(){},cerrar(){}};
+let fila=null;const nadie={nota(){},suelta(){},omitida(){},silencio(){},ritmo(){},ayuda(){},aporreo(){},cerrar(){}};
 function abreFila(o){if(fila)fila.cerrar('completo');fila=S.mirar||S.prueba||!S.clase?nadie:Registro.abrir({nino:S.quien,clase:S.clase.reg,escena:`${S.clase.id}.${S.act+1}`,intento:1,...o});return fila}
 const cierraFila=(f='completo')=>{if(fila)fila.cerrar(f);fila=null};
 /* ---------- limpiar ---------- */

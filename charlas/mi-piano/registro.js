@@ -20,7 +20,8 @@ const Registro=(()=>{
         const ok=o.ok??vale(pedida,tocada);mete(pedida,tocada,ok?'ok':'mal',o);if(ok||o.avanza)p++},
       suelta(n){const s=son[n];if(s){s.n[7]=Date.now()-s.t;delete son[n]}},
       omitida(pedida){mete(pedida,null,'omitida');p++},
-      silencio(){hueco=p++;mete('silencio',null,'ok')},
+      /* si sonó algo mientras descansaba, el silencio no quedó hecho */silencio(){const u=f.notas[f.notas.length-1],roto=!!u&&u[1]===null&&u[5]==='extra';hueco=p++;mete('silencio',null,roto?'mal':'ok')},
+      /* largas y cortas: true si las largas duraron más; solo se anota */ritmo(b){f.ritmo=b},
       ayuda(k){f.ayuda=Math.max(f.ayuda,k)},aporreo(){f.aporreos++},
       cerrar(fin='completo'){if(cerrada)return f;cerrada=true;abiertas.delete(api);f.fin=fin;if(f.notas.length||f.aporreos){D.filas.push(f);guarda()}return f}};
     abiertas.add(api);return api}

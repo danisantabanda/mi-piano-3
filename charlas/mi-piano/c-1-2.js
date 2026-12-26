@@ -13,7 +13,7 @@ const DEDOS={60:1,62:2,64:3,65:4,67:5};
 const n2=k=>S.quien==='david'?k+'-d':k+'-s';
 /* nombres sin ninguna luz: la única prueba que vale para saber una nota */
 /* «Toca DO» solo la primera vez; después, el nombre y ya */
-async function nombres(lista,ej,guia='voz'){let i=0;for(const n of lista){await dice((i?{60:'H-do',62:'H-re',64:'H-mi'}:{60:'G-pdo',62:'G-pre',64:'G-pmi'})[n],0);await E.sigue([n],{ej:`${ej}-${++i}`,hab:'nota-'+E.nom(n).toLowerCase(),guia,luz:'no',ayuda:[4,7]});await dorm(.12)}}
+async function nombres(lista,ej,guia='voz'){let i=0;const N=[...lista];for(const n of N){await dice((i?{60:'H-do',62:'H-re',64:'H-mi'}:{60:'G-pdo',62:'G-pre',64:'G-pmi'})[n],0);const r=await E.sigue([n],{ej:`${ej}-${++i}`,hab:'nota-'+E.nom(n).toLowerCase(),guia,luz:'no',ayuda:[4,7]});/* la que no salió vuelve al final, máximo dos */if(!S.mirar&&!r.todo&&N.length<lista.length+2)N.push(n);await dorm(.12)}}
 /* sostener en la iglesia: la nota suena en el órgano y la luz crece mientras dura */
 async function enElOrgano(n,seg,ej,hasta1=1){S.organo=true;let a=null;const r=await E.sosten(n,seg,{ej,alSonar(){a=anim('#sol',[{opacity:0,transform:'scale(.35)'},{opacity:.75*hasta1,transform:`scale(${.8+.35*hasta1})`}],{d:seg*1.5,easing:'ease-out'})},alSoltar(){ve('#sol',0,1.6)}});await dorm(1.1);S.organo=false;return r}
 /* la página donde Bach escribe la blanca, junto a la negra que ya conocen */
@@ -26,7 +26,7 @@ function pagina(){const F='font-family="Andika,\'Trebuchet MS\',sans-serif" font
 async function escribe(){const c=$('#cab'),p=$('#pal'),t=now(),P=[];const a=c.getTotalLength(),b=p.getTotalLength();P.push([1380,120,0,0]);for(let i=0;i<=16;i++){const q=c.getPointAtLength(a*i/16);P.push([q.x,q.y,.7+i*.085])}for(let i=0;i<=5;i++){const q=p.getPointAtLength(b*i/5);P.push([q.x,q.y,2.25+i*.09])}P.push([1420,60,3.4,0]);
   E.pluma(P);son('pluma','fx',t+.6,1.1);anim(c,[{strokeDashoffset:a},{strokeDashoffset:0}],{d:1.36,delay:700,easing:'linear',fill:'forwards'});anim(p,[{strokeDashoffset:b},{strokeDashoffset:0}],{d:.45,delay:2250,easing:'linear',fill:'forwards'});await dorm(3.2)}
 const moms=[
-['Otra vez juntos',async()=>{fondo('dia',.6);cam(800,450,1);gente({b:{x:560,...CERCA}},.7);teclas(false);padEntra('pad-flautas',.1);await dorm(1);cam(620,400,1.08,5);await dice(n2('hola'),.2);await dice('C-otravez',.4);estudio({x:240,...CERCA},.8);cam(800,450,1,1);await dorm(.5);await E.postura([['espalda','espalda'],['mano','mano']]);estudio();teclas(true,'grande');padSale(1.6);await dorm(.6);await dice('G-unatecla',0);await E.libres(2,{ej:'saludo',hab:null})}],
+['Otra vez juntos',async()=>{fondo('dia',.6);cam(800,450,1);gente({b:{x:560,...CERCA}},.7);teclas(false);padEntra('pad-flautas',.1);await dorm(1);cam(620,400,1.08,5);await dice(n2('hola'),.2);await dice('C-otravez',.4);estudio({x:240,...CERCA},.8);cam(800,450,1,1);await dorm(.5);await E.postura([['respira','p05'],['espalda','espalda'],['mano','mano']]);estudio();teclas(true,'grande');padSale(1.6);await dorm(.6);await dice('G-unatecla',0);await E.libres(2,{ej:'saludo',hab:null})}],
 ['¿Te acuerdas?',async()=>{estudio();teclas(true,'grande');await dorm(.4);await dice('H-acuerdas',.1);/* en frío: antes de cualquier luz o muestra */await nombres([62,60,64,60,64,62],'frio')}],
 ['Despertar los dedos',async()=>{estudio();/* las dos octavas a la vista: el cambio se dice y se enciende */rango(60,84);teclas(true,'grande');await dorm(.3);const D=[60,62,64,65,67,65,64,62,60].map(n=>[n,1]);await dice('H-dedos',.1);const pon=async(n,v)=>{const o={};for(const k in DEDOS)if(+k<=n)o[k]=DEDOS[k];M.numeros(o);toca(n,now()+(n===67?1.15:.95),.55,.55);await dice(v,.05)};
   await pon(60,'H-uno');await pon(62,'H-dos');await pon(64,'H-tres');await pon(65,'H-cuatro');await pon(67,'H-cinco');await dice('H-mismo',0);await E.eco(D,{ej:'cinco-1',hab:'eco-9',T:.44});
@@ -50,6 +50,7 @@ const moms=[
 ['Mira, y toca',async()=>{estudio({x:170},.9);teclas(true,'medio');await dorm(.4);
   /* primero la toca Bach; después, sin muestra; al final, con Tic */
   for(let i=0;i<4;i++){E.frase(PAT[i],{k:'f'+i});await dorm(.45);if(!i)await dice('H-leer',0);else if(i===1)await dice('C-ojo',0);await E.eco(PAT[i],{ej:`leer-${i+1}a`,hab:'eco-3',T:.7,largo:true,marca:E.marca});await dice('H-otravez',0);if(!i)await dice('D-lee',0);await E.sigue(PAT[i],{ej:`leer-${i+1}b`,hab:'lectura-blanca',luz:'no',guia:'partitura',marca:E.marca,ayuda:[4,7]});for(let k=0;k<3;k++)E.marca(k,'');await dorm(.3)}
+  /* y una a primera vista */const VI=[[64,1],[62,1],[64,2]];E.frase(VI,{k:'vi'});await dorm(.45);await dice('D-lee',0);await E.comprueba(VI,{ej:'vista-1',hab:'lectura-blanca',marca:E.marca});
   volar(1500,150,.7,1.1);gente({b:{x:170,s:.74,y:800}},.3);await dice('H-azul',0);for(let i=0;i<4;i++){E.frase(PAT[i],{k:'g'+i});await E.fraseTic(PAT[i],1,{ej:`leer-${i+1}c`,luz:'todas',marca:E.marca})}
   E.sinPapel();volar(1750,60,.6,1);await dorm(.5)}],
 ['Hora del lápiz',async()=>{teclas(false);gente({},.6);fondo('mesa',.9);padEntra('pad-lapiz',.09);await dorm(.4);const q=S.quien==='david'?'David':'Sarah';
@@ -74,4 +75,4 @@ const moms=[
   anim(c,[{transform:'translateY(-110px) scale(.76)'},{transform:'translateY(20px) scale(.95)'}],{d:1});await dorm(1.3);chispas(800,440,44);await dorm(.6);await dice('D-silencio',.4);await dice(n2('pronto'),.3);ve('#noche',1,2.4);padSale(3);await dorm(2.6)}]
 ];
 window.CLASES=window.CLASES||{};
-CLASES['1.2']={id:'1.2',reg:'u01-l002',tit:'El sonido largo',packs:['base','1-2'],fotos:['dia','dia-blur','sala-blur','mesa','libro','abierto','cerrado','organo-1','organo-2','organo-3','banco',...['sarah','david'].flatMap(q=>[...[0,1,2,3,4].map(i=>`${q}-e${i}`),q+'-mano'])],gente:['b','m'],moms,limpia(){E.obra()}}})();
+CLASES['1.2']={firme:true,id:'1.2',reg:'u01-l002',tit:'El sonido largo',packs:['base','1-2'],fotos:['dia','dia-blur','sala-blur','mesa','libro','abierto','cerrado','organo-1','organo-2','organo-3','banco',...['sarah','david'].flatMap(q=>[...[0,1,2,3,4].map(i=>`${q}-e${i}`),q+'-mano'])],gente:['b','m'],moms,limpia(){E.obra()}}})();

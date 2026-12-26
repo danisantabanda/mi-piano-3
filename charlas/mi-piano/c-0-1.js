@@ -39,7 +39,7 @@ const moms=[
   /* «tic, tic, tic»: el péndulo va con la voz */for(const x of [1.81,2.13,2.45])programa(now()+x,t=>{clic(t);late(t,.32)});await dice('F-hago',.5)}],
 ['Como un caballero',async()=>{
   callaInv(.6);ve('#sol',0,.3);cam(800,450,1,1.2);fondo('dia-blur',.9);volar(1330,300,1.15,K.on?1:0);teclas(false);padEntra('pad-amanecer',.09);await dorm(.9);
-  await E.postura([['espalda','F-caballero']]);K.casa=[1390,240,1.02];volar(...K.casa,.9);teclas(true,'grande');await dorm(.7);
+  await E.postura([['respira','F-respira'],['espalda','F-caballero']]);K.casa=[1390,240,1.02];volar(...K.casa,.9);teclas(true,'grande');await dorm(.7);
   /* el brazo de fideo: la mano cae sola sobre las teclas */
   const m=M.el($('#esc'),'suelto','<img src="a/david-mano.webp" alt="" style="width:520px;display:block">');m.style.cssText='left:640px;top:70px;transform-origin:0 20%;opacity:0;z-index:1';
   anim(m,[{opacity:0,transform:'translateY(-40px) rotate(-14deg)'},{opacity:1,transform:'translateY(-40px) rotate(-14deg)',offset:.25},{opacity:1,transform:'translateY(-70px) rotate(-22deg)',offset:.45},{opacity:1,transform:'translateY(120px) rotate(9deg)',offset:.62},{opacity:1,transform:'translateY(96px) rotate(3deg)',offset:.74},{opacity:1,transform:'translateY(110px) rotate(5deg)'}],{d:3.4,easing:'ease-in'});
@@ -82,4 +82,4 @@ const moms=[
   await dice('F-sanson',.35);await dice('F-pronto',.3);volar(1750,-120,.7,1.6);ve('#noche',1,2.2);padSale(3);await dorm(2.4)}]
 ];
 window.CLASES=window.CLASES||{};
-CLASES['0.1']={id:'0.1',reg:'u00-p001',tit:'Llega Tic',packs:['base','0-1'],fotos:['puerta-cerrada','puerta-abierta','dia-blur','mesa','david-e0','david-e1','david-e2','david-e3','david-e4','david-mano','banco'],gente:[],moms,limpia(){inv=null;S.tic=true}}})();
+CLASES['0.1']={firme:true,id:'0.1',reg:'u00-p001',tit:'Llega Tic',packs:['base','0-1'],fotos:['puerta-cerrada','puerta-abierta','dia-blur','mesa','david-e0','david-e1','david-e2','david-e3','david-e4','david-mano','banco'],gente:[],moms,limpia(){inv=null;S.tic=true}}})();
