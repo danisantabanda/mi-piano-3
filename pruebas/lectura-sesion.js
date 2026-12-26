@@ -53,7 +53,7 @@ const STUB = () => {
   }
   let v = await intentos();
   assert.strictEqual(v.length, N);
-  assert(v.every((i, k) => i.bien > 0 && (k % 4 === 3 ? i.mal > 0 : i.mal === 0) && i.lc && i.ejercicio && i.midi.length), JSON.stringify(v.map(i => [i.bien, i.mal])));
+  assert(new Set(v.map(i => i.sentada)).size === 1 && v.every((i, k) => i.bien > 0 && (k % 4 === 3 ? i.mal > 0 : i.mal === 0) && i.lc && i.ejercicio && i.midi.length), JSON.stringify(v.map(i => [i.bien, i.mal])));
   console.log('manos:', manos.join(' '));
   console.log('comentarios:', [...new Set(v.map(i => i.frase))].join(' | '));
 
@@ -68,6 +68,24 @@ const STUB = () => {
   await pg.waitForFunction(() => !document.querySelector('.atril'), null, { timeout: 30000 });
   assert.strictEqual((await intentos()).length, antes);
   assert.strictEqual(await pg.locator('.atril').count(), 0);
+
+  // con historial que lo respalde, después de la hoja llega una pequeña lección
+  await pg.evaluate(async () => {
+    const t = Date.now() - 86400000;
+    await CONS.bd.ponerAjuste('lectura', Object.assign(await CONS.bd.ajuste('lectura', {}), { lecciones: [] }));
+    for (const i of await CONS.bd.todos('intentos')) await CONS.bd.borrar('intentos', i.id);
+    for (let k = 0; k < 20; k++) await CONS.bd.guardar('intentos', { id: 'h' + k, fecha: new Date(t + k * 60000).toISOString(), modo: 'vista', lc: { semilla: k + 1, params: { manos: 'd' }, porHabilidad: { 'int.2@sol': { bien: k < 8 ? 6 : 10, total: 10, tarde: 0 } }, resumen: { notas: 10, aciertos: 10, ritmo: 10, extras: 0, paradas: 0, completo: true, tocado: true } } });
+  });
+  await pg.goto(BASE + '#lectura'); await pg.reload(); await pg.click('#sentarme-leer');
+  await pg.waitForFunction(() => CONS._tarea, null, { timeout: 30000 });
+  await pg.evaluate(() => __aTempo(CONS._tarea.esperadas()));
+  await pg.waitForFunction(() => /Los pasos/.test((document.querySelector('.at-comentar') || {}).textContent || ''), null, { timeout: 60000 });
+  await espera(700); await foto('8-leccion');
+  await pg.evaluate(() => __pulsa(108)); // la más aguda: seguir
+  await pg.evaluate(() => __pulsa(21)); await pg.waitForSelector('.at-pausa', { timeout: 30000 }); await pg.evaluate(() => __pulsa(71));
+  await pg.waitForFunction(() => !document.querySelector('.atril'), null, { timeout: 30000 });
+  assert.strictEqual((await pg.evaluate(() => CONS.bd.ajuste('lectura', {}))).lecciones.length, 1);
+  const fin = await pg.evaluate(async () => CONS.lc.resumen(await CONS.bd.todos('intentos'))); assert(fin.hojas >= 1 && /^Hoy, /.test(fin.texto), JSON.stringify(fin));
 
   await pg.goto(BASE + '#horizontes'); await pg.waitForFunction(() => document.querySelectorAll('#horizontes .papel svg').length >= 7, null, { timeout: 60000 }); await foto('7-horizontes');
   assert.deepStrictEqual(errores, []);

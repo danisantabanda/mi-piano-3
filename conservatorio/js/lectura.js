@@ -2,7 +2,7 @@
    Aquí se une todo: elegir → generar → atril (la vista) → motor.aTempo → evaluar → registro → la siguiente. */
 CONS.pantallas.lectura = async function (raiz) {
   const h = CONS.h, lc = CONS.lc, M = CONS.motor;
-  const aj = Object.assign({ segundos: 15, tempo: 0, manos: '', dedos: 'comienzo', voz: true, extremos: null }, await CONS.bd.ajuste('lectura', {}), { voz: await CONS.bd.ajuste('vozMaestros', true) });
+  const aj = Object.assign({ segundos: 15, tempo: 0, manos: '', dedos: 'comienzo', voz: true, extremos: null, lecciones: [] }, await CONS.bd.ajuste('lectura', {}), { voz: await CONS.bd.ajuste('vozMaestros', true) });
   const guardar = () => CONS.bd.ponerAjuste('lectura', aj);
   let sesion = null, salio = false;
 
@@ -92,7 +92,7 @@ CONS.pantallas.lectura = async function (raiz) {
   async function sentarse() {
     if (sesion) return;
     CONS.audio.contexto(); CONS.audio.cargarPiano();
-    const s = sesion = { fin: false, hojas: 0, inicio: Date.now(), tarea: null, cortar: null };
+    const s = sesion = { id: new Date().toISOString(), fin: false, hojas: 0, inicio: Date.now(), tarea: null, cortar: null };
     const A = CONS.atril.abrir(document.body, {
       extremos: aj.extremos, voz: aj.voz, bpm: aj.tempo || 60, segundos: aj.segundos,
       alOrden: (o, d) => {
@@ -106,8 +106,7 @@ CONS.pantallas.lectura = async function (raiz) {
     });
     s.atril = CONS._atril = A;
     A.completa();
-    let frase = '';
-    try {
+        try {
       if (!A.extremos) { aj.extremos = await A.aprender(); await guardar(); }
       let siguiente = preparar();
       while (!s.fin && !salio) {
@@ -138,19 +137,27 @@ CONS.pantallas.lectura = async function (raiz) {
         }
         s.hojas++;
         await CONS.bd.registrar({
-          obraId: null, obra: 'Lectura continua', semilla: hoja.ej.semilla, compases: '1–' + hoja.ej.compases, mano: hoja.pedido.manos === 'd' || hoja.pedido.manos === 'i' ? hoja.pedido.manos : 'a', modo: 'vista',
+          obraId: null, obra: 'Lectura continua', sentada: s.id, semilla: hoja.ej.semilla, compases: '1–' + hoja.ej.compases, mano: hoja.pedido.manos === 'd' || hoja.pedido.manos === 'i' ? hoja.pedido.manos : 'a', modo: 'vista',
           tempo: A.bpm, primeraVista: !mirada.toco, preparacionS: mirada.segundos, bien: res.bien, mal: res.mal, desvioMs: res.desvioMs, paradas: res.paradas, completo: res.completo, conClic: true, frase: ev.comentario.texto,
           porCompas: res.porCompas.map(x => ({ n: hoja.modelo.compases[x.c].n, bien: x.bien, mal: x.mal, ritmoMal: x.ritmoMal })),
           lc: lc.perfil.registro(hoja.ej, ev), ejercicio: hoja.ej, midi: toque.midi
         });
-        frase = ev.comentario.texto;
         siguiente = preparar();
         const prox = await siguiente;
         const pesos = {}; res.porCompas.forEach(x => { const p = M.peso(x); if (p > 0) pesos[x.c] = p; });
         const extra = anuncio(hoja.pedido, prox.pedido);
         if (!s.fin) await A.comentar({ frases: frasesDe(ev).concat(extra ? [extra] : []), pesos });
+        // una pequeña lección cada tanto, nunca después de una hoja que salió mal
+        const L = s.fin || ev.dificil || res.paradas ? null : lc.lecciones.elegir({ intentos: await CONS.bd.todos('intentos'), sesion: s.id, dadas: aj.lecciones });
+        if (L) {
+          aj.lecciones.push({ tema: L.tema, titulo: L.titulo, dato: L.dato, porque: L.porque, paraque: L.paraque, sesion: s.id, fecha: new Date().toISOString() }); await guardar();
+          if (A.leccion) await A.leccion(L);
+          else await A.comentar({ frases: [{ texto: L.titulo + '. ' + L.dato }, { texto: L.porque }, { texto: L.paraque }], pesos: {}, minimo: 12000 });
+        }
       }
-      if (!salio && s.hojas) await A.cerrar({ hojas: s.hojas, minutos: Math.max(1, Math.round((Date.now() - s.inicio) / 60000)), frase });
+      const fin = lc.resumen(await CONS.bd.todos('intentos'), s.id);
+      const frase = [fin.sostuvo ? 'Sostuviste ' + fin.sostuvo + '.' : '', fin.sigue ? 'Lo que viene: ' + fin.sigue + '.' : ''].filter(Boolean).join(' ');
+      if (!salio && s.hojas) await A.cerrar({ hojas: s.hojas, minutos: Math.max(1, Math.round((Date.now() - s.inicio) / 60000)), frase, sesion: s.id });
       if (!salio && s.hojas) await new Promise(r => setTimeout(r, 2500));
     } catch (e) { console.error(e); CONS.avisar('Algo falló: ' + e.message); }
     A.salir(); sesion = null;

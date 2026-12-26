@@ -110,7 +110,10 @@
       const porCompas = {};
       const sumar = c => { porCompas[c] = (porCompas[c] || 0) + 1; };
       juzgadas.forEach(n => { if (n.dt === null) sumar(n.c); });
-      extras.forEach(x => sumar(Math.min(ej.compases - 1, Math.floor(x.q * lc.Q / largo))));
+      const demas = {};
+      extras.forEach(x => { const c = Math.min(ej.compases - 1, Math.floor(x.q * lc.Q / largo)); demas[c] = (demas[c] || 0) + 1; });
+      // una nota cambiada (falta una y sobra otra) es un solo error
+      Object.entries(demas).forEach(([c, v]) => { porCompas[c] = Math.max(porCompas[c] || 0, v); });
       const totalMal = Object.values(porCompas).reduce((s, v) => s + v, 0);
       const peor = Object.keys(porCompas).sort((a, b) => porCompas[b] - porCompas[a])[0];
       const tarde = aciertos.filter(n => n.dt > tol * .7).length, pronto = aciertos.filter(n => n.dt < -tol * .7).length;
