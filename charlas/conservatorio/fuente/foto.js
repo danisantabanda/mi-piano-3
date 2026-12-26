@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1600,height:900},deviceScaleFactor:2});p.on('pageerror',e=>console.log(e.message));
+for(const n of ['1-esta-noche','2-estudio','3-primera-vista']){await p.goto('file://'+process.cwd()+'/'+n+'.html');await p.waitForTimeout(500);await p.screenshot({path:n+'.jpg',type:'jpeg',quality:88})}await b.close()})()
