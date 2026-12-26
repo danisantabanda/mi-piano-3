@@ -38,8 +38,16 @@ CONS.sesion = (function () {
   function ir(i) {
     if (i >= BLOQUES.length) { terminar(); CONS.avisar('Sesión completa. Buen descanso.'); return; }
     e = { dia: CONS.hoy(), i, resta: BLOQUES[i].min * 60, desde: Date.now(), activa: true };
-    guardar(); avisar();
+    guardar(); avisar(); abrir(BLOQUES[i].id);
   }
+  /* cada bloque abre lo suyo; los que no tienen pantalla se leen en «Esta noche» */
+  async function abrir(id) {
+    if (id === 'leer') location.hash = 'lectura/ya';
+    else if (id === 'repertorio') { const o = await ultimaObra(); location.hash = o ? (o.tipo === 'pdf' ? 'pdf/' : 'estudio/') + o.id : 'biblioteca'; }
+    else location.hash = 'noche';
+  }
+  /* la última obra abierta; las hojas de lectura que se volvieron a ver no cuentan */
+  const ultimaObra = async () => (await CONS.bd.todos('obras')).filter(o => o.abierta && !o.hoja).sort((a, b) => a.abierta < b.abierta ? 1 : -1)[0];
   function terminar() { if (!e) return; e.activa = false; e.desde = null; guardar(); avisar(); }
 
   async function iniciar() {
@@ -53,7 +61,12 @@ CONS.sesion = (function () {
     setInterval(pintar, 500); pintar();
   }
   return {
-    BLOQUES, idea, iniciar, ir,
+    BLOQUES, idea, iniciar, ir, abrir, ultimaObra,
+    /* segundos que faltan del bloque actual (negativo si ya se pasó), o null si no hay sesión */
+    quedan: () => e && e.activa ? resta() : null,
+    /* pasa al bloque que sigue y lo abre */
+    siguiente() { if (e && e.activa) ir(e.i + 1); },
+    nombreSiguiente: () => e && e.activa && BLOQUES[e.i + 1] ? BLOQUES[e.i + 1].nombre : null,
     estado: () => e && e.activa ? { i: e.i, resta: resta() } : null,
     alCambiar(f) { cambios.add(f); return () => cambios.delete(f); }
   };

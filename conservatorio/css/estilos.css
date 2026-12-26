@@ -77,6 +77,10 @@ body[data-ruta=noche] #midi-aviso{background:rgba(58,47,24,.92)}
 .lomo small{color:var(--suave);font-size:15px}
 .vacio{color:var(--suave);padding:40px 0;font-style:italic;font-size:20px}
 #historial section{margin-top:30px}
+.sentada{margin:10px 0;border:1px solid var(--linea);border-radius:9px;padding:9px 14px}
+.sentada summary{cursor:pointer;font-size:17px}
+.sentada summary b{font:700 22px 'Cormorant Garamond',serif;color:var(--crema);margin-right:6px}
+.ver-hoja{white-space:nowrap}
 #historial h2::first-letter{text-transform:uppercase}
 table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
 th{text-align:left;color:var(--suave);font-weight:500}
