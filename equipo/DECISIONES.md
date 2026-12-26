@@ -183,3 +183,5 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
   9. Curva de progresión clase por clase, separando lo esperado de lo comprobado.
   10. Las clases 1.6 a 1.10 se PROPONEN completas y Daniel las revisa antes de producirlas; incluir cuándo vuelve el Himno. Al final, informe con sus siete puntos.
   Reparto: Diseño corrige clases, narrativa y propuesta única; Pedagogía, lectura, Bartók y borrador musical; Cerebro, curva, validación e informe. Material en `mi-piano-3-proyecto/fase-3/`.
+
+- 25-dic (Daniel: «Contestado! avancemos con las siguientes 5»; detalle según Diseño, en el Cuaderno de comentarios): vía libre para construir la 1.6 a la 1.10. El Himno a la alegría va en la 1.16. La canción de oído de la 1.8 es la Sorpresa de Haydn (DO DO MI MI SOL SOL MI), no «Cristo me ama». 1.7: suben al observatorio de la clase de Números; reforzar FA y SOL en pentagrama y piano. 1.9: calentamiento con variedad. Para todas: cambios de sonido (órgano, marimba), pad suave en DO bajo lo repetitivo y sorpresitas que recuperen la atención (golpes, la risa de Mozart).
