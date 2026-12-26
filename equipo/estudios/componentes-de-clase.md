@@ -91,3 +91,17 @@ Formato único: `equipo/estudios/registro-de-notas.md`. Vive en el aparato (`mi-
 - El constructor lleva estas piezas al motor real (`clase/src/`) y al editor. Aquí son la referencia que funciona.
 - La 1.1 sigue en sus diez escenas; `armar.py` le agrega el registro desde afuera.
 - `E.cancion`, `E.aTempo` y `E.trozo` tienen fija la Estrellita. Con la segunda obra, pásales la partitura por parámetro.
+
+## Desde la 1.6 (25-dic): piezas listas para armar una clase
+Ejemplos: `charlas/mi-piano/c-1-7.js` a `c-1-10.js`.
+- **`E.comun`**: posiciones, dedos y atajos. `lugar(fondo)` pone a Bach detrás del teclado (o en `x:170` si hay papel); `solos(fondo)` deja la escena sin nadie; `papelDe(obra)` abre su partitura.
+- **`E.leer(L)`**: muestra y luego solo, con números. **`E.vista(L)`**: sin haberlo oído. **`E.leerTic(L)`**: las mismas, a tempo.
+- **`E.pregunta(P,R)`**: el maestro pregunta y el niño contesta; luego al revés. **`E.deOido(s)`**: suena sin encender teclas.
+- **`E.nombres(lista)`**: dice la nota y el niño la busca, sin luz. **`E.velas(dedos)`**: `.mueve`, `.apaga`, `.sopla`.
+- **`E.porLaLuz(x,y,lugar)`**: cambio de lugar entrando por una luz. **`E.lucero`**: una estrella que crece. **`E.cuadernoFin`**: el cuaderno se escribe y se cierra. **`E.aplauso`**: solo si tocó.
+- **`E.cancion(…,{ayuda:[4,7]})`**: sin luz; la ayuda llega a los 4 s y crece a los 7 s.
+- **Sonidos**: `S.timbre='marimba'` o `'cajita'`, y volver a `null`. Sorpresas: `M.golpes3`, `M.resorte`, `mz-risa`. Una o dos por clase, nunca mientras el niño toca.
+
+## Cierre amable a los 20 minutos (Daniel, 25-dic)
+Pasados 20 min la clase termina entre dos momentos, nunca en medio de una canción: celebra, cierra el cuaderno y la próxima vez empieza la misma. A la tercera vez sigue a la siguiente (regla de repetir una o dos veces). En el código: `M.TOPE`, `CLASES.amable`, `Inicio.corta`. Lo opcional va en `if(!E.tarde(min))`. **Cuidado:** al que va tarde no se le deja la vuelta con Tic, porque si falla se repite y alarga la clase.
+
