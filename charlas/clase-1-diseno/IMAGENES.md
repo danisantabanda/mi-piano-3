@@ -92,3 +92,12 @@ posturas/sarah-pies 2026-12-08-Sarah-exactamente-la-de-la-f97fa4b3; sarah-mano �
 | Beethoven 5-piezas | 2026-12-14-beethoven-piezas-ce01315f | hojas/beethoven/5-piezas | rejilla borrada |
 | Beethoven 6-poses-fuerte | 2026-12-14-beethoven-poses-a-3b149637 | hojas/beethoven/6-poses-fuerte | |
 | Beethoven 7-poses-escucha | 2026-12-14-beethoven-poses-b-b88cadd8 | hojas/beethoven/7-poses-escucha | mano suelta borrada; 2 guiños |
+
+## Sketches del libro (15-dic)
+l2/1-organo 2026-12-15-l2-sketch-organo-a682f9ba (letras falsas de la madera borradas); l2/2-tecla-vela 2026-12-15-l2-sketch-tecla-vela-225e1059.
+
+## 1.4 Los cinco hermanos (25-dic)
+mi-piano/a/hermanos-1 2026-12-26-cinco-hermanos-1b-a4d74d25; hermanos-3 …-2-b2b14c33; hermanos-2 = la 1 con solo el azul cantando (código); hermanos-4 …-3b-073c513e.
+
+## 1.5 La carta (25-dic)
+mi-piano/a/carta.webp 2026-12-26-carta-himno-1c2651d8

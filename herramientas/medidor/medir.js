@@ -100,6 +100,15 @@ function enLaPagina({ tipo, semilla }) {
     if (tipo === 'equivoca' && azar() < .3) { await toca(vecina(n), .35); await api.hasta(api.now() + 1.2); }
     await toca(n, d || .42);
   };
+  /* un niño de verdad mira el teclado: si una tecla sigue encendida y nadie la toca, la toca (sin esto, al perder un paso se queda callado para siempre) */
+  let quieta = -1, desde = 0;
+  setInterval(() => {
+    if (typeof M === 'undefined' || !M.pide || !M.S || M.S.mirar) return;
+    const k = [...Array(41).keys()].map(i => i + 48).find(x => M.pide(x)), t = performance.now() / 1000, u = window.__toques.at(-1);
+    if (k === undefined || k !== quieta) { quieta = k ?? -1; desde = t; return; }
+    if (t - Math.max(desde, u ? u.t : 0) < 5 || !M.baja) return;
+    window.__toques.push({ t, n: k, sola: true }); M.baja(k, .7); setTimeout(() => M.sube(k), 380); desde = t;
+  }, 500);
 }
 
 async function medir(nav, id, tipo) {
@@ -148,6 +157,8 @@ async function medir(nav, id, tipo) {
   const d = await page.evaluate(() => ({ toques: window.__toques, ini: window.__ini, ahora: performance.now() / 1000, reg: JSON.parse(localStorage.getItem('mi-piano-registro-v1') || '{"filas":[]}'), donde: (document.querySelector('#moms .on') || {}).textContent,
     /* si se atascó: qué se veía */
     pantalla: (() => { const c = window.__a && __a.cur, r = c && c.h.shadowRoot, k = c && c.teclas && c.teclas(); return { escena: c ? c.num : null, letrero: ((r || document).querySelector('#cart span') || {}).textContent || '', encendidas: Object.keys((k && k.tec) || M.tec || {}).filter(n => ((k && k.tec) || M.tec)[n].classList.contains('pide')).map(Number) }; })() }));
+  /* letreros que quedaron encima de una cara: no debe haber ninguno */
+  const tapa = await page.evaluate(() => window.__tapa || []); if (tapa.length) console.log(id, tipo, 'LETRERO SOBRE UNA CARA', JSON.stringify(tapa));
   await ctx.close();
   return { id, tipo, completa: !!fin, seg: (fin ? fin.fin.seg : d.ahora - d.ini), atascoEn: fin ? null : d.donde, pantalla: fin ? null : d.pantalla, toques: d.toques.map(x => ({ t: +(x.t - d.ini).toFixed(2), n: x.n, aviso: x.aviso })), filas: d.reg.filas, rescates, errores: [...new Set(errores)] };
 }
