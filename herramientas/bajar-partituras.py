@@ -4,7 +4,7 @@ Uso (en el PC, dentro de la carpeta del repo):  python herramientas/bajar-partit
 Requiere solo Python 3. Respeta la pausa de 2 s que pide IMSLP entre descargas.
 Marca cada obra descargada como "descargada" en el manifiesto y guarda su sha256.
 """
-import hashlib, json, os, re, ssl, sys, time, urllib.parse, urllib.request
+import hashlib, json, os, ssl, sys, time, urllib.request
 
 try:
     import certifi  # en Windows el almacén del sistema puede rechazar el certificado de imslp.org
@@ -21,11 +21,8 @@ for _flujo in (sys.stdout, sys.stderr):
 
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "partituras")
 MANIFIESTO = os.path.join(RAIZ, "manifiesto.json")
-# imslp.org acepta "imslpdisclaimeraccepted"; su espejo imslp.eu (adonde redirige desde Colombia) usa "disclaimer_bypass".
-CABECERAS = {
-    "User-Agent": "Mozilla/5.0 (mi-piano partituras)",
-    "Cookie": "imslpdisclaimeraccepted=yes; disclaimer_bypass=OK",
-}
+# No se envían cookies que den por aceptado el aviso de IMSLP: si aparece, se baja a mano en el navegador.
+CABECERAS = {"User-Agent": "mi-piano partituras"}
 
 
 def _leer(url):
@@ -40,12 +37,7 @@ def bajar(url, destino):
     if "friendlytest" in final:
         raise ValueError("IMSLP pidió su prueba anti-robots; espera un rato o abre el enlace en el navegador")
     if not datos.startswith(b"%PDF"):
-        # Si aun así llega la página de aviso, seguir su botón "I understand, continue".
-        enlace = re.search(rb'href="(/files/[^"]+\.pdf)"', datos)
-        if enlace:
-            datos, final = _leer(urllib.parse.urljoin(final, enlace.group(1).decode()))
-    if not datos.startswith(b"%PDF"):
-        raise ValueError("no llegó un PDF (quizá la página de aviso de IMSLP); abre el enlace a mano")
+        raise ValueError("no llegó un PDF (aviso de IMSLP); ábrelo en el navegador, acepta y guárdalo a mano")
     with open(destino, "wb") as f:
         f.write(datos)
     return hashlib.sha256(datos).hexdigest(), len(datos)
@@ -58,6 +50,9 @@ def main():
         for item in [o] + ([o["referencia"]] if "referencia" in o else []):
             destino = os.path.join(RAIZ, item["archivo"])
             if os.path.exists(destino):
+                if not item.get("sha256"):  # bajada a mano: solo anotar su huella
+                    with open(destino, "rb") as ya:
+                        item["sha256"] = hashlib.sha256(ya.read()).hexdigest()
                 print("ya está:", item["archivo"])
                 continue
             try:
