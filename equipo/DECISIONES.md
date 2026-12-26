@@ -170,3 +170,16 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 
 - 25-dic (Daniel, comentarios a la 1.4 y la 1.5, según Diseño; valen para toda clase nueva): una historia que enganche de principio a fin; el calentamiento empieza respirando; la clase NO sigue si salió mal o no se hizo (precisa la regla del 23-dic de repetir una o dos veces y avanzar: ahora se enciende la nota correcta y se espera; con Tic, tras dos intentos, se toca sin pulso y con luz); el texto no tapa caras; las obras nuevas se aprenden por pedacitos de cuatro notas; una canción conocida va de corrido.
 - 25-dic (Daniel): aprobó la 1.3 en el Cuaderno de comentarios (según Diseño).
+
+- 25-dic (Daniel, cierre de la revisión 0.1–1.5; mensaje cmsg_019dLx5fuF4wCjbR1UsQgryoVYfJDtuJp3DaxwnW2UduHG). «Más música, no necesariamente más conceptos. Más práctica, no necesariamente más dificultad. Más profundidad, no necesariamente más repertorio.» Reglas y encargos:
+  1. La respiración vuelve al calentamiento, también en las clases anteriores; rutina reconocible, con variaciones.
+  2. Textos y burbujas nunca tapan caras ni lo importante, en ningún tamaño de pantalla.
+  3. Validación: distinguir explorar, mostrar, guiar y comprobar. Si no sale, ayudar (mostrar otra vez, más despacio, por partes, con luz); nunca atrapado ni frustrado; el sistema distingue lo logrado de lo que necesita ayuda.
+  4. Más narrativa: cambio de lugar entre secciones, presentar lo que viene, intervenciones cortas.
+  5. Repertorio más lento: el Himno a la alegría sale de la 1.5 y se guarda completo; una canción acompaña varias clases con variaciones.
+  6. DOS progresiones: ejecución (va adelante) y lectura (con paciencia). Otra octava, por imitación o con luz, no leyendo.
+  7. Más notas sacándole más a cada ejercicio (cantando, lento, rápido, otra octava, otra mano, otro ritmo, menos ayuda), no con más conceptos.
+  8. Patrones rítmicos intencionales, a la manera de pensar de Bartók. Una dificultad nueva a la vez: ritmo nuevo con notas conocidas, nota nueva con ritmo conocido.
+  9. Curva de progresión clase por clase, separando lo esperado de lo comprobado.
+  10. Las clases 1.6 a 1.10 se PROPONEN completas y Daniel las revisa antes de producirlas; incluir cuándo vuelve el Himno. Al final, informe con sus siete puntos.
+  Reparto: Diseño corrige clases, narrativa y propuesta única; Pedagogía, lectura, Bartók y borrador musical; Cerebro, curva, validación e informe. Material en `mi-piano-3-proyecto/fase-3/`.
