@@ -33,7 +33,7 @@ Cada nivel: 1–6 descubrimiento · 7–12 construcción · 13–18 desarrollo �
 - **A los 4 o 5:** La misma clase, con toda la luz y sin medir el ritmo fino.
 - **Notas:** 298
 - **Música que entra en el nivel:** Estrellita, el tema que Mozart varió (K. 265) [V]; Al claro de la luna [V]; Sorpresa de Haydn, de oído (1.8) [PV]; Himno a la alegría, primera frase (1.16) [PV]
-- **Se estrena en el nivel:** 1.1 El pulso; 1.1 La negra; 1.1 Eco de tres notas; 1.1 Respirar, espalda, mano; 1.2 DO RE MI en el pentagrama; 1.2 La blanca; 1.3 El silencio de negra; 1.4 DO a SOL; 1.4 Cinco dedos, cinco teclas; 1.5 Mezclar negras y blancas; 1.5 El mismo patrón en otra casa; 1.5 Una mano y luego la otra; 1.6 Paso, salto o repetida; 1.6 Oír paso o salto; 1.7 LA; 1.7 Eco de cinco notas; 1.7 La mano se estira y vuelve; 1.8 Una frase entera de oído; 1.8 Calentar con las cinco velas; 1.9 Un renglón de cuatro compases; 1.9 Pregunta y respuesta; 1.10 Una página que ya sabe tocar; 1.10 Oír A-B-A; 1.10 Tocar con la ayuda apagada; 1.11 Saludar, respirar, tocar; 1.12 Una pieza de memoria; 1.13 «Taca»: dos golpes en un pulso; 1.13 Tres piezas vivas; 1.14 Mismas notas, otro ritmo; 1.15 La izquierda sostiene DO y SOL; 1.17 Notas faro: DO y SOL; 1.18 Repasar lo de ayer, la semana y el mes
+- **Se estrena en el nivel:** 1.1 El pulso; 1.1 La negra; 1.1 Eco de tres notas; 1.1 Respirar, espalda, mano; 1.2 DO RE MI en el pentagrama; 1.2 La blanca; 1.3 El silencio de negra; 1.4 DO a SOL; 1.4 Cinco dedos, cinco teclas; 1.5 El número del dedo escrito en la partitura; 1.5 Mezclar negras y blancas; 1.5 El mismo patrón en otra casa; 1.5 Una mano y luego la otra; 1.6 Paso, salto o repetida; 1.6 Oír paso o salto; 1.7 LA; 1.7 Eco de cinco notas; 1.7 La mano se estira y vuelve; 1.8 Una frase entera de oído; 1.8 Calentar con las cinco velas; 1.9 Un renglón de cuatro compases; 1.9 Pregunta y respuesta; 1.10 Una página que ya sabe tocar; 1.10 Oír A-B-A; 1.10 Tocar con la ayuda apagada; 1.11 Saludar, respirar, tocar; 1.12 Una pieza de memoria; 1.13 «Taca»: dos golpes en un pulso; 1.13 Tres piezas vivas; 1.14 Mismas notas, otro ritmo; 1.15 La izquierda sostiene DO y SOL; 1.17 Notas faro: DO y SOL; 1.18 Repasar lo de ayer, la semana y el mes
 
 ## 2.1 · El coral: La izquierda aprende a sostener
 *Hay notas que cantan y notas que abrazan.*
@@ -47,7 +47,7 @@ Cada nivel: 1–6 descubrimiento · 7–12 construcción · 13–18 desarrollo �
 - **A los 4 o 5:** Lee tres notas y toca lo demás de oído. Köhler, solo con la derecha.
 - **Notas:** 400, 200 sin luz
 - **Música que entra en el nivel:** Köhler op. 190 n.º 2 [V]; Martinillo, completo hacia la 2.12 [V]; Él tiene el mundo en sus manos, con dos acordes [V]; La marcha de los santos, con tres acordes [V]; Beyer op. 101 n.º 1, n.º 3 y n.º 4, una línea por día [V]
-- **Se estrena en el nivel:** 2.1 El acorde de DO, con una mano; 2.2 La redonda; 2.3 El acorde con las dos manos a la vez; 2.5 Cantar encima de un acorde; 2.7 La mano cambia de lugar; 2.9 El acorde de SOL, y cambiar de uno a otro; 2.10 Detenerse y volver al pulso; 2.11 Oír si el acorde está en casa; 2.13 Compás de cuatro y su barra; 2.14 Escala de DO, derecha, con pulgar; 2.16 Tres acordes: DO, FA y SOL; 2.17 Una línea nueva para leer cada día; 2.18 Las dos, la misma melodía
+- **Se estrena en el nivel:** 2.1 El acorde de DO, con una mano; 2.2 La redonda; 2.3 El acorde con las dos manos a la vez; 2.5 Cantar encima de un acorde; 2.7 La mano cambia de lugar; 2.9 El acorde de SOL, y cambiar de uno a otro; 2.10 Detenerse y volver al pulso; 2.11 Oír si el acorde está en casa; 2.13 Cuatro tiempos y la barra de compás; 2.14 Escala de DO, derecha, con pulgar; 2.16 Tres acordes: DO, FA y SOL; 2.17 Una línea nueva para leer cada día; 2.18 Las dos, la misma melodía
 
 ## 3.1 · Tres tiempos: El piso empieza a girar
 *El pulso puede marchar y también puede bailar.*
@@ -61,7 +61,7 @@ Cada nivel: 1–6 descubrimiento · 7–12 construcción · 13–18 desarrollo �
 - **A los 4 o 5:** Si el acorde completo le cansa la mano, dos notas. Lee dos compases y la app toca los otros dos.
 - **Notas:** 410, 220 sin luz
 - **Música que entra en el nivel:** Köhler op. 190 n.º 19 y n.º 3 [V]; Cristo me ama, con tres acordes [V]; Los pollitos dicen [PV]; Beyer op. 101 n.º 6 y n.º 8, para leer [V]
-- **Se estrena en el nivel:** 3.1 Compás de tres; 3.2 Ligado; 3.3 Clave de fa, DO a SOL; 3.4 Blanca con puntillo; 3.5 p y f escritas; 3.7 De la segunda a la quinta, de un vistazo; 3.8 Los dos renglones, una mano a la vez; 3.9 Melodía sobre una nota larga; 3.11 Inventar la respuesta; 3.13 Leer las corcheas; 3.14 Oír su error y arreglarlo; 3.16 Escala de DO, izquierda; 3.17 Leer el nombre del acorde sobre la letra
+- **Se estrena en el nivel:** 3.1 Compás de tres; 3.2 Las cifras 2/4 y 4/4; 3.2 Ligado, y su arco escrito; 3.3 Clave de fa, DO a SOL; 3.4 Blanca con puntillo; 3.5 p y f escritas; 3.6 Barras de repetición; 3.7 De la segunda a la quinta, de un vistazo; 3.8 Los dos renglones, una mano a la vez; 3.9 Melodía sobre una nota larga; 3.11 Inventar la respuesta; 3.13 Leer las corcheas; 3.14 Oír su error y arreglarlo; 3.16 Escala de DO, izquierda; 3.17 Leer el nombre del acorde sobre la letra
 
 ## 4.1 · La casa de SOL: Una canción se muda de casa
 *La misma canción cabe en otra casa, si le prestas una tecla negra.*
