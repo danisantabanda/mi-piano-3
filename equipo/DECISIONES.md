@@ -93,3 +93,120 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - **La clase se escribe solo como JSON**; el guion legible, la guía y las voces se generan de ahí. Los guiones en prosa 3–60 quedan como fuente de consulta.
 - **El Nivel de Daniel sale a un proyecto aparte.**
 - Equipo: se suman Canon, constructor de la fábrica, revisor de clase y script de voces (`EQUIPO.md`). Plan por fases 0–3 hasta el 26-ene (`PLAN.md`).
+
+- 22-dic (Daniel, Charla 10): NUEVO MODO DE TRABAJO. Se construye un editor de clases propio («Premiere» de Mi Piano): línea de tiempo con pistas, personajes/voces/música/cámaras editables, vista previa, deshacer y versiones. Propuesta: https://claude.ai/artifact/CMtAkg1f28Y2eH1JsTdnZh; respaldo en la rama respaldo/pre-editor (no tocar) y paquete de 240 MB en respaldos/. Reglas: sin fechas, una clase a fondo (laboratorio), un solo camino para Sarah y David, personajes de La Academia completos, el editor lo puede usar Daniel sin código, todo se vuelve skills/MCP/.md, ECOSET no se toca.
+- 22-dic: LIDERAZGO. Daniel habla sobre todo con el Cerebro y el Guardián del diseño; ellos dirigen a los demás. Cerebro dirige el editor (qué, orden, criterio de listo); el Guardián del diseño diseña la interfaz; el hilo «Diseñar nuestro editor de clases» es el constructor bajo dirección del Cerebro; dudas de rumbo van al Cerebro. Pedagogía y Juego aportan (lo que debe poder editarse en una clase; momentos interactivos).
+
+- 22-dic (Daniel): las clases se nombran por número y nombre, no por niño (ya no «lección 1 de Sarah y David»). Formato propuesto U.C · Nombre (unidad.clase; 0 = Preludios, 1 = clases 1–12…). La lista está en equipo/estudios/numeracion-de-clases.md; los ids internos no cambian. APROBADO por Daniel el 22-dic («me gusta así»).
+
+- 22-dic (Daniel): el editor y las clases usan los personajes NUEVOS de La Academia (decidido, firme). Cambia el orden del plan: el sistema central de personajes con los de La Academia entra ANTES de convertir la clase laboratorio, justo después del esquema v2 y el reproductor. Necesita los repos de La Academia en solo lectura (pendiente de que Daniel los agregue al proyecto). Reglas de personajes: equipo/estudios/sistema-de-personajes.md.
+
+- 22-dic (Daniel, tarjeta): BEETHOVEN = versión B, el nuevo de La Academia (más tierno, mismo trazo que el Bach nuevo; trae 9 bocas y ojos). Las 7 hojas del 15-dic quedan solo como referencia. Hay que rehacer sus poses de clase (visita en 2.4/clase 16 y portazo en 2.6/clase 18) en el estilo nuevo. Voz sin cambios (pr0RR4Cux4r2ZAYhcdT6).
+
+- 22-dic (Daniel, tarjeta): CLASE LABORATORIO del editor = 1.1 · El Cuaderno de Bach (la antigua «lección 1», hoy en código en lecciones.js). Pasa a datos v1 (equivalencia con la versión actual) y luego a v2, con los personajes nuevos de La Academia. Nada se sube a main hasta que Daniel selle.
+
+- 22-dic (Daniel, tarjeta): para 1.1 se queda la escena del libro de antes (5 planos del 8-dic). Los planos nuevos con Friedemann niño quedan guardados como alternativa (charlas/clase-1-diseno/libro-nuevo/); no se hacen hojas nuevas de posturas por ahora. Friedemann niño nuevo: rostro visto por el Cerebro, pendiente de uso.
+
+- 22-dic (Daniel): REGLA DE SKETCHES. Cada sketch lleva de 2 a 5 planos como máximo. Los sketches nuevos mantienen la misma «fotografía» (encuadre, luz, grano, zoom) de los viejos del libro, aunque incorporen los personajes nuevos. El Guardián del diseño la documentó en equipo/estudios/fotografia-de-sketches.md (rama claude/project-thread-sjn5gw, commit 1af1058: encuadre, luz, color, profundidad y cómo pedirla a Gemini con dos referencias: el plano viejo como fotografía y el cuadro nuevo como personaje); la plantilla `sketch_libro` del editor valida 2–5 planos.
+
+- 22-dic (Daniel): BACH CANTA. Funciona el método de canto: ElevenLabs genera la voz, un proceso por código la afina a la partitura y alinea la vocal al pulso (muestra y propuesta en /mnt/project-files/bach-canta/). Falta pulir un poco y sumar tarareos y «tan». En el editor es el clip `canto` {texto, notas, bpm, voz_id, estado, archivo, ancla al pulso}; entra al plan del editor después de las claves condicionales.
+
+- 22-dic (Daniel): BACH CANTA, REGLA. Cuando Bach canta, siempre va acompañado de piano u otro instrumento. Aprobó la versión seca de los cantos, sin efecto de sala. En el editor, el clip `canto` exige un acompañamiento enlazado.
+
+- 22-dic (Daniel): aprobó el diseño de Friedemann niño («sí me gustó el muñequito») y que se termine una escena de 1.1 como vara de calidad. Diseño hizo la 1.1.5 jugable (https://claude.ai/artifact/M2WpH4B5aY4GGFLjVVb3kE, charlas/escena-1-1-5/, rama sjn5gw, 722b4ce): muestra aparte, sin tocar motor ni main; AÚN NO APROBADA.
+
+- 22-dic (Daniel): APROBADA la escena 1.1.5 (el pulso, https://claude.ai/artifact/M2WpH4B5aY4GGFLjVVb3kE; «la sentí espectacular»). Ajustes pendientes: el pad inicial se hace en ECOSET con un EW pad de worship (por el MCP) y más pasito; Bach se queda quieto y solo parpadea, sin distraer.
+- 22-dic (Daniel): MÉTODO DE TRABAJO. Cada momento de la clase se define con él, conversando con Diseño, y se le muestra jugable; una escena aprobada es la vara de calidad. El taller/editor sigue, para tenerlo listo, pero ya NO marca el paso. Las escenas aprobadas deben poder entrar a la clase como datos.
+
+- 22-dic (Daniel): COLORES DE TECLA, para todas las clases. La tecla que hay que tocar brilla en AZUL (#5b8cf5, borde #1d3a8a); la que se está tocando se pone DORADA (#eda915). El amarillo de antes no se distinguía.
+
+- 22-dic (Daniel): VOCES CON NOMBRE. El saludo con el nombre del niño va en una grabación suelta, separada de «Soy…», para no grabar cada frase completa dos veces y que sirva a Sarah y a David.
+
+- 22-dic (Daniel): quitar el «ahora tú» en todas las partes (alarga mucho). La tecla que hay que tocar va en azul; la que se está tocando, dorada.
+- 22-dic (criterio, dicho sobre la 1.1.1): instrucciones más cortas, y no aplaudir ni decir «así suena un músico» cuando el niño todavía no ha tocado nada.
+
+- 22-dic (Daniel): APROBADA la escena 1.1.1 («Perfect!»): la cámara entra ya en marcha y sin arpa al final (que no sea tanto premio).
+- 22-dic (Daniel): 1.1.2 «El eco», estructura suya para Sarah y David (reemplaza los tres ecos del guion). Sin cambios de cámara, enfocado en el piano; Bach dice «Vamos a empezar así: toca lo mismo que yo» y después sin animación, solo las luces. Bach toca: DO · DO DO · DO RE DO · DO RE MI · RE MI RE · RE MI FA · MI FA MI · MI FA SOL (las de 3 notas: 2 negras y una blanca). Luego al revés (Bach imita al niño) y luego otra vez Bach con las partituras a la vista.
+
+- 22-dic (Daniel): APROBADA la 1.1.2 «El eco», con «Bien.» tras la partitura y el pad acompañando la burbuja como transición.
+- 22-dic (Daniel): en la 1.1.3 el sketch de Friedemann queda tal cual como estaba (con sus frases completas), con cierre nuevo.
+
+- 22-dic (Daniel): REGLA para toda la clase: lindo, pero sin exagerar en gratificación, para que se concentren. Mientras el niño toca no hay animaciones; una sola, al final (estrellitas, pocas).
+- 22-dic (Daniel): 1.1.3 «De resto está bien» con ajustes: un solo primer plano (sin el zoom), sin parpadeo en los bordes, el nombre con letra más pequeña en página más grande.
+
+- 22-dic (Daniel): APROBADA la 1.1.4 (Estrellita, una vuelta): el niño toca también las semicorcheas (49 notas); Bach solo hace la izquierda.
+
+- 22-dic (Daniel): APROBADA la 1.1.6 (DO, RE, MI), con «Busca dos negras juntas… ahora tócalas.»
+- 22-dic (Daniel, dicho sobre la 1.1.6): la orden de tocar siempre se dice en voz.
+
+- 22-dic (Daniel, 1.1.7 Hora del lápiz): UNA SOLA CLASE que funcione para Sarah y para David; los dos colorean (el DO de un color, el RE de otro).
+
+- 22-dic (Daniel): APROBADA la 1.1.7 (Hora del lápiz) con: «Escribe el número de cada dedo, como en la pantalla» y la negra mejor proporcionada.
+
+- 22-dic (Daniel): APROBADA la 1.1.8 (dúo con Mozart), con la música de la puerta a la mitad de velocidad.
+- 22-dic (Daniel): 1.1.9 «de resto súper»: partitura en dos páginas, dos vueltas (la primera sin clic y a su paso; la segunda a tempo, con Tic). Falta su visto bueno a los ajustes.
+
+- 23-dic (Daniel): jugó la 1.1 completa (diez momentos, https://claude.ai/artifact/7ryEJkTV3TYarETUJAbAb8) y la sintió muy bien. Ajustes (los lleva Diseño): la risa de Bach choca con el texto, revisar la transición final-cierre, pads menos repetitivos (crear unos 10 para variar entre clases). Sigue: diseñar la experiencia desde que se abre la app.
+
+- 23-dic (Daniel): la 1.1 es el piloto de calidad. Encargo (dirige el Guardián del Diseño): documentar cómo se construye una clase a ese nivel, terminar la 0.1 y la clase siguiente, progresión musical acumulativa y medible (tocar no es lograr), registro de notas por niño, Preludios de David empezando más abajo y llegando a la 1.1, y estándares compartidos. Reparto: equipo/pedidos/encargo-piloto-23-dic.md.
+
+- 23-dic (Daniel): APROBADA la entrada de la app: hojas sueltas de los Preludios que se cosen al cuaderno en la 1.1, navegación con las teclas SI, DO y RE, y la página siguiente cerrada.
+- 23-dic (Daniel): las dos clases del encargo son la 0.1 y la 1.2.
+
+- 23-dic (Daniel): PROGRESIÓN. De una clase a otra crecen las notas que el niño toca solo, y el total nunca baja de la cantidad de la primera clase.
+- 23-dic (Daniel): si no logra algo, repite una vez y hasta dos; luego avanza (con repaso). Reemplaza «la siguiente abre solo si está dominada».
+- 23-dic (Daniel): en las primeras clases (Preludios) no aparece Bach, solo Tic.
+
+- 23-dic (Daniel, tarjeta): David conoce a Bach en la 1.1. Los ocho Preludios los lleva Tic, sin figura ni voz de Bach (queda sin efecto «Bach desde la 0.5»).
+
+- 23-dic (Daniel): la 0.1 se alarga (unas 120 notas): ejercicios más largos («lo mismo que yo» y «Tic te sigue», el doble), DO RE MI, MI-RE-DO en la música de la puerta y el pentagrama un par de veces (solo bolitas, sin compás ni nombres). Por su regla, ninguna clase siguiente queda por debajo de esa cantidad.
+
+- 23-dic (Daniel, sobre la 1.2; reglas para TODAS las clases): la clase no avanza si el niño no ha tocado (se espera); toda instrucción se anuncia antes («vamos a prepararnos para…»); la nota y la tecla se colorean antes de que toque; los dedos se recuerdan con números en las teclas; al repetir se dice «Otra vez». Si toca y no lo logra, sigue valiendo repetir una o dos veces y avanzar.
+- 23-dic (Daniel): 1.2 con más música antes de la Hora del lápiz (ahora unas 355 notas, 16 finales largos y «Mira, y toca» antes de la hoja).
+
+- 23-dic (Daniel): FASE NUEVA hasta la 0.5 y la 1.5, con la calidad de 0.1/1.1/1.2. Dirige el Guardián del Diseño, orquesta el Cerebro. Sin Estrellita en la 1.3 (puede volver en la 1.4). Cada clase revisada se le muestra apenas esté. Calentamiento y hábitos desde ya. Proyectar la app para otros niños sin frenar. Plan: equipo/pedidos/fase-hasta-0.5-y-1.5.md.
+
+- 23-dic (Daniel): MÁS NIÑOS, camino A: el estudiante es un alumno nuevo; Sarah y David son personajes y compañeros. Reglas desde ya, para TODO el sistema:
+  1. Regrabar lo menos posible: recortar y reusar lo que ya hay; solo grabar lo que falte, en una lista y un pedido. Vale también para los saludos sin nombre («¡Hola!», «¡Bravo!», «¡Hasta pronto!»).
+  2. Frases genéricas en masculino plural («¿Listos?»).
+  3. Sarah y David en los cuentos son personajes, nunca quien toca; no se graba «tu hermano / tu hermana».
+  4. Se dice «Preludio», nunca «las hojas de David». El nombre es solo para saludar y personalizar; nombres de clases, procesos y archivos sirven para cualquiera.
+  5. Nombre, cara y saludo se piden a un solo lugar del código.
+  6. Hojas para imprimir: versión niño (cara de David) y versión niña (cara de Sarah).
+
+- 25-dic (Daniel, sobre la 1.3; vale para todas las clases): las velas se vuelven a encender al menos al cambiar de octava; el segundo ejercicio de las velas era difícil para una tercera clase (Diseño: pasitos de tres notas en vez de saltos); al mostrar «una mano sube y otra baja», más espacio entre subida y bajada; en «lee tú», la nota se alumbra en el piano desde antes, o mejor, se le dice cuál es esa nota en el pentagrama; número de dedo en el teclado o en el pentagrama; el gancho final deja misterio, no anuncia la canción. Detalle: `equipo/estudios/directrices-fase-2.md`. La 1.3 sigue sin aprobar.
+
+- 25-dic (Daniel, comentarios a la 0.2, 0.3, 0.4 y 0.5, según Diseño; valen para todas las clases): Tic canta e invita a cantar; toda obra lleva partitura, también en los Preludios; si empieza el maestro se dice «Yo empiezo. Escucha, y espera tu turno»; Tic se acerca para saludar, contar un secreto o celebrar; la nota tocada mientras la voz termina de hablar cuenta. Comentarios y respuestas: https://claude.ai/artifact/BmmAnNvxWsUZSNk4byy7f1. Ninguna aprobada todavía.
+
+- 25-dic (Daniel, comentarios a la 1.4 y la 1.5, según Diseño; valen para toda clase nueva): una historia que enganche de principio a fin; el calentamiento empieza respirando; la clase NO sigue si salió mal o no se hizo (precisa la regla del 23-dic de repetir una o dos veces y avanzar: ahora se enciende la nota correcta y se espera; con Tic, tras dos intentos, se toca sin pulso y con luz); el texto no tapa caras; las obras nuevas se aprenden por pedacitos de cuatro notas; una canción conocida va de corrido.
+- 25-dic (Daniel): aprobó la 1.3 en el Cuaderno de comentarios (según Diseño).
+
+- 25-dic (Daniel, cierre de la revisión 0.1–1.5; mensaje cmsg_019dLx5fuF4wCjbR1UsQgryoVYfJDtuJp3DaxwnW2UduHG). «Más música, no necesariamente más conceptos. Más práctica, no necesariamente más dificultad. Más profundidad, no necesariamente más repertorio.» Reglas y encargos:
+  1. La respiración vuelve al calentamiento, también en las clases anteriores; rutina reconocible, con variaciones.
+  2. Textos y burbujas nunca tapan caras ni lo importante, en ningún tamaño de pantalla.
+  3. Validación: distinguir explorar, mostrar, guiar y comprobar. Si no sale, ayudar (mostrar otra vez, más despacio, por partes, con luz); nunca atrapado ni frustrado; el sistema distingue lo logrado de lo que necesita ayuda.
+  4. Más narrativa: cambio de lugar entre secciones, presentar lo que viene, intervenciones cortas.
+  5. Repertorio más lento: el Himno a la alegría sale de la 1.5 y se guarda completo; una canción acompaña varias clases con variaciones.
+  6. DOS progresiones: ejecución (va adelante) y lectura (con paciencia). Otra octava, por imitación o con luz, no leyendo.
+  7. Más notas sacándole más a cada ejercicio (cantando, lento, rápido, otra octava, otra mano, otro ritmo, menos ayuda), no con más conceptos.
+  8. Patrones rítmicos intencionales, a la manera de pensar de Bartók. Una dificultad nueva a la vez: ritmo nuevo con notas conocidas, nota nueva con ritmo conocido.
+  9. Curva de progresión clase por clase, separando lo esperado de lo comprobado.
+  10. Las clases 1.6 a 1.10 se PROPONEN completas y Daniel las revisa antes de producirlas; incluir cuándo vuelve el Himno. Al final, informe con sus siete puntos.
+  Reparto: Diseño corrige clases, narrativa y propuesta única; Pedagogía, lectura, Bartók y borrador musical; Cerebro, curva, validación e informe. Material en `mi-piano-3-proyecto/fase-3/`.
+
+- 25-dic (Daniel: «Contestado! avancemos con las siguientes 5»; detalle según Diseño, en el Cuaderno de comentarios): vía libre para construir la 1.6 a la 1.10. El Himno a la alegría va en la 1.16. La canción de oído de la 1.8 es la Sorpresa de Haydn (DO DO MI MI SOL SOL MI), no «Cristo me ama». 1.7: suben al observatorio de la clase de Números; reforzar FA y SOL en pentagrama y piano. 1.9: calentamiento con variedad. Para todas: cambios de sonido (órgano, marimba), pad suave en DO bajo lo repetitivo y sorpresitas que recuperen la atención (golpes, la risa de Mozart).
+
+## 25-dic-2026 (22:09 Bogotá) · El horizonte pedagógico (encargo, sin decidir)
+- Daniel pide diseñar el año entero con puntos de referencia: Preludio, 1.1, 2.1 a 12.1 y 12.24 (mensaje `cmsg_019dLx5fuF4wCjbR1UsQgryoXx3rrDhk3khqfGDBqTWH4L`). Es propuesta, no producción, y no detiene la 1.6 a la 1.10.
+- El mapa vive en `equipo/horizonte/` (`habilidades.json`, `niveles.json`, `niveles.md`) y se revisa con `node herramientas/horizonte/verificar.js`. La página para él sale de `charlas/brujula/`.
+- **Daniel contestó (25-dic, 22:59, en la página; `marcas` y `notas`). Queda decidido:**
+  - 24 clases por nivel, con una puerta cada seis. Si algo no sale en la puerta: una o dos clases cortas de refuerzo, y sigue.
+  - Meta: seis o siete piezas y los ocho primeros compases del K. 2; completo, como regalo.
+  - Las corcheas se leen en el nivel 3. Puntillo, ligadura que suma y escala de FA, en el segundo año.
+  - El niño de 4 va AL MISMO PASO que el de 6 (no aceptó un calendario aparte).
+  - Dos o tres piezas nuevas por nivel, y las viejas vuelven. Nivel 10: traerle tres músicas de nuestra tierra para oír.
+  - Haydn y la abuela que canta: sí, los dos (se dibujan cuando llegue su turno y él los apruebe).
+  - ACORDES (comentario suyo): «es de lo que más motiva». Desde la 2.1, tríadas en posición básica de DO, con una mano y con las dos al tiempo, haciendo acompañamiento y cantando, con canciones populares y cristianas.
+  - LECTURA: usar piezas de Bartók (Mikrokosmos) y «Bauer» como ejercicios del día a día. Leemos «Bauer» como Beyer, op. 101; falta que lo confirme.
+  - «Todo lo haría un poquito más ambicioso… podemos llegar un poco más lejos, pero dejémoslo planteado así».
+- Mikrokosmos sigue protegido en EE. UU. hasta fin de 2035 y ahí está alojada la app: no entra a la app ni al repositorio. Daniel ya tiene su PDF (25-dic, 23:06): se puede transcribir en privado por tandas, con el archivo solo en sus equipos y la app abriéndolo desde ahí («abrir mi música», por construir; propuesto por el Cerebro a su pregunta). Mientras tanto, se lee de su copia en el atril. Investigación: `mi-piano-3-proyecto/horizonte/investigacion/4` y `5`. Toda rejilla de acordes está por verificar con partitura.
