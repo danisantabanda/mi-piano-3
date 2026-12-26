@@ -67,7 +67,7 @@ CONS.pantallas.registro = async function (raiz) {
   const obras = [...new Set(intentos.map(nombreDe))];
   const filtro = h('select', { id: 'filtro', onchange: () => listar() }, h('option', { value: '' }, 'Todas las obras'), ...obras.map(o => h('option', { value: o }, o)));
   const lista = h('div', { id: 'historial' });
-  raiz.append(h('div', { id: 'registro' },
+  raiz.append(h('div', { class: 'cuarto' }, h('div', { id: 'registro' },
     h('div', { class: 'cabecera' }, h('h1', {}, 'Registro'), filtro,
       h('button', {
         id: 'exportar', onclick: async () => {
@@ -82,18 +82,21 @@ CONS.pantallas.registro = async function (raiz) {
     lista,
     h('p', { class: 'creditos' }, 'Piano: Salamander Grand Piano de Alexander Holm (CC BY 3.0). Pentagrama: ',
       h('a', { href: 'lib/LICENCIA-verovio.txt', target: '_blank' }, 'Verovio (LGPL-3.0)'), '. Visor: ',
-      h('a', { href: 'lib/LICENCIA-pdfjs.txt', target: '_blank' }, 'PDF.js (Apache 2.0)'), '.')));
+      h('a', { href: 'lib/LICENCIA-pdfjs.txt', target: '_blank' }, 'PDF.js (Apache 2.0)'), '.'))));
 
   const TITULOS = ['Hora', 'Obra', 'Compases', 'Mano', 'Modo', 'Notas bien / mal', 'Desvío', 'Paradas', ''];
-  const fila = i => h('tr', { class: 'intento' }, h('td', {}, CONS.hora(i.fecha)), h('td', {}, i.modo === 'vista' ? verHoja(i) : i.obra), h('td', {}, i.compases), h('td', {}, CONS.NOMBRE_MANO[i.mano] || ''),
-    h('td', {}, (i.modo === 'vista' && !i.primeraVista ? 'tanteada antes' : CONS.NOMBRE_MODO[i.modo]) + (i.tempo ? ' · ♩ ' + i.tempo : '')), h('td', {}, i.bien === null ? '—' : i.bien + ' / ' + i.mal), h('td', {}, i.desvioMs === null ? '—' : i.desvioMs + ' ms'), h('td', {}, i.paradas === null ? '—' : String(i.paradas)), h('td', { class: 'suave' }, i.frase || ''));
+  const fila = i => h('tr', { class: 'intento' }, h('td', {}, CONS.hora(i.fecha)), h('td', {}, i.obra), h('td', {}, i.compases), h('td', {}, CONS.NOMBRE_MANO[i.mano] || ''),
+    h('td', {}, CONS.NOMBRE_MODO[i.modo] + (i.tempo ? ' · ♩ ' + i.tempo : '')), h('td', {}, i.bien === null ? '—' : i.bien + ' / ' + i.mal), h('td', {}, i.desvioMs === null ? '—' : i.desvioMs + ' ms'), h('td', {}, i.paradas === null ? '—' : String(i.paradas)), h('td', { class: 'suave' }, i.frase || ''));
   const tabla = lista => h('table', {}, h('tr', {}, ...TITULOS.map(t => h('th', {}, t))), ...lista.map(fila));
-  const verHoja = i => i.ejercicio ? h('button', { class: 'chico ver-hoja', onclick: () => CONS.verHoja(i) }, 'Ver la hoja') : 'Hoja';
+  const hojas = lista => h('table', {}, h('tr', {}, ...['Hora', 'Compases', 'Mano', 'Tempo', 'Notas bien / mal', 'Comentario', ''].map(t => h('th', {}, t))),
+    ...lista.map(i => h('tr', { class: 'intento' }, h('td', {}, CONS.hora(i.fecha)), h('td', {}, i.compases), h('td', {}, CONS.NOMBRE_MANO[i.mano] || ''), h('td', {}, i.tempo ? '♩ ' + i.tempo : ''), h('td', {}, i.bien + ' / ' + i.mal),
+      h('td', { class: 'suave' }, (i.primeraVista ? '' : 'La tanteaste antes de empezar. ') + (i.frase || '')),
+      h('td', {}, i.ejercicio ? h('button', { class: 'chico ver-hoja', onclick: () => CONS.verHoja(i) }, 'Ver la hoja') : null))));
   /* una sentada de lectura: una línea que se abre y muestra sus hojas */
   function sentada(s) {
     const n = s.hojas.length, firmes = s.hojas.filter(i => i.completo && i.paradas === 0).length;
-    const pulso = firmes === n ? (n === 1 ? 'sin soltar el pulso' : 'sin soltar el pulso en ninguna') : firmes ? 'sin soltar el pulso en ' + firmes : 'el pulso se soltó en ' + (n === 1 ? 'ella' : 'todas');
-    return h('details', { class: 'sentada' }, h('summary', {}, h('b', {}, 'Lectura continua'), ' ' + CONS.hora(s.hojas[n - 1].fecha) + ' · ' + n + (n === 1 ? ' hoja' : ' hojas') + ' · ' + s.minutos + ' min · ' + pulso), tabla(s.hojas));
+    const pulso = firmes === n ? (n === 1 ? 'el pulso, firme' : 'el pulso, firme en todas') : firmes ? 'el pulso, firme en ' + firmes + ' de ' + n : n === 1 ? 'el pulso se soltó' : 'el pulso se soltó en todas';
+    return h('details', { class: 'sentada' }, h('summary', {}, h('b', {}, 'Lectura continua'), ' ' + CONS.hora(s.hojas[n - 1].fecha) + ' · ' + n + (n === 1 ? ' hoja' : ' hojas') + ' · ' + s.minutos + ' min · ' + pulso), hojas(s.hojas));
   }
 
   function listar() {
