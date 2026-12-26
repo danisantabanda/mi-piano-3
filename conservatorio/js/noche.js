@@ -5,7 +5,7 @@ CONS.pantallas.noche = async function (raiz) {
   intentos.sort((a, b) => a.fecha < b.fecha ? 1 : -1);
   const ultimaObra = obras.filter(o => o.abierta).sort((a, b) => a.abierta < b.abierta ? 1 : -1)[0];
   const ultimaLectura = intentos.find(i => i.modo === 'vista');
-  const lectura = CONS.lc.resumen ? CONS.lc.resumen(intentos) : '';
+  const lectura = CONS.lc.resumen ? CONS.lc.resumen(intentos).texto : '';
   const hora = new Date().getHours();
   const saludo = hora >= 5 && hora < 12 ? 'Buenos días' : hora >= 12 && hora < 19 ? 'Buenas tardes' : 'Buenas noches';
 

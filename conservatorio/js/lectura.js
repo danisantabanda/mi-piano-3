@@ -1,6 +1,6 @@
 /* Lectura continua: se sienta, mira, toca, oye una observación y ya tiene la siguiente. Sin botones.
    Aquí se une todo: elegir → generar → atril (la vista) → motor.aTempo → evaluar → registro → la siguiente. */
-CONS.pantallas.lectura = async function (raiz) {
+CONS.pantallas.lectura = async function (raiz, id) {
   const h = CONS.h, lc = CONS.lc, M = CONS.motor;
   const aj = Object.assign({ segundos: 15, tempo: 0, manos: '', dedos: 'comienzo', voz: true, extremos: null, lecciones: [] }, await CONS.bd.ajuste('lectura', {}), { voz: await CONS.bd.ajuste('vozMaestros', true) });
   const guardar = () => CONS.bd.ponerAjuste('lectura', aj);
@@ -182,6 +182,7 @@ CONS.pantallas.lectura = async function (raiz) {
   }
 
   pintarInicio();
+  if (id === 'ya') sentarse(); // desde «Esta noche»: sin otro clic
   return () => { salio = true; if (sesion) { if (sesion.cortar) sesion.cortar(); sesion.atril.salir(); sesion = null; } CONS.audio.callar(); };
 };
 
