@@ -46,27 +46,27 @@ Cada nivel: 1–6 descubrimiento · 7–12 construcción · 13–18 desarrollo �
 - **Se comprueba:** Un renglón de cuatro compases, sin luz y sin haberlo oído.
 - **A los 4 o 5:** Lee tres notas y toca lo demás de oído. Köhler, solo con la derecha.
 - **Notas:** 400, 200 sin luz
-- **Música que entra en el nivel:** Köhler op. 190 n.º 2 y n.º 19 [V]; Martinillo, completo hacia la 2.12 [PV]; Él tiene el mundo en sus manos, con dos acordes [PV]; Beyer op. 101 n.º 3 y n.º 4, para leer [V]
-- **Se estrena en el nivel:** 2.1 La redonda; 2.1 El acorde de DO, con una mano; 2.3 El acorde con las dos manos a la vez; 2.4 Cantar encima de un acorde; 2.5 Compás de cuatro y su barra; 2.7 Clave de fa, DO a SOL; 2.8 La mano cambia de lugar; 2.9 El acorde de SOL, y cambiar de uno a otro; 2.10 Detenerse y volver al pulso; 2.11 Oír si el acorde está en casa; 2.12 Tres acordes: DO, FA y SOL; 2.14 Escala de DO, derecha, con pulgar; 2.16 Los dos renglones, una mano a la vez; 2.17 Una línea nueva para leer cada día; 2.18 Las dos, la misma melodía
+- **Música que entra en el nivel:** Köhler op. 190 n.º 2 [V]; Martinillo, completo hacia la 2.12 [V]; Él tiene el mundo en sus manos, con dos acordes [V]; La marcha de los santos, con tres acordes [V]; Beyer op. 101 n.º 1, n.º 3 y n.º 4, una línea por día [V]
+- **Se estrena en el nivel:** 2.1 El acorde de DO, con una mano; 2.2 La redonda; 2.3 El acorde con las dos manos a la vez; 2.5 Cantar encima de un acorde; 2.7 La mano cambia de lugar; 2.9 El acorde de SOL, y cambiar de uno a otro; 2.10 Detenerse y volver al pulso; 2.11 Oír si el acorde está en casa; 2.13 Compás de cuatro y su barra; 2.14 Escala de DO, derecha, con pulgar; 2.16 Tres acordes: DO, FA y SOL; 2.17 Una línea nueva para leer cada día; 2.18 Las dos, la misma melodía
 
 ## 3.1 · Tres tiempos: El piso empieza a girar
 *El pulso puede marchar y también puede bailar.*
 - **Toca:** Las dos manos juntas por primera vez con papel delante, la misma melodía en dos casas. Acompaña una canción mientras la canta: primero con una o dos notas, después con el acorde completo.
-- **Lee:** Las dos claves, de DO a SOL en cada una. Redonda y barra de compás.
+- **Lee:** Una línea nueva cada día, de DO a SOL, con redonda y barra de compás. La clave de fa llega esta misma semana.
 - **Manos:** Juntas, haciendo lo mismo.
 - **Canta y acompaña:** Cambia entre DO, FA y SOL con «Cristo me ama». Una luz le avisa cuándo viene el cambio.
 - **Calentamiento:** La escala de DO con la derecha. El pulgar ya pasa sonando.
 - **Ya solo:** Tocar una canción completa de memoria.
-- **Se comprueba:** Que las dos manos caigan juntas y que lea DO y SOL en clave de fa.
-- **A los 4 o 5:** Si el acorde completo le cansa la mano, dos notas. La clave de fa, como mapa.
+- **Se comprueba:** Que las dos manos caigan juntas y que lea cuatro compases nuevos.
+- **A los 4 o 5:** Si el acorde completo le cansa la mano, dos notas. Lee dos compases y la app toca los otros dos.
 - **Notas:** 410, 220 sin luz
-- **Música que entra en el nivel:** Köhler op. 190 n.º 3 [V]; Cristo me ama, con tres acordes [PV]; Los pollitos dicen [PV]; Beyer op. 101 n.º 6 y n.º 8, para leer [V]
-- **Se estrena en el nivel:** 3.1 Compás de tres; 3.2 Ligado; 3.4 Blanca con puntillo; 3.5 p y f escritas; 3.7 De la segunda a la quinta, de un vistazo; 3.9 Melodía sobre una nota larga; 3.10 Respirar al final de la frase; 3.11 Inventar la respuesta; 3.13 Leer las corcheas; 3.14 Oír su error y arreglarlo; 3.16 Escala de DO, izquierda; 3.17 Leer el nombre del acorde sobre la letra
+- **Música que entra en el nivel:** Köhler op. 190 n.º 19 y n.º 3 [V]; Cristo me ama, con tres acordes [V]; Los pollitos dicen [PV]; Beyer op. 101 n.º 6 y n.º 8, para leer [V]
+- **Se estrena en el nivel:** 3.1 Compás de tres; 3.2 Ligado; 3.3 Clave de fa, DO a SOL; 3.4 Blanca con puntillo; 3.5 p y f escritas; 3.7 De la segunda a la quinta, de un vistazo; 3.8 Los dos renglones, una mano a la vez; 3.9 Melodía sobre una nota larga; 3.11 Inventar la respuesta; 3.13 Leer las corcheas; 3.14 Oír su error y arreglarlo; 3.16 Escala de DO, izquierda; 3.17 Leer el nombre del acorde sobre la letra
 
 ## 4.1 · La casa de SOL: Una canción se muda de casa
 *La misma canción cabe en otra casa, si le prestas una tecla negra.*
 - **Toca:** Una pieza completa en tres tiempos con las dos manos. Inventa la respuesta a una pregunta de Bach.
-- **Lee:** Compás de tres y blanca con puntillo. Reconoce un salto de tercera o de quinta de un vistazo.
+- **Lee:** Las dos claves, de DO a SOL. Compás de tres y blanca con puntillo. Reconoce un salto de tercera o de quinta de un vistazo.
 - **Manos:** Juntas en paralelo. Empieza la melodía sobre una nota larga.
 - **Canta y acompaña:** Una canción entera con tres acordes, leyendo sus nombres sobre la letra. Le queda poca luz.
 - **Calentamiento:** Escala de DO, cada mano por su lado.
@@ -74,7 +74,7 @@ Cada nivel: 1–6 descubrimiento · 7–12 construcción · 13–18 desarrollo �
 - **Se comprueba:** El primer tiempo de cada compás cae en su sitio.
 - **A los 4 o 5:** La derecha sola, y la app completa la izquierda.
 - **Notas:** 420, 240 sin luz
-- **Música que entra en el nivel:** Köhler op. 190 n.º 25, la melodía [V]; Himno a la alegría, mudado a SOL [PV]; Noche de paz, para acompañar [PV]; Beyer op. 101 n.º 10, para leer [V]
+- **Música que entra en el nivel:** Köhler op. 190 n.º 25, la melodía [V]; Himno a la alegría, mudado a SOL [PV]; Noche de paz, para acompañar [V]; Beyer op. 101 n.º 10, para leer [V]
 - **Se estrena en el nivel:** 4.2 Leer desde la casa de SOL; 4.3 Las dos en espejo; 4.4 Una canción entera, cantando, con tres acordes; 4.5 Medio paso: la tecla vecina; 4.7 Sostenido: FA#; 4.9 Escala de SOL; 4.10 Estudiar por pedacitos; 4.11 Seis piezas vivas; 4.13 El letrero del comienzo (armadura); 4.15 Mudar una canción de casa; 4.17 Picado, la tecla caliente; 4.18 Bajo con la izquierda, acorde con la derecha
 
 ## 5.1 · Dos voces: Una mano persigue a la otra
@@ -88,8 +88,8 @@ Cada nivel: 1–6 descubrimiento · 7–12 construcción · 13–18 desarrollo �
 - **Se comprueba:** Que la nota larga siga abajo mientras la melodía se mueve.
 - **A los 4 o 5:** La izquierda toca una sola nota al comenzar cada compás.
 - **Notas:** 420, 255 sin luz
-- **Música que entra en el nivel:** Köhler op. 190 n.º 8 y n.º 5 [V]; Motivo de la Invención 1 de Bach, BWV 772 [V]; Santo, santo, santo, primera frase [PV]; Bartók, Primer año al piano, las primeras [PV]; Beyer op. 101 n.º 12 y n.º 13, para leer [V]
-- **Se estrena en el nivel:** 5.1 Leer las dos manos juntas, izquierda larga; 5.4 Seguir una voz entre varias; 5.6 Una mano persigue a la otra; 5.7 De DO a DO, moviendo la mano; 5.11 LA menor, el cuarto acorde; 5.13 Cada mano con su ritmo; 5.15 Escala de DO en espejo; 5.16 Inventar cuatro compases y escribirlos; 5.17 Los mismos acordes en la casa de SOL
+- **Música que entra en el nivel:** Köhler op. 190 n.º 8 y n.º 5 [V]; Motivo de la Invención 1 de Bach, BWV 772 [V]; Santo, santo, santo, primera frase [V]; Bartók, Primer año al piano, las primeras [PV]; Beyer op. 101 n.º 12 y n.º 13, para leer [V]
+- **Se estrena en el nivel:** 5.1 Leer las dos manos juntas, izquierda larga; 5.3 Respirar al final de la frase; 5.4 Seguir una voz entre varias; 5.6 Una mano persigue a la otra; 5.7 De DO a DO, moviendo la mano; 5.11 LA menor, el cuarto acorde; 5.13 Cada mano con su ritmo; 5.15 Escala de DO en espejo; 5.16 Inventar cuatro compases y escribirlos; 5.17 Los mismos acordes en la casa de SOL
 
 ## 6.1 · Fuerte y suave: El sonido tiene color
 *No basta con tocar las notas: hay que decir algo con ellas.*
@@ -102,7 +102,7 @@ Cada nivel: 1–6 descubrimiento · 7–12 construcción · 13–18 desarrollo �
 - **Se comprueba:** Que su voz siga firme cuando entra la otra.
 - **A los 4 o 5:** El canon se hace con la app: el niño toca una voz.
 - **Notas:** 430, 270 sin luz
-- **Música que entra en el nivel:** Sorpresa de Haydn, con las dos manos y su golpe [PV]; Köhler op. 190 n.º 25, entera [V]; Diabelli op. 149 n.º 4, a cuatro manos con la app [V]; Oh, qué amigo nos es Cristo, para acompañar [PV]; Bartók, Para niños n.º 1 [PV]
+- **Música que entra en el nivel:** Sorpresa de Haydn, con las dos manos y su golpe [PV]; Köhler op. 190 n.º 25, entera [V]; Diabelli op. 149 n.º 4, a cuatro manos con la app [V]; Oh, qué amigo nos es Cristo, para acompañar [V]; Bartók, Para niños n.º 1 [PV]
 - **Se estrena en el nivel:** 6.4 Escoger los acordes de una canción; 6.7 Separar las manos y volverlas a juntar; 6.8 Crecer y apagarse; 6.9 Sacar una canción de oído; 6.10 Cuatro compases nuevos, manos separadas; 6.16 Escoger su calentamiento
 
 ## 7.1 · El molino de FA: La izquierda empieza a mecerse
