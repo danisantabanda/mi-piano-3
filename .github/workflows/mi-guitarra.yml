@@ -1,0 +1,28 @@
+name: Subir Mi Guitarra a pruebas
+# Piloto aparte: no toca Mi Piano. El motor y el arte los toma de la rama de Diseño al armar.
+on:
+  push:
+    branches: [main, 'claude/project-thread-qbc9rt']
+    paths: ['charlas/mi-guitarra/**', '.github/workflows/mi-guitarra.yml']
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: mi-guitarra, cancel-in-progress: false }
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: git fetch --depth 1 origin claude/project-thread-sjn5gw:refs/remotes/origin/claude/project-thread-sjn5gw
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Armar
+        run: |
+          pip install -q --break-system-packages pillow
+          python3 charlas/mi-guitarra/armar.py "$RUNNER_TEMP/mg"
+      - name: Subir lo que cambió
+        env:
+          SUPABASE_ACCESS_TOKEN: '${{ secrets.SUPABASE_ACCESS_TOKEN }}'
+          PRUEBAS_BASE: /pruebas/mi-guitarra/
+          PRUEBAS_WEB: ${{ runner.temp }}/mg
+        run: node herramientas/subir-a-pruebas.js

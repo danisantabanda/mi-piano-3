@@ -4,6 +4,7 @@
 - Revisar y unir el PR de la Fase 0 (limpieza).
 - Partituras sin firma: MIDI de K. 265 (tema) y las que pida la tanda 1.
 - Letra de «Cristo me ama» (clase 8) y grabación del Kyrie (clase 22) por verificar.
+- Mi Guitarra: decisiones de la propuesta, probar el micrófono con una guitarra real y oír las canciones antes de que las toquen los niños.
 
 ## En marcha
 - **Fase 0 · Limpieza:** canon v2, MAPA y ESTADO nuevos, ciudad archivada, ramas viejas cerradas, skills al día (propuestas a Daniel), Nivel de Daniel a proyecto aparte.

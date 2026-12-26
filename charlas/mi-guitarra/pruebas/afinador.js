@@ -1,0 +1,10 @@
+// Prueba de punta a punta con getUserMedia de verdad (Chromium lee un WAV): portada → permiso → silencio → afinador.
+// Uso: node pruebas/afinador.js <carpeta armada> <wav> <capturas>
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),http=require('http');const [dir,wav,cap]=process.argv.slice(2),MIME={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.png':'image/png'};
+const srv=http.createServer((q,r)=>{const f=path.join(dir,q.url.split('?')[0].replace(/\/$/,'/index.html'));fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'content-type':MIME[path.extname(f)]||'application/octet-stream'});r.end(b)})});
+(async()=>{fs.mkdirSync(cap,{recursive:true});await new Promise(r=>srv.listen(0,r));const b=await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--use-file-for-fake-audio-capture='+wav]}),p=await b.newPage({viewport:{width:1366,height:768}}),err=[];p.on('pageerror',e=>err.push(e.message));p.on('console',c=>c.type()==='error'&&err.push(c.text()));
+ await p.goto(`http://localhost:${srv.address().port}/`);await p.waitForTimeout(700);await p.screenshot({path:cap+'/1-portada.png'});
+ console.log('juicios',await p.evaluate(()=>[-1300,-250,-30,-8,0,8,30,120,250,1200].map(c=>c+':'+Afinador.juicio(c)[0]).join(' ')));
+ await p.click('[data-a=quien]');await p.waitForTimeout(500);await p.screenshot({path:cap+'/2-quien.png'});await p.click('[data-a=inicio]').catch(()=>{});await p.evaluate(()=>App.portada());await p.click('[data-a=afinar]');await p.waitForTimeout(400);await p.screenshot({path:cap+'/3-permiso.png'});await p.click('[data-a=mic-si]');
+ let u='';for(let i=0;i<44;i++){await p.waitForTimeout(500);const s=await p.evaluate(()=>document.querySelector('#afi').classList.contains('ve')?Afinador.cuerda+' · '+Afinador.dice+' · listas '+Object.keys(Afinador.lista):document.querySelector('#menu h2')?.textContent);if(s!==u){console.log((i/2).toFixed(1)+' s',u=s);await p.screenshot({path:`${cap}/a${String(i).padStart(2,'0')}.png`})}}
+ console.log(err.length?'ERRORES '+err.join(' / '):'sin errores');await b.close();srv.close()})();
