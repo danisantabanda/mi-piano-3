@@ -89,3 +89,6 @@ Estrellita: 1.1, 1.2, **descansa en la 1.3**, vuelve por turnos en la 1.4 y desc
 - La obra va con partitura (`E.partitura({w,h,x,y})`), acompañada, comentada, y el niño hace siempre la misma parte, que se practica antes.
 - Ningún silencio del niño de más de 45 segundos: lo mide el simulador («avisos»).
 - Un fondo musical muy suave acompaña los ejercicios.
+- **Acercamientos a Tic** (0.3 y 0.5): cuando saluda, cuenta un secreto o celebra, grande y sin teclado; el letrero baja (`cerca()` y `alto()` en `c-0-5.js`).
+- Si la obra la empieza el maestro, la orden es «Yo empiezo. Escucha, y espera tu turno» (`F-espera`), nunca «Sigue la luz».
+- Toda obra lleva partitura, también en los Preludios.
