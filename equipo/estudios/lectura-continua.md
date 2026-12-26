@@ -12,7 +12,7 @@ Vive en `conservatorio/js/lectura.js` (la sentada) y `conservatorio/js/lc/` (mot
 | `nucleo`, `habilidades`, `niveles` | formato del ejercicio, catálogo de habilidades, dimensiones 1 a 10 |
 | `ritmo`, `melodia`, `armonia`, `generar` | composición con reglas y semilla |
 | `validar`, `huella` | revisión antes de mostrar y detección de repetidos |
-| `evaluar`, `perfil`, `elegir` | medir la lectura, acumular evidencia, escoger la siguiente |
+| `alinear`, `evaluar`, `perfil`, `elegir` | alinear lo tocado, medir la lectura, acumular evidencia, escoger la siguiente |
 | `lecciones`, `resumen`, `horizontes` | tarjetas cortas, cierre de la sentada, ejemplos a futuro |
 
 Ejercicio: `{version, semilla, compas, armadura, modo, tempo, claves, voces[{mano, compases[[{d, n, lig, art, din, dedo}]]}], params, habilidades, razon}` (negra = 12).
@@ -23,6 +23,9 @@ Semilla + parámetros + versión de reglas reproducen la misma hoja.
 - Una hoja vista no vuelve como nueva. Repetir es estudio y se registra aparte.
 - El comentario solo dice lo medido por MIDI. Si no sonó nada, la lectura no existe.
 - Sube una dimensión a la vez. Se decide con evidencia de varias lecturas, no con una.
+- Correrse un tiempo y seguir cuenta como una parada, no como media hoja mala.
+- Una hoja es buena con 90 % de notas o una sola fallada, ritmo firme y sin paradas. «Consolidada» pide dos días distintos.
+- Otro día abre con dos hojas de lo último ganado; si las dos salen mal, baja sin comentario.
 - Ninguna sesión llama a un modelo de IA.
 - Se guarda el MIDI crudo, para poder reevaluar.
 - Los ejercicios generados no se usan con niños sin permiso expreso: la regla del proyecto es que la IA no compone lo que ellos tocan.
@@ -33,10 +36,10 @@ Semilla + parámetros + versión de reglas reproducen la misma hoja.
 - Al juntar las manos, cada una lee un nivel por debajo del que lee sola.
 
 ## Pruebas
-`node pruebas/lectura-generador.js` (masiva), `lectura-adaptar.js`, `lectura-lecciones.js`, `lectura-sesion.js <carpeta>` (navegador, MIDI simulado) y `conservatorio.js`. Una prueba no juzga si la pieza es bonita: hace falta oírla.
+`node pruebas/lectura-generador.js` (masiva, unos 90 s), `lectura-alinear.js`, `lectura-adaptar.js`, `lectura-lecciones.js`, `lectura-sesion.js <carpeta>` (navegador, MIDI simulado) y `conservatorio.js`. Una prueba no juzga si la pieza es bonita: hace falta oírla.
 
 ## Pendiente
-Alinear secuencias (un atraso de un tiempo arrastra todo), medir duración, lectura sin clic, bambuco, swing y jazz, polifonía, probar con teclado real y medir latencia. Los cortes de subida y bajada son juicio, sin estudio detrás.
+Probar la alineación con lecturas reales, usar la duración sostenida (se guarda, aún no decide), lectura sin clic, bambuco, swing y jazz, polifonía, probar con teclado real y medir latencia. Los cortes de subida y bajada son juicio, sin estudio detrás.
 
 ## Para otra app (Mi Piano)
 Se reusan `lc/` y el formato; cambian niveles, tiempos de preparación, comentarios y pantalla según la edad.

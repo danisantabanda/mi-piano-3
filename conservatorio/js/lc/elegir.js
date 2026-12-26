@@ -72,17 +72,33 @@
     const pn = r.notas ? r.aciertos / (r.notas + .5 * sobran) : 0, pr = r.aciertos ? r.ritmo / r.aciertos : 0;
     const E = lc.UMBRALES_EVALUAR;
     if (!r.completo || pn < E.dificilNotas || pr < E.dificilRitmo || r.paradas >= E.dificilParadas) return 'malo';
-    return pn >= U.buenoNotas && pr >= U.buenoRitmo && r.paradas === 0 ? 'bueno' : 'regular';
+    // en una hoja corta un solo error ya baja de 90 %: también cuenta como buena
+    const unSoloError = r.notas - r.aciertos + sobran <= 1;
+    return (pn >= U.buenoNotas || unSoloError) && pr >= U.buenoRitmo && r.paradas === 0 ? 'bueno' : 'regular';
   }
   const malos = l => l.slice(-3).filter(x => x === 'malo').length >= U.malosDeTres;
 
   /* la dimensión de lo que más falló */
   const dimDe = x => { const f = lc.focoDe(x.lc.porHabilidad); return f ? lc.habilidad(f).dimension : null; };
 
+  const dia = f => new Date(lc.perfil.ms(f)).toDateString();
+
+  /* lo ganado se confirma con las dos primeras hojas de otro día: si las dos salen mal, baja sin decir nada */
+  function confirmar(S, x, p, j) {
+    const g = S.ganado;
+    if (!g || g.p !== p || dia(x.fecha) === g.dia) return false;
+    g.vistas++; if (j === 'malo') g.malas++;
+    if (g.vistas < 2) return true;
+    if (g.malas === 2 && (S[p].base[g.dim] || 1) > 1) { S[p].base[g.dim]--; S[p].prueba = null; S[p].rebaja = null; S[p].ok = 0; }
+    S.ganado = null;
+    return true; // estas dos solo confirman: no cuentan como tropiezo de lo sabido
+  }
+
   function avanzar(S, x) {
     const pm = x.lc.params || {}, p = PISTAS.includes(pm.manos) ? pm.manos : 'd', st = S[p], niv = pm.niveles || {};
     const j = juzgar(x.lc.resumen);
     st.intentos++;
+    if (confirmar(S, x, p, j)) return;
     const saber = sabidos(S, p);
     const subir = () => { st.prueba = siguienteDim(st, p); st.ok = 0; st.ult = []; st.ultBase = []; st.rebaja = null; st.enPrueba = 0; st.fallos = {}; st.sinLograr = 0; st.porCulpa = false; };
     if (j === 'bueno') st.buenos++;
@@ -102,6 +118,7 @@
       // tres buenos entre los cuatro últimos: dos aciertos sueltos entre muchos tropiezos no bastan
       if (j === 'bueno' && st.ult.slice(-4).filter(v => v === 'bueno').length >= U.buenosParaSubir) {
         st.base[st.prueba] = (st.base[st.prueba] || 1) + 1; st.promos++;
+        S.ganado = { p, dim: st.prueba, dia: dia(x.fecha), vistas: 0, malas: 0 };
         // lo bajado porque era justo lo que fallaba se queda abajo un tiempo; lo demás vuelve solo
         if (st.porCulpa && (st.base[st.rebaja] || 1) > 1) { st.base[st.rebaja]--; bloquear(st, st.rebaja); }
         subir();
@@ -171,7 +188,10 @@
     const debiles = Object.entries(pf.habilidades).filter(([id, h]) => h.debil && pistaDe(id, abre))
       .sort((a, b) => a[1].precision - b[1].precision);
 
-    if (fallo && up.foco !== fallo && pistaDe(fallo, abre)) { // lo que el comentario prometió
+    const g = S.ganado;
+    if (g && dia(t) !== g.dia && (!aj.manos || aj.manos === g.p)) { // otro día: primero lo último ganado
+      manos = g.p; modo = 'confirmar';
+    } else if (fallo && up.foco !== fallo && pistaDe(fallo, abre)) { // lo que el comentario prometió
       foco = fallo; manos = pistaDe(fallo, abre); modo = 'refuerzo';
     } else if (porRepasar.length && total % U.repasoCada === 0) {
       foco = porRepasar[0][0]; manos = pistaDe(foco, abre); modo = 'repaso';
@@ -231,6 +251,7 @@
     let razon;
     if (modo === 'repaso') razon = 'Repaso: hace ' + Math.floor(pf.habilidades[foco].dias) + ' días que no ves ' + lc.decirHabilidad(foco) + '.';
     else if (modo === 'refuerzo') razon = 'Para trabajar ' + lc.decirHabilidad(foco) + ', sin añadir nada nuevo.';
+    else if (modo === 'confirmar') razon = 'Primero, lo último que ganaste, ' + mano + '.';
     else if (vuelta) razon = 'Vuelves después de unos días: empezamos con terreno conocido, ' + mano + '.';
     else if (!st.intentos) razon = manos === 'd' && !total ? 'Empezamos por lo más básico, mano derecha.' : 'Empezamos ' + mano + ' desde lo conocido.';
     else if (dim && rebaja) razon = 'Seguimos con ' + NOMBRE_DIM[dim] + ' (' + mano + '), bajando ' + (rebaja === 'tempo' ? 'el tempo' : NOMBRE_DIM[rebaja]) + ' por ahora.';
