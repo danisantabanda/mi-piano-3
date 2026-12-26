@@ -16,7 +16,7 @@ CONS.pantallas.noche = async function (raiz) {
       ? 'Quedaste en la página ' + (u.pagina || 1) + ' de «' + ultimaObra.nombre + '».'
       : 'Quedaste en «' + ultimaObra.nombre + '»' + (u.rango ? ', compases ' + u.rango : '') + (u.mano ? ', ' + CONS.NOMBRE_MANO[u.mano] : '') + '.';
     if (reciente && reciente.obraId === ultimaObra.id && reciente.frase) donde += ' ' + reciente.frase;
-  } else if (ultimaLectura) donde = 'La última lectura fue en el peldaño E' + ultimaLectura.peldano + '.';
+  } else if (ultimaLectura) donde = ultimaLectura.peldano ? 'La última lectura fue en el peldaño E' + ultimaLectura.peldano + '.' : 'Tu lectura continua te espera.';
 
   const abrirObra = () => { location.hash = ultimaObra ? (ultimaObra.tipo === 'pdf' ? 'pdf/' : 'estudio/') + ultimaObra.id : 'biblioteca'; };
   const lista = h('ol', { id: 'bloques' });

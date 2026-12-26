@@ -1,0 +1,8 @@
+
+/* lectura continua: inicio y horizontes */
+#lectura { max-width: 900px; margin: 0 auto; padding: 40px 30px; text-align: center; }
+#lectura .principal.grande { margin-top: 1.5rem; }
+#lectura .fila { justify-content: center; }
+#lectura .ajustes { flex-wrap: wrap; margin-top: 1.5rem; }
+#horizontes { max-width: 1400px; margin: 0 auto; }
+#horizontes section { margin-bottom: 1.5rem; }

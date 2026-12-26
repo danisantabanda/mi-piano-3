@@ -161,12 +161,14 @@ CONS.motor = (function () {
       juzgadas.forEach(e => { const h = porMano[e.mano] = porMano[e.mano] || { total: 0, mal: 0 }; h.total++; if (e.dt === null) h.mal++; });
       alTerminar(resumir(porCompas, {
         paradas, completo, porMano,
+        notas: juzgadas.map(e => ({ q: e.q, midi: e.midi, mano: e.mano, dt: e.dt })),
+        extras: extras.map(x => ({ q: (x.t - t0) / (sq * 1000), midi: x.midi })), tolerancia,
         desvioMs: dts.length ? Math.round(dts.reduce((s, d) => s + Math.abs(d), 0) / dts.length) : null,
         sesgoMs: dts.length ? Math.round(dts.reduce((s, d) => s + d, 0) / dts.length) : null,
         ritmoBien: dts.filter(d => Math.abs(d) <= tolerancia).length, ritmoTotal: dts.length
       }));
     }
-    return { parar: () => terminar(false), cancelar: limpiar, esperadas: () => esperadas.map(e => ({ midi: e.midi, t: e.t })) };
+    return { t0, parar: () => terminar(false), cancelar: limpiar, esperadas: () => esperadas.map(e => ({ midi: e.midi, t: e.t })) };
   }
 
   /* reproducir la referencia */
