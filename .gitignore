@@ -1,3 +1,7 @@
 node_modules/
 __pycache__/
 *.pyc
+web/
+
+# En EE. UU. sigue protegida y el repo es público: se queda en el PC
+partituras/originales/bartok-mikrokosmos-1.pdf

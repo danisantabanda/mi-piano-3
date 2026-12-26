@@ -1,0 +1,594 @@
+{
+ "id": "u00-p001",
+ "tipo": "p1",
+ "version": 1,
+ "unidad": "u00",
+ "nombre": "Preludio 1",
+ "titulo": "Llega Tic",
+ "para": [
+  "david"
+ ],
+ "preludio": true,
+ "lee": "poco",
+ "obra": {
+  "id": "bach-bwv772"
+ },
+ "topes": {
+  "total_min": 20,
+  "piano_min": 15
+ },
+ "entrega_al_repaso": [
+  "hab.pulso-tic"
+ ],
+ "marca_dominado": {},
+ "arte": [
+  "sala-dia",
+  "rincon-dia",
+  "sala-velas"
+ ],
+ "guia": "david-pre1",
+ "textos": {
+  "bp3-001": "Escucha. Algo viene volando.",
+  "bp3-002": "Es Tic. Hace tic, tic, tic.",
+  "bp3-005": "Tic va a cambiar. ¡Síguelo!",
+  "bp3-007-d": "Hoy tu tambor tocó con el corazón de la música, David.",
+  "bp1-021": "Toca una tecla con cada tic. La que quieras.",
+  "bp1-022": "Una mano, otra mano, como un tambor.",
+  "bp1-023": "Tic se esconde. Tú sigues solito.",
+  "bp1-024": "Ahora arriba… y ahora abajo.",
+  "bp1-025": "Sigue la luz, sin perder a Tic.",
+  "bp1-026": "Tic duerme. Toca parejito y se despierta.",
+  "bp1-027": "Esta es mi música. Tú tocas su corazón.",
+  "bp1-028": "Mañana viene Sansón a jugar con Tic.",
+  "bp1-029": "Ahora, la hora del lápiz.",
+  "bp1-030": "Primera hojita. Colorea los ocho corazones, uno por cada tic.",
+  "bp1-031": "Segunda hojita. Colorea la mano redonda.",
+  "bp1-032": "Tercera hojita. Traza los puntos, uno tras otro, parejitos.",
+  "b-gen-b018": "Despertamos las manos. Hazlo igual que yo.",
+  "b-gen-b019": "Los dedos dan un paseo por las teclas.",
+  "b-gen-b021": "Ahora la otra mano.",
+  "b-gen-b023": "Toca suave, como una pluma.",
+  "b-gen-b066": "Así.",
+  "b-gen-b067": "Lo oí clarito.",
+  "b-gen-b073": "Escuché cada nota.",
+  "b-c2-024": "Brazo de fideo. Y ahora la mano redonda encima."
+ },
+ "momentos": [
+  {
+   "nombre": "Bienvenida y postura",
+   "tipo": "bienvenida"
+  },
+  {
+   "nombre": "Calentamiento: fideo y lluvia",
+   "tipo": "pasos",
+   "escena": {
+    "fondo": "sala-dia",
+    "tira": 2,
+    "kb": {
+     "grande": true,
+     "lo": 48,
+     "hi": 84
+    },
+    "bach": [
+     "rodillas",
+     "m",
+     "der"
+    ]
+   },
+   "pasos": [
+    {
+     "voz": "b-gen-b018"
+    },
+    {
+     "voz": "b-c2-024",
+     "brazos": 4
+    },
+    {
+     "libre": {
+      "tag": "fideo, derecha",
+      "n": 2,
+      "seg": 8
+     }
+    },
+    {
+     "voz": "b-gen-b021"
+    },
+    {
+     "libre": {
+      "tag": "fideo, izquierda",
+      "n": 2,
+      "seg": 8
+     }
+    },
+    {
+     "voz": "b-gen-b019"
+    },
+    {
+     "libre": {
+      "tag": "paseo de dedos",
+      "n": 6,
+      "seg": 10
+     }
+    },
+    {
+     "voz": "b-gen-b023"
+    },
+    {
+     "libre": {
+      "tag": "suave como pluma",
+      "n": 6,
+      "seg": 10
+     }
+    },
+    {
+     "voz": "b-gen-b066"
+    },
+    {
+     "voz": "b-gen-b073",
+     "libre": {
+      "tag": "manos despiertas",
+      "n": 4,
+      "seg": 8
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "Lo nuevo: llega Tic, una tecla en cada tic",
+   "tipo": "pasos",
+   "escena": {
+    "fondo": "sala-dia",
+    "tira": 2,
+    "kb": {
+     "grande": true,
+     "lo": 48,
+     "hi": 84
+    },
+    "bach": [
+     "rodillas",
+     "m",
+     "der"
+    ]
+   },
+   "pasos": [
+    {
+     "voz": "bp3-001",
+     "tic": {
+      "pose": "vuela",
+      "x": 560,
+      "y": 110,
+      "esc": 0.7
+     },
+     "pausa": 1
+    },
+    {
+     "voz": "bp3-002",
+     "tic": {
+      "pose": "posado",
+      "x": 690,
+      "y": 270,
+      "esc": 0.6
+     }
+    },
+    {
+     "voz": "bp1-021",
+     "pulso": {
+      "tag": "una tecla en cada tic",
+      "bpm": 60,
+      "ticks": 12,
+      "min": 0.6
+     }
+    },
+    {
+     "voz": "b-c1-012",
+     "pulso": {
+      "tag": "más despacio",
+      "bpm": 48,
+      "ticks": 6,
+      "min": 0.6
+     }
+    },
+    {
+     "voz": "b-c1-013",
+     "pulso": {
+      "tag": "más rápido",
+      "bpm": 76,
+      "ticks": 12,
+      "min": 0.6
+     }
+    },
+    {
+     "voz": "b-gen-b021",
+     "pulso": {
+      "tag": "la otra mano",
+      "bpm": 60,
+      "ticks": 12,
+      "min": 0.6
+     }
+    },
+    {
+     "voz": "bp1-022",
+     "pulso": {
+      "tag": "como un tambor",
+      "bpm": 60,
+      "ticks": 12,
+      "min": 0.6
+     }
+    },
+    {
+     "voz": "b-c1-009",
+     "pausa": 1.5
+    },
+    {
+     "voz": "bp1-023",
+     "pulso": {
+      "tag": "Tic se esconde",
+      "bpm": 60,
+      "bpmRep": [
+       60,
+       66,
+       60,
+       72
+      ],
+      "ticks": 12,
+      "esconde": 4,
+      "escondeRep": [
+       4,
+       4,
+       2,
+       2
+      ],
+      "min": 0.5
+     },
+     "reps": 4
+    },
+    {
+     "voz": "bp1-024",
+     "pulso": {
+      "tag": "arriba y abajo",
+      "bpm": 60,
+      "ticks": 8,
+      "zonas": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "g",
+       "g",
+       "g",
+       "g"
+      ],
+      "min": 0.6
+     }
+    },
+    {
+     "voz": "b-c1-118",
+     "lleva": {
+      "tag": "David manda",
+      "notas": 4
+     },
+     "reps": 3
+    },
+    {
+     "voz": "b-gen-b067"
+    }
+   ]
+  },
+  {
+   "nombre": "Hora del lápiz",
+   "tipo": "guia",
+   "hoja": "david-pre1",
+   "voces": [
+    "bp1-029",
+    "bp1-030",
+    "bp1-031",
+    "bp1-032"
+   ]
+  },
+  {
+   "nombre": "Juegos con Tic",
+   "tipo": "pasos",
+   "escena": {
+    "fondo": "sala-dia",
+    "tira": 2,
+    "kb": {
+     "grande": true,
+     "lo": 48,
+     "hi": 84
+    },
+    "bach": [
+     "rodillas",
+     "m",
+     "der"
+    ]
+   },
+   "pasos": [
+    {
+     "voz": "bp3-005",
+     "tic": {
+      "pose": "posado",
+      "x": 690,
+      "y": 270,
+      "esc": 0.6
+     },
+     "pulso": {
+      "tag": "Tic cambia",
+      "bpm": 60,
+      "bpmRep": [
+       60,
+       76,
+       48
+      ],
+      "ticks": 12,
+      "min": 0.6
+     },
+     "reps": 3
+    },
+    {
+     "voz": "bp1-025",
+     "pulso": {
+      "tag": "sigue la luz",
+      "bpm": 60,
+      "ticks": 16,
+      "zonas": [
+       "m",
+       "m",
+       "m",
+       "m",
+       "a",
+       "a",
+       "a",
+       "a",
+       "g",
+       "g",
+       "g",
+       "g",
+       "m",
+       "m",
+       "m",
+       "m"
+      ],
+      "min": 0.6
+     }
+    },
+    {
+     "voz": "b-gen-b021",
+     "pulso": {
+      "tag": "sigue la luz, otra mano",
+      "bpm": 66,
+      "ticks": 16,
+      "zonas": [
+       "m",
+       "m",
+       "m",
+       "m",
+       "g",
+       "g",
+       "g",
+       "g",
+       "a",
+       "a",
+       "a",
+       "a",
+       "m",
+       "m",
+       "m",
+       "m"
+      ],
+      "min": 0.6
+     }
+    },
+    {
+     "voz": "bp1-025",
+     "pulso": {
+      "tag": "sigue la luz, de nuevo",
+      "bpm": 72,
+      "ticks": 16,
+      "zonas": [
+       "g",
+       "g",
+       "g",
+       "g",
+       "m",
+       "m",
+       "m",
+       "m",
+       "a",
+       "a",
+       "a",
+       "a",
+       "m",
+       "m",
+       "m",
+       "m"
+      ],
+      "min": 0.6
+     }
+    },
+    {
+     "voz": "bp3-005",
+     "pulso": {
+      "tag": "Tic cambia otra vez",
+      "bpm": 66,
+      "bpmRep": [
+       66,
+       52,
+       80
+      ],
+      "ticks": 12,
+      "min": 0.6
+     },
+     "reps": 3
+    },
+    {
+     "voz": "b-gen-b021",
+     "pulso": {
+      "tag": "sigue la luz, arriba y abajo",
+      "bpm": 60,
+      "ticks": 16,
+      "zonas": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "g",
+       "g",
+       "g",
+       "g",
+       "a",
+       "a",
+       "a",
+       "a",
+       "m",
+       "m",
+       "m",
+       "m"
+      ],
+      "min": 0.6
+     }
+    },
+    {
+     "voz": "bp1-026",
+     "lleva": {
+      "tag": "despierta a Tic",
+      "notas": 4
+     },
+     "reps": 3
+    },
+    {
+     "voz": "b-gen-b073"
+    }
+   ]
+  },
+  {
+   "nombre": "Música de verdad: el pulso de la Invención",
+   "tipo": "pasos",
+   "escena": {
+    "fondo": "sala-dia",
+    "tira": 2,
+    "kb": {
+     "grande": true,
+     "lo": 48,
+     "hi": 84
+    },
+    "bach": [
+     "rodillas",
+     "m",
+     "der"
+    ]
+   },
+   "pasos": [
+    {
+     "voz": "bp1-027",
+     "pausa": 1
+    },
+    {
+     "invencion": 22,
+     "pulso": {
+      "tag": "Invención: pasada 1",
+      "bpm": 38,
+      "ticks": 10,
+      "zonas": [
+       "g",
+       "g",
+       "g",
+       "g",
+       "g",
+       "g",
+       "g",
+       "g",
+       "g",
+       "g"
+      ],
+      "min": 0.6,
+      "entrada": 1.5
+     }
+    },
+    {
+     "voz": "b-gen-b021",
+     "invencion": 22,
+     "pulso": {
+      "tag": "Invención: pasada 2",
+      "bpm": 38,
+      "ticks": 10,
+      "zonas": [
+       "m",
+       "m",
+       "m",
+       "m",
+       "m",
+       "m",
+       "m",
+       "m",
+       "m",
+       "m"
+      ],
+      "min": 0.6,
+      "entrada": 1.5
+     }
+    },
+    {
+     "voz": "bp1-023",
+     "invencion": 22,
+     "pulso": {
+      "tag": "Invención: pasada 3, sin Tic",
+      "bpm": 38,
+      "ticks": 10,
+      "zonas": [
+       "g",
+       "g",
+       "g",
+       "g",
+       "g",
+       "g",
+       "g",
+       "g",
+       "g",
+       "g"
+      ],
+      "esconde": 0,
+      "min": 0.5,
+      "entrada": 1.5
+     }
+    },
+    {
+     "voz": "b-gen-b021",
+     "invencion": 22,
+     "pulso": {
+      "tag": "Invención: pasada 2 bis",
+      "bpm": 38,
+      "ticks": 10,
+      "zonas": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a"
+      ],
+      "min": 0.6,
+      "entrada": 1.5
+     }
+    },
+    {
+     "voz": "b-gen-037",
+     "pausa": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Cierre",
+   "tipo": "cierre",
+   "titulo": "Preludio 1",
+   "hoy": "bp3-007",
+   "prox": "bp1-028",
+   "textoHoy": "Hoy: el corazón de la música.",
+   "textoProx": "Mañana: viene Sansón.",
+   "dib": "corazon"
+  }
+ ]
+}

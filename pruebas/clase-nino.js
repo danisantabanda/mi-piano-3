@@ -46,18 +46,25 @@ async function datos(pg) { return pg.evaluate(() => { const e = __clase.estado(t
 const cerrada = (st, tipo) => st.ultimaClase && st.ultimaClase.fin === 'completa' && (!tipo || st.ultimaClase.tipo === tipo);
 function informe(tag, nombre, r, d, errs, extra) {
   const log = d.st.log, vela = log.some(x => x.tipo === 'vela-apagada'), u = d.st.ultimaClase;
-  const o = Object.assign({ escenario: tag, nombre, llegoAlCierre: !!(u && u.fin === 'completa'), velaApagada: vela, minutosSimulados: u ? +(u.dur / 60).toFixed(1) : +(d.st.vt / 60).toFixed(1), segundosReales: +r.seg.toFixed(0), momentos: r.momentos, hojasGuia: log.filter(x => x.tipo === 'hoja-lista').length, sesionesGuardadas: Object.values(d.guardado.ninos).map(k => (k.sesiones || []).length), pantallas: r.pantallas, choquesTotal: r.choques.length, choques: Object.values(r.choques.reduce((m, c) => { const k = c.momento + '|' + c.quien + '|' + c.tipo + '|' + (c.por || ''); (m[k] = m[k] || Object.assign({ n: 0, pasos: [], max: 0 }, c)); m[k].n++; m[k].max = Math.max(m[k].max, c.pct || 0); if (c.paso && !m[k].pasos.includes(c.paso)) m[k].pasos.push(c.paso); return m; }, {})).map(c => c.momento + ' · ' + c.quien + ' · ' + c.tipo + (c.por ? ' por ' + c.por + ' (máx ' + c.max + '%)' : ' ' + JSON.stringify(c.caja)) + ' · ×' + c.n + ' · pasos ' + c.pasos.slice(0, 4).join(',')), frasesDichas: d.frases.length, frasesUnicas: new Set(d.frases).size, erroresConsola: errs.length, errores: errs.slice(0, 5), cnt: d.st.cnt, pausas: log.filter(x => x.tipo === 'pausa').map(x => x.motivo), ejercicios: log.filter(x => x.tipo === 'ej').map(x => x.tag + ' ' + (x.ok ? 'ok' : 'NO') + ' ' + x.aciertos + '/' + x.total + (x.intentos > 1 ? ' (' + x.intentos + ' intentos)' : '')), duo: Object.values(d.guardado.ninos).flatMap(k => Object.values(k.reg).map(r => (r.tipo || '') + ': ' + (r.duo || []).join(' · '))).filter(x => /\d/.test(x)) }, extra || {});
+  const o = Object.assign({ escenario: tag, nombre, llegoAlCierre: !!(u && u.fin === 'completa'), velaApagada: vela, minutosSimulados: u ? +(u.dur / 60).toFixed(1) : +(d.st.vt / 60).toFixed(1), segundosReales: +r.seg.toFixed(0), momentos: r.momentos, hojasGuia: log.filter(x => x.tipo === 'hoja-lista').length, sesionesGuardadas: Object.values(d.guardado.ninos).map(k => (k.sesiones || []).length), pantallas: r.pantallas, choquesTotal: r.choques.length, choques: Object.values(r.choques.reduce((m, c) => { const k = c.momento + '|' + c.quien + '|' + c.tipo + '|' + (c.por || ''); (m[k] = m[k] || Object.assign({ n: 0, pasos: [], max: 0 }, c)); m[k].n++; m[k].max = Math.max(m[k].max, c.pct || 0); if (c.paso && !m[k].pasos.includes(c.paso)) m[k].pasos.push(c.paso); return m; }, {})).map(c => c.momento + ' · ' + c.quien + ' · ' + c.tipo + (c.por ? ' por ' + c.por + ' (máx ' + c.max + '%)' : ' ' + JSON.stringify(c.caja)) + ' · ×' + c.n + ' · pasos ' + c.pasos.slice(0, 4).join(',')), frasesDichas: d.frases.length, frasesUnicas: new Set(d.frases).size, erroresConsola: errs.length, errores: errs.slice(0, 5), cnt: d.st.cnt, pausas: log.filter(x => x.tipo === 'pausa').map(x => x.motivo), dbg: log.filter(x => x.tipo === 'dbg').slice(-12), ejercicios: log.filter(x => x.tipo === 'ej').map(x => x.tag + ' ' + (x.ok ? 'ok' : 'NO') + ' ' + x.aciertos + '/' + x.total + (x.intentos > 1 ? ' (' + x.intentos + ' intentos)' : '')), duo: Object.values(d.guardado.ninos).flatMap(k => Object.values(k.reg).map(r => (r.tipo || '') + ': ' + (r.duo || []).join(' · '))).filter(x => /\d/.test(x)) }, extra || {});
   resumen.push(o); console.log(JSON.stringify(o)); return o;
 }
 (async () => {
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
   const fecha = '2027-01-26';
+  for (const escF of ESC.filter(x => /^[lp]\d+(@[a-z]+)?$/.test(x))) { // lecciones de la fábrica (clase/datos/*.json): el niño 'bueno' del primer niño al que va dirigida, o el que se nombre; uso: node pruebas/clase-nino.js l2  ·  l2@david
+    const [tipoF, forzado] = escF.split('@');
+    const { pg, errs } = await abrir(b); await listo(pg); const quien = forzado || await pg.evaluate(t => (Fabrica.DATOS[t] || { para: ['sarah'] }).para[0], tipoF);
+    const previas = await pg.evaluate(([t, q]) => secuenciaDe(q).filter(x => x !== t && secuenciaDe(q).indexOf(x) < secuenciaDe(q).indexOf(t)), [tipoF, quien]);
+    await pg.evaluate(([f, v, q, pv, t]) => { __clase.fecha(f); __clase.vel(v); __clase.hechas(q, pv); __clase.nino('bueno', q); }, [fecha, VEL, quien, previas, tipoF]);
+    const r = await correr(pg, tipoF + '-' + quien, st => cerrada(st, tipoF), 1500); await espera(3500); const d = await datos(pg); informe(escF, quien + ' · ' + tipoF + ' (bueno, fábrica)', r, d, errs); await pg.screenshot({ path: OUT + '/' + tipoF + '-' + quien + '-zz-final.png' }); await pg.context().close();
+  }
   if (ESC.includes('a')) { // a) Sarah, lección 1
     const { pg, errs } = await abrir(b); await listo(pg); await pg.evaluate(([f, v]) => { __clase.fecha(f); __clase.vel(v); __clase.nino('bueno', 'sarah'); }, [fecha, VEL]);
     const r = await correr(pg, 'a-sarah-l1', st => cerrada(st, 'l1') , 1500); await espera(3500); const d = await datos(pg); informe('a', 'Sarah · Lección 1 (bueno)', r, d, errs); await pg.screenshot({ path: OUT + '/a-sarah-l1-zz-final.png' }); await pg.context().close();
   }
   if (ESC.includes('b') || ESC.includes('c')) { // b) David, Preludio; c) al día siguiente, su Lección 1 (mismo almacenamiento)
-    const { pg, errs } = await abrir(b); await listo(pg); await pg.evaluate(([f, v]) => { __clase.fecha(f); __clase.vel(v); __clase.nino('bueno', 'david'); }, [fecha, VEL]);
+    const { pg, errs } = await abrir(b); await listo(pg); await pg.evaluate(([f, v]) => { __clase.fecha(f); __clase.vel(v); __clase.nino('bueno', 'david'); if (typeof Fabrica !== 'undefined' && Fabrica.DATOS.p1) __clase.hechas('david', ['p1']); }, [fecha, VEL]); /* el Preludio 1 de la fábrica va antes: aquí se da por hecho */
     if (ESC.includes('b')) { const r = await correr(pg, 'b-david-preludio', st => cerrada(st, 'preludio'), 1500); await espera(3500); const d = await datos(pg); informe('b', 'David · Preludio (bueno)', r, d, errs); await pg.screenshot({ path: OUT + '/b-david-preludio-zz-final.png' }); }
     if (ESC.includes('c')) {
       await pg.evaluate(() => { __clase.fecha('2027-01-27'); }); await pg.reload(); await pg.waitForFunction(() => window.__clase && window.__clase.listo, null, { timeout: 60000 }); await vigilar(pg);
@@ -73,6 +80,25 @@ function informe(tag, nombre, r, d, errs, extra) {
   if (ESC.includes('e')) { // e) quieto hasta que la pausa se activa sola
     const { pg, errs } = await abrir(b); await listo(pg); await pg.evaluate(([f, v]) => { __clase.fecha(f); __clase.vel(v); __clase.nino('quieto', 'sarah'); }, [fecha, VEL]);
     const r = await correr(pg, 'e-quieto', st => st.pausa === 'sola', 400); await espera(2500); await pg.screenshot({ path: OUT + '/e-quieto-zz-pausa-sola.png' }); const d = await datos(pg); informe('e', "Sarah 'quieto'", r, d, errs, { pausaSola: d.st.pausa === 'sola', frasesQuieto: d.frases.filter(x => /b-gen-01[45]/.test(x)) }); await pg.context().close();
+  }
+  if (ESC.includes('g')) { // g) «elegir niño equivocado»: teclas al azar no entran; confirmar con la misma tecla; «No soy yo» no guarda nada
+    const { pg, errs } = await abrir(b); await listo(pg); await pg.evaluate(([f, v]) => { __clase.fecha(f); __clase.vel(v); }, [fecha, VEL]);
+    const nota = n => pg.evaluate(n => { Entrada._nota(n, 90, true, performance.now(), 'prueba'); setTimeout(() => Entrada._nota(n, 0, false, performance.now(), 'prueba'), 120); }, n);
+    const est = () => pg.evaluate(() => __clase.estado(true));
+    const hasta = async (f, ms) => { const t0 = Date.now(); for (;;) { const s = await est(); if (f(s)) return s; if (Date.now() - t0 > ms) return s; await espera(300); } };
+    const res = []; const ok = (nombre, cond) => { res.push({ nombre, ok: !!cond }); };
+    await pg.keyboard.press('Space').catch(() => { }); await pg.mouse.click(640, 400);
+    let s = await hasta(x => x.pantalla === 'portada', 40000); await espera(3500); await nota(60);
+    s = await hasta(x => x.pantalla === 'quien' && x.arr && true, 40000); await espera(3000);
+    await nota(50); await espera(600); await nota(52); await espera(1200); s = await est(); ok('dos teclas distintas del mismo lado NO empiezan', s.pantalla === 'quien');
+    await nota(52); await espera(800); s = await hasta(x => x.pantalla === 'clase', 45000); ok('la misma tecla confirma y entra David ' + JSON.stringify([s.pantalla, s.nino, s.leccion]), s.pantalla === 'clase' && s.nino === 'david');
+    await hasta(x => x.momento, 20000); await espera(2500);
+    await pg.evaluate(() => { Pausa.abrir('boton', { tecla: false }); }); await espera(800); await pg.screenshot({ path: OUT + '/g-pausa-no-soy-yo.png' });
+    await pg.evaluate(() => { document.querySelector('#p-pausa button[data-a=otro]').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); });
+    s = await hasta(x => x.pantalla === 'quien', 25000); ok('«No soy yo» vuelve a elegir niño', s.pantalla === 'quien');
+    const g = await pg.evaluate(() => JSON.stringify(__clase.guardado())); ok('nada guardado de David (sin parcial, sin historial)', !/"parcial":\{/.test(g) && !/"hist":\[\{/.test(g));
+    await espera(3500); await nota(72); await espera(600); await nota(72); s = await hasta(x => x.pantalla === 'clase', 25000); ok('luego Sarah entra a su lección 1', s.pantalla === 'clase' && s.nino === 'sarah' && s.leccion === 'l1');
+    console.log(JSON.stringify({ escenario: 'g', pruebas: res, erroresConsola: errs.length, errores: errs.slice(0, 5) })); resumen.push({ escenario: 'g', llegoAlCierre: res.every(x => x.ok), velaApagada: true, minutosSimulados: 0, erroresConsola: errs.length, choquesTotal: 0 }); await pg.context().close();
   }
   if (ESC.includes('f')) { // f) duda: tarda 5–9 s en cada nota (se observa 6 min simulados)
     const { pg, errs } = await abrir(b); await listo(pg); await pg.evaluate(([f, v]) => { __clase.fecha(f); __clase.vel(v); __clase.nino('duda', 'sarah'); }, [fecha, VEL]);

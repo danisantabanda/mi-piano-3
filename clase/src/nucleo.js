@@ -48,7 +48,7 @@ const G = {
   vacio() { return { calib: { lo: 21, hi: 108 }, ninos: { sarah: G.nino(), david: G.nino() }, ajustes: { teclado: false }, pasadas: 0 }; },
   nino() { return { hechas: [], ultima: null, reg: {}, parcial: null, conoce: { cuaderno: false, tic: false, mozart: false }, grab: null, fecha_inicio: null, sesiones: [] }; },
   cargar() { try { G.d = JSON.parse(localStorage.getItem(G.k)) || G.vacio(); } catch (e) { G.d = G.vacio(); } G.d.ninos = G.d.ninos || {}; ['sarah', 'david'].forEach(n => { G.d.ninos[n] = Object.assign(G.nino(), G.d.ninos[n] || {}); if (!Array.isArray(G.d.ninos[n].sesiones)) G.d.ninos[n].sesiones = []; }); if (Q.get('demo') === '1') G.demo = true; },
-  guardar() { if (G.demo) return; try { localStorage.setItem(G.k, JSON.stringify(G.d)); } catch (e) { } }, // con ?demo=1 nada se guarda: el historial de muestra vive solo en memoria
+  guardar() { if (G.demo || G.efimero) return; try { localStorage.setItem(G.k, JSON.stringify(G.d)); } catch (e) { } }, // con ?demo=1 nada se guarda: el historial de muestra vive solo en memoria
   borrar() { try { localStorage.removeItem(G.k); } catch (e) { } G.d = G.vacio(); },
 };
 const Dia = { fijo: null, hoy() { if (Dia.fijo) return Dia.fijo; const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); },
@@ -60,8 +60,8 @@ const Hist = {
   // al terminar una lección (completa o «terminar por hoy»): fecha, minutos, lección, ejercicios [{tag, ok, total}], aporreos, ayudas, pausas
   registrar(n, tipo, reg, fin) {
     const k = G.d.ninos[n]; if (!k) return; const c = C.cnt || {};
-    const s = { fecha: reg.fecha, min: +(Math.max(0, T.vt - reg.t0 - (reg.lapiz || 0)) / 60).toFixed(1), leccion: tipo, fin: fin === 'completa' ? 'completa' : 'terminada',
-      ejercicios: (reg.medido || []).map(m => ({ tag: m.tag, ok: m.aciertos || 0, total: m.total || 0 })), aporreos: c.aporreos || 0, ayudas: { demos: c.demos || 0, tic: c.tic || 0 }, pausas: (reg.pausas || []).length };
+    const s = { fecha: reg.fecha, min: +(Math.max(0, T.vt - reg.t0 + (reg.acum0 || 0) - (reg.lapiz || 0)) / 60).toFixed(1), leccion: tipo, fin: fin === 'completa' ? 'completa' : 'terminada',
+      ejercicios: (reg.medido || []).map(m => ({ tag: m.tag, ok: m.aciertos || 0, total: m.total || 0 })), aporreos: c.aporreos || 0, ayudas: { demos: c.demos || 0, tic: c.tic || 0 }, pausas: (reg.pausas || []).length, manos: reg.manosPct, vozFalla: reg.vozFalla || 0, saltados: (reg.saltados || []).map(x => x.momento) }; // saltados: «saltado por papá», no cuentan para dominado ni para las gráficas
     k.sesiones.push(s); if (k.sesiones.length > Hist.MAX) k.sesiones.splice(0, k.sesiones.length - Hist.MAX); G.guardar(); lg('historial', { n, tipo, min: s.min }); return s;
   },
   // ?demo=1: 14 días ficticios, solo en memoria (G.demo impide guardarlos)
@@ -84,7 +84,7 @@ const A = {
   listo: false, ctxOk: false, pianoOk: false,
   iniciar() {
     if (A.listo) { try { KitSonido.reanudar(); } catch (e) { } return; }
-    try { KitSonido.iniciar({ perfil: 'tablet' }); A.listo = true; } catch (e) { A.listo = false; console.warn('sonido', e); return; }
+    try { KitSonido.iniciar({ perfil: 'tablet' }); KitSonido.nivel('efectos', -4); /* Daniel: Tic y piano se perdían junto a la voz (+6 y +3 dB) */ KitSonido.nivel('piano', 0); A.listo = true; } catch (e) { A.listo = false; console.warn('sonido', e); return; }
     try { KitSonido.nivel('voz', 0); } catch (e) { }
     Sfx.precargar();
     const s = document.createElement('script'); s.src = '../piano-datos.js'; s.async = true;
@@ -122,7 +122,7 @@ const A = {
   clave(n, at, dur = .5, v = .8) { if (Mus.aMidi()) { Salida.nota(n, Math.round(v * 110), at, Math.max(.25, dur)); return; } if (!A.listo) return; try { const K = KitSonido; K.instrumentos.arpa(K.bus('efectos'), n, Math.max(at || 0, K.ahora()), dur, v); } catch (e) { } },
   tic(uno, at) { if (!A.listo) return; try { const K = KitSonido, t = Math.max(at || 0, K.ahora()); K.percusion.palitos(K.bus('efectos'), t, uno ? .75 : .5); if (uno) K.instrumentos.celesta(K.bus('efectos'), 91, t, .5, .3); } catch (e) { } },
   // la cuenta de Tic: pitido que sube en el uno
-  cuenta(k, at) { if (!A.listo) return; if (Sfx.hay('tic-' + k)) { try { const ac = KitSonido.contexto(), s = ac.createBufferSource(), g = ac.createGain(); s.buffer = Sfx.buf['tic-' + k]; g.gain.value = .95; s.connect(g); g.connect(KitSonido.bus('efectos').entrada); s.start(Math.max(at || 0, KitSonido.ahora())); lg('tic-voz', { k }); return; } catch (e) { } } try { const K = KitSonido; K.instrumentos.flauta(K.bus('efectos'), k === 1 ? 91 : 86, Math.max(at || 0, K.ahora()), .1, .35); } catch (e) { } },
+  cuenta(k, at) { if (!A.listo) return; A.tic(k === 1, at); /* cada número de Tic va con su clic */ if (Sfx.hay('tic-' + k)) { try { const ac = KitSonido.contexto(), s = ac.createBufferSource(), g = ac.createGain(); s.buffer = Sfx.buf['tic-' + k]; g.gain.value = .95; s.connect(g); g.connect(KitSonido.bus('efectos').entrada); const ahora = KitSonido.ahora(), ini = (at || 0) - ({ 1: .168, 2: .175, 3: .16, 4: .183 }[k] || .1); /* el pulso se oye en la vocal (medido en la energía de cada audio), no al inicio del archivo: se adelanta para que la vocal caiga justo en el clic */ s.start(Math.max(ahora, ini), Math.max(0, ahora - ini)); lg('tic-voz', { k }); return; } catch (e) { } } try { const K = KitSonido; K.instrumentos.flauta(K.bus('efectos'), k === 1 ? 91 : 86, Math.max(at || 0, K.ahora()), .1, .35); } catch (e) { } },
   pito(notas, at) { if (!A.listo) return; try { const K = KitSonido; let t = Math.max(at || 0, K.ahora()); notas.forEach((n, i) => { K.instrumentos.flauta(K.bus('efectos'), n, t + i * .13, .11, .45); K.instrumentos.celesta(K.bus('efectos'), n, t + i * .13, .2, .2); }); } catch (e) { } },
   hola() { Sfx.suena('campanita-tic', () => A.pito([84, 88, 91])); }, feliz() { A.pito([88, 91, 96, 100]); },
   palma(at, v = .7) { if (!A.listo) return; try { const K = KitSonido, t = Math.max(at || 0, K.ahora()); K.percusion.rim(K.bus('efectos'), t, v); K.percusion.shaker(K.bus('efectos'), t + .01, v * .6); } catch (e) { } },
@@ -132,6 +132,19 @@ const A = {
   glissando() { Sfx.suena('arpa-seccion', () => A.glissandoPiano()); },
   glissandoPiano() { if (!A.listo) return; try { const K = KitSonido, t = K.ahora() + .04, esc = [0, 2, 4, 5, 7, 9, 11], N = 19; try { K.piano.pedal(true); } catch (e) { } for (let i = 0; i < N; i++) { const n = 60 + esc[i % 7] + 12 * Math.floor(i / 7); A.pianoApp(n, 30 + Math.round(i * .9) + (i === N - 1 ? 8 : 0), t + i * .072, 2.2); } setTimeout(() => { try { K.piano.pedal(false); } catch (e) { } }, 3600); } catch (e) { } },
   pluma() { Sfx.suena('pluma', () => A.plumaSint()); },
+  // pad muy suave de fondo (síntesis: acorde abierto, filtrado) para la preparación y la respiración; entra y sale con fade
+  padOn(seg) { if (!A.listo || A.pad) return; try { const K = KitSonido, ctx = K.contexto(), t0 = K.ahora() + .05, g = ctx.createGain(), lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900; g.gain.setValueAtTime(.0001, t0); g.gain.linearRampToValueAtTime(.05, t0 + (seg || 3));
+    const os = []; [[130.81, 0], [196, 4], [329.63, -3], [392, 3], [293.66, 0]].forEach(([f, dt], i) => { [-4, 4].forEach(d => { const o = ctx.createOscillator(); o.type = i < 2 ? 'triangle' : 'sine'; o.frequency.value = f; o.detune.value = d + dt; const gi = ctx.createGain(); gi.gain.value = i < 2 ? .5 : .22; o.connect(gi); gi.connect(lp); o.start(t0); os.push(o); }); });
+    lp.connect(g); g.connect(K.bus('efectos')); A.pad = { g, os, ctx }; } catch (e) { A.pad = null; } },
+  padOff(seg) { const P = A.pad; if (!P) return; A.pad = null; try { const t = P.ctx.currentTime, s = seg || 3; P.g.gain.cancelScheduledValues(t); P.g.gain.setValueAtTime(Math.max(.0001, P.g.gain.value), t); P.g.gain.linearRampToValueAtTime(.0001, t + s); P.os.forEach(o => o.stop(t + s + .1)); } catch (e) { } },
+  // respirar: un soplo suave de aire (ruido filtrado) que sube al inhalar y baja al exhalar, del largo del círculo
+  // la respiración real (inhalar / exhalar, ElevenLabs); si faltan los archivos, el soplo de ruido filtrado
+  soplo(dir, seg) { Sfx.suena(dir === 'in' ? 'respira-in' : 'respira-out', () => A.soploSint(dir, seg)); },
+  soploSint(dir, seg) { if (!A.listo) return; try { const K = KitSonido, ctx = K.contexto(), t0 = K.ahora() + .03, n = Math.floor(ctx.sampleRate * (seg + .3)), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0); let l = 0; for (let i = 0; i < n; i++) { l = l * .86 + (Math.random() * 2 - 1) * .14; d[i] = l * 3.2; }
+    const src = ctx.createBufferSource(); src.buffer = buf; const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = .8; const g = ctx.createGain(), ent = dir === 'in';
+    bp.frequency.setValueAtTime(ent ? 700 : 1700, t0); bp.frequency.linearRampToValueAtTime(ent ? 1700 : 650, t0 + seg);
+    g.gain.setValueAtTime(.0001, t0); if (ent) { g.gain.linearRampToValueAtTime(.55, t0 + seg * .85); g.gain.linearRampToValueAtTime(.0001, t0 + seg + .2); } else { g.gain.linearRampToValueAtTime(.5, t0 + seg * .15); g.gain.linearRampToValueAtTime(.0001, t0 + seg); }
+    src.connect(bp); bp.connect(g); g.connect(K.bus('efectos')); src.start(t0); src.stop(t0 + seg + .3); } catch (e) { } },
   plumaSint() { if (!A.listo) return; try { const K = KitSonido, ac = K.contexto(), t = K.ahora() + .01, n = Math.floor(ac.sampleRate * .9), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); let y = 0; for (let i = 0; i < n; i++) { y = y * .6 + (Math.random() * 2 - 1) * .4; d[i] = y * (.5 + .5 * Math.sin(i / 900)) * Math.min(1, i / 800) * Math.min(1, (n - i) / 3000); } const s = ac.createBufferSource(); s.buffer = b; const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 3200; f.Q.value = .5; const g = ac.createGain(); g.gain.value = .12; s.connect(f); f.connect(g); g.connect(K.bus('efectos').entrada); s.start(t); } catch (e) { } },
   // sello de lacre sobre papel grueso: archivo si existe; si no, un golpe sordo de baja frecuencia (ruido filtrado), nada de tono
   sello() { Sfx.suena('sello', () => A.selloSint()); },
@@ -203,24 +216,27 @@ const Sfx = {
 
 // ---------- voces: Bach (audio real), Mozart y Tic (texto en pantalla) ----------
 const Voz = {
+  ext: (() => { try { return new Audio().canPlayType('audio/ogg; codecs="opus"') ? 'ogg' : 'mp3'; } catch (e) { return 'ogg'; } })(), /* Safari de iPhone/iPad: mp3 */
   txt: {}, dur: {}, actual: null, audios: new Set(),
   parar() { for (const a of Voz.audios) { try { a.pause(); } catch (e) { } } Voz.audios.clear(); Voz.actual = null; V.habla(false); V.cartelaOculta(); },
   // devuelve una promesa que termina cuando acaba la frase (en tiempo virtual)
   decir(quien, id, op) {
     op = op || {};
-    const texto = (op.texto || (quien === 'bach' ? Voz.txt[id] : Voz.txtOtros[id]) || id), real = Voz.dur[id] ? Voz.dur[id] : quien === 'bach' ? (Voz.dur[id] || Math.max(1.5, texto.length * .07)) : Math.max(2.4, texto.length * .075);
-    const dur = T.vel > 1 ? Math.min(real, .3 * T.vel) : real;
+    const texto = (op.texto || (quien === 'bach' ? Voz.txt[id] : (Voz.txtOtros[id] || Voz.txt[id])) || id), real = Voz.dur[id] ? Voz.dur[id] : quien === 'bach' ? (Voz.dur[id] || Math.max(1.5, texto.length * .07)) : Math.max(2.4, texto.length * .075);
+    const rate = /^b-gui-00[15]$|^b-c1-(067|068|103|104)$/.test(id) ? .92 : 1; /* instrucciones de las hojas: un poquito más despacio (Daniel, 11-dic) */ const real2 = real / rate, dur = T.vel > 1 ? Math.min(real2, .3 * T.vel) : real2;
     lg('frase', { id, quien });
     C.frases = C.frases || []; C.frases.push(id);
     if (quien === 'bach') { V.habla(true); try { Portada.duck(true); } catch (e) { } } else { V.cartela(quien, texto); if (!Voz.dur[id]) Pers.texto(quien, texto, dur); } // Mozart y Tic (sin voz): la boca sigue las sílabas del texto
     if (Q.get('subtitulos') === '1' && quien === 'bach') V.subtitulo(texto);
     let a = null;
     if (Voz.dur[id] && !(window.__sinVoz)) {
-      try { a = new Audio('voces/' + id + '.ogg'); a.volume = 1; Voz.audios.add(a); Pers.voz(quien, a, texto, dur); a.play().catch(() => { }); if (T.vel > 1) T.en(.3 * T.vel, () => { try { a.pause(); } catch (e) { } }); } catch (e) { }
+      try { a = new Audio('voces/' + id + '.' + Voz.ext); a.volume = 1; if (rate !== 1) { a.preservesPitch = true; a.playbackRate = rate; } Voz.audios.add(a); Pers.voz(quien, a, texto, dur); const sinVoz = err => { if (err && err.name === 'AbortError') return; if (quien === 'bach' && !(op.sinSub)) V.subtitulo(texto); Voz.falla = (Voz.falla || 0) + 1; if (C.clase && C.clase.reg) C.clase.reg.vozFalla = (C.clase.reg.vozFalla || 0) + 1; lg('voz-falla', { id, err: (err && err.name) || 'error' }); if (err && err.name === 'NotAllowedError' && !C.gestoAudio) { try { V.toque.style.display = 'block'; } catch (e) { } } }; a.addEventListener('error', sinVoz); a.play().catch(sinVoz); if (T.vel > 1) T.en(.3 * T.vel, () => { try { a.pause(); } catch (e) { } }); } catch (e) { }
     }
     Voz.actual = { a, id };
     return M.espera((fin, p) => {
-      const prev = p.cancel; p.x = T.en(dur + (op.pausa || 0.12), () => { if (a) Voz.audios.delete(a); if (quien === 'bach') { V.habla(false); try { Portada.duck(false); } catch (e) { } } else if (!op.quedar) V.cartelaOculta(); V.subtitulo(null); Voz.actual = null; fin(); });
+      const termina = () => { if (a) Voz.audios.delete(a); if (quien === 'bach') { V.habla(false); try { Portada.duck(false); } catch (e) { } } else if (!op.quedar) V.cartelaOculta(); V.subtitulo(null); Voz.actual = null; fin(); };
+      p.x = T.en(dur + (op.pausa || 0.12), termina);
+      Voz.actual.salta = () => { T.cancelar(p.x); try { a && a.pause(); } catch (e) { } termina(); }; // «Saltar frase» del modo padres
     });
   },
 };
@@ -273,12 +289,13 @@ const Grab = { activa: false, notas: [], t0: 0, inicio() { Grab.activa = true; G
 function alNota(ev) {
   const sim = Entrada.ultimoDispositivo === 'simulado' && ev.fuente === 'midi';
   const fuente = sim ? 'simulado' : ev.fuente;
-  if (!ev.on) { if ((fuente === 'midi' || fuente === 'simulado') && Mus.modo() === 'app') A.ninoOff(ev.nota); return; }
+  if (!ev.on) { Sost.alOff(ev.nota); if ((fuente === 'midi' || fuente === 'simulado') && Mus.modo() === 'app') A.ninoOff(ev.nota); return; }
   if (fuente !== 'midi' && fuente !== 'simulado') C.arr.teclado = true;
   if (!C.gestoAudio) { A.iniciar(); }
-  const n = ev.nota, t = T.vt - A.lat(fuente) * T.vel;
+  const n = ev.nota, t = T.vt - A.lat(fuente) * T.vel; Sost.alOn(n);
   const e = { n, fuerza: ev.fuerza, t, fuente, tv: T.vt };
   C.cnt.notas = (C.cnt.notas || 0) + 1;
+  { const M = C.manos = C.manos || { ult: null, seg: 0 }; if (M.ult != null) M.seg += Math.min(7, Math.max(0, T.vt - M.ult)); M.ult = T.vt; } // «manos en las teclas»: una nota hace menos de 7 s
   // lo que toca el niño suena en SU piano; solo el teclado del computador o el de pantalla suenan en la tablet,
   // y con «Piano de la app (Salamander)» también suena en la tablet lo que toca en su piano MIDI
   if (fuente === 'teclado' || fuente === 'pantalla') A.piano(n, ev.fuerza || 90, 0, 1, { local: true });
@@ -308,6 +325,7 @@ function primerGesto() { C.gestoAudio = true; A.iniciar(); try { Salida.iniciar(
 ['pointerdown', 'keydown', 'touchend'].forEach(ev => addEventListener(ev, primerGesto, { capture: true, once: false }));
 
 // ---------- pausa ----------
+// modo padres: Pausa.abrir('padres', { tecla: false }): congela reloj, voces y música; NINGUNA tecla ni el tiempo la reanudan (solo «Seguir» de la barra)
 const Pausa = {
   abrir(motivo, op) {
     if (C.pausa || C.pantalla === 'logo') return; op = op || {};
@@ -316,10 +334,40 @@ const Pausa = {
     V.pausaUI(true, op);
   },
   seguir() { if (!C.pausa) return; const p = C.pausa; C.pausa = null; T.congelado = 0; A.reanudar(); pausarVoces(false); V.pausaUI(false); V.oscuro(false); lg('seguir', {});
-    if (C.clase && C.clase.enMomento) { C.accion = 'reiniciar'; C.clase.retomo = true; M.cancelar(); } },
+    /* tras la pausa sola (vela) el momento sí empieza otra vez; botón, cable, cambio de pestaña o panel: sigue donde iba */
+    if (p.motivo === 'sola') { if (C.clase && C.clase.enMomento) { C.accion = 'reiniciar'; C.clase.retomo = true; M.cancelar(); } } else { try { Quieto.reiniciar(); } catch (e) { } } },
   otra() { if (!C.pausa) return; C.pausa = null; T.congelado = 0; A.reanudar(); V.pausaUI(false); V.oscuro(false); if (C.clase && C.clase.enMomento) { C.accion = 'reiniciar'; M.cancelar(); } },
+  otro() { if (!C.pausa) return; C.pausa = null; T.congelado = 0; A.reanudar(); V.pausaUI(false); V.oscuro(false); if (C.clase && C.clase.enMomento) { C.accion = 'otro'; M.cancelar(); } }, // «No soy yo»: vuelve a elegir niño sin guardar nada
   terminar() { if (!C.pausa) return; C.pausa = null; T.congelado = 0; A.reanudar(); V.pausaUI(false); V.oscuro(false); if (C.clase && C.clase.enMomento) { C.accion = 'terminar'; M.cancelar(); } },
 };
 document.addEventListener('visibilitychange', () => { if (document.hidden && C.clase && C.clase.enMomento && !C.pausa) Pausa.abrir('auto'); });
+// ---------- modo padres (la barra vive en vistas.js · V.padres) ----------
+const Padres = {
+  activa() { return !!(C.pausa && C.pausa.motivo === 'padres'); },
+  enClase() { return !!(C.clase && C.pantalla === 'clase' && !C.clase.libre); },
+  atajos() { return !!(Q.get('sim') || Q.get('padres')); }, // P y → solo para pruebas en computador
+  // sello 3 s durante una clase: pausa de apuntes + barra
+  abrir() {
+    if (!Padres.enClase() || C.panel) return;
+    if (!C.pausa) Pausa.abrir('padres', { tecla: false, padres: true });
+    else if (C.pausa.motivo !== 'padres') { C.pausa.motivo = 'padres'; C.pausa.tecla = false; C.pausa.cable = false; V.pausaUI(false); V.oscuro(false); V.vela(false); lg('pausa', { motivo: 'padres' }); }
+    V.padres.mostrar(true); lg('padres', { que: 'abrir' });
+  },
+  // sigue en el PASO ACTUAL: no cancela nada, solo descongela (la frase, el reloj y la música siguen donde iban)
+  seguir() {
+    if (!Padres.activa()) return; V.padres.mostrar(false); V.padres.cinta(false); C.pausa = null; T.congelado = 0; A.reanudar(); pausarVoces(false); lg('seguir', { que: 'padres', paso: C.arr.paso || null });
+    Quieto.reiniciar();
+  },
+  frase() { if (Padres.activa() && Voz.actual && Voz.actual.salta) { lg('padres', { que: 'saltar-frase' }); Voz.actual.salta(); } },
+  // saltar / ir: cierra el momento y sigue pausado en el nuevo (papá decide cuándo «Seguir»)
+  ir(dest) {
+    if (!Padres.activa() || !C.clase || !C.clase.enMomento) return; const N = LECCIONES[C.clase.tipo].momentos.length; dest = Math.max(0, Math.min(N - 1, dest));
+    C.accion = 'ir'; C.accionA = dest; lg('padres', { que: 'ir', de: C.clase.idx, a: dest }); M.cancelar();
+  },
+  saltar() { if (C.clase) Padres.ir(C.clase.idx + 1); },
+  anterior() { if (C.clase) Padres.ir(Math.max(0, C.clase.idx - 1)); },
+  terminar() { if (!Padres.activa()) return; V.padres.mostrar(false); V.padres.cinta(false); lg('padres', { que: 'terminar' }); Pausa.terminar(); },
+  panel() { if (!Padres.activa()) return; V.padres.mostrar(false); Panel.abrir(); },
+};
 let wl = null;
 async function wakeLock(si) { try { if (si && navigator.wakeLock) wl = await navigator.wakeLock.request('screen'); else if (wl) { await wl.release(); wl = null; } } catch (e) { } }

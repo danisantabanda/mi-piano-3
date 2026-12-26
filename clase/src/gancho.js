@@ -12,28 +12,28 @@ function simPoll() {
   const sig = [C.pantalla, a.control ? 1 : 0, a.serial, a.idx, a.modo, (a.esperando || []).length, a.quienListo ? 1 : 0, C.clase ? C.clase.idx : -1].join('|');
   if (sig !== Sim.sig) { Sim.sig = sig; Sim.desde = T.vt; Sim.ok = 0; Sim.d = tipo === 'duda' ? 5 + rnd1() * 4 : 1.3; if (a.guiaMin) Sim.d = Math.max(Sim.d, a.guiaMin); }
   const dt = T.vt - Sim.desde;
-  if (C.pantalla === 'portada') { if (!Sim.pn && dt >= 2.2) { Sim.pn = 1; simTocar(60); } return; } else Sim.pn = 0;
+  if (C.pantalla === 'portada') { if (!Sim.pn && dt >= 2.2 && Esc.libre) { Sim.pn = 1; simTocar(60); } return; } else Sim.pn = 0;
   if (C.pantalla === 'quien') {
     if (!a.quienListo) return; const nota = Sim.quien === 'david' ? 48 : 72;
-    if (Sim.qn === 0 && dt >= 1.5) { Sim.qn = 1; Sim.tq = T.vt; simTocar(nota); } else if (Sim.qn === 1 && T.vt - Sim.tq >= 2.8) { Sim.qn = 2; simTocar(nota + 2); } return;
+    if (Sim.qn === 0 && dt >= 1.5) { Sim.qn = 1; Sim.tq = T.vt; simTocar(nota); } else if (Sim.qn === 1 && T.vt - Sim.tq >= 2.8) { Sim.qn = 2; simTocar(nota); } return;
   } else Sim.qn = 0;
   if (!C.clase || tipo === 'quieto') return;
-  if (tipo === 'aporrea' && !a.control) { if (T.vt - Sim.lastAp >= 1.6) { Sim.lastAp = T.vt; const x = 50 + Math.floor(rnd1() * 30); simTocar(x); T.en(.05, () => simTocar(x + 2 + Math.floor(rnd1() * 5)), true); } return; }
+  if (tipo === 'aporrea' && !a.control) { if (T.vt - Sim.lastAp >= 1.6) { Sim.lastAp = T.vt; const x = 50 + Math.floor(rnd1() * 30); simTocar(x); T.en(.05, () => simTocar(x + 2 + Math.floor(rnd1() * 5)), true); T.en(.1, () => simTocar(x + 7), true); } return; }
   if (a.control) { if (!Sim.ok && dt >= (tipo === 'duda' ? 6 : 1.5)) { Sim.ok = 1; simTocar(G.d.calib.hi); } else if (Sim.ok && dt > 12 && !(dt % 1 > .5)) { /* por si se perdió */ if (dt > 30) { Sim.ok = 0; Sim.desde = T.vt - 3; } } return; }
   const esp = a.esperando || []; if (!esp.length) return;
   const idx = a.idx || 0, fz = simFuerza();
   if (a.modo === 'tempo' && a.pulsos) {
     if (tipo === 'duda') return; if (Sim.serieT === a.serial) return; Sim.serieT = a.serial; let malo = tipo === 'bueno' && rnd1() < .08 ? Math.floor(rnd1() * esp.length) : -1;
-    a.pulsos.forEach((p, j) => { const n = j === malo ? esp[j] + 3 : esp[j], jit = (rnd1() - .5) * .14; T.en(Math.max(0, p - T.vt + jit), () => { if (C.arr.serial === Sim.serieT) simTocar(n, fz); }, true); });
+    a.pulsos.forEach((p, j) => { if (esp[j] == null) return; /* silencio: el niño bueno no toca */ const n = j === malo ? esp[j] + 3 : esp[j], jit = (rnd1() - .5) * .14; T.en(Math.max(0, p - T.vt + jit), () => { if (C.arr.serial === Sim.serieT) simTocar(n, fz); }, true); });
     return;
   }
   if (a.modo === 'ritmo' && tipo !== 'duda') {
     if (Sim.serieR === a.serial) return; Sim.serieR = a.serial; const g = 1.0; esp.forEach((n, j) => T.en(1.2 + j * g * (1 + (rnd1() - .5) * .08), () => { if (C.arr.serial === Sim.serieR) simTocar(n, fz); }, true)); return;
   }
   if (idx >= esp.length) return;
-  if (Sim.ok === 0 && dt >= Sim.d) { const malo = tipo === 'bueno' && a.modo !== 'diag-do' && a.modo !== 'guia' && a.modo !== 'casilla' && !a.diag && rnd1() < .08; Sim.ok = malo ? 1 : 2; Sim.t = T.vt; simTocar(malo ? esp[idx] + 3 : esp[idx], fz); }
-  else if (Sim.ok === 1 && T.vt - Sim.t >= 2) { Sim.ok = 2; Sim.t = T.vt; simTocar(esp[idx], fz); }
-  else if (Sim.ok === 2 && T.vt - Sim.t >= 5 && a.modo !== 'guia' && a.modo !== 'casilla') { Sim.t = T.vt; simTocar(esp[idx], fz); }
+  if (Sim.ok === 0 && dt >= Sim.d) { const malo = tipo === 'bueno' && a.modo !== 'diag-do' && a.modo !== 'guia' && a.modo !== 'casilla' && !a.diag && rnd1() < .08; Sim.ok = malo ? 1 : 2; Sim.t = T.vt; simTocar(malo ? esp[idx] + 3 : esp[idx], fz, a.sostSeg ? a.sostSeg + .5 : undefined); }
+  else if (Sim.ok === 1 && T.vt - Sim.t >= 2) { Sim.ok = 2; Sim.t = T.vt; simTocar(esp[idx], fz, a.sostSeg ? a.sostSeg + .5 : undefined); }
+  else if (Sim.ok === 2 && T.vt - Sim.t >= 5 && a.modo !== 'guia' && a.modo !== 'casilla') { Sim.t = T.vt; simTocar(esp[idx], fz, a.sostSeg ? a.sostSeg + .5 : undefined); }
 }
 // las pausas congelan el reloj: el niño simulado responde con un reloj real
 let simPausaT = 0;
@@ -43,9 +43,10 @@ window.__clase = {
   listo: false,
   estado(completo) { const a = C.arr; return { pantalla: C.pantalla, nino: C.clase ? C.clase.nino : C.quien || null, leccion: C.clase ? C.clase.tipo : null, momento: C.clase ? C.clase.momento : null, momentoIdx: C.clase ? C.clase.idx : null, paso: a.paso || null, modo: a.modo || null, esperando: (a.esperando || []).slice(), pausa: C.pausa ? C.pausa.motivo : null, vt: +T.vt.toFixed(1), vel: T.vel, dia: Dia.hoy(), cnt: Object.assign({}, C.cnt), ultimaClase: C.ultimaClase || null, reposo: !!C.reposo, vela: !!(C.clase && C.clase.velaApagada), log: completo ? C.log.slice() : C.log.slice(-60) }; },
   fecha(f) { Dia.fijo = f; G.d.diaFijo = f; G.guardar(); },
+  hechas(n, ids) { if (!navigator.webdriver && !Q.get('sim')) return; const k = G.d.ninos[n]; k.hechas = ids.map(id => ({ id, fecha: '2027-01-25' })); k.ultima = '2027-01-25'; Object.keys(k.conoce).forEach(x => { k.conoce[x] = true; }); G.guardar(); },
   vel(x) { T.vel = Math.max(1, +x || 1); },
   reset() { try { localStorage.removeItem(G.k); sessionStorage.clear(); } catch (e) { } location.reload(); },
-  nino(tipo, quien) { Sim.tipo = tipo || 'bueno'; Sim.quien = quien || 'sarah'; Sim.activo = Sim.tipo !== 'nada' || true; Sim.sig = ''; Sim.qn = 0; Sim.pn = 0; Sim.serieR = Sim.serieT = -1; lg('nino', { tipo: Sim.tipo, quien: Sim.quien }); },
+  nino(tipo, quien) { if (!navigator.webdriver && !Q.get('sim')) return; /* el niño simulado SOLO existe en pruebas automáticas (navegador de prueba o ?sim=1), nunca en la app real */ Sim.tipo = tipo || 'bueno'; Sim.quien = quien || 'sarah'; Sim.activo = Sim.tipo !== 'nada' || true; Sim.sig = ''; Sim.qn = 0; Sim.pn = 0; Sim.serieR = Sim.serieT = -1; lg('nino', { tipo: Sim.tipo, quien: Sim.quien }); },
   // choques(): para Bach y Tic visibles (cajas reales), ¿se salen de la pantalla o los tapa (>8 % de su área) algo con z mayor?
   choques() {
     const E = V.E, er = E.getBoundingClientRect(), k = er.width / 1280, out = [];
@@ -73,9 +74,9 @@ window.__clase = {
       const pc = tapados / (N * N);
       if (pc > .08) out.push({ quien: q, tipo: 'tapado', pct: Math.round(pc * 100), por: Object.keys(por).map(n => n + ' ' + Math.round(por[n] / (N * N) * 100) + '%').join(', ') });
     });
-    // escena del dúo: solo se ve al niño que toca; la partitura grande no la tapa ninguna cartela ni personaje
+    // escena del dúo: se ve al niño que toca (izquierda) y a Mozart (derecha); la partitura grande no la tapa ninguna cartela ni personaje
     if (V.est.duo) {
-      ['bach', 'mozart', 'tic'].forEach(q => { const e = V.pj[q], apaga = x => !x || x.getAnimations().some(an => an.transitionProperty === 'opacity' && an.playState === 'running'); /* aún desvaneciéndose de la escena anterior: no cuenta */ if ((vis(e) && !apaga(e)) || (q === 'tic' && vis(V.pj.ticp) && !apaga(V.pj.ticp))) out.push({ quien: q, tipo: 'no-debe-verse-en-el-duo' }); });
+      ['bach', 'tic'].forEach(q => { if (q === 'tic' && V.est.tic && V.est.tic.cuenta) return; /* Tic cuenta a propósito en la última vuelta */ const e = V.pj[q], apaga = x => !x || x.getAnimations().some(an => an.transitionProperty === 'opacity' && an.playState === 'running'); /* aún desvaneciéndose de la escena anterior: no cuenta */ if ((vis(e) && !apaga(e)) || (q === 'tic' && vis(V.pj.ticp) && !apaga(V.pj.ticp))) out.push({ quien: q, tipo: 'no-debe-verse-en-el-duo' }); });
       if (Part.visible && Part.cv && vis(Part.cv)) { const pb = caja(Part.cv), area = (pb.x1 - pb.x0) * (pb.y1 - pb.y0); const choca = (nombre, b) => { const w = Math.min(pb.x1, b.x1) - Math.max(pb.x0, b.x0), h = Math.min(pb.y1, b.y1) - Math.max(pb.y0, b.y0); if (w > 0 && h > 0 && w * h / area > .015) out.push({ quien: nombre, tipo: 'sobre-partitura', pct: Math.round(w * h / area * 100) }); };
         if (V.cartelaE && vis(V.cartelaE)) choca('cartela', caja(V.cartelaE)); if (vis(V.pal)) choca('palabras', caja(V.pal)); const nn = C.clase && V.pj[C.clase.nino]; if (nn && vis(nn)) choca('nino', caja(nn)); }
     }
@@ -95,12 +96,12 @@ window.__clase = {
   Entrada.alCambiar = () => {
     const hay = Entrada.dispositivos.length > 0; if (hay) C.arr.huboPiano = true;
     if (C.arr.huboPiano !== undefined && C.huboPiano2 && !hay && C.clase && C.clase.enMomento && !C.pausa) { Pausa.abrir('cable', { cable: true, tecla: false }); try { new Audio('voces/b-gen-011b.ogg').play().catch(() => { }); } catch (e) { } C.clase.cable = true; }
-    else if (hay && C.pausa && C.pausa.cable) { try { new Audio('voces/b-gen-012.ogg').play().catch(() => { }); } catch (e) { } Pausa.seguir(); }
+    else if (hay && C.pausa && C.pausa.cable) { try { new Audio('voces/b-gen-012.' + Voz.ext).play().catch(() => { }); } catch (e) { } Pausa.seguir(); }
     if (hay) C.huboPiano2 = true;
   };
   const alCamb = Entrada.alCambiar; Entrada.alCambiar = () => { alCamb && alCamb(); try { Salida.buscar(); } catch (e) { } };
   try { Entrada.iniciarMidi(); } catch (e) { } try { Salida.iniciar(); } catch (e) { }
   window.__clase.listo = true; C.listo = true; lg('listo', {});
-  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => { });
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => { }); const hubo = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener('controllerchange', () => { if (hubo && !window.__recargo && (C.pantalla === 'logo' || C.pantalla === 'portada')) { window.__recargo = 1; location.reload(); } }); // versión nueva: si aún está en la portada, se recarga sola
   sesion().catch(e => { if (e !== CANCELA) console.error(e); });
 })();

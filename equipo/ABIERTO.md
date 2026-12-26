@@ -1,15 +1,18 @@
-# Lo abierto (lo mantiene el Cerebro; se reemplaza)
+# Lo abierto (lo mantiene Canon; se reemplaza, no se apila) · 19-dic-2026
 
 ## Esperando a Daniel
-- **Manda sobre todo lo demás:** propuesta «Desde cero: cada día, una clase» y sus 10 decisiones: https://claude.ai/artifact/RvAQTZmfesb2RhitN8XrSh. Charla 9 en pausa (preguntaba por la ciudad); Charla 8 de estilo en pausa, se rehace sobre la pantalla de clase.
-- Charla 9 «El equipo propone» (37 preguntas; incluye las 10 decisiones de la base pedagógica): https://claude.ai/artifact/12nwvPk1qxEBKmjBCnmsEt
-- Charla 8 «El estilo gráfico» (corona de Sarah, letras, pixel HD-2D): https://claude.ai/artifact/4p3DguDER7VYH5b7Y8GMXp
-- «¡Otra vez, más rápido!» (+6 bpm) frente a un tempo por canción.
-- Precios de premios; aldeas isométricas.
+- Revisar y unir el PR de la Fase 0 (limpieza).
+- Partituras sin firma: MIDI de K. 265 (tema) y las que pida la tanda 1.
+- Letra de «Cristo me ama» (clase 8) y grabación del Kyrie (clase 22) por verificar.
 
 ## En marcha
-- Plan priorizado del Cerebro: `PLAN.md` (propuestas en `propuestas/`). Al responder Daniel: leer db_list de la charla 9 y reescribir PLAN, DECISIONES y fichas.
+- **Fase 0 · Limpieza:** canon v2, MAPA y ESTADO nuevos, ciudad archivada, ramas viejas cerradas, skills al día (propuestas a Daniel), Nivel de Daniel a proyecto aparte.
 
-## Después
-- Reescribir el guion de enero y grabar todas las voces juntas en ElevenLabs.
-- Guías impresas con la marca, cuando esté el contenido de enero.
+## Después (en orden)
+- **Fase 1 · Fábrica completa** (dueño: Guardián de juego): L1 a datos, batería completa, generador de guion legible y guía, script de voces, repaso por habilidad.
+- **Fase 2 · Tanda 1:** clases 3–12 y Preludios 2–8.
+- **Fase 3 · Prueba** con niño simulado y Daniel.
+
+## Superado (no reabrir)
+- Charla 8 (estilo gráfico) y Charla 9 (ciudad): superadas por el estilo fijado el 7-dic y la clase diaria.
+- «¡Otra vez, más rápido!», precios de premios, aldeas: eran del juego de la ciudad.

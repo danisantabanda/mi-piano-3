@@ -1,12 +1,12 @@
 {
  "id": "bach",
- "ancho": 464,
- "alto": 1000,
- "altoVisible": 1000,
- "anchoVisible": 464,
+ "ancho": 1068,
+ "alto": 2303,
+ "altoVisible": 2303,
+ "anchoVisible": 1068,
  "pie": [
-  232,
-  1000
+  534,
+  2303
  ],
  "cuadros": [
   {
@@ -41,8 +41,8 @@
   }
  ],
  "cara": [
-  232,
-  146,
-  299
+  534,
+  336,
+  689
  ]
 }

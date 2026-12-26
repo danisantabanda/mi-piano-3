@@ -112,5 +112,167 @@
   "texto": "Segunda hojita, tu mano. Colorea el pulgar, el dedo uno.",
   "prompt": "[clear] [warm] Segunda hojita, tu mano. Colorea el pulgar, el dedo uno.",
   "motivo": "nueva"
+ },
+ {
+  "id": "b-gui-001",
+  "texto": "Segunda hojita, tu teclado. Rodea con tu lápiz el DO y el RE.",
+  "prompt": "[calm] [warm] Segunda hojita, tu teclado. Rodea con tu lápiz el DO y el RE.",
+  "motivo": "nueva (la hoja de David pide rodear DO y RE; audio pendiente de bajar, ElevenLabs 5aXrQak8Icy5boaGIcO4)"
+ },
+ {
+  "id": "b-gui-002",
+  "texto": "Tercera hojita, las palmas. Colorea un círculo por cada tic de Tic.",
+  "prompt": "[calm] [warm] Tercera hojita, las palmas. Colorea un círculo por cada tic de Tic.",
+  "motivo": "nueva (audio pendiente de bajar, ElevenLabs 7pubqlYH0VxiUUAopTCU)"
+ },
+ {
+  "id": "b-gen-040",
+  "texto": "Otra vez, con calma. Tú puedes.",
+  "prompt": "[calm] [warm] Otra vez, con calma. Tú puedes.",
+  "motivo": "nueva (reintentos; audio pendiente de bajar)"
+ },
+ {
+  "id": "b-gen-041",
+  "texto": "Esto lo seguimos practicando otro día. Vamos con lo que sigue.",
+  "prompt": "[calm] [warm] Esto lo seguimos practicando otro día. Vamos con lo que sigue.",
+  "motivo": "nueva (salida amable tras varios intentos; audio pendiente de bajar)"
+ },
+ {
+  "id": "b-gen-042",
+  "texto": "Ahora toca tú Estrellita completa. Sigue la tecla que brilla, a tu ritmo.",
+  "prompt": "[warm] Ahora toca tú Estrellita completa. Sigue la tecla que brilla, a tu ritmo.",
+  "motivo": "nueva (Estrellita completa guiada; audio pendiente de bajar)"
+ },
+ {
+  "id": "b-gen-043",
+  "texto": "¡Qué bonito! Sigue con la segunda parte.",
+  "prompt": "[warm] ¡Qué bonito! Sigue con la segunda parte.",
+  "motivo": "nueva (Estrellita completa guiada; audio pendiente de bajar)"
+ },
+ {
+  "id": "b-gen-044",
+  "texto": "Última parte. Tú puedes.",
+  "prompt": "[warm] Última parte. Tú puedes.",
+  "motivo": "nueva (Estrellita completa guiada; audio pendiente de bajar)"
+ },
+ {
+  "id": "b-c1-108",
+  "texto": "Esta es Estrellita. Toca cada tecla que brille, una vez, con el dedo que quieras.",
+  "prompt": "[warm] [inviting] Esta es Estrellita. Toca cada tecla que brille, una vez, con el dedo que quieras.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-109",
+  "texto": "Una tecla, un tic. Toca con Tic, con el dedo que quieras.",
+  "prompt": "[cheerful] [clear] Una tecla, un tic. Toca con Tic, con el dedo que quieras.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-110",
+  "texto": "Otra vez. Ahora solo brilla la primera tecla de cada frase.",
+  "prompt": "[calm] [encouraging] Otra vez. Ahora solo brilla la primera tecla de cada frase.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-111",
+  "texto": "Ahora de memoria, sin luces. Tus dedos ya la saben.",
+  "prompt": "[warm] [confident] Ahora de memoria, sin luces. Tus dedos ya la saben.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-112",
+  "texto": "¿Cuál tocaste al final? ¿DO?",
+  "prompt": "[curious] [warm] ¿Cuál tocaste al final? ¿DO?",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-113",
+  "texto": "¿Y antes del final? ¿RE?",
+  "prompt": "[curious] [warm] ¿Y antes del final? ¿RE?",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-114",
+  "texto": "¿Y antes de los dos RE? ¿MI?",
+  "prompt": "[curious] [warm] ¿Y antes de los dos RE? ¿MI?",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-115",
+  "texto": "Toca DO, RE y MI, una vez, con los dedos uno, dos y tres.",
+  "prompt": "[clear] [encouraging] Toca DO, RE y MI, una vez, con los dedos uno, dos y tres.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-116",
+  "texto": "Otra vez, ahora suave como una pluma.",
+  "prompt": "[softly] [playful] Otra vez, ahora suave como una pluma.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-117",
+  "texto": "Yo toco, tú repites igual: una vez, con un dedo por tecla.",
+  "prompt": "[clear] [warm] Yo toco, tú repites igual: una vez, con un dedo por tecla.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-118",
+  "texto": "Ahora toca tú, y yo te imito.",
+  "prompt": "[playful] [warm] Ahora toca tú, y yo te imito.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-119",
+  "texto": "Ahora tú, encima de Mozart: la primera frase, una vez.",
+  "prompt": "[excited] [warm] Ahora tú, encima de Mozart: la primera frase, una vez.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-120",
+  "texto": "Ahora toda Estrellita, de memoria, con Mozart. Tic cuenta.",
+  "prompt": "[excited] [proud] Ahora toda Estrellita, de memoria, con Mozart. Tic cuenta.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-121",
+  "texto": "Ahora al revés: RE, DO, una vez cada uno.",
+  "prompt": "[playful] [clear] Ahora al revés: RE, DO, una vez cada uno.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-122",
+  "texto": "Tú tocas el comienzo de Estrellita, una vez. Mozart toca el resto.",
+  "prompt": "[excited] [warm] Tú tocas el comienzo de Estrellita, una vez. Mozart toca el resto.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-123",
+  "texto": "Ahora toda Estrellita con Mozart. Toca las teclas que brillan.",
+  "prompt": "[excited] [proud] Ahora toda Estrellita con Mozart. Toca las teclas que brillan.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-c1-124",
+  "texto": "Mira las teclas negras. Algunas van de dos en dos, como hermanos.",
+  "prompt": "[warm] [playful] Mira las teclas negras. Algunas van de dos en dos, como hermanos.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-gui-003",
+  "texto": "Segunda hojita, tu teclado. Uno: colorea las teclas DO, RE y MI. Dos: debajo de cada tecla hay una bolita; escribe su dedo, uno en DO, dos en RE y tres en MI. Tres: sobre cada nota, escribe su dedo: tres, tres, dos, dos, uno.",
+  "prompt": "[clear] [warm] Segunda hojita, tu teclado. Uno: colorea las teclas do, re y mi. Dos: debajo de cada tecla hay una bolita; escribe su dedo, uno en do, dos en re y tres en mi. Tres: sobre cada nota, escribe su dedo: tres, tres, dos, dos, uno.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-gui-004",
+  "texto": "Segunda hojita, tu teclado. Uno: colorea las teclas DO, RE y MI. Dos: colorea cada bolita de abajo del color de su dedo. Tres: colorea la bolita que está sobre cada nota.",
+  "prompt": "[clear] [warm] Segunda hojita, tu teclado. Uno: colorea las teclas do, re y mi. Dos: colorea cada bolita de abajo del color de su dedo. Tres: colorea la bolita que está sobre cada nota.",
+  "motivo": "nueva"
+ },
+ {
+  "id": "b-gui-005",
+  "texto": "Tercera hojita, la negra. Uno: repasa con tu lápiz la línea punteada de cada palito. Dos: rellena la cabeza de cada negra. Tres: toca tu piano y di tan, una vez por cada negra.",
+  "prompt": "[clear] [warm] Tercera hojita, la negra. Uno: repasa con tu lápiz la línea punteada de cada palito. Dos: rellena la cabeza de cada negra. Tres: toca tu piano y di tan, una vez por cada negra.",
+  "motivo": "nueva"
  }
 ]

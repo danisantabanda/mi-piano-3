@@ -1,12 +1,12 @@
 {
  "id": "sarah",
- "ancho": 463,
- "alto": 1000,
- "altoVisible": 1000,
- "anchoVisible": 463,
+ "ancho": 1080,
+ "alto": 2334,
+ "altoVisible": 2334,
+ "anchoVisible": 1080,
  "pie": [
-  231,
-  1000
+  539,
+  2334
  ],
  "cuadros": [
   {

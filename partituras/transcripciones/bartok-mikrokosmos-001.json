@@ -1,0 +1,83 @@
+{
+ "obra": "Bartók, Mikrokosmos, libro 1, n.º 1",
+ "fuente": "Boosey & Hawkes (Hawkes & Son 1940, Winthrop Rogers Edition, H.15196), IMSLP #919697, p. 6 (página 8 del PDF)",
+ "compas": "4/4",
+ "fidelidad": 1,
+ "estado": "transcrita y leída una vez contra el PDF (falta tu firma)",
+ "nota": "Solo mano derecha, literal. La mano izquierda toca lo mismo dos octavas más abajo (unísono). Duraciones en negras; negra = 96.",
+ "dudas": [],
+ "mano_derecha": [
+  [
+   [
+    "C5",
+    2
+   ],
+   [
+    "D5",
+    2
+   ]
+  ],
+  [
+   [
+    "E5",
+    4
+   ]
+  ],
+  [
+   [
+    "F5",
+    2
+   ],
+   [
+    "E5",
+    2
+   ]
+  ],
+  [
+   [
+    "D5",
+    2
+   ],
+   [
+    "R",
+    2
+   ]
+  ],
+  [
+   [
+    "E5",
+    2
+   ],
+   [
+    "F5",
+    2
+   ]
+  ],
+  [
+   [
+    "G5",
+    2
+   ],
+   [
+    "F5",
+    2
+   ]
+  ],
+  [
+   [
+    "E5",
+    2
+   ],
+   [
+    "D5",
+    2
+   ]
+  ],
+  [
+   [
+    "C5",
+    4
+   ]
+  ]
+ ]
+}
