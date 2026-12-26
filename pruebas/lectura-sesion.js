@@ -65,7 +65,10 @@ const STUB = () => {
   await pg.waitForSelector('.at-pausa', { timeout: 60000 }); await foto('6-silencio');
   v = await intentos(); const antes = v.length;
   await pg.evaluate(() => __pulsa(71)); // SI: terminar
+  await pg.waitForSelector('.at-cierre'); await foto('6b-cierre'); // el cierre espera: SI, listo por hoy
+  await pg.evaluate(() => __pulsa(71));
   await pg.waitForFunction(() => !document.querySelector('.atril'), null, { timeout: 30000 });
+  await pg.waitForSelector('#sentarme-leer');
   assert.strictEqual((await intentos()).length, antes);
   assert.strictEqual(await pg.locator('.atril').count(), 0);
 
@@ -79,15 +82,21 @@ const STUB = () => {
   await pg.goto(BASE + '#lectura'); await pg.reload(); await pg.click('#sentarme-leer');
   await pg.waitForFunction(() => CONS._tarea, null, { timeout: 30000 });
   await pg.evaluate(() => __aTempo(CONS._tarea.esperadas()));
-  await pg.waitForFunction(() => /Los pasos/.test((document.querySelector('.at-comentar') || {}).textContent || ''), null, { timeout: 60000 });
+  await pg.waitForFunction(() => !!document.querySelector('.atril[data-fase=leccion]'), null, { timeout: 60000 });
   await espera(700); await foto('8-leccion');
   await pg.evaluate(() => __pulsa(108)); // la más aguda: seguir
   await pg.evaluate(() => __pulsa(21)); await pg.waitForSelector('.at-pausa', { timeout: 30000 }); await pg.evaluate(() => __pulsa(71));
+  await pg.waitForSelector('.at-cierre'); await foto('9-cierre'); await pg.evaluate(() => __pulsa(71));
   await pg.waitForFunction(() => !document.querySelector('.atril'), null, { timeout: 30000 });
   assert.strictEqual((await pg.evaluate(() => CONS.bd.ajuste('lectura', {}))).lecciones.length, 1);
   const fin = await pg.evaluate(async () => CONS.lc.resumen(await CONS.bd.todos('intentos'))); assert(fin.hojas >= 1 && /^Hoy, /.test(fin.texto), JSON.stringify(fin));
 
-  await pg.goto(BASE + '#horizontes'); await pg.waitForFunction(() => document.querySelectorAll('#horizontes .papel svg').length >= 7, null, { timeout: 60000 }); await foto('7-horizontes');
+  await pg.goto(BASE + '#horizontes'); 
+  for (let i = 0; i < 7; i++) { // el camino: un momento a la vez
+    await pg.click(`#horizontes .camino li:nth-child(${i + 1}) button`);
+    await pg.waitForFunction(n => location.hash === '#horizontes/' + n && document.querySelectorAll('#horizontes .papel').length === CONS.lc.HORIZONTES[n].ejercicios.length && [...document.querySelectorAll('#horizontes .papel')].every(p => p.querySelector('svg')), i, { timeout: 30000 });
+  }
+  await foto('7-horizontes');
   assert.deepStrictEqual(errores, []);
   console.log('BIEN:', N, 'hojas seguidas sin tocar el computador');
   await nav.close(); servidor.close();

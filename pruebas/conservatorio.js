@@ -199,7 +199,7 @@ const STUB = () => {
   assert.strictEqual(await pg.textContent('#crono-bloque'), 'Preparar');
   await pg.click('#crono-mas'); await pg.click('#crono-saltar'); assert.strictEqual(await pg.textContent('#crono-bloque'), 'Leer');
   await foto('14-esta-noche-en-sesion');
-  await pg.waitForFunction(() => location.hash === '#lectura/ya'); await pg.waitForFunction(() => document.body.dataset.ruta === 'lectura');
+  await pg.waitForFunction(() => document.body.dataset.ruta === 'lectura' && document.querySelector('.atril')); // «lectura/ya» se sienta sola
   const reloj = await pg.evaluate(() => [CONS.sesion.quedan(), CONS.sesion.nombreSiguiente()]); assert(reloj[0] > 590 && reloj[0] <= 600 && reloj[1] === 'Técnica', JSON.stringify(reloj));
   await pg.evaluate(() => CONS.sesion.siguiente()); await pg.waitForFunction(() => location.hash === '#noche'); assert.strictEqual(await pg.textContent('#crono-bloque'), 'Técnica');
   await pg.evaluate(() => CONS.sesion.siguiente()); await pg.waitForFunction(() => location.hash.startsWith('#pdf/'));
