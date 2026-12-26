@@ -2,7 +2,7 @@
    Aquí se une todo: elegir → generar → atril (la vista) → motor.aTempo → evaluar → registro → la siguiente. */
 CONS.pantallas.lectura = async function (raiz) {
   const h = CONS.h, lc = CONS.lc, M = CONS.motor;
-  const aj = Object.assign({ segundos: 15, tempo: 0, manos: '', dedos: 'comienzo', voz: true, extremos: null }, await CONS.bd.ajuste('lectura', {}));
+  const aj = Object.assign({ segundos: 15, tempo: 0, manos: '', dedos: 'comienzo', voz: true, extremos: null }, await CONS.bd.ajuste('lectura', {}), { voz: await CONS.bd.ajuste('vozMaestros', true) });
   const guardar = () => CONS.bd.ponerAjuste('lectura', aj);
   let sesion = null, salio = false;
 
@@ -96,7 +96,7 @@ CONS.pantallas.lectura = async function (raiz) {
     const A = CONS.atril.abrir(document.body, {
       extremos: aj.extremos, voz: aj.voz, bpm: aj.tempo || 60, segundos: aj.segundos,
       alOrden: (o, d) => {
-        if (d) { aj.voz = d.voz; }
+        if (d && o === 'voz') { aj.voz = d.voz; CONS.bd.ponerAjuste('vozMaestros', d.voz); }
         if (o === 'lento' || o === 'rapido') aj.tempo = d.bpm;
         if (o === 'mirar-mas' || o === 'mirar-menos') aj.segundos = d.segundos;
         if (o === 'terminar') s.fin = true;

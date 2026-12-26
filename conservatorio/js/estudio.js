@@ -9,6 +9,7 @@ CONS.pantallas.estudio = async function (raiz, id) {
     h('div', { class: 'titulo' }, h('h1', {}, obra.nombre), h('span', {}, obra.autor || '')),
     hoja, lado, barra));
   await CONS.bd.cambiarObra(id, { abierta: new Date().toISOString() });
+  const bartok = CONS.bartok.es(obra) ? await CONS.bartok.sentar(obra) : null; // solo en Mikrokosmos
 
   const u = obra.ultimo || {};
   const est = { a: u.a || 0, b: u.b, mano: u.mano || 'a', modo: u.modo || 'paso', tempo: u.tempo, repetir: !!u.repetir, otra: u.otra !== false, metro: u.metro !== false, escala: u.escala || 0, pendientes: new Set(obra.pendientes || []) };
@@ -62,6 +63,7 @@ CONS.pantallas.estudio = async function (raiz, id) {
   function pararMetro() { if (metro) { metro.parar(); metro = null; } }
 
   function empezar() {
+    if (bartok) bartok.callar();
     pararMetro(); parar(false); CONS.audio.contexto(); CONS.audio.cargarPiano();
     resultado = null; marcarCompases();
     const seq = M.secuencia(modelo, est.a, est.b);
@@ -77,6 +79,7 @@ CONS.pantallas.estudio = async function (raiz, id) {
       await CONS.bd.registrar({ obraId: id, obra: obra.nombre, compases: rango, mano, modo, tempo, primeraVista: false, bien: res.bien, mal: res.mal, desvioMs: res.desvioMs, paradas: res.paradas, completo: res.completo, frase, porCompas: res.porCompas.map(x => ({ n: modelo.compases[x.c].n, bien: x.bien, mal: x.mal, ritmoMal: x.ritmoMal })) });
       if (salio) return;
       pintarTodo(); estado('');
+      if (bartok) bartok.termino({ todo: esTodo(), repite: est.repetir && res.completo });
       if (est.repetir && res.completo) {
         estado('Otra vez…');
         const espera = setTimeout(() => { if (tarea && tarea.esperando) { tarea = null; empezar(); } }, modo === 'paso' ? 900 : 1600);
@@ -103,6 +106,7 @@ CONS.pantallas.estudio = async function (raiz, id) {
   }
 
   function escuchar() {
+    if (bartok) bartok.callar();
     pararMetro(); parar(false); CONS.audio.cargarPiano().then(() => {
       if (salio) return;
       parar(false);
@@ -118,9 +122,11 @@ CONS.pantallas.estudio = async function (raiz, id) {
     if (clicInicio === null) { clicInicio = i; est.a = est.b = i; }
     else { est.a = Math.min(clicInicio, i); est.b = Math.max(clicInicio, i); clicInicio = null; }
     resultado = null; guardar(); pintarTodo();
+    if (bartok && clicInicio === null && !esTodo()) bartok.eligio('bk-pedazo');
   }
   hoja.addEventListener('click', e => { const g = e.target.closest('g.measure'); if (g && g.dataset.i !== undefined) elegirCompas(Number(g.dataset.i)); });
 
+  const elegirMano = m => { const antes = est.mano; poner({ mano: m }); if (bartok && m !== antes) bartok.eligio({ i: 'bk-izq', d: 'bk-der', a: 'bk-juntas' }[m]); };
   const poner = cambios => { pararMetro(); parar(false); Object.assign(est, cambios); guardar(); pintarTodo(); };
   const boton = (texto, activo, f, idb, clase) => h('button', { id: idb, class: (activo ? 'activo ' : '') + (clase || ''), onclick: f }, texto);
 
@@ -133,7 +139,7 @@ CONS.pantallas.estudio = async function (raiz, id) {
           : boton('Empezar', false, empezar, 'empezar', 'principal'),
         boton('Escuchar', !!(tarea && tarea.oyendo), () => { if (tarea && tarea.oyendo) { seguirOyendo = false; parar(false); } else escuchar(); }, 'escuchar')),
       h('div', { class: 'grupo' }, boton('A mi paso', est.modo === 'paso', () => poner({ modo: 'paso' }), 'modo-paso'), boton('A tempo', est.modo === 'tempo', () => poner({ modo: 'tempo' }), 'modo-tempo')),
-      h('div', { class: 'grupo' }, boton('Izquierda', est.mano === 'i', () => poner({ mano: 'i' }), 'mano-i'), boton('Derecha', est.mano === 'd', () => poner({ mano: 'd' }), 'mano-d'), boton('Ambas', est.mano === 'a', () => poner({ mano: 'a' }), 'mano-a')),
+      h('div', { class: 'grupo' }, boton('Izquierda', est.mano === 'i', () => elegirMano('i'), 'mano-i'), boton('Derecha', est.mano === 'd', () => elegirMano('d'), 'mano-d'), boton('Ambas', est.mano === 'a', () => elegirMano('a'), 'mano-a')),
       h('div', { class: 'grupo' },
         boton('−', false, () => poner({ tempo: Math.max(30, est.tempo - 4) }), 'tempo-menos'),
         h('label', { class: 'tempo' }, '♩ = ', h('input', { type: 'number', id: 'tempo', min: 30, max: 240, value: est.tempo, onchange: e => poner({ tempo: Math.max(30, Math.min(240, Number(e.target.value) || 72)) }) })),
@@ -149,6 +155,7 @@ CONS.pantallas.estudio = async function (raiz, id) {
 
   function pintarLado() {
     lado.textContent = '';
+    if (bartok) lado.append(bartok.elem);
     const nota = h('textarea', { id: 'nota', rows: 4, placeholder: 'Tu nota sobre esta obra…', onchange: e => { obra.nota = e.target.value; CONS.bd.cambiarObra(id, { nota: e.target.value }); } });
     nota.value = obra.nota || '';
     lado.append(
@@ -169,10 +176,10 @@ CONS.pantallas.estudio = async function (raiz, id) {
   function pintarTodo() { marcarCompases(); pintarLado(); pintarBarra(); }
   function pintarEstado() { pintarTodo(); }
 
-  try { await grabar(); }
+  try { await grabar(); if (bartok && !salio) await bartok.llegar(modelo); }
   catch (e) { hoja.textContent = ''; hoja.append(h('p', { class: 'cargando', id: 'error-partitura' }, e.message)); }
   CONS.audio.cargarPiano().catch(() => { });
-  return () => { salio = true; seguirOyendo = false; pararMetro(); if (tarea) { tarea.cancelar(); tarea = null; } CONS.audio.callar(); };
+  return () => { salio = true; seguirOyendo = false; pararMetro(); if (tarea) { tarea.cancelar(); tarea = null; } CONS.audio.callar(); if (bartok) bartok.cerrar(); };
 };
 
 /* informe de una pasada: frase, cifras y detalle por compás. Sin puntajes. */
