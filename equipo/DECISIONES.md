@@ -93,3 +93,9 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - **La clase se escribe solo como JSON**; el guion legible, la guía y las voces se generan de ahí. Los guiones en prosa 3–60 quedan como fuente de consulta.
 - **El Nivel de Daniel sale a un proyecto aparte.**
 - Equipo: se suman Canon, constructor de la fábrica, revisor de clase y script de voces (`EQUIPO.md`). Plan por fases 0–3 hasta el 26-ene (`PLAN.md`).
+
+## 26-dic-2026 · Mi Guitarra (encargo de Daniel; propuesta en `equipo/guitarra/`)
+- Daniel pide un piloto de guitarra con canciones originales. Es una excepción a «la IA no compone»: solo para Mi Guitarra, y cada canción espera que él la oiga.
+- La app nunca da por correcto lo que no pudo verificar: cada toque lleva su sello (oído, adulto, pantalla o sin comprobar).
+- Propuesto, sin aprobar: seis clases; LA y MI con balada como destino y un solo dedo como camino; nombre e identidad.
+
