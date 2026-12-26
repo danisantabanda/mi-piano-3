@@ -16,7 +16,7 @@ Guardián de la pedagogía, 8-dic-2026. Sigue las convenciones de `clase-1.md` �
 | 3.8 Cierre | 13:30–14:00 | gancho: «mañana, dos nombres nuevos» |
 
 ## 3.1 Bienvenida y postura · 0:00–1:15
-Como 1 §2.1: Bach saluda (b-gen-035, con el nombre), cuatro gestos de postura con «Ahora tú.» (b-gen-039), respiración. Pausa de control al final. Si la lección se repite: b-gen-038 tras el saludo.
+Como 1 §2.1: Bach saluda (b-gen-035, con el nombre), cuatro gestos de postura con una tecla cada uno, respiración. Pausa de control al final. Si la lección se repite: b-gen-038 tras el saludo.
 
 ## 3.2 Calentamiento: cinco dedos con silencio · 1:15–2:15 (ejercicio, no repertorio)
 | t | Bach (id: texto) | Espera |
@@ -45,7 +45,7 @@ David: lo hace como juego (el brazo de fideo que cae).
 |---|---|---|---|
 | 4:15 | Bach b-c3-007: «Mira a Tic. Tan, tan, tan… y ahora, mira mi puño.» | Tic suena tres tics y se detiene; Bach cierra el puño | Nada |
 | 4:35 | Bach b-c3-008: «Cuando el puño se cierra, la música descansa. Eso es un silencio.» | Puño cerrado, quieto | Nada |
-| 4:50 | Bach b-c3-009: «Ahora tú: palma, palma, palma, y puño.» | Cuadro con Sarah haciéndolo | Cuerpo, 2 veces (no se mide) |
+| 4:50 | Bach b-c3-009-r: «Palma, palma, palma, y puño.» | Cuadro con Sarah haciéndolo | Cuerpo, 2 veces (no se mide) |
 | 5:20 | Bach b-c3-010: «El silencio dura lo mismo que una nota: un tic.» | Muestra la negra y el silencio de un tic, uno junto al otro, con el nombre debajo | Nada |
 | 5:45 | Bach b-c3-011: «Toca un DO y espera un tic con el puño.» | DO brilla; Sarah hace el puño en su cuadro | **Espera. DO** y 1 tic sin teclas (la ventana del silencio se mide a ±0,22 s) |
 | 6:15 | Bach b-c3-012: «Tres notas y un silencio: DO, RE, MI, puño.» | Brillan DO RE MI; el cuarto tic, un puño | **Espera. DO RE MI + silencio**; escalera espera → a tu ritmo → a tempo |

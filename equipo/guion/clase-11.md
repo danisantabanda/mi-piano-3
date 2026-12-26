@@ -23,7 +23,7 @@ Postura corta (`clase-1.md` §2.1): Bach saluda (b-gen-035, con el nombre), b-ge
 |---|---|---|
 | 0:45 | b-c11-001: «Despertamos los dedos. Tócame esto, igual que yo.» | Nada |
 | 0:52 | Bach toca DO MI SOL MI DO y luego cinco dedos con tan, tan, tan, taaan; Tic a 60 | **Imitar**; pulso ±25 % y duración; no se mide la nota |
-| 1:20 | b-c11-002: «Ahora tú solo, sin mirarme.» | Imitar de memoria, a Tic 66 |
+| 1:20 | b-c11-002: «Solo, sin mirarme.» | Imitar de memoria, a Tic 66 |
 | 1:38 | b-c11-003: «Así.» (asiente) | Nada |
 
 ## 11.3 Repaso de lo vencido · 1:45–4:15 (sin ayuda; aporreo no cuenta)

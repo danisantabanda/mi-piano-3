@@ -176,24 +176,24 @@ La app guarda al terminar cada paso.
 
 ---
 
-## 2. Lección 1 (los dos) (10:10 de piano nominal, tope 15:00 + la Hora del lápiz aparte) · versión del 15-dic
+## 2. Lección 1 (los dos) (≈12:10 de piano nominal, tope 15:00 + la Hora del lápiz aparte) · versión del 15-dic
 
 **Diagnóstico de Daniel (8-dic): «la clase debe ser música tocada, no explicación con música al final».** **Revisión externa del 15-dic:** Estrellita ocupaba ≈9 min y la simulación con el niño realista daba 17–19 min de piano. Esta versión baja Estrellita a **≤5 min totales**, deja las anclas de nombre para después de «Lo nuevo», acorta el dúo y baja el piano nominal a **10:10** para que la simulación quede **≤15:00** (lista de recortes abajo).
 
 ### Presupuesto de tiempo (nominal, para un niño que va bien)
-**Decisión de Daniel (7-dic, sigue vigente): 15 min de piano como tope; las guías aparte.** Piano nominal **10:10**; con el factor de la simulación del 15-dic (13:15 nominal → 17–19 min, ×1,28–1,43) da **≈13:00–14:35 de piano simulado**. La Hora del lápiz (≈2:45) va aparte, encima. **Volver a correr `pruebas/clase-nino.js` cuando la app tenga esta versión** y anotar aquí el resultado.
+**Decisión de Daniel (7-dic, sigue vigente): 15 min de piano como tope; las guías aparte.** **22-dic, con la 1.1.9 de dos vueltas (≈+1:00; 1.1.8 aprobada, 1.1.9 pendiente): ≈11:20 nominal (≈14:30–16:10 con el mismo factor): el extremo alto pasa de 15:00. Si la simulación lo confirma, recortar en 1.1.2 los dos primeros ecos (≈0:20) y la segunda pasada con partitura (≈0:30). Medir antes de recortar.** **Con la 1.1.6 de Diseño (66 s, −0:44): ≈10:20 nominal (≈13:15–14:50), dentro del tope pero justo; reemplaza la cifra de la 1.1.6 corta.** **Al 22-dic, con la 1.1.4 de una vuelta (−1:05): ≈11:05; con la 1.1.6 corta (−1:00): ≈10:05 (≈12:55–14:25 con el mismo factor), dentro del tope. Sin volver a simular.** **Con la escena 1.1.2 (≈2:00 en vez de ≈0:40) el nominal sube a ≈12:10 (≈15:35–17:25 con el mismo factor): pasa del tope. Recorte propuesto a Daniel, sin aplicar: §2.3b baja de 1:50 a 0:50 (solo DO junto a las negras y subir DO RE MI) y 1.1.2 quita sus dos primeros ecos (≈0:20); quedaría ≈10:50.** Antes: **10:50** (22-dic: la escena 1.1.5 suma 0:40; con el mismo factor, ≈13:50–15:30, sin volver a simular; si se pasa, se recorta el juego 3 y luego el 2). Antes, con 10:10, el factor de la simulación del 15-dic (13:15 nominal → 17–19 min, ×1,28–1,43) da **≈13:00–14:35 de piano simulado**. La Hora del lápiz (≈2:45) va aparte, encima. **Volver a correr `pruebas/clase-nino.js` cuando la app tenga esta versión** y anotar aquí el resultado.
 
 | Momento (sello de la cinta) | Sección | Piano | Piano acumulado | De Estrellita |
 |---|---|---|---|---|
 | 1 · Bienvenida, primer sonido, postura y repaso | 2.1 | 1:45 | 1:45 | — |
 | 2 · Estrellita: luz y una luz por frase | 2.2 | 2:15 | 4:00 | 2:15 |
-| 3 · El pulso y la negra, tocados | 2.3 | 1:30 | 5:30 | — |
-| 3 · DO, RE y MI con tres dedos + juegos | 2.3b | 1:50 | 7:20 | — |
-| 4 · Hora del lápiz (3 guías) · **aparte del piano** | 2.4 | (2:45) | 7:20 (no corre) | — |
-| 5 · Mozart: el dúo | 2.5 | 1:15 | 8:35 | 1:15 |
-| 6 · El final: Estrellita con pocas luces, con aplauso | 2.6 | 1:05 | 9:40 | 1:05 |
-| 7 · Cierre | 2.7 | 0:30 | 10:10 | — |
-| **Total** | | **10:10 de piano + 2:45 de lápiz** | | **Estrellita 4:35 (≤5:00)** |
+| 3 · El pulso y la negra, tocados | 2.3 | 2:10 | 6:10 | — |
+| 3 · DO, RE y MI con tres dedos + juegos | 2.3b | 1:50 | 8:00 | — |
+| 4 · Hora del lápiz (3 guías) · **aparte del piano** | 2.4 | (2:45) | 8:00 (no corre) | — |
+| 5 · Mozart: el dúo | 2.5 | 1:15 | 9:15 | 1:15 |
+| 6 · El final: Estrellita con pocas luces, con aplauso | 2.6 | 1:05 | 10:20 | 1:05 |
+| 7 · Cierre | 2.7 | 0:30 | 10:50 | — |
+| **Total** | | **10:50 de piano + 2:45 de lápiz** | | **Estrellita 4:35 (≤5:00)** |
 
 **Lo que se recortó (de 13:15 a 10:10, −3:05):**
 1. La capa 3 dentro de 2.2 (−1:05): ya no hay tercera ronda al minuto 4; la capa 3, ahora **«con pocas luces»**, es el final (2.6), que antes era una ronda aparte «de memoria».
@@ -217,16 +217,29 @@ Lo nuevo: el pulso y la negra «tan» (nombrados después de tocarlos); DO, RE y
 **Ritmo (los dos):** si a los 2 min de un bloque el niño no avanzó, la app pasa a un juego de otro tipo (b-gen-018 y un eco de Bach, 30 s) y vuelve.
 
 ### 2.1 Bienvenida, primer sonido, postura y repaso · 0:00–1:45 · estudio de Bach, de día
-**Sarah (primer día):**
+**Sarah (primer día), escena 1.1.1 (v2 de Diseño, 22-dic; falta el visto bueno de Daniel):**
 | t | Quién: línea | Pantalla | Espera → qué hace |
 |---|---|---|---|
-| 0:00 | Bach b-c1-001 | Bach grande; cinta: sello 1 | Nada (5 s) |
-| 0:05 | Bach b-c1-002 (abre el cuaderno y escribe «Sarah» en la portada) | el cuaderno; su nombre a pluma | Nada (9 s) |
-| 0:14 | Bach b-gen-021 | dibujo del piano con la estrellita | **Pausa de control. PRIMER SONIDO ≈0:18.** b-gen-022 |
-| 0:22 | Cuatro gestos tocados (b-gen-p01 · p02 · p03 · p04, cada uno con b-gen-039 y una tecla); en el 4.º, b-c1-125 (brazo de fideo, luego la mano redonda) | Bach y el cuadro de Sarah; la palabra del gesto grande | Una tecla por gesto; 6 s sin tecla: sigue. No se mide |
-| 1:00 | b-gen-p05 | — | Nada (4 s) |
-| 1:04 | Bach b-c1-003 y b-c1-117 | teclado espejo; «ECO» grande | **Tres ecos, un intento cada uno, sin corregir:** DO-RE-MI · alto y bajo · MI-RE-DO. Por eco: clave 4 s, niña 5 s. **No se nombran las notas.** Lo que pase sin ayuda entra a la caja 4 |
-| 1:40–1:45 | — | — | Margen |
+| 0:00 | Bach b-c1-134 (nombre suelto) · b-c1-139 | Sarah entra de puntillas; Bach se voltea | Nada |
+| 0:09 | Bach b-c1-136 | el teclado sube | **Primer sonido** (una tecla, la que quiera); luego b-c1-137 |
+| 0:20 | Bach b-c1-141 · b-c1-142 · b-gen-p05 | luz calma; respira con Bach | Respirar (no se mide) |
+| 0:40 | Bach b-c1-143 | Bach y el cuadro de la niña | Espalda |
+| 0:45 | Bach b-c1-144 | banquito bajo los pies | Pies |
+| 0:50 | Bach b-c1-145 | la mano en el medallón | Mano redonda |
+| 0:56 | Bach b-c1-146 | medallón y destello | Nada |
+| 1:05 | **Escena 1.1.2 «El eco»** (≈2:00, abajo) | | |
+
+#### 1.1.2 El eco (los dos) · estructura de Daniel, 22-dic; aprobada por Daniel
+| Parte | Quién: línea | Qué pasa |
+|---|---|---|
+| 1 | Bach b-c1-147; después solo luces | Ecos: DO · DO DO · DO RE DO · DO RE MI · RE MI RE · RE MI FA · MI FA MI · MI FA SOL. FA y SOL suenan sin nombrarse |
+| 2 | Bach b-c1-148 | Al revés: el niño toca y Bach lo imita |
+| 3 | Bach b-c1-149 | Los ecos de 3 notas otra vez, con la partitura a la vista (sin nombrar notas) |
+| 4 | Bach b-c1-150 | El libro (entrada a la escena siguiente) |
+
+Sin error: si no toca, «Cuando quieras, toca» (banco) y sigue. Sin elogio si no tocó.
+
+**1.1.2 aprobada por Daniel el 22-dic.** Cierra con b-c1-151. **1.1.3, el libro:** b-c1-152, la escena del libro y el texto completo (b-c1-002 con Sarah, b-c1-051 con David) queda como está; nombre suelto b-c1-153 / b-c1-154.
 
 **David (L1, después de P8):**
 | t | Quién: línea | Pantalla | Espera → qué hace |
@@ -235,15 +248,19 @@ Lo nuevo: el pulso y la negra «tan» (nombrados después de tocarlos); DO, RE y
 | 0:08 | **Plantilla de bienvenida:** b-gen-b147 «¿Te acuerdas de lo que te prometí?» + bp8-009 «Mañana te enseño un libro muy especial.» (el gancho de P8, mismo audio) + b-gen-b148 «¡Hoy es el día!» | el libro cerrado en el escritorio de Bach | Nada (7 s) |
 | 0:15 | **La escena del libro** (5 planos, ≤30 s): brillan DO (rojo) y RE (azul) | el libro de Friedemann, cerrado | **Toque: DO RE** = el libro se abre |
 | 0:20 | Bach b-c1-051: «Hace mucho empecé un cuaderno para mi hijo Friedemann. Hoy empiezo el tuyo, David.» | las páginas del libro; luego el cuaderno de David con sus 8 hojitas | Nada (7 s) |
-| 0:28 | Bach b-gen-011 + b-gen-039 | mano redonda dibujada | Una tecla con la mano redonda |
+| 0:28 | Bach b-gen-011 | mano redonda dibujada | Una tecla con la mano redonda |
 | 0:35 | **Repaso, 3 ítems de Preludios distintos, sin ayuda:** (1) el pulso con Tic a 60, cualquier tecla, 8 tics (b-gen-b027; P1) · (2) un DO en su casita, abajo y arriba (b-c1-065 con Sansón y con Tic; P5) · (3) DO RE con los dedos 1 y 2, suave y luego fuerte (b-c1-090, b-gen-b151, b-gen-b152; P4 y P6) | nada brilla; pluma y tambor como dibujos | (1) ≥5 de 8 a tiempo · (2) DO en la zona, 2 de 2 · (3) notas y fuerza en rango. 8 s sin tocar: sigue sin frase |
 | 1:35–1:45 | — | — | Margen |
+
+**Saludo de David en la 1.1.1 (propuesta, 22-dic; decide Daniel):** misma escena que Sarah, como reencuentro: b-c1-135, sin b-c1-139 («Soy Bach…») porque ya se presentó en 0.1, plantilla b-gen-b147 + bp8-009 + b-gen-b148, y sin b-c1-137 («tu primer sonido»): después de su tecla, b-gen-022.
 
 **Regla de postura (J):** los 4 gestos completos en las **3 primeras lecciones de cada niño** (Sarah: L1–L3; David: P1–P3) y tras una semana sin clase; después, b-gen-011.
 **Lección repetida:** b-gen-035, b-gen-038; no se repite la bienvenida del cuaderno ni la escena del libro.
 **b-c1-094** («¿Te acuerdas de RE…? Hoy conocerás a MI.») **queda sin uso**: ninguna bienvenida anuncia lo nuevo; las que no son la primera usan la plantilla (b-gen-b147 + gancho de ayer + b-gen-b148).
 
 ### 2.2 Estrellita: luz y una luz por frase · 1:45–4:00 · sala con el clave
+**22-dic (1.1.4, aprobada por Daniel):** una sola vuelta de Estrellita (K. 265, una octava abajo; el niño toca las 49 notas, también las 3 semicorcheas; Bach solo la mano izquierda). **Las semicorcheas no se miden:** valen en cualquier momento después del RE con puntillo, sin marca de error; David va a su ritmo y la música lo espera; si no llega la nota en 2 s, Bach la toca bajito y sigue (≈1:10 nominal en vez de 2:15), con b-c1-155, 156 y 157 (este último solo si tocó). Sin animaciones mientras toca; las estrellas, al final. La segunda vuelta se propone para después de la 1.1.6, sin confirmar. La segunda vuelta propuesta es la de 2.6 (1.1.9), sin agregar otra. La tabla de dos rondas de abajo ya no vale.
+
 **Bloque inicial ≤3 min (nominal 2:15): solo las capas 1 y 2.** El niño toca **las 46 notas** en cada ronda. **No se nombran notas ni se pregunta «¿cuál tocaste?»**: DO, RE y MI se enseñan en 2.3b. Pantalla: pentagrama responsivo arriba (§0.10) y teclado espejo abajo.
 | t | Quién: línea | Pantalla | Suena | Espera → qué hace |
 |---|---|---|---|---|
@@ -258,35 +275,38 @@ Lo nuevo: el pulso y la negra «tan» (nombrados después de tocarlos); DO, RE y
 | 3:47 | — | estrellas o «38 de 46»; cartel «¡Muy bien!» | — | Nada (3 s) |
 | 3:50–4:00 | — | — | — | Margen |
 
-### 2.3 Lo nuevo: el pulso y la negra «tan», tocados · 4:00–5:30 · sala con el clave
+### 2.3 Lo nuevo: el pulso y la negra «tan», tocados · 4:00–6:10 · sala con el clave
+**Escena 1.1.5, aprobada por Daniel el 22-dic** (muestra jugable: charlas/escena-1-1-5/). Es la vara de calidad de las demás.
 | t | Quién: línea | Pantalla | Suena | Espera → qué hace |
 |---|---|---|---|---|
 | 4:00 | **Solo Sarah:** Bach b-c1-009 (David lo oyó en P1) | teclado con un círculo suave en cada pulso; cinta: sello 3 | Voz | Nada (4 s) |
-| 4:04 | Bach b-c1-109 | cada tecla del niño se enciende | Tic a 60, 8 | **Cualquier tecla**, una por pulso (±25 %) |
-| 4:16 | Bach b-c1-012 | igual | Tic a 48, 8 | Igual |
-| 4:30 | Bach b-c1-013 | igual | Tic a 76, 8 | Igual |
-| 4:40 | Bach b-c1-014 y canto c-01 | «tan» bajo cada pulso (David: un círculo) | Tic a 60; canto | Cualquier tecla en cada «tan» |
-| 4:51 | Bach b-c1-017 | DO, RE, MI, RE brillan en orden (sin nombre); pentagrama con 4 círculos pálidos | Tic, golpecito tras cada nota | **A tu ritmo: DO RE MI RE**, dedos 1-2-3-2 |
-| 5:04 | Bach b-c1-018 | igual | cuenta a 60 y 4 clics | **A tempo** (±0,22 s) |
-| 5:15 | Bach b-c1-062 (la frase concreta del bloque) | — | Voz | Nada (3 s) |
-| 5:18 | Bach b-c1-019 | las 4 figuras tocadas con la **cabeza rellena**; una negra grande, «la negra · tan» (David: solo la negra) | Voz | Nada (8 s) |
-| 5:26–5:30 | — | — | — | Margen |
+| 4:04 | Bach b-c1-109 | cada tecla del niño se enciende | Tic a 60, **16** | **Cualquier tecla**, una por pulso (±25 %) |
+| 4:26 | Bach b-c1-012 | igual | Tic a 48, **8** | Igual |
+| 4:40 | Bach b-c1-013 | igual; al final Tic vuela | Tic a **104, 16**; t-gen-005 («¡Yujuuu!») | Igual. **Celebra solo si tocó ≥8 de 16**; si no, b-banco-061 («Así se aprende: probando.») y sigue, sin repetir |
+| 4:58 | Bach **b-c1-132** (reemplaza a b-c1-014) y canto c-01 | «tan» bajo cada pulso (David: un círculo) | Tic a 60; canto con piano | Cualquier tecla en cada «tan» |
+| 5:15 | Bach b-c1-017 | DO, RE, MI, RE brillan en orden (sin nombre); pentagrama con 4 círculos pálidos | Tic, golpecito tras cada nota | **A tu ritmo: DO RE MI RE**, dedos 1-2-3-2 |
+| 5:28 | Bach b-c1-018 | igual | cuenta a 60 y 4 clics | **A tempo** (±0,22 s) |
+| 5:42 | Bach b-c1-062 (la frase concreta del bloque) | — | Voz | Nada (3 s) |
+| 5:45 | Bach b-c1-019 | el cuaderno: las 4 figuras con la **cabeza rellena**; una negra grande, «la negra · tan» (David: solo la negra) | Voz | Nada |
+| 6:05–6:10 | — | — | — | Margen |
 
-### 2.3b Las vecinas de DO: RE y MI, y tres juegos · 5:30–7:20 · sala con el clave
+### 2.3b Las vecinas de DO: RE y MI, y tres juegos · 6:10–8:00 · sala con el clave
+**22-dic (1.1.6, en muestra de Diseño, pendiente de Daniel):** encontrar DO junto a las dos negras (b-c1-158 a 160), RE y MI (161, 162) y cantar y tocar (163, cantos c-20 a c-23): DO RE MI · MI RE DO · DO RE MI RE DO · MI RE DO RE MI (la última termina en blanca). ≈66 s. La tabla de abajo ya no vale si Daniel la aprueba.
+
 **Aquí se enseñan los nombres:** DO, RE y MI ya sonaron en 2.2 y 2.3. David: en vez de letras, las teclas del color de su dedo (rojo, azul, verde); el nombre grande solo después de tocarla.
 | t | Quién: línea | Pantalla | Suena | Espera → qué hace |
 |---|---|---|---|---|
-| 5:30 | Bach b-c1-079 | DO, RE y MI grandes con «TOCA ESTAS» (David: teclas de color, sin letras) | clave: DO RE MI | Nada (4 s) |
-| 5:34 | Bach b-c1-080 | mano dibujada: 1 en DO, 2 en RE, 3 en MI (David: dedos de color) | Voz | Nada (5 s) |
-| 5:39 | Bach b-c1-115 | «DO RE MI · dedos 1 2 3 · 1 vez» (David: solo colores) | Voz | **DO RE MI, una vez, dedos 1-2-3**; aparece cada nombre al tocarla |
-| 5:52 | **Juego 1.** Bach b-c1-093 y canto c-04 | «DO RE MI RE DO» (David: colores) | canto; Tic, golpecito | **DO RE MI RE DO**, 1-2-3-2-1, a tu ritmo |
-| 6:08 | Bach b-c1-116 (cambia: suave) | «p · suave» (David: la pluma) | Voz | Otra vez, < 55. Si salió bien: b-c1-061 |
-| 6:20 | **Juego 2.** Bach b-c1-117 | «ECO» (David: una oreja) | clave: MI RE DO | Eco, una vez |
-| 6:30 | Bach b-c1-118 (cambia: quién toca) | «TÚ» (David: su retrato pequeño) | Voz | 3 notas con DO, RE y MI; Bach las imita |
-| 6:38 | **Juego 3.** Bach b-c1-085 | «MI MI RE RE» dorado en el pentagrama (David: colores) | Voz | Nada (4 s) |
-| 6:42 | — | las 4 notas brillan | Tic a 60 | **A tempo. MI MI RE RE**, una vez |
-| 6:52 | Bach b-c1-086 (cambia: registro y fuerza) | «f · fuerte» (David: el tambor) | cuenta y clics | **MI MI RE RE agudos, fuerte y bonito** (80–115). Si supera 115: b-c1-031 y repite una vez |
-| 7:03–7:20 | — | — | — | Margen |
+| 6:10 | Bach b-c1-079 | DO, RE y MI grandes con «TOCA ESTAS» (David: teclas de color, sin letras) | clave: DO RE MI | Nada (4 s) |
+| 6:14 | Bach b-c1-080 | mano dibujada: 1 en DO, 2 en RE, 3 en MI (David: dedos de color) | Voz | Nada (5 s) |
+| 6:19 | Bach b-c1-115 | «DO RE MI · dedos 1 2 3 · 1 vez» (David: solo colores) | Voz | **DO RE MI, una vez, dedos 1-2-3**; aparece cada nombre al tocarla |
+| 6:32 | **Juego 1.** Bach b-c1-093 y canto c-04 | «DO RE MI RE DO» (David: colores) | canto; Tic, golpecito | **DO RE MI RE DO**, 1-2-3-2-1, a tu ritmo |
+| 6:48 | Bach b-c1-116 (cambia: suave) | «p · suave» (David: la pluma) | Voz | Otra vez, < 55. Si salió bien: b-c1-061 |
+| 7:00 | **Juego 2.** Bach b-c1-117 | «ECO» (David: una oreja) | clave: MI RE DO | Eco, una vez |
+| 7:10 | Bach b-c1-118 (cambia: quién toca) | «TÚ» (David: su retrato pequeño) | Voz | 3 notas con DO, RE y MI; Bach las imita |
+| 7:18 | **Juego 3.** Bach b-c1-085 | «MI MI RE RE» dorado en el pentagrama (David: colores) | Voz | Nada (4 s) |
+| 7:22 | — | las 4 notas brillan | Tic a 60 | **A tempo. MI MI RE RE**, una vez |
+| 7:32 | Bach b-c1-086 (cambia: registro y fuerza) | «f · fuerte» (David: el tambor) | cuenta y clics | **MI MI RE RE agudos, fuerte y bonito** (80–115). Si supera 115: b-c1-031 y repite una vez |
+| 7:43–8:00 | — | — | — | Margen |
 
 ### 2.4 Hora del lápiz · aparte del piano (≈2:45) · rincón del escritorio
 Bach mediano, sentado a su escritorio, junto al facsímil de la *Applicatio* del cuaderno de Friedemann. Las tres guías en una sola hoja carta (§0.7). **Cada paso se dice, se espera la tecla y solo entonces viene el siguiente.** Los 20 s sin tocar no rigen (las manos están en el papel). Silencio mientras escriben. **S** = Sarah (escribe, dibuja) · **D** = David (colorea).
@@ -304,7 +324,7 @@ Bach mediano, sentado a su escritorio, junto al facsímil de la *Applicatio* del
 **El DO de la hoja y el de la pantalla son el mismo:** el DO del medio (MIDI 60), en clave de sol con una línea adicional abajo, y en el teclado, el DO a la izquierda de las dos negras del centro (ver §12).
 b-c1-105-s y b-c1-105-d (la hoja 2 en una sola frase larga) **quedan sin uso**. Las guías de la L1 de David piden solo colorear (regla 11: nada de pegar).
 
-### 2.5 Mozart: el dúo · 7:20–8:35 (≤1:30) · sala con Mozart (noche, con velas)
+### 2.5 Mozart: el dúo · 8:00–9:15 (≤1:30) · sala con Mozart (noche, con velas)
 **No repite lo ya tocado:** el niño no vuelve a tocar la melodía; ahora **acompaña los finales de frase** mientras Mozart toca su tema entero. Partitura grande (≈85 %), el compás que suena iluminado; Bach y Mozart aparecen solo al hablar.
 | t | Quién: línea | Pantalla | Suena | Espera → qué hace |
 |---|---|---|---|---|
@@ -315,7 +335,9 @@ b-c1-105-s y b-c1-105-d (la hoja 2 en una sola frase larga) **quedan sin uso**. 
 | 0:55–1:15 | — | — | — | Margen |
 **Sin «Te toca: MI, MI, RE, RE, DO» después del dúo** (b-c1-041 sigue sin uso): si alguna vez hace falta avisar la entrada, se dice **antes** de que empiece la música, nunca después.
 
-### 2.6 El final: Estrellita con pocas luces, con aplauso · 8:35–9:40 · sala con Mozart
+### 2.6 El final: Estrellita con pocas luces, con aplauso · 9:15–10:20 · sala con Mozart
+**22-dic (1.1.9, en muestra de Diseño, pendiente de Daniel):** dos vueltas de Estrellita: sin clic (b-c1-174) y a tempo con Tic (b-c1-175); «¡Bravo!» (176/177) solo si tocó. Cierre 1.1.10 con b-c1-178 a 183. La tabla de abajo ya no vale si Daniel la aprueba.
+
 La capa 3 se llama **«con pocas luces»** (§0.9). Al terminar, el aplauso (el «¡Bravo!» único) y **la única ancla de nombre de la lección**.
 | t | Quién: línea | Pantalla | Suena | Espera → qué hace |
 |---|---|---|---|---|
@@ -330,7 +352,7 @@ La capa 3 se llama **«con pocas luces»** (§0.9). Al terminar, el aplauso (el 
 
 **Después del cierre (§4.2),** «oír mi página» y la tecla aguda repiten la obra en dúo libre con Mozart, sin medir.
 
-### 2.7 Cierre · 9:40–10:10 · estudio de Bach, de noche, con una vela
+### 2.7 Cierre · 10:20–10:50 · estudio de Bach, de noche, con una vela
 Ver §4.1.
 
 ---
@@ -360,14 +382,14 @@ Los sellos de la cinta: bienvenida · Estrellita · lo nuevo · lápiz · Mozart
 **Qué se recorta primero:** el juego 3 de 3.5, el juego 2 de 3.5, la segunda pasada de «RE RE DO» en 3.7. No se corta: 3.1, las tres capas, 3.7 (el tema entero), 3.8 ni el cierre. **Manos en las teclas (estimado):** ≈ 9:30 de 13:15 (≈ 72 %). **Pausa más larga sin tocar:** ≈18 s (la presentación de Mozart, 3.7, seguida del primer toque de cadencia); todas las demás, de 12 s o menos.
 
 ### 3.1 Bienvenida, primer sonido, postura y ecos · 0:00–2:00 · estudio de Bach, de día
-La postura se hace como en 2.1: cuatro gestos, cada uno con «Ahora tú» y UNA tecla cualquiera. Cada gesto dura ≈9 s.
+La postura se hace como en 2.1: cuatro gestos, cada uno con UNA tecla cualquiera. Cada gesto dura ≈9 s.
 
 | t | Quién: línea | Gesto | Pantalla | Suena | Espera → qué hace |
 |---|---|---|---|---|---|
 | 0:00 | Bach: b-c1-050 | Se agacha un poco, a su altura | Bach grande; cinta: sello 1 | Voz | Nada (5 s) |
 | 0:05 | Bach: b-gen-021 | Señala la estrellita del piano | La pluma y un dibujo del piano con la estrellita en la tecla más aguda | Voz | **Pausa de control. Aguda → PRIMER SONIDO (≈0:09).** Bach: b-gen-022. El resto, igual que 2.1. |
 | 0:15 | Bach: b-c1-051 | Escribe «David» en la portada | Cuaderno; su nombre a pluma | Voz; pluma | Nada (9 s) |
-| 0:24 | **Cuatro gestos tocados** (banco, pies en su cajón, espalda, mano de burbuja): Bach b-gen-p01, p02b, p03, p04 · cuadro de David · b-gen-039 «Ahora tú.» | Bach hace cada gesto | Bach a un lado; **cuadro con David (su dibujo)**; palabra grande del gesto | Voz | **Espera. Una tecla cualquiera** con esa postura. 6 s sin tecla: sigue. |
+| 0:24 | **Cuatro gestos tocados** (banco, pies en su cajón, espalda, mano de burbuja): Bach b-gen-p01, p02b, p03, p04 · cuadro de David | Bach hace cada gesto | Bach a un lado; **cuadro con David (su dibujo)**; palabra grande del gesto | Voz | **Espera. Una tecla cualquiera** con esa postura. 6 s sin tecla: sigue. |
 | 1:00 | Bach: b-gen-p05 | Inhala y exhala | Bach y David sentados | Respiración | Nada (5 s) |
 | 1:05 | Bach: b-c1-117 | Toca el clave | Teclado espejo; palabra «ECO» grande | Voz; clave | **Tres ecos de Bach, un intento cada uno, sin nombres:** **eco 1, alto y bajo** (un sonido grave y uno agudo) · **eco 2, DO RE** (dos notas, subiendo) · **eco 3, RE DO** (las mismas, bajando). Por eco: clave (4 s) y David (5 s). Lo que toca se enciende en el espejo, acierte o no. |
 | 1:35 | Bach: b-c1-008 | Asiente | Bach escribe una línea | Voz; pluma | Nada (3 s) |
@@ -583,7 +605,7 @@ Emoción = etiqueta para ElevenLabs (modelo v3; las etiquetas van entre corchete
 | b-gen-036 | La próxima lección te espera mañana. | [warm] [gentle] |
 | b-gen-037 | ¡Bravo! Lo lograste. | [delighted] [warm] |
 | b-gen-038 | Hoy volvemos a esta lección, con algo nuevo. | [warm] [curious] |
-| b-gen-039 | Ahora tú. | [warm] [clear] |
+| b-gen-039 | (sin uso desde el 22-dic) Ahora tú. | [warm] [clear] |
 | b-gen-p01 | Siéntate en la mitad del banco, frente al DO del medio. | [calm] [clear] |
 | b-gen-p02 | Los pies, quietos en el suelo. | [calm] |
 | b-gen-p02b | Los pies, quietos en tu cajón. | [calm] [warm] |
@@ -614,7 +636,8 @@ Para: **S** = solo Sarah (ecos de entrada o primer día) · **D·L1** = solo Dav
 | b-c1-011 | los dos | Palmas en las rodillas, con Tic. | [cheerful] [clear] |
 | b-c1-012 | los dos | Ahora más despacio. | [calm] [slow] |
 | b-c1-013 | los dos | Ahora más rápido. | [playful] [excited] |
-| b-c1-014 | los dos | Cada latido es un tan. Canta conmigo. | [warm] [encouraging] |
+| b-c1-014 | (sin uso desde el 22-dic) | Cada latido es un tan. Canta conmigo. | [warm] [encouraging] |
+| b-c1-132 | los dos (**NUEVA**, 2.3) | Cada latido es un tan. Toca una tecla en cada tan, ¡y canta conmigo! | [warm] [encouraging] |
 | b-c1-015 | los dos | Mira y escucha. | [softly] |
 | b-c1-016 | los dos | Tu turno. Toca DO cuando brille. | [encouraging] [clear] |
 | b-c1-017 | los dos | Ahora a tu ritmo. Cuatro tan, parejitos. | [calm] [warm] |
@@ -641,6 +664,68 @@ Para: **S** = solo Sarah (ecos de entrada o primer día) · **D·L1** = solo Dav
 | b-c1-038 | los dos | Escuchemos su canción. | [softly] [wonder] |
 | b-c1-039 | los dos | Cantemos el comienzo con la, la, la. | [cheerful] [warm] |
 | b-c1-040 | los dos | Tus notas brillan en dorado: MI, MI, RE, RE, DO. | [excited] [encouraging] |
+| b-c1-133 | los dos (propuesta; sin voz hasta revisar ese momento) | Sigue las teclas que brillan: MI, MI, RE, RE, DO. | [excited] [encouraging] |
+| b-c1-134 | S, 1.1.1 (`hola-s`); nombre en grabación suelta | ¡Hola, Sarah! | [warm] [joyful] |
+| b-c1-135 | D, 1.1.1 (`hola-d`); nombre en grabación suelta | ¡Hola, David! | [warm] [joyful] |
+| b-c1-136 | los dos, 1.1.1 (`toca`) | Toca una tecla. La que quieras. | [warm] [inviting] |
+| b-c1-137 | S, 1.1.1 (`primer`); David no lo oye aquí | Ese es tu primer sonido. | [tender] |
+| b-c1-138 | (sin uso desde el 22-dic) los dos, 1.1.1 (`musico`) | ¡Así suena un músico! | [excited] [proud] |
+| b-c1-139 | S, 1.1.1 (`soy-bach`); David ya lo oyó en 0.1 | Soy Johann Sebastian Bach, y voy a ser tu maestro. | [warm] |
+| b-c1-141 | los dos, 1.1.1 (`relaja`) | Vamos a relajarnos, y a ponernos en buena posición. | [calm] [warm] |
+| b-c1-142 | los dos, 1.1.1 (`especial`) | Este momento va a hacer de tu día algo especial. | [tender] |
+| b-c1-143 | los dos, 1.1.1 (`espalda`) | Espalda alta. | [calm] |
+| b-c1-144 | los dos, 1.1.1 (`pies`) | Pies quietos. | [calm] |
+| b-c1-145 | los dos, 1.1.1 (`mano`) | Y la mano redonda, como una burbuja. | [calm] [warm] |
+| b-c1-146 | los dos, 1.1.1 (`listos`) | Ya estamos listos. | [warm] |
+| b-c1-147 | los dos, 1.1.2 (`mismo`) | Vamos a empezar así: toca lo mismo que yo. | [warm] [clear] |
+| b-c1-148 | los dos, 1.1.2 (`reves`) | Y al revés: toca lo que quieras, y yo te imito. | [playful] |
+| b-c1-149 | los dos, 1.1.2 (`escribe`) | Otra vez yo. Pero mira: así se escribe. | [warm] |
+| b-c1-150 | los dos, 1.1.2 (`libro`) | Ah… ese libro. | [tender] [wonder] |
+| b-c1-151 | los dos, cierre de 1.1.2 (`bien`) | Bien. | [warm] |
+| b-c1-152 | los dos, 1.1.3 (`mira`) | Toca, y mira. | [warm] [inviting] |
+| b-c1-153 | S, nombre suelto (`n_s`) | Sarah. | [tender] |
+| b-c1-154 | D, nombre suelto (`n_d`) | David. | [tender] |
+| b-c1-155 | los dos, 1.1.4 (`conoces`) | Esta la conoces. | [warm] |
+| b-c1-156 | los dos, 1.1.4 (`conmigo`) | Ahora tócala conmigo. Sigue la luz. | [warm] [inviting] |
+| b-c1-157 | los dos, 1.1.4 (`completa`) | Tocaste una canción completa. | [proud] |
+| b-c1-158 | los dos, 1.1.6 (`negras`) | Busca dos negras juntas… ahora tócalas. | [warm] |
+| b-c1-159 | los dos, 1.1.6 (`do`) | Aquí al lado vive DO. | [warm] |
+| b-c1-160 | los dos, 1.1.6 (`otro`) | Busca otro. | [playful] |
+| b-c1-161 | los dos, 1.1.6 (`re`) | Y sus vecinas: RE… | [warm] |
+| b-c1-162 | los dos, 1.1.6 (`mi`) | …y MI. | [warm] |
+| b-c1-163 | los dos, 1.1.6 (`canta`) | Canta y toca, igual que yo. | [warm] [inviting] |
+| b-c1-164 | (sin uso: la reemplaza m-c1-011) 2.5/1.1.8 | Toca con Mozart al final de cada frase. | [warm] |
+| b-c1-165 | (sin uso: la reemplaza b-c1-174) 2.6/1.1.9 | Toca tú la melodía. | [warm] [inviting] |
+| b-c1-166 | los dos, 1.1.7 (`lapiz`) | Hora del lápiz. Toma tu hoja y tus colores. | [warm] |
+| b-c1-167 | los dos, 1.1.7 (`dedos`) | Escribe el número de cada dedo, como en la pantalla. | [warm] |
+| b-c1-168 | los dos, 1.1.7 (`termina`) | Cuando termines, toca una tecla. | [warm] |
+| b-c1-169 | los dos, 1.1.7 (`colorea`) | Colorea DO de rojo… RE de naranja… y MI de amarillo. | [warm] |
+| b-c1-170 | los dos, 1.1.7 (`rellena`) | Rellena las cuatro negras. | [warm] |
+| b-c1-171 | los dos, 1.1.7 (`fin`) | ¿Terminaste? Toca cualquier tecla. | [warm] |
+| b-c1-172 | los dos, 1.1.7 (`yo`) | Yo también terminé. | [playful] |
+| m-c1-006 | los dos, 1.1.7 (`risa de Mozart`) | (risa) | [laughs] |
+| m-c1-007 | S (`hola-s`), 1.1.8 | ¡Hola, Sarah! | [warm] |
+| m-c1-008 | D (`hola-d`), 1.1.8 | ¡Hola, David! | [warm] |
+| m-c1-009 | los dos (`soy`), 1.1.8 | Soy Wolfgang Amadeus Mozart. | [warm] |
+| m-c1-010 | los dos (`sabes`), 1.1.8 | Bach me contó que ya sabes DO, RE y MI. ¡Vamos a tocar juntos! | [warm] |
+| m-c1-011 | los dos (`empiezo`; reemplaza a b-c1-164), 1.1.8 | Yo empiezo la frase… y tú tocas el final. | [warm] |
+| m-c1-012 | los dos (`bonito`), 1.1.8 | ¡Qué bonito terminaste la canción! | [warm] |
+| b-c1-173 | los dos, Bach (`tres`), 1.1.8 | Ahora… los tres. | [warm] |
+| b-c1-174 | los dos, 1.1.9; reemplaza a b-c1-165 | Para terminar, vamos a tocar la canción completa. Tú llevas la melodía, y nosotros te acompañamos. | [warm] |
+| b-c1-175 | los dos, 1.1.9 | ¡Muy bien! Ahora viene Tic, y la tocamos a tempo. Escucha su pulso, y entra con él. | [warm] |
+| b-c1-176 | S, 1.1.9/10 | ¡Bravo, Sarah! | [warm] |
+| b-c1-177 | D, 1.1.9/10 | ¡Bravo, David! | [warm] |
+| b-c1-178 | los dos, 1.1.10 | Mira todo lo que hiciste hoy. | [warm] |
+| b-c1-179 | los dos, 1.1.10 | Esta página ya es tuya. | [warm] |
+| b-c1-180 | los dos, 1.1.10 | Toca un DO, y cerramos el cuaderno. | [warm] |
+| b-c1-181 | S, 1.1.10 | Hasta pronto, Sarah. | [warm] |
+| b-c1-182 | D, 1.1.10 | Hasta pronto, David. | [warm] |
+| b-c1-183 | los dos, 1.1.10 | Te espera otra página. | [warm] |
+| t-gen-006 | Tic, 1.1.10 | (bostezo) | [warm] |
+| c-20 | los dos, 1.1.6 (`canta-c1`), canto con piano | DO RE MI | [sung] |
+| c-21 | los dos, 1.1.6 (`canta-c2`), canto con piano | MI RE DO | [sung] |
+| c-22 | los dos, 1.1.6 (`canta-c3`), canto con piano | DO RE MI RE DO | [sung] |
+| c-23 | los dos, 1.1.6 (`canta-c4`), canto con piano | MI RE DO RE MI | [sung] |
 | b-c1-041 | los dos (entradas 1 y 3) | Te toca: MI, MI, RE, RE, DO. | [softly] [encouraging] |
 | b-c1-042-s | S | Hoy aprendiste el pulso, DO, RE y MI, Sarah. | [warm] [proud] |
 | b-c1-042-d | D·L1 (lo nuevo de ese día) | Hoy aprendiste MI y la negra, que dice tan, David. | [warm] [proud] |
@@ -720,7 +805,8 @@ Para: **S** = solo Sarah (ecos de entrada o primer día) · **D·L1** = solo Dav
 | b-c1-116 | S y D·L1 (**NUEVA**, juego 1 de 2.3b) | Otra vez, ahora suave como una pluma. | [softly] [playful] |
 | b-c1-117 | los dos (**NUEVA**, ecos de 2.1, 2.3b y 3.1/3.5) | Yo toco, tú repites igual: una vez, con un dedo por tecla. | [clear] [warm] |
 | b-c1-118 | los dos (**NUEVA**, juego de «quién toca») | Ahora toca tú, y yo te imito. | [playful] [warm] |
-| b-c1-119 | S y D·L1 (**NUEVA**, 2.5) | Ahora tú, encima de Mozart: la primera frase, una vez. | [excited] [warm] |
+| b-c1-119 | (sin uso desde el 22-dic) S y D·L1 (**NUEVA**, 2.5) | Ahora tú, encima de Mozart: la primera frase, una vez. | [excited] [warm] |
+| b-c1-140 | S y D·L1 (**NUEVA**, 2.5) | Encima de Mozart: la primera frase, una vez. | [excited] [warm] |
 | b-c1-120 | S y D·L1 (**NUEVA**, 2.6) | Ahora toda Estrellita, de memoria, con Mozart. Tic cuenta. | [excited] [proud] |
 | b-c1-121 | D·Preludio (**NUEVA**, juego 1 de 3.5) | Ahora al revés: RE, DO, una vez cada uno. | [playful] [clear] |
 | b-c1-122 | D·Preludio (**NUEVA**, juego 3 de 3.5) | Tú tocas el comienzo de Estrellita, una vez. Mozart toca el resto. | [excited] [warm] |
@@ -784,7 +870,7 @@ Tic no dice nada más: el resto son pitidos y madera (ya existen en `dia.js`: «
 **Cambian de uso, no de texto:** b-c1-009 y b-c1-010 (ahora Tic entra en la ronda 1 de Estrellita y el pulso se explica después en 2.3), b-c1-035 (2.3, tempo 72), b-c1-053 (3.3, ahora con teclas), b-c1-086 y b-c1-085 (2.3b).
 **Sin uso desde el 8-dic (existen; no se borran, no se regeneran):** b-c1-004, 005, 006, 007, 011, 015, 016, 032, 037, 038, 039, 040, 041, 052, 054, 063, 064, 069, 070, 071, 082, 083, 084, 092 (condicional en 3.7), 097, 098, 099, 100-s, 100-d, 101, 102; b-gen-p06-s y p06-d. (b-c1-092 solo suena si David no acierta 2 intentos de «RE RE DO».)
 **15-dic (revisión externa), hay que generar (9 audios, 6 textos):** b-c1-126, 127, 128-s/-d, 129-s/-d, 130-s/-d, 131 (texto en §7.2). Y del banco (`../estudios/preludio-v2.md`): b-gen-b147, b148, b151, b152.
-**15-dic, quedan sin uso (no generar si no existen):** b-c1-008 (la entrada de Sarah termina con los ecos), b-c1-035 (2.3 sin la vuelta a 72), b-c1-094 («Hoy conocerás a MI»: la L1 de David abre con la plantilla y el libro), b-c1-105-s/-d (la hoja 2 va en tres pasos), b-c1-111 («de memoria»), b-c1-113 y b-c1-114 (anclas antes de enseñar la nota; quedan para lecciones siguientes), b-c1-119 (la frase A encima de Mozart repetía lo tocado), b-c1-120 (→ b-c1-126). b-c1-058 y 059 (oso y pajarito) no se usan en la L1 de David.
+**15-dic, quedan sin uso (no generar si no existen):** b-c1-008 (la entrada de Sarah termina con los ecos), b-c1-035 (2.3 sin la vuelta a 72), b-c1-094 («Hoy conocerás a MI»: la L1 de David abre con la plantilla y el libro), b-c1-105-s/-d (la hoja 2 va en tres pasos), b-c1-111 («de memoria»), b-c1-113 y b-c1-114 (anclas antes de enseñar la nota; quedan para lecciones siguientes), b-c1-140 (la frase A encima de Mozart repetía lo tocado), b-c1-120 (→ b-c1-126). b-c1-058 y 059 (oso y pajarito) no se usan en la L1 de David.
 **Opcional (si Daniel quiere que cada línea diga dedo y veces):** regenerar con texto nuevo, en ids nuevos, b-c1-057, 058, 059, 089, 090, 091, 093, 095, 096, 085 y 086 (§0.11). No bloquea nada.
 
 ---

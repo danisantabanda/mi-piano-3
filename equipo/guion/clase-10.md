@@ -41,7 +41,7 @@ Postura corta (`clase-1.md` §2.1): Bach saluda (b-gen-035, con el nombre), b-ge
 | 5:00 | Bach b-c10-009: «Camino: la segunda parte. Es B.» | Brilla la «B» sobre los c.9–16 | **La app toca la frase B** |
 | 5:25 | Bach b-c10-010: «Y Mozart vuelve a casa: otra vez A.» | Brilla la «A»; flecha de regreso | **La app toca la frase A** |
 | 5:50 | Bach b-c10-011: «Empezar, salir, volver. A, B, A.» | Las tres letras | Nada |
-| 6:10 | Bach b-c10-012: «Ahora tú. Primero A, de memoria.» | La «A» brilla | **Espera. Frase A**, a tu ritmo, sin ayuda |
+| 6:10 | Bach b-c10-012: «Primero A, de memoria.» | La «A» brilla | **Espera. Frase A**, a tu ritmo, sin ayuda |
 | 6:35 | Bach b-c10-013: «Sin parar, sales a B.» | La «B» brilla; sin pausa en el c.8 | **Espera. Frase B**, enlazada con A, a tu ritmo |
 | 7:05 | Bach b-c10-014: «Y vuelves a casa: A otra vez.» | La «A» vuelve | **Espera. A-B-A**, a tu ritmo; cada parte, una tentativa (si cae, solo esa parte se repite) |
 | 7:35 | Bach b-c10-015: «Volviste a casa.» | — | Nada (+0:10 margen) |
@@ -58,7 +58,7 @@ La hoja **Guía de Sarah · lección 10** (código: `clase/guia/hojas.js`, id `s
 Si no pasa: se repite la parte que falló en «espera», sin ayuda gradual salvo el brillo de la primera nota. Si aporrea 2 veces seguidas: 30 s de cuerpo (b-c1-052) y retoma.
 
 ## 10.7 Música de verdad: la variación 2 y el tema · 10:45–13:30 · sala con Mozart
-Mozart: m-c10-001 «Hoy te traigo mi segunda variación. Escucha con las manos quietas.» Suena la variación 2 (≈1:00, **Verificar** duración y edición) con la partitura iluminada. Luego Bach b-c10-023 «Ahora tú, de principio a fin.» **El tema entero a su ritmo con la app:** el niño toca A, B y A; la app lo sigue (Tic, golpecito) y toca lo que aún no es del niño (la semicorchea del c.7 y c.23, como en 1). Los compases 4, 12 y 20 son de dos negras.
+Mozart: m-c10-001 «Hoy te traigo mi segunda variación. Escucha con las manos quietas.» Suena la variación 2 (≈1:00, **Verificar** duración y edición) con la partitura iluminada. Luego Bach b-c10-023 «De principio a fin.» **El tema entero a su ritmo con la app:** el niño toca A, B y A; la app lo sigue (Tic, golpecito) y toca lo que aún no es del niño (la semicorchea del c.7 y c.23, como en 1). Los compases 4, 12 y 20 son de dos negras.
 
 ## 10.8 Cierre · 13:30–14:00
 Bach b-c10-024 (nombre): «Hoy aprendiste a empezar, salir y volver. Tu mano de hoy…». b-c10-025: «Mañana, sin ayudas.» Cinta: sello 7. El niño marca en su guía.

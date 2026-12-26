@@ -41,7 +41,7 @@ Postura corta (`clase-1.md` §2.1): Bach saluda (b-gen-035, con el nombre), b-ge
 | 4:40 | Bach b-c45-008 «Busca el DO que está en la mitad del piano, el DO central. Tócalo con la derecha.» | Brilla el DO central; el niño ya lo conoce de la lección 1 | **DO central**, derecha, 4 veces |
 | 5:10 | Bach b-c45-009 «Ahora tócalo con la izquierda: es el mismo DO.» | El mismo DO se enciende en las dos claves | **DO central**, izquierda (dedo 1), 4 veces |
 | 5:45 | Bach b-c45-010 «Mira: el DO central se escribe con una rayita debajo del pentagrama de arriba y con una rayita sobre el de abajo. Es el puente entre las dos claves.» | El DO central se ilumina en el gran pentagrama, con su rayita en cada clave | Nada |
-| 6:25 | Bach b-c45-011 «Toca el Himno con la derecha y la redonda con la izquierda: el DO central se ve cuando suena en la melodía.» | Tic cuenta; el DO central brilla dorado cada vez que aparece | **Himno completo con la redonda DO**, a tempo (Tic 60) |
+| 6:25 | Bach b-c45-011 «Toca el Himno con la derecha y la redonda con la izquierda: el DO central se ve cuando suena en la melodía.» | Tic cuenta; el DO central brilla en azul cada vez que aparece | **Himno completo con la redonda DO**, a tempo (Tic 60) |
 | 7:05 | Bach b-c45-012 «El DO central está entre las dos claves y las junta.» | — | Nada (+0:20 margen) |
 
 ## 45.5 Hora del lápiz · aparte (2:45) · rincón del escritorio

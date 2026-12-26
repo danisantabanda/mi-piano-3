@@ -7,7 +7,7 @@ Rama `claude/clase-final` (partida de `main`). PR en borrador; **nada publicado*
 - Personajes finales (Bach, Mozart, Sarah, David, Tic) con ojos grandes y 5 cuadros (boca cerrada, abierta, media o/e, ojos cerrados); Tic con alas, clic izq/der. Los viejos se quitaron.
 - Portada por capas (salón + Sarah y David al clave que respiran + Bach que se mece), retratos de «¿Quién toca hoy?» con las caras nuevas.
 - Escena del libro en 5 planos (primer día): estudio, primer plano, Friedemann, pluma, cuaderno nuevo con el nombre a pluma.
-- Postura: 4 gestos con el dibujo de Bach y, al lado, el cuadro del niño de la clase; «Ahora tú.» y 3 s de silencio; completa en las 3 primeras lecciones y tras una semana sin clase.
+- Postura: 4 gestos con el dibujo de Bach y, al lado, el cuadro del niño de la clase; 3 s de silencio para que lo haga; completa en las 3 primeras lecciones y tras una semana sin clase.
 - Voces: 149 de Bach (con las 3 de la negra rellena), Mozart (Charlee) y Tic (Winki) conectadas; la cuenta «un, dos, tres, cuá» de Tic con su voz, exacta en el pulso.
 - Bolitas de los dedos en azul en la pantalla; palabras del dúo debajo de la partitura grande.
 

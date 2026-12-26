@@ -46,7 +46,7 @@ David: 5 notas y luego 3 notas, de oído (dos mitades).
 |---|---|---|---|
 | 4:15 | Bach b-c32-007 «Yo siempre lo digo: quien acompaña mira a quien canta.» | Bach mira al niño mientras canta; los ojos de Bach van de la partitura a la cara y de vuelta | Nada |
 | 4:40 | Bach b-c32-008 «Yo canto la primera frase con «la». Tú mírame y baja el acorde cuando termine.» | Bach canta; la pluma de Bach marca el final de la frase | **Acorde de DO**, al terminar la frase de Bach (±0,5 s; no se exige pulso fino) |
-| 5:10 | Bach b-c32-009 «Ahora tú cantas y yo te miro. Toca el acorde cuando acabes la frase.» | El niño canta con «la»; la app no mide el canto | **Acorde** al terminar la frase que canta el niño, 4 veces |
+| 5:10 | Bach b-c32-009 «Canta la frase y, al acabar, toca el acorde.» | El niño canta con «la»; la app no mide el canto | **Acorde** al terminar la frase que canta el niño, 4 veces |
 | 5:45 | Bach b-c32-010 «Tres acordes cuentan esta canción: DO, FA y SOL. Míralos en la pantalla y escucha cuándo cambia.» | Aparecen los tres cifrados bajo la frase corta; el que toca brilla | **DO, FA, SOL** en bloque, uno por frase de la canción corta, a tu ritmo |
 | 6:25 | Bach b-c32-011 «Canta la frase y sostén su acorde. Una cosa y la otra, a la vez.» | Tic marca; el niño canta con «la» mientras toca el acorde con la izquierda | **A tempo** (Tic 60): acorde en el primer tic de cada frase mientras canta |
 | 7:05 | Bach b-c32-012 «Cantar y tocar a la vez: miras a las dos cosas.» | — | Nada (+0:20 margen) |

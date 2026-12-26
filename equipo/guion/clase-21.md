@@ -57,7 +57,7 @@ La hoja **Guía de Sarah · lección 21** (código: `clase/guia/hojas.js`, id `s
 Si no pasa: se repite en «espera» con las notas brillando. Si aporrea 2 veces seguidas: 30 s de cuerpo (b-c1-052) y retoma.
 
 ## 21.7 Música de verdad: Haydn, frases 1 y 2 · 10:45–13:30 · sala con Mozart
-(a) **Haydn en dúo (≈1:45)**: Mozart m-gen-002 y m-c21-001 «Mi amigo Haydn sabía bajar una melodía. Ahora tú.» Bach: b-c21-022 «Mozart te espera. Hoy Haydn baja.» Tic 72: el niño toca la frase 1 y la frase 2 en sus dos turnos; la app toca el resto del Andante y el golpe, que el niño escucha con las manos quietas. (b) **Melodía y sombra (≈0:45)**: la frase 1 (derecha) y DO+SOL ×4 (izquierda) por turnos, a tempo; Bach b-c21-023 «Y la sombra de ayer, por turnos.»
+(a) **Haydn en dúo (≈1:45)**: Mozart m-gen-002 y m-c21-001 «Mi amigo Haydn sabía bajar una melodía.» Bach: b-c21-022 «Mozart te espera. Hoy Haydn baja.» Tic 72: el niño toca la frase 1 y la frase 2 en sus dos turnos; la app toca el resto del Andante y el golpe, que el niño escucha con las manos quietas. (b) **Melodía y sombra (≈0:45)**: la frase 1 (derecha) y DO+SOL ×4 (izquierda) por turnos, a tempo; Bach b-c21-023 «Y la sombra de ayer, por turnos.»
 
 ## 21.8 Cierre · 13:30–14:00
 Bach b-c21-024 (nombre): «Hoy aprendiste a mover la mano sin perder la forma. Tu mano de hoy…». b-c21-025: «Mañana, una oración en latín.» Cinta: sello 7. El niño marca en su guía.

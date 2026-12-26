@@ -49,7 +49,7 @@ El acorde que marca la partitura sobre cada frase lo baja la app; el niño lo to
 | 4:35 | Bach b-c31-008 «Escucha: yo canto con «la» y mi mano de abajo sostiene el acorde.» | Bach canta la primera frase con «la»; su izquierda baja un acorde de DO | Nada |
 | 5:05 | Bach b-c31-009 «Tu mano izquierda: el acorde de DO, una sola vez, al empezar la frase.» | Brillan las tres teclas del acorde de DO | **Acorde de DO** en bloque, 4 veces (≤0,12 s entre notas: una sola pulsación) |
 | 5:30 | Bach b-c31-010 «Ahora la derecha canta: toca la melodía de la primera frase, nota por nota. Yo pongo el acorde.» | Las notas de la melodía brillan una a una; la app baja el acorde de la partitura al empezar | **A tu ritmo**: frase 1, derecha (de oído, con brillo guía) |
-| 6:05 | Bach b-c31-011 «Ahora tú, las dos: primero canta la derecha y, al terminar la frase, sostiene la izquierda.» | Tic marca; las manos van por turnos, nunca a la vez | **A tempo** (Tic 60): melodía de la frase 1 con la derecha y su acorde con la izquierda |
+| 6:05 | Bach b-c31-011 «Primero canta la derecha y, al terminar la frase, sostiene la izquierda.» | Tic marca; las manos van por turnos, nunca a la vez | **A tempo** (Tic 60): melodía de la frase 1 con la derecha y su acorde con la izquierda |
 | 6:40 | Bach b-c31-012 «En la frase dos, el acorde cambia a SOL.» | Brillan las tres teclas del acorde de SOL | **Acorde de SOL** en bloque, 4 veces, y la frase 2 con su acorde |
 | 7:10 | Bach b-c31-013 «Un acorde por frase: así el bajo sostiene la canción.» | — | Nada (+0:20 margen) |
 

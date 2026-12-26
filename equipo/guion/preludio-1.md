@@ -1,4 +1,5 @@
 # Guion del Preludio 1 · «Llega Tic» (David) · v3
+**23-dic (`../estudios/progresion-musical.md`, manda):** **reemplazado por `progresion-musical.md` §3.1.** No usar este guion; lo rehace Diseño.
 Guardián de la pedagogía, 15-dic-2026 (v3, tras la revisión externa y Juego: los Preludios van más atrás y con más juego; sin Estrellita ni Mozart). Marco común (bienvenida, postura, lápiz, elogio, zonas, pase, carpeta): `../estudios/preludio-v2.md` §Marco. Respuesta de la app: `clase-1.md` §0.4. Solo David (4 años): voz, luz, color y dibujo; en pantalla ninguna palabra.
 
 **Obra:** Bach, Invención 1 en DO, BWV 772, c. 1–6 (la música de la portada), al clave, negra = 56 (`partituras/originales/bach-bwv772-bga-1853.pdf`; **por transcribir, VERIFICAR contra el PDF**). **Novedad:** Tic entra volando. **Lo nuevo (1):** el pulso: una tecla en cada tic, la que quiera. **Usa sin nombrar:** las dos manos, arriba y abajo del teclado (siembra P2), el brazo de fideo. **Sin nombres de notas.** **Prepara:** el pulso de la L1 (§2.3, b-c1-109) y el «Tic se esconde» de la L2.
@@ -21,7 +22,7 @@ Guardián de la pedagogía, 15-dic-2026 (v3, tras la revisión externa y Juego: 
 |---|---|---|
 | 0:00 | b-c1-050: «Hola, David. Soy Johann Sebastian Bach, y voy a ser tu maestro.» (se agacha a su altura) | Nada (5 s) |
 | 0:05 | b-gen-021 (dibujo del piano con la estrellita en la tecla aguda) | **Pausa de control. PRIMER SONIDO ≈0:09.** b-gen-022 |
-| 0:14 | Cuatro gestos tocados: b-gen-p01 · p02b · p03 · p04, cada uno con b-gen-039 (dibujo de David haciendo lo mismo) | Una tecla por gesto; 6 s sin tecla: sigue. No se mide |
+| 0:14 | Cuatro gestos tocados: b-gen-p01 · p02b · p03 · p04, cada uno con el dibujo de David haciendo lo mismo | Una tecla por gesto; 6 s sin tecla: sigue. No se mide |
 | 0:52 | b-gen-p05 | Nada (5 s) |
 | 0:57–1:15 | — | Margen |
 
@@ -36,7 +37,7 @@ Guardián de la pedagogía, 15-dic-2026 (v3, tras la revisión externa y Juego: 
 | 2:10 | b-gen-b066: «Así.» | Nada |
 
 ## P1.3 Lo nuevo: llega Tic, una tecla en cada tic · 2:15–6:15 · sala con el clave
-Vale **cualquier tecla**. «A tiempo» = ±25 % del pulso de Tic. Tic marca con su péndulo; cada nota de David hace brillar un corazón.
+Vale **cualquier tecla**. «A tiempo» = ±25 % del pulso de Tic. Tic marca con su péndulo; la tecla tocada se enciende, sin más; al final, un corazón.
 | t | Quién: línea | Cambia | Espera → éxito |
 |---|---|---|---|
 | 2:15 | Bach bp3-001: «Escucha. Algo viene volando.» | **Tic entra volando**, pitido «hola» | Nada (6 s) |

@@ -9,7 +9,7 @@ Guardián de la pedagogía. Salen de sus comentarios sobre la escaleta de las cl
 6. **Sin fechas:** usan la app 6 días a la semana; se avanza por dominio.
 7. **Silencio con el puño cerrado** (no manos abiertas).
 8. **Nada depende de papá;** su clase semanal es un extra.
-9. **David:** Preludio de ~8 clases (propuesta; falta que Daniel confirme el número) y luego las mismas lecciones, unas 8 clases detrás de Sarah.
+9. **David:** 8 Preludios de juego (Daniel, 15-dic: `preludio-v2.md`) y luego las mismas lecciones, unas 8 clases detrás de Sarah; su lección 1 abre con el libro de Friedemann.
 10. **Guías en código;** el PDF solo para imprimir.
 
 ## Reglas añadidas el 8-dic (comentarios de Daniel sobre las guías y las clases 31–60)
@@ -21,3 +21,9 @@ Guardián de la pedagogía. Salen de sus comentarios sobre la escaleta de las cl
 16. **Acompañamientos de piezas con banda** (p. ej. Cristo me ama acompañada, clase 36) se producen con el MCP de ECOSET y sincronizados con las notas de la app (intérprete). Un video incrustado de YouTube vale cuando haga falta (Kyrie, coral).
 
 17. **Fundamentos técnicos:** ver `fundamentos-tecnicos.md`; ninguna clase nueva los saca de lo sembrado.
+
+**Instrucciones cortas (Daniel, 22-dic).** No se dice «Ahora tú» en ninguna parte: la tecla brilla y Bach calla. Instrucciones de dos o tres palabras cuando se pida una acción. Elogio o aplauso solo si el niño tocó algo. No se celebra ni se dice «así suena un músico» si el niño todavía no ha tocado.
+
+**Lindo sin exagerar (Daniel, 22-dic).** Mientras el niño toca no hay animaciones: solo la tecla que se enciende. Una sola celebración, al final y solo si tocó. Esta regla manda sobre cualquier guion anterior.
+
+**La orden de tocar se dice en voz (Daniel, 22-dic).** Cada vez que el niño deba tocar, Bach (o Mozart) lo dice; nunca queda solo en pantalla o en una luz.

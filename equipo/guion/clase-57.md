@@ -56,7 +56,7 @@ La hoja **Guía de Sarah · lección 57** (código: `clase/guia/hojas.js`, id `s
 Si no pasa: se repite en «espera» con ayuda de brillo. Si aporrea 2 veces seguidas: 30 s de cuerpo (b-c1-052) y retoma. Los acordes de bloque y la quinta DO–SOL cuentan como una sola pulsación: no son aporreo.
 
 ## 57.7 Música de verdad: el minueto, la canción y el Himno · 10:45–13:30
-(a) **El minueto de Mozart** (≈1:30): Mozart m-c57-001 «Tenía cinco años cuando escribí este minueto. Ahora tú lo tocas.» (m-gen-002 al entrar.) El niño toca el pedazo con Tic en 3. (b) **Sublime gracia con bajo** (≈1:15). Bach b-c57-020 «Y ahora la canción, con las dos manos.» (c) **Himno** (≈0:30, dos manos, Tic en 4).
+(a) **El minueto de Mozart** (≈1:30): Mozart m-c57-001 «Tenía cinco años cuando escribí este minueto. Tócalo.» (m-gen-002 al entrar.) El niño toca el pedazo con Tic en 3. (b) **Sublime gracia con bajo** (≈1:15). Bach b-c57-020 «Y ahora la canción, con las dos manos.» (c) **Himno** (≈0:30, dos manos, Tic en 4).
 
 ## 57.8 Cierre · 13:30–14:00
 Bach b-c57-021 (nombre): «Hoy tocaste un pedazo del minueto que Mozart escribió a los cinco años. Tu mano de hoy…». b-c57-022: «Mañana, todo junto, sin ayudas.» Cinta: sello 7. El niño marca en su guía.
