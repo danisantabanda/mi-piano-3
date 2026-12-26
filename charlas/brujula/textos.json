@@ -21,4 +21,5 @@
 {"id":"ano2","t":"¿Dejamos para el segundo año leer el puntillo, la ligadura que suma y la escala de FA?","p":"Ya lo habías aprobado así, y Pedagogía lo sostiene. Las oyen y las tocan, sin exigirlas en el papel.","o":[["si","Sí, para el segundo año"],["no","No, que entren en el primero"]]},
 {"id":"repertorio","t":"¿Cuántas piezas nuevas por nivel?","p":"Después del nivel 1, que ya tiene las suyas.","o":[["dos","Dos o tres, y las viejas vuelven"],["cuatro","Cuatro"]]},
 {"id":"tierra","t":"¿Qué música de nuestra tierra tocan en el nivel 10?","p":"Tiene que ser tradicional o de un autor muerto hace más de 80 años.","o":[["tres","Tráiganme tres para oír"],["mia","Yo tengo una; la escribo abajo"]]},
+{"id":"personajes","t":"¿Creamos dos personajes nuevos, Haydn y una abuela que canta?","p":"Haydn haría falta en el nivel 6 y la abuela en el 10. No los dibujamos hasta que llegue su turno y tú los apruebes.","o":[["si","Sí, los dos"],["haydn","Solo Haydn"],["no","Sigamos con los que hay"]]},
 {"id":"todo","t":"De todo el camino","p":"Lo que te gusta, lo que sobra, lo que sueñas para la 12.24.","o":[]}]}

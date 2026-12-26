@@ -1,1 +1,98 @@
-{"titulo":"","entra":"","niveles":[],"momentos":[]}
+{
+"titulo": "Un año es un solo día",
+"entra": "El Preludio pasa antes del amanecer, frente a una puerta. La 12.24 es la noche del concierto. En medio hay una galería con doce puertas: cada nivel abre una, y las que se abrieron se quedan encendidas. Es la barra de progreso, sin ninguna barra. Lo imaginó el Guardián del Diseño; todavía no hay nada dibujado.",
+"niveles": [
+[
+"1",
+"El estudio, el jardín y la casa de Bach",
+"Con Bach. Amanece. Marimba, cajita de música y un órgano pequeño."
+],
+[
+"2",
+"La capilla del órgano",
+"Con Bach. El sol entra por los vitrales. El órgano de verdad: notas que abrazan."
+],
+[
+"3",
+"El salón de espejos",
+"Con Mozart. Media mañana. Cuerdas que giran en tres."
+],
+[
+"4",
+"La casa del jardín alto",
+"Con Bach y Tic. Mañana clara, una sola teja negra. Flauta de madera."
+],
+[
+"5",
+"La galería de los ecos",
+"Friedemann persigue a su papá. Mediodía, dos balcones enfrentados. Un clavecín a cada lado."
+],
+[
+"6",
+"El teatro vacío",
+"Con Haydn, que hace bromas. Sol por una claraboya. Orquesta: un susurro y un golpe."
+],
+[
+"7",
+"El molino junto al agua",
+"Con Haydn. Primera tarde. Arpa: la izquierda se mece."
+],
+[
+"8",
+"El invernadero, el día que llueve",
+"Llega Beethoven, después de oírlo desde lejos. Gris y luego oro. Chelo."
+],
+[
+"9",
+"El salón de baile",
+"Con Mozart, y todos los maestros bailan. Tarde dorada. Orquesta de cámara."
+],
+[
+"10",
+"El patio de la abuela",
+"Una abuela que canta, montañas y café. Atardecer. Tiple, bandola y tambora."
+],
+[
+"11",
+"El cuarto propio",
+"El niño y la pluma. Bach toca a la puerta y pide permiso. Primeras estrellas. El sonido que él escoja."
+],
+[
+"12",
+"El gran salón",
+"Todos. Noche y velas. Silencio, y un piano de cola."
+]
+],
+"cambia": [
+[
+"El calentamiento",
+"Son las cinco velas todo el año. Al comienzo Bach guía. Hacia la mitad, el niño escoge. Al final están apagadas cuando llega y se encienden solas cuando él se sienta a calentar."
+],
+[
+"El acompañamiento",
+"Primero, un colchón suave que nunca lo apura. Después alguien le contesta. Luego, un grupo pequeño que lo espera. En el 12 toca solo."
+],
+[
+"Las ayudas",
+"La tecla azul se apaga poco a poco. Después solo se ilumina la partitura, luego una vela al comienzo del renglón, y al final nada. Si se traba, vuelven."
+]
+],
+"momentos": [
+[
+"6.1 · El teatro vacío",
+"Trescientas sillas, nadie, y un piano pequeño en la mitad. Toca suave, y el teatro se lo devuelve. Toca fuerte, y se levanta el polvo en la luz. Desde la última silla alguien se ríe: es Haydn. Por primera vez el lugar responde a cómo toca."
+],
+[
+"9.1 · Se encienden las lámparas",
+"El salón está oscuro. Con cada frase que toca se enciende una lámpara y entra una pareja a bailar. Si para, se quedan quietos en su pose, sin afán. Hoy él es el músico de la fiesta."
+],
+[
+"12.1 · Las llaves",
+"Bach lo espera con las doce puertas encendidas y le entrega un llavero. «Hoy tú me dices por dónde empezamos». En cada cuarto toca la pieza que aprendió ahí."
+],
+[
+"12.24 · Se apagan las luces",
+"En la primera fila están los maestros, y su familia se sienta de verdad en la sala. La pantalla queda casi negra: una vela y el nombre de la pieza. Al terminar hay tres segundos de silencio. Bach se levanta y le hace la venia que el niño aprendió en el nivel 1. La última imagen es la puerta de la 0.1, abierta desde adentro, y otro niño que se acerca con su cuaderno."
+]
+]
+}

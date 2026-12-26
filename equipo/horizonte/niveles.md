@@ -98,7 +98,7 @@ Cada nivel: 1–6 descubrimiento · 7–12 construcción · 13–18 desarrollo �
 - **Música que entra en el nivel:** Sorpresa de Haydn, con las dos manos y su golpe [PV]; Köhler op. 190 n.º 25, entera [V]; Diabelli op. 149 n.º 4, a cuatro manos con la app [V]
 - **Se estrena en el nivel:** 6.7 Separar las manos y volverlas a juntar; 6.8 Crecer y apagarse; 6.9 Sacar una canción de oído; 6.10 Cuatro compases nuevos, manos separadas; 6.16 Escoger su calentamiento
 
-## 7.1 · La casa de FA: La izquierda empieza a mecerse
+## 7.1 · El molino de FA: La izquierda empieza a mecerse
 *Mi izquierda puede ser una orquesta pequeña.*
 - **Toca:** La pieza de SOL que en el nivel 4 era solo una melodía, ahora completa. La broma de Haydn: suave, suave, ¡golpe!
 - **Lee:** p y f en la partitura. Cuatro compases nuevos, cada mano por aparte.
