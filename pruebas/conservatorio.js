@@ -265,6 +265,9 @@ const STUB = () => {
       await p2.goto(BASE + '#estudio/' + id); await p2.reload(); await p2.waitForSelector('#hoja g.measure');
       assert.strictEqual(await p2.locator('#hoja g.measure').count(), 8);
       await espera(300); await p2.screenshot({ path: `${OUT}/16-mi-musica-${++k}.png` });
+      await p2.setViewportSize({ width: 1366, height: 768 }); await p2.reload(); await p2.waitForSelector('#bartok[data-frases]');
+      assert(await p2.evaluate(() => { const o = document.querySelector('#hoja'); return o.scrollHeight <= o.clientHeight + 1; }), 'la pieza corta cabe entera a 1366');
+      await p2.setViewportSize({ width: 1920, height: 1080 });
     }
     console.log('obras privadas abiertas:', k);
   }
@@ -281,6 +284,16 @@ const STUB = () => {
   await p3.keyboard.press('KeyZ'); await p3.keyboard.press('KeyX'); await p3.keyboard.press('KeyK'); // DO5
   assert.deepStrictEqual(await p3.evaluate(() => CONS._tarea.esperadas()), [74]);
   await p3.screenshot({ path: `${OUT}/18-estudio-1366.png` });
+
+  // pantallas pequeñas: «Empezar» siempre a la vista y la página no se alarga; con y sin aviso de MIDI
+  for (const [p, quien] of [[pg, 'con-midi'], [p3, 'sin-midi']]) for (const [width, height] of [[1024, 600], [1366, 768]]) {
+    await p.setViewportSize({ width, height }); await p.goto(BASE + '#biblioteca'); await p.reload(); await p.waitForSelector('#traer', { state: 'attached' });
+    if (!await p.locator('.lomo[data-nombre="Mikrokosmos chico"]').count()) await p.setInputFiles('#traer', [{ name: 'Mikrokosmos chico.musicxml', mimeType: 'application/xml', buffer: Buffer.from(XML.replace(/<work>.*<\/work>/, '')) }]);
+    await p.click('.lomo[data-nombre="Mikrokosmos chico"] .abrir'); await p.waitForSelector('#bartok[data-frases]');
+    const m = await p.evaluate(() => ({ fin: document.querySelector('#herramientas').getBoundingClientRect().bottom, alto: innerHeight, pagina: document.documentElement.scrollHeight, hoja: document.querySelector('#hoja').clientHeight }));
+    assert(m.fin <= m.alto && m.pagina <= m.alto && m.hoja > 230, quien + ' ' + width + ' ' + JSON.stringify(m)); console.log(quien, width, JSON.stringify(m));
+    await p.screenshot({ path: `${OUT}/21-${quien}-${width}.png` });
+  }
 
   await nav.close(); servidor.close();
   assert.deepStrictEqual(errores, [], errores.join('\n'));

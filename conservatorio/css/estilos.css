@@ -92,6 +92,8 @@ th,td{padding:5px 10px 5px 0;border-bottom:1px solid var(--linea);vertical-align
 #estudio #hoja svg{flex:none}
 #estudio #hoja svg:first-of-type{margin-top:auto}
 #estudio #hoja svg:last-of-type{margin-bottom:auto}
+#estudio{grid-template-areas:'titulo titulo' 'hoja maestro' 'hoja lado' 'barra barra';grid-template-rows:auto auto minmax(0,1fr) auto}
+#estudio .titulo{grid-area:titulo}#estudio #hoja{grid-area:hoja}#estudio #bartok{grid-area:maestro}#estudio #lado{grid-area:lado}#estudio #herramientas{grid-area:barra}
 #lado{overflow:auto;display:flex;flex-direction:column;gap:20px;padding-right:4px;min-height:0}
 #lado .fila{margin-top:8px}
 #bartok{display:flex;gap:16px;align-items:center}
@@ -159,7 +161,29 @@ g.measure.oculto>g:not(.staff):not(.barLine),g.measure.oculto g.layer{opacity:0}
 .creditos{margin-top:40px;font-size:13px;color:var(--suave)}
 .creditos a{text-decoration:underline}
 @media (max-width:1100px){
+  #barra{gap:6px 12px;padding:5px 14px}
+  #menu a{padding:4px 8px}
+  #midi-dispositivo{max-width:130px}
+  #midi-aviso{padding:3px 14px;font-size:14px;line-height:1.25}
+  #estudio,#visor{grid-template-columns:minmax(0,1fr) 236px;gap:6px 14px;padding:6px 14px 8px}
+  #estudio{grid-template-columns:auto minmax(0,1fr) 236px;grid-template-areas:'titulo maestro maestro' 'hoja hoja lado' 'barra barra barra';grid-template-rows:auto minmax(0,1fr) auto}
+  .titulo{align-items:center;gap:12px}
+  .titulo h1{font-size:25px}
+  #estudio .titulo span{display:none}
+  #bartok{gap:10px;justify-content:flex-end}
+  #bartok .at-cara{width:44px;height:44px}
+  #bartok>div:last-child{display:flex;align-items:center;gap:8px}
+  #bartok p{font-size:19px;line-height:1.1}
+  #bartok button{margin:0}
+  #lado{gap:12px}
+  #herramientas,#herramientas .grupo{gap:5px}
+  #herramientas button{padding:5px 7px;font-size:14px}
+  #herramientas input[type=number]{width:54px;padding:4px 6px}
+}
+@media (max-width:760px){
   body{overflow:auto}
   #pantalla{min-height:640px}
-  #estudio,#visor{grid-template-columns:1fr;height:auto;grid-template-rows:auto 60vh auto auto}
+  #estudio,#visor{grid-template-columns:1fr;height:auto;grid-template-rows:none;grid-template-areas:none}
+  #estudio>*{grid-area:auto!important}
+  #estudio #hoja,#paginas{height:60vh}
 }
