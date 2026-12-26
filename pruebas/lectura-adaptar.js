@@ -173,7 +173,8 @@ ok(primero(p => p.manos === 'i') >= 1 && primero(p => p.manos === 'alternas') > 
 ok(suma(R.fa.estado.i.niveles) < suma(R.fa.estado.d.niveles) / 2, 'débil en fa: la izquierda va más abajo');
 ok(R.fa.pedidos.some(x => x.p.foco && /fa/.test(x.p.foco) && x.p.manos === 'i'), 'débil en fa: aísla la izquierda');
 const rd = R.ritmo.estado.d.niveles, ri = R.ritmo.estado.i.niveles;
-ok(rd.ritmo <= 3 && ri.ritmo <= 3 && rd.melodia > rd.ritmo && ri.melodia >= 5, 'débil en ritmo: el ritmo se queda abajo y lo demás sigue');
+// cada día dos hojas solo confirman lo ganado: con el mismo número de hojas se llega un escalón menos
+ok(rd.ritmo <= 3 && ri.ritmo <= 3 && rd.melodia > rd.ritmo && ri.melodia >= 4, 'débil en ritmo: el ritmo se queda abajo y lo demás sigue');
 ok(R.ritmo.pedidos.some(x => /^rit\./.test(x.p.foco || '')), 'débil en ritmo: aísla');
 ok(R.ritmo.pedidos.some(x => /bajando/.test(x.p.razon)), 'baja otra variable');
 ok(suma(R.erratico.estado.d.niveles) < suma(B.d.niveles) / 2, 'errático no sube como el bueno');

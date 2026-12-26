@@ -129,7 +129,7 @@
             if (!k && e.fraseo) nt += '<slur number="' + (iv + 1) + '" type="' + (e.fraseo === 'ini' ? 'start' : 'stop') + '"/>';
             if (!k && fig[2] && trio[j]) nt += '<tuplet type="' + trio[j] + '"/>';
             if (!k && e.art) nt += '<articulations><' + ({ stacc: 'staccato', ten: 'tenuto', accent: 'accent' })[e.art] + '/></articulations>';
-            if (!k && e.dedo) nt += '<technical><fingering>' + e.dedo + '</fingering></technical>';
+            if (!k && e.dedo) nt += '<technical><fingering' + (v.mano === 'i' ? ' placement="below"' : '') + '>' + e.dedo + '</fingering></technical>';
             if (nt) x += '<notations>' + nt + '</notations>';
             cuerpo += x + '</note>';
           });
