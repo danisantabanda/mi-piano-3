@@ -78,7 +78,7 @@
 
     const paradas = res.paradas || 0, completo = res.completo !== false;
     const media = aciertos.length ? Math.round(aciertos.reduce((s, n) => s + n.dt, 0) / aciertos.length) : null;
-    const resumen = { notas: juzgadas.length, aciertos: aciertos.length, ritmo: aTiempo, extras: extras.length, paradas, recuperaciones, completo, sesgoMs: media, tocado: true };
+    const resumen = { notas: juzgadas.length, aciertos: aciertos.length, ritmo: aTiempo, extras: extras.length, paradas, recuperaciones, completo, sesgoMs: media, sostuvo: res.sostuvo === undefined ? null : res.sostuvo, tocado: true };
 
     // una nota cambiada es una sola falta: solo pesan aparte las que sobran de verdad
     const sobran = Math.max(0, extras.length - (juzgadas.length - aciertos.length));
@@ -102,6 +102,11 @@
         decir('pulso-tras-error', capital(extras.length ? 'conservaste el ritmo incluso cuando apareció una nota incorrecta.' : 'conservaste el ritmo incluso cuando se te escapó una nota.'));
       } else if (firme) decir('pulso-firme', capital('conservaste el pulso.'));
       else if (bien) frases.push('Muy bien.');
+      else if (res.desfases && res.desfases.length && paradas === res.desfases.length) {
+        const x = res.desfases[0], c = Math.floor(x.q * lc.Q / largo), cuanto = Math.abs(x.tiempos);
+        decir('corrio', (x.tiempos > 0 ? 'Te atrasaste ' : 'Te adelantaste ') + (cuanto < .75 ? 'medio tiempo' : cuanto < 1.5 ? 'un tiempo' : 'varios tiempos') +
+          ' en el ' + (ORDINAL[c] ? ORDINAL[c] + ' compás' : 'compás ' + (c + 1)) + ' y seguiste.');
+      }
       else if (paradas) decir('paradas', paradas === 1 ? 'El pulso se detuvo una vez.' : 'El pulso se detuvo ' + paradas + ' veces.');
       else if (!completo) decir('incompleto', 'Te detuviste antes del final.');
 

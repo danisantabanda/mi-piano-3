@@ -132,7 +132,7 @@ CONS.pantallas.lectura = async function (raiz, ya) {
           if (!s.fin) siguiente = preparar();
           continue;
         }
-        const { res } = toque, ev = lc.evaluar(hoja.ej, res);
+        const res = lc.realinear(hoja.ej, toque.res, toque.midi, toque.bpm), ev = lc.evaluar(hoja.ej, res);
         if (!ev.resumen.tocado) { // no sonó nada: se detiene sola y esta hoja no cuenta
           await A.pausa('silencio');
           if (!s.fin) siguiente = preparar();

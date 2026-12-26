@@ -37,8 +37,10 @@
       const evidencia = peso * Math.pow(.5, dias / U.mediaVidaDias);
       const ejercicios = new Set(l.map(e => e.semilla)).size, precision = peso ? logro / peso : 0;
       const bastante = notas >= U.minNotas && ejercicios >= U.minEjercicios;
+      // firme de verdad pide dos días distintos; lo de una sola sentada todavía es práctica
+      const dosDias = new Set(todo.map(e => new Date(e.t).toDateString())).size >= 2;
       let estado = ejercicios < 2 ? 'nueva' : 'practicando';
-      if (bastante && precision >= U.consolidada) estado = dias >= U.repasoConsolidada ? 'por-repasar' : 'consolidada';
+      if (bastante && dosDias && precision >= U.consolidada) estado = dias >= U.repasoConsolidada ? 'por-repasar' : 'consolidada';
       else if (ejercicios >= 2 && dias >= U.repasoPracticando) estado = 'por-repasar';
       habilidades[id] = { notas, ejercicios, precision, evidencia, dias, ultima, estado, debil: bastante && precision < U.debil };
     });
