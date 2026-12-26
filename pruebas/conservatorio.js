@@ -199,7 +199,27 @@ const STUB = () => {
   assert.strictEqual(await pg.textContent('#crono-bloque'), 'Preparar');
   await pg.click('#crono-mas'); await pg.click('#crono-saltar'); assert.strictEqual(await pg.textContent('#crono-bloque'), 'Leer');
   await foto('14-esta-noche-en-sesion');
-  await ir('registro'); await pg.waitForSelector('tr.intento'); await foto('15-registro');
+  await pg.waitForFunction(() => location.hash === '#lectura/ya'); await pg.waitForFunction(() => document.body.dataset.ruta === 'lectura');
+  const reloj = await pg.evaluate(() => [CONS.sesion.quedan(), CONS.sesion.nombreSiguiente()]); assert(reloj[0] > 590 && reloj[0] <= 600 && reloj[1] === 'Técnica', JSON.stringify(reloj));
+  await pg.evaluate(() => CONS.sesion.siguiente()); await pg.waitForFunction(() => location.hash === '#noche'); assert.strictEqual(await pg.textContent('#crono-bloque'), 'Técnica');
+  await pg.evaluate(() => CONS.sesion.siguiente()); await pg.waitForFunction(() => location.hash.startsWith('#pdf/'));
+  await pg.evaluate(() => { document.querySelector('#crono-fin').click(); }); assert.strictEqual(await pg.evaluate(() => CONS.sesion.quedan()), null);
+  // lectura: dos sentadas viejas (por cercanía) y una con id; «Ver la hoja» la abre como estudio
+  await pg.evaluate(async () => {
+    const lc = CONS.lc, base = Date.now() - 3 * 864e5, pedido = lc.elegir({ intentos: [], ajustes: {}, semilla: 7 });
+    const una = (min, x) => CONS.bd.registrar(Object.assign({ fecha: new Date(base + min * 60000).toISOString(), obraId: null, obra: 'Lectura continua', compases: '1–4', mano: 'd', modo: 'vista', tempo: 60, primeraVista: true, bien: 8, mal: 0, desvioMs: 20, paradas: 0, completo: true, frase: '', porCompas: [], semilla: 7, ejercicio: lc.generar(pedido) }, x));
+    for (const [m, x] of [[0, {}], [1, { paradas: 1 }], [40, { primeraVista: false }], [41, { sentada: 'a' }], [70, { sentada: 'a' }]]) await una(m, x);
+  });
+  await ir('noche'); await pg.waitForSelector('#sentarme-a-leer');
+  await ir('registro'); await pg.waitForSelector('.sentada');
+  const lineas = await pg.locator('.sentada summary').allTextContents();
+  assert.deepStrictEqual(lineas.map(t => t.replace(/^.*?· /, '')), ['2 hojas · 30 min · sin soltar el pulso en ninguna', '1 hoja · 1 min · sin soltar el pulso', '2 hojas · 2 min · sin soltar el pulso en 1'], JSON.stringify(lineas));
+  assert(!/semilla/i.test(await pg.textContent('#registro')));
+  await pg.click('.sentada summary >> nth=0'); await foto('15-registro');
+  await pg.click('.sentada[open] .ver-hoja >> nth=0'); await pg.waitForSelector('#hoja g.measure'); await foto('15b-ver-la-hoja');
+  assert(/^Hoja del/.test(await pg.textContent('#estudio h1')));
+  await ir('biblioteca'); await pg.waitForSelector('.lomo'); assert.strictEqual(await pg.locator('.lomo', { hasText: 'Hoja del' }).count(), 0);
+  await ir('registro'); await pg.waitForSelector('.sentada');
   const total = (await bd('intentos')).length;
   assert.strictEqual(await pg.locator('tr.intento').count(), total);
   const [bajada] = await Promise.all([pg.waitForEvent('download'), pg.click('#exportar')]);
@@ -209,7 +229,7 @@ const STUB = () => {
   await p2.goto(BASE + '#registro'); await p2.waitForSelector('#importar', { state: 'attached' });
   await p2.setInputFiles('#importar', copia);
   await p2.waitForFunction(t => document.querySelectorAll('tr.intento').length === t, total);
-  assert.strictEqual((await p2.evaluate(() => CONS.bd.todos('obras'))).length, 3);
+  assert.strictEqual((await p2.evaluate(() => CONS.bd.todos('obras'))).filter(o => !o.hoja).length, 3);
 
   // renombrar y borrar
   await ir('biblioteca'); await pg.waitForSelector('.lomo');

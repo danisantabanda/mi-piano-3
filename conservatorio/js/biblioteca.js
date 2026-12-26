@@ -36,7 +36,7 @@ CONS.pantallas.biblioteca = async function (raiz) {
   }
 
   async function listar() {
-    const obras = (await CONS.bd.todos('obras')).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es', { numeric: true }));
+    const obras = (await CONS.bd.todos('obras')).filter(o => !o.hoja).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es', { numeric: true }));
     estante.textContent = '';
     if (!obras.length) estante.append(h('p', { class: 'vacio' }, 'Todavía no hay obras. Trae la primera desde tu equipo.'));
     for (const o of obras) {
