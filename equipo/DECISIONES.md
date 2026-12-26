@@ -223,3 +223,10 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - Se construye en `conservatorio/`, sin tocar `charlas/mi-piano`. Repetir compases, tempo y manos separadas nacen ahí; al llevarlos a los niños se reutilizan, no se rehacen.
 - Investigación entregada (https://claude.ai/artifact/1Ha2iWzSvCczfHwiobHkkE) y revisada por el Cerebro. Propone: Atril como motor, MusicXML maestro intacto, Mutopia como fuente principal, IMSLP solo a mano, ningún MCP ajeno. Espera a Daniel: repositorio privado «biblioteca» y si se aceptan partituras CC BY-SA.
 - ANTES DE UNIR EL PR 68: crédito visible de la Invención 1 (Mutopia, CC BY-SA 3.0) y del piano Salamander (CC BY 3.0). Pedido a Diseño.
+
+## 26-dic-2026 (00:17 Bogotá) · Lectura continua (encargo)
+- Daniel pide un maestro de lectura a primera vista dentro de El Conservatorio (mensaje `cmsg_019dLx5fuF4wCjbR1UsQgryoSgqvihouLffmFY5b2evP3k`): partitura nueva, unos 15 s para mirar, entrada, tocar, comentario breve y verdadero, y la siguiente, sin botones. Un generador con reglas musicales, local y repetible por semilla, no notas al azar ni una colección escrita a mano. Dificultad por dimensiones separadas. Selección con evidencia de varias lecturas. Keyframes a dos años con partituras originales.
+- En ese modo nunca: oír antes la melodía, teclas iluminadas, nombres de notas, esperar la nota correcta, interrumpir, repetir como si fuera nueva.
+- Orden: primero el flujo continuo usable; lo demás en paralelo.
+- Contratos comunes, dueños de archivos y fases: `mi-piano-3-proyecto/lectura-continua/arquitectura-comun.md`.
+- Sin decidir: si algo generado puede llegar a los niños (sigue vigente la regla del 7-dic: no, sin su aprobación).
