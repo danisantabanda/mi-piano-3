@@ -7,6 +7,8 @@ Pedagogía, 24-dic-2026. Las notas por clase están en `progresion-musical.md` �
 
 **Decidido por Daniel (23-dic, 8:22 p. m.):** (1) David pasa de la 0.5 directo a la 1.1; 0.6–0.8 quedan de refuerzo, solo si le hacen falta. (2) El «Himno a la alegría» entra en la 1.5 y Beethoven todavía no aparece: se le invita después (quiere venir a escucharnos cuando su pieza esté lista). (3) FA y SOL se enseñan juntas en la 1.4.
 
+**Cambio del 26-dic (pedido de Daniel):** la 1.5 va **sin Himno**, que se guarda para más adelante. Sustituye el punto (2). Propuesta: entra en la 1.16 y Beethoven viene cuando la pieza esté lista (`borrador-1.6-a-1.10.md`).
+
 ## 1. El sistema
 **Reglas:** la IA no compone ni arregla. Se puede transportar y recortar si se dice (fidelidad 2 y 3). La app acompaña solo con la parte de la edición y sigue al niño. Una melodía de «La Academia» entra solo si la escribe y firma una persona, con el mismo expediente que las demás; hoy no hay ninguna.
 
@@ -30,11 +32,11 @@ Pedagogía, 24-dic-2026. Las notas por clase están en `progresion-musical.md` �
 | Petzold, Minueto | | **entra** (1) | | | | | | | | |
 | Diabelli, op. 149 n.º 1 | | | **entra** (1) | | completa 1.ª parte (2–4) | | | 1.ª parte (3–4) | dos partes (3) | entera (3) |
 | Haydn, «La sorpresa» | | | | **entra** (2) | vuelve (2) | | | | | |
-| Estrellita, K. 265 | | | | | | **entra** (2–4) | se afirma (3–4) | descansa | **vuelve** (5) | una vuelta (4) |
+| Estrellita, K. 265 | | | | | | **entra** (2–4) | se afirma (3–4) | descansa | **vuelve** (5) | pregunta y respuesta; completa (4) |
 | Au clair de la lune | | | | | | | | **entra** (1–4) | se afirma (3) | mano izquierda (5) |
-| Himno a la alegría | | | | | | | | | | **entra** (1–4) |
+| Himno a la alegría | | | | | | | | | | se guarda |
 
-Después de la 1.5 [J]: descansan Au clair de la lune y Diabelli; el Himno se afirma en la 1.6; Estrellita vuelve cuando haya mano izquierda que acompañe.
+La 1.5 no trae canción nueva: Luna, Diabelli y Estrellita vuelven cambiadas. De la 1.6 a la 1.10 [J], ver la tabla de canciones de `borrador-1.6-a-1.10.md`; la única nueva es la de la 1.8.
 
 ## 3. Fichas
 ### Au clair de la lune (1.3) · recomendada
@@ -57,8 +59,8 @@ Después de la 1.5 [J]: descansan Au clair de la lune y Diabelli; el Himno se af
 - **Vuelta en la 1.4:** toca dos compases y descansa cuatro tics con el puño, seis veces; después, completa. También toca los c. 5–8 sin luz, ya con FA y SOL por su nombre. Las notas no cambian.
 - **49 notas:** DO 6, RE 7, MI 11, FA 9, SOL 12, LA 4. LA sigue sin nombre. **Tempos:** 52–68 con Tic.
 
-### Himno a la alegría (1.5) · recomendada, con una consulta
-- **Fuente [V]:** Beethoven, op. 125, IV, «Allegro assai», **c. 92–99**, chelos y contrabajos, leído en la [edición CCARH 2009](https://imslp.org/wiki/Symphony_No.9,_Op.125_(Beethoven,_Ludwig_van)). Para usarla: Breitkopf [1864], IMSLP 516486, dominio público. **Todavía no está en `partituras/`.** Beethoven murió en 1827.
+### Himno a la alegría · guardado; ya no va en la 1.5
+- **Fuente [V]:** Beethoven, op. 125, IV, «Allegro assai», **c. 92–99**, chelos y contrabajos, leído en la [edición CCARH 2009](https://imslp.org/wiki/Symphony_No.9,_Op.125_(Beethoven,_Ludwig_van)). Para usarla: Breitkopf [1864], IMSLP 516486, dominio público. **Todavía no está en `partituras/` de esta rama**; en la de Diseño hay una transcripción hecha de la Philharmonia n.º 30, sin año visible: falta cotejarla con la Breitkopf. Beethoven murió en 1827.
 - **Notas [V]**, en RE en el original; aquí en DO (fidelidad 2 y 3):
 
 | c. | Notas |
@@ -67,10 +69,10 @@ Después de la 1.5 [J]: descansan Au clair de la lune y Diabelli; el Himno se af
 | 96–99 | **MI— FA SOL** · SOL FA MI RE · **DO— RE MI** · RE. DO DO— |
 
 - **Ojo:** las versiones escolares empiezan con dos negras (MI MI, DO DO). Beethoven escribió **blancas** en los chelos: 13 notas por frase, no 15. Es más fácil y además repasa la 1.2. «RE» tras el puntillo es corchea.
-- **Por qué en la 1.5:** cinco dedos, casi todo por pasos, con FA y SOL recién nombradas. Los chelos la tocan primero solos y abajo: por eso el niño la busca en la casa grave.
+- **Por qué esperar:** es cinco dedos y casi todo por pasos, pero en la 1.5 lo copiaría. Después de la 1.10 puede **leerlo**. Los chelos la tocan primero solos y abajo: por eso el niño la busca en la casa grave.
 - **Acompañamiento:** en los c. 92–115 **no hay**: la app dobla a la octava. Desde el c. 116 violas y chelos repiten el tema con fagot y contrabajo; esas líneas son el acompañamiento fiel para la vuelta con Tic, por transcribir.
 - **La parte del medio** (c. 100–107) sale de los cinco dedos y tiene una nota adelantada: espera.
-- **Choca con lo aprobado:** la escaleta la tiene en las clases 37–40, con Beethoven como maestro, y la 16 la anuncia. Ver §5.
+- **Con lo aprobado:** la escaleta la tiene en las clases 37–40, con Beethoven como maestro. Entrar en la 1.16 es propuesta. Ver §5.
 
 ### Diabelli, op. 149 n.º 1 (0.3, 0.5, 1.3–1.5) · la que faltaba en la propuesta
 - **Fuente [V]:** Peters 1877, p. 3, en `partituras/originales/diabelli-op149-peters-1877.pdf` (IMSLP 108022). Diabelli murió en 1858. El grabado de Mutopia que hay en el repo es CC BY-SA: sirve para cotejar, no para copiar.
@@ -92,11 +94,11 @@ Después de la 1.5 [J]: descansan Au clair de la lune y Diabelli; el Himno se af
 | Suo Gân, nana galesa (1.3) | Muy bella; impresa hacia 1800, anónima ([Wikipedia](https://en.wikipedia.org/wiki/Suo_G%C3%A2n)) | Sin edición con piano a la vista; notas [NV]; no enseña el silencio | Reserva para una clase «suave» |
 | Martinillo (1.3) | Todos la saben | Pide LA y SOL grave, y corcheas; ya está aprobada para la 14 y la 15 | Se queda allá |
 | Haydn 94 (1.5) | En DO, literal, edición en el repo | Solo caben 7 notas seguidas en su mano | Preludios y 18 |
-| Diabelli n.º 1 sola (1.5) | Entera, con dúo original | Menos memorable que el Himno | Acompaña, no reemplaza |
-| **Himno a la alegría** (1.5) | 26 notas en cinco dedos, por pasos; inolvidable | Rompe el plan de la 37 | **Sí, si Daniel lo adelanta** |
+| Diabelli n.º 1 sola (1.5) | Entera, con dúo original | Menos memorable que el Himno | **Sí**, junto con Luna y Estrellita (26-dic) |
+| **Himno a la alegría** (1.5) | 26 notas en cinco dedos, por pasos; inolvidable | Todavía no lo puede leer | **No: se guarda** (26-dic) |
 
 ## 5. Pendiente
-1. **Daniel:** ¿el Himno se adelanta a la 1.5? Recomendada: **sí, como canción y sin visita de Beethoven**; la 37–40 queda para la parte del medio, las dos manos y él como maestro. Si dice que no, la 1.5 usa Diabelli entera como pieza central y hay que rehacer su conteo.
+1. **Daniel:** el Himno ya no va en la 1.5 (26-dic). ¿Entra en la 1.16 (recomendada) o en la 37? En los dos casos, las clases 37–40 llevan la parte del medio, las dos manos y a Beethoven como maestro.
 2. **Transcribir y firmar:** Weckerlin p. 32, Diabelli n.º 1 (con el *secondo*), Haydn c. 1–16, Petzold c. 1–16.
 3. **Bajar** de IMSLP el op. 125 (n.º 516486) y agregarlo, con Weckerlin, a `partituras/manifiesto.json`.
 4. **Código (Diseño):** `E.cancion`, `E.aTempo` y `E.trozo` tienen fija la Estrellita; hay que pasarles la partitura. Para la 1.4 hace falta que la app siga sola durante los compases de descanso.

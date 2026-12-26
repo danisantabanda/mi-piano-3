@@ -10,6 +10,8 @@ Manda sobre los números de `preludio-*.md` y `clase-2.md`. No cambia la 1.1 apr
 
 **Decidido por Daniel (23-dic, 8:22 p. m.):** (1) quien viene del Preludio pasa de la 0.5 directo a la 1.1; 0.6–0.8 quedan de refuerzo, solo si le hacen falta. (2) El «Himno a la alegría» entra en la 1.5 y Beethoven todavía no aparece: se le invita después (quiere venir a escucharnos cuando su pieza esté lista). (3) FA y SOL se enseñan juntas en la 1.4.
 
+**Cambio del 26-dic (pedido de Daniel):** la 1.5 va **sin Himno**, que se guarda. Sustituye el punto (2) de arriba y cambia §3.7. Cuándo vuelve: `borrador-1.6-a-1.10.md`.
+
 ## 1. Criterio de progresión: siete preguntas por clase
 | Qué se mira | Regla [J] |
 |---|---|
@@ -81,17 +83,17 @@ Manda sobre los números de `preludio-*.md` y `clase-2.md`. No cambia la 1.1 apr
 | **1.2** | 351 | 2 / 110 / 239 | 28 | 11,1 | 14,2–15,9 | 36, ≈55 s | real |
 | **1.3** | 352 | 2 / 208 / 142 | 43 | 10,6 | 13,6–15,2 | 46, ≈45 s | 400 |
 | **1.4** | 377 | 2 / 130 / 245 | 58 | 10,0 | 12,8–14,3 | 46, ≈40 s | 440 |
-| **1.5** | 395 | 2 / 174 / 219 | 69 | 9,8 | 12,5–14,0 | 46, ≈40 s | 480 |
+| **1.5** (sin Himno) | ≈382 | por contar | por contar | — | ≈11–12 si acierta; ≈29–32 si tarda (estimado con `curva-medida.md`) | 46, ≈40 s | 480 |
 
 - **Medido [C]:** las tres aprobadas se corrieron en «Solo mirar» el 24-dic: 0.1 en 4:24, 1.1 en 12:35 y 1.2 en 11:41. La tabla les resta la hora del lápiz (≈0:17, ≈0:48 y ≈0:35).
 - **Contado [C]:** 0.1 = 4 + 6 + 16 + 18 + 16 + 32 + 21 + 12 + 1 = **126** (los 21 de «Yo te imito» dependen del niño). 1.1 = 7 + 42 + 49 + 56 + 22 + 21 + 98 = **295**. 1.2 = 2 + 6 + 36 + 8 + 31 + 48 + 2 + 17 + 36 + 12 + 54 + 49 + 49 + 1 = **351** (el código dice ≈355).
 - **Estimado [J]:** las nuevas usan los tiempos del código (cada voz, eco, pulso y vuelta) más 1:00–1:45 de historia y saludo. El mismo cálculo da 10:53 para la 1.2 sin lápiz; real, 11:06. La columna «con un niño» usa ×1,28–1,43 (simulación del 15-dic); nadie lo ha medido con Sarah y David.
 - **El techo es la 1.2.** Con ese factor un niño lento ya roza o pasa los 15 min en la 1.1 y la 1.2. Por eso ninguna nueva dura más que ella: a su ritmo (1,9 s por pulsación) 400–480 pedirían 12:40–15:10 en «Solo mirar», y 16–22 min reales.
 - **Margen (Juego, 24-dic, supuesto sin medir con niños):** un niño «lento» (piensa 2,5 s, a veces 10) tarda ×1,8–2,4: 0.1 ≈8 min, 1.1 ≈22, 1.2 ≈28. Cada clase necesita una salida corta que acorte vueltas cuando el niño va lento, y medirlo con David y Sarah antes de fijar más pulsaciones.
-- **Solas:** 28 en la 1.2 → 43 → 58 → 69. Esto es lo que debe crecer. El registro mostrará más, porque también cuenta como «sola» cada nota de canción tocada con partitura antes de que se encienda (hasta 75 en la 1.2). Para comparar clases, usar solo las pedidas como prueba.
+- **Solas:** 28 en la 1.2 → 43 → 58; la 1.5 está por contar sin el Himno (con él eran 69). Esto es lo que debe crecer. El registro mostrará más, porque también cuenta como «sola» cada nota de canción tocada con partitura antes de que se encienda (hasta 75 en la 1.2). Para comparar clases, usar solo las pedidas como prueba.
 
-**Cuentas reales (Diseño, 24-dic, niño simulado que acierta):** pedidas: 0.4 = 172 (meta 189), 0.5 = 190 (meta 203), 1.5 = 386 (meta 395). Tocadas en total: 0.3 = 149, 1.4 = 372. La curva sigue subiendo y no se rellena (Daniel: sin inflar).
-**Repertorio construido:** la 1.3 va sin Diabelli; la 1.4 sin «Au clair de la lune» y con Diabelli c. 1–16; la 1.5 sin Estrellita, con el Himno, también una octava arriba.
+**Cuentas reales (Diseño, 24-dic, niño simulado que acierta):** pedidas: 0.4 = 172 (meta 189), 0.5 = 190 (meta 203), 1.5 = 386 (meta 395, todavía con el Himno). Tocadas en total: 0.3 = 149, 1.4 = 372. La curva sigue subiendo y no se rellena (Daniel: sin inflar).
+**Repertorio construido:** la 1.3 va sin Diabelli; la 1.4 sin «Au clair de la lune» y con Diabelli c. 1–16; la 1.5 sin Estrellita, con el Himno, también una octava arriba (construida así el 24-dic; cambia, ver §3.7).
 
 ### 3.2 Qué cambia frente a la propuesta de Diseño
 - **0.2 y 0.3:** quedan casi igual (143 y 166).
@@ -298,38 +300,31 @@ Máximo un minuto seguido. **Sin tensión:** brazo de fideo antes, mano redonda,
 - **Para avanzar:** FA ≥4 de 6 y SOL ≥4 de 6 sin luz (sumando las dos rondas), y termina Estrellita. (Lograda: ≥5 de 6.).
 - **Si se alarga, se quita primero:** «Leer · 3.ª» (−17) y luego «Canción de luna».
 
-#### 1.5 · El DO del medio — 395 pulsaciones
-- **Explora:** Mano izquierda con melodía entera; corcheas del puntillo, de oído. **Enseña:** El DO del medio y sus casas grave y aguda. **Refuerza:** Las cinco notas, silencio, blanca, Diabelli, Estrellita. **Ya hace solo:** Cinco dedos en cualquier casa; canción de luna; seguir a Tic.
-- El Himno empieza con **blanca**, como lo escribió Beethoven (no con dos negras). La corchea de los c. 95 y 99 se toca de oído, como la semicorchea de Estrellita: no se nombra. Abajo suena en la zona de los chelos, que son los que lo tocan primero.
+#### 1.5 · Leer de DO a SOL — ≈382 pulsaciones (sin Himno)
+**Cambio del 26-dic, pedido de Daniel.** Sustituye la tabla del 24-dic (395, con Himno). El detalle por escena está en `ajustes-por-clase.md` §6 (carpeta del proyecto, fase 3).
+- **Explora:** pregunta y respuesta; una octava arriba, solo imitando. **Enseña:** leer DO, RE, MI, FA y SOL por pasos, y leer *blanca + 2 negras* y *2 blancas*. **Refuerza:** Luna con la izquierda, Diabelli, Estrellita, los nombres. **Ninguna canción nueva.**
+- Leer es solo en el DO del medio: el DO de arriba y el de abajo ya no se leen aquí.
 
-| # | Ejercicio | Voz | Notas | Guía | Es | Puls. |
-|---|---|---|---|---|---|---|
-| 1 | Saludo | «Toca una tecla.» | 2 cualesquiera | libre | explora | 2 |
-| 2 | En frío: las cinco | «Toca SOL.» … | SOL FA DO MI FA RE SOL FA | **sola** | refuerzo | 8 |
-| 3 | En frío: frases | «Mira, y toca.» | SOL FA puño MI · FA SOL MI— | **sola** | refuerzo | 6 |
-| 4 | Despertar los dedos en tres casas | «En el medio. Abajo. Arriba. Se turnan. Más rápido.» | DO RE MI FA SOL FA MI RE DO · DOg REg MIg FAg SOLg FAg MIg REg DOg · DOa REa MIa FAa SOLa FAa MIa REa DOa · DO RE MI FA SOL SOLg FAg MIg REg DOg · DO RE MI FA SOL FA MI RE DO | eco | refuerzo | 46 |
-| 5 | Cinco dedos con Tic | «Sin parar, con Tic.» | DO RE MI FA SOL FA MI RE ×2 · DOg REg MIg FAg SOLg FAg MIg REg | luz | refuerzo | 24 |
-| 6 | El DO del medio | «Toca el DO del medio.» «Un DO abajo.» «Arriba.» | DO DOg DOa DO DOa DOg DO DOg | **sola** | nueva | 8 |
-| 7 | ¿Grave o agudo? | «Escucha. Cinco dedos en esa casa.» | DOg REg MIg · DOa REa MIa · DOa REa MIa · DOg REg MIg | oído | nueva | 12 |
-| 8 | Leer · 1.ª, con muestra | «Mira en qué casa.» | DOg puño DO puño · DO RE MI puño · DOa DO DOg puño · SOL FA MI RE | eco | nueva | 12 |
-| 9 | Leer · 2.ª, sin muestra | «Lee. Yo te escucho.» | DOg puño DO puño · DO RE MI puño · DOa DO DOg puño · SOL FA MI RE | **sola** | nueva | 12 |
-| 10 | Leer · 3.ª, con Tic | «Con Tic.» | DOg puño DO puño · DO RE MI puño · DOa DO DOg puño · SOL FA MI RE | luz | nueva | 12 |
-| 11 | Canción de luna, con la izquierda | «Abajo, con la otra mano.» | DOg DOg DOg REg MIg— REg— DOg MIg REg REg DOg ×3 | canción | refuerzo | 33 |
-| 12 | Himno · a pedazos | «Lo mismo que yo.» | MI— FA SOL · SOL FA MI RE · DO— RE MI · MI. RE RE— | eco | nueva | 13 |
-| 13 | Himno · frase 1, solo | «Mira, y toca.» | MI— FA SOL SOL FA MI RE DO— RE MI MI. RE RE— | **sola** | nueva | 13 |
-| 14 | Himno · frase 2, solo | «Cambia el final.» | MI— FA SOL SOL FA MI RE DO— RE MI RE. DO DO— | **sola** | nueva | 13 |
-| 15 | Himno · abajo, como los chelos | «Así empieza: abajo.» | MIg— FAg SOLg SOLg FAg MIg REg DOg— REg MIg MIg. REg REg— · MIg— FAg SOLg SOLg FAg MIg REg DOg— REg MIg REg. DOg DOg— | luz | nueva | 26 |
-| 16 | Himno · completo, a su paso | «Los dos pedazos.» | MI— FA SOL SOL FA MI RE DO— RE MI MI. RE RE— · MI— FA SOL SOL FA MI RE DO— RE MI RE. DO DO— | canción | nueva | 26 |
-| 17 | Himno · completo, con Tic | «Con Tic.» | MI— FA SOL SOL FA MI RE DO— RE MI MI. RE RE— · MI— FA SOL SOL FA MI RE DO— RE MI RE. DO DO— | canción | nueva | 26 |
-| 18 | Las cinco, mezcladas | «Toca RE.» … | RE SOL MI FA DO FA SOL RE | **sola** | refuerzo | 8 |
-| 19 | Diabelli n.º 1, completo | «Toda la pieza.» | DO— RE— MI— DO— RE— MI— FA— RE— MI— FA— SOL— FA— MI— RE— DO— · RE— MI— FA— RE— MI— FA— SOL— MI— FA— MI— RE— DO— RE— MI— RE— · MI— FA— SOL— DO— FA— RE— MI— DO— RE— MI— FA— RE— MI— RE— DO— | canción | refuerzo | 45 |
-| 20 | Estrellita, una vuelta | «Tu canción, con Tic.» | las 49 notas | canción | refuerzo | 49 |
-| 21 | Cierre | «El DO del medio, y cerramos.» | DO | **sola** | nueva | 1 |
-| | | | | | **Total** | **395** |
+| # | Ejercicio | Notas | Guía | Puls. |
+|---|---|---|---|---|
+| 1 | Saludo | 2 cualesquiera | libre | 2 |
+| 2 | En frío: ocho nombres y dos frases | SOL FA DO MI FA RE SOL FA · SOL FA puño MI · FA SOL MI— | **sola** | 14 |
+| 3 | Respirar y velas; con Tic, 16 golpes en el medio | cinco dedos en tres casas, por turnos y más rápido | eco y luz | 62 |
+| 4 | Pregunta y respuesta | DO RE MI— / MI RE DO— · MI FA SOL— / SOL FA MI— · DO— RE MI / MI— RE DO · SOL FA MI FA / MI RE DO— | luz | 21 |
+| 5 | Leer con muestra, y luego solo | DO RE MI— · DO— RE MI · MI FA SOL FA · SOL— FA— | eco → **sola** | 24 |
+| 6 | Leer sin oírlo antes, y con Tic | SOL FA SOL— · FA— MI RE · DO RE MI FA | **sola** → luz | 20 |
+| 7 | Luna: derecha, leída; izquierda, por pedacitos y completa | 11 · 44 | ayuda tardía · luz | 55 |
+| 8 | Diabelli: c. 17–24 por pedacitos, y entera | 15 · 45 | luz | 60 |
+| 9 | Las cinco, mezcladas | RE SOL MI FA DO FA SOL RE | **sola** | 8 |
+| 10 | Estrellita: Mozart pregunta (c. 9–12) y él contesta (c. 13–16); completa, a su paso | 17 · 49 | luz | 66 |
+| 11 | Estrellita, última vuelta con Tic | 49 | luz | 49 |
+| 12 | Cierre | DO | **sola** | 1 |
+| | | | **Total** | **≈382** |
 
-- **Suma:** 2 explora + 174 nuevas + 219 refuerzo = 395. Solas: 69. Teclas distintas: 16. Calentamiento: 46 pulsaciones, ≈40 s.
-- **Para avanzar:** «El DO del medio» ≥6 de 8, y Himno frase 1 ≥10 de 13 notas sin luz.
-- **Si se alarga, se quita primero:** Estrellita (−49) y luego Diabelli, tercera parte (−15).
+- **Por contar en código**, y corregir `PIDE['1.5']`. **Para avanzar:** ≥2 de los 3 patrones de la fila 6 sin luz ni muestra.
+- **Medido el 26-dic** la versión con Himno: 434 pedidas, 12,3 min si acierta y 33 si tarda.
+- **Si se alarga, se quita primero:** la pregunta de arriba, luego Tic en la fila 6 y la izquierda completa (−33).
+- **El Himno se guarda, no se borra:** sus notas están en `repertorio.md` §3 y sus escenas y voces las conserva Diseño.
 
 ## 4. Qué cambiar
 ### 4.1 En los ocho Preludios
@@ -347,7 +342,7 @@ Máximo un minuto seguido. **Sin tensión:** brazo de fideo antes, mano redonda,
 - **P1–P5:** su historia sirve; sus notas, conteos y minutos los da §3. Salen de P2 «al revés», de P3 los racimos (el tren va tecla por tecla) y Türk, de P4 el «de tambor a pluma» y de P5 Türk.
 - **P6–P8:** ver §3.4. Si se usan de puente: RE es naranja, «¿uno o dos?» mide el nombre de la nota y no el dedo, y el puño dura 4 compases como mucho.
 - **`clase-3.md` a `clase-5.md`:** se quedan el silencio, FA y SOL, y el DO del medio. Cambia el repertorio (la 3 usaba K. 265 y su variación 1; la 5, los c. 5–8) y no hay «inventar dos minutos» dentro del conteo.
-- **Partituras:** Petzold, Haydn, Diabelli y Au clair de la lune tienen edición a la vista pero **falta transcribirlas y que Daniel las firme**; del Himno falta bajar la edición. Ver `repertorio.md`.
+- **Partituras:** Petzold, Haydn, Diabelli y Au clair de la lune tienen edición a la vista pero **falta transcribirlas y que Daniel las firme**; del Himno (guardado) falta resolver la edición. Ver `repertorio.md`.
 
 ## 5. Por comprobar
 - **Regla de apertura:** la siguiente clase abre al cumplir «Para avanzar», o tras dos repeticiones; ya no exige «dominada» (cambiar en `CANON.md`).
