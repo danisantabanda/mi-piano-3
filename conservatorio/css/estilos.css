@@ -94,6 +94,10 @@ th,td{padding:5px 10px 5px 0;border-bottom:1px solid var(--linea);vertical-align
 #estudio #hoja svg:last-of-type{margin-bottom:auto}
 #lado{overflow:auto;display:flex;flex-direction:column;gap:20px;padding-right:4px;min-height:0}
 #lado .fila{margin-top:8px}
+#bartok{display:flex;gap:16px;align-items:center}
+#bartok .at-cara{width:92px;height:92px}
+#bartok p{font:600 25px/1.2 'Cormorant Garamond',serif;text-wrap:balance}
+#bartok button{margin:4px 0 0 -10px}
 #lado .ficha{margin:0 5px 5px 0}
 #pendientes{margin-top:10px}
 .estado{font:700 25px 'Cormorant Garamond',serif;color:var(--oro);min-height:32px}
