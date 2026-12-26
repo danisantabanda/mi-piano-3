@@ -5,25 +5,32 @@ CONS.pantallas.estudio = async function (raiz, id) {
   if (!obra) { location.hash = 'biblioteca'; return; }
   const hoja = h('div', { id: 'hoja', class: 'papel' }, h('p', { class: 'cargando' }, 'Grabando la partitura…'));
   const lado = h('aside', { id: 'lado' }), barra = h('div', { id: 'herramientas' });
+  const bartok = CONS.bartok.es(obra) ? await CONS.bartok.sentar(obra) : null; // solo en Mikrokosmos
   raiz.append(h('div', { id: 'estudio' },
     h('div', { class: 'titulo' }, h('h1', {}, obra.nombre), h('span', {}, obra.autor || '')),
-    hoja, lado, barra));
+    hoja, bartok ? bartok.elem : null, lado, barra));
   await CONS.bd.cambiarObra(id, { abierta: new Date().toISOString() });
-  const bartok = CONS.bartok.es(obra) ? await CONS.bartok.sentar(obra) : null; // solo en Mikrokosmos
 
   const u = obra.ultimo || {};
   const est = { a: u.a || 0, b: u.b, mano: u.mano || 'a', modo: u.modo || 'paso', tempo: u.tempo, repetir: !!u.repetir, otra: u.otra !== false, metro: u.metro !== false, escala: u.escala || 0, pendientes: new Set(obra.pendientes || []) };
-  let modelo, mapa, tarea = null, clicInicio = null, resultado = null, salio = false, metro = null;
+  let modelo, mapa, escala, // escala: la que se ve; est.escala: la que Daniel eligió con A− y A+
+     tarea = null, clicInicio = null, resultado = null, salio = false, tempoLeido = false, metro = null;
 
   async function grabar() {
-    if (!est.escala) est.escala = Math.max(55, Math.min(80, Math.round(hoja.clientWidth / 18)));
-    modelo = await CONS.partitura.abrir(obra.archivo, hoja.clientWidth - 30, est.escala);
-    if (salio) return;
-    mapa = CONS.partitura.pintar(hoja, modelo);
+    const base = est.escala || Math.max(55, Math.min(80, Math.round(hoja.clientWidth / 18)));
+    // si no eligió tamaño y la obra cabe entera achicando hasta un 80 %, se achica; si ni así cabe, queda al tamaño normal
+    const pasos = est.escala ? [1] : [1, .95, .9, .85, .8, 1];
+    for (const k of pasos) {
+      escala = Math.round(base * k);
+      modelo = await CONS.partitura.abrir(obra.archivo, hoja.clientWidth - 30, escala);
+      if (salio) return;
+      mapa = CONS.partitura.pintar(hoja, modelo);
+      if (hoja.scrollHeight <= hoja.clientHeight + 1) break;
+    }
     const n = modelo.compases.length;
     if (est.b === undefined || est.b >= n) est.b = n - 1;
     if (est.a > est.b) est.a = 0;
-    if (!est.tempo) est.tempo = modelo.tempo || 72;
+    if (!u.tempo && !tempoLeido) { est.tempo = modelo.tempo || 72; tempoLeido = true; }
     pintarEstado();
   }
 
@@ -149,13 +156,12 @@ CONS.pantallas.estudio = async function (raiz, id) {
         boton('Metrónomo', est.metro, () => poner({ metro: !est.metro }), 'metro'),
         boton('Sonar la otra', est.otra, () => poner({ otra: !est.otra }), 'otra')),
       h('div', { class: 'grupo' },
-        boton('A−', false, async () => { poner({ escala: Math.max(30, est.escala - 8) }); await grabar(); }, 'menor'),
-        boton('A+', false, async () => { poner({ escala: Math.min(130, est.escala + 8) }); await grabar(); }, 'mayor')));
+        boton('A−', false, async () => { poner({ escala: Math.max(30, escala - 8) }); await grabar(); }, 'menor'),
+        boton('A+', false, async () => { poner({ escala: Math.min(130, escala + 8) }); await grabar(); }, 'mayor')));
   }
 
   function pintarLado() {
     lado.textContent = '';
-    if (bartok) lado.append(bartok.elem);
     const nota = h('textarea', { id: 'nota', rows: 4, placeholder: 'Tu nota sobre esta obra…', onchange: e => { obra.nota = e.target.value; CONS.bd.cambiarObra(id, { nota: e.target.value }); } });
     nota.value = obra.nota || '';
     lado.append(
@@ -176,7 +182,9 @@ CONS.pantallas.estudio = async function (raiz, id) {
   function pintarTodo() { marcarCompases(); pintarLado(); pintarBarra(); }
   function pintarEstado() { pintarTodo(); }
 
-  try { await grabar(); if (bartok && !salio) await bartok.llegar(modelo); }
+  // la barra ocupa su sitio desde antes: así la hoja se mide con su alto definitivo
+  est.tempo = est.tempo || 72; pintarBarra(); barra.style.visibility = 'hidden';
+  try { await grabar(); barra.style.visibility = ''; if (bartok && !salio) await bartok.llegar(modelo); }
   catch (e) { hoja.textContent = ''; hoja.append(h('p', { class: 'cargando', id: 'error-partitura' }, e.message)); }
   CONS.audio.cargarPiano().catch(() => { });
   return () => { salio = true; seguirOyendo = false; pararMetro(); if (tarea) { tarea.cancelar(); tarea = null; } CONS.audio.callar(); if (bartok) bartok.cerrar(); };
