@@ -23,3 +23,7 @@
 @media(max-height:760px) and (min-width:941px){#panel{padding:6px}.papa{padding:8px 18px;gap:7px;font-size:14px}.cab [role=tab]{font-size:19px;padding:5px 16px 7px}.papa .pri{padding:4px 18px;font-size:16px}.cab .pri{margin-bottom:5px}.dos section{gap:6px;padding:7px 14px 8px}.dos header img{width:34px;height:34px}.papa h3{font-size:20px}.papa .cam{min-height:96px;flex-basis:110px}.datos div{padding:3px 8px}.datos b{font-size:17px}.pts{font-size:14px}.papa footer button,.papa footer label{padding:4px 13px}.lec aside{padding:9px 13px;gap:6px}.lec .q img{width:26px;height:26px}.lec ol button{font-size:14px}}
 @media(max-height:590px),(max-width:940px){#panel{overflow:auto}.papa{height:auto;min-height:100%}.papa .cam{height:160px;flex:none}.rej{grid-template-rows:none;grid-auto-rows:130px}.lec li{min-height:38px}}
 @media(max-width:940px){.dos,.lec,.tab{grid-template-columns:1fr}.lec nav{flex-direction:row;flex-wrap:wrap}.rej{grid-template-columns:repeat(2,1fr)}}
+.tab .cred{grid-column:1/-1;gap:4px}.cred p{font-size:.92em;margin:0}.cred a{color:inherit}
+.tab{grid-template-rows:1fr auto}
+@media(max-height:620px) and (min-width:941px){.tab{font-size:14px;gap:10px;line-height:1.4}.tab section{padding:10px 18px;gap:7px}.tab li{margin-bottom:3px}}
+@media(max-width:940px){.tab{grid-template-rows:none}}
