@@ -10,7 +10,7 @@ El método completo está en `como-se-hace-una-clase.md`; las notas de cada clas
 1. **Primero tocan y luego entienden.** Antes de 45 segundos el niño ya tocó. Una nota se toca varias clases antes de tener nombre.
 2. **Arco fijo, contenido nuevo:** saludo y dos teclas · en frío, lo que ya sabe · Las cinco velas · lo nuevo · juego de oído · leer (1.x) o eco (0.x) · hora del lápiz · la música · cierre con una tecla.
 3. **Una sola cosa nueva por clase**, dicha con palabras; lo demás se explora sin exigirlo.
-4. **Una identidad por clase:** lugar, luz y pad propios. 0.2 jardín · 0.3 estación · 0.4 salita de noche · 0.5 jardín y casitas · 1.3 luna · 1.4 salón de día · 1.5 galería de las puertas.
+4. **Una identidad por clase:** lugar, luz y pad propios. 0.2 jardín · 0.3 estación · 0.4 salita de noche · 0.5 jardín y casitas · 1.3 luna · 1.4 salón de día · 1.5 galería: una puerta por casa de DO, y detrás de cada una, una música que ya conocen.
 5. **La clase espera al niño.** Sin una tecla no avanza. Con Tic se repite dos veces como mucho.
 6. **Azul se toca, dorado está sonando.** La pluma azul es suave y el tambor rojo es fuerte solo en la 0.4: van en un círculo, nunca en las teclas.
 7. **Mientras toca, nada se mueve:** solo las teclas y la nota de la partitura. Los personajes reaccionan al terminar.
@@ -102,9 +102,9 @@ Estrellita: 1.1, 1.2, **descansa en la 1.3**, vuelve por turnos en la 1.4 y desc
 
 ## De la 1.5 (Daniel, 25-dic)
 - **El calentamiento empieza respirando:** `E.postura([['respira','p05'],['espalda','espalda'],['mano','mano']])` (con Tic, `F-respira`). La burbuja crece al tomar aire y se achica al soltarlo, dos veces.
-- **La clase no sigue si salió mal o no se hizo:** toda clase nueva lleva `firme:true`. La nota equivocada no avanza y se enciende la correcta; con Tic cuentan solo las notas correctas y, si no salió la mitad en dos intentos, se toca sin pulso y con luz. La 1.1, la 1.2, la 1.3 y la 0.1, aprobadas, no lo tienen.
+- **La clase no sigue si salió mal o no se hizo:** toda clase nueva lleva `firme:true`. La nota equivocada no avanza y se enciende la correcta; con Tic cuentan solo las notas correctas y, si no salió la mitad en dos intentos, se toca sin pulso y con luz. Desde el 26-dic lo tienen todas, también las aprobadas; la 1.1 espera con su propio motor.
 - **El letrero nunca tapa una cara:** lo resuelve el motor (`aparta`). El medidor avisa «LETRERO SOBRE UNA CARA».
 - Antes de tocar con Tic: quién es, qué se oye, qué se enciende y cuándo se empieza; el maestro lo muestra una vez con el pulso.
 - Todo repaso lleva ayuda y partitura. La mano izquierda se escribe en clave de sol con un 8 debajo (`octava:true` en la obra).
 - El nombre de Beethoven se graba escribiendo «Lúdvig fan Bétoven»; en pantalla, «Ludwig van Beethoven».
-- La carta con sello (`a/carta.webp`, id 2026-12-26-carta-himno-1c2651d8) abre y cierra la 1.5: Beethoven quiere oír su himno.
+- La carta con sello (`a/carta.webp`, id 2026-12-26-carta-himno-1c2651d8) y toda la 1.5 con el Himno están en `charlas/mi-piano/guardado/himno-clase-1-5.js`, para cuando vuelva.

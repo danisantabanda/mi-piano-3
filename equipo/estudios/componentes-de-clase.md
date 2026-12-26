@@ -39,6 +39,7 @@ La orden se dice **antes**, con `dice`. Todos ayudan, cancelan y registran solos
 | `libres(n,{ej})` | n teclas cualesquiera | `cada(i,tecla,t)` |
 | `eco(frase,{ej})` | Bach toca, el niño repite; dos intentos | `T` s por negra, `v` fuerza, `luz`, `largo` (hay que sostener), `muestra:false`, `marca` |
 | `sigue(frase,{ej})` | Tocar en orden, sin prisa | `luz`: todas, primera, no · `guia`: tecla, voz, partitura · `ayuda:[s,s]` |
+| `comprueba(frase,{ej,hab,marca})` | Leer a primera vista, sin muestra. Si no sale: más lento con luz, y la lee otra vez | máximo dos por clase; es lo único que cuenta como «leída sola» (`vista:1`) |
 | `imita({ej})` | El niño inventa y Bach lo copia | |
 | `ticSigue(n,{ej})` | Tic aprende el paso del niño y lo devuelve en segundos | |
 | `pulso(n,per,{ej})` | Tocar con Tic; guarda el desfase | `seq`, `luz` |
@@ -65,7 +66,9 @@ La orden se dice **antes**, con `dice`. Todos ayudan, cancelan y registran solos
 | `nombre()` | El nombre escrito del niño, desde un solo lugar | |
 | `frase`, `tarjetas`, `partitura` | Papeles en pantalla | `sinPapel()` para quitarlos |
 
-**¿Prueba o práctica?** Para que una nota cuente como «sola» usa `luz:'no'` y `guia:'voz'` o `'partitura'`, sin muestra justo antes.
+**¿Prueba o práctica?** Para que una nota cuente como «sola» usa `luz:'no'` y `guia:'voz'` o `'partitura'`, sin muestra justo antes. Con partitura, además, `vista:1` (lo pone `comprueba`): una canción que ya oyó cuenta como repetida, no como leída.
+
+**Si no sale** (`firme:true` en la clase, ya incluido en `sigue`, `eco` y `cancion`): a la segunda se enciende la tecla; a la tercera y a la sexta la toca el maestro; si pasan 12 segundos y nueve intentos, la tocan juntos y la clase sigue. En `eco`, la segunda vuelta va un 25 % más lenta y, si sigue costando, la frase se parte en dos.
 
 ## Escenario (`M`)
 - `fondo(k,d)` · `cam(x,y,zoom,d)` · `plano(k,{de,a,d})` y `sinPlano()` para cine.

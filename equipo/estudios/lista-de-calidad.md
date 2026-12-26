@@ -42,6 +42,13 @@ Una clase está terminada cuando **todo** esto se comprobó, no cuando corre sin
 - [ ] Ninguna canción sale tres clases seguidas; si vuelve, trae algo que antes no podía hacer.
 - [ ] En los Preludios (0.x) está solo Tic: ni Bach ni su voz, tampoco en las ayudas habladas.
 - [ ] Las pulsaciones coinciden con `progresion-musical.md`.
+- [ ] Se lee solo de DO a SOL en el medio (LA desde la 1.7). Otra octava u otra mano, por imitación o con luz.
+- [ ] Una dificultad nueva por ejercicio: nota nueva con ritmo conocido, o ritmo nuevo con notas conocidas.
+- [ ] Dos patrones a primera vista, uno de lo de ayer y uno de lo de hoy.
+- [ ] El calentamiento empieza respirando.
+- [ ] Cada parte cambia de lugar o dice por qué viene. Ninguna canción nueva si hay otra sin exprimir.
+- [ ] Nadie toca (`nada.js`): la clase espera. Fallan (`equivoca`): nadie queda atrapado.
+- [ ] Ningún letrero sobre una cara, tampoco mientras se mueve la cámara.
 - [ ] Ninguna frase dice «ahora tú», «mal» ni «incorrecto».
 
 ## 6. Registro

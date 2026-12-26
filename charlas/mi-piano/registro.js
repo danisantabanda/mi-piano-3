@@ -9,8 +9,8 @@ const Registro=(()=>{
     if(!D||D.v!==1)D={v:1,disp:Math.random().toString(36).slice(2,8),filas:[],resumen:{}};compacta();return D};
   const guarda=()=>{try{localStorage.setItem(LL,JSON.stringify(D))}catch(e){console.warn('No se pudo guardar el registro',e)}};
   /* ---------- una fila ---------- */
-  function abrir({nino,clase,escena,ej,tipo,hab=null,guia,intento=1}){
-    lee();const t=Date.now(),f={id:`${D.disp}-${t}-${++cuenta}`,nino,clase,escena,ej,tipo,hab,fecha:dia(t),t,intento,guia,ayuda:0,aporreos:0,fin:'cortado',notas:[],lograda:null,criterio:null};
+  function abrir({nino,clase,escena,ej,tipo,hab=null,guia,intento=1,vista=0}){
+    lee();const t=Date.now(),f={id:`${D.disp}-${t}-${++cuenta}`,nino,clase,escena,ej,tipo,hab,fecha:dia(t),t,intento,guia,ayuda:0,aporreos:0,fin:'cortado',notas:[],lograda:null,criterio:null};if(vista)f.vista=1;
     let p=0,hueco=-1,cerrada=false;const son={};
     const mete=(pedida,tocada,res,o={})=>{const n=[p,pedida,tocada,Date.now()-t,o.desfase??null,res,o.luz?1:0,null,o.fuerza??null];f.notas.push(n);if(tocada!==null)son[tocada]={n,t:Date.now()};return n};
     const vale=(ped,n)=>typeof ped==='number'?ped===n:/^cualquier:/.test(ped)?NOTA[ped.slice(10)]%12===n%12:true;
@@ -37,7 +37,7 @@ const Registro=(()=>{
         const k=typeof ped==='number'?ped:/^cualquier:/.test(ped)?NOTA[ped.slice(10)]:null;if(k===null)continue;
         const x=d[k]||(d[k]=cero()),ok=res==='ok';
         if(luz||f.guia==='tecla'){x.conLuz++;if(x.frio===null)x.frio=-1}
-        else if(f.guia==='eco'){x.eco++;if(ok)x.ecoOk++;if(x.frio===null)x.frio=-1}
+        else if(f.guia==='eco'||f.guia==='partitura'&&!f.vista/* con la hoja, pero ya la había oído: eso es repetir. Leer es a primera vista */){x.eco++;if(ok)x.ecoOk++;if(x.frio===null)x.frio=-1}
         else if(f.guia==='oido'){x.oido++;if(ok)x.oidoOk++;if(x.frio===null)x.frio=-1}
         else if(SOLA.includes(f.guia)){x.solas++;if(ok)x.solasOk++;if(x.frio===null)x.frio=ok?1:0}
         if(ok&&!f.ayuda&&f.intento===1)x.p1++}}
