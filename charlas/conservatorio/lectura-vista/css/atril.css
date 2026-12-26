@@ -1,0 +1,77 @@
+/* El atril de la lectura continua. Un solo lugar encendido: la hoja. Todo lo demás pasa en el pie. */
+.atril{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;color:var(--crema);background:radial-gradient(90% 62% at 50% 36%,rgba(35,42,71,.93) 0,rgba(18,23,42,.95) 55%,rgba(10,13,24,.97) 100%),#0c101d url(../img/estudio-noche.webp) 78% 45%/170%;animation:at-llega .8s ease both}
+@keyframes at-llega{from{opacity:0}}
+.at-mesa{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:20px 36px 4px}
+.at-hoja{width:min(1600px,100%);background:var(--papel);color:#14100a;border-radius:6px;padding:14px;box-shadow:0 0 90px rgba(240,205,130,.16),0 18px 50px rgba(0,0,0,.5);transition:opacity .28s ease,transform .28s ease}
+.at-hoja:empty{visibility:hidden}
+.at-hoja svg{display:block;width:100%;height:auto;color:#14100a}
+.at-hoja.sale{opacity:0;transform:translateX(-26px)}
+.at-hoja.medias{background:none;box-shadow:none;padding:0;display:flex;flex-direction:column;gap:12px}
+.at-media{background:var(--papel);border-radius:6px;padding:0 14px;display:flex;align-items:center;overflow:hidden;box-shadow:0 0 70px rgba(240,205,130,.12);transition:opacity .25s}
+.at-media.cambia{opacity:.12}
+.atril g.measure:hover>rect.fondo{fill:transparent}
+.atril g.measure.pesado>rect.fondo{fill:rgba(200,147,31,var(--peso,.3))}
+.atril g.measure .layer,.atril g.measure>g{transition:opacity .35s}
+.at-pie{flex:none;height:clamp(116px,18vh,168px);display:grid;place-items:center;padding:0 36px}
+.at-pie>div{width:min(1100px,100%);display:flex;align-items:center;justify-content:center;animation:at-entra .3s ease both}
+@keyframes at-entra{from{opacity:0}}
+/* mirar */
+.at-pie>.at-mirar{display:grid;grid-template-columns:170px 1fr 170px;gap:12px 26px}
+.at-dato{display:flex;align-items:center;justify-content:flex-end;gap:18px;font-size:22px;white-space:nowrap}
+.at-compas{display:grid;font:700 27px/.8 'Cormorant Garamond',serif;text-align:center}
+.at-hilo{height:3px;border-radius:2px;background:rgba(224,180,88,.16)}
+.at-hilo i{display:block;height:100%;border-radius:2px;background:var(--oro);transform-origin:50% 50%}
+.at-queda b{font:700 40px/1 'Cormorant Garamond',serif;color:var(--oro);font-variant-numeric:lining-nums tabular-nums}
+.at-queda small{font-size:18px;color:var(--suave);margin-left:4px}
+.at-puntas em{font-style:normal;color:var(--crema);font-size:17px}
+.at-puntas{grid-column:1/-1;display:flex;justify-content:space-between;color:var(--suave);font-size:15px}
+.at-puntas span{display:flex;align-items:center;gap:9px}
+.at-puntas i{width:9px;height:24px;border-radius:0 0 3px 3px;background:var(--crema);opacity:.75}
+/* entrada y pulso */
+.at-pie>.at-contar{gap:clamp(34px,6vw,84px)}
+.at-contar b{font:700 clamp(58px,10vh,92px)/1 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;color:var(--crema);opacity:.2}
+.at-contar b.ya{opacity:.42}.at-contar b.on{opacity:1;color:var(--oro)}
+.at-pie>.at-tocar{gap:30px;animation:none}
+.at-tocar i{width:15px;height:15px;border-radius:50%;background:var(--crema);opacity:.16}
+.at-tocar i.on{background:var(--oro);opacity:.95}
+/* comentario */
+.at-pie>.at-comentar{gap:24px}
+.at-comentar p{font:600 clamp(25px,3.7vh,33px)/1.22 'Cormorant Garamond',serif;max-width:860px;text-wrap:balance}
+.at-cara{width:104px;height:104px;flex:none;border-radius:50%;border:2px solid var(--oro);background:#26304f url(../img/bach-medallon.webp) 0 0/400% 100%}
+.at-cara[data-boca="1"]{background-position:33.333% 0}.at-cara[data-boca="2"]{background-position:66.667% 0}
+.at-cara[data-quien=bartok]{background-image:url(../img/bartok-medallon.webp)}
+.at-cara.callada{width:74px;height:74px;border-color:var(--linea)}
+/* aprender */
+.at-pie>.at-aprender{flex-direction:column;gap:6px}
+.at-aprender p{font:600 34px/1.2 'Cormorant Garamond',serif}.at-aprender small{font-size:18px;color:var(--suave)}
+/* la pequeña lección */
+.at-leccion{display:flex;align-items:center;justify-content:center;gap:clamp(24px,4vw,64px);padding:clamp(14px,4vh,44px) clamp(18px,4vw,60px)}
+.at-trozo{flex:0 1 40%;min-width:0;border-right:1px solid rgba(90,65,20,.22);padding-right:clamp(16px,3vw,44px)}
+.at-leccion>div:last-child{flex:0 1 640px}
+.at-leccion h2{font-size:clamp(30px,5vh,44px);color:#1b1608;text-wrap:balance}
+.at-leccion dl{display:block;margin:0}
+.at-leccion dt{margin-top:clamp(10px,2.2vh,20px);color:#8a6212;font-weight:700;font-size:17px}
+.at-leccion dd{font-size:clamp(20px,3vh,25px);line-height:1.35}
+.at-pie>.at-leccion{display:flex;gap:22px;padding:0}
+.at-tiempo{width:min(520px,60vw);display:grid;gap:12px}.at-tiempo small{font-size:17px;color:var(--suave)}
+/* pausa y cierre */
+.at-velo{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,13,25,.95)}
+.at-velo[hidden]{display:none}
+.atril[data-fase=cerrar] .at-velo{background:none}
+.at-pausa,.at-cierre{text-align:center;animation:at-entra .3s ease both}
+.at-velo h2{font:700 44px/1.15 'Cormorant Garamond',serif;color:var(--oro)}
+.at-ajuste{font-size:21px;margin:6px 0 24px;white-space:pre-wrap}
+.at-teclado{display:flex;gap:4px;justify-content:center}
+.at-tecla{width:clamp(108px,10.6vw,140px);height:clamp(190px,34vh,250px);display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:22px 8px 14px;white-space:normal;border:0;border-radius:0 0 9px 9px;background:linear-gradient(#e9dfc8,var(--papel) 30%);color:#1b1608;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.at-tecla span{font-size:19px;line-height:1.2;font-weight:500}.at-tecla b{font:700 27px 'Cormorant Garamond',serif;color:#7a5a12}
+.at-tecla:hover,.at-tecla:focus-visible{background:linear-gradient(#f4dfab,#f8ebc8 30%)}
+.at-nota{margin-top:20px;font-size:17px;color:var(--suave)}
+.at-cierre .at-cara{margin:0 auto 14px;width:clamp(96px,17vh,140px);height:clamp(96px,17vh,140px)}
+.at-cierre .at-teclado{margin-top:clamp(16px,3.4vh,30px)}.at-cierre .at-tecla{width:190px;height:clamp(104px,18vh,140px);padding:18px 12px 12px}
+.at-viene{font-size:21px;color:var(--suave);margin-top:8px}
+.at-cuentas{font-size:25px;margin:clamp(6px,1.6vh,16px) 0 10px}.at-cuentas b{font:700 44px 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;color:var(--crema)}.at-cuentas i{display:inline-block;width:46px}
+.at-frase{font:italic 400 29px/1.3 'Cormorant Garamond',serif;max-width:760px;margin:0 auto}
+@media(max-height:660px){.at-mesa{padding-top:12px}.at-pie{height:104px}.at-pie>.at-mirar{row-gap:6px}.at-cara{width:84px;height:84px}}
+@media(min-width:1700px) and (min-height:900px){.at-pie>div,.at-velo>div{zoom:1.35}}
+@media(prefers-reduced-motion:reduce){.at-hoja,.at-media{transition:opacity .2s}.at-hoja.sale{transform:none}}
+@media(min-width:1700px) and (min-height:900px){.at-mesa .at-leccion{zoom:1.35}}
