@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><title>Cuaderno de comentarios</title>
-<meta name="claude:search" content="Cuaderno para revisar las lecciones de Mi Piano: El Cuaderno de Bach. Las lecciones van ordenadas en Preludio (0.1 a 0.5) y Cuaderno (1.1 a 1.5), cada una con sus capítulos, una foto, un enlace para abrir ese capítulo en la app y un espacio para comentar que se guarda solo. Sobre pergamino, con azul ultramar y dorado. Lista de revisión, bitácora de pruebas.">
+<meta name="claude:search" content="Cuaderno para revisar las lecciones de Mi Piano: El Cuaderno de Bach. Las lecciones van ordenadas en Preludio (0.1 a 0.5) y Cuaderno (1.1 a 1.5), y la propuesta de la 1.6 a la 1.10, cada una con sus capítulos, una foto, un enlace para abrir ese capítulo en la app y un espacio para comentar que se guarda solo. Sobre pergamino, con azul ultramar y dorado. Lista de revisión, bitácora de pruebas.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap">
 <style>
@@ -15,7 +15,7 @@ header>div,main{max-width:1180px;margin:0 auto}
 header h1{font-size:clamp(32px,5vw,46px)}header p{max-width:62ch;margin-top:8px;color:#dfe4f5}
 nav{display:grid;gap:14px;padding:22px 0 24px}
 nav b{display:block;font-size:15px;color:#f5cf74;margin-bottom:6px}
-nav div div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+nav div div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}nav div div.dos{grid-template-columns:repeat(3,minmax(0,1fr))}
 nav a{display:block;padding:10px 12px;min-height:44px;border-radius:12px;background:#22397f;color:#fdf6e3;text-decoration:none;line-height:1.25;font-size:15px;border:2px solid transparent}
 nav a strong{display:block;font-size:19px}nav a small{display:block;font-size:13px;color:#f5cf74;margin-top:4px}
 nav a:hover{background:#2d489a}nav a.on{background:#fdf6e3;color:#2c1a0c}nav a.on small{color:#6b4a00}
@@ -36,6 +36,15 @@ textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px s
 .ya{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px}
 .ya li{border-top:1px solid var(--raya);padding-top:10px}.ya q{quotes:"«" "»";font-weight:700}
 .ya p{margin-top:2px}.ya p b{color:var(--ok)}
+.idea{font-size:20px;max-width:62ch;margin:-4px 0 18px}
+dl{margin:10px 0 4px;display:grid;gap:10px}dt{font-weight:700;color:var(--azul)}dd{margin:0;max-width:66ch}
+.inf{margin:8px 0 12px;padding-left:20px;max-width:70ch;display:grid;gap:6px}nav div div.seis{grid-template-columns:repeat(6,minmax(0,1fr))}article h3{margin-bottom:6px}
+.par{max-width:68ch;margin-bottom:10px}
+.ley{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;color:var(--sua);margin:16px 0 8px}.ley i,.ley b{width:18px;height:12px;border-radius:3px;background:var(--raya)}article .ley i{aspect-ratio:auto;background:var(--raya);display:inline-block;border-radius:3px}.ley b{background:var(--azul);margin-left:12px}
+.cla{display:grid;grid-template-columns:52px 150px minmax(0,1fr) 84px;gap:12px;align-items:center;min-height:48px;padding:6px 0;border-top:1px solid var(--raya);color:inherit;text-decoration:none}.cla:hover strong{text-decoration:underline}.cla strong{font-size:19px;color:var(--azul)}.cla em{font-style:normal;font-variant-numeric:tabular-nums;text-align:right}
+.bar{position:relative;height:18px;display:block}.bar i,.bar b{position:absolute;left:0;top:0;height:18px;border-radius:0 4px 4px 0}article .bar i{background:var(--raya);aspect-ratio:auto;border-radius:0 4px 4px 0}.bar b{background:var(--azul)}
+.ops{display:grid;gap:8px;margin:12px 0 16px;justify-items:start}.ops button{text-align:left}
+@media(max-width:760px){.cla{grid-template-columns:44px minmax(0,1fr) 84px}.cla .bar{grid-column:1/-1;grid-row:2}}
 .aviso{background:var(--hoja);border:2px solid var(--oro);border-radius:12px;padding:12px 16px;margin-bottom:16px}
 @media(max-width:760px){article{grid-template-columns:minmax(0,1fr)}nav div div{display:flex;overflow-x:auto;padding:3px}nav a{flex:0 0 150px}}
 </style></head><body>
@@ -43,9 +52,10 @@ textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px s
 <p>Abre un capítulo, pruébalo y escribe aquí lo que veas. Se guarda solo. Cuando termines, escríbeme «ya» en el chat y yo leo todo.</p>
 <nav id="nav" aria-label="Lecciones"></nav></div></header>
 <main><p class="aviso" id="aviso" hidden></p><div id="hoja"></div></main>
+<script src="propuesta.js"></script>
 <script>{
 const APP='https://app.ecofamiliar.org/pruebas/mi-piano-nuevo/';
-const GRUPOS=[['0 · El Preludio, con Tic',/^0/],['1 · El cuaderno de Bach',/^1/]];
+const GRUPOS=[['0 · El Preludio, con Tic',/^0/],['1 · El cuaderno de Bach',/^1\.[1-5]$/],['Lo que sigue · propuesta, sin construir todavía',/^(plan|1\.([6-9]|10))$/],['Cómo nos fue',/^informe$/]];
 const LEC=[
   {"id": "0.1", "tit": "Llega Tic", "caps": ["La puerta", "Como un caballero", "Lo mismo que yo", "Sigue la luz", "Tic te sigue", "Yo te imito", "Hora del lápiz", "La música de la puerta", "Tu primera hoja"]},
   {"id": "0.2", "tit": "Arriba y abajo", "caps": ["¿Quién camina?", "La mano de fideo", "Tic arriba, Sansón abajo", "La escalera", "Unas arriba, otras abajo", "El paseo", "De a tres notas", "Yo te imito", "Hora del lápiz", "El minueto", "Tu segunda hoja"]},
@@ -59,6 +69,7 @@ const LEC=[
   {"id": "1.5", "tit": "El DO del medio", "caps": ["El DO del medio", "Las cinco velas, en tres casas", "Esto ya lo sabes", "Tres casas de DO", "Su propia rayita", "La puerta azul", "Hora del lápiz", "La puerta roja", "La puerta verde", "Las tres puertas, con Tic", "El cierre"]}
 ];
 const $=s=>document.querySelector(s),nn=n=>String(n).padStart(2,'0');
+LEC.push({id:'plan',nav:'Mapa',tit:'El recorrido',caps:[]});for(const id in PROP)LEC.push({id,tit:PROP[id].tit,caps:PARTES,prop:PROP[id]});LEC.push({id:'informe',nav:'Informe',tit:'De la revisión de la 0.1 a la 1.5',caps:[]});
 const crea=(t,p={},...h)=>{const e=document.createElement(t);for(const k in p)k in e?e[k]=p[k]:e.setAttribute(k,p[k]);e.append(...h);return e};
 /* un documento por comentario: notas/1-3_04_r1. La ronda abierta es la que no tiene respuesta */
 let db=null,notas=new Map,marcas=new Map,cual='1.3',listo=false;const cajas=new Map;
@@ -71,7 +82,7 @@ const leeLocal=k=>{try{return localStorage.getItem('coment-'+k)}catch(e){return 
 const avisa=t=>{$('#aviso').hidden=!t;$('#aviso').textContent=t||''};
 
 function pintaNav(){const cuenta=l=>[...notas.values()].filter(d=>d.leccion===l&&!d.respuesta&&d.texto.trim()).length;
-  $('#nav').replaceChildren(...GRUPOS.map(([t,r])=>crea('div',{},crea('b',{textContent:t}),crea('div',{},...LEC.filter(x=>r.test(x.id)).map(x=>{const n=cuenta(x.id),a=crea('a',{href:'#leccion-'+x.id.replace('.','-')},crea('strong',{textContent:x.id}),x.tit);
+  $('#nav').replaceChildren(...GRUPOS.map(([t,r])=>crea('div',{},crea('b',{textContent:t}),crea('div',{className:/^Lo que/.test(t)?'seis':/^C/.test(t)?'dos':''},...LEC.filter(x=>r.test(x.id)).map(x=>{const n=cuenta(x.id),a=crea('a',{href:'#leccion-'+x.id.replace('.','-')},crea('strong',{textContent:x.nav||x.id}),x.tit);
     if(x.id===cual){a.className='on';a.setAttribute('aria-current','page')}
     const s=n?`${n} ${n===1?'comentario':'comentarios'} por atender`:marcas.get('leccion_'+x.id.replace('.','-'))?.si?'Aprobada':'';if(s)a.append(crea('small',{textContent:s}));return a})))));const o=$('#nav .on'),c=o?.parentElement;if(c)c.scrollLeft=o.offsetLeft-c.offsetLeft-20}
 
@@ -97,12 +108,30 @@ function boton(id,no,si){const b=crea('button',{type:'button'}),p=()=>{const v=!
 let botones=[];
 function pintaHoja(){const x=LEC.find(x=>x.id===cual);for(const b of cajas.values()){clearTimeout(b.t);b.guarda()}cajas.clear();botones=[];
   const B=(...a)=>{const b=boton(...a);botones.push(b);return b},L=x.id.replace('.','-');
-  $('#hoja').replaceChildren(crea('div',{className:'tit'},crea('h2',{textContent:`${x.id} · ${x.tit}`}),B('leccion_'+L,'Aprobar esta lección','Lección aprobada')),
+  const lista=p=>crea('dl',{},...p.map(([a,b])=>crea('div',{},crea('dt',{textContent:a}),crea('dd',{textContent:b}))));
+  if(x.id==='plan')return pintaPlan(x,B);if(x.id==='informe')return pintaInforme();
+  $('#hoja').replaceChildren(crea('div',{className:'tit'},crea('h2',{textContent:`${x.id} · ${x.tit}`}),B('leccion_'+L,x.prop?'Aprobar esta propuesta':'Aprobar esta lección',x.prop?'Propuesta aprobada':'Lección aprobada')),...(x.prop?[crea('p',{className:'idea',textContent:x.prop.idea})]:[]),
     ...x.caps.map((t,i)=>crea('article',{id:`cap-${L}-${i+1}`},crea('i',{style:`background-image:url(t/${x.id}.webp);background-position:0 ${x.caps.length>1?i/(x.caps.length-1)*100:0}%`}),
-      crea('div',{},crea('h3',{textContent:`${i+1}. ${t}`}),crea('div',{className:'fila'},crea('a',{className:'abre',href:`${APP}#${x.id}-${i+1}`,target:'_blank',rel:'noopener',textContent:'Abrir en la app'}),B(clave(x.id,i+1),'Me gusta así','Te gusta así')),...caja(x.id,i+1,'Tu comentario')))),
-    crea('article',{className:'todo'},crea('div',{},crea('h3',{textContent:'De toda la lección'}),crea('div',{style:'height:10px'}),...caja(x.id,0,'Lo que no es de un solo capítulo: ritmo, música, voces, lo que quieras'))));
+      crea('div',{},crea('h3',{textContent:`${i+1}. ${t}`}),...(x.prop?[lista(x.prop.d[i])]:[]),crea('div',{className:'fila'},...(x.prop?[]:[crea('a',{className:'abre',href:`${APP}#${x.id}-${i+1}`,target:'_blank',rel:'noopener',textContent:'Abrir en la app'})]),B(clave(x.id,i+1),'Me gusta así','Te gusta así')),...caja(x.id,i+1,'Tu comentario')))),
+    crea('article',{className:'todo'},crea('div',{},crea('h3',{textContent:x.prop?'De toda la propuesta':'De toda la lección'}),crea('div',{style:'height:10px'}),...caja(x.id,0,'Lo que no es de un solo capítulo: ritmo, música, voces, lo que quieras'))));
   for(const b of cajas.values()){b.pinta();if(b.sucio)b.guarda()}}
-function ruta(){const m=location.hash.match(/^#leccion-(\d)-(\d)$/),id=m&&`${m[1]}.${m[2]}`,n=LEC.some(x=>x.id===id)?id:cual;if(n!==cual||!$('#hoja').children.length){cual=n;pintaHoja()}pintaNav()}
+function pintaInforme(){$('#hoja').replaceChildren(crea('div',{className:'tit'},crea('h2',{textContent:'Cómo quedó la revisión'})),
+  ...INFORME.map(([t,l],i)=>crea('article',{className:'todo'},crea('div',{},crea('h3',{textContent:`${i+1}. ${t}`}),crea('ul',{className:'inf'},...l.map(p=>crea('li',{textContent:p}))),...(i===6?[crea('a',{className:'abre',href:'#leccion-plan',textContent:'Ver el mapa'})]:[])))),
+  crea('article',{className:'todo'},crea('div',{},crea('h3',{textContent:'Tu comentario'}),crea('div',{style:'height:10px'}),...caja('informe',0,'Sobre todo el proceso'))));for(const b of cajas.values()){b.pinta();if(b.sucio)b.guarda()}}
+/* el mapa: las cinco clases juntas y las dos decisiones */
+function pintaPlan(x,B){const M=400,barra=(n,s)=>crea('span',{className:'bar'},crea('i',{style:`width:${n/M*100}%`}),crea('b',{style:`width:${s/M*100}%`}));
+  const deci=d=>{const id='decide_'+d.id,g=crea('div',{className:'ops'});g.setAttribute('role','group');g.setAttribute('aria-label',d.t);
+    const pone=()=>g.replaceChildren(...[...d.o,['otra','Otra (escríbela abajo)']].map(([v,t])=>{const b=crea('button',{type:'button',textContent:t});b.setAttribute('aria-pressed',marcas.get(id)?.valor===v);
+      b.onclick=async()=>{if(!listo)return;try{await db.doc('marcas/'+id).set({valor:marcas.get(id)?.valor===v?null:v,cambiado:new Date().toISOString()});avisa('')}catch(e){avisa('Eso no se pudo guardar. Inténtalo otra vez.')}};return b}));
+    pone();botones.push({pinta:pone});return g};
+  $('#hoja').replaceChildren(crea('div',{className:'tit'},crea('h2',{textContent:'De la 1.6 a la 1.10: el recorrido'})),
+    crea('article',{className:'todo'},crea('div',{},...PLAN.intro.map(t=>crea('p',{className:'par',textContent:t})),
+      crea('p',{className:'ley'},crea('i'),'Notas en total ',crea('b'),'Sin que la luz ayude'),
+      ...PLAN.fila.map(([id,t,n,s])=>crea('a',{className:'cla',href:'#leccion-'+id.replace('.','-')},crea('strong',{textContent:id}),crea('span',{textContent:t}),barra(n,s),crea('em',{textContent:`${n} · ${s}`}))))),
+    ...PLAN.dec.map((d,i)=>crea('article',{className:'todo'},crea('div',{},crea('h3',{textContent:d.t}),crea('p',{className:'par',textContent:d.p}),deci(d),...caja('plan',i+1,'Tu comentario')))),
+    crea('article',{className:'todo'},crea('div',{},crea('h3',{textContent:'Del recorrido completo'}),crea('div',{style:'height:10px'}),...caja('plan',0,'Lo que quieras cambiar, quitar o agregar'))));
+  for(const b of cajas.values()){b.pinta();if(b.sucio)b.guarda()}}
+function ruta(){const m=location.hash.match(/^#leccion-(?:(\d)-(\d+)|plan|informe)$/),id=m&&(m[1]?`${m[1]}.${m[2]}`:m[0].slice(9)),n=LEC.some(x=>x.id===id)?id:cual;if(n!==cual||!$('#hoja').children.length){cual=n;pintaHoja()}pintaNav()}
 addEventListener('hashchange',()=>{ruta();scrollTo(0,$('main').offsetTop-10)});ruta();
 addEventListener('pagehide',()=>{for(const b of cajas.values())b.guarda()});
 
