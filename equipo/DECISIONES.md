@@ -230,3 +230,9 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - Orden: primero el flujo continuo usable; lo demás en paralelo.
 - Contratos comunes, dueños de archivos y fases: `mi-piano-3-proyecto/lectura-continua/arquitectura-comun.md`.
 - Sin decidir: si algo generado puede llegar a los niños (sigue vigente la regla del 7-dic: no, sin su aprobación).
+
+## 26-dic-2026 (01:30 Bogotá) · Mi Guitarra (encargo)
+- Daniel pide un piloto de unas cinco clases de guitarra, con menos intensidad que Mi Piano (mensaje `cmsg_019dLx5fuF4wCjbR1UsQgryoMNhBPcUFaZR5G7ZNhwqPyV`): acompañarse y cantar pronto, semilla clásica desde el primer día, música colombiana y de iglesia, guitarra real con micrófono. No dar por correcto lo que no se pudo comprobar.
+- Pide un perfil musical integral: lo aprendido en un instrumento cuenta en el otro. Se apoya en ids compartidos del mapa.
+- Aquí sí pidió canciones originales; él las oye antes de que lleguen a un niño.
+- Marco: `mi-piano-3-proyecto/mi-guitarra/orientacion-del-cerebro.md`.

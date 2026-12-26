@@ -4,9 +4,11 @@
    node verificar.js 3.14                 qué viene antes, qué toca y qué viene después
    node verificar.js 3.14 l-fa:leer t-escsol:imitar …   revisa lo que pide la clase
    node verificar.js --fichas carpeta     revisa todas las fichas {clase, usa:{id:modo}}
+   MAPA=ruta.json node verificar.js       lo mismo con el mapa de otro instrumento
    Modos: explorar (sin error posible) · imitar (con luz o eco) · leer (guiado, ya con nombre) · solo (sin ayuda) */
 const fs=require('fs'),path=require('path');
-const M=JSON.parse(fs.readFileSync(path.join(__dirname,'../../equipo/horizonte/habilidades.json'),'utf8'));
+const MAPA=process.env.MAPA||path.join(__dirname,'../../equipo/horizonte/habilidades.json');
+const M=JSON.parse(fs.readFileSync(MAPA,'utf8'));
 const POR_NIVEL=24,MAXIMO=2;
 const num=c=>{if(c==null)return Infinity;const m=/^(\d+)\.(\d+)$/.exec(c);if(!m)throw Error(`«${c}» no es una clase. Se escribe 3.14`);const n=+m[1],k=+m[2];
   if(n>12||k<1||k>(n?POR_NIVEL:5))throw Error(`La clase ${c} no existe en el mapa`);return n?5+(n-1)*POR_NIVEL+k:k};
