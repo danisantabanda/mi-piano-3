@@ -175,7 +175,7 @@ n = negra · b = blanca: *nnb* es dos negras y una blanca. «A» y «B» son sie
 ## Por decidir o corregir
 1. **Daniel:** ¿el Himno en la 1.16 (recomendada) o en la 37, como decía la escaleta?
 2. **Daniel:** «Cristo me ama»: letra, voz y edición. ¿O la 1.8 va con Haydn?
-3. **Estrellita, c. 4:** en la edición son **dos negras** (SOL SOL), no una blanca. `progresion-lectura.md` escribe LA LA SOL—: vale como ejercicio, no como la canción. Aquí se usa la edición.
+3. **Estrellita, c. 4:** en la edición son **dos negras** (SOL SOL), no una blanca. `progresion-lectura.md` ya está igual.
 4. **Diseño:** faltan `E.comprueba`, la medida del ritmo y `ayuda` en `E.cancion` (`ajustes-por-clase.md` §2). Sin eso, la app no puede comprobar lo que dice este borrador.
 5. **Daniel:** el núcleo (157–171 pulsaciones) queda por debajo de las 295 que pidió. Para el niño que tarda, ¿mandan los 15 minutos (recomendada) o las notas?
 6. **Medir** la 1.5 con Sarah y David antes de fijar estos números.
