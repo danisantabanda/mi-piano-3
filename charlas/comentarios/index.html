@@ -55,7 +55,7 @@ dl{margin:10px 0 4px;display:grid;gap:10px}dt{font-weight:700;color:var(--azul)}
 <script src="propuesta.js"></script>
 <script>{
 const APP='https://app.ecofamiliar.org/pruebas/mi-piano-nuevo/';
-const GRUPOS=[['0 · El Preludio, con Tic',/^0/],['1 · El cuaderno de Bach',/^1\.[1-5]$/],['Lo que sigue · propuesta, sin construir todavía',/^(plan|1\.([6-9]|10))$/],['Cómo nos fue',/^informe$/]];
+const GRUPOS=[['0 · El Preludio, con Tic',/^0/],['1 · El cuaderno de Bach',/^1\.([1-9]|10)$/],['Lo que decidimos',/^(plan|informe)$/]];
 const LEC=[
   {"id": "0.1", "tit": "Llega Tic", "caps": ["La puerta", "Como un caballero", "Lo mismo que yo", "Sigue la luz", "Tic te sigue", "Yo te imito", "Hora del lápiz", "La música de la puerta", "Tu primera hoja"]},
   {"id": "0.2", "tit": "Arriba y abajo", "caps": ["¿Quién camina?", "La mano de fideo", "Tic arriba, Sansón abajo", "La escalera", "Unas arriba, otras abajo", "El paseo", "De a tres notas", "Yo te imito", "Hora del lápiz", "El minueto", "Tu segunda hoja"]},
@@ -66,13 +66,20 @@ const LEC=[
   {"id": "1.2", "tit": "El sonido largo", "caps": ["Otra vez juntos", "¿Te acuerdas?", "Despertar los dedos", "Esto ya lo sabes", "El pulso y el comienzo", "Finales largos", "El órgano", "La blanca", "Mira, y toca", "Hora del lápiz", "¿Largo o corto?", "Mozart y los finales", "Estrellita completa", "Con Tic, hasta el final", "El cierre"]},
   {"id": "1.3", "tit": "El silencio", "caps": ["La luna", "Las cinco velas", "Esto ya lo sabes", "El silencio", "La estatua", "Leer los silencios", "Hora del lápiz", "A la luz de la luna", "La canción completa", "Con Tic, bajo la luna", "Estad quietos"]},
   {"id": "1.4", "tit": "Cinco dedos, cinco notas", "caps": ["Dos notas nuevas", "Esto ya lo sabes", "Las cinco velas", "SOL y FA", "Ecos con FA y SOL", "Mira, y toca", "Hora del lápiz", "Las cinco, mezcladas", "Una música para dos", "Vuelve Estrellita", "Estrellita completa", "El cierre"]},
-  {"id": "1.5", "tit": "El DO del medio", "caps": ["El DO del medio", "Las cinco velas, en tres casas", "Esto ya lo sabes", "Tres casas de DO", "Su propia rayita", "La puerta azul", "Hora del lápiz", "La puerta roja", "La puerta verde", "Las tres puertas, con Tic", "El cierre"]}
+  {"id": "1.5", "tit": "El DO del medio", "caps": ["El DO del medio", "Las cinco velas, en tres casas", "Esto ya lo sabes", "Tres casas de DO", "Su propia rayita", "La puerta azul", "Hora del lápiz", "La puerta roja", "La puerta verde", "Las tres puertas, con Tic", "El cierre"]},
+  {"id": "1.6", "tit": "Paso o salto", "caps": ["La puerta dorada", "Esto ya lo sabes", "Las velas que saltan", "Camina, o salta", "Pregunta y respuesta", "Leer pasos y saltos", "La luna, desde el jardín", "Hora del lápiz", "Los hermanos también saltan", "Un camino que salte"], "nueva": 1},
+  {"id": "1.7", "tit": "La mano se estira", "caps": ["La luz de la escalera", "¿Dónde viven FA y SOL?", "La vela más lejana", "LA alcanza la estrella", "Leer hasta LA", "Estrellita, bajo su estrella", "Hora del lápiz", "La luna, sin la hoja", "La otra parte de los hermanos", "La estrella brilla"], "nueva": 1},
+  {"id": "1.8", "tit": "Una canción de casa", "caps": ["La casa de Bach", "Esto ya lo sabes", "Cada vela, dos veces", "Con el oído", "La música sin papel", "Leer sin oírlas antes", "La luna, de memoria", "Hora del lápiz", "Pregunta y respuesta", "Estrellita, muy suave", "Alguien toca a la puerta"], "nueva": 1},
+  {"id": "1.9", "tit": "La segunda frase", "caps": ["¿Quién toca a la puerta?", "Lo de ayer", "Las velas juguetonas", "Mozart empieza", "Un renglón entero", "La carta", "Hora del lápiz", "Con la otra mano, y arriba", "Estrellita, con Mozart", "Los cinco hermanos", "Una pregunta tuya"], "nueva": 1},
+  {"id": "1.10", "tit": "Ir y volver", "caps": ["Salimos de paseo", "Lo de ayer", "Las velas van y vuelven", "¿La casa, o el jardín?", "Leer ida y vuelta", "El paseo de Estrellita", "El paseo, con Mozart", "Hora del lápiz", "La página entera", "La luna también vuelve", "La puerta gris"], "nueva": 1}
 ];
 const $=s=>document.querySelector(s),nn=n=>String(n).padStart(2,'0');
-LEC.push({id:'plan',nav:'Mapa',tit:'El recorrido',caps:[]});for(const id in PROP)LEC.push({id,tit:PROP[id].tit,caps:PARTES,prop:PROP[id]});LEC.push({id:'informe',nav:'Informe',tit:'De la revisión de la 0.1 a la 1.5',caps:[]});
+LEC.push({id:'plan',nav:'Mapa',tit:'De la 1.6 a la 1.10',caps:[]});LEC.push({id:'informe',nav:'Informe',tit:'De la revisión de la 0.1 a la 1.5',caps:[]});
 const crea=(t,p={},...h)=>{const e=document.createElement(t);for(const k in p)k in e?e[k]=p[k]:e.setAttribute(k,p[k]);e.append(...h);return e};
 /* un documento por comentario: notas/1-3_04_r1. La ronda abierta es la que no tiene respuesta */
-let db=null,notas=new Map,marcas=new Map,cual='1.3',listo=false;const cajas=new Map;
+let db=null,notas=new Map,marcas=new Map,cual='1.6',listo=false;const cajas=new Map;
+/* las que antes eran propuesta: su «Me gusta» y su aprobación empiezan de cero */
+const mk=(l,id)=>(LEC.find(x=>x.id===l)?.nueva?'c_':'')+id;
 const clave=(l,c)=>`${l.replace('.','-')}_${nn(c)}`;
 const rondas=(l,c)=>[...notas.values()].filter(d=>d.leccion===l&&d.capitulo===c).sort((a,b)=>a.ronda-b.ronda);
 const abierta=(l,c)=>rondas(l,c).find(d=>!d.respuesta);
@@ -84,7 +91,7 @@ const avisa=t=>{$('#aviso').hidden=!t;$('#aviso').textContent=t||''};
 function pintaNav(){const cuenta=l=>[...notas.values()].filter(d=>d.leccion===l&&!d.respuesta&&d.texto.trim()).length;
   $('#nav').replaceChildren(...GRUPOS.map(([t,r])=>crea('div',{},crea('b',{textContent:t}),crea('div',{className:/^Lo que/.test(t)?'seis':/^C/.test(t)?'dos':''},...LEC.filter(x=>r.test(x.id)).map(x=>{const n=cuenta(x.id),a=crea('a',{href:'#leccion-'+x.id.replace('.','-')},crea('strong',{textContent:x.nav||x.id}),x.tit);
     if(x.id===cual){a.className='on';a.setAttribute('aria-current','page')}
-    const s=n?`${n} ${n===1?'comentario':'comentarios'} por atender`:marcas.get('leccion_'+x.id.replace('.','-'))?.si?'Aprobada':'';if(s)a.append(crea('small',{textContent:s}));return a})))));const o=$('#nav .on'),c=o?.parentElement;if(c)c.scrollLeft=o.offsetLeft-c.offsetLeft-20}
+    const s=n?`${n} ${n===1?'comentario':'comentarios'} por atender`:marcas.get(mk(x.id,'leccion_'+x.id.replace('.','-')))?.si?'Aprobada':'';if(s)a.append(crea('small',{textContent:s}));return a})))));const o=$('#nav .on'),c=o?.parentElement;if(c)c.scrollLeft=o.offsetLeft-c.offsetLeft-20}
 
 /* cada caja guarda sola: espera a que pares de escribir y nunca manda dos a la vez */
 function caja(l,c,rotulo){const k=clave(l,c),ta=crea('textarea',{id:'t-'+k,rows:3}),est=crea('p',{className:'est'}),ya=crea('ul',{className:'ya'});est.setAttribute('role','status');
@@ -110,9 +117,9 @@ function pintaHoja(){const x=LEC.find(x=>x.id===cual);for(const b of cajas.value
   const B=(...a)=>{const b=boton(...a);botones.push(b);return b},L=x.id.replace('.','-');
   const lista=p=>crea('dl',{},...p.map(([a,b])=>crea('div',{},crea('dt',{textContent:a}),crea('dd',{textContent:b}))));
   if(x.id==='plan')return pintaPlan(x,B);if(x.id==='informe')return pintaInforme();
-  $('#hoja').replaceChildren(crea('div',{className:'tit'},crea('h2',{textContent:`${x.id} · ${x.tit}`}),B('leccion_'+L,x.prop?'Aprobar esta propuesta':'Aprobar esta lección',x.prop?'Propuesta aprobada':'Lección aprobada')),...(x.prop?[crea('p',{className:'idea',textContent:x.prop.idea})]:[]),
+  $('#hoja').replaceChildren(crea('div',{className:'tit'},crea('h2',{textContent:`${x.id} · ${x.tit}`}),B(mk(x.id,'leccion_'+L),x.prop?'Aprobar esta propuesta':'Aprobar esta lección',x.prop?'Propuesta aprobada':'Lección aprobada')),...(x.prop?[crea('p',{className:'idea',textContent:x.prop.idea})]:[]),
     ...x.caps.map((t,i)=>crea('article',{id:`cap-${L}-${i+1}`},crea('i',{style:`background-image:url(t/${x.id}.webp);background-position:0 ${x.caps.length>1?i/(x.caps.length-1)*100:0}%`}),
-      crea('div',{},crea('h3',{textContent:`${i+1}. ${t}`}),...(x.prop?[lista(x.prop.d[i])]:[]),crea('div',{className:'fila'},...(x.prop?[]:[crea('a',{className:'abre',href:`${APP}#${x.id}-${i+1}`,target:'_blank',rel:'noopener',textContent:'Abrir en la app'})]),B(clave(x.id,i+1),'Me gusta así','Te gusta así')),...caja(x.id,i+1,'Tu comentario')))),
+      crea('div',{},crea('h3',{textContent:`${i+1}. ${t}`}),...(x.prop?[lista(x.prop.d[i])]:[]),crea('div',{className:'fila'},...(x.prop?[]:[crea('a',{className:'abre',href:`${APP}#${x.id}-${i+1}`,target:'_blank',rel:'noopener',textContent:'Abrir en la app'})]),B(mk(x.id,clave(x.id,i+1)),'Me gusta así','Te gusta así')),...caja(x.id,i+1,'Tu comentario')))),
     crea('article',{className:'todo'},crea('div',{},crea('h3',{textContent:x.prop?'De toda la propuesta':'De toda la lección'}),crea('div',{style:'height:10px'}),...caja(x.id,0,'Lo que no es de un solo capítulo: ritmo, música, voces, lo que quieras'))));
   for(const b of cajas.values()){b.pinta();if(b.sucio)b.guarda()}}
 function pintaInforme(){$('#hoja').replaceChildren(crea('div',{className:'tit'},crea('h2',{textContent:'Cómo quedó la revisión'})),
