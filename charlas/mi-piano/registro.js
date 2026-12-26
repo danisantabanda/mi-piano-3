@@ -40,7 +40,7 @@ const Registro=(()=>{
         else if(f.guia==='eco'||f.guia==='partitura'&&!f.vista/* con la hoja, pero ya la había oído: eso es repetir. Leer es a primera vista */){x.eco++;if(ok)x.ecoOk++;if(x.frio===null)x.frio=-1}
         else if(f.guia==='oido'){x.oido++;if(ok)x.oidoOk++;if(x.frio===null)x.frio=-1}
         else if(SOLA.includes(f.guia)){x.solas++;if(ok)x.solasOk++;if(x.frio===null)x.frio=ok?1:0}
-        if(ok&&!f.ayuda&&f.intento===1)x.p1++}}
+        /* a la primera y sin la tecla encendida */if(ok&&!luz&&!f.ayuda&&f.intento===1)x.p1++}}
     return R}
   const suma=(A,B)=>{for(const d in B){A[d]=A[d]||{};for(const n in B[d]){const a=A[d][n]||(A[d][n]=cero()),b=B[d][n];for(const k in b)if(k==='frio'){if(a.frio===null)a.frio=b.frio}else a[k]+=b[k]}}return A};
   function compacta(){const lim=Date.now()-90*864e5,v=D.filas.filter(f=>f.t<lim);if(!v.length)return;
