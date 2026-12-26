@@ -199,4 +199,14 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 ## 25-dic-2026 (22:09 Bogotá) · El horizonte pedagógico (encargo, sin decidir)
 - Daniel pide diseñar el año entero con puntos de referencia: Preludio, 1.1, 2.1 a 12.1 y 12.24 (mensaje `cmsg_019dLx5fuF4wCjbR1UsQgryoXx3rrDhk3khqfGDBqTWH4L`). Es propuesta, no producción, y no detiene la 1.6 a la 1.10.
 - El mapa vive en `equipo/horizonte/` (`habilidades.json`, `niveles.json`, `niveles.md`) y se revisa con `node herramientas/horizonte/verificar.js`. La página para él sale de `charlas/brujula/`.
-- Nada de ese mapa es regla hasta que él conteste sus seis decisiones.
+- **Daniel contestó (25-dic, 22:59, en la página; `marcas` y `notas`). Queda decidido:**
+  - 24 clases por nivel, con una puerta cada seis. Si algo no sale en la puerta: una o dos clases cortas de refuerzo, y sigue.
+  - Meta: seis o siete piezas y los ocho primeros compases del K. 2; completo, como regalo.
+  - Las corcheas se leen en el nivel 3. Puntillo, ligadura que suma y escala de FA, en el segundo año.
+  - El niño de 4 va AL MISMO PASO que el de 6 (no aceptó un calendario aparte).
+  - Dos o tres piezas nuevas por nivel, y las viejas vuelven. Nivel 10: traerle tres músicas de nuestra tierra para oír.
+  - Haydn y la abuela que canta: sí, los dos (se dibujan cuando llegue su turno y él los apruebe).
+  - ACORDES (comentario suyo): «es de lo que más motiva». Desde la 2.1, tríadas en posición básica de DO, con una mano y con las dos al tiempo, haciendo acompañamiento y cantando, con canciones populares y cristianas.
+  - LECTURA: usar piezas de Bartók (Mikrokosmos) y «Bauer» como ejercicios del día a día. Leemos «Bauer» como Beyer, op. 101; falta que lo confirme.
+  - «Todo lo haría un poquito más ambicioso… podemos llegar un poco más lejos, pero dejémoslo planteado así».
+- Mikrokosmos sigue protegido en EE. UU. hasta fin de 2035 y ahí está alojada la app: no entra hasta que Daniel decida. Investigación: `mi-piano-3-proyecto/horizonte/investigacion/4` y `5`. Toda rejilla de acordes está por verificar con partitura.

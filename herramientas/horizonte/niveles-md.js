@@ -13,7 +13,7 @@ Cada nivel: 1–6 descubrimiento · 7–12 construcción · 13–18 desarrollo �
 const clase=r=>+r[4].split('.')[1];
 for(const c of C){
   s+=`\n## ${c.id==='0'?'Preludio':c.id} · ${c.nombre}: ${c.titulo}\n*${c.corazon}*\n`;
-  for(const[t,v]of[['Toca',c.toca],['Lee',c.lee],['Manos',c.manos],['Calentamiento',c.caliente],['Ya solo',c.solo],['Se comprueba',c.prueba],['A los 4 o 5',c.cuatro]])s+=`- **${t}:** ${v}\n`;
+  for(const[t,v]of[['Toca',c.toca],['Lee',c.lee],['Manos',c.manos],['Canta y acompaña',c.canta],['Calentamiento',c.caliente],['Ya solo',c.solo],['Se comprueba',c.prueba],['A los 4 o 5',c.cuatro]])s+=`- **${t}:** ${v}\n`;
   if(c.total)s+=`- **Notas:** ${c.total}${c.solas?`, ${c.solas} sin luz`:''}\n`;
   if(c.nuevas.length)s+=`- **Música que entra en el nivel:** ${c.nuevas.map(([t,v])=>`${t} [${v}]`).join('; ')}\n`;
   const e=c.id==='12.24'?[]:P.filter(r=>r[4]&&+r[4].split('.')[0]===c.n).sort((a,b)=>clase(a)-clase(b));
