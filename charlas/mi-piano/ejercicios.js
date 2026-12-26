@@ -36,9 +36,11 @@ async function sigue(seq,{ej,hab=null,tipo='melodia',guia,luz='todas',alTocar,ay
     if(z>ayuda[0]&&!M.pide(e)){brilla(e);ayudas++;f.ayuda(1)}if(z>ayuda[1])brilla(e,true);await pide(z)}
   M.oir(null);brilla(-1);await suelto();turno(null);cierraFila();return{mal,ayudas,solas:prim.filter(Boolean).length,todo:!mal&&!ayudas}}
 /* eco: el maestro toca con la tecla encendida, el niño repite. Dos intentos; en el segundo la luz guía */
+/* Tic canta la nota (ti-60…ti-72, canta-tic.py), junto con el piano. Todo suena en su octava: si la frase va arriba o abajo, `sube` la trae a su voz */
+function ticCanta(n,d,at,sube=0){const k='ti-'+(n+sube);if(!M.buf[k])return null;const s=son(k,'voz',Math.max(now(),at-.1),.75);S.habla={k,q:'t',t0:at-.1};s.g.gain.setTargetAtTime(0,at+d*.95,.05);return s}
 async function eco(seq,{ej,hab,T=.52,v=.8,luz=false,muestra=true,largo=false,canta=false,marca,respiro=null}={}){
   /* respiro [i,golpes]: en la muestra, una pausa después de la nota i, para que se oigan dos partes */
-  /* canta: Bach dice tan, tan, taaan, afinado y junto con el piano */const voz=(n,d,at)=>{const k=(d>=2?'taan-':'tan-')+n;if(!canta||!M.buf[k])return null;const s=son(k,'voz',at-.04,.8);if(d>=2)s.g.gain.setTargetAtTime(0,at+d*T*.97,.05);return s};
+  /* canta: Bach dice tan, tan, taaan, afinado y junto con el piano */const bajo=Math.min(...seq.map(x=>x[0]).filter(Boolean)),sube=bajo>=72?-12:bajo<60?12:0;const voz=(n,d,at)=>{if(canta==='tic')return ticCanta(n,d*T,at,sube);const k=(d>=2?'taan-':'tan-')+n;if(!canta||!M.buf[k])return null;const s=son(k,'voz',at-.04,.8);if(d>=2)s.g.gain.setTargetAtTime(0,at+d*T*.97,.05);return s};
   let deNuevo=0;
   for(let vez=0;vez<2;vez++){
     if(muestra||vez||deNuevo){turno('maestro');await dorm(.25);let t=now()+.05;seq.forEach(([n,d],i)=>{if(!n)programa(t,()=>puno(d*T));else{toca(n,t,d*T*(d>=2?.96:.9),v);voz(n,d,t)}if(largo&&d>=2){programa(t,()=>llena(n,d*T*.94));programa(t+d*T*1.02,vacia)}if(marca){programa(t,()=>marca(i,'suena'));programa(t+d*T*.9,()=>marca(i,''))}t+=d*T;if(respiro&&respiro[0]===i)t+=respiro[1]*T});await hasta(t-.08)}
@@ -183,4 +185,4 @@ const ORLA=(x,y)=>`<g transform="translate(${x} ${y})" fill="none" stroke="#c997
 /* pluma: escribe siguiendo puntos [x,y,t] del cuaderno */
 const pluma=(P,at)=>{const pl=([x,y])=>`translate(${x-3}px,${y-226}px)`,t0=P[0][2],T=P[P.length-1][2]-t0;const a=anim('#pluma',P.map(p=>({transform:pl(p),opacity:p[3]??1,offset:(p[2]-t0)/T})),{d:T,easing:'linear'});return a};
 S.vezLibre=0;
-return{puno,presenta,llega,invita,NOM,COL,nom,libres,sigue,eco,imita,ticSigue,pulso,sosten,fraseTic,papel,sinPapel,marca,frase,bolitas,tarjetas,DER,IZQ,obra,get mel(){return OB.mel},callado,abreYa:pideYa,partitura,pagina,limpiaPartitura,cancion,aTempo,trozo,postura,lapiz,avisa,ORLA,pluma,nota,clave,grave}})();
+return{ticCanta,puno,presenta,llega,invita,NOM,COL,nom,libres,sigue,eco,imita,ticSigue,pulso,sosten,fraseTic,papel,sinPapel,marca,frase,bolitas,tarjetas,DER,IZQ,obra,get mel(){return OB.mel},callado,abreYa:pideYa,partitura,pagina,limpiaPartitura,cancion,aTempo,trozo,postura,lapiz,avisa,ORLA,pluma,nota,clave,grave}})();
