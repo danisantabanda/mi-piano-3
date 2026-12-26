@@ -98,3 +98,6 @@ l2/1-organo 2026-12-15-l2-sketch-organo-a682f9ba (letras falsas de la madera bor
 
 ## 1.4 Los cinco hermanos (25-dic)
 mi-piano/a/hermanos-1 2026-12-26-cinco-hermanos-1b-a4d74d25; hermanos-3 …-2-b2b14c33; hermanos-2 = la 1 con solo el azul cantando (código); hermanos-4 …-3b-073c513e.
+
+## 1.5 La carta (25-dic)
+mi-piano/a/carta.webp 2026-12-26-carta-himno-1c2651d8

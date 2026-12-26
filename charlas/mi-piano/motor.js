@@ -148,7 +148,12 @@ const solo=f=>{if(S.mirar)f().catch(e=>{if(!(e instanceof Fuera))console.error(e
 function toca(n,at,d,v=.8,luz=true){if(luz&&S.salta)salta(n,at);programa(at,t=>{const s=S.organo?organo(n):piano(n,v);if(s.corta)programa(t+d,()=>s.corta());else{s.g.gain.setTargetAtTime(0,t+d,.14);s.stop(t+d+.9)}if(luz&&tec[n])tec[n].classList.add('abajo')});if(luz)programa(at+d-.07,()=>{if(tec[n]&&!viv[n])tec[n].classList.remove('abajo')})}
 /* ---------- voces ---------- */
 const TX={},GAN={};let turnoVoz=0;
-async function dice(k,extra=.25,q){q=q||(/^[FJLN]-/.test(k)||k==='yuju'?'t':k.startsWith('mz-')?'m':'b');S.cara=q;const i=$('#cart i');i.className=q==='t'?'t':'';CARA(i,`a/${q}-cerrada.webp`);const h=S.habla={k,q,t0:now()+.05,n:++turnoVoz};h.s=son(k,'voz',h.t0,GAN[k]||1);if(TX[k]){$('#cart span').textContent=TX[k];$('#cart').classList.add('on')}await hasta(h.t0+buf[k].duration+extra);if(h.n===turnoVoz)$('#cart').classList.remove('on')}
+/* el letrero nunca tapa una cara (Daniel, 25-dic): si la caja cae sobre la cabeza de alguien, se corre a un lado */
+const caras=()=>{const L=[];for(const q in GENTE){const z=GENTE[q].z;if(z.o)L.push([z.x-145*z.s,z.y-905*z.s,z.x+145*z.s,z.y-580*z.s])}if(K.on){const a=K.de?K.a:K;L.push([a.x-112*a.z,a.y-120*a.z,a.x+112*a.z,a.y+95*a.z])}return L};
+function aparta(){const c=$('#cart'),e=c.style;e.transition='none';e.left=e.maxWidth='';void c.offsetWidth;const F=caras(),caja=()=>[c.offsetLeft-40,c.offsetTop,c.offsetLeft+c.offsetWidth,c.offsetTop+c.offsetHeight],pisa=()=>{const [a,b,x,y]=caja();return F.filter(f=>a<f[2]&&x>f[0]&&b<f[3]&&y>f[1])};
+  const t=pisa();if(t.length){/* los huecos entre caras, el más ancho primero */const H=[];let u=4;for(const f of [...F].sort((p,q)=>p[0]-q[0]).concat([[1596,0,1596,0]])){if(f[0]-u>520)H.push([u+62,f[0]-u-84]);u=Math.max(u,f[2])}let ok=false;for(const [l,w] of H.sort((p,q)=>q[1]-p[1])){e.left=l+'px';e.maxWidth=Math.min(1080,w)+'px';if(!pisa().length){ok=true;break}}if(!ok){e.left=e.maxWidth='';(window.__tapa=window.__tapa||[]).push([S.act+1,$('#cart span').textContent])}}
+  void c.offsetWidth;e.transition=''}
+async function dice(k,extra=.25,q){q=q||(/^[FJLN]-/.test(k)||k==='yuju'?'t':k.startsWith('mz-')?'m':'b');S.cara=q;const i=$('#cart i');i.className=q==='t'?'t':'';CARA(i,`a/${q}-cerrada.webp`);const h=S.habla={k,q,t0:now()+.05,n:++turnoVoz};h.s=son(k,'voz',h.t0,GAN[k]||1);if(TX[k]){$('#cart span').textContent=TX[k];aparta();$('#cart').classList.add('on')}await hasta(h.t0+buf[k].duration+extra);if(h.n===turnoVoz)$('#cart').classList.remove('on')}
 /* si el niño ya tocó, la voz se retira con suavidad */
 function calla(){const h=S.habla;S.habla=null;turnoVoz++;$('#cart').classList.remove('on');if(h)try{h.s.g.gain.setTargetAtTime(0,now(),.07);h.s.stop(now()+.4)}catch(e){}}
 /* ---------- registro ---------- */
@@ -162,7 +167,7 @@ function limpia(){vuelta++;$("#esc").classList.remove("velas","letrero-alto");pr
 /* ---------- correr una clase ---------- */
 let pedido=0;
 async function prepara(c){await Promise.all([carga(c.packs),...(c.fotos||[]).map(foto),...(c.gente||[]).map(viste)]);Object.assign(TX,c.tx||{})}
-async function corre(c,i=0,{alMomento,fin}={}){const mio=++pedido;S.clase=c;await prepara(c);if(mio!==pedido)return;S.pausa=false;limpia();c.limpia&&c.limpia();S.ini=now();host.classList.add('ve');medir();await new Promise(r=>setTimeout(r,30));if(mio!==pedido)return;
+async function corre(c,i=0,{alMomento,fin}={}){const mio=++pedido;S.clase=c;await prepara(c);if(mio!==pedido)return;S.pausa=false;limpia();S.firme=!!c.firme;c.limpia&&c.limpia();S.ini=now();host.classList.add('ve');medir();await new Promise(r=>setTimeout(r,30));if(mio!==pedido)return;
   try{for(let k=i;k<c.moms.length;k++){S.act=k;S.salto=k===i;alMomento&&alMomento(k);await c.moms[k][1](S.salto);cierraFila()}S.act=-1;fin&&fin()}catch(e){if(!(e instanceof Fuera))throw e}}
 function para(){pedido++;limpia();S.act=-1;S.clase=null}
 async function pausar(v=!S.pausa){if(!ac)return;S.pausa=v;host.getAnimations({subtree:true}).forEach(a=>v?a.playState==='running'&&(a.pause(),a.p=1):a.p&&(a.p=0,a.play()));if(v)await ac.suspend();else await ac.resume()}

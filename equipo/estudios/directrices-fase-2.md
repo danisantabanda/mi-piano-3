@@ -99,3 +99,12 @@ Estrellita: 1.1, 1.2, **descansa en la 1.3**, vuelve por turnos en la 1.4 y desc
 - Lectura: patrones por pasos, a 70 por minuto o menos, y cada uno tres veces (eco y dos lecturas).
 - Los silencios largos no se practican dentro de una canción que ya conocen: esa va de corrido.
 - Lo que va dentro de una página nunca toca el marco.
+
+## De la 1.5 (Daniel, 25-dic)
+- **El calentamiento empieza respirando:** `E.postura([['respira','p05'],['espalda','espalda'],['mano','mano']])` (con Tic, `F-respira`). La burbuja crece al tomar aire y se achica al soltarlo, dos veces.
+- **La clase no sigue si salió mal o no se hizo:** toda clase nueva lleva `firme:true`. La nota equivocada no avanza y se enciende la correcta; con Tic cuentan solo las notas correctas y, si no salió la mitad en dos intentos, se toca sin pulso y con luz. La 1.1, la 1.2, la 1.3 y la 0.1, aprobadas, no lo tienen.
+- **El letrero nunca tapa una cara:** lo resuelve el motor (`aparta`). El medidor avisa «LETRERO SOBRE UNA CARA».
+- Antes de tocar con Tic: quién es, qué se oye, qué se enciende y cuándo se empieza; el maestro lo muestra una vez con el pulso.
+- Todo repaso lleva ayuda y partitura. La mano izquierda se escribe en clave de sol con un 8 debajo (`octava:true` en la obra).
+- El nombre de Beethoven se graba escribiendo «Lúdvig fan Bétoven»; en pantalla, «Ludwig van Beethoven».
+- La carta con sello (`a/carta.webp`, id 2026-12-26-carta-himno-1c2651d8) abre y cierra la 1.5: Beethoven quiere oír su himno.

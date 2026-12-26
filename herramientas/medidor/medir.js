@@ -148,6 +148,8 @@ async function medir(nav, id, tipo) {
   const d = await page.evaluate(() => ({ toques: window.__toques, ini: window.__ini, ahora: performance.now() / 1000, reg: JSON.parse(localStorage.getItem('mi-piano-registro-v1') || '{"filas":[]}'), donde: (document.querySelector('#moms .on') || {}).textContent,
     /* si se atascó: qué se veía */
     pantalla: (() => { const c = window.__a && __a.cur, r = c && c.h.shadowRoot, k = c && c.teclas && c.teclas(); return { escena: c ? c.num : null, letrero: ((r || document).querySelector('#cart span') || {}).textContent || '', encendidas: Object.keys((k && k.tec) || M.tec || {}).filter(n => ((k && k.tec) || M.tec)[n].classList.contains('pide')).map(Number) }; })() }));
+  /* letreros que quedaron encima de una cara: no debe haber ninguno */
+  const tapa = await page.evaluate(() => window.__tapa || []); if (tapa.length) console.log(id, tipo, 'LETRERO SOBRE UNA CARA', JSON.stringify(tapa));
   await ctx.close();
   return { id, tipo, completa: !!fin, seg: (fin ? fin.fin.seg : d.ahora - d.ini), atascoEn: fin ? null : d.donde, pantalla: fin ? null : d.pantalla, toques: d.toques.map(x => ({ t: +(x.t - d.ini).toFixed(2), n: x.n, aviso: x.aviso })), filas: d.reg.filas, rescates, errores: [...new Set(errores)] };
 }

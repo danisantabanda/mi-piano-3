@@ -27,4 +27,4 @@ OBRAS.himno={k:'himno',met:4,fin:32,vuelta:999,doble:.42,hab:'himno',mel:[[64,0,
 OBRAS.himnoBajo={...OBRAS.himno,k:'himnoBajo',doble:0,hab:'himno-izq',mel:OBRAS.himno.mel.map(([n,q,d])=>[n-12,q,d]),acc:[]};
 OBRAS.himnoAlto={...OBRAS.himno,k:'himnoAlto',doble:0,hab:'himno-alto',mel:OBRAS.himno.mel.map(([n,q,d])=>[n+12,q,d])};
 /* la canción de la luna con la mano izquierda: suena también en su sitio, una octava arriba */
-OBRAS.lunaBajo={...OBRAS.luna,k:'lunaBajo',doble:.5,hab:'luna-izq',mel:OBRAS.luna.mel.map(([n,q,d])=>[n-12,q,d])};
+OBRAS.lunaBajo={...OBRAS.luna,k:'lunaBajo',octava:true,doble:.5,hab:'luna-izq',mel:OBRAS.luna.mel.map(([n,q,d])=>[n-12,q,d])};
