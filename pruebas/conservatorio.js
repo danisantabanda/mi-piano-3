@@ -191,43 +191,8 @@ const STUB = () => {
   await pg.click('#anotar'); await pg.fill('#modal-que', '1 y 2a'); await pg.click('#modal-ok');
   await pg.waitForFunction(async () => (await CONS.bd.todos('intentos')).some(i => i.modo === 'libre'));
 
-  // ---- primera vista ----
-  await pg.goto(BASE + '#lectura'); await pg.waitForSelector('#nuevo'); await foto('08-escalera');
-  await pg.fill('#tempo', '120'); await pg.locator('#tempo').blur(); await pg.click('#nuevo');
-  await pg.waitForSelector('#hoja g.measure'); await pg.waitForSelector('#ya'); await foto('09-primera-vista-mirar');
-  await pg.click('#ya');
-  const esp2 = await pg.evaluate(() => CONS._tarea.esperadas());
-  await pg.evaluate(l => __midi.aTempo(l), esp2);
-  await espera(2000 + 2000 * 2.5); await foto('10-primera-vista-tocando');
-  await pg.waitForSelector('#informe', { timeout: 40000 });
-  const v1 = (await bd('intentos')).find(i => i.modo === 'vista');
-  assert(v1.primeraVista && v1.mal === 0 && v1.bien === esp2.length && v1.paradas === 0, JSON.stringify(v1));
-  assert.strictEqual(await pg.textContent('#seguir'), 'Subir a E4');
-  await foto('11-primera-vista-informe');
-  // tocar mal: casi nada → baja de peldaño, y el ejercicio es otro
-  await pg.click('#seguir'); await pg.waitForSelector('#ya'); await foto('12-primera-vista-e4'); await pg.click('#ya');
-  const esp3 = await pg.evaluate(() => CONS._tarea.esperadas());
-  await pg.evaluate(l => __midi.aTempo(l.slice(0, 3)), esp3);
-  await pg.waitForSelector('#informe', { timeout: 40000 });
-  const vistas = (await bd('intentos')).filter(i => i.modo === 'vista').sort((a, b) => a.fecha < b.fecha ? -1 : 1);
-  assert.strictEqual(vistas.length, 2); assert(vistas[1].paradas >= 1 && vistas[1].mal > 0, JSON.stringify(vistas[1]));
-  assert.notStrictEqual(vistas[0].semilla, vistas[1].semilla);
-  assert.strictEqual(await pg.textContent('#seguir'), 'Bajar a E3');
-
-  // los ocho peldaños: compases completos, y Verovio los abre
-  const malos = await pg.evaluate(async () => {
-    const G = CONS.generador, malos = [];
-    for (let p = 1; p <= 8; p++) for (let s = 1; s <= 150; s++) {
-      const ej = G.ejercicio(p, s % 2 ? 4 : 8, s * 7919 + p);
-      for (const mano of [ej.der, ej.izq]) if (mano) mano.forEach((c, i) => { if (c.reduce((a, e) => a + e.dur, 0) !== 8 || c.some(e => Number.isNaN(e.nota))) malos.push(`E${p} s${s} c${i}`); });
-      if (s <= 3) { const m = await CONS.partitura.abrir(G.xml(ej), 1400, 60); if (m.compases.length !== ej.compases) malos.push('E' + p + ' compases'); }
-    }
-    return malos;
-  });
-  assert.deepStrictEqual(malos, []);
-  for (const p of [5, 6, 7, 8]) {
-    await pg.click('a[data-ruta="noche"]'); await ir('lectura'); await pg.click(`[data-peldano="${p}"]`); await pg.click('#nuevo'); await pg.waitForSelector('#ya'); await foto('13-peldano-E' + p);
-  }
+  // ---- lectura continua: la sesión completa se prueba en pruebas/lectura-sesion.js ----
+  await pg.goto(BASE + '#lectura'); await pg.waitForSelector('#sentarme-leer'); await foto('08-lectura-continua');
 
   // ---- sesión, registro y copia ----
   await ir('noche'); await pg.waitForSelector('#sentarme'); await pg.click('#sentarme');
