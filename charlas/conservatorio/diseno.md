@@ -42,8 +42,8 @@ Los demás compositores (Schumann, Chopin, Satie, Debussy) empiezan como retrato
 ## Una sesión de 30 minutos
 1. **Entrar (10 segundos).** La cámara pasa por la guitarra y llega al piano. Aparece la hoja de la noche: dónde quedó y los cinco momentos.
 2. **Preparar, 3′.** Respira y calienta. Casi sin pantalla.
-3. **Técnica, 5′.** Un patrón y para qué sirve, en una línea.
-4. **Leer, 10′.** El centro de la noche. Todo se apaga menos la hoja.
+3. **Leer, 10′.** El centro de la noche, con la cabeza fresca. Todo se apaga menos la hoja.
+4. **Técnica, 5′.** Un patrón y para qué sirve, en una línea.
 5. **Repertorio, 9′.** Pocos compases, bien trabajados.
 6. **Entender, 3′.** Se sienta en la silla: una idea sobre lo que acaba de tocar.
 7. **Cerrar.** Una frase de lo que pasó, su propia nota si quiere dejarla y qué abre mañana. La lámpara se apaga. Si quiere seguir, no se apaga nada.
