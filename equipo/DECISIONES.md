@@ -210,3 +210,9 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
   - LECTURA: usar piezas de Bartók (Mikrokosmos) y «Bauer» como ejercicios del día a día. Leemos «Bauer» como Beyer, op. 101; falta que lo confirme.
   - «Todo lo haría un poquito más ambicioso… podemos llegar un poco más lejos, pero dejémoslo planteado así».
 - Mikrokosmos sigue protegido en EE. UU. hasta fin de 2035 y ahí está alojada la app: no entra a la app ni al repositorio. Daniel ya tiene su PDF (25-dic, 23:06): se puede transcribir en privado por tandas, con el archivo solo en sus equipos y la app abriéndolo desde ahí («abrir mi música», por construir; propuesto por el Cerebro a su pregunta). Mientras tanto, se lee de su copia en el atril. Investigación: `mi-piano-3-proyecto/horizonte/investigacion/4` y `5`. Toda rejilla de acordes está por verificar con partitura.
+
+## 25-dic-2026 (23:21 Bogotá) · La biblioteca musical (encargo, sin decidir)
+- Daniel pide investigar y proyectar una biblioteca compartida entre Atril, Mi Piano y El Conservatorio (mensaje `cmsg_019dLx5fuF4wCjbR1UsQgryoHvYWkhwXhBQJXmgNqfZc5V`), en paralelo y sin detener los demás frentes. Prioridad: MusicXML. Quizás un MCP propio, BIBLIOTECARIO.
+- Primero: investigación, arquitectura, inventario de fuentes y recomendación. Después, una prueba pequeña con partituras autorizadas. No acumular descargas.
+- Fijado por él: cada obra lleva compositor, edición, dificultad, habilidades, procedencia y licencia; se separa lo de su estudio personal de lo que La Academia puede distribuir; no se eluden restricciones de las fuentes.
+- Marco del Cerebro: `mi-piano-3-proyecto/biblioteca/orientacion-del-cerebro.md`.
