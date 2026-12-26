@@ -213,7 +213,7 @@ const STUB = () => {
   await ir('noche'); await pg.waitForSelector('#sentarme-a-leer');
   await ir('registro'); await pg.waitForSelector('.sentada');
   const lineas = await pg.locator('.sentada summary').allTextContents();
-  assert.deepStrictEqual(lineas.map(t => t.replace(/^.*?· /, '')), ['2 hojas · 30 min · sin soltar el pulso en ninguna', '1 hoja · 1 min · sin soltar el pulso', '2 hojas · 2 min · sin soltar el pulso en 1'], JSON.stringify(lineas));
+  assert.deepStrictEqual(lineas.map(t => t.replace(/^.*?· /, '')), ['2 hojas · 30 min · el pulso, firme en todas', '1 hoja · 1 min · el pulso, firme', '2 hojas · 2 min · el pulso, firme en 1 de 2'], JSON.stringify(lineas));
   assert(!/semilla/i.test(await pg.textContent('#registro')));
   await pg.click('.sentada summary >> nth=0'); await foto('15-registro');
   await pg.click('.sentada[open] .ver-hoja >> nth=0'); await pg.waitForSelector('#hoja g.measure'); await foto('15b-ver-la-hoja');
