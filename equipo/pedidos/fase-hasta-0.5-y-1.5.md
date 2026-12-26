@@ -36,9 +36,11 @@ en producción → revisada por el Guardián → para Daniel → aprobada por Da
 | Clase | Estado |
 |---|---|
 | 0.1, 1.1, 1.2 | aprobadas |
-| 1.3 | Daniel la probó y comentó (25-dic); ajustes aplicados; sin aprobar |
-| 0.2 | Daniel la está probando (25-dic) |
-| 0.3, 0.4, 0.5, 1.4, 1.5 | para Daniel; con los ajustes de la 1.3 donde aplican |
+| 0.2, 0.3, 0.4, 0.5, 1.3 | comentadas por Daniel (25-dic); ajustes aplicados; sin aprobar |
+| 1.4, 1.5 | para Daniel; sin comentar |
+
+Notas pedidas hoy (Diseño, 25-dic): 0.1 = 127 · 0.2 = 214 · 0.3 = 195 · 0.4 = 238 · 0.5 = 252 · 1.1 = 295 · 1.2 = 352 · 1.3 = 316. Reemplaza los totales de la matriz.
+Por cuidar: la 0.3 queda debajo de la 0.2, y la 1.3 debajo de la 1.2.
 
 Directrices de Diseño: `fase-2/directrices-fase-2.md`. Matriz: `progresion-musical.md` §3.
 
