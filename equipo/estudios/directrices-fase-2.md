@@ -92,3 +92,10 @@ Estrellita: 1.1, 1.2, **descansa en la 1.3**, vuelve por turnos en la 1.4 y desc
 - **Acercamientos a Tic** (0.3 y 0.5): cuando saluda, cuenta un secreto o celebra, grande y sin teclado; el letrero baja (`cerca()` y `alto()` en `c-0-5.js`).
 - Si la obra la empieza el maestro, la orden es «Yo empiezo. Escucha, y espera tu turno» (`F-espera`), nunca «Sigue la luz».
 - Toda obra lleva partitura, también en los Preludios.
+
+## De la 1.4 (Daniel, 25-dic)
+- **Toda clase lleva una historia que engancha**, al comienzo, y vuelve en el centro y en el cierre. En la 1.4, los cinco hermanos de la mano: tres ya tienen su canción y los dos pequeños, no (`a/hermanos-1…4.webp`, mismo encuadre, solo cambian las caras).
+- Una obra nueva se aprende **por pedacitos de cuatro notas**: el maestro toca, el niño repite, se juntan, y al final completa. Con luz y número de dedo.
+- Lectura: patrones por pasos, a 70 por minuto o menos, y cada uno tres veces (eco y dos lecturas).
+- Los silencios largos no se practican dentro de una canción que ya conocen: esa va de corrido.
+- Lo que va dentro de una página nunca toca el marco.

@@ -95,3 +95,6 @@ posturas/sarah-pies 2026-12-08-Sarah-exactamente-la-de-la-f97fa4b3; sarah-mano �
 
 ## Sketches del libro (15-dic)
 l2/1-organo 2026-12-15-l2-sketch-organo-a682f9ba (letras falsas de la madera borradas); l2/2-tecla-vela 2026-12-15-l2-sketch-tecla-vela-225e1059.
+
+## 1.4 Los cinco hermanos (25-dic)
+mi-piano/a/hermanos-1 2026-12-26-cinco-hermanos-1b-a4d74d25; hermanos-3 …-2-b2b14c33; hermanos-2 = la 1 con solo el azul cantando (código); hermanos-4 …-3b-073c513e.

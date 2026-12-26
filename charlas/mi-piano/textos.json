@@ -332,5 +332,17 @@
  "L-susto":"¡Qué susto! ¿Lo hacemos otra vez?",
  "L-ultima":"La última. Bien suavecito, hasta la sorpresa.",
  "F-espera":"Yo empiezo. Escucha, y espera tu turno.",
- "N-secreto":"Ven, acércate. Te cuento un secreto. En el piano hay una nota que tiene su propia casita."
+ "N-secreto":"Ven, acércate. Te cuento un secreto. En el piano hay una nota que tiene su propia casita.",
+ "P-cuento":"Te voy a contar un cuento. En una mano vivían cinco hermanos. Tres ya tenían su canción: DO, RE y MI.",
+ "P-asoman":"Pero los dos pequeños, no. Se asomaban, y escuchaban. ¿Y nosotros, cuándo?",
+ "P-ayudamos":"¿Les ayudamos? Hoy les toca a ellos.",
+ "P-elcinco":"El más pequeño, el cinco, toca SOL.",
+ "P-elcuatro":"Y su hermano, el cuatro, toca FA.",
+ "P-yacantan":"¡Ya cantan los cinco!",
+ "P-pedacitos":"Los cinco hermanos quieren tocar una música completa. Vamos por pedacitos.",
+ "P-este":"Escucha este pedacito, y tócalo.",
+ "P-yeste":"Y ahora, este.",
+ "P-juntalos":"Júntalos. Yo te acompaño.",
+ "P-conluz":"Tócala completa, con la luz. Sin prisa.",
+ "P-dormir":"Los cinco hermanos ya tienen su canción. Y ahora, a dormir."
 }
