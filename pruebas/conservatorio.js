@@ -4,7 +4,7 @@ const { chromium } = require(require('child_process').execSync('npm root -g').to
 const fs = require('fs'), path = require('path'), http = require('http'), assert = require('assert');
 const WEB = path.join(__dirname, '..', 'web'), OUT = process.argv[2] || '/tmp/cons';
 fs.mkdirSync(OUT, { recursive: true });
-const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' };
+const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' };
 const servidor = http.createServer((q, r) => {
   let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
   const f = path.join(WEB, p);
@@ -134,6 +134,50 @@ const STUB = () => {
   await pg.click('#escuchar'); await espera(1200); await pg.click('#escuchar');
   await pg.reload(); await pg.waitForSelector('#hoja g.measure.pendiente');
   assert.strictEqual(await pg.inputValue('#tempo'), '150'); assert.strictEqual(await pg.inputValue('#nota'), 'Como un bajo de vals.');
+
+  // ---- Bartók: solo en Mikrokosmos (aquí, un ejercicio propio con ese nombre) ----
+  assert.strictEqual(await pg.locator('#bartok').count(), 0);
+  const voces = []; pg.on('request', r => { const m = r.url().match(/voces\/lectura\/(.+)\.mp3/); if (m) voces.push(m[1]); });
+  await pg.goto(BASE + '#biblioteca');
+  await pg.setInputFiles('#traer', [{ name: 'Mikrokosmos de prueba.musicxml', mimeType: 'application/xml', buffer: Buffer.from(XML.replace(/<work>.*<\/work>/, '')) }]);
+  await pg.click('.lomo[data-nombre="Mikrokosmos de prueba"] .abrir'); await pg.waitForSelector('#bartok[data-frases]');
+  const dice = () => pg.getAttribute('#bartok', 'data-frases');
+  assert.strictEqual(await dice(), 'bk-empezar bk-mira');
+  await pg.waitForFunction(() => ['1', '2'].includes(document.querySelector('#bartok .at-cara').dataset.boca)); await foto('19-bartok-antes');
+  // al empezar se calla, y no vuelve a hablar mientras toca
+  await pg.click('#empezar'); await espera(500); const antesDeTocar = voces.length;
+  const tocarBien = () => pg.evaluate(async () => { let k = 0; while (CONS._tarea.esperadas().length && k++ < 60) { const e = CONS._tarea.esperadas(); e.forEach(m => __midi.on(m)); e.forEach(m => __midi.off(m)); await new Promise(r => setTimeout(r, 40)); } });
+  await espera(1500); assert.notStrictEqual(await pg.evaluate(() => document.querySelector('#bartok .at-cara').dataset.boca), '2');
+  assert.strictEqual(voces.length, antesDeTocar);
+  await tocarBien(); await pg.waitForSelector('#bartok[data-frases="bk-bien"]'); await espera(1000); assert(voces.includes('bk-bien')); await foto('20-bartok-despues');
+  await pg.click('#mano-d'); assert.strictEqual(await dice(), 'bk-der');
+  await pg.click('#mano-a'); assert.strictEqual(await dice(), 'bk-juntas');
+  // con la voz apagada queda escrito, y así sigue al volver
+  await pg.click('#bartok-voz'); const calladas = voces.length;
+  await pg.click('#empezar'); await tocarBien(); await pg.waitForSelector('#bartok[data-frases="bk-cantar"]'); await espera(1000);
+  assert.strictEqual(voces.length, calladas);
+  await pg.reload(); await pg.waitForSelector('#bartok[data-frases]'); assert.strictEqual(await pg.textContent('#bartok-voz'), 'Voz apagada');
+  // qué dice según la partitura y según las pasadas
+  const reglas = await pg.evaluate(() => {
+    const B = CONS.bartok, nota = (q, midi, mano) => ({ q, dur: 1, midi, mano });
+    const mod = (der, izq) => ({ orden: der.map((c, k) => ({ c: k, dur: 4, notas: [...c.map((m, j) => m && nota(j, m, 'd')), ...izq[k].map((m, j) => m && nota(j, m, 'i'))].filter(Boolean) })) });
+    const X = [60, 62, 64, 65], Y = [67, 65, 64, 62], O = [0, 0, 0, 0], abajo = c => c.map(m => m - 24);
+    const f = (d, i) => Object.entries(B.forma(mod(d, i))).filter(x => x[1]).map(x => x[0]).join();
+    const pas = (x, dias = 0) => Object.assign({ fecha: new Date(Date.now() - dias * 864e5).toISOString(), completo: true, bien: 20, mal: 0, paradas: 0, modo: 'tempo', mano: 'a', compases: '1–4', porCompas: [1, 2, 3, 4].map(n => ({ n: String(n), bien: 5, mal: 0, ritmoMal: 0 })) }, x);
+    const con = (...m) => m.map((mal, k) => ({ n: String(k + 1), bien: 5, mal, ritmoMal: 0 }));
+    const d = (...s) => { const r = B.despues({ suyas: s, todo: true }); return r && r.id + (r.compas || ''); };
+    const nada = { }; const a = (...s) => B.antes({ suyas: s, todas: [pas({})], forma: nada }).join();
+    return {
+      unisono: f([X, Y], [abajo(X), abajo(Y)]), separan: f([X, Y], [abajo(X), [43, 45, 47, 48]]), sigue: f([X, Y, O], [O, abajo(X), abajo(Y)]), repite: f([X, X], [O, O]), nada: f([X, Y], [[48, 47, 45, 43], [43, 47, 48, 50]]),
+      nueva: a(), dias: a(pas({}, 4)),
+      incompleta: d(pas({ completo: false })), pedazo: d(pas({ mal: 4, porCompas: con(0, 4, 0, 0) })), despacio: d(pas({ mal: 10, porCompas: con(3, 3, 2, 2) })), pocas: d(pas({ mal: 2, porCompas: con(1, 1, 0, 0) })),
+      vuelve: d(...[1, 2, 3].map(() => pas({ mal: 10, porCompas: con(3, 3, 2, 2) }))), largo: d(pas({ porCompas: [{ n: '1', bien: 20, mal: 0, ritmoMal: 8 }] })), ya: d(pas({}, 1), pas({})), leyendo: d(pas({}), pas({}), pas({}), pas({})), callado: d(pas({}), pas({}), pas({}), pas({}), pas({})),
+      sinTexto: ['empezar', 'mira', 'dias', 'repite', 'cambia', 'frases', 'alta', 'descansa', 'dentro', 'unisono', 'separan', 'sigue', 'ya', 'bien', 'cantar', 'sinmirar', 'leyendo', 'vuelve', 'pedazo', 'despacio', 'largo', 'der', 'izq', 'juntas'].filter(x => !CONS.FRASES['bk-' + x])
+    };
+  });
+  assert.deepStrictEqual(reglas, { unisono: 'unisono', separan: 'separan', sigue: 'sigue', repite: 'repite', nada: '', nueva: 'bk-mira,bk-frases', dias: 'bk-dias', incompleta: null, pedazo: 'bk-pedazo2', despacio: 'bk-despacio', pocas: null, vuelve: 'bk-vuelve', largo: 'bk-largo', ya: 'bk-ya', leyendo: 'bk-leyendo', callado: null, sinTexto: [] });
+  await pg.goto(BASE + '#biblioteca'); await pg.click('.lomo[data-nombre="Mikrokosmos de prueba"] .borrar'); await pg.click('#modal-ok');
+  await pg.waitForFunction(() => document.querySelectorAll('.lomo').length === 3);
 
   // .mxl
   await pg.goto(BASE + '#biblioteca'); await pg.click('.lomo[data-nombre="comprimida"] .abrir'); await pg.waitForSelector('#hoja g.measure');
