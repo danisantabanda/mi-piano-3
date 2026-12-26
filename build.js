@@ -9,3 +9,6 @@ fs.writeFileSync(path.join(WEB, 'index.html'), '<!doctype html><meta charset="ut
 // el piano Salamander (≈ 9 MB): la clase lo pide en ../piano-datos.js
 fs.copyFileSync(path.join(__dirname, 'clase', 'piano', 'piano-datos.js'), path.join(WEB, 'piano-datos.js'));
 require('./clase/build-clase.js');
+// El Conservatorio (estudio de Daniel): archivos estáticos, se publican tal cual en conservatorio/
+fs.rmSync(path.join(WEB, 'conservatorio'), { recursive: true, force: true });
+fs.cpSync(path.join(__dirname, 'conservatorio'), path.join(WEB, 'conservatorio'), { recursive: true });
