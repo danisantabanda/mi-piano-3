@@ -27,12 +27,19 @@ CONS.mmss = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + '
 CONS.NOMBRE_MANO = { d: 'mano derecha', i: 'mano izquierda', a: 'las dos manos' };
 CONS.NOMBRE_MODO = { paso: 'a mi paso', tempo: 'a tempo', vista: 'a primera vista', libre: 'libre (PDF)' };
 
+// Verovio pesa 8 MB: si la descarga se corta, se intenta otra vez antes de rendirse.
 CONS.cargarScript = function (src) {
-  return new Promise((ok, mal) => {
+  const intentar = n => new Promise((ok, mal) => {
     const s = document.createElement('script');
-    s.src = src; s.onload = ok; s.onerror = () => { s.remove(); mal(new Error('No se pudo cargar ' + src)); };
+    s.src = n ? src + (src.includes('?') ? '&' : '?') + 'reintento=' + n : src;
+    s.onload = ok; s.onerror = () => { s.remove(); mal(new Error('No se pudo cargar ' + src)); };
     document.head.appendChild(s);
-  });
+  }).catch(async e => {
+    if (n >= 2) {
+      const causa = await fetch(src, { cache: 'reload' }).then(async r => r.status + ', ' + (await r.arrayBuffer()).byteLength + ' bytes', x => x.message);
+      throw new Error(e.message + ' [' + causa + ']');
+    } return new Promise(r => setTimeout(r, 1000 + 2000 * n)).then(() => intentar(n + 1)); });
+  return intentar(0);
 };
 
 CONS.avisar = function (texto) {
