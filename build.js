@@ -17,5 +17,8 @@ fs.cpSync(path.join(__dirname, 'conservatorio'), path.join(WEB, 'conservatorio')
 {
   const dir = path.join(WEB, 'conservatorio'), html = path.join(dir, 'index.html');
   const huella = f => require('crypto').createHash('sha1').update(fs.readFileSync(path.join(dir, f))).digest('hex').slice(0, 8);
+  // Verovio no está en index.html (se pide al dibujar la primera hoja): su huella va dentro de partitura.js
+  const puente = path.join(dir, 'js', 'partitura.js'), lib = 'lib/verovio-toolkit-wasm.js';
+  fs.writeFileSync(puente, fs.readFileSync(puente, 'utf8').replace(`'${lib}'`, `'${lib}?v=${huella(lib)}'`));
   fs.writeFileSync(html, fs.readFileSync(html, 'utf8').replace(/(src|href)="((?:js|css|lib)\/[^"?]+\.(?:js|css))"/g, (_, a, f) => `${a}="${f}?v=${huella(f)}"`));
 }
