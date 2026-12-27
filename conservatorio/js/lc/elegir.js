@@ -22,8 +22,8 @@
   const dims = () => lc.DIMENSIONES || DIMS;
   const tope = d => (lc.NIVELES && lc.NIVELES[d] && lc.NIVELES[d].max) || 10;
   const acotar = (d, v) => Math.max(1, Math.min(tope(d), v));
-  const propias = p => p === 'd' ? ['melodia', 'ritmo', 'sol', 'extension', 'largo', 'densidad', 'desplazamientos', 'armonia', 'visual', 'tecnica']
-    : p === 'i' ? ['melodia', 'ritmo', 'fa', 'extension', 'largo', 'densidad', 'desplazamientos', 'armonia', 'visual', 'tecnica']
+  const propias = p => p === 'd' ? ['melodia', 'ritmo', 'sol', 'extension', 'densidad', 'desplazamientos', 'armonia', 'visual', 'tecnica']
+    : p === 'i' ? ['melodia', 'ritmo', 'fa', 'extension', 'densidad', 'desplazamientos', 'armonia', 'visual', 'tecnica']
       : p === 'alternas' ? ['coordinacion'] : ['coordinacion', 'independencia']; // por turnos, la independencia no cambia nada
 
   const nueva = () => ({ base: {}, fallos: {}, sinLograr: 0, porCulpa: false, prueba: null, ok: 0, ult: [], ultBase: [], rebaja: null, intentos: 0, enPrueba: 0, promos: 0, buenos: 0, bloqueadas: {}, veces: {} });
@@ -62,7 +62,7 @@
   function dimRebaja(S, p, prueba, culpa) {
     const n = sabidos(S, p);
     if (culpa && culpa !== prueba && n[culpa] > 1) return culpa;
-    const c = ['largo', 'densidad', 'desplazamientos', 'extension', 'armonia', 'visual', 'ritmo', 'melodia', 'sol', 'fa']
+    const c = ['densidad', 'desplazamientos', 'extension', 'armonia', 'visual', 'ritmo', 'melodia', 'sol', 'fa']
       .filter(d => d !== prueba && n[d] > 1).sort((a, b) => n[b] - n[a]);
     return c[0] || 'tempo';
   }
@@ -112,7 +112,7 @@
     const conNovedad = st.prueba && (niv[st.prueba] || 1) > saber[st.prueba];
     if (conNovedad) {
       // un fallo con niveles pedidos más altos (más difícil a mano) no cuenta en contra
-      const pedido = dims().some(d => d !== st.prueba && (niv[d] || 1) > saber[d]);
+      const pedido = dims().some(d => d !== st.prueba && d !== 'largo' && (niv[d] || 1) > saber[d]);
       if (pedido && j !== 'bueno') return;
       st.enPrueba++; st.ult.push(j);
       // tres buenos entre los cuatro últimos: dos aciertos sueltos entre muchos tropiezos no bastan
@@ -138,7 +138,7 @@
       return;
     }
     // ejercicio con lo ya sabido (calibración, refuerzo o repaso)
-    if (dims().some(d => (niv[d] || 1) > saber[d])) return;
+    if (dims().some(d => d !== 'largo' && (niv[d] || 1) > saber[d])) return;
     st.ultBase.push(j);
     if (malos(st.ultBase)) { // ni lo sabido sale: se baja el escalón más alto de la pista
       const culpa = dimDe(x), bajables = propias(p).filter(k => (st.base[k] || 1) > 1);
@@ -163,6 +163,21 @@
       : id === 'man.alternas' ? ['alternas'] : id.startsWith('man.') ? ['juntas'] : ['d', 'i'];
     return c.find(p => abre.includes(p)) || null;
   };
+
+  /* cuántos renglones (de 4 compases) tiene la hoja: va aparte de las demás dificultades. Empieza en 2,
+     sube con 3 buenas de las últimas 4 a ese largo y baja con 2 malas de 3. A dos manos, uno menos. */
+  const filasDe = (r, manos) => manos === 'juntas' ? r - 1 : r;
+  function renglones(lista) {
+    let r = 2, ult = [];
+    lista.forEach(x => {
+      const pm = x.lc.params || {};
+      if (((pm.niveles || {}).largo || 1) !== filasDe(r, pm.manos)) return;
+      ult.push(juzgar(x.lc.resumen));
+      if (ult.slice(-4).filter(v => v === 'bueno').length >= 3 && r < 4) { r++; ult = []; }
+      else if (malos(ult) && r > 2) { r--; ult = []; }
+    });
+    return r;
+  }
 
   function elegir({ perfil, intentos, ajustes, semilla, ahora } = {}) {
     const aj = ajustes || {}, t = ahora === undefined ? Date.now() : lc.perfil.ms(ahora);
@@ -224,6 +239,9 @@
       dims().forEach(d => { if (mas < 0 || mueve.includes(d)) niveles[d] = acotar(d, niveles[d] + mas); });
     }
 
+    // los primeros tres ejercicios de todos son de un renglón
+    niveles.largo = total < 3 ? 1 : acotar('largo', filasDe(renglones(lista), manos));
+
     // tempo automático: sube despacio con lo logrado en la pista y baja cuando cuesta
     const logrado = Object.values(sabidos(S, manos)).reduce((s, v) => s + v - 1, 0);
     let tempo = 56 + Math.floor(logrado / 3) * 2 + mas * 4;
@@ -271,6 +289,6 @@
     return o;
   }
 
-  Object.assign(lc, { elegir, estadoPistas: estado, UMBRALES_ELEGIR: U });
+  Object.assign(lc, { elegir, renglones, estadoPistas: estado, UMBRALES_ELEGIR: U });
   if (nodo) module.exports = lc;
 })(typeof window !== 'undefined' ? window : globalThis);

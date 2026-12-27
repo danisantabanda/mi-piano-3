@@ -109,7 +109,7 @@ CONS.pantallas.registro = async function (raiz) {
       const leidas = del.filter(i => i.modo === 'vista'), estudio = del.filter(i => i.modo !== 'vista');
       lista.append(h('section', {}, h('h2', {}, CONS.fechaLarga(del[0].fecha)),
         h('p', { class: 'suave' }, [leidas.length ? leidas.length + (leidas.length === 1 ? ' hoja leída' : ' hojas leídas') : '', estudio.length ? estudio.length + (estudio.length === 1 ? ' pasada de estudio' : ' pasadas de estudio') : ''].filter(Boolean).join(' · ')),
-        ...CONS.sentadas(leidas).map(sentada), estudio.length ? tabla(estudio) : null));
+        leidas.some(i => i.lc) ? h('p', {}, h('a', { class: 'le-reporte', href: '#reporte/' + CONS.hoy(new Date(del[0].fecha)) }, 'Ver el reporte de la lectura')) : null, ...CONS.sentadas(leidas).map(sentada), estudio.length ? tabla(estudio) : null));
     }
   }
   listar();

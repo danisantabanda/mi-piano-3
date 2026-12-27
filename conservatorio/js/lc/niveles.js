@@ -36,7 +36,7 @@
     ventana: [0, 3, 5, 6, 7, 8],
     densidad: [0, 1, 1.25, 1.5, 2, 2.5, 3, 4],
     alteraciones: [0, 0, 1, 1, 2, 3, 3],
-    largos: [null, [4], [6, 8, 8], [12], [16], [24]],
+    largos: [null, [4], [8], [12], [16], [24]],
     cambio: [0, 0, 2, 4, 7],
     cambios: (nivel, compases) => [0, 0, Math.ceil(compases / 8), Math.ceil(compases / 2), compases][nivel]
   };

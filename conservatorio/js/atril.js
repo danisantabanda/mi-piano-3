@@ -11,10 +11,15 @@ CONS.atril = (function () {
   /* pausa: se contesta con las teclas blancas, en cualquier octava */
   const MENU = [[0, 'DO', 'seguir', 'Seguir'], [2, 'RE', 'lento', 'Más despacio'], [4, 'MI', 'rapido', 'Más rápido'], [5, 'FA', 'mirar-mas', 'Más tiempo para mirar'], [7, 'SOL', 'mirar-menos', 'Menos tiempo'], [9, 'LA', 'voz', 'Voz'], [11, 'SI', 'terminar', 'Terminar por hoy']];
 
-  function abrir(raiz, { alOrden = () => { }, extremos = null, voz = true, bpm = 60, segundos = 15, reloj = null, sigue = null } = {}) {
+  function abrir(raiz, { alOrden = () => { }, extremos = null, voz = true, bpm = 60, segundos = 15, reloj = null, sigue = null, tamano = 2 } = {}) {
     const hoja = h('div', { class: 'at-hoja' }), pie = h('div', { class: 'at-pie' }), velo = h('div', { class: 'at-velo', hidden: true });
     const caja = h('div', { class: 'atril' }, h('div', { class: 'at-mesa' }, hoja), pie, velo);
     raiz.append(caja);
+    let ultimo = null;
+    const letra = h('div', { class: 'at-tamano' }, h('span', {}, 'Tamaño'), h('button', { 'data-tam': '-1', title: 'Más pequeña (tecla -)', onclick: e => { e.currentTarget.blur(); graduar(-1); } }, '−'), h('button', { 'data-tam': '1', title: 'Más grande (tecla +)', onclick: e => { e.currentTarget.blur(); graduar(1); } }, '+'));
+    caja.append(letra);
+    function graduar(d) { const t = Math.max(0, Math.min(4, tamano + d)); if (t === tamano) return; tamano = t; alOrden('tamano', { tamano }); }
+    const repintar = () => { if (vivo && ultimo && fase === 'mirar') acomodar(ultimo); };
     let fase = '', pausado = false, vivo = true, copias = new Map(), manos = null, previo = null;
     let cumplido = false, quieto = false, cierre = null, adelantar = null, tocadas = 0, despertar = null, aprende = null, usa = null;
     const dichas = [];
@@ -85,7 +90,7 @@ CONS.atril = (function () {
       if (b) bpm = b; if (s) segundos = s; usa = notas; callar();
       hoja.classList.add('sale'); await espera(hoja.childElementCount ? 280 : 0);
       if (!vivo) return { motivo: 'salir', segundos: 0, toco: 0 };
-      acomodar(pintar); void hoja.offsetWidth; hoja.classList.remove('sale');
+      ultimo = pintar; acomodar(pintar); void hoja.offsetWidth; hoja.classList.remove('sale');
       const hilo = h('i', {}), num = h('b', {}, String(segundos));
       poner('mirar', h('div', { class: 'at-dato' }, h('span', { class: 'at-compas' }, h('b', {}, compas[0]), h('b', {}, compas[1])), h('span', { class: 'at-tempo' }, compas[1] === 8 && compas[0] % 3 === 0 ? figura(4, true) : figura(compas[1]), '= ' + bpm)),
         h('div', { class: 'at-hilo' }, hilo), h('div', { class: 'at-queda' }, num, h('small', {}, 's')), puntas(aviso() || rotulo));
@@ -168,7 +173,7 @@ CONS.atril = (function () {
     function pausa(motivo) {
       if (pausado || !vivo) return; pausado = true; callar();
       const teclas = MENU.map(([pc, nota, orden, dice]) => h('button', { class: 'at-tecla', 'data-orden': orden, onclick: () => ordenar(orden) }, h('span', {}, orden === 'voz' ? (voz ? 'Sin voz' : 'Con voz') : dice), h('b', {}, nota)));
-      velo.replaceChildren(h('div', { class: 'at-pausa' }, h('h2', {}, motivo === 'silencio' ? texto('x-nooi') : 'Pausa'), h('p', { class: 'at-ajuste' }), h('div', { class: 'at-teclado' }, teclas), h('p', { class: 'at-nota' }, 'Contesta con el piano, en cualquier octava.')));
+      velo.replaceChildren(h('div', { class: 'at-pausa' }, h('h2', {}, motivo === 'silencio' ? texto('x-nooi') : 'Pausa'), h('p', { class: 'at-ajuste' }), h('div', { class: 'at-teclado' }, teclas), h('p', { class: 'at-nota' }, 'Contesta con el piano, en cualquier octava. Tamaño de la hoja: DO♯ más pequeña, RE♯ más grande.')));
       velo.hidden = false; ajuste(); if (voz && motivo === 'silencio') decir(['x-nooi']);
       if (motivo !== 'silencio') alOrden('pausa'); caja.classList.add('en-pausa');
       return new Promise(r => { despertar = r; });
@@ -184,19 +189,20 @@ CONS.atril = (function () {
       alOrden(o, { bpm, segundos, voz });
     }
 
-    /* el cierre espera la respuesta: 'mas', 'siguiente' (si hay sesión en marcha) o 'fin'. Al minuto se cierra solo */
-    async function cerrar({ hojas, minutos, sostuvo = '', sigue: viene = '' }) {
-      const prox = sigue && sigue(), opciones = [[0, 'DO', 'mas', 'Leer otro rato'], [11, 'SI', prox ? 'siguiente' : 'fin', prox ? 'Seguir con ' + prox : 'Listo por hoy']];
+    /* el cierre es el reporte de la jornada (js/reporte.js) y espera la respuesta: 'mas', 'siguiente' (si hay sesión en marcha) o 'fin'.
+       MI oye la mejor hoja y no cierra. A los cuatro minutos sin tocar nada se cierra solo */
+    async function cerrar() {
+      const prox = sigue && sigue(); let R = null, t = 0;
       hoja.classList.add('sale'); await espera(280); hoja.textContent = ''; pie.textContent = ''; fase = 'cerrar'; caja.dataset.fase = 'cerrar';
-      const cara = h('div', { class: 'at-cara', 'data-boca': 0 });
-      return new Promise(ok => {
-        const listo = v => { if (!cierre) return; cierre = null; clearTimeout(t); callar(); ok(v); }, t = setTimeout(() => listo('fin'), 60000);
-        cierre = { opciones, listo };
-        velo.replaceChildren(h('div', { class: 'at-cierre' }, cara, h('h2', {}, prox ? 'Hasta aquí la lectura' : 'Hasta aquí, por hoy'),
-          h('p', { class: 'at-cuentas' }, h('b', {}, hojas), hojas === 1 ? ' hoja nueva' : ' hojas nuevas', h('i', {}), h('b', {}, minutos), minutos === 1 ? ' minuto' : ' minutos'),
-          sostuvo ? h('p', { class: 'at-frase' }, sostuvo) : null, viene ? h('p', { class: 'at-viene' }, 'Lo que sigue: ' + viene) : null,
-          h('div', { class: 'at-teclado' }, opciones.map(o => h('button', { class: 'at-tecla', onclick: () => listo(o[2]) }, h('span', {}, o[3]), h('b', {}, o[1]))))));
-        velo.hidden = false; if (voz) decir(prox ? [] : ['x-fin', 'x-descansa'], cara);
+      return new Promise(async ok => {
+        const listo = v => { if (!cierre) return; clearTimeout(t); callar(); if (v === 'oir') { esperar(); R.oir(); return; } cierre = null; R.callar(); ok(v); };
+        const esperar = () => { t = setTimeout(() => listo('fin'), 240000); };
+        const fin = prox ? 'siguiente' : 'fin';
+        R = await CONS.reporte.armar({ dia: CONS.hoy(), teclas: [['DO', 'Leer otro rato', () => listo('mas')], ['SI', prox ? 'Seguir con ' + prox : 'Listo por hoy', () => listo(fin)]] });
+        if (!R || !vivo) return ok('fin');
+        cierre = { opciones: [[0, 'DO', 'mas'], [4, 'MI', 'oir'], [11, 'SI', fin]], listo }; esperar();
+        velo.replaceChildren(R.caja); velo.hidden = false; await R.listo();
+        if (voz && cierre) decir(prox ? [] : ['x-fin', 'x-descansa'], null);
       });
     }
 
@@ -223,7 +229,7 @@ CONS.atril = (function () {
       if (ev.tipo !== 'on' || !vivo) return;
       if (aprende) return aprende(ev.midi);
       if (cierre) { const o = cierre.opciones.find(m => m[0] === ev.midi % 12); if (o) cierre.listo(o[2]); return; }
-      if (pausado) { const o = MENU.find(m => m[0] === ev.midi % 12); if (o) ordenar(o[2]); return; }
+      if (pausado) { if (ev.midi % 12 === 1 || ev.midi % 12 === 3) return graduar(ev.midi % 12 === 1 ? -1 : 1); const o = MENU.find(m => m[0] === ev.midi % 12); if (o) ordenar(o[2]); return; }
       const g = extremos && ev.midi === extremos.grave, a = extremos && ev.midi === extremos.aguda;
       const tocando = fase === 'contar' || fase === 'tocar';
       if (g && fase === 'leccion') { quieto = true; return; }
@@ -234,7 +240,8 @@ CONS.atril = (function () {
     function tecla(e) {
       if (e.repeat || !vivo) return;
       if (cierre) { if (e.code === 'Escape' || (e.code === 'Enter' && !e.target.closest('button'))) { e.preventDefault(); cierre.listo(cierre.opciones[1][2]); } return; }
-      if (e.code === 'Space') { e.preventDefault(); if (pausado) ordenar('seguir'); else pausa(); }
+      if (e.key === '+' || e.key === '-') { e.preventDefault(); graduar(e.key === '+' ? 1 : -1); }
+      else if (e.code === 'Space') { e.preventDefault(); if (pausado) ordenar('seguir'); else pausa(); }
       else if (e.code === 'Escape') { e.preventDefault(); if (pausado) ordenar('terminar'); else pausa(); }
       else if (e.code === 'Enter' && adelantar && !pausado) { e.preventDefault(); adelantar(); }
     }
@@ -248,7 +255,7 @@ CONS.atril = (function () {
       if (cierre) cierre.listo('fin'); if (luz) luz.release(); if (despertar) despertar(); caja.remove();
     }
     const completa = () => (caja.requestFullscreen ? caja.requestFullscreen().catch(() => { }) : null);
-    return { mirar, contar, pulso, compas, comentar, leccion, pausa, seguir, cerrar, salir, aprender, completa, decir: ids => voz ? decir(ids, null) : Promise.resolve(), get extremos() { return extremos; }, get bpm() { return bpm; }, get segundos() { return segundos; }, get voz() { return voz; }, get pausado() { return pausado; } };
+    return { repintar, mirar, contar, pulso, compas, comentar, leccion, pausa, seguir, cerrar, salir, aprender, completa, decir: ids => voz ? decir(ids, null) : Promise.resolve(), get extremos() { return extremos; }, get bpm() { return bpm; }, get segundos() { return segundos; }, get voz() { return voz; }, get pausado() { return pausado; } };
   }
   return { abrir };
 })();
