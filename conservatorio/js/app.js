@@ -17,6 +17,8 @@ CONS.app = (function () {
     return turno;
   }
   async function iniciar() {
+    // con un archivo de menos no se arranca a medias: se dice cuál faltó
+    if (window.CONS_FALTAN && CONS_FALTAN.length) throw new Error('no llegó ' + CONS_FALTAN.join(', ') + '. Recarga la página.');
     await CONS.sesion.iniciar();
     await CONS.midi.iniciar();
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
