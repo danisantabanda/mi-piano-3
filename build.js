@@ -12,3 +12,10 @@ require('./clase/build-clase.js');
 // El Conservatorio (estudio de Daniel): archivos estáticos, se publican tal cual en conservatorio/
 fs.rmSync(path.join(WEB, 'conservatorio'), { recursive: true, force: true });
 fs.cpSync(path.join(__dirname, 'conservatorio'), path.join(WEB, 'conservatorio'), { recursive: true });
+// El navegador guarda los .js y .css unas horas: sin esto mezcla archivos viejos con los nuevos tras publicar.
+// Cada archivo va con la huella de su contenido en la dirección (index.html nunca se guarda).
+{
+  const dir = path.join(WEB, 'conservatorio'), html = path.join(dir, 'index.html');
+  const huella = f => require('crypto').createHash('sha1').update(fs.readFileSync(path.join(dir, f))).digest('hex').slice(0, 8);
+  fs.writeFileSync(html, fs.readFileSync(html, 'utf8').replace(/(src|href)="((?:js|css|lib)\/[^"?]+\.(?:js|css))"/g, (_, a, f) => `${a}="${f}?v=${huella(f)}"`));
+}
