@@ -2,7 +2,12 @@
    Uso, órdenes y reglas: atril.md. Las frases con voz están en frases.js (CONS.FRASES). */
 CONS.atril = (function () {
   const h = CONS.h, espera = ms => new Promise(r => setTimeout(r, ms));
-  const FIGURA = { 2: '𝅗𝅥', 4: '♩', 8: '♪' };
+  /* la figura del tempo, dibujada: en letra sale diminuta o no sale */
+  function figura(unidad, puntillo) {
+    const t = document.createElement('template');
+    t.innerHTML = `<svg class="at-fig" viewBox="0 0 ${unidad === 8 || puntillo ? 24 : 15} 34" aria-hidden="true"><ellipse cx="7" cy="28" rx="5.6" ry="4" transform="rotate(-20 7 28)" stroke-width="1.8"${unidad === 2 ? ' fill="none"' : ''}/><path d="M12.4 27V2" fill="none" stroke-width="1.8"/>${unidad === 8 ? '<path d="M12.4 2c1 6 8 7 6 15c-1-5-4-6-6-7z" stroke="none"/>' : ''}${puntillo ? '<circle cx="19" cy="28" r="2" stroke="none"/>' : ''}</svg>`;
+    return t.content.firstChild;
+  }
   /* pausa: se contesta con las teclas blancas, en cualquier octava */
   const MENU = [[0, 'DO', 'seguir', 'Seguir'], [2, 'RE', 'lento', 'Más despacio'], [4, 'MI', 'rapido', 'Más rápido'], [5, 'FA', 'mirar-mas', 'Más tiempo para mirar'], [7, 'SOL', 'mirar-menos', 'Menos tiempo'], [9, 'LA', 'voz', 'Voz'], [11, 'SI', 'terminar', 'Terminar por hoy']];
 
@@ -51,6 +56,13 @@ CONS.atril = (function () {
       manos = { piezas, lados: [A, B], puesta: [0, 1] };
       A.append(piezas[0].el); if (piezas[1]) B.append(piezas[1].el);
     }
+    /* si la ventana cambia de tamaño con la hoja puesta, la hoja se encoge entera: nunca se corta ni tapa el pie */
+    function ceder() {
+      const mesa = caja.querySelector('.at-mesa');
+      const k = Math.min(1, (mesa.clientHeight - 24) / (hoja.offsetHeight || 1), (mesa.clientWidth - 24) / (hoja.offsetWidth || 1));
+      hoja.style.scale = k < .995 ? k.toFixed(3) : '';
+    }
+    const mira = new ResizeObserver(ceder); mira.observe(caja.querySelector('.at-mesa')); mira.observe(hoja);
     async function voltear(i) {
       if (!manos) return;
       const p = manos.piezas.findIndex(x => x.c.includes(i)), lado = p % 2, otro = 1 - lado;
@@ -75,7 +87,7 @@ CONS.atril = (function () {
       if (!vivo) return { motivo: 'salir', segundos: 0, toco: 0 };
       acomodar(pintar); void hoja.offsetWidth; hoja.classList.remove('sale');
       const hilo = h('i', {}), num = h('b', {}, String(segundos));
-      poner('mirar', h('div', { class: 'at-dato' }, h('span', { class: 'at-compas' }, h('b', {}, compas[0]), h('b', {}, compas[1])), h('span', { class: 'at-tempo' }, (compas[1] === 8 && compas[0] % 3 === 0 ? '♩.' : FIGURA[compas[1]] || '♩') + ' = ' + bpm)),
+      poner('mirar', h('div', { class: 'at-dato' }, h('span', { class: 'at-compas' }, h('b', {}, compas[0]), h('b', {}, compas[1])), h('span', { class: 'at-tempo' }, compas[1] === 8 && compas[0] % 3 === 0 ? figura(4, true) : figura(compas[1]), '= ' + bpm)),
         h('div', { class: 'at-hilo' }, hilo), h('div', { class: 'at-queda' }, num, h('small', {}, 's')), puntas(aviso() || rotulo));
       tocadas = 0; let pasado = 0, antes = performance.now(), motivo = 'tiempo', ya = false; const total = segundos * 1000;
       adelantar = () => { ya = true; };
@@ -232,7 +244,7 @@ CONS.atril = (function () {
     despierta(); document.addEventListener('visibilitychange', despierta);
 
     function salir() {
-      vivo = false; voces.cerrar(); quitar(); document.removeEventListener('keydown', tecla); document.removeEventListener('visibilitychange', despierta);
+      vivo = false; mira.disconnect(); voces.cerrar(); quitar(); document.removeEventListener('keydown', tecla); document.removeEventListener('visibilitychange', despierta);
       if (cierre) cierre.listo('fin'); if (luz) luz.release(); if (despertar) despertar(); caja.remove();
     }
     const completa = () => (caja.requestFullscreen ? caja.requestFullscreen().catch(() => { }) : null);
