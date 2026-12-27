@@ -1,0 +1,39 @@
+/* El reporte de la jornada. Se lee desde el piano: todo crece con el alto de la pantalla. */
+.reporte{font-size:clamp(14px,min(2.45vh,1.5vw),36px);position:absolute;inset:0;display:grid;grid-template:minmax(0,1.5fr) minmax(0,1fr)/minmax(0,1fr) minmax(0,2.1fr);gap:0 3em;padding:2.6em 3.2em 1.7em;color:var(--crema);background:linear-gradient(180deg,rgba(9,13,30,.5) 0,rgba(9,13,30,.18) 40%,rgba(9,13,30,.55) 66%,rgba(9,12,26,.93) 86%),#0c1330 url(../img/cielo-noche.webp) 60% 18%/cover;animation:at-entra .9s ease both}
+.reporte.suelto{min-height:560px}
+.reporte header{align-self:start}
+.re-dia{color:var(--oro);font-size:1.1em}.re-dia::first-letter{text-transform:uppercase}
+.reporte h2{font:600 3.3em/.98 'Cormorant Garamond',serif;color:var(--crema);text-wrap:balance;margin:.06em 0 .3em}
+.reporte h2 b{font-weight:700;color:var(--oro);font-variant-numeric:lining-nums}
+.re-cuentas{font-size:1.25em}.re-total{color:#c9c3b6;margin-top:.2em}
+.re-noche{display:flex;flex-direction:column;min-height:0}
+.re-cielo{flex:1;min-height:0;width:100%;overflow:visible}
+.re-clave{color:#cfd3e2;font-size:.95em;text-align:center;text-wrap:balance}
+.re-nivel{stroke:rgba(207,211,226,.2);stroke-width:1;stroke-dasharray:2 7}
+.re-marca{fill:#c6cce0;font-size:17px}
+.re-hilo{stroke:rgba(255,230,171,.42);stroke-width:1.3;animation:at-entra .5s ease both}
+.re-estrella{fill:#c4cce4;animation:re-nace .6s ease both;transform-box:fill-box;transform-origin:center}
+.re-estrella.firme{fill:#ffe9b4}
+.re-halo{fill:url(#re-luz)}
+.re-mejor{fill:#ffe9b4;font:italic 600 21px 'Cormorant Garamond',serif}
+.re-estrella.suena .re-halo{animation:re-late 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes re-nace{from{opacity:0;transform:scale(.2)}}
+@keyframes re-late{50%{transform:scale(1.7)}}
+.reporte footer{grid-column:1/-1;display:flex;gap:2.4em;align-items:stretch;min-height:0;padding-top:1.1em}
+.reporte footer section{flex:1 1 0;min-width:0}
+.reporte h3{font:700 1.45em/1.1 'Cormorant Garamond',serif;color:var(--oro);margin-bottom:.35em}
+.reporte section p{font-size:1.14em;line-height:1.24;margin-bottom:.45em;text-wrap:pretty}
+.re-pieza{flex:1.45 1 0;min-width:0;margin:0;display:flex;flex-direction:column;gap:.4em}
+.re-papel{flex:1;min-height:0;background:var(--papel);color:#14100a;border-radius:6px;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 60px rgba(240,205,130,.16),0 14px 34px rgba(0,0,0,.45)}
+.re-papel svg{display:block;width:100%;height:auto}
+.re-papel g.measure:hover>rect.fondo{fill:transparent}
+.re-pieza figcaption{font-size:.9em;color:#d9ceb4;text-align:center;min-height:1.3em}
+.re-pieza.vacia{display:none}
+.re-teclas{display:flex;gap:4px;flex:none}
+.reporte .at-tecla{width:6.4em;height:auto;font-size:1em;padding:1.1em .5em .7em}
+.reporte .at-tecla span{font-size:1em}.reporte .at-tecla b{font-size:1.35em}
+.reporte .at-tecla.suena{background:linear-gradient(#f4dfab,#f8ebc8 30%)}
+.re-volver{position:absolute;right:1.6em;top:1.2em}
+@media(max-width:1100px){.reporte{padding:1.6em 1.8em 1.2em;gap:0 1.6em}.reporte footer{gap:1.4em}.reporte .at-tecla{width:5.4em}}
+@media(prefers-reduced-motion:reduce){.reporte,.reporte *{animation:none!important}}
+.at-velo>.reporte{zoom:1}

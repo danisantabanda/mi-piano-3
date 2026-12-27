@@ -2,7 +2,7 @@
    Aquí se une todo: elegir → generar → atril (la vista) → motor.aTempo → evaluar → registro → la siguiente. */
 CONS.pantallas.lectura = async function (raiz, ya) {
   const h = CONS.h, lc = CONS.lc, M = CONS.motor;
-  const aj = Object.assign({ segundos: 15, tempo: 0, manos: '', dedos: 'comienzo', voz: true, extremos: null, lecciones: [] }, await CONS.bd.ajuste('lectura', {}), { voz: await CONS.bd.ajuste('vozMaestros', true) });
+  const aj = Object.assign({ segundos: 15, tempo: 0, manos: '', dedos: 'comienzo', voz: true, extremos: null, lecciones: [], tamano: 2 }, await CONS.bd.ajuste('lectura', {}), { voz: await CONS.bd.ajuste('vozMaestros', true) });
   const guardar = () => CONS.bd.ponerAjuste('lectura', aj);
   let sesion = null, salio = false;
 
@@ -26,32 +26,13 @@ CONS.pantallas.lectura = async function (raiz, ya) {
     return ej;
   }
 
-  /* ---------- lo medido → las frases de Bach ---------- */
-  function frasesDe(ev) {
-    const salida = [], c = ev.comentario.claves;
-    const porFoco = id => id.startsWith('int.3') ? 'n-terceras' : /^int\.(salto|grande)/.test(id) ? 'n-saltos' : (id.endsWith('@fa') || id.startsWith('fa.')) ? 'n-fa' : (id.endsWith('@sol') || id.startsWith('sol.')) ? 'n-sol' : id.startsWith('alt.') ? 'n-alt' : ({ 'rit.corchea': 'r-corcheas', 'rit.puntillo': 'r-puntillo', 'rit.silencio': 'r-silencio' })[id];
-    for (const k of c) {
-      const [tipo, dato] = k.split(':');
-      if (tipo === 'limpio') salida.push('p-firme', 'n-limpia');
-      else if (tipo === 'pulso-tras-error') salida.push('p-sigue');
-      else if (tipo === 'pulso-firme') salida.push(Math.random() < .5 ? 'p-firme' : 'p-firme2');
-      else if (tipo === 'paradas') salida.push(ev.resumen.paradas === 1 ? 'p-paro' : 'p-paros');
-      else if (tipo === 'foco' && porFoco(dato)) salida.push(porFoco(dato));
-      else if (tipo === 'compas' && Number(dato) <= 8) salida.push('n-c' + dato);
-      else if (tipo === 'mano') salida.push(dato === 'i' ? 'n-izq' : 'n-der');
-      else if (tipo === 'tarde') salida.push('p-atras');
-      else if (tipo === 'temprano') salida.push('p-corre');
-      else if (tipo === 'a-destiempo') salida.push('r-ritmo');
-      else if (tipo !== 'muy-bien') return [{ texto: ev.comentario.texto }]; // sin voz grabada: se escribe tal cual
-    }
-    return salida.length ? salida.slice(0, 2) : [{ texto: ev.comentario.texto }];
-  }
-  /* por qué viene la siguiente, solo si cambia algo */
-  function anuncio(antes, ahora) {
-    if (/^Repaso/.test(ahora.razon)) return 's-repaso';
-    if (antes.manos !== ahora.manos) return { d: 's-der', i: 's-izq', juntas: 's-dos', alternas: 's-conversan' }[ahora.manos];
-    const suma = p => Object.values(p.niveles).reduce((a, b) => a + b, 0);
-    return suma(ahora) > suma(antes) ? 's-sube' : suma(ahora) < suma(antes) ? 's-sencilla' : null;
+  /* tamaño de la hoja: él lo gradúa y se recuerda */
+  const TAMANOS = [.6, .78, 1, 1.25, 1.55];
+  async function grabar(ej) {
+    const W = window.innerWidth, H = window.innerHeight, t = TAMANOS[aj.tamano] || 1, largo = ej.compases;
+    // el hueco de la hoja: la pantalla menos el pie y los márgenes del atril
+    const pie = Math.max(116, Math.min(168, H * .18)) * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--at-zoom')) || 1);
+    return CONS.partitura.abrir(lc.aXML(ej), W - 72, 80, largo > 4 && t <= 1, { ancho: (W - 100) * Math.min(1, t), alto: (H - pie - 56) * Math.min(1, t), pauta: H * .13 * t });
   }
 
   /* ---------- preparar la hoja (se hace mientras él oye el comentario) ---------- */
@@ -65,10 +46,7 @@ CONS.pantallas.lectura = async function (raiz, ya) {
     }
     ej.razon = pedido.razon;
     ej = digitar(ej);
-    const largo = ej.compases;
-    // el hueco de la hoja: la pantalla menos el pie y los márgenes del atril
-    const W = window.innerWidth, H = window.innerHeight, pie = Math.max(116, Math.min(168, H * .18)) * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--at-zoom')) || 1);
-    const modelo = await CONS.partitura.abrir(lc.aXML(ej), W - 72, 80, largo > 4, { ancho: W - 100, alto: H - pie - 56, pauta: H * .13 });
+    const modelo = await grabar(ej);
     return { pedido, ej, huella, modelo };
   }
 
@@ -96,10 +74,12 @@ CONS.pantallas.lectura = async function (raiz, ya) {
   async function sentarse() {
     if (sesion) return;
     CONS.audio.contexto(); CONS.audio.cargarPiano();
+    let actual = null, anterior = '';
     const s = sesion = { id: new Date().toISOString(), fin: false, hojas: 0, inicio: Date.now(), tarea: null, cortar: null };
     const A = CONS.atril.abrir(document.body, {
-      extremos: aj.extremos, voz: aj.voz, reloj: () => enLeer() ? CONS.sesion.quedan() : null, sigue: () => enLeer() ? CONS.sesion.nombreSiguiente() : null, bpm: aj.tempo || 60, segundos: aj.segundos,
+      extremos: aj.extremos, voz: aj.voz, reloj: () => enLeer() ? CONS.sesion.quedan() : null, sigue: () => enLeer() ? CONS.sesion.nombreSiguiente() : null, bpm: aj.tempo || 60, segundos: aj.segundos, tamano: aj.tamano,
       alOrden: (o, d) => {
+        if (o === 'tamano') { aj.tamano = d.tamano; const h = actual; if (h) grabar(h.ej).then(m => { if (actual !== h || s.cortar) return; h.modelo = m; A.repintar(); }); }
         if (d && o === 'voz') { aj.voz = d.voz; CONS.bd.ponerAjuste('vozMaestros', d.voz); }
         if (o === 'lento' || o === 'rapido') aj.tempo = d.bpm;
         if (o === 'mirar-mas' || o === 'mirar-menos') aj.segundos = d.segundos;
@@ -117,11 +97,12 @@ CONS.pantallas.lectura = async function (raiz, ya) {
       while (!s.fin && !salio) {
         const hoja = await siguiente; siguiente = null;
         if (s.fin || salio) break;
+        actual = hoja;
         CONS._lectura = { ejercicio: hoja.ej, modelo: hoja.modelo, pedido: hoja.pedido }; // para las pruebas
         const midis = lc.notasDe(hoja.ej).map(n => n.midi);
         const mirada = await A.mirar({
           pintar: el => { CONS.partitura.pintar(el, hoja.modelo); if (hoja.modelo.anchoPx) el.style.width = hoja.modelo.anchoPx + 28 + 'px'; }, bpm: aj.tempo || hoja.pedido.tempo || hoja.ej.tempo, compas: hoja.ej.compas,
-          segundos: aj.segundos + (hoja.ej.compases > 4 ? aj.segundos : 0), rotulo: hoja.pedido.razon, notas: [Math.min(...midis), Math.max(...midis)]
+          segundos: aj.segundos + (hoja.ej.compases > 4 ? aj.segundos : 0), rotulo: (anterior ? anterior + ' · ' : '') + hoja.pedido.razon, notas: [Math.min(...midis), Math.max(...midis)]
         });
         if (s.fin || salio || mirada.motivo === 'salir') break;
         // vista, ya no es nueva: no vuelve a salir aunque se interrumpa
@@ -147,22 +128,19 @@ CONS.pantallas.lectura = async function (raiz, ya) {
           porCompas: res.porCompas.map(x => ({ n: hoja.modelo.compases[x.c].n, bien: x.bien, mal: x.mal, ritmoMal: x.ritmoMal })),
           lc: lc.perfil.registro(hoja.ej, ev), ejercicio: hoja.ej, midi: toque.midi
         });
+        // sin parada entre hojas: de la anterior queda una línea escrita y ya está la siguiente
+        const r = ev.resumen;
+        anterior = r.aciertos === r.notas && !r.paradas ? 'Anterior: limpia' : 'Anterior: ' + r.aciertos + ' de ' + r.notas;
         siguiente = preparar();
-        const prox = await siguiente;
-        const pesos = {}; res.porCompas.forEach(x => { const p = M.peso(x); if (p > 0) pesos[x.c] = p; });
-        const extra = anuncio(hoja.pedido, prox.pedido);
-        if (!s.fin) await A.comentar({ frases: frasesDe(ev).concat(extra ? [extra] : []), pesos });
-        // una pequeña lección cada tanto, nunca después de una hoja que salió mal
-        const L = s.fin || ev.dificil || res.paradas ? null : lc.lecciones.elegir({ intentos: await CONS.bd.todos('intentos'), sesion: s.id, dadas: aj.lecciones });
-        if (L) {
-          aj.lecciones.push({ tema: L.tema, titulo: L.titulo, dato: L.dato, porque: L.porque, paraque: L.paraque, sesion: s.id, fecha: new Date().toISOString() }); await guardar();
-          const pintar = L.ejercicio ? await CONS.lecturaVistas.unCompas(L.ejercicio, L.compas) : null;
-          await A.leccion({ dato: L.dato, porque: L.porque, paraque: L.paraque, pintar });
-        }
       }
       if (!salio && s.hojas) {
-        const minutos = Math.max(1, Math.round((Date.now() - s.inicio) / 60000)), r = CONS.lc.resumen ? CONS.lc.resumen(await CONS.bd.todos('intentos'), s.id) : null;
-        destino = await A.cerrar({ hojas: s.hojas, minutos, sostuvo: r && r.sostuvo, sigue: r && r.sigue });
+        // una pequeña lección, solo al final: nunca corta la lectura
+        const L = lc.lecciones.elegir({ intentos: await CONS.bd.todos('intentos'), sesion: s.id, dadas: aj.lecciones });
+        if (L) {
+          aj.lecciones.push({ tema: L.tema, titulo: L.titulo, dato: L.dato, porque: L.porque, paraque: L.paraque, sesion: s.id, fecha: new Date().toISOString() }); await guardar();
+          await A.leccion({ dato: L.dato, porque: L.porque, paraque: L.paraque, pintar: L.ejercicio ? await CONS.lecturaVistas.unCompas(L.ejercicio, L.compas) : null });
+        }
+        destino = await A.cerrar(); // el reporte de todo el día
       }
     } catch (e) { console.error(e); CONS.avisar('Algo falló: ' + e.message); }
     A.salir(); sesion = null;

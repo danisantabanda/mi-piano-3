@@ -154,7 +154,8 @@ const R = {};
   ok(new Set(s.pedidos.map(x => x.p.semilla)).size === 320, q + ': semillas sin repetir');
   s.pedidos.forEach((x, k) => {
     // una sola dimensión sube sobre lo sabido de esa pista
-    const sube = Object.keys(x.p.niveles).filter(d => x.p.niveles[d] > x.antes[x.p.manos].niveles[d]);
+    const sube = Object.keys(x.p.niveles).filter(d => d !== 'largo' && x.p.niveles[d] > x.antes[x.p.manos].niveles[d]); // el largo va aparte (renglones)
+    ok(x.p.niveles.largo <= 4, q + ' #' + k + ': como mucho cuatro renglones');
     ok(sube.length <= 1 && sube.every(d => x.p.niveles[d] === x.antes[x.p.manos].niveles[d] + 1), q + ' #' + k + ': sube de a una (' + sube + ')');
   });
   const cuenta = {}; s.pedidos.forEach(x => { cuenta[x.p.manos] = (cuenta[x.p.manos] || 0) + 1; });

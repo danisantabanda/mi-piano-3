@@ -26,7 +26,7 @@ CONS.lecturaVistas = (function () {
     const caja = h('div', { id: 'lectura', class: 'cuarto' },
       h('div', { class: 'columna' },
         h('h1', {}, 'Lectura continua'),
-        h('p', { class: 'le-saludo' }, saludo),
+        h('p', { class: 'le-saludo' }, saludo, r && r.hojas ? [' ', h('a', { class: 'le-reporte', href: '#reporte/' + CONS.lc.diaLocal(ultimo.fecha) }, 'Ver el reporte')] : null),
         h('div', { class: 'le-sentarse' }, boton, aj.extremos ? h('span', {}, 'o toca la tecla más aguda') : null),
         h('p', { class: 'le-ajustes' }, 'Miro la hoja ', elegir('segundos', 'segundos', mirar.map(n => [n, n + ' segundos'])),
           ' y toco ', elegir('tempo', 'tempo', [[0, 'al tempo de la hoja'], ...tempos.map(n => [n, 'a ♩ = ' + n])]),
@@ -72,10 +72,12 @@ CONS.lecturaVistas = (function () {
   }
 
   /* un solo compás de un ejercicio, con su clave: para la tarjeta de lección */
+  function soloCompas(ej, c) {
+    return Object.assign({}, ej, { compases: 1, voces: ej.voces.map(v => Object.assign({}, v, { compases: [v.compases[c].map(e => { const x = Object.assign({}, e); delete x.lig; delete x.fraseo; return x; })] })) });
+  }
   async function unCompas(ej, c) {
-    const uno = Object.assign({}, ej, { compases: 1, voces: ej.voces.map(v => Object.assign({}, v, { compases: [v.compases[c].map(e => { const x = Object.assign({}, e); delete x.lig; delete x.fraseo; return x; })] })) });
-    const modelo = await CONS.partitura.abrir(CONS.lc.aXML(uno), 600, 80);
+    const modelo = await CONS.partitura.abrir(CONS.lc.aXML(soloCompas(ej, c)), 600, 80);
     return el => CONS.partitura.pintar(el, modelo);
   }
-  return { entrada, horizontes, unCompas };
+  return { entrada, horizontes, unCompas, soloCompas };
 })();
