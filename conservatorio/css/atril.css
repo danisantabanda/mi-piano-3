@@ -2,7 +2,7 @@
 .atril{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;color:var(--crema);background:radial-gradient(90% 62% at 50% 36%,rgba(35,42,71,.93) 0,rgba(18,23,42,.95) 55%,rgba(10,13,24,.97) 100%),#0c101d url(../img/estudio-noche.webp) 78% 45%/170%;animation:at-llega .8s ease both}
 @keyframes at-llega{from{opacity:0}}
 .at-mesa{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:20px 36px 4px}
-.at-hoja{width:min(1600px,100%);background:var(--papel);color:#14100a;border-radius:6px;padding:14px;box-shadow:0 0 90px rgba(240,205,130,.16),0 18px 50px rgba(0,0,0,.5);transition:opacity .28s ease,transform .28s ease}
+.at-hoja{width:min(1600px,100%);max-width:100%;background:var(--papel);color:#14100a;border-radius:6px;padding:14px;box-shadow:0 0 90px rgba(240,205,130,.16),0 18px 50px rgba(0,0,0,.5);transition:opacity .28s ease,transform .28s ease}
 .at-hoja:empty{visibility:hidden}
 .at-hoja svg{display:block;width:100%;height:auto;color:#14100a}
 .at-hoja.sale{opacity:0;transform:translateX(-26px)}
@@ -42,7 +42,9 @@
 .at-cara[data-quien=bartok]{background-image:url(../img/bartok-medallon.webp)}
 .at-cara.callada{width:74px;height:74px;border-color:var(--linea)}
 /* aprender */
+.at-pie:has(.at-aprender){height:auto;padding-top:10px;padding-bottom:14px}
 .at-pie>.at-aprender{flex-direction:column;gap:6px}
+.midi-panel{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:15px;color:var(--suave);margin-top:10px}.midi-botones{display:flex;gap:10px;margin-top:6px}
 .at-aprender p{font:600 34px/1.2 'Cormorant Garamond',serif}.at-aprender small{font-size:18px;color:var(--suave)}
 /* la pequeña lección */
 .at-leccion{display:flex;align-items:center;justify-content:center;gap:clamp(24px,4vw,64px);padding:clamp(14px,4vh,44px) clamp(18px,4vw,60px)}
@@ -75,3 +77,6 @@
 @media(min-width:1700px) and (min-height:900px){.at-pie>div,.at-velo>div{zoom:1.35}}
 @media(prefers-reduced-motion:reduce){.at-hoja,.at-media{transition:opacity .2s}.at-hoja.sale{transform:none}}
 @media(min-width:1700px) and (min-height:900px){.at-mesa .at-leccion{zoom:1.35}}
+/* pantallas grandes: se lee desde el piano, el pie crece con el monitor */
+@media(min-width:1700px) and (min-height:850px){:root{--at-zoom:1.35}.at-pie,.at-velo>*{zoom:1.35}}
+@media(min-width:2300px) and (min-height:1000px){:root{--at-zoom:1.6}.at-pie,.at-velo>*{zoom:1.6}}

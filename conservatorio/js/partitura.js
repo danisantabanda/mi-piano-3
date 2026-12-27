@@ -18,7 +18,26 @@ CONS.partitura = (function () {
   }
 
   /* archivo: ArrayBuffer (xml o mxl) o string con MusicXML */
-  async function abrir(archivo, ancho, escala, saltos) {
+  /* caber = {ancho, alto, pauta} en píxeles: se busca la disposición en la que las notas quedan más grandes
+     sin pasarse del hueco ni de la altura de pauta pedida. El modelo sale con .anchoPx. */
+  function acomodar(tk, caber, saltos) {
+    const PAUTA = 72; // alto de un pentagrama de Verovio a escala 100
+    let mejor = null;
+    for (let w = 500; w <= 3400; w = Math.round(w * 1.13)) {
+      tk.setOptions({ pageWidth: w }); tk.redoLayout();
+      const svg = tk.renderToSVG(1), vb = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+      if (!vb || tk.getPageCount() > 1) continue;
+      const lineas = (svg.match(/class="system"/g) || []).length;
+      // una hoja larga puede pasarse de alto (el atril la parte en dos medias), pero cada renglón cabe en media hoja
+      const alto = caber.alto / +vb[2] * (saltos && lineas > 2 ? .45 * lineas : 1);
+      const f = Math.min(caber.ancho / +vb[1], alto, caber.pauta / PAUTA);
+      const nota = f * (1 - .03 * (lineas - 1)); // a igualdad de tamaño, menos renglones
+      if ((!mejor || nota >= mejor.nota - 1e-3) && (saltos || parejo(svg))) mejor = { nota, f, w, px: Math.floor(+vb[1] * f) };
+    }
+    return mejor;
+  }
+
+  async function abrir(archivo, ancho, escala, saltos, caber) {
     const tk = await toolkit();
     ancho = Math.max(600, ancho || 1300); escala = escala || 75;
     tk.setOptions({
@@ -33,8 +52,14 @@ CONS.partitura = (function () {
       ok = (u[0] === 0x50 && u[1] === 0x4b) ? tk.loadZipDataBuffer(archivo.slice(0)) : tk.loadData(texto(archivo));
     }
     if (!ok || !tk.getPageCount()) throw new Error('El archivo no parece una partitura MusicXML válida.');
+    let cabe = null;
+    if (caber) {
+      tk.setOptions({ scale: 100, minLastJustification: 0, pageMarginLeft: 40, pageMarginRight: 40, pageMarginTop: 40, pageMarginBottom: 40 });
+      cabe = acomodar(tk, caber, saltos);
+      if (cabe) { tk.setOptions({ pageWidth: cabe.w }); tk.redoLayout(); }
+    }
     // que no quede un compás solo en el último renglón: se prueba con anchos un poco distintos
-    if (!saltos) {
+    if (!saltos && !cabe) {
       const base = Math.round(ancho * 100 / escala);
       for (const k of [1, .9, .82, .74, 1.15, 1]) {
         tk.setOptions({ pageWidth: Math.round(base * k) }); tk.redoLayout();
@@ -45,6 +70,7 @@ CONS.partitura = (function () {
     for (let p = 1; p <= tk.getPageCount(); p++) svgs.push(tk.renderToSVG(p));
     const modelo = analizar(tk);
     modelo.svgs = svgs;
+    if (cabe) modelo.anchoPx = cabe.px;
     if (!modelo.compases.length || !modelo.orden.some(o => o.notas.length)) throw new Error('No encontré notas en esta partitura.');
     return modelo;
   }
