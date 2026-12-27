@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>El Conservatorio</title>
+<script>
+// Aquí y no en un archivo aparte: index.html es lo único que nunca llega de una copia guardada.
+window.CONS_FALTAN = [];
+addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'SCRIPT' && t.src) CONS_FALTAN.push(t.src.split('/conservatorio/').pop()); }, true);
+// La antigua app de la ciudad dejó en el navegador un service worker en ../ que entrega archivos viejos para siempre: se quita.
+if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(async rs => {
+  const viejos = rs.filter(r => r.scope === new URL('../', location.href).href);
+  if (!viejos.length) return;
+  for (const r of viejos) await r.unregister();
+  for (const k of await caches.keys()) if (k.startsWith('mipiano3-')) await caches.delete(k);
+  if (navigator.serviceWorker.controller) location.reload();
+}).catch(() => { });
+</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23121729'/><text x='32' y='46' font-size='40' text-anchor='middle' fill='%23e0b458' font-family='serif'>&%239834;</text></svg>">
 <link rel="stylesheet" href="css/estilos.css">
 <link rel="stylesheet" href="css/atril.css">
