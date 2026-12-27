@@ -7,7 +7,8 @@ CONS.reporte = (function () {
   const W = 1000, H = 300;
 
   function cielo(J) {
-    const n = J.hojas.length, paso = Math.min(150, (W - 120) / Math.max(1, n - 1)), x0 = (W - paso * (n - 1)) / 2;
+    const n = J.hojas.length, izq = n > 1 ? 160 : 0; // a la izquierda van los letreros de las dos líneas
+    const paso = Math.min(150, (W - izq - 40) / Math.max(1, n - 1)), x0 = izq + (W - izq - paso * (n - 1)) / 2;
     const r = Math.max(3.4, Math.min(8, paso * .16));
     // de la mitad de las notas hacia arriba; menos de la mitad se queda en el borde de abajo
     const p = J.hojas.map((x, i) => ({ x: x0 + i * paso, y: 262 - 214 * Math.max(0, (x.parte - .5) / .5), d: x }));
@@ -45,7 +46,10 @@ CONS.reporte = (function () {
       pieza.lastChild.textContent = pie;
     }
     const compas = async () => {
-      if (!J.compas) { pieza.classList.add('vacia'); return; }
+      if (!J.compas) { // nada pesado: ahí se ve la que mejor salió
+        if (J.mejor) await poner(de(J.mejor.id).ejercicio, null, n === 1 ? 'La hoja que leíste.' : 'La mejor: hoja ' + J.mejor.hoja + '.'); else pieza.classList.add('vacia');
+        return;
+      }
       const c = J.compas;
       await poner(de(c.id).ejercicio, c.c, 'Para volver a mirar: hoja ' + c.hoja + ', compás ' + c.n + '.');
     };

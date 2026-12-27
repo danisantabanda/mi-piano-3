@@ -34,7 +34,7 @@
     else if (firmes >= n / 2) salio.push('El pulso no se detuvo en ' + firmes + ' de ' + n + ' hojas.');
     // lo nuevo se dice solo si ya había con qué comparar
     const ya = new Set(antes.flatMap(x => Object.keys(x.lc.porHabilidad || {}).map(id => id.split('@')[0])));
-    const nuevas = ya.size ? [...new Set(Object.keys(hab).map(id => id.split('@')[0]))].filter(id => !ya.has(id)) : [];
+    const nuevas = ya.size ? [...new Set(Object.keys(hab).map(id => id.split('@')[0]))].filter(id => !ya.has(id) && id !== 'rit.basico') : [];
     const mejores = Object.keys(hab).filter(id => id !== foco && !/^rit\.basico/.test(id) && hab[id].total >= U.habilidad && hab[id].bien / hab[id].total >= U.firme)
       .sort((a, b) => hab[b].bien / hab[b].total - hab[a].bien / hab[a].total || hab[b].total - hab[a].total);
     if (mejores.length) salio.push(cuenta(mejores[0]));
