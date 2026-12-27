@@ -66,7 +66,9 @@ CONS.pantallas.lectura = async function (raiz, ya) {
     ej.razon = pedido.razon;
     ej = digitar(ej);
     const largo = ej.compases;
-    const modelo = await CONS.partitura.abrir(lc.aXML(ej), window.innerWidth - 72, largo > 4 ? 72 : 80, largo > 4);
+    // el hueco de la hoja: la pantalla menos el pie y los márgenes del atril
+    const W = window.innerWidth, H = window.innerHeight, pie = Math.max(116, Math.min(168, H * .18)) * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--at-zoom')) || 1);
+    const modelo = await CONS.partitura.abrir(lc.aXML(ej), W - 72, 80, largo > 4, { ancho: W - 100, alto: H - pie - 56, pauta: H * .13 });
     return { pedido, ej, huella, modelo };
   }
 
@@ -107,7 +109,7 @@ CONS.pantallas.lectura = async function (raiz, ya) {
       }
     });
     s.atril = CONS._atril = A;
-    A.completa();
+    await A.completa(); // primero pantalla completa: la hoja se mide contra ese tamaño
     let destino = '';
     try {
       if (!A.extremos) { aj.extremos = await A.aprender(); await guardar(); }
@@ -118,7 +120,7 @@ CONS.pantallas.lectura = async function (raiz, ya) {
         CONS._lectura = { ejercicio: hoja.ej, modelo: hoja.modelo, pedido: hoja.pedido }; // para las pruebas
         const midis = lc.notasDe(hoja.ej).map(n => n.midi);
         const mirada = await A.mirar({
-          pintar: el => CONS.partitura.pintar(el, hoja.modelo), bpm: aj.tempo || hoja.pedido.tempo || hoja.ej.tempo, compas: hoja.ej.compas,
+          pintar: el => { CONS.partitura.pintar(el, hoja.modelo); if (hoja.modelo.anchoPx) el.style.width = hoja.modelo.anchoPx + 28 + 'px'; }, bpm: aj.tempo || hoja.pedido.tempo || hoja.ej.tempo, compas: hoja.ej.compas,
           segundos: aj.segundos + (hoja.ej.compases > 4 ? aj.segundos : 0), rotulo: hoja.pedido.razon, notas: [Math.min(...midis), Math.max(...midis)]
         });
         if (s.fin || salio || mirada.motivo === 'salir') break;

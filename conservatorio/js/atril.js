@@ -192,8 +192,13 @@ CONS.atril = (function () {
     function aprender() {
       hoja.textContent = ''; let grave = null; extremos = null;
       const p = h('p', {}, 'Toca la tecla más grave de tu piano.');
-      poner('aprender', p, h('small', {}, 'Con ella pausas cuando quieras, sin levantarte.'));
-      return new Promise(ok => { aprende = n => {
+      let listo = null;
+      // sin piano no se queda atrapado: puede seguir sin este paso o salir
+      const dejar = salida => { aprende = null; extremos = null; if (salida) ordenar('terminar'); listo(null); };
+      poner('aprender', p, h('small', {}, 'Con ella pausas cuando quieras, sin levantarte.'), CONS.midi.panel(),
+        h('div', { class: 'midi-botones' }, h('button', { class: 'chico', 'data-aprender': 'saltar', onclick: () => dejar(false) }, 'Seguir sin este paso'),
+          h('button', { class: 'chico', 'data-aprender': 'salir', onclick: () => dejar(true) }, 'Salir')));
+      return new Promise(ok => { listo = ok; aprende = n => {
         if (grave === null) { grave = n; p.textContent = 'Ahora, la más aguda.'; pie.querySelector('small').textContent = 'Con ella empiezas sin esperar el tiempo.'; return; }
         if (n <= grave + 11) return; // tiene que quedar claro cuál es cuál
         aprende = null; extremos = { grave, aguda: n }; ok(extremos);
