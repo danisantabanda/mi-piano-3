@@ -81,8 +81,12 @@ CONS.motor = (function () {
     const largo = primero.cuenta * 4 / primero.unidad, pulsosCompas = Math.round(largo / pulso);
     const anacrusa = seq[0].dur < largo - 1e-6 ? largo - seq[0].dur : 0;
     const previa = largo + anacrusa; // en negras
-    const t0audio = ctx.currentTime + .25 + previa * sq; // instante de la primera nota
-    const t0 = A.aPagina(t0audio);
+    // los tiempos se llevan con el reloj de la página: si el audio no avanza (salida tomada por otro programa), sigue igual, sin clic
+    const suena = A.vivo(), ahora0 = suena ? ctx.currentTime : performance.now() / 1000;
+    const t0audio = ahora0 + .25 + previa * sq; // instante de la primera nota
+    const t0 = suena ? A.aPagina(t0audio) : t0audio * 1000;
+    const retardo = suena ? (ctx.outputLatency || ctx.baseLatency || 0) * 1000 : 0;
+    const enPagina = t => t0 - retardo + (t - t0audio) * 1000;
     const esperadas = [];
     grupos.forEach(g => g.notas.forEach(n => esperadas.push({ midi: n.midi, q: g.q, c: g.c, mano: n.mano, t: t0 + g.q * sq * 1000, dt: null })));
     const extras = [];
@@ -111,10 +115,10 @@ CONS.motor = (function () {
     let vivo = true, k = 0; const timers = new Set();
     const finPagina = t0 + seq.total * sq * 1000 + ventana;
     const reloj = setInterval(() => {
-      while (k < agenda.length && agenda[k].t < ctx.currentTime + .15) {
+      while (k < agenda.length && enPagina(agenda[k].t) < performance.now() + 150) {
         const e = agenda[k++];
-        if (e.f) e.f();
-        if (e.v) { const id = setTimeout(() => { timers.delete(id); if (vivo) e.v(); }, Math.max(0, (e.t - ctx.currentTime) * 1000)); timers.add(id); }
+        if (e.f && suena) e.f();
+        if (e.v) { const id = setTimeout(() => { timers.delete(id); if (vivo) e.v(); }, Math.max(0, enPagina(e.t) - performance.now())); timers.add(id); }
       }
       if (performance.now() > finPagina) terminar(true);
     }, 20);

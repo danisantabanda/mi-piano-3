@@ -102,7 +102,7 @@ CONS.pantallas.lectura = async function (raiz, ya) {
         const midis = lc.notasDe(hoja.ej).map(n => n.midi);
         const mirada = await A.mirar({
           pintar: el => { CONS.partitura.pintar(el, hoja.modelo); if (hoja.modelo.anchoPx) el.style.width = hoja.modelo.anchoPx + 28 + 'px'; }, bpm: aj.tempo || hoja.pedido.tempo || hoja.ej.tempo, compas: hoja.ej.compas,
-          segundos: aj.segundos + (hoja.ej.compases > 4 ? aj.segundos : 0), rotulo: (anterior ? anterior + ' · ' : '') + hoja.pedido.razon, notas: [Math.min(...midis), Math.max(...midis)]
+          segundos: aj.segundos + (hoja.ej.compases > 4 ? aj.segundos : 0), rotulo: (CONS.audio.vivo() ? '' : 'El navegador no tiene sonido: sigue el pulso con los ojos · ') + (anterior ? anterior + ' · ' : '') + hoja.pedido.razon, notas: [Math.min(...midis), Math.max(...midis)]
         });
         if (s.fin || salio || mirada.motivo === 'salir') break;
         // vista, ya no es nueva: no vuelve a salir aunque se interrumpa

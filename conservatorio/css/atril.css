@@ -86,3 +86,5 @@
 .at-tamano{position:absolute;top:10px;right:14px;z-index:2;display:flex;align-items:center;gap:8px;font-size:15px;color:var(--suave);opacity:.55}.at-tamano:hover{opacity:1}
 .at-tamano button{width:38px;height:38px;border-radius:50%;border:1px solid var(--linea);background:transparent;color:var(--crema);font-size:22px;cursor:pointer}
 .atril[data-fase=contar] .at-tamano,.atril[data-fase=tocar] .at-tamano,.atril[data-fase=cerrar] .at-tamano,.atril[data-fase=aprender] .at-tamano{display:none}
+.at-tamano .at-mio{width:auto;height:38px;border-radius:19px;padding:0 16px;font-size:15px;margin-right:14px}
+.atril.mudo .at-tocar{gap:56px}.atril.mudo .at-tocar i{width:40px;height:40px}
