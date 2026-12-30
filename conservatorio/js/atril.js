@@ -18,6 +18,12 @@ CONS.atril = (function () {
     let ultimo = null;
     const letra = h('div', { class: 'at-tamano' }, h('span', {}, 'Tamaño'), h('button', { 'data-tam': '-1', title: 'Más pequeña (tecla -)', onclick: e => { e.currentTarget.blur(); graduar(-1); } }, '−'), h('button', { 'data-tam': '1', title: 'Más grande (tecla +)', onclick: e => { e.currentTarget.blur(); graduar(1); } }, '+'));
     caja.append(letra);
+    /* el piano de la app se calla si ya está sonando por fuera (ECOSET), para no oírlo doble */
+    const casilla = () => CONS.$('#midi-suena');
+    const mio = h('button', { class: 'at-mio', title: 'Que la app suene lo que tocas', onclick: e => { e.currentTarget.blur(); piano(); } });
+    const rotular = () => { mio.textContent = casilla() && casilla().checked ? 'Piano de la app: sí' : 'Piano de la app: no'; };
+    function piano() { const c = casilla(); if (!c) return; c.checked = !c.checked; c.dispatchEvent(new Event('change')); if (!c.checked) CONS.audio.callar(); rotular(); }
+    rotular(); letra.prepend(mio);
     function graduar(d) { const t = Math.max(0, Math.min(4, tamano + d)); if (t === tamano) return; tamano = t; alOrden('tamano', { tamano }); }
     const repintar = () => { if (vivo && ultimo && fase === 'mirar') acomodar(ultimo); };
     let fase = '', pausado = false, vivo = true, copias = new Map(), manos = null, previo = null;
@@ -110,6 +116,7 @@ CONS.atril = (function () {
       CONS.$$('.at-contar b', pie).forEach((e, i) => { e.classList.toggle('on', i === n - 1); e.classList.toggle('ya', i < n - 1); });
     }
     function pulso(n, de) {
+      caja.classList.toggle('mudo', !CONS.audio.vivo());
       if (fase !== 'tocar' || CONS.$$('.at-tocar i', pie).length !== de) poner('tocar', ...Array.from({ length: de }, () => h('i', {})));
       CONS.$$('.at-tocar i', pie).forEach((e, i) => e.classList.toggle('on', i === n));
     }
@@ -173,7 +180,7 @@ CONS.atril = (function () {
     function pausa(motivo) {
       if (pausado || !vivo) return; pausado = true; callar();
       const teclas = MENU.map(([pc, nota, orden, dice]) => h('button', { class: 'at-tecla', 'data-orden': orden, onclick: () => ordenar(orden) }, h('span', {}, orden === 'voz' ? (voz ? 'Sin voz' : 'Con voz') : dice), h('b', {}, nota)));
-      velo.replaceChildren(h('div', { class: 'at-pausa' }, h('h2', {}, motivo === 'silencio' ? texto('x-nooi') : 'Pausa'), h('p', { class: 'at-ajuste' }), h('div', { class: 'at-teclado' }, teclas), h('p', { class: 'at-nota' }, 'Contesta con el piano, en cualquier octava. Tamaño de la hoja: DO♯ más pequeña, RE♯ más grande.')));
+      velo.replaceChildren(h('div', { class: 'at-pausa' }, h('h2', {}, motivo === 'silencio' ? texto('x-nooi') : 'Pausa'), h('p', { class: 'at-ajuste' }), h('div', { class: 'at-teclado' }, teclas), h('p', { class: 'at-nota' }, 'Contesta con el piano, en cualquier octava. Tamaño de la hoja: DO♯ más pequeña, RE♯ más grande. FA♯ pone o calla el piano de la app.'), motivo === 'silencio' ? h('div', {}, h('p', { class: 'at-nota' }, 'Si tocaste y no te oí, otro programa puede tener tomado el teclado. Toca y mira si llega.'), CONS.midi.panel()) : null));
       velo.hidden = false; ajuste(); if (voz && motivo === 'silencio') decir(['x-nooi']);
       if (motivo !== 'silencio') alOrden('pausa'); caja.classList.add('en-pausa');
       return new Promise(r => { despertar = r; });
@@ -229,7 +236,7 @@ CONS.atril = (function () {
       if (ev.tipo !== 'on' || !vivo) return;
       if (aprende) return aprende(ev.midi);
       if (cierre) { const o = cierre.opciones.find(m => m[0] === ev.midi % 12); if (o) cierre.listo(o[2]); return; }
-      if (pausado) { if (ev.midi % 12 === 1 || ev.midi % 12 === 3) return graduar(ev.midi % 12 === 1 ? -1 : 1); const o = MENU.find(m => m[0] === ev.midi % 12); if (o) ordenar(o[2]); return; }
+      if (pausado) { if (ev.midi % 12 === 6) return piano(); if (ev.midi % 12 === 1 || ev.midi % 12 === 3) return graduar(ev.midi % 12 === 1 ? -1 : 1); const o = MENU.find(m => m[0] === ev.midi % 12); if (o) ordenar(o[2]); return; }
       const g = extremos && ev.midi === extremos.grave, a = extremos && ev.midi === extremos.aguda;
       const tocando = fase === 'contar' || fase === 'tocar';
       if (g && fase === 'leccion') { quieto = true; return; }

@@ -27,6 +27,8 @@ const STUB = () => {
   const nav = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   const pg = await (await nav.newContext({ viewport: { width: 1366, height: 768 } })).newPage();
   await pg.addInitScript(STUB);
+  // SIN_RELOJ=1: como cuando otro programa (ECOSET) tiene tomada la salida de audio y el reloj de sonido no avanza
+  if (process.env.SIN_RELOJ) await pg.addInitScript(() => Object.defineProperty(BaseAudioContext.prototype, 'currentTime', { get: () => 0 }));
   const errores = [];
   pg.on('pageerror', e => errores.push(e.message)); pg.on('console', m => { if (m.type() === 'error') errores.push(m.text()); });
   const foto = n => pg.screenshot({ path: `${OUT}/${n}.png` });

@@ -1,6 +1,6 @@
 /* Sonido: piano muestreado (../piano-datos.js, Salamander, CC BY 3.0), metrónomo y respaldo sintetizado. */
 CONS.audio = (function () {
-  let ctx = null, salida = null, cargando = null;
+  let ctx = null, salida = null, cargando = null, visto = -1, movido = -1e9;
   const zonas = new Map(); // nota de la muestra → AudioBuffer
   const vivas = new Set(), sostenidas = new Map();
 
@@ -10,10 +10,15 @@ CONS.audio = (function () {
       const comp = ctx.createDynamicsCompressor();
       salida = ctx.createGain(); salida.gain.value = .9;
       salida.connect(comp); comp.connect(ctx.destination);
+      // si otro programa tiene tomada la salida (ECOSET), el reloj de audio se queda quieto
+      setInterval(() => { if (ctx.currentTime !== visto) { if (visto >= 0) movido = performance.now(); visto = ctx.currentTime; } }, 100);
     }
     if (ctx.state === 'suspended') ctx.resume();
     return ctx;
   }
+
+  /* ¿hay reloj de audio? Si no, quien marque tiempos usa el de la página y se sigue con los ojos */
+  const vivo = () => !!ctx && ctx.state === 'running' && performance.now() - movido < 600;
 
   function cargarPiano() {
     if (cargando) return cargando;
@@ -85,18 +90,19 @@ CONS.audio = (function () {
     return performance.now() + (tAudio - c.currentTime + (c.outputLatency || c.baseLatency || 0)) * 1000;
   }
 
-  /* metrónomo libre; devuelve {parar, poner} */
+  /* metrónomo libre; devuelve {parar, poner}. Cuenta con el reloj de la página: sin audio, el pulso se sigue viendo */
   function metronomo(bpm, pulsos, alPulso) {
-    const c = contexto(); let sig = c.currentTime + .1, k = 0, vivo = true;
+    contexto(); let sig = performance.now() + 100, k = 0, sigue = true;
     const id = setInterval(() => {
-      while (vivo && sig < c.currentTime + .12) {
-        const n = k % pulsos; clic(sig, n === 0);
-        if (alPulso) setTimeout(() => vivo && alPulso(n), (sig - c.currentTime) * 1000);
-        sig += 60 / bpm; k++;
+      while (sigue && sig < performance.now() + 120) {
+        const n = k % pulsos, falta = Math.max(0, sig - performance.now());
+        if (vivo()) clic(ctx.currentTime + falta / 1000, n === 0);
+        if (alPulso) setTimeout(() => sigue && alPulso(n), falta);
+        sig += 60000 / bpm; k++;
       }
     }, 25);
-    return { parar() { vivo = false; clearInterval(id); }, poner(b, p) { bpm = b; pulsos = p || pulsos; } };
+    return { parar() { sigue = false; clearInterval(id); }, poner(b, p) { bpm = b; pulsos = p || pulsos; } };
   }
 
-  return { contexto, cargarPiano, sonar, teclaAbajo, teclaArriba, clic, callar, aPagina, metronomo };
+  return { contexto, vivo, cargarPiano, sonar, teclaAbajo, teclaArriba, clic, callar, aPagina, metronomo };
 })();
