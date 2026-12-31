@@ -12,6 +12,10 @@ eq(a.estado('sarah','numeros','contar-5'),'sin-ver','no se mezclan alumnos');eq(
 /* ciencias: pocas veces por día, comprobado por un adulto */
 for(let i=0;i<2;i++){t+=D;a.anota({alumno:'sarah',materia:'ciencias',clase:'1.1',hab:'predecir',modo:'pide',ok:true,quien:'adulto'})}eq(a.estado('sarah','ciencias','predecir',{intentos:1}),'consolidada');eq(a.estado('sarah','ciencias','predecir'),'con-ayuda');
 const G=[{clase:'0.1',pide:[]},{clase:'0.12',pide:['predecir']},{clase:'1.1',pide:['predecir','comparar']}];eq(a.ubica('sarah','ciencias',G,{intentos:1}),{clase:'0.12',falta:['comparar']});eq(a.ubica('david','ciencias',G),{clase:'0.1',falta:['predecir']});
+/* lo último del día manda, y lo contado (ok null) no mueve nada */
+{const b=A.crear(caja(),()=>t);b.alumno({id:'x',apodo:'X'});const m=(hab,ok,o={})=>b.anota({alumno:'x',materia:'n',clase:'0.1',hab,modo:'pide',ok,...o}),st=(h,c)=>b.estado('x','n',h,c);
+for(const k of [false,false,true,true,true,false,true,true])m('ver',k);eq(st('ver'),'sola');for(let i=0;i<9;i++)m('ver',null,{extra:{conto:true}});eq(st('ver'),'sola');
+for(const k of [true,true,true,true,false,false])m('cae',k);eq(st('cae'),'con-ayuda');m('dos',false);m('dos',true);m('dos',true);eq(st('dos',{intentos:2}),'sola');eq(st('dos',{intentos:2,por:{dos:{intentos:3}}}),'con-ayuda');for(let i=0;i<4;i++)m('solo-conto',null);eq(st('solo-conto'),'vista')}
 a.entra('sarah','ciencias','0.12');eq(a.de('sarah').entrada,{piano:'1.1',ciencias:'0.12'});
 eq(Object.keys(a.copia('sarah').evidencia),['ciencias']);a.borra('sarah');eq(a.alumnos().length,2);eq(a.perfil('sarah','ciencias'),{});eq(e(),'por-repasar');
 di.throws(()=>a.anota({alumno:'nadie',materia:'x',clase:'1',hab:'y',modo:'pide'}));di.throws(()=>n({modo:'raro'}));

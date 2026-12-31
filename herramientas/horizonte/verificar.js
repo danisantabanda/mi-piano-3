@@ -10,7 +10,7 @@ const fs=require('fs'),path=require('path');
 const MAPA=process.env.MAPA||path.join(__dirname,'../../equipo/horizonte/habilidades.json');
 const M=JSON.parse(fs.readFileSync(MAPA,'utf8'));
 /* cada materia dice su medida en el mapa: "medidas":{"preludio":24,"porNivel":24,"niveles":12,"estrenaHasta":18,"maximo":2} */
-const Q={preludio:5,porNivel:24,niveles:12,estrenaHasta:18,maximo:2,...(M.medidas||{})},POR_NIVEL=Q.porNivel,MAXIMO=Q.maximo;
+const Q={estrenaPreludio:M.medidas?M.medidas.preludio-3:99,maximoDesde:M.medidas?'0.1':'1.11',preludio:5,porNivel:24,niveles:12,estrenaHasta:18,maximo:2,...(M.medidas||{})},POR_NIVEL=Q.porNivel,MAXIMO=Q.maximo;
 const num=c=>{if(c==null)return Infinity;const m=/^(\d+)\.(\d+)$/.exec(c);if(!m)throw Error(`«${c}» no es una clase. Se escribe 3.14`);const n=+m[1],k=+m[2];
   if(n>Q.niveles||k<1||k>(n?POR_NIVEL:Q.preludio))throw Error(`La clase ${c} no existe en el mapa`);return n?Q.preludio+(n-1)*POR_NIVEL+k:k};
 const P=M.peldanos.map(([id,area,nombre,siembra,nombra,solo,requiere])=>({id,area,nombre,siembra,nombra,solo,requiere})),ID=new Map(P.map(p=>[p.id,p]));
@@ -24,8 +24,10 @@ function mapa(){const mal=[],nuevas={};
     for(const r of p.requiere){const q=ID.get(r);if(!q){mal.push(`${p.id}: requiere «${r}», que no existe`);continue}
       if(num(q.nombra)>num(p.nombra))mal.push(`${p.id} se nombra en ${p.nombra}, antes que ${r} (${q.nombra})`);
       if(num(q.solo)>num(p.solo))mal.push(`${p.id} sale solo en ${p.solo}, antes que ${r} (${q.solo})`)}
-    if(p.nombra){const[n,k]=p.nombra.split('.').map(Number);if(n&&k>Q.estrenaHasta)mal.push(`${p.id} se estrena en ${p.nombra}, en plena consolidación`);if(n===Q.niveles&&Q.niveles>=12)mal.push(`${p.id}: en el nivel 12 no se estrena nada`);(nuevas[p.nombra]??=[]).push(p.id)}}
-  for(const c in nuevas)if(num(c)>num('1.10')&&nuevas[c].length>MAXIMO)mal.push(`${c} estrena ${nuevas[c].length} cosas: ${nuevas[c].join(', ')}`);
+    if(p.nombra){const[n,k]=p.nombra.split('.').map(Number);if(!n&&k>Q.estrenaPreludio)mal.push(`${p.id} se estrena en ${p.nombra}: los últimos capítulos del Preludio son para afirmar, no para estrenar`);if(n&&k>Q.estrenaHasta)mal.push(`${p.id} se estrena en ${p.nombra}, en plena consolidación`);if(n===Q.niveles&&Q.niveles>=12)mal.push(`${p.id}: en el nivel 12 no se estrena nada`);(nuevas[p.nombra]??=[]).push(p.id)}}
+  for(const c in nuevas)if(num(c)>=num(Q.maximoDesde)&&nuevas[c].length>MAXIMO)mal.push(`${c} estrena ${nuevas[c].length} cosas: ${nuevas[c].join(', ')}`);
+  /* una puerta solo puede pedir lo que ya debía salir sin ayuda antes de llegar a ella */
+  for(const u of M.puertas||[])for(const h of u.pide||[]){const q=ID.get(h);if(!q)mal.push(`La puerta de ${u.clase} pide «${h}», que no existe`);else if(num(q.solo)>=num(u.clase))mal.push(`La puerta de ${u.clase} pide ${h}, que el mapa espera sin ayuda en ${q.solo}`)}
   return mal}
 
 function revisar(clase,usa){const c=num(clase),alto=[],ojo=[];
