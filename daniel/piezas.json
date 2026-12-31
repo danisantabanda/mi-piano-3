@@ -1,45 +1,6 @@
 {
- "nota": "Cada pieza sale de una partitura real transcrita en partituras/transcripciones/. La IA nunca compone. 'categoria': bartok | solfeo. Para sumar una pieza: transcribirla (mismo formato que mozart-k265-tema.json), revisarla contra el PDF y agregar una línea aquí.",
+ "nota": "Cada pieza sale de una partitura real transcrita en partituras/transcripciones/. La IA nunca compone. 'categoria': bartok | solfeo. Para sumar una pieza: transcribirla (mismo formato que mozart-k265-tema.json), revisarla contra el PDF y agregar una línea aquí. Mikrokosmos no va aquí (protegido en EE. UU. hasta fin de 2035): se abre desde el equipo, en El Conservatorio.",
  "piezas": [
-  {
-   "id": "mk-001",
-   "categoria": "bartok",
-   "titulo": "1. Seis melodías al unísono · n.º 1",
-   "subtitulo": "Mano derecha · negra = 96",
-   "desde": "partituras/transcripciones/bartok-mikrokosmos-001.json",
-   "tempo": 72,
-   "compas": [
-    4,
-    4
-   ],
-   "estado": "transcrita, falta tu firma"
-  },
-  {
-   "id": "mk-002a",
-   "categoria": "bartok",
-   "titulo": "2a. Seis melodías al unísono · n.º 2a",
-   "subtitulo": "Mano derecha · negra = 96",
-   "desde": "partituras/transcripciones/bartok-mikrokosmos-002a.json",
-   "tempo": 72,
-   "compas": [
-    4,
-    4
-   ],
-   "estado": "transcrita, falta tu firma"
-  },
-  {
-   "id": "mk-002b",
-   "categoria": "bartok",
-   "titulo": "2b. Seis melodías al unísono · n.º 2b",
-   "subtitulo": "Mano derecha · negra = 96",
-   "desde": "partituras/transcripciones/bartok-mikrokosmos-002b.json",
-   "tempo": 72,
-   "compas": [
-    4,
-    4
-   ],
-   "estado": "transcrita, falta tu firma"
-  },
   {
    "id": "k265-tema",
    "categoria": "solfeo",

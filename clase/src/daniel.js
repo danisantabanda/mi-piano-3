@@ -201,7 +201,7 @@ function alNota(e) {
 // ---------- pantalla ----------
 function lista() {
   const d = JSON.parse(localStorage.getItem('daniel.progreso') || '{}'), l = q('dn-lista'); if (!l) return; l.innerHTML = '';
-  const ps = (window.PIEZAS_DANIEL || []).filter(p => p.categoria === D.cat); if (!ps.length) l.innerHTML = '<div class="dn-vacio">Aquí irán las lecciones de solfeo cuando estén las partituras reales bajadas y revisadas.</div>';
+  const ps = (window.PIEZAS_DANIEL || []).filter(p => p.categoria === D.cat); if (!ps.length) l.innerHTML = '<div class="dn-vacio">' + (D.cat === 'bartok' ? 'Mikrokosmos se abre desde tu equipo, en El Conservatorio.' : 'Aquí irán las lecciones de solfeo cuando estén las partituras reales bajadas y revisadas.') + '</div>';
   ps.forEach(p => { const r = d[p.id], e = document.createElement('div'); e.className = 'dn-pz' + (D.pz && D.pz.id === p.id ? ' on' : ''); e.innerHTML = '<b>' + p.titulo + '</b><small>' + p.subtitulo + '</small>' + (r ? '<div class="av">mejor ' + r.mejor + ' % · ' + r.intentos + ' vez(ces)</div>' : ''); e.onpointerdown = ev => { ev.stopPropagation(); elige(p); }; l.appendChild(e); });
   document.querySelectorAll('#p-daniel .pest button').forEach(b => b.classList.toggle('on', b.dataset.c === D.cat));
 }

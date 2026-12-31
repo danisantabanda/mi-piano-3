@@ -2,7 +2,7 @@ name: Subir a pruebas
 on:
   push:
     branches: [main]
-    paths: ['build.js', 'herramientas/subir-a-pruebas.js', 'clase/**', 'voces/**', 'charlas/clase-1-diseno/**', 'daniel/**', 'partituras/transcripciones/**', 'partituras/originales/mutopia/**']
+    paths: ['build.js', 'conservatorio/**', 'herramientas/subir-a-pruebas.js', 'clase/**', 'voces/**', 'charlas/clase-1-diseno/**', 'daniel/**', 'partituras/transcripciones/**', 'partituras/originales/mutopia/**']
   workflow_dispatch:
 concurrency: { group: pruebas, cancel-in-progress: false }
 jobs:

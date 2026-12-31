@@ -14,7 +14,7 @@ Llave `localStorage`: `mi-piano-registro-v1` = `{v:1, disp:"<id aleatorio del ap
  "notas":[[0,60,60,850,null,"ok",0,420,72],[1,62,64,1900,null,"mal",0,300,70],[1,62,62,2600,null,"ok",1,380,68]],
  "lograda":null,"criterio":null}
 ```
-- `nino` `sarah|david` · `clase` id estable `uNN-lNNN` / `u00-pNNN` · `escena` «U.C.E» · `ej` id estable dentro de la escena (no cambia entre versiones).
+- `nino` = identificador del **perfil de estudiante**, cualquiera (`sarah` y `david` son dos de ellos). Nada en el registro ni en el panel puede suponer que solo existen dos, ni decidir por el nombre (23-dic, camino A para más niños). · `clase` id estable `uNN-lNNN` / `u00-pNNN` · `escena` «U.C.E» · `ej` id estable dentro de la escena (no cambia entre versiones).
 - `tipo`: `eco | melodia | obra | duo | pulso | busca | libre`. `hab`: qué se prueba (id estable, p. ej. `nota-do`, `pulso`, `eco-3`, `silencio`).
 - `guia` (cómo se pidió): `tecla` (tecla azul) | `eco` (Bach la toca a la vista) | `voz` («Toca RE») | `casita` | `partitura` | `oido` (solo oyó, sin verla).
 - `ayuda` (lo extra que necesitó): 0 ninguna · 1 pista tras fallar · 2 Bach lo demuestra · 3 Bach toca con él.
