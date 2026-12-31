@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Sala de revisión</title>
+<meta name="claude:search" content="Sala de revisión de La Academia: todos los capítulos de Piano, Guitarra, Ciencias y Números en un solo lugar. Cada capítulo muestra su objetivo, duración, habilidades, versión y estado; se abre en la app desde cualquier sección, se comenta y se aprueba. Fondo pergamino con azul ultramar y dorado. Tablero de revisión, lista de capítulos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6ecd2,#17130f);--hoja:light-dark(#fffdf7,#241d16);--ink:light-dark(#2c1a0c,#f3e8d0);--sua:light-dark(#6b5640,#c3b08f);--raya:light-dark(#e6d3a3,#4a3b28);--azul:light-dark(#1d3a8a,#9db7ff);--sobre:light-dark(#fff,#10182e);--banda:#14265c;--oro:#eda915;--ok:light-dark(#2f6b3a,#9ed3a4);--mal:light-dark(#a3261b,#ffb0a5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance;font-variant-numeric:lining-nums}
+p{margin:0}a{color:var(--azul)}[hidden]{display:none!important}
+header{background:var(--banda);color:#fdf6e3;padding:26px max(4vw,16px) 22px}
+header>div,main{max-width:1180px;margin:0 auto}
+header h1{font-size:clamp(32px,5vw,46px)}header p{max-width:62ch;margin:8px 0 18px;color:#dfe4f5}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{display:flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:12px;background:#22397f;color:#fdf6e3;text-decoration:none;font-weight:700}
+nav a:hover{background:#2d489a}nav a[aria-current]{background:#fdf6e3;color:#2c1a0c}
+:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+main{padding:28px max(4vw,16px) 80px}@media(min-width:1260px){main{padding-inline:0}}
+main h2{font-size:clamp(28px,4vw,38px);margin:0 0 12px}main h2+p{color:var(--sua);max-width:66ch;margin:-4px 0 14px}
+section{margin-bottom:36px}h3{font-size:25px}
+.niv{font-size:22px;margin:18px 0 4px;color:var(--sua)}
+.cap{display:grid;grid-template-columns:56px minmax(0,1fr) 210px;gap:4px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--raya);color:inherit;text-decoration:none}
+.cap>b{font:700 27px/1 "Cormorant Garamond",serif;color:var(--azul);font-variant-numeric:lining-nums}.cap strong{display:block}.cap:hover strong{text-decoration:underline}.cap small{font-size:15px;color:var(--sua)}
+.est{font-size:15px;font-weight:700;display:flex;gap:8px;align-items:center}.est::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;border:2px solid var(--sua)}
+.est.lista{color:var(--azul)}.est.lista::before{background:var(--oro);border-color:var(--oro)}.est.ok{color:var(--ok)}.est.ok::before{background:var(--ok);border-color:var(--ok)}.est.corr{color:var(--mal)}.est.corr::before{background:var(--mal);border-color:var(--mal)}.est.guardian::before{background:var(--azul);border-color:var(--azul)}.est.construccion::before{background:linear-gradient(90deg,var(--sua) 50%,transparent 50%)}
+.ti{background:var(--hoja);border:1px solid var(--raya);border-radius:18px;padding:18px 20px 8px}.ti .cap:first-of-type{border-top:0}
+.tit{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin:10px 0 14px}.tit h2{margin:0}
+.idea{font-size:20px;max-width:62ch;margin-bottom:18px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 24px;margin:0 0 24px;padding:16px 0;border-block:1px solid var(--raya)}dt{font-size:15px;color:var(--sua)}dd{margin:0;font-weight:700}
+article{background:var(--hoja);border:1px solid var(--raya);border-radius:18px;padding:16px 18px;margin-bottom:14px;scroll-margin-top:12px}
+article>p{margin-top:4px;color:var(--sua);max-width:70ch}
+.nuevo{display:inline-block;margin-left:10px;padding:2px 10px;border-radius:9px;background:var(--oro);color:#2c1a0c;font:700 14px/1.6 "Nunito Sans",sans-serif;vertical-align:middle}
+.fila{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,.abre{font:700 16px/1.2 "Nunito Sans",system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:12px;border:2px solid var(--azul);background:transparent;color:var(--azul);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button[aria-pressed=true],.abre.fuerte{background:var(--azul);color:var(--sobre)}button:disabled{opacity:.55;cursor:default}
+label{display:block;font-size:15px;color:var(--sua);margin-bottom:4px}
+textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--raya);border-radius:12px;padding:10px 12px;min-height:76px;resize:vertical;field-sizing:content}
+.g{font-size:14px;color:var(--sua);min-height:21px}.g.mal{color:var(--mal);font-weight:700}
+.ya{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px}.ya li{border-top:1px solid var(--raya);padding-top:10px}.ya q{quotes:"«" "»";font-weight:700}.ya b{color:var(--ok)}
+.cam{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;max-width:72ch}
+.aviso{background:var(--hoja);border:2px solid var(--oro);border-radius:12px;padding:12px 16px;margin-bottom:16px}
+@media(max-width:640px){.cap{grid-template-columns:48px minmax(0,1fr)}.cap .est{grid-column:2}}
+</style></head><body>
+<header><div><h1>Sala de revisión</h1>
+<p>Todos los capítulos de La Academia. Entra a uno, ábrelo en la app desde la parte que quieras y escribe lo que veas. Se guarda solo.</p>
+<nav id="nav" aria-label="Materias"></nav></div></header>
+<main><p class="aviso" id="aviso" role="status">Abriendo los capítulos…</p><div id="hoja"></div></main>
+<script>{
+const MAT={piano:'Piano',guitarra:'Guitarra',ciencias:'Ciencias',numeros:'Números'};
+const EST={propuesta:'En propuesta',construccion:'En construcción',guardian:'Con el Guardián',lista:'Listo para ti'};
+const $=s=>document.querySelector(s),nn=n=>String(n).padStart(2,'0');
+const crea=(t,p={},...h)=>{const e=document.createElement(t);for(const k in p)k in e?e[k]=p[k]:e.setAttribute(k,p[k]);e.append(...h.filter(x=>x!=null));return e};
+const web=u=>/^https:\/\//.test(u||'')?u:null;
+let db=null,caps=new Map,notas=new Map,marcas=new Map,hay={c:0,n:0,m:0},cajas=new Map,vista='',pintados='';
+const listo=()=>db&&hay.n&&hay.m;
+const loc={pon(k,v){try{v===null?localStorage.removeItem('sala-'+k):localStorage.setItem('sala-'+k,v)}catch(e){}},lee(k){try{return localStorage.getItem('sala-'+k)}catch(e){return null}}};
+const avisa=t=>{$('#aviso').hidden=!t;$('#aviso').textContent=t||''};
+const orden=(a,b)=>{const[x,y]=[a,b].map(c=>String(c.num).split('.').map(Number));return x[0]-y[0]||x[1]-y[1]};
+const de=id=>[...notas.values()].filter(n=>n.cap===id);
+const pend=c=>de(c.id).filter(n=>!n.respuesta&&n.texto?.trim()).length;
+/* aprobar vale para una versión: si después cambia, se avisa y vuelve a esperar su visto bueno */
+function estado(c){const m=marcas.get(c.id),p=pend(c);
+  if(p)return['corr',`${p} ${p===1?'corrección pendiente':'correcciones pendientes'}`];
+  if(c.cuaderno&&c.aprobada)return['ok','Aprobada'];
+  if(m?.si)return m.version===c.version?['ok','Aprobada']:['lista','Cambió desde que la aprobaste'];
+  return[EST[c.estado]?c.estado:'propuesta',EST[c.estado]||'En propuesta']}
+const lista=()=>[...caps.values()].filter(c=>MAT[c.materia]);
+const renglon=(c,conMat)=>{const[k,t]=estado(c);return crea('a',{className:'cap',href:'#'+c.id},crea('b',{textContent:c.num}),crea('span',{},crea('strong',{textContent:(conMat?MAT[c.materia]+' · ':'')+c.tit}),crea('small',{textContent:c.objetivo||'Objetivo por escribir'})),crea('span',{className:'est '+k,textContent:t}))};
+const NIV=n=>+n===0?'Preludio':'Nivel '+n;
+
+function pintaNav(){const m=vista.split('-')[0];$('#nav').replaceChildren(...[['todas','Todas'],...Object.entries(MAT)].map(([k,t])=>{const a=crea('a',{href:'#'+k,textContent:t});if(k===(MAT[m]?m:'todas'))a.setAttribute('aria-current','page');return a}))}
+function pintaLista(m){const L=lista(),ti=L.filter(c=>(!m||c.materia===m)&&estado(c)[0]==='lista').sort((a,b)=>a.materia.localeCompare(b.materia)||orden(a,b));
+  const S=[];S.push(crea('section',{className:'ti'},crea('h2',{textContent:'Listos para que los revises'}),...(ti.length?ti.map(c=>renglon(c,!m)):[crea('p',{style:'padding-bottom:12px',textContent:'Nada por ahora. Aquí aparece cada capítulo cuando el Guardián lo haya revisado.'})])));
+  for(const k of m?[m]:Object.keys(MAT)){const C=L.filter(c=>c.materia===k).sort(orden),h=[];let n=null;for(const c of C){const v=String(c.num).split('.')[0];if(v!==n){n=v;h.push(crea('h3',{className:'niv',textContent:NIV(v)}))}h.push(renglon(c))}
+    S.push(crea('section',{},crea('h2',{textContent:MAT[k]}),...(h.length?h:[crea('p',{textContent:'Todavía no hay capítulos.'})])))}
+  $('#hoja').replaceChildren(...S)}
+
+function caja(c,s,rotulo){const k=`${c.id}_${nn(s)}`,ta=crea('textarea',{id:'t-'+k,rows:2}),g=crea('p',{className:'g'}),ya=crea('ul',{className:'ya'});g.setAttribute('role','status');
+  const R=()=>de(c.id).filter(n=>n.seccion===s).sort((a,b)=>a.ronda-b.ronda),ab=()=>R().find(n=>!n.respuesta);
+  const b={ronda:1,sucio:false,manda:false,t:0,async guarda(){if(!b.sucio||b.manda||!listo())return;b.manda=true;b.sucio=false;const texto=ta.value,id=`${k}_r${b.ronda}`;g.className='g';g.textContent='Guardando…';
+      try{const a=notas.get(id);if(!texto.trim()){if(a)await db.doc('notas/'+id).delete()}else{const h=new Date().toISOString();await db.doc('notas/'+id).set({cap:c.id,materia:c.materia,seccion:s,ronda:b.ronda,version:caps.get(c.id)?.version||'',texto,creado:a?.creado||h,cambiado:h})}
+        if(!b.sucio){loc.pon(k,null);g.textContent=texto.trim()?'Guardado':''}}
+      catch(e){b.sucio=true;b.manda=false;g.className='g mal';g.textContent='No se pudo guardar. Lo intento otra vez en unos segundos; tu texto sigue aquí.';b.t=setTimeout(b.guarda,6000);return}
+      b.manda=false;if(b.sucio)b.guarda()},
+    pinta(){const r=R().filter(n=>n.respuesta);ya.replaceChildren(...r.map(n=>crea('li',{},crea('q',{textContent:n.texto}),crea('p',{},crea('b',{textContent:'Respuesta: '}),n.respuesta))));ya.hidden=!r.length;if(b.manda)return;
+      const a=ab();b.ronda=a?.ronda??((R().at(-1)?.ronda||0)+1);if(b.sucio)return;const v=a?.texto??'';if(ta.value!==v&&document.activeElement!==ta)ta.value=v;if(a&&!g.textContent)g.textContent='Guardado'}};
+  const p=loc.lee(k);if(p!==null){ta.value=p;b.sucio=true}
+  ta.addEventListener('input',()=>{b.sucio=true;loc.pon(k,ta.value);clearTimeout(b.t);g.className='g';g.textContent=listo()?'Escribiendo…':'Se guardará al conectar';b.t=setTimeout(b.guarda,700)});ta.addEventListener('blur',()=>{clearTimeout(b.t);b.guarda()});
+  cajas.set(k,b);b.pinta();return[ya,crea('label',{htmlFor:ta.id,textContent:rotulo}),ta,g]}
+
+function pintaCap(c){const[k,t]=estado(c),S=c.secciones||[],cam=c.cambios||[],ult=new Set(cam.at(-1)?.secciones||[]),u=web(c.url),cu=web(c.cuaderno),h=[];
+  h.push(crea('a',{href:'#'+c.materia,textContent:'Volver a '+MAT[c.materia]}));
+  const tit=crea('div',{className:'tit'},crea('h2',{textContent:`${c.num} · ${c.tit}`}));
+  if(!cu){const b=crea('button',{type:'button',id:'aprueba'}),puede=c.estado==='lista'||marcas.get(c.id)?.si;b.disabled=!puede;const si=k==='ok';b.setAttribute('aria-pressed',si);b.textContent=si?'Capítulo aprobado':puede?'Aprobar este capítulo':'Se aprueba cuando esté listo';
+    b.onclick=async()=>{if(!listo())return;b.disabled=true;const m=marcas.get(c.id);try{await db.doc('marcas/'+c.id).set({si:!(m?.si&&m.version===c.version),version:c.version||'',cambiado:new Date().toISOString()});avisa('')}catch(e){avisa('Eso no se pudo guardar. Inténtalo otra vez.');b.disabled=false}};tit.append(b)}
+  h.push(tit,crea('p',{className:'idea',textContent:c.objetivo||'Objetivo por escribir'}));
+  const gu=c.guardian;h.push(crea('dl',{},...[['Estado',t],['Nivel',NIV(String(c.num).split('.')[0])],['Duración',c.min?`${c.min} minutos`:'Por medir'],['Versión',c.version||'Todavía no hay'],['Revisión del Guardián',gu?.si?`Hecha${gu.fecha?', '+gu.fecha:''}`:'Pendiente'],['Lo que trabaja',(c.habilidades||[]).join(', ')||'Por escribir']].map(([a,b])=>crea('div',{},crea('dt',{textContent:a}),crea('dd',{textContent:b})))));
+  if(gu?.nota)h.push(crea('p',{className:'aviso',textContent:'Nota del Guardián: '+gu.nota}));
+  if(u||cu)h.push(crea('div',{className:'fila',style:'margin-bottom:20px'},u&&crea('a',{className:'abre fuerte',href:u,target:'_blank',rel:'noopener',textContent:'Abrir desde el comienzo'}),cu&&crea('a',{className:'abre',href:cu,target:'_blank',rel:'noopener',textContent:'Comentar en el Cuaderno de Mi Piano'})));
+  if(cam.length)h.push(crea('article',{},crea('h3',{textContent:'Qué cambió'}),crea('ul',{className:'cam'},...[...cam].reverse().map(x=>crea('li',{},crea('b',{textContent:`${x.v}${x.fecha?', '+x.fecha:''}: `}),x.texto||'')))));
+  S.forEach((s,i)=>{const su=web(s.url),w=crea('article',{id:`${c.id}-s${i+1}`},crea('h3',{},`${i+1}. ${s.tit}`,ult.has(i+1)&&cam.length>1?crea('span',{className:'nuevo',textContent:'Cambió'}):null),s.que?crea('p',{textContent:s.que}):null,su?crea('div',{className:'fila'},crea('a',{className:'abre',href:su,target:'_blank',rel:'noopener',textContent:'Abrir aquí'})):null);
+    if(!cu)w.append(crea('div',{style:'height:8px'}),...caja(c,i+1,'Tu comentario'));h.push(w)});
+  if(!cu)h.push(crea('article',{},crea('h3',{textContent:'De todo el capítulo'}),crea('div',{style:'height:8px'}),...caja(c,0,'Lo que no es de una sola parte: ritmo, voces, historia, lo que quieras')));
+  $('#hoja').replaceChildren(...h)}
+
+/* si lo que se ve no cambió, no se vuelve a armar: así no se pierde lo que escribe */
+function pinta(fuerza){const c=caps.get(vista.replace(/-s\d+$/,''));const firma=JSON.stringify(c?[c,marcas.get(c.id)||0,pend(c)]:[vista,[...caps.values()],lista().map(estado)]);
+  if(!fuerza&&(firma===pintados||c&&document.activeElement?.tagName==='TEXTAREA')){for(const b of cajas.values())b.pinta();return}
+  pintados=firma;for(const b of cajas.values()){clearTimeout(b.t);b.guarda()}cajas=new Map;pintaNav();
+  if(!hay.c){$('#hoja').replaceChildren();return}
+  if(c)pintaCap(c);else pintaLista(MAT[vista]?vista:'');for(const b of cajas.values())if(b.sucio)b.guarda()}
+function ruta(mueve){vista=location.hash.slice(1)||'todas';pinta(true);const s=/-s\d+$/.test(vista)&&document.getElementById(vista);if(s)s.scrollIntoView();else if(mueve)scrollTo(0,0)}
+addEventListener('hashchange',()=>ruta(true));addEventListener('focusout',e=>{if(e.target.tagName==='TEXTAREA')setTimeout(()=>pinta(),900)});addEventListener('pagehide',()=>{for(const b of cajas.values())b.guarda()});ruta();
+
+(async()=>{const lento=setTimeout(()=>{if(!hay.c)avisa('Todavía no logro abrir los capítulos. Espera un momento o recarga la página.')},10000);
+  db=await window.claude?.use?.('db');if(!db){clearTimeout(lento);avisa('Aquí no se pueden abrir los capítulos. Entra desde claude.ai con tu cuenta.');return}
+  const oye=(col,k,pon)=>{let primera=true;db.collection(col).onSnapshot(s=>{pon(new Map(s.docs.map(d=>[d.id,{...d.data(),id:d.id}])));if(!s.metadata?.fromCache||s.docs.length)hay[k]=1;if(hay.c&&hay.n&&hay.m){clearTimeout(lento);avisa('')}const p=primera&&k==='c'&&hay.c;if(p)primera=false;p?ruta():pinta();if(listo())for(const b of cajas.values())if(b.sucio&&!b.manda&&document.activeElement?.tagName!=='TEXTAREA')b.guarda()},()=>avisa('Se perdió la conexión. Recarga la página; lo que escribiste queda en este equipo.'))};
+  oye('capitulos','c',m=>caps=m);oye('notas','n',m=>notas=m);oye('marcas','m',m=>marcas=m)})();
+}</script></body></html>

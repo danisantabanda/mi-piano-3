@@ -236,3 +236,10 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - Pide un perfil musical integral: lo aprendido en un instrumento cuenta en el otro. Se apoya en ids compartidos del mapa.
 - Aquí sí pidió canciones originales; él las oye antes de que lleguen a un niño.
 - Marco: `mi-piano-3-proyecto/mi-guitarra/orientacion-del-cerebro.md`.
+
+## 30-dic · Unir La Academia (encargo de Daniel)
+- **[Daniel]** Piano, Guitarra, Ciencias y Números comparten un sistema general; cada materia conserva lo suyo. Un solo camino: David entra por el Preludio (0.x) y Sarah por el nivel 1. Se pasa por habilidad. La duración de cada Preludio la propone cada equipo. Primer objetivo: Ciencias 0.1 y 1.1, Números 0.1 y 1.1.
+- **[Cerebro]** No se revive el monorepo cerrado el 22-dic: se comparten acuerdos, datos y piezas pequeñas sin librerías. Cada app sigue en su repositorio y copia la versión del kit que usa.
+- **[Cerebro]** Pieza común: `kit-comun/comun/academia-comun.js` (alumnos, entradas, evidencia, estados). Mi Piano no la adopta todavía. Criterio de partida, por medir con los niños: 4 intentos sin ayuda y 80 % bien es «sola»; en dos días, «consolidada».
+- **[Cerebro]** Una sola Sala de revisión para todas las materias (`kit-comun/sala/`). Mi Piano sigue recibiendo comentarios en su Cuaderno hasta cerrar la revisión en curso.
+- **[Cerebro]** `verificar.js` acepta la medida de cada materia (`medidas` en su mapa).
