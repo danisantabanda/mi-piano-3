@@ -243,4 +243,5 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - **[Cerebro]** Pieza común: `kit-comun/comun/academia-comun.js` (alumnos, entradas, evidencia, estados). Mi Piano no la adopta todavía. Criterio de partida, por medir con los niños: 4 intentos sin ayuda y 80 % bien es «sola»; en dos días, «consolidada».
 - **[Cerebro]** Una sola Sala de revisión para todas las materias (`kit-comun/sala/`). Mi Piano sigue recibiendo comentarios en su Cuaderno hasta cerrar la revisión en curso.
 - **[Cerebro]** `verificar.js` acepta la medida de cada materia (`medidas` en su mapa).
-- **[Cerebro]** Revisados los mapas y guiones de Ciencias (Preludio 24) y Números (Preludio 36, recomendado; falta la respuesta de Daniel). Ciencias usa 2 intentos en 2 días, y 3 en preguntas de dos opciones. Una respuesta correcta lograda de otra manera se anota `ok:null`. En el día manda lo último. Kit 1.1.
+- **[Cerebro]** Revisados los mapas y guiones de Ciencias (Preludio 24) y Números (Preludio 36). Ciencias usa 2 intentos en 2 días, y 3 en preguntas de dos opciones. Una respuesta correcta lograda de otra manera se anota `ok:null`. En el día manda lo último. Kit 1.1.
+- **[Daniel]** Preludio de Números: 36 capítulos («Me parece bien», 30-dic, 20:21 Bogotá). Quien domina la puerta puede pasar antes.
