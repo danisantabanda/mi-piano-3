@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><title>Sala de revisión</title>
-<meta name="claude:search" content="Sala de revisión de La Academia: todos los capítulos de Piano, Guitarra, Ciencias y Números en un solo lugar. Cada capítulo muestra su objetivo, duración, habilidades, versión y estado; se abre en la app desde cualquier sección, se comenta y se aprueba. Fondo pergamino con azul ultramar y dorado. Tablero de revisión, lista de capítulos.">
+<meta name="claude:search" content="Sala de revisión de La Academia: todos los capítulos de Piano, Guitarra, Ciencias, Números y Letras en un solo lugar. Cada capítulo muestra su objetivo, duración, habilidades, versión y estado; se abre en la app desde cualquier sección, se comenta y se aprueba. Fondo pergamino con azul ultramar y dorado. Tablero de revisión, lista de capítulos.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap">
 <style>
@@ -48,7 +48,7 @@ textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px s
 <nav id="nav" aria-label="Materias"></nav></div></header>
 <main><p class="aviso" id="aviso" role="status">Abriendo los capítulos…</p><div id="hoja"></div></main>
 <script>{
-const MAT={piano:'Piano',guitarra:'Guitarra',ciencias:'Ciencias',numeros:'Números'};
+const MAT={piano:'Piano',guitarra:'Guitarra',ciencias:'Ciencias',numeros:'Números',letras:'Letras'};
 const EST={propuesta:'En propuesta',construccion:'En construcción',guardian:'Con el Guardián',lista:'Listo para ti'};
 const $=s=>document.querySelector(s),nn=n=>String(n).padStart(2,'0');
 const crea=(t,p={},...h)=>{const e=document.createElement(t);for(const k in p)k in e?e[k]=p[k]:e.setAttribute(k,p[k]);e.append(...h.filter(x=>x!=null));return e};

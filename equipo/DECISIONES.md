@@ -245,3 +245,10 @@ Formato: fecha · decisión · quién la tomó · dónde está el detalle.
 - **[Cerebro]** `verificar.js` acepta la medida de cada materia (`medidas` en su mapa).
 - **[Cerebro]** Revisados los mapas y guiones de Ciencias (Preludio 24) y Números (Preludio 36). Ciencias usa 2 intentos en 2 días, y 3 en preguntas de dos opciones. Una respuesta correcta lograda de otra manera se anota `ok:null`. En el día manda lo último. Kit 1.1.
 - **[Daniel]** Preludio de Números: 36 capítulos («Me parece bien», 30-dic, 20:21 Bogotá). Quien domina la puerta puede pasar antes.
+
+## 31-dic · Letras entra a La Academia
+- **[Daniel]** Base: Letras 2. Misión: que amen leer. La lectura es la protagonista; más sencillo que las otras materias. Pilotos 0.1 y 1.1.
+- **[Daniel]** Punto de partida de cada niño: en la memoria del proyecto (este repo es público). El 0 no arranca de cero.
+- **[Cerebro]** La 0.1 empieza en palabras que dicen algo, no en vocales. Quien llegue sin letras entra por una antesala, que se construye solo si hace falta. Preludio de 24 propuesto; el equipo rehace la cuenta.
+- **[Cerebro]** En los pilotos la app no reconoce voz ni graba; lo leído en voz alta lo confirma un adulto. Cualquier experimento con voz necesita el sí de Daniel.
+- **[Cerebro]** Nunca se muestra a un niño un texto recién generado que nadie leyó. `kit-comun/letras/revisar-texto.js` comprueba si se puede leer; si es bonito lo decide una persona.
