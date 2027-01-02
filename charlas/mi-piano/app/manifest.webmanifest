@@ -1,0 +1,2 @@
+{"id":"/pruebas/mi-piano-nuevo/","name":"Mi Piano · El cuaderno de Bach","short_name":"Mi Piano","lang":"es","start_url":"./","scope":"./","display":"fullscreen","display_override":["fullscreen","standalone"],"orientation":"landscape","background_color":"#0c0710","theme_color":"#0c0710",
+"icons":[{"src":"icono-192.png","sizes":"192x192","type":"image/png"},{"src":"icono-512.png","sizes":"512x512","type":"image/png"},{"src":"icono-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}

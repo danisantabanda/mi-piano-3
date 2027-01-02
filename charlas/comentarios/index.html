@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Cuaderno de comentarios</title>
+<meta name="claude:search" content="Cuaderno para revisar las lecciones de Mi Piano: El Cuaderno de Bach. Las lecciones van ordenadas en Preludio (0.1 a 0.5) y Cuaderno (1.1 a 1.5), y la propuesta de la 1.6 a la 1.10, cada una con sus capítulos, una foto, un enlace para abrir ese capítulo en la app y un espacio para comentar que se guarda solo. Sobre pergamino, con azul ultramar y dorado. Lista de revisión, bitácora de pruebas.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6ecd2,#17130f);--hoja:light-dark(#fffdf7,#241d16);--ink:light-dark(#2c1a0c,#f3e8d0);--sua:light-dark(#6b5640,#c3b08f);--raya:light-dark(#e6d3a3,#4a3b28);--azul:light-dark(#1d3a8a,#9db7ff);--sobre:light-dark(#fff,#10182e);--banda:#14265c;--oro:#eda915;--ok:light-dark(#2f6b3a,#9ed3a4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance;font-variant-numeric:lining-nums}
+p{margin:0}a{color:var(--azul)}
+header{background:var(--banda);color:#fdf6e3;padding:26px max(4vw,16px) 0}
+header>div,main{max-width:1180px;margin:0 auto}
+header h1{font-size:clamp(32px,5vw,46px)}header p{max-width:62ch;margin-top:8px;color:#dfe4f5}
+nav{display:grid;gap:14px;padding:22px 0 24px}
+nav b{display:block;font-size:15px;color:#f5cf74;margin-bottom:6px}
+nav div div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}nav div div.dos{grid-template-columns:repeat(3,minmax(0,1fr))}
+nav a{display:block;padding:10px 12px;min-height:44px;border-radius:12px;background:#22397f;color:#fdf6e3;text-decoration:none;line-height:1.25;font-size:15px;border:2px solid transparent}
+nav a strong{display:block;font-size:19px}nav a small{display:block;font-size:13px;color:#f5cf74;margin-top:4px}
+nav a:hover{background:#2d489a}nav a.on{background:#fdf6e3;color:#2c1a0c}nav a.on small{color:#6b4a00}
+:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+main{padding:28px max(4vw,16px) 80px}@media(min-width:1260px){main{padding-inline:0}}
+.tit{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.tit h2{font-size:clamp(30px,4.4vw,42px)}
+button,.abre{font:700 16px/1.2 "Nunito Sans",system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:12px;border:2px solid var(--azul);background:transparent;color:var(--azul);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button[aria-pressed=true]{background:var(--azul);color:var(--sobre)}
+article{align-items:start;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;background:var(--hoja);border:1px solid var(--raya);border-radius:18px;padding:16px;margin-bottom:16px}
+article.todo{grid-template-columns:minmax(0,1fr)}
+article i{background-size:100% auto;aspect-ratio:16/9;border-radius:10px;display:block;background-color:var(--raya)}
+article h3{font-size:27px}
+.fila{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+label{display:block;font-size:15px;color:var(--sua);margin-bottom:4px}
+textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--raya);border-radius:12px;padding:10px 12px;min-height:84px;resize:vertical;field-sizing:content}
+.est{font-size:14px;color:var(--sua);min-height:21px}.est.mal{color:light-dark(#a3261b,#ffb0a5);font-weight:700}
+.ya{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px}
+.ya li{border-top:1px solid var(--raya);padding-top:10px}.ya q{quotes:"«" "»";font-weight:700}
+.ya p{margin-top:2px}.ya p b{color:var(--ok)}
+.idea{font-size:20px;max-width:62ch;margin:-4px 0 18px}
+dl{margin:10px 0 4px;display:grid;gap:10px}dt{font-weight:700;color:var(--azul)}dd{margin:0;max-width:66ch}
+.inf{margin:8px 0 12px;padding-left:20px;max-width:70ch;display:grid;gap:6px}nav div div.seis{grid-template-columns:repeat(6,minmax(0,1fr))}article h3{margin-bottom:6px}
+.par{max-width:68ch;margin-bottom:10px}
+.ley{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;color:var(--sua);margin:16px 0 8px}.ley i,.ley b{width:18px;height:12px;border-radius:3px;background:var(--raya)}article .ley i{aspect-ratio:auto;background:var(--raya);display:inline-block;border-radius:3px}.ley b{background:var(--azul);margin-left:12px}
+.cla{display:grid;grid-template-columns:52px 150px minmax(0,1fr) 84px;gap:12px;align-items:center;min-height:48px;padding:6px 0;border-top:1px solid var(--raya);color:inherit;text-decoration:none}.cla:hover strong{text-decoration:underline}.cla strong{font-size:19px;color:var(--azul)}.cla em{font-style:normal;font-variant-numeric:tabular-nums;text-align:right}
+.bar{position:relative;height:18px;display:block}.bar i,.bar b{position:absolute;left:0;top:0;height:18px;border-radius:0 4px 4px 0}article .bar i{background:var(--raya);aspect-ratio:auto;border-radius:0 4px 4px 0}.bar b{background:var(--azul)}
+.ops{display:grid;gap:8px;margin:12px 0 16px;justify-items:start}.ops button{text-align:left}
+@media(max-width:760px){.cla{grid-template-columns:44px minmax(0,1fr) 84px}.cla .bar{grid-column:1/-1;grid-row:2}}
+.aviso{background:var(--hoja);border:2px solid var(--oro);border-radius:12px;padding:12px 16px;margin-bottom:16px}
+@media(max-width:760px){article{grid-template-columns:minmax(0,1fr)}nav div div{display:flex;overflow-x:auto;padding:3px}nav a{flex:0 0 150px}}
+</style></head><body>
+<header><div><h1>Cuaderno de comentarios</h1>
+<p>Abre un capítulo, pruébalo y escribe aquí lo que veas. Se guarda solo. Cuando termines, escríbeme «ya» en el chat y yo leo todo.</p>
+<nav id="nav" aria-label="Lecciones"></nav></div></header>
+<main><p class="aviso" id="aviso" hidden></p><div id="hoja"></div></main>
+<script src="propuesta.js"></script>
+<script>{
+const APP='https://app.ecofamiliar.org/pruebas/mi-piano-nuevo/';
+const GRUPOS=[['0 · El Preludio, con Tic',/^0/],['1 · El cuaderno de Bach',/^1\.([1-9]|10)$/],['Lo que decidimos',/^(plan|informe)$/]];
+const LEC=[
+  {"id": "0.1", "tit": "Llega Tic", "caps": ["La puerta", "Como un caballero", "Lo mismo que yo", "Sigue la luz", "Tic te sigue", "Yo te imito", "Hora del lápiz", "La música de la puerta", "Tu primera hoja"]},
+  {"id": "0.2", "tit": "Arriba y abajo", "caps": ["¿Quién camina?", "La mano de fideo", "Tic arriba, Sansón abajo", "La escalera", "Unas arriba, otras abajo", "El paseo", "De a tres notas", "Yo te imito", "Hora del lápiz", "El minueto", "Tu segunda hoja"]},
+  {"id": "0.3", "tit": "Trenes de dos y de tres", "caps": ["Viene un tren", "Las velas", "Trenes de dos y de tres", "¿Dos, o tres?", "Arma tu tren", "El tren camina", "Teclas vecinas", "Luz verde, luz roja", "Hora del lápiz", "Una música para dos", "Tu tercera hoja"]},
+  {"id": "0.4", "tit": "Fuerte y suave", "caps": ["Sansón duerme", "Las velas", "La pluma y el tambor", "¿Suave, o fuerte?", "Toca suave, toca fuerte", "Sin despertarlo", "Tres notas", "Yo te imito", "Hora del lápiz", "La sorpresa", "Tu cuarta hoja"]},
+  {"id": "0.5", "tit": "La casita del DO", "caps": ["Todo lo que sabes", "Las velas", "La casita del DO", "Busca un DO", "Tres notas", "Con Tic, y más despacio", "Hasta el final", "Hora del lápiz", "El concierto", "Toda la pieza", "Tu quinta hoja"]},
+  {"id": "1.1", "tit": "El Cuaderno de Bach", "caps": ["Bienvenida", "El eco", "El libro", "Estrellita", "El pulso", "DO, RE y MI", "Hora del lápiz", "Mozart", "El final", "El cierre"]},
+  {"id": "1.2", "tit": "El sonido largo", "caps": ["Otra vez juntos", "¿Te acuerdas?", "Despertar los dedos", "Esto ya lo sabes", "El pulso y el comienzo", "Finales largos", "El órgano", "La blanca", "Mira, y toca", "Hora del lápiz", "¿Largo o corto?", "Mozart y los finales", "Estrellita completa", "Con Tic, hasta el final", "El cierre"]},
+  {"id": "1.3", "tit": "El silencio", "caps": ["La luna", "Las cinco velas", "Esto ya lo sabes", "El silencio", "La estatua", "Leer los silencios", "Hora del lápiz", "A la luz de la luna", "La canción completa", "Con Tic, bajo la luna", "Estad quietos"]},
+  {"id": "1.4", "tit": "Cinco dedos, cinco notas", "caps": ["Dos notas nuevas", "Esto ya lo sabes", "Las cinco velas", "SOL y FA", "Ecos con FA y SOL", "Mira, y toca", "Hora del lápiz", "Las cinco, mezcladas", "Una música para dos", "Vuelve Estrellita", "Estrellita completa", "El cierre"]},
+  {"id": "1.5", "tit": "El DO del medio", "caps": ["El DO del medio", "Las cinco velas, en tres casas", "Esto ya lo sabes", "Tres casas de DO", "Su propia rayita", "La puerta azul", "Hora del lápiz", "La puerta roja", "La puerta verde", "Las tres puertas, con Tic", "El cierre"]},
+  {"id": "1.6", "tit": "Paso o salto", "caps": ["La puerta dorada", "Esto ya lo sabes", "Las velas que saltan", "Camina, o salta", "Pregunta y respuesta", "Leer pasos y saltos", "La luna, desde el jardín", "Hora del lápiz", "Los hermanos también saltan", "Un camino que salte"], "nueva": 1},
+  {"id": "1.7", "tit": "La mano se estira", "caps": ["La luz de la escalera", "¿Dónde viven FA y SOL?", "La vela más lejana", "LA alcanza la estrella", "Leer hasta LA", "Estrellita, bajo su estrella", "Hora del lápiz", "La luna, sin la hoja", "La otra parte de los hermanos", "La estrella brilla"], "nueva": 1},
+  {"id": "1.8", "tit": "Una canción de casa", "caps": ["La casa de Bach", "Esto ya lo sabes", "Cada vela, dos veces", "Con el oído", "La música sin papel", "Leer sin oírlas antes", "La luna, de memoria", "Hora del lápiz", "Pregunta y respuesta", "Estrellita, muy suave", "Alguien toca a la puerta"], "nueva": 1},
+  {"id": "1.9", "tit": "La segunda frase", "caps": ["¿Quién toca a la puerta?", "Lo de ayer", "Las velas juguetonas", "Mozart empieza", "Un renglón entero", "La carta", "Hora del lápiz", "Con la otra mano, y arriba", "Estrellita, con Mozart", "Los cinco hermanos", "Una pregunta tuya"], "nueva": 1},
+  {"id": "1.10", "tit": "Ir y volver", "caps": ["Salimos de paseo", "Lo de ayer", "Las velas van y vuelven", "¿La casa, o el jardín?", "Leer ida y vuelta", "El paseo de Estrellita", "El paseo, con Mozart", "Hora del lápiz", "La página entera", "La luna también vuelve", "Los hermanos, de regreso", "La puerta gris"], "nueva": 1}
+];
+const $=s=>document.querySelector(s),nn=n=>String(n).padStart(2,'0');
+LEC.push({id:'plan',nav:'Mapa',tit:'De la 1.6 a la 1.10',caps:[]});LEC.push({id:'informe',nav:'Informe',tit:'De la revisión de la 0.1 a la 1.5',caps:[]});
+const crea=(t,p={},...h)=>{const e=document.createElement(t);for(const k in p)k in e?e[k]=p[k]:e.setAttribute(k,p[k]);e.append(...h);return e};
+/* un documento por comentario: notas/1-3_04_r1. La ronda abierta es la que no tiene respuesta */
+let db=null,notas=new Map,marcas=new Map,cual='1.6',listo=false;const cajas=new Map;
+/* las que antes eran propuesta: su «Me gusta» y su aprobación empiezan de cero */
+const mk=(l,id)=>(LEC.find(x=>x.id===l)?.nueva?'c_':'')+id;
+const clave=(l,c)=>`${l.replace('.','-')}_${nn(c)}`;
+const rondas=(l,c)=>[...notas.values()].filter(d=>d.leccion===l&&d.capitulo===c).sort((a,b)=>a.ronda-b.ronda);
+const abierta=(l,c)=>rondas(l,c).find(d=>!d.respuesta);
+const siguiente=(l,c)=>{const r=rondas(l,c);return abierta(l,c)?.ronda??(r.length?r.at(-1).ronda+1:1)};
+const guardaLocal=(k,v)=>{try{v===null?localStorage.removeItem('coment-'+k):localStorage.setItem('coment-'+k,v)}catch(e){}};
+const leeLocal=k=>{try{return localStorage.getItem('coment-'+k)}catch(e){return null}};
+const avisa=t=>{$('#aviso').hidden=!t;$('#aviso').textContent=t||''};
+
+function pintaNav(){const cuenta=l=>[...notas.values()].filter(d=>d.leccion===l&&!d.respuesta&&d.texto.trim()).length;
+  $('#nav').replaceChildren(...GRUPOS.map(([t,r])=>crea('div',{},crea('b',{textContent:t}),crea('div',{className:/^Lo que/.test(t)?'seis':/^C/.test(t)?'dos':''},...LEC.filter(x=>r.test(x.id)).map(x=>{const n=cuenta(x.id),a=crea('a',{href:'#leccion-'+x.id.replace('.','-')},crea('strong',{textContent:x.nav||x.id}),x.tit);
+    if(x.id===cual){a.className='on';a.setAttribute('aria-current','page')}
+    const s=n?`${n} ${n===1?'comentario':'comentarios'} por atender`:marcas.get(mk(x.id,'leccion_'+x.id.replace('.','-')))?.si?'Aprobada':'';if(s)a.append(crea('small',{textContent:s}));return a})))));const o=$('#nav .on'),c=o?.parentElement;if(c)c.scrollLeft=o.offsetLeft-c.offsetLeft-20}
+
+/* cada caja guarda sola: espera a que pares de escribir y nunca manda dos a la vez */
+function caja(l,c,rotulo){const k=clave(l,c),ta=crea('textarea',{id:'t-'+k,rows:3}),est=crea('p',{className:'est'}),ya=crea('ul',{className:'ya'});est.setAttribute('role','status');
+  const b={ronda:1,sucio:false,manda:false,t:0,
+    async guarda(){if(!b.sucio||b.manda||!listo)return;b.manda=true;b.sucio=false;const texto=ta.value,id=`${k}_r${b.ronda}`;est.className='est';est.textContent='Guardando…';
+      try{const previa=notas.get(id);if(!texto.trim()&&previa)await db.doc('notas/'+id).delete();else if(texto.trim()){const ahora=new Date().toISOString();await db.doc('notas/'+id).set({leccion:l,capitulo:c,ronda:b.ronda,texto,creado:previa?.creado||ahora,cambiado:ahora})}
+        if(!b.sucio){guardaLocal(k,null);est.textContent=texto.trim()?'Guardado':''}}
+      catch(e){b.sucio=true;est.className='est mal';est.textContent='No se pudo guardar. Lo intento otra vez en unos segundos; tu texto sigue aquí.';b.t=setTimeout(b.guarda,6000);b.manda=false;return}
+      b.manda=false;if(b.sucio)b.guarda()},
+    pinta(){const r=rondas(l,c).filter(d=>d.respuesta);ya.replaceChildren(...r.map(d=>crea('li',{},crea('q',{textContent:d.texto}),crea('p',{},crea('b',{textContent:'Respuesta: '}),d.respuesta))));ya.hidden=!r.length;
+      if(b.manda)return;b.ronda=siguiente(l,c);if(b.sucio)return;const a=abierta(l,c);const v=a?.texto??'';if(ta.value!==v&&document.activeElement!==ta)ta.value=v;if(!est.textContent&&a)est.textContent='Guardado'}};
+  const pend=leeLocal(k);if(pend!==null){ta.value=pend;b.sucio=true}
+  ta.addEventListener('input',()=>{b.sucio=true;guardaLocal(k,ta.value);clearTimeout(b.t);est.className='est';est.textContent=listo?'Escribiendo…':'Se guardará al conectar';b.t=setTimeout(b.guarda,700)});
+  ta.addEventListener('blur',()=>{clearTimeout(b.t);b.guarda()});
+  cajas.set(k,b);return[ya,crea('label',{htmlFor:ta.id,textContent:rotulo}),ta,est]}
+
+function boton(id,no,si){const b=crea('button',{type:'button'}),p=()=>{const v=!!marcas.get(id)?.si;b.setAttribute('aria-pressed',v);b.textContent=v?si:no};
+  b.onclick=async()=>{if(!listo)return;b.disabled=true;try{await db.doc('marcas/'+id).set({si:!marcas.get(id)?.si,cambiado:new Date().toISOString()});avisa('')}catch(e){avisa('Eso no se pudo guardar. Inténtalo otra vez.')}b.disabled=false};
+  b.pinta=p;p();return b}
+
+let botones=[];
+function pintaHoja(){const x=LEC.find(x=>x.id===cual);for(const b of cajas.values()){clearTimeout(b.t);b.guarda()}cajas.clear();botones=[];
+  const B=(...a)=>{const b=boton(...a);botones.push(b);return b},L=x.id.replace('.','-');
+  const lista=p=>crea('dl',{},...p.map(([a,b])=>crea('div',{},crea('dt',{textContent:a}),crea('dd',{textContent:b}))));
+  if(x.id==='plan')return pintaPlan(x,B);if(x.id==='informe')return pintaInforme();
+  $('#hoja').replaceChildren(crea('div',{className:'tit'},crea('h2',{textContent:`${x.id} · ${x.tit}`}),B(mk(x.id,'leccion_'+L),x.prop?'Aprobar esta propuesta':'Aprobar esta lección',x.prop?'Propuesta aprobada':'Lección aprobada')),...(x.prop?[crea('p',{className:'idea',textContent:x.prop.idea})]:[]),
+    ...x.caps.map((t,i)=>crea('article',{id:`cap-${L}-${i+1}`},crea('i',{style:`background-image:url(t/${x.id}.webp);background-position:0 ${x.caps.length>1?i/(x.caps.length-1)*100:0}%`}),
+      crea('div',{},crea('h3',{textContent:`${i+1}. ${t}`}),...(x.prop?[lista(x.prop.d[i])]:[]),crea('div',{className:'fila'},...(x.prop?[]:[crea('a',{className:'abre',href:`${APP}#${x.id}-${i+1}`,target:'_blank',rel:'noopener',textContent:'Abrir en la app'})]),B(mk(x.id,clave(x.id,i+1)),'Me gusta así','Te gusta así')),...caja(x.id,i+1,'Tu comentario')))),
+    crea('article',{className:'todo'},crea('div',{},crea('h3',{textContent:x.prop?'De toda la propuesta':'De toda la lección'}),crea('div',{style:'height:10px'}),...caja(x.id,0,'Lo que no es de un solo capítulo: ritmo, música, voces, lo que quieras'))));
+  for(const b of cajas.values()){b.pinta();if(b.sucio)b.guarda()}}
+function pintaInforme(){$('#hoja').replaceChildren(crea('div',{className:'tit'},crea('h2',{textContent:'Cómo quedó la revisión'})),
+  ...INFORME.map(([t,l],i)=>crea('article',{className:'todo'},crea('div',{},crea('h3',{textContent:`${i+1}. ${t}`}),crea('ul',{className:'inf'},...l.map(p=>crea('li',{textContent:p}))),...(i===6?[crea('a',{className:'abre',href:'#leccion-plan',textContent:'Ver el mapa'})]:[])))),
+  crea('article',{className:'todo'},crea('div',{},crea('h3',{textContent:'Tu comentario'}),crea('div',{style:'height:10px'}),...caja('informe',0,'Sobre todo el proceso'))));for(const b of cajas.values()){b.pinta();if(b.sucio)b.guarda()}}
+/* el mapa: las cinco clases juntas y las dos decisiones */
+function pintaPlan(x,B){const M=400,barra=(n,s)=>crea('span',{className:'bar'},crea('i',{style:`width:${n/M*100}%`}),crea('b',{style:`width:${s/M*100}%`}));
+  const deci=d=>{const id='decide_'+d.id,g=crea('div',{className:'ops'});g.setAttribute('role','group');g.setAttribute('aria-label',d.t);
+    const pone=()=>g.replaceChildren(...[...d.o,['otra','Otra (escríbela abajo)']].map(([v,t])=>{const b=crea('button',{type:'button',textContent:t});b.setAttribute('aria-pressed',marcas.get(id)?.valor===v);
+      b.onclick=async()=>{if(!listo)return;try{await db.doc('marcas/'+id).set({valor:marcas.get(id)?.valor===v?null:v,cambiado:new Date().toISOString()});avisa('')}catch(e){avisa('Eso no se pudo guardar. Inténtalo otra vez.')}};return b}));
+    pone();botones.push({pinta:pone});return g};
+  $('#hoja').replaceChildren(crea('div',{className:'tit'},crea('h2',{textContent:'De la 1.6 a la 1.10: el recorrido'})),
+    crea('article',{className:'todo'},crea('div',{},...PLAN.intro.map(t=>crea('p',{className:'par',textContent:t})),
+      crea('p',{className:'ley'},crea('i'),'Notas en total ',crea('b'),'Sin que la luz ayude'),
+      ...PLAN.fila.map(([id,t,n,s])=>crea('a',{className:'cla',href:'#leccion-'+id.replace('.','-')},crea('strong',{textContent:id}),crea('span',{textContent:t}),barra(n,s),crea('em',{textContent:`${n} · ${s}`}))))),
+    ...PLAN.dec.map((d,i)=>crea('article',{className:'todo'},crea('div',{},crea('h3',{textContent:d.t}),crea('p',{className:'par',textContent:d.p}),deci(d),...caja('plan',i+1,'Tu comentario')))),
+    crea('article',{className:'todo'},crea('div',{},crea('h3',{textContent:'Del recorrido completo'}),crea('div',{style:'height:10px'}),...caja('plan',0,'Lo que quieras cambiar, quitar o agregar'))));
+  for(const b of cajas.values()){b.pinta();if(b.sucio)b.guarda()}}
+function ruta(){const m=location.hash.match(/^#leccion-(?:(\d)-(\d+)|plan|informe)$/),id=m&&(m[1]?`${m[1]}.${m[2]}`:m[0].slice(9)),n=LEC.some(x=>x.id===id)?id:cual;if(n!==cual||!$('#hoja').children.length){cual=n;pintaHoja()}pintaNav()}
+addEventListener('hashchange',()=>{ruta();scrollTo(0,$('main').offsetTop-10)});ruta();
+addEventListener('pagehide',()=>{for(const b of cajas.values())b.guarda()});
+
+(async()=>{const lento=setTimeout(()=>{if(!listo)avisa('Todavía no me conecto para guardar. Puedes escribir: tu texto queda en este equipo y se envía al conectar.')},10000);
+  db=await window.claude?.use?.('db');if(!db){clearTimeout(lento);avisa('Aquí no se puede guardar. Abre esta página desde claude.ai con tu cuenta.');return}
+  let a=false,b=false;const falla=()=>avisa('Se perdió la conexión. Recarga la página; tu texto queda en este equipo.');
+  const sigue=()=>{if(a&&b&&!listo){listo=true;clearTimeout(lento);avisa('')}
+    for(const c of cajas.values()){c.pinta()}
+    if(listo)for(const c of cajas.values())if(c.sucio&&!c.manda&&document.activeElement?.tagName!=='TEXTAREA')c.guarda();
+    botones.forEach(x=>x.pinta());pintaNav()};
+  db.collection('notas').onSnapshot(s=>{notas=new Map(s.docs.map(d=>[d.id,d.data()]));if(!s.metadata?.fromCache)a=true;sigue()},falla);
+  db.collection('marcas').onSnapshot(s=>{marcas=new Map(s.docs.map(d=>[d.id,d.data()]));if(!s.metadata?.fromCache)b=true;sigue()},falla)})();
+}</script></body></html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 1.1 · El cuaderno de Bach</title>
+<meta name="claude:search" content="La clase 1.1 completa de piano para Sarah y David, jugable de principio a fin: diez momentos seguidos, de la bienvenida al cierre.">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#120c08;overflow:hidden;font-family:Andika,"Trebuchet MS",Verdana,sans-serif;color:#3b2412;user-select:none;-webkit-user-select:none}
+#sala{position:absolute;left:0;right:0;top:0;bottom:56px;overflow:hidden}
+.esc{position:absolute;inset:0;visibility:hidden}.esc.ve{visibility:visible}
+#tapa{position:absolute;inset:0 0 56px;display:grid;place-items:center;overflow:auto;background:url(a/cerrado.webp) 50% 50%/auto 128% no-repeat,url(a/mesa.webp) 50%/cover;transition:opacity .8s;z-index:50}
+#tapa::before{content:"";position:absolute;inset:0;background:rgba(40,20,6,.5)}
+#tapa.no{opacity:0;pointer-events:none}
+#tapa>div{position:relative;text-align:center;background:#f8eccb;border:5px solid #c9971a;border-radius:22px;padding:34px 52px 36px;box-shadow:0 20px 50px rgba(0,0,0,.5);max-width:min(860px,94vw)}
+h1{font:700 clamp(30px,4.6vw,54px)/1.1 Georgia,serif;margin:0 0 10px}
+#tapa p{font-size:clamp(17px,2vw,24px);line-height:1.4;margin:0 0 22px}
+#tapa button{font:700 clamp(20px,2.4vw,30px) Andika,"Trebuchet MS",sans-serif;padding:15px 36px;border-radius:16px;border:4px solid #3b2412;margin:0 7px 10px;cursor:pointer;background:#fffdf3;color:#3b2412}
+#tapa button.pri{background:#e8b93c}
+#tapa a{color:#1d3a8a;font-size:19px}
+#t{display:none;margin:0 auto 20px;font-size:18px;text-align:left;border-collapse:collapse}#t td{padding:3px 16px;border-bottom:1px solid #d9c490}#t td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#barra{position:absolute;left:0;right:0;bottom:0;height:56px;background:#161616;color:#f1f1f1;display:flex;align-items:center;gap:6px;padding:0 12px;overflow-x:auto;font:14px "Segoe UI",Inter,sans-serif;white-space:nowrap}
+#barra button{height:40px;padding:0 12px;border:0;border-radius:4px;background:#272727;color:#f1f1f1;font:inherit;cursor:pointer;flex:none}
+#barra button:hover{background:#333}#barra button.on{box-shadow:inset 0 0 0 2px #f1f1f1}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sep{width:1px;height:26px;background:#3a3a3a;margin:0 5px;flex:none}
+#reloj{margin-left:auto;padding-left:12px;font-variant-numeric:tabular-nums;color:#b8b8b8}
+</style></head><body>
+<div id="sala"></div>
+<div id="tapa"><div><h1>El cuaderno de Bach</h1><p id="que">La clase 1.1 completa. Ten lista la hoja y tus colores, y súbele al sonido.<br>¿Quién toca hoy?</p><table id="t"></table><button class="pri" data-q="sarah">Sarah</button><button class="pri" data-q="david">David</button><button data-q="mirar">Solo mirar</button><br><a href="hoja.html" target="_blank" rel="noopener">Ver e imprimir la hoja</a></div></div>
+<div id="barra"></div>
+<script>
+'use strict';
+const CLASE={audio:{},escena:{}},TIT=/*TITULOS*/,$=q=>document.querySelector(q);
+let AC=null,quien='sarah',mirar=false,cur=null,lista=null,turno=0,tiempos=[],t0=0;
+const ac=()=>AC||(AC=new (window.AudioContext||webkitAudioContext)());
+/* ---------- cargar y preparar una escena, escondida ---------- */
+const guion={};
+const trae=n=>guion[n]||(guion[n]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=`e${n}.js`;s.onload=ok;s.onerror=()=>{delete guion[n];no(new Error('No cargó el momento '+n))};document.head.appendChild(s)}));
+async function prepara(n){
+  await trae(n);const h=document.createElement('div');h.className='esc';$('#sala').prepend(h);
+  const R=h.attachShadow({mode:'open'}),E=CLASE.escena[n],ctl=new AbortController,rel=[];let g=null,cola=null;
+  const C={num:n,h,vivo:false,quien,
+    ac,salida(){g=ac().createGain();g.connect(ac().destination);return g},
+    oye:(t,f)=>window.addEventListener(t,e=>{if(cur===C)f(e)},{signal:ctl.signal}),siempre:(t,f)=>window.addEventListener(t,f,{signal:ctl.signal}),
+    cada:(f,ms)=>{const i=setInterval(f,ms);rel.push(i);return i},
+    raf:f=>{if(C.vivo)requestAnimationFrame(f);else cola=f},
+    despierta(){C.vivo=true;if(cola){const f=cola;cola=null;requestAnimationFrame(f)}},
+    sigue(){if(cur===C)pasa(n)},
+    /* se va: su última resonancia se apaga con ella */
+    vete(d){if(C.ido)return;C.ido=true;if(g){const t=ac().currentTime;g.gain.setValueAtTime(1,t);g.gain.linearRampToValueAtTime(0,t+Math.max(.05,d))}
+      setTimeout(()=>{C.vivo=false;C.calla();rel.forEach(clearInterval);ctl.abort();if(g)g.disconnect();h.remove()},d*1000+150)}};
+  R.innerHTML=`<style>${E.css}</style>${E.html}`;E.pon(R,C);C.elige(quien,mirar);await C.carga();return C}
+/* ---------- pasar de un momento al otro ---------- */
+async function va(n,funde=.9){
+  const mio=++turno;let C;
+  try{if(lista&&lista.n===n){C=await lista.p}else{if(lista)lista.p.then(c=>c.vete(0),()=>{});C=await prepara(n)}}catch(e){lista=null;if(mio===turno)avisa(e);return}
+  lista=null;if(mio!==turno){C.vete(0);return}
+  const antes=cur;cur=C;C.elige(quien,mirar);C.h.classList.add('ve');C.despierta();t0=ac().currentTime;pinta();
+  if(antes){const m=antes.h;m.style.zIndex=2;m.animate([{opacity:1},{opacity:0}],{duration:funde*1000,fill:'forwards',easing:'ease-in-out'});antes.vete(funde)}
+  C.corre(0);
+  if(n<10)setTimeout(()=>{if(mio===turno&&!lista){const p=prepara(n+1);p.catch(()=>{});lista={n:n+1,p}}},2500)}
+function avisa(e){console.error(e);$('#que').textContent='No cargó una parte de la clase. Revisa la conexión y vuelve a tocar tu nombre.';$('#tapa').classList.remove('no')}
+const mmss=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+function pasa(n){tiempos[n]=ac().currentTime-t0;if(n<10)return va(n+1);
+  const T=tiempos.reduce((a,b)=>a+(b||0),0),falta=TIT.some((_,i)=>!tiempos[i+1]);$('h1').textContent='Fin de la clase';$('#que').textContent=falta?'Hoy se jugaron estas partes:':`Duró ${mmss(T)} de principio a fin.`;
+  $('#t').innerHTML=TIT.map((t,i)=>tiempos[i+1]?`<tr><td>${i+1}. ${t}</td><td>${mmss(tiempos[i+1])}</td></tr>`:'').join('');$('#t').style.display='table';$('#tapa').classList.remove('no');CLASE.fin=true}
+async function empieza(q){ac().resume();mirar=q==='mirar';if(!mirar)quien=q;tiempos=[];CLASE.fin=false;if(lista){lista.p.then(c=>c.vete(0),()=>{});lista=null}await va(1,.3);$('#tapa').classList.add('no')}
+document.querySelectorAll('#tapa button').forEach(b=>b.onclick=()=>empieza(b.dataset.q));
+/* ---------- el piano de verdad ---------- */
+if(navigator.requestMIDIAccess)navigator.requestMIDIAccess().then(m=>{const c=()=>m.inputs.forEach(i=>i.onmidimessage=e=>{const [s,n,v]=e.data,t=s&240;if(cur&&(t===144||t===128))cur.midi(n,t===144?v:0)});c();m.onstatechange=c}).catch(()=>{});
+/* ---------- barra ---------- */
+const bar=$('#barra'),bt=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{f();b.blur()};bar.appendChild(b);return b},sep=()=>{const e=document.createElement('div');e.className='sep';bar.appendChild(e)};
+let pausa=false;
+const otra=()=>{pausa=false;ac().resume();$('#tapa').classList.add('no');va(cur?cur.num:1,.3)};
+const bP=bt('Pausa',()=>{if(!cur||cur.e.act<0)return;pausa=!pausa;cur.pausa();pinta()}),bV=bt('Solo mirar',()=>{mirar=!mirar;otra()});sep();
+const bS=bt('Sarah',()=>{quien='sarah';otra()}),bD=bt('David',()=>{quien='david';otra()});sep();
+const bn=TIT.map((t,i)=>bt(`${i+1}. ${t}`,()=>{pausa=false;ac().resume();$('#tapa').classList.add('no');va(i+1,.4)}));
+const rel=document.createElement('span');rel.id='reloj';bar.appendChild(rel);
+function pinta(){bP.textContent=pausa?'Seguir':'Pausa';bV.classList.toggle('on',mirar);bS.classList.toggle('on',quien==='sarah');bD.classList.toggle('on',quien==='david');bn.forEach((b,i)=>b.classList.toggle('on',!!cur&&cur.num===i+1));if(cur)bn[cur.num-1].scrollIntoView({block:'nearest',inline:'nearest'})}
+setInterval(()=>{rel.textContent=cur&&AC&&!CLASE.fin?mmss(tiempos.reduce((a,b,i)=>a+(i<cur.num?b||0:0),0)+AC.currentTime-t0):''},500);
+window.__c={get cur(){return cur},get lista(){return lista},tiempos:()=>tiempos,va,get escenas(){return document.querySelectorAll('.esc').length}};
+pinta();trae(1);
+</script></body></html>
